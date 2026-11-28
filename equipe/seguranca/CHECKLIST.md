@@ -14,9 +14,10 @@
 
 ## Necessário para encerrar em produção
 
-- [ ] Obter regras publicadas, comparar e validar coleções não inventariadas.
+- [x] Ler integralmente as regras publicadas e comparar os caminhos autorizados (usuarios e treino atual; demais negados).
 - [ ] Aprovar e aplicar correções após homologação; conferir versão ativa.
-- [ ] Conferir Auth, IAM, MFA, quotas e proteção contra enumeração.
+- [x] Conferir política de senha, enumeração, cota de inscrição, provedores e domínios no console Auth.
+- [ ] Concluir IAM, MFA da conta proprietária e recuperação de conta; decidir a política de senhas futuras.
 - [ ] Registrar/configurar App Check ou proteção antiabuso compatível nos clientes.
 - [ ] Configurar rate limit de infraestrutura / proteção antes da autenticação.
 - [ ] Exigir checks e revisão de proprietário nas regras efetivas do GitHub.

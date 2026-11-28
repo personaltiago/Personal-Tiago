@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## Conferência do Firebase publicado — 28/11/2026
+
+Após o usuário concluir a autenticação, as regras publicadas foram lidas integralmente no console. Já bloqueiam acesso entre alunos, autoaprovação e alteração de perfil/professor pelo aluno; a ausência de arquivo no repositório não demonstrava uma falha de acesso em produção. O professor tem acesso amplo aos perfis, restringido pela proposta aos alunos vinculados. A transcrição normalizada da política e observações estão em `equipe/seguranca/FIREBASE-OBSERVADO.md`.
+
+A comparação corrigiu a proposta para preservar o prefixo JPEG e os 650000 bytes UTF-8 do payload já exigidos em produção. Testes Firestore: 13/13 grupos, incluindo política observada com dados sintéticos e fronteira de tamanho multibyte. Enumeração de e-mails já protegida; senha mínima atual 6, modo notificar; cota exibida 100 novas contas/hora/IP; App Check na tela inicial Começar. Nenhuma configuração, regra, conta, dado de aluno ou plano foi alterado no console. PR #72 atualizado; não houve merge/publicação/assinatura. Ainda requer aprovação da implantação e compatibilidade dos clientes para App Check; demais pendências no checklist.
+
+
 ## Segurança proposta — 28/11/2026 (sem implantação)
 
 Pedido do Tiago: corrigir os achados da auditoria de segurança. Base `main` `a5cbe9d`; assunto único de segurança com cadastro, autorização, backups e verificação permanente. Rascunho `claude/seguranca-base`. Cadastro: validação, erros conhecidos, CSP com hashes e SDK 13.4.0. Firestore: regras propostas de isolamento/anti-autoaprovação, testadas no emulador. Backups: ferramenta local opcional AES-GCM para JSON exportado. Minutas de privacidade/termos claramente pendentes de dados operacionais e revisão jurídica. Documentação: `equipe/seguranca/`.

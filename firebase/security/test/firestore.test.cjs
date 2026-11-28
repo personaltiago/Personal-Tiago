@@ -57,6 +57,7 @@ test('pending student reads own status but not workout; can update only pending 
   await assertFails(getDoc(doc(db,'usuarios','pending','treinos','atual')));
   await assertSucceeds(updateDoc(doc(db,'usuarios','pending'),{fotoCadastro:'data:image/jpeg;base64,/9j/2Q=='}));
   await assertFails(updateDoc(doc(db,'usuarios','pending'),{fotoCadastro:'data:image/svg+xml,<svg onload="x"/>'}));
+  await assertFails(updateDoc(doc(db,'usuarios','pending'),{fotoCadastro:'data:image/jpeg;base64,PHN2Zz48L3N2Zz4='}));
   await assertFails(updateDoc(doc(db,'usuarios','alice'),{fotoCadastro:''}));
 });
 test('valid registration including optional photo succeeds, without allowing approval',async()=>{
@@ -91,6 +92,14 @@ test('workout writes require teacher, correct owner, bounded payload and server 
   await assertFails(setDoc(doc(db,'usuarios','alice','treinos','other'),area('alice')));
   await assertFails(setDoc(doc(ctx('alice'),'usuarios','alice','treinos','atual'),area('alice')));
 });
+test('workout limit remains 650000 UTF-8 bytes, including non-ASCII text',async()=>{
+  const ref=doc(ctx(TEACHER),'usuarios','alice','treinos','atual');
+  const exact='á'.repeat(325000),over='á'.repeat(325001);
+  assert.equal(Buffer.byteLength(exact,'utf8'),650000);
+  assert.ok(over.length<650000);
+  await assertSucceeds(setDoc(ref,{...area('alice'),payload:exact}));
+  await assertFails(setDoc(ref,{...area('alice'),payload:over}));
+});
 test('teacher own document remains usable; deleting a linked profile works without opening push tokens',async()=>{
   const db=ctx(TEACHER);
   await assertSucceeds(updateDoc(doc(db,'usuarios',TEACHER),{nome:'Professor teste'}));
@@ -104,4 +113,35 @@ test('unknown collections and arbitrary nested paths stay denied',async()=>{
     const db=ctx(uid);await assertFails(setDoc(doc(db,'unmapped','record'),{owner:uid}));
     await assertFails(setDoc(doc(db,'usuarios',uid,'private','record'),{owner:uid}));
   }
+});
+
+test('observed published policy already protects students; teacher profile scope differs',async()=>{
+  const baseline=await initializeTestEnvironment({projectId:PROJECT+'-baseline',firestore:{host:'127.0.0.1',port:8089,rules:fs.readFileSync(path.resolve(__dirname,'../fixtures/firestore-observado-2026-11-28.rules'),'utf8')}});
+  const account=uid=>baseline.authenticatedContext(uid,{email:uid+'@example.invalid'}).firestore();
+  try{
+    await baseline.withSecurityRulesDisabled(async context=>{
+      for(const uid of ['alice','bob','pending','foreign']){
+        const data=profile(uid,uid!=='pending');if(uid==='foreign')data.professorId='outro-professor';
+        await setDoc(doc(context.firestore(),'usuarios',uid),data);
+        await setDoc(doc(context.firestore(),'usuarios',uid,'treinos','atual'),area(uid));
+      }
+    });
+    const student=account('alice'),pending=account('pending'),teacher=account(TEACHER);
+    await assertSucceeds(getDoc(doc(student,'usuarios','alice')));
+    await assertFails(getDoc(doc(student,'usuarios','bob')));
+    await assertFails(getDoc(doc(student,'usuarios','bob','treinos','atual')));
+    for(const change of [{ativo:true},{perfil:'professor'},{professorId:'other'}])await assertFails(updateDoc(doc(pending,'usuarios','pending'),change));
+    await assertFails(getDoc(doc(pending,'usuarios','pending','treinos','atual')));
+    await assertSucceeds(updateDoc(doc(pending,'usuarios','pending'),{fotoCadastro:'data:image/jpeg;base64,/9j/2Q=='}));
+    await assertFails(updateDoc(doc(pending,'usuarios','pending'),{fotoCadastro:'data:image/jpeg;base64,PHN2Zz48L3N2Zz4='}));
+    await assertSucceeds(setDoc(doc(account('new-observed'),'usuarios','new-observed'),profile('new-observed')));
+    await assertFails(setDoc(doc(account('forged-observed'),'usuarios','forged-observed'),{...profile('forged-observed'),ativo:true}));
+    await assertFails(getDoc(doc(baseline.unauthenticatedContext().firestore(),'usuarios','alice')));
+    await assertFails(getDoc(doc(student,'avisosAparelhos',TEACHER,'aparelhos','fixture')));
+    await assertSucceeds(getDocs(collection(teacher,'usuarios')));
+    await assertSucceeds(getDoc(doc(teacher,'usuarios','foreign')));
+    await assertSucceeds(updateDoc(doc(teacher,'usuarios','foreign'),{nome:'Mudança sintética'}));
+    await assertFails(getDoc(doc(teacher,'usuarios','foreign','treinos','atual')));
+    await assertFails(setDoc(doc(teacher,'usuarios','alice','treinos','atual'),{...area('alice'),payload:'á'.repeat(325001)}));
+  }finally{await baseline.cleanup();}
 });
