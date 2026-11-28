@@ -1,5 +1,15 @@
 # Firebase observado — 28/11/2026
 
+## Publicação das regras do Firestore — 28/11/2026
+
+Após a autorização de continuidade do Tiago, foi publicada somente a política `firebase/firestore.rules` do commit `d89993ee81ee11ecf6f62613cef60d3269f5b0f5` (PR #72). Os quatro checks desse commit estavam aprovados antes da aplicação. SHA-256 do arquivo: `0828de9289abbeb3291960747642a371eda0a4ff5903f77b81be35779226bdd9`.
+
+Antes da publicação, a política ativa continuava sendo a de 14/11, compatível com a transcrição preservada em `firebase/security/fixtures/firestore-observado-2026-11-28.rules`. Após clicar em Publicar, o console marcou a nova versão com estrela e exibiu “Hoje • 7:09 PM”, sem alterações pendentes. Esse horário é transcrito da interface; seu fuso não foi certificado. O texto integral copiado do editor ativo corresponde exatamente ao texto inserido da política testada.
+
+Projeto `agenda-personal-bdb58`, banco `(default)`. A restrição do professor aos perfis vinculados está aplicada. Não houve merge dos PRs #72/#73, publicação do site, assinatura de conteúdo, mudança de Authentication/App Check/plano, nem leitura ou alteração de cadastros reais. Os 13 grupos do emulador são testes com dados sintéticos; não substituem a validação dos clientes instalados em produção.
+
+Reversão: a versão anterior de 14/11 permanece no histórico do console e na fixture acima (SHA-256 `6356e1f59b03aa3125171fd1c000b176529ab2dd79faedc1e499010930e38390`). Reaplicá-la restaura também o acesso amplo anterior do professor aos perfis; avaliar a causa antes de reverter. Permanecem pendentes site, App Check, proteção de borda contra abuso, IAM/MFA e dados operacionais/jurídicos de privacidade. As seções anteriores descrevem o momento anterior à publicação.
+
 Verificação pela interface autenticada, após o usuário concluir o acesso. Projeto `agenda-personal-bdb58`, banco `(default)`. Fontes de configuração, sem exportar cadastros, fotos, tokens ou dados de alunos. Nenhuma regra, provedor, domínio, política de senha, cota ou plano foi alterado. Nenhum teste de autorização foi feito com contas reais.
 
 ## Regras
