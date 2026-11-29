@@ -15,7 +15,8 @@
 ## Necessário para encerrar em produção
 
 - [x] Ler integralmente as regras publicadas e comparar os caminhos autorizados (usuarios e treino atual; demais negados).
-- [ ] Aprovar e aplicar correções após homologação; conferir versão ativa.
+- [x] Publicação da política `firebase/firestore.rules` registrada em 28/11/2026; texto do console comparado com a versão testada (evidência em `equipe/ESTADO.md`).
+- [ ] Reconfirmar a regra ativa e homologar fluxos sintéticos antes de qualquer nova publicação.
 - [x] Conferir política de senha, enumeração, cota de inscrição, provedores e domínios no console Auth.
 - [ ] Concluir IAM, MFA da conta proprietária e recuperação de conta; decidir a política de senhas futuras.
 - [ ] Registrar/configurar App Check ou proteção antiabuso compatível nos clientes.
