@@ -1,6 +1,6 @@
 # Revisão de segurança web — 28/11/2026
 
-Base: `chatgpt/app-web` em `7a0df1bd4496f5ff06cbd3a08ca41ac3a2470e4c`. Proposta em PR rascunho contra a própria branch web; sem publicação no Sites, sem alteração de conteúdo assinado, sem dados reais.
+Base original da revisão: `chatgpt/app-web` em `7a0df1bd4496f5ff06cbd3a08ca41ac3a2470e4c`. O PR #73 foi integrado à branch `chatgpt/app-web` no commit `761c92dbec37af695bd3db5c2c2da20a143f218d`. A mudança permanece sem publicação no Sites e sem alteração de conteúdo assinado ou acesso a dados reais.
 
 ## Alterações
 
