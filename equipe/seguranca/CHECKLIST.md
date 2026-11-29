@@ -14,6 +14,8 @@
 
 ## Necessário para encerrar em produção
 
+- [ ] Implementar uma central funcional de Privacidade e Segurança dentro das áreas do professor e do aluno; as páginas atuais são minutas informativas e não executam solicitações.
+
 - [x] Ler integralmente as regras publicadas e comparar os caminhos autorizados (usuarios e treino atual; demais negados).
 - [x] Publicação da política `firebase/firestore.rules` registrada em 28/11/2026; texto do console comparado com a versão testada (evidência em `equipe/ESTADO.md`).
 - [ ] Reconfirmar a regra ativa e homologar fluxos sintéticos antes de qualquer nova publicação.
