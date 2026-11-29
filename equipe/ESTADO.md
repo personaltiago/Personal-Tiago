@@ -1,5 +1,33 @@
 # Agenda Personal — ESTADO
 
+## Publicação das regras do Firestore — 28/11/2026
+
+Após a autorização de continuidade do Tiago, foi publicada somente a política `firebase/firestore.rules` do commit `d89993ee81ee11ecf6f62613cef60d3269f5b0f5` (PR #72). Os quatro checks desse commit estavam aprovados antes da aplicação. SHA-256 do arquivo: `0828de9289abbeb3291960747642a371eda0a4ff5903f77b81be35779226bdd9`.
+
+Antes da publicação, a política ativa continuava sendo a de 14/11, compatível com a transcrição preservada em `firebase/security/fixtures/firestore-observado-2026-11-28.rules`. Após clicar em Publicar, o console marcou a nova versão com estrela e exibiu “Hoje • 7:09 PM”, sem alterações pendentes. Esse horário é transcrito da interface; seu fuso não foi certificado. O texto integral copiado do editor ativo corresponde exatamente ao texto inserido da política testada.
+
+Projeto `agenda-personal-bdb58`, banco `(default)`. A restrição do professor aos perfis vinculados está aplicada. Não houve merge dos PRs #72/#73, publicação do site, assinatura de conteúdo, mudança de Authentication/App Check/plano, nem leitura ou alteração de cadastros reais. Os 13 grupos do emulador são testes com dados sintéticos; não substituem a validação dos clientes instalados em produção.
+
+Reversão: a versão anterior de 14/11 permanece no histórico do console e na fixture acima (SHA-256 `6356e1f59b03aa3125171fd1c000b176529ab2dd79faedc1e499010930e38390`). Reaplicá-la restaura também o acesso amplo anterior do professor aos perfis; avaliar a causa antes de reverter. Permanecem pendentes site, App Check, proteção de borda contra abuso, IAM/MFA e dados operacionais/jurídicos de privacidade. As seções anteriores descrevem o momento anterior à publicação.
+
+## Conferência do Firebase publicado — 28/11/2026
+
+Após o usuário concluir a autenticação, as regras publicadas foram lidas integralmente no console. Já bloqueiam acesso entre alunos, autoaprovação e alteração de perfil/professor pelo aluno; a ausência de arquivo no repositório não demonstrava uma falha de acesso em produção. O professor tem acesso amplo aos perfis, restringido pela proposta aos alunos vinculados. A transcrição normalizada da política e observações estão em `equipe/seguranca/FIREBASE-OBSERVADO.md`.
+
+A comparação corrigiu a proposta para preservar o prefixo JPEG e os 650000 bytes UTF-8 do payload já exigidos em produção. Testes Firestore: 13/13 grupos, incluindo política observada com dados sintéticos e fronteira de tamanho multibyte. Enumeração de e-mails já protegida; senha mínima atual 6, modo notificar; cota exibida 100 novas contas/hora/IP; App Check na tela inicial Começar. Nenhuma configuração, regra, conta, dado de aluno ou plano foi alterado no console. PR #72 atualizado; não houve merge/publicação/assinatura. Ainda requer aprovação da implantação e compatibilidade dos clientes para App Check; demais pendências no checklist.
+
+
+## Segurança proposta — 28/11/2026 (sem implantação)
+
+Pedido do Tiago: corrigir os achados da auditoria de segurança. Base `main` `a5cbe9d`; assunto único de segurança com cadastro, autorização, backups e verificação permanente. Rascunho `claude/seguranca-base`. Cadastro: validação, erros conhecidos, CSP com hashes e SDK 13.4.0. Firestore: regras propostas de isolamento/anti-autoaprovação, testadas no emulador. Backups: ferramenta local opcional AES-GCM para JSON exportado. Minutas de privacidade/termos claramente pendentes de dados operacionais e revisão jurídica. Documentação: `equipe/seguranca/`.
+
+Testes locais: 7/7 segurança Node, 11/11 grupos no emulador oficial Firestore, 9/9 avisos existentes, Chromium com cadastro válido/inválido, CSP e backup protegido/restaurado. Serviços e alunos sintéticos; nenhum dado real. Dependências de funções e testes sem alertas no npm audit da revisão; CI novo sem segredos. O relatório lista comandos/limites, sem atribuir teste de APK ou aparelho a este trabalho.
+
+Dependências para concluir: acesso ao console Firebase (redirecionou para login), confronto com regras publicadas, homologação e decisão de implantação; configurações Auth/App Check/IAM/quotas; dados de controlador/contato, bases legais e retenção. Código web fica em PR separado contra `chatgpt/app-web`.
+
+Nenhum pacote de conteúdo, versão/sequência, chave, APK, treino, descanso ou mascote foi alterado; nada assinado, publicado ou mesclado. Reversão do código: reverter o PR antes de nova implantação. Regras de produção não foram alteradas; uma futura aplicação exige guardar a política anterior e verificar que eventual retorno não reabre o acesso indevido. Detalhes: `equipe/seguranca/OPERACAO.md`.
+
+
 ## 0. Atualização de 20/11/2026 (Claude, issues #22 e #23; PR #25 em rascunho, revisão de 20/11 12:47 aplicada) — vale acima das seções antigas
 
 **28/11, 08h05 (Claude): 1.12.320 (seq 426) "Protocolos de 3 e 7 dobras, pacote compacto" proposto, em PR rascunho, registrando o 1.12.319 e o 1.12.320. Nada assinado, publicado nem instalado.**
