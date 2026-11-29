@@ -23,7 +23,7 @@
 - [ ] Exigir checks e revisão de proprietário nas regras efetivas do GitHub.
 - [ ] Decidir se a assinatura automática deve ganhar etapa manual; não alterada neste trabalho.
 - [ ] Confirmar controlador/contato, bases legais, retenção, menores e fornecedores.
-- [ ] Completar procedimento de acesso/exclusão abrangendo nuvem, históricos e backups.
+- [ ] Completar procedimento de acesso/exclusão abrangendo nuvem, históricos e backups. Regra definida por Tiago Lima: fotos e avaliações começam a contar um mês a partir de `archivedAt`, inclusive no arquivamento automático por mensalidade vencida. A reativação dentro do prazo cancela a limpeza.
 - [ ] Validar direitos de uso das imagens e condições comerciais aplicáveis.
 - [ ] Auditar APK instalado, histórico de segredos, todas as telas e acessibilidade completa se incluídos no escopo final.
 
