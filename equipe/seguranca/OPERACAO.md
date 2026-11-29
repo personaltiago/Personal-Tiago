@@ -1,8 +1,8 @@
 # Implantação e reversão
 
-## Estado atual
+## Estado registrado em 29/11/2026
 
-Somente código proposto. Após o usuário concluir o login, as regras ativas e configurações Auth foram lidas no console em 28/11 e registradas em FIREBASE-OBSERVADO.md. Nenhuma regra/configuração foi alterada; nenhum teste de permissões foi executado com alunos reais. Não executar testes de carga, criar contas ou apagar dados em produção como substituto do emulador.
+As regras Firestore foram versionadas no PR #72 e a publicação da política `firebase/firestore.rules` foi registrada em 28/11/2026 em `equipe/ESTADO.md`: commit de origem `d89993ee81ee11ecf6f62613cef60d3269f5b0f5`, SHA-256 `0828de9289abbeb3291960747642a371eda0a4ff5903f77b81be35779226bdd9`. O texto ativo foi copiado do console e comparado com o arquivo testado; essa é a última observação documentada, não uma confirmação em tempo real nesta revisão. O PR #72 não alterou credenciais, plano nem outras configurações. Não houve teste com alunos reais. Antes de qualquer nova publicação, reconferir a regra ativa, comparar o diff e obter autorização específica. Não executar testes de carga, criar contas ou apagar dados em produção como substituto do emulador.
 
 ## Firebase
 
