@@ -1,10 +1,10 @@
 # Privacidade — decisões e pendências
 
-`privacidade.html` e `termos.html` são minutas explícitas, não certificação jurídica. Não foram publicados. Informam o tratamento conhecido e o canal direto já existente com o professor, sem inventar endereço, CNPJ ou e-mail de atendimento.
+`privacidade.html` e `termos.html` continuam identificados como minutas, sem aprovação jurídica. Após a integração do PR #72, o job GitHub Pages `deploy` concluiu com sucesso no run `46304756410`; a publicação foi automática pelo fluxo existente, não iniciada nesta revisão. O endereço publicado não foi reaberto nesta sessão. As páginas descrevem o tratamento conhecido e não inventam endereço, CNPJ ou e-mail.
 
 | Decisão necessária | Por que impede encerrar a revisão |
 |---|---|
-| Link público do contato | Tiago Lima confirmado como responsável e WhatsApp existente do app como canal. Conferir o número no código e disponibilizar acesso também para ex-alunos |
+| Canal público de contato | Tiago Lima confirmado. No pacote 1.12.320, as funções WhatsApp usam o telefone do aluno ou abrem compartilhamento sem destinatário; não há número fixo de contato do responsável no código analisado. Confirmar o número correto e disponibilizar acesso a ex-alunos |
 | Finalidade e base legal por categoria | Dados de saúde exigem enquadramento específico; não presumir consentimento ou tutela da saúde |
 | Retenção das demais categorias e execução da limpeza | Fotos e avaliações de inativos têm prazo definido abaixo. Definir tratamento de cadastro, financeiro, cópias e backups |
 | Atendimento a menores e representação do responsável | Confirmar se ocorre e definir fluxo adequado |
