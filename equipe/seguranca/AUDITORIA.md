@@ -1,6 +1,6 @@
 # Segurança — Agenda Personal
 
-Revisão de 28/11/2026. Base consultada: `main` em `a5cbe9d1c89b38cb8509cb5dc0ea3aaa5fe96b62`; servidor web em `chatgpt/app-web`, `7a0df1bd4496f5ff06cbd3a08ca41ac3a2470e4c`. Pedido: corrigir os problemas do relatório de segurança. Alterações propostas em branches e PRs em rascunho; nenhuma publicação, assinatura, migração ou acesso a dados reais.
+Revisão original de 28/11/2026; estado atualizado em 29/11. Base original: `main` em `a5cbe9d1c89b38cb8509cb5dc0ea3aaa5fe96b62`; servidor web em `chatgpt/app-web`, `7a0df1bd4496f5ff06cbd3a08ca41ac3a2470e4c`. PR #72 foi integrado à `main` (commit `316e85724966b7a66369f2362bc1d828882f2b5e`); o job GitHub Pages `deploy` concluiu com sucesso no run `46304756410`. PR #73 foi integrado à branch `chatgpt/app-web`, sem publicação do site web nesta revisão. A auditoria original não acessou dados reais nem alterou pacotes ou chaves.
 
 ## Resultado e limite
 
