@@ -30,6 +30,6 @@ jobs:
       - name: Segurança e fluxos preservados, com serviços sintéticos
         run: |
           set -euo pipefail
-          for test in security login-session web-routes registration-notices teacher-agenda photos workouts feedback student-evolution workout-audio workout-audio-options updates hosted-release android-installer; do
+          for test in security login-session web-routes registration-notices teacher-agenda photos workouts feedback student-evolution workout-audio workout-audio-options updates hosted-release android-installer cloudflare-runtime; do
             node "tests/$test.mjs"
           done
