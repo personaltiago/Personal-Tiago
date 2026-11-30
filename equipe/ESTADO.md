@@ -1,5 +1,9 @@
 # Agenda Personal — ESTADO
 
+**30/11/2026 (Claude): 1.12.323 instalado no aparelho do Tiago — canônico passa a ser 1.12.323.**
+- Evidência: print do Tiago (19:08, "Atualizar aplicativo — Versão instalada: 1.12.323"), recebido pela publicação do servidor (já funcionando depois do PR #90). `status-pacotes.json`: `canonico` 1.12.323, 1.12.323 `instalado: sim`; `validado` continua "não" até o Tiago testar a tela de pagamento pendente com um aluno arquivado por mensalidade. Manifesto e INVENTARIO regenerados.
+- Também no CI desde o PR #92 (em `chatgpt/app-web`): `web-app/tests/cloudflare-runtime.mjs` roda o Worker gerado no `workerd` (motor do Cloudflare); reprova com o Worker de antes do PR #90.
+
 **30/11/2026 (Claude): erro 503 ao publicar RESOLVIDO; 1.12.323 publicado para Android, iPhone e navegador.**
 - **Causa (confirmada):** o runtime do Cloudflare Workers recusa `fetch(..., {redirect:'error'})` com `TypeError: Invalid redirect value, must be one of "follow" or "manual"`. O PR #73 (segurança web, 28/11) pôs essa opção nas 3 chamadas ao Google do Worker (verificação do login e do vínculo do aluno). Resultado: **toda rota autenticada do servidor** caía no catch genérico (503) — publicação e também envio de fotos, treinos, feedbacks e cópia da agenda do professor —, desde que o #73 foi ao ar. Os testes do `web-app` rodam no Node (que aceita `'error'`), por isso nada acusou.
 - **Como foi achada:** o diagnóstico do PR #86, publicado no Sites pelo ChatGPT (versão 48), mostrou "Etapa: authorization" no print do Tiago (13:26). Reproduzi o mesmo erro rodando o Worker gerado no `workerd` (o motor real do Cloudflare, instalado do npm) com o pacote real 1.12.323.

@@ -1,10 +1,10 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.322",
-  "sequencia": 428,
-  "arquivo": "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
-  "sha256": "ed9977a6621664cea2bb708d1c4c9d4e80657f1dc71915e915a91e59b92f758f",
+  "versao": "1.12.323",
+  "sequencia": 429,
+  "arquivo": "AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json",
+  "sha256": "6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
@@ -749,7 +749,7 @@
     "aprovado": "sim: Tiago aprovou o visual num ensaio HTML (com seletor de cor e de situação do aluno) antes da implementação final (\"O resto ficou bom\", 30/11/2026), confirmou o visual do código real no PR #87 (\"Perfeito isso mesmo\", 30/11/2026, depois de eu corrigir um bug na própria prévia — evento ap-student-ready não disparado — não no código do pacote), e autorizou mesclar e assinar (\"Sim\", 30/11/2026).",
     "assinado": "sim: PR #87 mesclado (commit 022d2cec6e566d4837f0326568bc3d8612abf887); execução 46458252057 (\"Conferir regressão antes de assinar\" e assinatura automática ok, disparada pelo push de .agenda.json à main); pré-lançamento conteudo-46458252057-1 (arquivo assinado SHA-256 acffd9da4c1fff1421262a39abd64123546429e44d0e831a8c10e4813bf74917; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "sim: o Tiago publicou pelo app (\"Publicar para Android e iPhone\") e o servidor confirmou (print 30/11/2026 13:43: \"Versão 1.12.323 confirmada para professor e alunos no Android, iPhone e navegador\"), depois que o Worker corrigido (PR #90, redirect:'manual') foi publicado no Sites",
-    "instalado": "não",
+    "instalado": "sim: no aparelho do Tiago, recebido pela publicação do servidor; print do Tiago (30/11/2026 19:08, Atualizar aplicativo: \"Versão instalada: 1.12.323\")",
     "validado": "não"
    }
   }
