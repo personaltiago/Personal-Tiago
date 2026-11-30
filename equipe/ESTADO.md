@@ -1,5 +1,14 @@
 # Agenda Personal — ESTADO
 
+## Ensaio de cobrança por inadimplência — 30/11/2026
+
+Pedido do Tiago, cobrança somente com mensalidade vencida e arquivamento por inadimplência. Implementação e testes em ensaios/cobranca/, branch chatgpt/ensaio-cobranca-inadimplencia. Montagem local com páginas 1.12.320 (assinatura documentada no PR #71), numeração provisória 1.12.321/427. A main ainda registra referência 1.12.316. O gerador confere o SHA-256 da base e produz a autorização de ensaio.
+
+Configuração state.receiving, dados individuais do financeiro, tela condicional e reativação junto com a baixa quando o próximo vencimento estiver em dia. Perfil mínimo agendaAccess e ficha em lote atômico. Regra Firestore proposta bloqueia ficha no servidor e preserva leitura da cobrança própria. Serviço web complementar em chatgpt/ensaio-cobranca-web. Dependências e limites em ensaios/cobranca/LEIA-ME.md.
+
+Modelo 4 grupos, Chrome em 320/393/430 px, financeiro real com dados sintéticos, ponte de contas com falha/repetição, Firestore 14 grupos, verificador modo PR, autoteste 46/46, mecanismo real 210 e presença de funcionalidades aprovados. Testes oficiais 16/18 tanto na base 320 quanto no ensaio, mesmas falhas preexistentes de disponibilidade dependente da data e Chromium esperado pelo teste de armazenamento. Sem validação em aparelho real. Ensaio não assinado, publicado nem instalado. Reversão nesta etapa é descartar os rascunhos.
+
+
 ## Publicação das regras do Firestore — 28/11/2026
 
 Após a autorização de continuidade do Tiago, foi publicada somente a política `firebase/firestore.rules` do commit `d89993ee81ee11ecf6f62613cef60d3269f5b0f5` (PR #72). Os quatro checks desse commit estavam aprovados antes da aplicação. SHA-256 do arquivo: `0828de9289abbeb3291960747642a371eda0a4ff5903f77b81be35779226bdd9`.

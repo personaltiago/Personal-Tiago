@@ -55,7 +55,8 @@ service cloud.firestore {
         function ownerTeacher() { return teacher() && relatedStudent(student()); }
         allow read: if workoutId == 'atual' && signedIn()
           && (ownerTeacher() || (request.auth.uid == uid && relatedStudent(student())
-            && student().get('ativo', false) == true));
+            && student().get('ativo', false) == true
+            && student().get('agendaAccess', {}).get('blocked', false) != true));
         allow create, update: if workoutId == 'atual' && ownerTeacher()
           && student().get('ativo', false) == true
           && request.resource.data.keys().hasAll(['version', 'professorId', 'studentId',

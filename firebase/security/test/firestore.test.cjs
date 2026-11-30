@@ -145,3 +145,27 @@ test('observed published policy already protects students; teacher profile scope
     await assertFails(setDoc(doc(teacher,'usuarios','alice','treinos','atual'),{...area('alice'),payload:'á'.repeat(325001)}));
   }finally{await baseline.cleanup();}
 });
+
+test('archived access is enforced by server; own billing remains readable and only teacher can release',async()=>{
+ const teacherDb=ctx(TEACHER),uid='billing-student';
+ await assertSucceeds(setDoc(doc(teacherDb,'usuarios',uid),profile(uid,true)));
+ await assertSucceeds(setDoc(doc(teacherDb,'usuarios',uid,'treinos','atual'),area(uid)));
+ const studentDb=ctx(uid);
+ await assertSucceeds(getDoc(doc(studentDb,'usuarios',uid,'treinos','atual')));
+ const charge={version:1,blocked:true,reason:'payment-overdue',studentId:'billing-fixture',studentName:'Aluno Simulação',
+  dueDate:'2026-10-01',amountCents:12000,receiving:{type:'celular',key:'+5569999990000',beneficiary:'Professor Simulação',whatsapp:'5569999990000'}};
+ await assertSucceeds(updateDoc(doc(teacherDb,'usuarios',uid),{agendaAccess:charge}));
+ const own=await assertSucceeds(getDoc(doc(studentDb,'usuarios',uid)));
+ assert.equal(own.data().agendaAccess.amountCents,12000);
+ await assertFails(getDoc(doc(studentDb,'usuarios',uid,'treinos','atual')));
+ await assertFails(getDoc(doc(ctx('bob'),'usuarios',uid)));
+ await assertFails(updateDoc(doc(studentDb,'usuarios',uid),{agendaAccess:{...charge,blocked:false}}));
+ await assertFails(updateDoc(doc(studentDb,'usuarios',uid),{'agendaAccess.blocked':false}));
+ await assertFails(updateDoc(doc(studentDb,'usuarios',uid),{agendaAccess:null}));
+ await assertFails(setDoc(doc(studentDb,'usuarios',uid,'treinos','atual'),area(uid)));
+ await assertSucceeds(getDoc(doc(teacherDb,'usuarios',uid,'treinos','atual')));
+ await assertSucceeds(updateDoc(doc(teacherDb,'usuarios',uid),{agendaAccess:{...charge,blocked:false,reason:'',amountCents:null,dueDate:'',receiving:{type:'',key:'',beneficiary:'',whatsapp:''}}}));
+ await assertSucceeds(getDoc(doc(studentDb,'usuarios',uid,'treinos','atual')));
+ await assertSucceeds(updateDoc(doc(teacherDb,'usuarios',uid),{agendaAccess:{...charge,reason:'archived'}}));
+ await assertFails(getDoc(doc(studentDb,'usuarios',uid,'treinos','atual')));
+});
