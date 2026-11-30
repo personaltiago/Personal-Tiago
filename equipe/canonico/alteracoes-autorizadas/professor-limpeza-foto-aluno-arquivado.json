@@ -1,0 +1,19 @@
+{
+ "base": {
+  "referencia": "pacote-1-12-316-smartwatch-no-treino",
+  "impressao": "da85e0eb074bdd4b69acf23c02f97187336ee9e8967e89243551f6566f168943"
+ },
+ "pedido": "Tiago, 29-30/11/2026, dentro da missão de segurança: limpar foto e avaliações de aluno arquivado um mês de calendário depois do archivedAt, com restauração cancelada por reativação; decidiu entregar primeiro só a parte de foto (professor.html) por correção de área, e deixar a parte de avaliações (avaliacoes.html) pendente por não caber em correção de área (código sem bloco com id).",
+ "aprovado_por": "Tiago escolheu a opção \"Só a foto agora\" depois de eu explicar o custo de cada caminho (correção de área vs. pacote completo) nesta conversa, em 30/11/2026.",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-student-archive",
+   "antes": "d1bfed0b8ce15556fcf427f073057337b3c9b5a17b41e446d177dc0b168feb4d",
+   "depois": "da10c01c2d888f335cbf76cfbdb1901e953115f220108a6ab0674e960441bf0a",
+   "motivo": "Acrescenta cleanupArchivedPhotos() ao final do bloco de arquivamento manual do aluno: limpa student.photoDataUrl quando archived===true, archivedAt existe e já passou 1 mês de calendário (addMonthsSafe, já usado em outro lugar do app). Roda sozinho 6s depois de abrir a tela e de novo quando a aba volta a ficar visível, sem rodar com backup restaurando ou aba oculta. Reativar sempre limpa archivedAt, então o aluno sai da lista sozinho. Não mexe em mais nada do aluno (ficha, avaliações, pagamentos, cadastro)."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

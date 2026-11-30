@@ -107,6 +107,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `correcao-restaurar-testar-e-enviar-sons-do-treino` | Testar-Enviar-Sons-Treino-para-assinar | sons/audios | index:ap-workout-audio, professor:ap-workout-audio | presente | presente | presente |
 | `correcao-feedback-somente-no-topo` | Feedback-Somente-No-Topo-Para-Assinar | evolucao/feedback | index:ap-feedback-student | evoluída | evoluída | evoluída |
 | `correcao-feedback-online-compartilhar` | Feedback-Online-Compartilhar-Para-Assinar | evolucao/feedback | index:ap-feedback-sync, index:ap-feedback-student | presente+evoluída | presente+evoluída | presente+evoluída |
+| `correcao-professor-limpeza-foto-aluno-arquivado` | Limpeza-Foto-Aluno-Arquivado-Para-Assinar | professor/alunos | professor:ap-student-archive | aplicável | aplicável | aplicável |
 
 ## 4. Pull Requests
 

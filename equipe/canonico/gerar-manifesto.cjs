@@ -100,6 +100,8 @@ const CORRECOES = [
   ['AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json', '17894274d08ac990c5761235cae408fb56ad5758fc4270daf3bd90a11aee252d'],
   // Segundo complemento do 1.12.295, aplicado depois do anterior (main 20/11, commit b7aa787; não gerado pelo Claude).
   ['AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json', '2bd0403e274c0f071fdcd11512b03162b029a476b25598076267d8fbd494c9a6'],
+  // Correção por área: limpa a foto do aluno arquivado 1 mês de calendário após archivedAt (pedido do Tiago, 30/11/2026). Só a foto; avaliações ficaram pendentes (não cabem em correção por área).
+  ['AgendaPersonal-Limpeza-Foto-Aluno-Arquivado-Para-Assinar.agenda.json', 'd2cac0063edcaa936ec916c2c93852231a640653096225003ac7b56fde4b5526'],
 ];
 // Correções por área que entram NA CADEIA depois de um pacote completo (complementos assinados): [arquivo, pacote-base].
 // A REFERÊNCIA (o que nenhuma atualização nova pode perder) é o último passo assinado da cadeia, completo ou complemento.

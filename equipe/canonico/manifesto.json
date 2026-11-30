@@ -70,6 +70,7 @@
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
+  "AgendaPersonal-Limpeza-Foto-Aluno-Arquivado-Para-Assinar.agenda.json",
   "AgendaPersonal-Pets-Raposinha.agenda.json",
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
@@ -6182,6 +6183,26 @@
     }
    ],
    "situacao_no_canonico": "evoluida"
+  },
+  {
+   "id": "correcao-professor-limpeza-foto-aluno-arquivado",
+   "arquivo": "AgendaPersonal-Limpeza-Foto-Aluno-Arquivado-Para-Assinar.agenda.json",
+   "sha256": "d2cac0063edcaa936ec916c2c93852231a640653096225003ac7b56fde4b5526",
+   "titulo": "Limpeza da foto do aluno arquivado",
+   "area": "professor",
+   "modulo": "alunos",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-archive",
+     "area": "professor",
+     "antes": "d1bfed0b8ce15556fcf427f073057337b3c9b5a17b41e446d177dc0b168feb4d",
+     "depois": "da10c01c2d888f335cbf76cfbdb1901e953115f220108a6ab0674e960441bf0a",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   }
  ]
 }
