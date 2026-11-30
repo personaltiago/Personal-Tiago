@@ -23,3 +23,8 @@ Referência: [Direitos dos titulares — ANPD](https://www.gov.br/anpd/pt-br/ass
 Tiago Lima definiu um mês para conservar fotos e avaliações de alunos inativos. O marco é `archivedAt`, gravado quando o aluno entra em Arquivados, inclusive quando o arquivamento ocorre automaticamente por mensalidade vencida. Usar um mês de calendário, com ajuste para o último dia do mês seguinte quando necessário. A reativação durante esse período permite retomar o histórico disponível e cancela a limpeza programada.
 
 Este registro atualiza a minuta e os requisitos. A limpeza automática ainda precisa ser implementada e validada nos destinos locais, nuvem e backups antes de prometer exclusão automática aos alunos. Registros antigos sem `archivedAt` devem ficar preservados até uma revisão manual. Registros sujeitos a obrigação de guarda devem ser tratados conforme a obrigação aplicável. A decisão não fixa prazo para cadastro ou financeiro.
+
+
+## Serviço de vídeo externo
+
+A revisão estática da cópia Android disponível encontrou o player IFrame oficial do YouTube. Ao abrir o player, o aplicativo se conecta ao serviço do YouTube/Google, que informa tratar dados básicos para renderizar player/vídeo, verificar disponibilidade e restrições e prevenir fraude/abuso. O tratamento pelo provedor e a possível transferência internacional precisam constar na transparência ao usuário e ser avaliados conforme a configuração real. A cópia examinada oculta controles padrão (`controls=0`); isso está registrado como pendência de conformidade, sem remoção do player. A revisão não confirma que a cópia seja a versão canônica atual. Termos e política de privacidade do provedor: https://www.youtube.com/t/terms e https://policies.google.com/privacy.
