@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.316",
-  "sequencia": 422,
-  "arquivo": "AgendaPersonal-1.12.316-Smartwatch-No-Treino-Para-Assinar.agenda.json",
-  "sha256": "88c89220889ee15a769be5843537197c42b10aefe819a1f86e481421c07dc991",
+  "versao": "1.12.322",
+  "sequencia": 428,
+  "arquivo": "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
+  "sha256": "ed9977a6621664cea2bb708d1c4c9d4e80657f1dc71915e915a91e59b92f758f",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: prints de Mais > Smartwatch no Xiaomi (25/11/2026 22:07) com a chave \"Usar smartwatch\", que só existe no 1.12.316, e a mensagem dele de que o ícone do relógio apareceu no treino (22:08). O 1.12.316 inclui o 1.12.315. Antes: 1.12.314 (prints de 24/11/2026 21:39–21:40)."
+  "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
   "id": "pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix",
@@ -731,9 +731,9 @@
     "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs), em resposta a bug urgente reportado pelo Tiago (prints + \"Urgente\", 30/11/2026): a tela \"Alunos para aprovar\" não carregava (\"permissões do Firebase\"). Causa raiz: a consulta Firestore de professor.html só filtrava professorId, sem perfil==\"aluno\"; a regra de list publicada em 28/11 (PR #72) exige os dois filtros na própria consulta. Corrige só essa consulta, no código do app; não mexe em firebase/firestore.rules. Parte da referência 1.12.320/426 (PR #71 já mesclado na main).",
     "aprovado": "sim: Tiago autorizou (\"Sim arrumar logo\", 30/11/2026) depois de perguntado se eu devia mesclar os registros #69/#71 e seguir com a assinatura do 1.12.322",
     "assinado": "sim: execução 46435322036 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok, automático no push à main); pré-lançamento conteudo-46435322036-1 (arquivo assinado SHA-256 76db8ee8f4f3a89a9974bee67ef02c9cd23c7a5b8843f83076011edfef664908; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
-    "publicado": "não",
-    "instalado": "não",
-    "validado": "não"
+    "publicado": "não: o Tiago tentou publicar pelo app (\"Publicar para Android e iPhone\"), o upload terminou (22,1/22,1 MB) mas a confirmação falhou (\"Publicação não confirmada... Não foi possível concluir agora. Tente novamente.\", print 30/11/2026 10:19); causa ainda não encontrada (ver equipe/ESTADO.md)",
+    "instalado": "sim: no aparelho do Tiago, por importação local (não pela publicação, que falhou); confirmação dele (\"deu certo voltou consegui aprovar a Luna agora\", 30/11/2026 ~10:24), validando a própria tela corrigida",
+    "validado": "em parte: só a tela \"Alunos para aprovar\" (a que estava quebrada) foi confirmada funcionando no aparelho real; o resto do 1.12.322 (idêntico ao 1.12.320 fora dessa consulta) segue sem validação própria em aparelho"
    }
   },
   {
