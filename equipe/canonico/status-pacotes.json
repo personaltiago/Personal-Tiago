@@ -310,7 +310,7 @@
   "1.12.322": {
    "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs), em resposta a bug urgente reportado pelo Tiago (prints + \"Urgente\", 30/11/2026): a tela \"Alunos para aprovar\" não carregava (\"permissões do Firebase\"). Causa raiz: a consulta Firestore de professor.html só filtrava professorId, sem perfil==\"aluno\"; a regra de list publicada em 28/11 (PR #72) exige os dois filtros na própria consulta. Corrige só essa consulta, no código do app; não mexe em firebase/firestore.rules. Parte da referência 1.12.320/426 (PR #71 já mesclado na main).",
    "aprovado": "sim: Tiago autorizou (\"Sim arrumar logo\", 30/11/2026) depois de perguntado se eu devia mesclar os registros #69/#71 e seguir com a assinatura do 1.12.322",
-   "assinado": "não",
+   "assinado": "sim: execução 46435322036 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok, automático no push à main); pré-lançamento conteudo-46435322036-1 (arquivo assinado SHA-256 76db8ee8f4f3a89a9974bee67ef02c9cd23c7a5b8843f83076011edfef664908; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"

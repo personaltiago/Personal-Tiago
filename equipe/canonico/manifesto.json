@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: prints de Mais > Smartwatch no Xiaomi (25/11/2026 22:07) com a chave \"Usar smartwatch\", que só existe no 1.12.316, e a mensagem dele de que o ícone do relógio apareceu no treino (22:08). O 1.12.316 inclui o 1.12.315. Antes: 1.12.314 (prints de 24/11/2026 21:39–21:40)."
  },
  "referencia": {
-  "id": "pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor",
+  "id": "pacote-1-12-322-corrige-lista-de-alunos-para-aprovar",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.320-Dobras-3-e-7-Compacta-Para-Revisar.agenda.json",
-  "sha256": "d61bdc4b646f0ca48ecab75c9d81572abb83dabf69eb652851f937f54bea0400",
-  "versao_efetiva": "1.12.320",
-  "sequencia_efetiva": 426,
-  "proxima_versao_livre": "1.12.321",
-  "proxima_sequencia_livre": 427,
-  "impressao": "10741a7d7480d9fd970a3fd04957f1357b3428b0d4246db7206a48643e6436b7"
+  "arquivo": "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
+  "sha256": "ed9977a6621664cea2bb708d1c4c9d4e80657f1dc71915e915a91e59b92f758f",
+  "versao_efetiva": "1.12.322",
+  "sequencia_efetiva": 428,
+  "proxima_versao_livre": "1.12.323",
+  "proxima_sequencia_livre": 429,
+  "impressao": "d017127bf146bcebe6bb60bac7db1c95da19846dc5779255ffab778ed0a6e31f"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -729,7 +729,7 @@
    "status": {
     "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs), em resposta a bug urgente reportado pelo Tiago (prints + \"Urgente\", 30/11/2026): a tela \"Alunos para aprovar\" não carregava (\"permissões do Firebase\"). Causa raiz: a consulta Firestore de professor.html só filtrava professorId, sem perfil==\"aluno\"; a regra de list publicada em 28/11 (PR #72) exige os dois filtros na própria consulta. Corrige só essa consulta, no código do app; não mexe em firebase/firestore.rules. Parte da referência 1.12.320/426 (PR #71 já mesclado na main).",
     "aprovado": "sim: Tiago autorizou (\"Sim arrumar logo\", 30/11/2026) depois de perguntado se eu devia mesclar os registros #69/#71 e seguir com a assinatura do 1.12.322",
-    "assinado": "não",
+    "assinado": "sim: execução 46435322036 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok, automático no push à main); pré-lançamento conteudo-46435322036-1 (arquivo assinado SHA-256 76db8ee8f4f3a89a9974bee67ef02c9cd23c7a5b8843f83076011edfef664908; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -2146,7 +2146,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "ec8accd794cb081a9ef8f1d3f6d5700c4bd30bd6138ffc662f4f4bf553a87e38",
+    "hash": "9ff2231eb6e4b95537a3b04ab4522be2260afae0474a45795b6b76ceb2e65538",
     "area": "geral",
     "vezes": 1
    }
@@ -4169,6 +4169,10 @@
    {
     "hash": "ec8accd794cb081a9ef8f1d3f6d5700c4bd30bd6138ffc662f4f4bf553a87e38",
     "desde": "1.12.317"
+   },
+   {
+    "hash": "9ff2231eb6e4b95537a3b04ab4522be2260afae0474a45795b6b76ceb2e65538",
+    "desde": "1.12.322"
    }
   ],
   "avaliacoes.html|ap-native-store": [
