@@ -26,7 +26,10 @@ function makeChild(payment,color){
   +'window.__AP_STUDENT_CONTEXT='+JSON.stringify({role:'student',storageId:'aluno-simulacao',area})+';'
   +'window.APaccounts={openUpdates(){},logout(){}};window.route=function(){};window.APstudentUI={reset(){}};'
   +'document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(a){e.preventDefault();parent.postMessage({kind:"wa",text:new URL(a.href).searchParams.get("text")||a.href},"*")}},true);'
-  +'<\/script><script>'+access+'<\/script></body></html>';
+  // O script real só renderiza quando recebe "ap-student-ready"/"ap-account-changed" (disparado pelo app de
+  // verdade depois que os dados do aluno chegam); sem isso a tela de bloqueio nunca aparece, mesmo com o
+  // contexto já definido acima — é o que faltava nesta preview antes.
+  +'<\/script><script>'+access+'<\/script><script>window.dispatchEvent(new Event("ap-student-ready"));<\/script></body></html>';
 }
 const children={
  payAzul:makeChild(true,'#138cff'),paySemColor:makeChild(true,'#f52283'),
