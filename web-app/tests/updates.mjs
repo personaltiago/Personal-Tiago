@@ -32,3 +32,36 @@ const preflight=await api(new Request(url+'/api/publish',{method:'OPTIONS',heade
 assert.equal((await api(new Request(url+'/api/manifest',{headers:{Origin:'https://evil.test'}}),env)).headers.get('Access-Control-Allow-Origin'),null);
 const originalNow=Date.now;try{Date.now=()=>originalNow()+60001;assert.equal((await api(post('x'.repeat(24*1024*1024+1)),env)).status,413);}finally{Date.now=originalNow;}
 console.log('PASS: teacher verification, denied student/disabled/invalid tokens, complete bundle, no native snapshots, size limits, atomic monotonic publication, duplicate retry, anonymous manifest/download, SHA-256 and Android CORS. Firebase/R2 simulated.');
+
+ // Unexpected failures must identify the failed stage without exposing exceptions.
+ const originalError=console.error,logs=[];
+ console.error=(message)=>logs.push(message);
+ try{
+  const failingAuth=createHandler(async()=>{throw Error('private-canary')});
+  async function checkFailure(response,stage){
+   assert.equal(response.status,503);const body=await response.json();
+   assert.equal(body.publicationStage,stage);assert.match(body.requestId,/^[a-f0-9-]{36}$/);
+   assert.ok(body.error.includes(body.requestId));assert.ok(!JSON.stringify(body).includes('private-canary'));
+   const log=JSON.parse(logs.at(-1));assert.equal(log.requestId,body.requestId);assert.equal(log.publicationStage,stage);
+   assert.ok(!JSON.stringify(log).includes('private-canary'));
+  }
+  await checkFailure(await failingAuth(post(bundle(102)),env),'authorization');
+  const oldHead=env.BUCKET.map.get('release/current.json'),originalPut=env.BUCKET.put.bind(env.BUCKET);
+  // Isolate the rate-limit window from the preceding regression cases.
+  const realNow=Date.now;Date.now=()=>realNow()+120000;
+  try{
+   env.BUCKET.put=async(key,value,options)=>{if(key.startsWith('bundles/'))throw Error('private-canary');return originalPut(key,value,options)};
+   await checkFailure(await api(post(bundle(102)),env),'store_bundle');
+   assert.equal(env.BUCKET.map.get('release/current.json'),oldHead);
+   env.BUCKET.put=async(key,value,options)=>key.startsWith('bundles/')?null:originalPut(key,value,options);
+   await checkFailure(await api(post(bundle(102)),env),'store_bundle');
+   assert.equal(env.BUCKET.map.get('release/current.json'),oldHead);
+   env.BUCKET.put=async(key,value,options)=>{if(key==='release/current.json')throw Error('private-canary');return originalPut(key,value,options)};
+   await checkFailure(await api(post(bundle(102)),env),'commit_manifest');
+   assert.equal(env.BUCKET.map.get('release/current.json'),oldHead);
+   env.BUCKET.put=originalPut;
+   assert.equal((await api(post(bundle(102)),env)).status,201);
+   assert.equal(JSON.parse(new TextDecoder().decode(env.BUCKET.map.get('release/current.json').bytes)).sequence,102);
+  }finally{Date.now=realNow;env.BUCKET.put=originalPut}
+ }finally{console.error=originalError}
+ console.log('PASS: 503 stage and reference, safe logs, unchanged active release on failure, successful retry.');
