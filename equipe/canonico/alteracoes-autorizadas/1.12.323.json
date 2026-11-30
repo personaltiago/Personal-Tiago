@@ -1,0 +1,37 @@
+{
+ "versao": "1.12.323",
+ "sequencia": 429,
+ "titulo": "Pagamento pendente: tela de bloqueio com Pix na cor do aluno + seção em Alunos",
+ "base": {
+  "referencia": "pacote-1-12-322-corrige-lista-de-alunos-para-aprovar",
+  "impressao": "d017127bf146bcebe6bb60bac7db1c95da19846dc5779255ffab778ed0a6e31f"
+ },
+ "pedido": "Tiago pediu (30/11/2026, chat): quando a mensalidade de um aluno vence, o app dele mostra uma tela de bloqueio com a chave Pix (pra copiar) e um botão de WhatsApp pra avisar o professor; a tela usa a cor que o próprio aluno escolheu no app; o desbloqueio é sempre manual (não quis reativação automática ao registrar pagamento); e pediu uma seção nova \"Pagamento pendente\" em Alunos pra ele ver e desbloquear. Aprovou o visual num ensaio HTML (variações de cor e de cenário) antes desta implementação: \"O resto ficou bom\".",
+ "aprovado_por": "Tiago, no chat, após ver e aprovar o ensaio de visual (preview HTML com seletor de cor e de situação do aluno) gerado nesta sessão; pediu explicitamente para prosseguir (\"Pode fazer\").",
+ "gerador": "tools/gerar-pagamento-pendente-1.12.323.cjs (substituição de texto direta sobre a referência, mesmo padrão de tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-student-model",
+   "antes": "b8e6c4a1c6c019e7c57fce10fb5cb9c0816a57e2e7282aa083eb9a23897b3151",
+   "depois": "c14c81396196b066c11711524c59727b833335b9553f6a1cafcfa4bd129698d7",
+   "motivo": "Em makeArea(), logo após montar area.billing (que já existia, com a chave Pix fixa do professor e o valor/vencimento do aluno), adiciona um campo novo area.paymentBlocked: true só quando o aluno está arquivado por mensalidade (archiveReason 'payment-overdue' ou 'payment-auto') e o financeiro dele está ativo. Não muda nenhum campo existente, não precisa de chave nova nem de configuração nova — reaproveita 100% do financeiro que já existia (PIX_KEY, financeEnabled, dueDate, monthlyValue). A mesma mudança (equivalente, adaptada aos nomes minificados) foi feita em professor.html, que tem sua própria cópia deste mesmo makeArea."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-access",
+   "antes": "42613818b1641b5a644f49b2c8cb73e2f8e64cde7529105aa6a857b9f9920c6c",
+   "depois": "b3b14576097ba717e7af8bd8e03b12e9668da50a96e6961645e4e2cd1afe3331",
+   "motivo": "A tela de bloqueio existente (genérica, 'Fale com seu professor...') passa a ter uma segunda aparência: quando area.paymentBlocked é true, mostra em vez disso o valor e vencimento da mensalidade, a chave Pix com botão de copiar, e um botão de WhatsApp (wa.me) já com uma mensagem pronta avisando o pagamento — tudo na cor que o aluno escolheu no app (lida de prefs().color, a mesma função já usada em outras telas do aluno; aplicada via --accent/--accent-rgb direto no elemento do bloqueio, porque ele fica fora do elemento em que essa cor normalmente é aplicada). Quando não é bloqueio por pagamento, a tela continua exatamente igual à de antes (mesmo texto, mesmos botões). O desbloqueio continua sempre manual: nada neste bloco reativa ninguém sozinho."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "9ff2231eb6e4b95537a3b04ab4522be2260afae0474a45795b6b76ceb2e65538",
+   "depois": "86e8d42d454faddfab2c514c6f0eca5c381dc8ec6dc317cef4e04592c8747015",
+   "motivo": "Três mudanças juntas, todas na tela de Alunos: (1) o mesmo campo area.paymentBlocked é adicionado em makeArea() aqui também (ver motivo acima; as duas cópias ficam equivalentes). (2) Uma nova categoria de visualização da lista de alunos, 'Pagamento pendente' (variável studentsPaymentPendingView, no mesmo padrão das já existentes studentsArchiveView/studentsPendingView), filtrando os alunos arquivados por mensalidade (archiveReason payment-overdue ou payment-auto). Não cria nenhuma linha de aluno nova: reaproveita o mesmo cartão e o mesmo botão 'Reativar aluno' (toggleStudentArchive) que já existiam para Arquivados — só muda o filtro de quem aparece na lista. (3) Um botão novo em Alunos → Gestão, 'Pagamento pendente', com contador, abrindo essa lista. Nenhuma função de arquivamento, cobrança ou reativação existente foi alterada neste bloco; a reativação continua manual, pelo mesmo botão de sempre."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

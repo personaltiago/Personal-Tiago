@@ -314,6 +314,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.323": {
+   "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-pagamento-pendente-1.12.323.cjs, SHA-256 do pacote 6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d), a pedido do Tiago (chat): tela de bloqueio com Pix e WhatsApp, na cor que o aluno escolheu, quando a mensalidade vence e o aluno é arquivado por inadimplência; seção nova \"Pagamento pendente\" em Alunos para ver e desbloquear. Desbloqueio sempre manual (reaproveita o botão Reativar aluno que já existia). Parte da referência 1.12.322/428. Autorização em equipe/canonico/alteracoes-autorizadas/1.12.323.json.",
+   "aprovado": "sim: Tiago aprovou o visual num ensaio HTML (com seletor de cor e de situação do aluno) antes da implementação final (\"O resto ficou bom\", 30/11/2026), autorizou seguir (\"Pode fazer\"), e confirmou o visual do código real já no PR #87 (\"Perfeito isso mesmo\", 30/11/2026, depois de eu corrigir um bug na própria prévia — evento ap-student-ready não disparado — não no código do pacote). Falta decisão dele para mesclar e assinar.",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

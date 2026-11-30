@@ -86,6 +86,11 @@ const CADEIA = [
   // em resposta a bug urgente reportado pelo Tiago: "Alunos para aprovar" parava de carregar ("permissões do Firebase").
   // Corrige só a consulta Firestore de professor.html (adiciona where perfil=="aluno"); nada de Firebase/rules muda.
   ['1.12.322', 'AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json', 'ed9977a6621664cea2bb708d1c4c9d4e80657f1dc71915e915a91e59b92f758f', 'main'],
+  // Gerado pelo Claude (30/11/2026, tools/gerar-pagamento-pendente-1.12.323.cjs) a partir da referência 1.12.322/428,
+  // a pedido do Tiago: a tela de bloqueio do aluno arquivado por mensalidade em atraso passa a mostrar a chave Pix
+  // do professor e um link de WhatsApp para avisar o pagamento, na cor que o aluno escolheu no app; nova seção
+  // "Pagamento pendente" em Alunos (Gestão) para ver e desbloquear. Desbloqueio continua sempre manual.
+  ['1.12.323', 'AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json', '6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
