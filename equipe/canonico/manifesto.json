@@ -66,6 +66,7 @@
   "AgendaPersonal-1.12.316-Smartwatch-No-Treino-Para-Assinar.agenda.json",
   "AgendaPersonal-1.12.317-Cronometro-Livre-Para-Assinar.agenda.json",
   "AgendaPersonal-1.12.320-Dobras-3-e-7-Compacta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -712,6 +713,23 @@
     "proposto": "sim: o Tiago subiu o arquivo pronto no chat (28/11/2026, ~08:00) com equipe/canonico/alteracoes-autorizadas/1.12.320.json, corrigindo o 1.12.319 (limite de 25 MB para upload no site); não foi gerado pelo Claude nesta sessão. O Claude conferiu: index.html, professor.html e cadastro.html idênticos byte a byte ao 1.12.319; em avaliacoes.html, o código é idêntico ao 1.12.319 tirando os blobs de imagem, e as 8 fotos recodificadas de PNG para WebP batem pixel a pixel com o original (mesma dimensão, diferença máxima de pixel = 0, portanto sem perda). Pacote final 23,13 MB. Mesma ressalva do 1.12.319 sobre a falta de registro do 1.12.318",
     "aprovado": "sim: o Tiago escolheu \"Mesclar e assinar já\" (28/11/2026, ~08:14, pergunta no app), ciente de que faltava o teste no Chrome; merge a5cbe9d (PR #70) feito pelo Claude depois do CI verde",
     "assinado": "sim: execução 46143991725 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok); pré-lançamento conteudo-46143991725-1 (arquivo assinado SHA-256 8ed6d70fc0d537e70f973c5ecfdf683429e855025b431281637bfd3b2fb06a0f; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.322",
+   "sequencia": 428,
+   "arquivo": "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
+   "sha256": "ed9977a6621664cea2bb708d1c4c9d4e80657f1dc71915e915a91e59b92f758f",
+   "origem": "main",
+   "titulo": "Corrige lista de alunos para aprovar",
+   "status": {
+    "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs), em resposta a bug urgente reportado pelo Tiago (prints + \"Urgente\", 30/11/2026): a tela \"Alunos para aprovar\" não carregava (\"permissões do Firebase\"). Causa raiz: a consulta Firestore de professor.html só filtrava professorId, sem perfil==\"aluno\"; a regra de list publicada em 28/11 (PR #72) exige os dois filtros na própria consulta. Corrige só essa consulta, no código do app; não mexe em firebase/firestore.rules. Parte da referência 1.12.320/426 (PR #71 já mesclado na main).",
+    "aprovado": "sim: Tiago autorizou (\"Sim arrumar logo\", 30/11/2026) depois de perguntado se eu devia mesclar os registros #69/#71 e seguir com a assinatura do 1.12.322",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -5927,6 +5945,26 @@
    ],
    "depende_de": [
     "pacote-1-12-299-mensalidade-corrigida-e-imc-por-idade"
+   ]
+  },
+  {
+   "id": "pacote-1-12-322-corrige-lista-de-alunos-para-aprovar",
+   "titulo": "Corrige lista de alunos para aprovar",
+   "tipo": "pacote-completo",
+   "versao": "1.12.322",
+   "sequencia": 428,
+   "arquivo": "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "ec8accd794cb081a9ef8f1d3f6d5700c4bd30bd6138ffc662f4f4bf553a87e38",
+     "depois": "9ff2231eb6e4b95537a3b04ab4522be2260afae0474a45795b6b76ceb2e65538"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-317-cronometro-livre-no-treino"
    ]
   }
  ],
