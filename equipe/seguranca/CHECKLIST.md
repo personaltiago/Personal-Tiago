@@ -12,10 +12,10 @@
 - [x] Minutas de privacidade/termos identificadas como tal.
 - [x] API web analisada integralmente; proposta em PR separado.
 
-- [x] Revisão estática da cópia de fonte Android disponível: player oficial, sem downloader identificado; risco `controls=0` registrado e player preservado sem alteração.
+- [x] Revisão estática da cópia Android disponível e dos prints: player oficial, sem downloader identificado; interface exibe título/canal, Shorts, compartilhar/link original e controles próprios. `controls=0` fica como verificação pendente, sem violação confirmada.
 - [x] Ponte Android: revisão estática de navegação local/quadro e WebViews separados do YouTube; teste dinâmico externo ainda pendente.
 - [ ] Reconciliar o ZIP Android exato da `main` com a referência canônica antes de alterar fonte ou pacote.
-- [ ] Corrigir e testar o player com controles padrão visíveis, preservando recursos de reprodução, anúncios, marca, link original e acessibilidade.
+- [ ] Testar na fonte canônica se legendas/configurações do YouTube e a abertura da experiência completa estão acessíveis. Só alterar se houver recurso padrão bloqueado; manter a interface simples e preservar anúncios, marca e link original.
 - [ ] Projetar criptografia local/backups com gestão de chave e migração reversível; o espelho nativo e o localStorage examinados estão em texto legível.
 - [ ] Completar o runner Android em ambiente com Chromium/Playwright compatível e executar testes negativos de ponte/players.
 
