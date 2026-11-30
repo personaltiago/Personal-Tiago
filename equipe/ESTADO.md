@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+**30/11/2026 (Claude): corrige a instabilidade periódica de `tests/verify_availability.cjs` (fonte Android oficial, `AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip`).** Autorizado pelo Tiago ("Ok", depois confirmado em "Sim arrumar logo"), para destravar o CI de outras PRs (inclusive a correção urgente da lista de aprovação).
+- **Causa:** o teste olha a disponibilidade de "hoje até o fim do mês corrente" com o `Date` real do sistema. Quando o CI roda no último dia de um mês que cai numa segunda-feira (dia da aula fixa do fixture), a janela encolhe para "só hoje", que é dia de aula — nenhum outro dia da semana sobra no mês para aparecer como LIVRE, e o teste falha mesmo sem o app ter regredido. Confirmado reproduzindo a falha idêntica contra a referência 1.12.320 pura, sem nenhuma mudança de conteúdo.
+- **Correção:** fixa `Date`/`Date.now()` do sandbox do teste numa data de referência com folga (2 de março de 2027, terça-feira, com quatro segundas-feiras ainda por vir no mês), sem enfraquecer nenhuma asserção.
+- **Integridade:** a mudança do teste exigia também atualizar o hash de `tests/verify_availability.cjs` em `release.json -> sourceHashes` (o PR que só mudou o teste sem atualizar esse hash deixaria `check_release.cjs --assets` ("compilar" no CI) permanentemente quebrado). Novo hash: `cce45f59cf1c799239405a349235a9e789cdb40549eeb529115e0403f3bd6da7`.
+- **Testes:** `testes-oficiais-android.py` contra a referência 1.12.320 pura: 18 de 18 (antes: 17/18, só `verify_availability.cjs` falhando); `check_release.cjs --assets` (depois de `prepare_assets.cjs`) ok. Único arquivo mudado no zip oficial: `tests/verify_availability.cjs` (lógica do teste) e `release.json` (hash correspondente) — nada mais.
+- **Não muda:** nenhum conteúdo do app (`index.html`/`professor.html`/`avaliacoes.html`/`cadastro.html`), nenhuma versão/sequência, nenhuma chave de assinatura.
+
 ## Publicação das regras do Firestore — 28/11/2026
 
 Após a autorização de continuidade do Tiago, foi publicada somente a política `firebase/firestore.rules` do commit `d89993ee81ee11ecf6f62613cef60d3269f5b0f5` (PR #72). Os quatro checks desse commit estavam aprovados antes da aplicação. SHA-256 do arquivo: `0828de9289abbeb3291960747642a371eda0a4ff5903f77b81be35779226bdd9`.
