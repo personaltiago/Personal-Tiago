@@ -67,6 +67,7 @@
   "AgendaPersonal-1.12.317-Cronometro-Livre-Para-Assinar.agenda.json",
   "AgendaPersonal-1.12.320-Dobras-3-e-7-Compacta-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -730,6 +731,23 @@
     "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs), em resposta a bug urgente reportado pelo Tiago (prints + \"Urgente\", 30/11/2026): a tela \"Alunos para aprovar\" não carregava (\"permissões do Firebase\"). Causa raiz: a consulta Firestore de professor.html só filtrava professorId, sem perfil==\"aluno\"; a regra de list publicada em 28/11 (PR #72) exige os dois filtros na própria consulta. Corrige só essa consulta, no código do app; não mexe em firebase/firestore.rules. Parte da referência 1.12.320/426 (PR #71 já mesclado na main).",
     "aprovado": "sim: Tiago autorizou (\"Sim arrumar logo\", 30/11/2026) depois de perguntado se eu devia mesclar os registros #69/#71 e seguir com a assinatura do 1.12.322",
     "assinado": "sim: execução 46435322036 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok, automático no push à main); pré-lançamento conteudo-46435322036-1 (arquivo assinado SHA-256 76db8ee8f4f3a89a9974bee67ef02c9cd23c7a5b8843f83076011edfef664908; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.323",
+   "sequencia": 429,
+   "arquivo": "AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json",
+   "sha256": "6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d",
+   "origem": "main",
+   "titulo": "Pagamento pendente: tela de bloqueio com Pix",
+   "status": {
+    "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-pagamento-pendente-1.12.323.cjs, SHA-256 do pacote 6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d), a pedido do Tiago (chat): tela de bloqueio com Pix e WhatsApp, na cor que o aluno escolheu, quando a mensalidade vence e o aluno é arquivado por inadimplência; seção nova \"Pagamento pendente\" em Alunos para ver e desbloquear. Desbloqueio sempre manual (reaproveita o botão Reativar aluno que já existia). Parte da referência 1.12.322/428. Autorização em equipe/canonico/alteracoes-autorizadas/1.12.323.json.",
+    "aprovado": "sim: Tiago aprovou o visual num ensaio HTML (com seletor de cor e de situação do aluno) antes da implementação final (\"O resto ficou bom\", 30/11/2026), autorizou seguir (\"Pode fazer\"), e confirmou o visual do código real já no PR #87 (\"Perfeito isso mesmo\", 30/11/2026, depois de eu corrigir um bug na própria prévia — evento ap-student-ready não disparado — não no código do pacote). Falta decisão dele para mesclar e assinar.",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -5969,6 +5987,41 @@
    ],
    "depende_de": [
     "pacote-1-12-317-cronometro-livre-no-treino"
+   ]
+  },
+  {
+   "id": "pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix",
+   "titulo": "Pagamento pendente: tela de bloqueio com Pix",
+   "tipo": "pacote-completo",
+   "versao": "1.12.323",
+   "sequencia": 429,
+   "arquivo": "AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-model",
+     "area": "alunos",
+     "antes": "b8e6c4a1c6c019e7c57fce10fb5cb9c0816a57e2e7282aa083eb9a23897b3151",
+     "depois": "c14c81396196b066c11711524c59727b833335b9553f6a1cafcfa4bd129698d7"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-access",
+     "area": "alunos",
+     "antes": "42613818b1641b5a644f49b2c8cb73e2f8e64cde7529105aa6a857b9f9920c6c",
+     "depois": "b3b14576097ba717e7af8bd8e03b12e9668da50a96e6961645e4e2cd1afe3331"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "9ff2231eb6e4b95537a3b04ab4522be2260afae0474a45795b6b76ceb2e65538",
+     "depois": "86e8d42d454faddfab2c514c6f0eca5c381dc8ec6dc317cef4e04592c8747015"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-322-corrige-lista-de-alunos-para-aprovar"
    ]
   }
  ],
