@@ -6,7 +6,9 @@ const request=(path,{who='teacher',method='POST',data={}}={})=>new Request('http
 });
 const fetcher=async(url,options)=>{
  assert.ok(['identitytoolkit.googleapis.com','firestore.googleapis.com'].includes(new URL(url).hostname));
- assert.equal(options.redirect,'error','verified credentials never follow redirects');
+ // Cloudflare Workers rejeita redirect:'error' (TypeError em tempo de execução); 'manual' devolve o 3xx sem segui-lo e o código recusa qualquer resposta não-2xx.
+ assert.equal(options.redirect,'manual','verified credentials never follow redirects');
+ if(globalThis.__redirectUpstream)return new Response(null,{status:302,headers:{Location:'https://evil.example.invalid/'}});
  if(url.includes('accounts:lookup'))return Response.json({users:[{localId:JSON.parse(options.body).idToken.startsWith('teacher')?TEACHER:JSON.parse(options.body).idToken.startsWith('bob')?'bob':'alice'}]});
  return Response.json({fields:{ativo:{booleanValue:true},perfil:{stringValue:'aluno'},professorId:{stringValue:TEACHER}}});
 };
@@ -56,4 +58,7 @@ try{
  assert.equal(response.status,200);assert.deepEqual(await response.json(),{available:false});
  assert.equal(logs.length,1);assert.equal(JSON.parse(logs[0]).event,'hosted_release_install_failed');assert.ok(!logs[0].includes('CANARY'));
 }finally{console.error=originalError;}
+globalThis.__redirectUpstream=true;
+for(const path of ['/api/publish','/api/teacher-agenda'])assert.equal((await h(request(path),env)).status,401,'redirect from identity service is rejected, never followed: '+path);
+globalThis.__redirectUpstream=false;
 console.log('PASS: 15 protected routes, role denials, private URLs, headers, fixed upstream hosts/no redirects, rate limits/concurrency/scopes/expiry/native binding and redacted errors. Synthetic Firebase/R2 only; fallback is isolate-local.');

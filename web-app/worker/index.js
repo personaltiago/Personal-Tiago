@@ -163,7 +163,7 @@ async function accountRateLimit(user){
 async function authenticate(request,fetcher){
  const token=request.headers.get('Authorization')?.match(/^Bearer ([A-Za-z0-9._-]{30,12000})$/)?.[1];
  if(!token)throw new ApiError(401,'Entre na conta do professor para publicar.');
- const result=await fetcher('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+FIREBASE_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:token}),redirect:'error',signal:AbortSignal.timeout(12000)});
+ const result=await fetcher('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+FIREBASE_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:token}),redirect:'manual',signal:AbortSignal.timeout(12000)});
  if(!result.ok)throw new ApiError(401,'Sua sessão expirou. Entre novamente como professor.');
  const user=(await result.json()).users?.[0];
  if(!user||!/^[A-Za-z0-9_-]{1,128}$/.test(user.localId||'')||user.disabled===true)throw new ApiError(403,'Esta conta não tem acesso.');
@@ -189,7 +189,7 @@ function validPhoto(photo){
 }
 async function approvedStudent(user,fetcher){
  if(user.uid===TEACHER)throw new ApiError(403,'Entre com a conta do aluno para enviar seus registros.');
- const result=await fetcher('https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents/usuarios/'+encodeURIComponent(user.uid),{headers:{Authorization:'Bearer '+user.token},redirect:'error',signal:AbortSignal.timeout(12000)});
+ const result=await fetcher('https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents/usuarios/'+encodeURIComponent(user.uid),{headers:{Authorization:'Bearer '+user.token},redirect:'manual',signal:AbortSignal.timeout(12000)});
  if(!result.ok)throw new ApiError(403,'Não foi possível confirmar o vínculo do aluno.');
  const f=(await result.json()).fields;
  if(f?.perfil?.stringValue!=='aluno'||f?.professorId?.stringValue!==TEACHER||f?.ativo?.booleanValue!==true)throw new ApiError(403,'Seu cadastro precisa estar aprovado por este professor.');
@@ -312,7 +312,7 @@ const feedbackUid=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(v);
 const feedbackId=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,160}$/.test(v);
 const feedbackText=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 async function feedbackStudent(user,uid,fetcher){
- const result=await fetcher('https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents/usuarios/'+encodeURIComponent(uid),{headers:{Authorization:'Bearer '+user.token},redirect:'error',signal:AbortSignal.timeout(12000)});
+ const result=await fetcher('https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents/usuarios/'+encodeURIComponent(uid),{headers:{Authorization:'Bearer '+user.token},redirect:'manual',signal:AbortSignal.timeout(12000)});
  const f=result.ok?(await result.json()).fields:null;
  if(!f||f.perfil?.stringValue!=='aluno'||f.professorId?.stringValue!==TEACHER||f.ativo?.booleanValue!==true)throw new ApiError(403,'O aluno precisa ter uma conta ativa vinculada ao professor.');
 }
