@@ -12,6 +12,13 @@
 - [x] Minutas de privacidade/termos identificadas como tal.
 - [x] API web analisada integralmente; proposta em PR separado.
 
+- [x] Revisão estática da cópia de fonte Android disponível: player oficial, sem downloader identificado; risco `controls=0` registrado e player preservado sem alteração.
+- [x] Ponte Android: revisão estática de navegação local/quadro e WebViews separados do YouTube; teste dinâmico externo ainda pendente.
+- [ ] Reconciliar o ZIP Android exato da `main` com a referência canônica antes de alterar fonte ou pacote.
+- [ ] Corrigir e testar o player com controles padrão visíveis, preservando recursos de reprodução, anúncios, marca, link original e acessibilidade.
+- [ ] Projetar criptografia local/backups com gestão de chave e migração reversível; o espelho nativo e o localStorage examinados estão em texto legível.
+- [ ] Completar o runner Android em ambiente com Chromium/Playwright compatível e executar testes negativos de ponte/players.
+
 ## Necessário para encerrar em produção
 
 - [ ] Implementar uma central funcional de Privacidade e Segurança dentro das áreas do professor e do aluno; as páginas atuais são minutas informativas e não executam solicitações.
