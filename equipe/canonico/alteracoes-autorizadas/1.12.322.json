@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.322",
+ "sequencia": 428,
+ "titulo": "Corrige lista de alunos para aprovar",
+ "base": {
+  "referencia": "pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor",
+  "impressao": "10741a7d7480d9fd970a3fd04957f1357b3428b0d4246db7206a48643e6436b7"
+ },
+ "pedido": "Tiago reportou \"Urgente\" (30/11/2026, dois prints): a tela \"Alunos para aprovar\" mostra \"Não foi possível carregar os cadastros.\" / \"O cadastro online ainda não permite esta operação. Confira as permissões do Firebase.\", mesmo havendo 1 cadastro aguardando aprovação (o aviso \"1 aluno aguardando aprovação\" aparece normalmente; só a lista falha).",
+ "aprovado_por": "Investigação desta sessão a pedido do Tiago (prints + \"Urgente\"), dentro da missão de segurança. Causa raiz confirmada por inspeção direta do código (não é suposição): a única leitura em lista (getDocs) de todo o app, em professor.html, só filtra professorId e deixa perfil==\"aluno\" para depois, em JavaScript; a regra do Firestore publicada em 28/11 (PR #72) exige os dois filtros já na própria consulta para autorizar a lista inteira (regras de `list` não são filtro: o Firestore nega a lista toda se não conseguir provar, só pelos filtros da query, que nenhum documento alcançado violaria a regra). A própria suíte de testes do PR #72 (firebase/security/test/firestore.test.cjs, linha 79) já valida como correta a consulta com os dois filtros — só o código real nunca foi atualizado. Não foi possível confirmar com o emulador oficial do Firestore nesta sessão (acesso de rede bloqueado a storage.googleapis.com neste ambiente); a confirmação ficou só na leitura direta do código-fonte e das regras publicadas (relatada ao Tiago com o nível de confiança explícito). Corrige só a consulta no código do app; não mexe em firebase/firestore.rules nem em nenhuma configuração do Firebase. Merge, assinatura e instalação continuam dependendo da autorização do Tiago; depende também do registro dos PRs #69 e #71 (1.12.317 e 1.12.320 já assinados por ele, só não mesclados ainda na main).",
+ "gerador": "tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "ec8accd794cb081a9ef8f1d3f6d5700c4bd30bd6138ffc662f4f4bf553a87e38",
+   "depois": "9ff2231eb6e4b95537a3b04ab4522be2260afae0474a45795b6b76ceb2e65538",
+   "motivo": "Dentro do script sem id `data-agenda-registration`, a consulta que busca cadastros para aprovar (função U()) passa de `where(\"professorId\",\"==\",e)` para `where(\"professorId\",\"==\",e),where(\"perfil\",\"==\",\"aluno\")` — os dois filtros de igualdade que a regra publicada do Firestore já exige para autorizar a lista. Não precisa de índice composto novo (duas igualdades em campos diferentes). Não muda o que acontece depois de carregada a lista (aprovação, vínculo com a agenda), nem nenhuma outra tela ou consulta do app — é a única leitura em lista (getDocs) de todo o Agenda Personal."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

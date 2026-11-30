@@ -82,6 +82,10 @@ const CADEIA = [
   // PNG grandes recodificadas em WebP sem perda, pixel a pixel idêntico (conferido pelo Claude). Sem o 1.12.318 registrado
   // separadamente — ver equipe/ESTADO.md e status-pacotes.json -> pendencias.
   ['1.12.320', 'AgendaPersonal-1.12.320-Dobras-3-e-7-Compacta-Para-Revisar.agenda.json', 'd61bdc4b646f0ca48ecab75c9d81572abb83dabf69eb652851f937f54bea0400', 'main'],
+  // Gerado pelo Claude (30/11/2026, tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs) a partir da referência 1.12.320/426,
+  // em resposta a bug urgente reportado pelo Tiago: "Alunos para aprovar" parava de carregar ("permissões do Firebase").
+  // Corrige só a consulta Firestore de professor.html (adiciona where perfil=="aluno"); nada de Firebase/rules muda.
+  ['1.12.322', 'AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json', 'ed9977a6621664cea2bb708d1c4c9d4e80657f1dc71915e915a91e59b92f758f', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
