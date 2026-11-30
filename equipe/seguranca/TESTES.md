@@ -20,3 +20,10 @@ Após acesso ao console, a transcrição normalizada da política publicada foi 
 `npm audit` nas funções e no projeto de testes: zero alertas na revisão. SDK do cadastro atualizado de 10.12.5 para 13.4.0. Os testes usam override fixado de `@grpc/grpc-js` 1.14.7 para corrigir alertas do cliente Node, validado contra o emulador. Isso não significa que todo aviso de auditoria seria explorável no navegador.
 
 Os testes oficiais de pacote/APK não foram atribuídos a esta alteração: nenhum pacote, HTML embutido, código Android ou versão de conteúdo mudou. Não foi feito teste em Xiaomi, iPhone/Safari ou produção. A verificação de regressão existente continua no CI; a lista de testes web consta no PR e relatório próprios.
+
+
+## Execução adicional no Android Studio ZIP — 30/11/2026
+
+Foi iniciado `python3 tests/run_all.py` na cópia de fonte Android 1.208/conteúdo 1.12.269 (não canônica). Passaram até o ponto de interrupção: preparação de assets, conferência de release, inventário de fontes, cadastro por link, séries/bi-set, drag reorder, agenda, disponibilidade, financeiro, round-trip PDF, link do painel, voltar do shell, proteção de salvamento, cartão de armazenamento, espelho nativo e símbolo do app.
+
+O conjunto **não terminou**: `tests/verify_native_store.cjs` não conseguiu iniciar o Chromium do Playwright, pois o executável headless compatível não está instalado neste ambiente; o Chromium de sistema disponível é um wrapper sem o binário alvo. Os testes posteriores do runner não foram executados. Nenhum dispositivo físico foi usado. Não há teste dinâmico de YouTube, ponte Android, criptografia, APK ou dados de produção nesta execução.
