@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: prints de Mais > Smartwatch no Xiaomi (25/11/2026 22:07) com a chave \"Usar smartwatch\", que só existe no 1.12.316, e a mensagem dele de que o ícone do relógio apareceu no treino (22:08). O 1.12.316 inclui o 1.12.315. Antes: 1.12.314 (prints de 24/11/2026 21:39–21:40)."
  },
  "referencia": {
-  "id": "pacote-1-12-322-corrige-lista-de-alunos-para-aprovar",
+  "id": "pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
-  "sha256": "ed9977a6621664cea2bb708d1c4c9d4e80657f1dc71915e915a91e59b92f758f",
-  "versao_efetiva": "1.12.322",
-  "sequencia_efetiva": 428,
-  "proxima_versao_livre": "1.12.323",
-  "proxima_sequencia_livre": 429,
-  "impressao": "d017127bf146bcebe6bb60bac7db1c95da19846dc5779255ffab778ed0a6e31f"
+  "arquivo": "AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json",
+  "sha256": "6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d",
+  "versao_efetiva": "1.12.323",
+  "sequencia_efetiva": 429,
+  "proxima_versao_livre": "1.12.324",
+  "proxima_sequencia_livre": 430,
+  "impressao": "0d34e035d677b1b7a931076ad53483c2faceb2c32edda0e0167f239af0fb33bd"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -746,8 +746,8 @@
    "titulo": "Pagamento pendente: tela de bloqueio com Pix",
    "status": {
     "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-pagamento-pendente-1.12.323.cjs, SHA-256 do pacote 6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d), a pedido do Tiago (chat): tela de bloqueio com Pix e WhatsApp, na cor que o aluno escolheu, quando a mensalidade vence e o aluno é arquivado por inadimplência; seção nova \"Pagamento pendente\" em Alunos para ver e desbloquear. Desbloqueio sempre manual (reaproveita o botão Reativar aluno que já existia). Parte da referência 1.12.322/428. Autorização em equipe/canonico/alteracoes-autorizadas/1.12.323.json.",
-    "aprovado": "sim: Tiago aprovou o visual num ensaio HTML (com seletor de cor e de situação do aluno) antes da implementação final (\"O resto ficou bom\", 30/11/2026), autorizou seguir (\"Pode fazer\"), e confirmou o visual do código real já no PR #87 (\"Perfeito isso mesmo\", 30/11/2026, depois de eu corrigir um bug na própria prévia — evento ap-student-ready não disparado — não no código do pacote). Falta decisão dele para mesclar e assinar.",
-    "assinado": "não",
+    "aprovado": "sim: Tiago aprovou o visual num ensaio HTML (com seletor de cor e de situação do aluno) antes da implementação final (\"O resto ficou bom\", 30/11/2026), confirmou o visual do código real no PR #87 (\"Perfeito isso mesmo\", 30/11/2026, depois de eu corrigir um bug na própria prévia — evento ap-student-ready não disparado — não no código do pacote), e autorizou mesclar e assinar (\"Sim\", 30/11/2026).",
+    "assinado": "sim: PR #87 mesclado (commit 022d2cec6e566d4837f0326568bc3d8612abf887); execução 46458252057 (\"Conferir regressão antes de assinar\" e assinatura automática ok, disparada pelo push de .agenda.json à main); pré-lançamento conteudo-46458252057-1 (arquivo assinado SHA-256 acffd9da4c1fff1421262a39abd64123546429e44d0e831a8c10e4813bf74917; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -952,7 +952,7 @@
     "vezes": 1
    },
    "ap-student-model": {
-    "hash": "b8e6c4a1c6c019e7c57fce10fb5cb9c0816a57e2e7282aa083eb9a23897b3151",
+    "hash": "c14c81396196b066c11711524c59727b833335b9553f6a1cafcfa4bd129698d7",
     "area": "alunos",
     "vezes": 1
    },
@@ -1207,7 +1207,7 @@
     "vezes": 1
    },
    "ap-student-access": {
-    "hash": "42613818b1641b5a644f49b2c8cb73e2f8e64cde7529105aa6a857b9f9920c6c",
+    "hash": "b3b14576097ba717e7af8bd8e03b12e9668da50a96e6961645e4e2cd1afe3331",
     "area": "alunos",
     "vezes": 1
    },
@@ -2164,7 +2164,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "9ff2231eb6e4b95537a3b04ab4522be2260afae0474a45795b6b76ceb2e65538",
+    "hash": "86e8d42d454faddfab2c514c6f0eca5c381dc8ec6dc317cef4e04592c8747015",
     "area": "geral",
     "vezes": 1
    }
@@ -2623,6 +2623,10 @@
    {
     "hash": "b8e6c4a1c6c019e7c57fce10fb5cb9c0816a57e2e7282aa083eb9a23897b3151",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "c14c81396196b066c11711524c59727b833335b9553f6a1cafcfa4bd129698d7",
+    "desde": "1.12.323"
    }
   ],
   "index.html|ap-student-areas-css": [
@@ -2957,6 +2961,10 @@
    {
     "hash": "42613818b1641b5a644f49b2c8cb73e2f8e64cde7529105aa6a857b9f9920c6c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "b3b14576097ba717e7af8bd8e03b12e9668da50a96e6961645e4e2cd1afe3331",
+    "desde": "1.12.323"
    }
   ],
   "index.html|ap-student-inline-video": [
@@ -4191,6 +4199,10 @@
    {
     "hash": "9ff2231eb6e4b95537a3b04ab4522be2260afae0474a45795b6b76ceb2e65538",
     "desde": "1.12.322"
+   },
+   {
+    "hash": "86e8d42d454faddfab2c514c6f0eca5c381dc8ec6dc317cef4e04592c8747015",
+    "desde": "1.12.323"
    }
   ],
   "avaliacoes.html|ap-native-store": [
