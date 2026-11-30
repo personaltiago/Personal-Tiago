@@ -82,6 +82,10 @@ const CADEIA = [
   // PNG grandes recodificadas em WebP sem perda, pixel a pixel idêntico (conferido pelo Claude). Sem o 1.12.318 registrado
   // separadamente — ver equipe/ESTADO.md e status-pacotes.json -> pendencias.
   ['1.12.320', 'AgendaPersonal-1.12.320-Dobras-3-e-7-Compacta-Para-Revisar.agenda.json', 'd61bdc4b646f0ca48ecab75c9d81572abb83dabf69eb652851f937f54bea0400', 'main'],
+  // Gerado pelo Claude (tools/gerar-limpeza-avaliacoes-1.12.321.cjs), 30/11/2026: limpa as fotos de progresso das
+  // avaliações do aluno arquivado 1 mês de calendário depois do archivedAt (mantém datas/dobras/circunferências).
+  // Complementa a limpeza da foto de perfil (professor.html), já entregue por correção de área (PR #80).
+  ['1.12.321', 'AgendaPersonal-1.12.321-Limpeza-Avaliacoes-Para-Revisar.agenda.json', '69f459ebcb1e568958c9ec549dc776c29697568cd5dacdcccd790c4cfacf6002', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

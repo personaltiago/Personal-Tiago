@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.321",
+ "sequencia": 427,
+ "titulo": "Limpeza das fotos de avaliação do aluno arquivado",
+ "base": {
+  "referencia": "pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor",
+  "impressao": "10741a7d7480d9fd970a3fd04957f1357b3428b0d4246db7206a48643e6436b7"
+ },
+ "pedido": "Tiago, 29-30/11/2026, dentro da missão de segurança: limpar foto e avaliações de aluno arquivado 1 mês de calendário depois do archivedAt, cancelado pela reativação. A parte da foto (professor.html) já saiu por correção de área (PR #80, bloco ap-student-archive). Perguntado se a limpeza de avaliações deveria apagar a avaliação inteira ou só as fotos de cada avaliação, Tiago escolheu \"Só as fotos de cada avaliação\" (30/11/2026): mantém datas, dobras e circunferências, apaga só as fotos de progresso.",
+ "aprovado_por": "Pedido específico do Tiago para a limpeza das avaliações; escolha confirmada em pergunta direta nesta sessão (só fotos, não a avaliação inteira). Pacote completo: o código fica fora de bloco nomeado em avaliacoes.html (#fora-dos-blocos), não cabe em correção por área. index.html, professor.html e cadastro.html continuam idênticos ao 1.12.320. Merge, assinatura e instalação continuam dependendo da autorização dele; depende também do registro dos PRs #69 e #71 (1.12.317 e 1.12.320 já assinados por ele, só não mesclados ainda na main).",
+ "gerador": "tools/gerar-limpeza-avaliacoes-1.12.321.cjs",
+ "alteracoes": [
+  {
+   "pagina": "avaliacoes.html",
+   "id": "#fora-dos-blocos",
+   "antes": "eea61afb86a827b071e0f59168ca092501d75aa3af9c8333f59a77b392a84d09",
+   "depois": "8569a6e514cc816f1f898b9fae4302e946301ea4710df8ce756ffbc6da4a4ba4",
+   "motivo": "Duas funções novas logo depois de writeAssessmentState(): archivedEvaluationCutoffPassed(student) (mesma regra do professor.html: archived===true, archivedAt definido, 1 mês de calendário já passado) e cleanupArchivedEvaluationPhotos() (lê os alunos arquivados via readAgendaState(), chave agendaPersonalTL_v1, compartilhada com professor.html; para cada client do workspace de avaliações vinculado a um deles por agendaStudentId, zera record.photos/record.data.photoSlots/record.data.photos de cada avaliação com foto e grava com writeState). Roda 6s depois de abrir a tela e de novo quando a aba volta a ficar visível; não roda com a aba oculta nem com window.APBackupRestoring===true. Não atualiza a tela em memória (clients/renderList/renderDetail) para não arriscar apagar um formulário de avaliação aberto na hora; a lista se atualiza sozinha na próxima vez que loadWorkspace() rodar. O que se perde: as fotos de progresso (frente/costas/laterais) de avaliações de aluno arquivado há mais de 1 mês; datas, dobras e circunferências continuam."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

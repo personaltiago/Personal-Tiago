@@ -66,6 +66,7 @@
   "AgendaPersonal-1.12.316-Smartwatch-No-Treino-Para-Assinar.agenda.json",
   "AgendaPersonal-1.12.317-Cronometro-Livre-Para-Assinar.agenda.json",
   "AgendaPersonal-1.12.320-Dobras-3-e-7-Compacta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.321-Limpeza-Avaliacoes-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -712,6 +713,23 @@
     "proposto": "sim: o Tiago subiu o arquivo pronto no chat (28/11/2026, ~08:00) com equipe/canonico/alteracoes-autorizadas/1.12.320.json, corrigindo o 1.12.319 (limite de 25 MB para upload no site); não foi gerado pelo Claude nesta sessão. O Claude conferiu: index.html, professor.html e cadastro.html idênticos byte a byte ao 1.12.319; em avaliacoes.html, o código é idêntico ao 1.12.319 tirando os blobs de imagem, e as 8 fotos recodificadas de PNG para WebP batem pixel a pixel com o original (mesma dimensão, diferença máxima de pixel = 0, portanto sem perda). Pacote final 23,13 MB. Mesma ressalva do 1.12.319 sobre a falta de registro do 1.12.318",
     "aprovado": "sim: o Tiago escolheu \"Mesclar e assinar já\" (28/11/2026, ~08:14, pergunta no app), ciente de que faltava o teste no Chrome; merge a5cbe9d (PR #70) feito pelo Claude depois do CI verde",
     "assinado": "sim: execução 46143991725 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok); pré-lançamento conteudo-46143991725-1 (arquivo assinado SHA-256 8ed6d70fc0d537e70f973c5ecfdf683429e855025b431281637bfd3b2fb06a0f; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.321",
+   "sequencia": 427,
+   "arquivo": "AgendaPersonal-1.12.321-Limpeza-Avaliacoes-Para-Revisar.agenda.json",
+   "sha256": "69f459ebcb1e568958c9ec549dc776c29697568cd5dacdcccd790c4cfacf6002",
+   "origem": "main",
+   "titulo": "Limpeza das fotos de avaliação do aluno arquivado",
+   "status": {
+    "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-limpeza-avaliacoes-1.12.321.cjs), pedido do Tiago dentro da missão de segurança (limpar foto e avaliações de aluno arquivado); pergunta respondida nesta sessão: só as fotos de cada avaliação, não a avaliação inteira; parte da referência 1.12.320/426, que depende do registro dos PRs #69 e #71",
+    "aprovado": "não",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -5927,6 +5945,26 @@
    ],
    "depende_de": [
     "pacote-1-12-299-mensalidade-corrigida-e-imc-por-idade"
+   ]
+  },
+  {
+   "id": "pacote-1-12-321-limpeza-das-fotos-de-avaliacao-do-aluno-arquivado",
+   "titulo": "Limpeza das fotos de avaliação do aluno arquivado",
+   "tipo": "pacote-completo",
+   "versao": "1.12.321",
+   "sequencia": 427,
+   "arquivo": "AgendaPersonal-1.12.321-Limpeza-Avaliacoes-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "avaliacoes.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "eea61afb86a827b071e0f59168ca092501d75aa3af9c8333f59a77b392a84d09",
+     "depois": "8569a6e514cc816f1f898b9fae4302e946301ea4710df8ce756ffbc6da4a4ba4"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor"
    ]
   }
  ],
