@@ -57,3 +57,6 @@ try{
  assert.equal(logs.length,1);assert.equal(JSON.parse(logs[0]).event,'hosted_release_install_failed');assert.ok(!logs[0].includes('CANARY'));
 }finally{console.error=originalError;}
 console.log('PASS: 15 protected routes, role denials, private URLs, headers, fixed upstream hosts/no redirects, rate limits/concurrency/scopes/expiry/native binding and redacted errors. Synthetic Firebase/R2 only; fallback is isolate-local.');
+
+// The deployed Worker is emitted by the payment-access build transform.
+await import('./payment-access.mjs');
