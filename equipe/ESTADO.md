@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**30/11/2026 (Claude): 1.12.322 assinado.** Pipeline automático do repositório (push de `.agenda.json` na main dispara `assinar-atualizacoes-agenda.yml`) — disparou sozinho ao mesclar o PR #82, dentro da autorização do Tiago ("Sim arrumar logo"). Execução 46435322036 ("Conferir regressão antes de assinar" e "Assinar e verificar com a chave oficial" ok); pré-lançamento `conteudo-46435322036-1`, arquivo assinado SHA-256 `76db8ee8f4f3a89a9974bee67ef02c9cd23c7a5b8843f83076011edfef664908` (sem a assinatura, idêntico ao proposto, conferido pelo Claude). Referência passa a 1.12.322/428. **Falta:** instalar no aparelho do Tiago (Mais > Atualizações) e ele confirmar que a tela "Alunos para aprovar" voltou a carregar; escrever teste no Chrome dessa tela (ainda não existe em `equipe/testes/navegador/`).
+
 **30/11/2026 (Claude): mesclado o PR #71 (registro: 1.12.320 assinado, referência 1.12.320/426) na main.** O Tiago autorizou ("Sim arrumar logo", em resposta direta à pergunta sobre mesclar #69/#71 e seguir com a assinatura do 1.12.322). PR #69 (registro do 1.12.317) ficou dirty depois do merge do #71 (que já é superset) — não mesclado, não fechado; decidir depois se fecha como redundante. Merge: commit `dbd3473bd2f9b3432c809b082a8ccaa904494520` (CI verde antes do merge).
 
 **30/11/2026 (Claude): 1.12.322 (seq 428) "Corrige lista de alunos para aprovar" proposto, em PR rascunho. Nada assinado, publicado nem instalado. Bug urgente reportado pelo Tiago.**
