@@ -357,8 +357,8 @@
   },
   "1.12.328": {
    "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-aluno-so-dias-1.12.328.cjs a partir de 1.12.327/433; SHA-256 1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c",
-   "aprovado": "não",
-   "assinado": "não",
+   "aprovado": "sim: Tiago aprovou no chat (\"Sim pode\", 01/12/2026 13:34) depois de ver a prévia de Meus treinos.",
+   "assinado": "sim: PR #105 mesclado (commit 243cf818291d4202593de4997eb2dc6ba9286798); execução 46704833420; pré-lançamento conteudo-46704833420-1 (assinado SHA-256 4b449e83aefd4e44989e4fd62532c90bc9268e2d9c9f934ae5c6bdc2ce0d37d4; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
