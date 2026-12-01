@@ -68,6 +68,7 @@
   "AgendaPersonal-1.12.320-Dobras-3-e-7-Compacta-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.324-Treinos-Por-Dia-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -750,6 +751,23 @@
     "assinado": "sim: PR #87 mesclado (commit 022d2cec6e566d4837f0326568bc3d8612abf887); execução 46458252057 (\"Conferir regressão antes de assinar\" e assinatura automática ok, disparada pelo push de .agenda.json à main); pré-lançamento conteudo-46458252057-1 (arquivo assinado SHA-256 acffd9da4c1fff1421262a39abd64123546429e44d0e831a8c10e4813bf74917; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "sim: o Tiago publicou pelo app (\"Publicar para Android e iPhone\") e o servidor confirmou (print 30/11/2026 13:43: \"Versão 1.12.323 confirmada para professor e alunos no Android, iPhone e navegador\"), depois que o Worker corrigido (PR #90, redirect:'manual') foi publicado no Sites",
     "instalado": "sim: no aparelho do Tiago, recebido pela publicação do servidor; print do Tiago (30/11/2026 19:08, Atualizar aplicativo: \"Versão instalada: 1.12.323\")",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.324",
+   "sequencia": 430,
+   "arquivo": "AgendaPersonal-1.12.324-Treinos-Por-Dia-Para-Revisar.agenda.json",
+   "sha256": "5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8",
+   "origem": "main",
+   "titulo": "Treinos por dia da semana",
+   "status": {
+    "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-fichas-por-dia-1.12.324.cjs a partir de 1.12.323/429; SHA-256 5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não"
    }
   }
@@ -6034,6 +6052,49 @@
    "depende_de": [
     "base-1.12.273",
     "pacote-1-12-322-corrige-lista-de-alunos-para-aprovar"
+   ]
+  },
+  {
+   "id": "pacote-1-12-324-treinos-por-dia-da-semana",
+   "titulo": "Treinos por dia da semana",
+   "tipo": "pacote-completo",
+   "versao": "1.12.324",
+   "sequencia": 430,
+   "arquivo": "AgendaPersonal-1.12.324-Treinos-Por-Dia-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-model",
+     "area": "alunos",
+     "antes": "c14c81396196b066c11711524c59727b833335b9553f6a1cafcfa4bd129698d7",
+     "depois": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-ui",
+     "area": "alunos",
+     "antes": "0eab5185ce9075abd797311f8e3a8c7c56aee0a32c104eb7332dda1ccc5d9242",
+     "depois": "18f41e8ec6c546552815805aba4a1d5d8b37f22e933edd803b6b1104fce657b1"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "18f52cd209f0544fd76c827658d44b3b9a2c384795a6d0eb7e7cf29cf96751f7",
+     "depois": "e869f1a22ee3a43b93fedc0167152fdb12e31a8f16c381212657b9860e25629f"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "86e8d42d454faddfab2c514c6f0eca5c381dc8ec6dc317cef4e04592c8747015",
+     "depois": "327c00532510c67526ea558e51101fe156b5175c9460f3676cc0349ff3ac7cae"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-314-treino-por-texto-e-orientacoes",
+    "pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix"
    ]
   }
  ],
