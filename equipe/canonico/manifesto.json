@@ -71,6 +71,7 @@
   "AgendaPersonal-1.12.324-Treinos-Por-Dia-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.325-Treino-Em-Dupla-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.326-Descanso-Aluno-Fora-Do-App-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -802,6 +803,23 @@
     "proposto": "sim: PR em rascunho do Claude (01/12/2026, issue #99), gerado por tools/gerar-descanso-aluno-fora-do-app-1.12.326.cjs a partir de 1.12.325/431; SHA-256 5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32",
     "aprovado": "sim: Tiago autorizou mesclar e assinar no chat (\"S\", 01/12/2026 06:33), depois da análise da issue #99.",
     "assinado": "sim: PR #100 mesclado (commit 130d6b46f91666fc7cbefe0691324bb3aa7683cc); execução 46627894782 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46627894782-1 (arquivo assinado SHA-256 ff28c3f9074ece434957f11f096038bb23d2b7775b203daba0654d73b1ac61a9; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.327",
+   "sequencia": 433,
+   "arquivo": "AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json",
+   "sha256": "c83d6f0ee68eff9e3b289a6e31fdb08ab6d0ceb17c642c3930e7802b0d3d3001",
+   "origem": "main",
+   "titulo": "Treino em dupla com os nomes dos alunos",
+   "status": {
+    "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-dupla-com-nomes-1.12.327.cjs a partir de 1.12.326/432; SHA-256 c83d6f0ee68eff9e3b289a6e31fdb08ab6d0ceb17c642c3930e7802b0d3d3001",
+    "aprovado": "não",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -6272,6 +6290,33 @@
    ],
    "depende_de": [
     "pacote-1-12-324-treinos-por-dia-da-semana"
+   ]
+  },
+  {
+   "id": "pacote-1-12-327-treino-em-dupla-com-os-nomes-dos-alunos",
+   "titulo": "Treino em dupla com os nomes dos alunos",
+   "tipo": "pacote-completo",
+   "versao": "1.12.327",
+   "sequencia": 433,
+   "arquivo": "AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-dupla-css",
+     "area": "geral",
+     "antes": "64d1f3bf618a0e442d843658a6b1b6f48692232ad1b73391de6b1a63ff6eb2c8",
+     "depois": "8833cff814859215c232a4a8527b396910fa7653f5bd4fcbfac03af741e45c53"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-dupla",
+     "area": "geral",
+     "antes": "6bbf333d7ff15b46c1e8c74f60cc8f29bb4b9d250b1efb2ef9d98463d1b5a3c6",
+     "depois": "e308b3417de4345bf8f89d66043548a9e3d55945139e983ff0bbe48deabee0b7"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-325-treino-em-dupla-dois-intervalos"
    ]
   }
  ],
