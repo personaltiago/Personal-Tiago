@@ -103,7 +103,7 @@ const CADEIA = [
   ['1.12.326', 'AgendaPersonal-1.12.326-Descanso-Aluno-Fora-Do-App-Para-Revisar.agenda.json', '5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32', 'main'],
   // Gerado pelo Claude (01/12/2026, tools/gerar-dupla-com-nomes-1.12.327.cjs) a partir da referência 1.12.326/432, a pedido do
   // Tiago: nomes dos dois alunos no treino em dupla, no lugar de Aluno 1 e Aluno 2.
-  ['1.12.327', 'AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json', 'c83d6f0ee68eff9e3b289a6e31fdb08ab6d0ceb17c642c3930e7802b0d3d3001', 'main'],
+  ['1.12.327', 'AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json', '8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

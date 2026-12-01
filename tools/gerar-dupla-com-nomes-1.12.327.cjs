@@ -14,6 +14,7 @@
 //    aluno ("Bia · <exercício>").
 //  - A dupla e os nomes valem só para o treino em andamento: ao iniciar um treino, a dupla começa desligada e sem nomes
 //    (antes, a dupla ligada ficava gravada no aparelho de um treino para o outro).
+//  - A faixa de contagem do segundo aluno ganha a mesma alça de arrastar da faixa do primeiro (posição guardada só na sessão).
 //  - O aviso do Android do PRIMEIRO aluno continua com o nome do aluno da ficha: ele vem do intervalo de sempre
 //    (saveWorkoutRest), que esta versão não toca.
 // Não muda o intervalo de sempre, o app do aluno, cronômetros nem notificações de aula.
@@ -51,10 +52,21 @@ function android(){try{return window.Android||null}catch(_){return null}}
 function nativo(){const a=android();if(!a||typeof a.startStudentRest!=='function')return false;try{return window.APTimerCompatibility?.legacy?.()!==true}catch(_){return false}}
 function cancelarNativo(r){if(!r?.native)return;try{android()?.cancelStudentRest?.(r.endAt)}catch(_){}}
 const faixa=document.createElement('aside');faixa.id='apDuplaRest';faixa.className='ap-dupla-rest';faixa.hidden=true;faixa.setAttribute('aria-label','Intervalo do segundo aluno');
-faixa.innerHTML='<span class="ap-dupla-rest-copy"><small></small><strong></strong></span><span class="ap-dupla-rest-time" role="timer"></span><button type="button" class="ap-dupla-rest-stop" aria-label="Encerrar o intervalo do segundo aluno">×</button>';
+faixa.innerHTML='<button class="ap-rest-grip" type="button" aria-label="Arrastar a contagem do segundo aluno. Use também as setas do teclado."><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M5 5h.01M12 5h.01M5 12h.01M12 12h.01M5 19h.01M12 19h.01" stroke-width="3.5"/></svg></button><span class="ap-dupla-rest-copy"><small></small><strong></strong></span><span class="ap-dupla-rest-time" role="timer"></span><button type="button" class="ap-dupla-rest-stop" aria-label="Encerrar o intervalo do segundo aluno">×</button>';
 document.body.append(faixa);
+// Arrastar a faixa do segundo aluno, como a do primeiro (mesma alça; posição guardada só nesta sessão do app).
+let posicao=null,arrastando=null;
+try{const p=JSON.parse(sessionStorage.getItem('ap_dupla_rest_position_v1')||'null');if(Number.isFinite(p?.x)&&Number.isFinite(p?.y))posicao=p}catch(_){}
+function mover(x,y){const box=faixa.getBoundingClientRect(),w=box.width||286,h=box.height||64;posicao={x:Math.max(8,Math.min(x,Math.max(8,innerWidth-w-8))),y:Math.max(8,Math.min(y,Math.max(8,innerHeight-h-8)))};faixa.style.left=posicao.x+'px';faixa.style.top=posicao.y+'px';faixa.style.bottom='auto'}
+function guardarPosicao(){try{if(posicao)sessionStorage.setItem('ap_dupla_rest_position_v1',JSON.stringify(posicao))}catch(_){}}
+const alca=faixa.querySelector('.ap-rest-grip');
+alca.addEventListener('pointerdown',e=>{if(e.button!==0)return;const box=faixa.getBoundingClientRect();arrastando={id:e.pointerId,x:e.clientX,y:e.clientY,left:box.left,top:box.top};alca.setPointerCapture(e.pointerId);e.preventDefault()});
+alca.addEventListener('pointermove',e=>{if(!arrastando||e.pointerId!==arrastando.id)return;mover(arrastando.left+e.clientX-arrastando.x,arrastando.top+e.clientY-arrastando.y)});
+for(const tipo of ['pointerup','pointercancel','lostpointercapture'])alca.addEventListener(tipo,()=>{arrastando=null;guardarPosicao()});
+alca.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!d)return;e.preventDefault();const box=faixa.getBoundingClientRect();mover(box.left+d[0],box.top+d[1]);guardarPosicao()});
+window.addEventListener('resize',()=>{if(posicao&&!faixa.hidden)mover(posicao.x,posicao.y)});
 const quem=faixa.querySelector('small'),nome=faixa.querySelector('strong'),relogio=faixa.querySelector('.ap-dupla-rest-time');
-faixa.querySelector('button').onclick=()=>{cancelarNativo(rest);rest=null;guardar();atualizar()};
+faixa.querySelector('.ap-dupla-rest-stop').onclick=()=>{cancelarNativo(rest);rest=null;guardar();atualizar()};
 // Janela "Treino em dupla": nomes dos dois alunos, ativar, salvar ou desligar.
 const janela=document.createElement('div');janela.id='apDuplaDialog';janela.className='dialog';janela.setAttribute('role','dialog');janela.setAttribute('aria-modal','true');janela.setAttribute('aria-labelledby','apDuplaTitle');
 janela.innerHTML='<div class="sheet workout-sheet"><div class="sheet-head"><h3 id="apDuplaTitle">Treino em dupla</h3><button class="close" type="button" data-dupla-fechar aria-label="Fechar">×</button></div>'
@@ -93,6 +105,7 @@ function atualizar(){
  if(!rest){faixa.hidden=true;return}
  quem.textContent=String(rest.nome||rotulo(2)).toUpperCase();faixa.setAttribute('aria-label','Intervalo de '+(rest.nome||rotulo(2)));
  const falta=Math.max(0,Math.ceil((rest.endAt-Date.now())/1000));
+ if(faixa.hidden&&posicao){faixa.hidden=false;mover(posicao.x,posicao.y)}
  if(falta>0){faixa.hidden=false;faixa.classList.remove('is-done');nome.textContent=rest.exercise;relogio.textContent=Math.floor(falta/60)+':'+String(falta%60).padStart(2,'0');return}
  if(!rest.notified){rest.notified=true;guardar();if(!rest.native)som()}
  if(!fimEm)fimEm=Date.now();
@@ -137,6 +150,10 @@ function corrigirProfessorHtml(html) {
   assert.ok(ini > 0 && html.indexOf('<script id="ap-treino-dupla">', ini + 1) < 0, 'bloco ap-treino-dupla único');
   const fim = html.indexOf('</script>', ini) + '</script>'.length;
   html = html.slice(0, ini) + JS + html.slice(fim);
+  html = substituirUnico(html, 'gap:8px;padding:6px 6px 6px 40px;border:1px solid',
+    'gap:4px;padding:6px;border:1px solid', 'espaço da alça na faixa do segundo aluno');
+  html = substituirUnico(html, '.ap-dupla-rest-copy{flex:1;min-width:0}',
+    '.ap-dupla-rest .ap-rest-grip{width:28px;min-height:48px;flex:none;margin:0;padding:0;border:0;border-radius:10px;background:0 0;color:inherit;cursor:grab;touch-action:none}.ap-dupla-rest .ap-rest-grip:active{cursor:grabbing}.ap-dupla-rest .ap-rest-grip svg{width:18px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-linecap:round}.ap-dupla-rest-copy{flex:1;min-width:0;padding-left:6px}', 'alça na faixa do segundo aluno');
   html = substituirUnico(html, '#workoutDayContent .ap-dupla-toggle{white-space:normal;min-height:44px}',
     '#workoutDayContent .ap-dupla-toggle{white-space:normal;min-height:44px;overflow-wrap:anywhere;line-height:1.3}', 'estilo do botão Dupla');
   return html;

@@ -813,11 +813,11 @@
    "versao": "1.12.327",
    "sequencia": 433,
    "arquivo": "AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json",
-   "sha256": "c83d6f0ee68eff9e3b289a6e31fdb08ab6d0ceb17c642c3930e7802b0d3d3001",
+   "sha256": "8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65",
    "origem": "main",
    "titulo": "Treino em dupla com os nomes dos alunos",
    "status": {
-    "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-dupla-com-nomes-1.12.327.cjs a partir de 1.12.326/432; SHA-256 c83d6f0ee68eff9e3b289a6e31fdb08ab6d0ceb17c642c3930e7802b0d3d3001",
+    "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-dupla-com-nomes-1.12.327.cjs a partir de 1.12.326/432; SHA-256 8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -6305,14 +6305,14 @@
      "id": "ap-treino-dupla-css",
      "area": "geral",
      "antes": "64d1f3bf618a0e442d843658a6b1b6f48692232ad1b73391de6b1a63ff6eb2c8",
-     "depois": "8833cff814859215c232a4a8527b396910fa7653f5bd4fcbfac03af741e45c53"
+     "depois": "304bd75c9faab0fe6d99a03f8f8b337d40cc26e545c0f2a6cb4c7a9a9c810833"
     },
     {
      "pagina": "professor.html",
      "id": "ap-treino-dupla",
      "area": "geral",
      "antes": "6bbf333d7ff15b46c1e8c74f60cc8f29bb4b9d250b1efb2ef9d98463d1b5a3c6",
-     "depois": "e308b3417de4345bf8f89d66043548a9e3d55945139e983ff0bbe48deabee0b7"
+     "depois": "c9acd71f1f30210498df95ce310c465089a0d112db5d12206b669375d34096df"
     }
    ],
    "depende_de": [

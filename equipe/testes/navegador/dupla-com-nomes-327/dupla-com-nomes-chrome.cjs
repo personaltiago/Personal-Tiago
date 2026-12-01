@@ -108,6 +108,19 @@ const ESTADO = {
   const flutuante = await pg.evaluate(() => { const w = document.getElementById('apRestFloating'); return w && !w.hidden ? w.innerText.replace(/\s+/g, ' ').trim() : ''; });
   conferir('contagem da Ana com o nome dela', /^ANA /.test(flutuante), flutuante);
   await pg.screenshot({path: SHOTS + '/327-dupla-com-nomes.png'});
+  {
+    const antes = await pg.evaluate(() => { const g = document.querySelector('#apDuplaRest .ap-rest-grip').getBoundingClientRect(), f = document.getElementById('apDuplaRest').getBoundingClientRect(); return {gx: g.left + g.width / 2, gy: g.top + g.height / 2, top: f.top, left: f.left}; });
+    conferir('a faixa do segundo aluno tem a alça de arrastar', antes.gx > 0);
+    await pg.mouse.move(antes.gx, antes.gy); await pg.mouse.down(); await pg.mouse.move(antes.gx + 40, antes.gy - 300, {steps: 6}); await pg.mouse.up(); await pg.clock.runFor(200);
+    const depois = await pg.evaluate(() => { const f = document.getElementById('apDuplaRest').getBoundingClientRect(); return {top: f.top, left: f.left, salvo: sessionStorage.getItem('ap_dupla_rest_position_v1')}; });
+    conferir('arrastar a alça move a faixa para onde soltar', Math.abs(depois.top - (antes.top - 300)) < 3 && Math.abs(depois.left - (antes.left + 40)) < 3 && !!depois.salvo, JSON.stringify({antes, depois}));
+    await pg.evaluate(() => { const g = document.querySelector('#apDuplaRest .ap-rest-grip'); g.focus(); g.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown', bubbles: true})); });
+    const teclado = await pg.evaluate(() => document.getElementById('apDuplaRest').getBoundingClientRect().top);
+    conferir('setas do teclado também movem a faixa', Math.abs(teclado - (depois.top + 12)) < 2, teclado + ' vs ' + depois.top);
+    const fora = await pg.evaluate(() => { const f = document.getElementById('apDuplaRest').getBoundingClientRect(); return f.left >= 0 && f.right <= innerWidth && f.top >= 0 && f.bottom <= innerHeight; });
+    conferir('a faixa continua dentro da tela', fora);
+    await pg.screenshot({path: SHOTS + '/327-faixa-arrastada.png'});
+  }
   await tocarDupla(pg); await pg.clock.runFor(300); j = await janela(pg);
   conferir('com a dupla ligada, a janela mostra os nomes, "Salvar nomes" e "Desligar dupla"', j.aberta && j.nome1 === 'Ana' && j.nome2 === 'Bia' && j.salvar === 'Salvar nomes' && j.desligarOculto === false, JSON.stringify(j));
   await preencher(pg, 'Bia', 'Ana'); await pg.clock.runFor(300); v = await ler(pg);
