@@ -1,6 +1,6 @@
 {
  "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
- "canonico": "1.12.323",
+ "canonico": "1.12.327",
  "motivo_canonico": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08).",
  "pacotes": {
   "1.12.273": {
@@ -352,8 +352,8 @@
    "aprovado": "sim: Tiago aprovou no chat (\"Beleza pode colocar\", 01/12/2026 06:57) depois de ver as prévias (janela dos nomes, intervalos nomeados, faixa arrastada).",
    "assinado": "sim: PR #102 mesclado (commit e2017894e340b874b7f1ac44e07beca877603bc7); execução 46631740737 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46631740737-1 (arquivo assinado SHA-256 0b70042af7b39106a9b4e15d5368dbc96151499db76c56932f4785d95f6ffa29; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
+   "instalado": "sim: no aparelho do Tiago; ele confirmou no chat (01/12/2026 07:17: \"Funcionou perfeitamente tanto nome quanto o disparo do tempo depois quando acabou o descanso\").",
+   "validado": "parcial: Tiago validou no aparelho dele a dupla com nomes e o aviso de fim de descanso (07:17). Falta confirmar o descanso do aluno fora do app (1.12.326) no celular de um aluno Android."
   }
  },
  "pendencias": [
