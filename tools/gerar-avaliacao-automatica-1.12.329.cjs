@@ -4,7 +4,7 @@
 //
 // Pedido (Tiago, chat, 01/12/2026 16:25 e 16:27): na tela "Avaliações corporais" do aluno, as abas pedem para importar PDF, mas o
 // professor já tem a avaliação física completa no app dele; deveria ir automático. Escolheu a etapa 1 (medidas, peso e composição;
-// fotos ficam para depois) e autorizou levar esses dados ao Firebase ("Sim a 1").
+// fotos não vão: 17:27, ele manda pelo WhatsApp) e autorizou levar esses dados ao Firebase ("Sim a 1").
 //
 // Como funciona (index.html, um bloco novo: ap-avaliacao-automatica, logo depois de ap-student-accounts):
 //  - Professor: o bloco lê as avaliações salvas no aparelho (as mesmas que o perfil do aluno mostra, pelo painel do professor) e
@@ -26,7 +26,7 @@ const SEQUENCE = 435;
 const TITLE = 'Avaliação física aparece sozinha para o aluno';
 const SUMMARY = 'As medidas, o peso e a composição das avaliações que o professor salva aparecem sozinhos para o aluno, sem importar PDF.';
 const NOTES = 'A avaliação física que o professor salva no app agora aparece sozinha para o aluno em Evolução → Avaliações corporais: Resumo, Medidas, Peso e % Composição, com o comparativo entre as avaliações. O aluno não precisa mais importar PDF (continua podendo, se quiser).\n\n'
-  + 'Vai para o aluno só o resumo em números de cada avaliação: data, peso, gordura e massa magra estimadas e os perímetros. Fotos, anamnese e observações continuam só com o professor. As fotos ficam para uma próxima etapa.\n\n'
+  + 'Vai para o aluno só o resumo em números de cada avaliação: data, peso, gordura e massa magra estimadas e os perímetros. Fotos, anamnese e observações continuam só com o professor; a aba Fotos some para quem recebe as avaliações assim.\n\n'
   + 'O professor precisa estar com o app aberto e conectado depois de salvar a avaliação, como já acontece com o treino. Não muda o envio do treino, o descanso, o login nem o financeiro. Inclui tudo do 1.12.328 e deve ser instalado no lugar dele.';
 assert.ok(SUMMARY.length <= 200); assert.ok(NOTES.length <= 4000);
 
@@ -157,10 +157,10 @@ function ready(){
   const basePhotos=window.assPhotoPanel;
   if(typeof basePhotos==='function')window.assPhotoPanel=function(...args){
     if(!received().length)return basePhotos(...args);
-    // Fotos ainda não vêm do professor: sem foto nenhuma, nada de quadros vazios no Resumo; na aba Fotos, só o aviso.
+    // Fotos não vêm do professor (decisão do Tiago: ele manda pelo WhatsApp): sem foto nenhuma, nada de quadros vazios.
     let any=false;try{any=window.assReadData().some(r=>r.photos&&Object.values(r.photos).some(Boolean))}catch(e){}
     if(any)return basePhotos(...args);
-    return assTab==='fotos'?'<section class="ass-section"><p class="ass-subtab-note ap-ass-photo-note">As fotos da avaliação ainda não vão para o app do aluno: por enquanto ficam com o professor.</p></section>':'';
+    return '';
   };
   const baseMeasures=window.assMeasuresPanel;
   window.assMeasuresPanel=function(records,old,now){
@@ -172,10 +172,14 @@ function ready(){
     return '<section class="ass-section"><div class="ass-section-title"><h2>Evolução das medidas</h2><select class="ass-select" aria-label="Escolher medida" onchange="assChangeMetric(this.value)">'+shown.map(k=>'<option value="'+k+'"'+(assMetric===k?' selected':'')+'>'+htmlSafe(title(k))+'</option>').join('')+'</select></div>'+assChart(assMetric,records)+'</section>';
   };
   const baseRender=window.renderAssessments;
+  const noPhotos=()=>{try{return !window.assReadData().some(r=>r.photos&&Object.values(r.photos).some(Boolean))}catch(e){return true}};
   window.renderAssessments=function(...args){
-    const result=baseRender(...args),screen=document.getElementById('assessmentsScreen'),auto=received().length>0;
+    const auto=received().length>0,hidePhotos=auto&&noPhotos();
+    if(hidePhotos&&assTab==='fotos')assTab='resumo';
+    const result=baseRender(...args),screen=document.getElementById('assessmentsScreen');
     if(screen){
       screen.classList.toggle('ap-ass-auto-on',auto);
+      const tab=screen.querySelector('[data-asstab="fotos"]');if(tab)tab.hidden=hidePhotos;
       for(const note of screen.querySelectorAll('#assBody .ass-subtab-note'))if(auto&&/PDF/.test(note.textContent))note.textContent='*Massa magra estimada pelas dobras cutâneas: é tudo o que não é gordura, não só o músculo.';
       const empty=screen.querySelector('#assBody .ass-placeholder');
       if(empty){const h=empty.querySelector('h2'),p=empty.querySelector('p');if(h)h.textContent='Nenhuma avaliação ainda';if(p)p.textContent='Quando o professor salvar sua avaliação física, ela aparece aqui sozinha.'}
@@ -195,7 +199,7 @@ function ready(){
   window.addEventListener('ap-student-ready',again);
   window.addEventListener('ap-account-changed',again);
   const style=document.createElement('style');
-  style.textContent='#assessmentsScreen.ap-ass-auto-on .ass-new,#assessmentsScreen.ap-ass-auto-on .ass-date-card.add{display:none!important}.ap-ass-auto .pdf-icon{color:var(--ass-accent)}.ap-ass-photo-note{margin:10px 3px}';
+  style.textContent='#assessmentsScreen [data-asstab][hidden]{display:none!important}#assessmentsScreen.ap-ass-auto-on .ass-new,#assessmentsScreen.ap-ass-auto-on .ass-date-card.add{display:none!important}.ap-ass-auto .pdf-icon{color:var(--ass-accent)}.ap-ass-photo-note{margin:10px 3px}';
   document.head.appendChild(style);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();

@@ -364,7 +364,7 @@
    "validado": "não"
   },
   "1.12.329": {
-   "proposto": "sim: PR em rascunho do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 e9bf5aca70bc64065107bea6b833f612840d851d112c0d310e69b63f3e55bddd",
+   "proposto": "sim: PR em rascunho do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
    "aprovado": "não",
    "assinado": "não",
    "publicado": "não",

@@ -6,7 +6,7 @@
   "referencia": "pacote-1-12-328-meus-treinos-do-aluno-so-por-dia-da-semana",
   "impressao": "4f8474432848ced25e1d3b2ff32385303ef860ab5265ddcce27c9d14b84fa9c1"
  },
- "pedido": "Tiago (01/12/2026 16:25, chat, com prints da tela Avaliações corporais do aluno pedindo PDF): \"no meu do professor eu tenho todo o relatório dela da avaliação física e até as fotos então já deveria ir automático para ela\". Escolheu a etapa 1 (medidas, peso e composição; fotos depois) e autorizou levar esses dados ao Firebase: \"Sim a 1\" (16:27).",
+ "pedido": "Tiago (01/12/2026 16:25, chat, com prints da tela Avaliações corporais do aluno pedindo PDF): \"no meu do professor eu tenho todo o relatório dela da avaliação física e até as fotos então já deveria ir automático para ela\". Escolheu a etapa 1 (medidas, peso e composição; fotos depois) e autorizou levar esses dados ao Firebase: \"Sim a 1\" (16:27). Depois (17:27): fotos não vão para o app (\"o aluno eu posso enviar pelo whatsapp\"); só as medidas.",
  "aprovado_por": "Pedido e autorização explícitos do Tiago no chat para a etapa 1, incluindo os dados de avaliação no Firebase. Mesclagem, assinatura e publicação: pendentes de aprovação.",
  "gerador": "tools/gerar-avaliacao-automatica-1.12.329.cjs (inserção direta sobre a referência 1.12.328)",
  "firebase": "Não muda regras nem cria caminho: o resumo vai dentro do payload da área do aluno que o app já grava em usuarios/{aluno}/treinos/atual (regra atual: só o professor grava e só o próprio aluno ativo lê; payload até 650 KB). Dados novos que passam a ir: por avaliação, data, peso, gordura e massa magra estimadas e os 12 perímetros. Não vão fotos, anamnese, observações, objetivos, dobras nem PDF.",
@@ -22,8 +22,8 @@
    "pagina": "index.html",
    "id": "ap-avaliacao-automatica",
    "antes": null,
-   "depois": "f3fca872e335d06a106f0c884be7007f1873c7a24152f50487ad070d36dc23aa",
-   "motivo": "Bloco novo. Professor: lê as avaliações do aparelho pelo painel do professor (readEvaluationWorkspace/linkedEvaluationClient, os mesmos do perfil do aluno), monta o resumo em números e o junta à área enviada por APaccounts.stage (envolve stage; o resto de APaccounts fica igual); relê a cada 30 s com o app visível e ao voltar ao app. Aluno: Resumo, Medidas, Peso e % Composição usam o resumo recebido (validado: datas e números), sem PDF; somem o pedido de PDF e os quadros de foto vazios; a importação de PDF continua quando não há avaliação do professor."
+   "depois": "81899ecd15f68a384d7b594bb7dc58949760ef76548f4f480e9d887c65ec69d0",
+   "motivo": "Bloco novo. Professor: lê as avaliações do aparelho pelo painel do professor (readEvaluationWorkspace/linkedEvaluationClient, os mesmos do perfil do aluno), monta o resumo em números e o junta à área enviada por APaccounts.stage (envolve stage; o resto de APaccounts fica igual); relê a cada 30 s com o app visível e ao voltar ao app. Aluno: Resumo, Medidas, Peso e % Composição usam o resumo recebido (validado: datas e números), sem PDF; somem o pedido de PDF, os quadros de foto vazios e a aba Fotos (fotos vão pelo WhatsApp, decisão do Tiago); a importação de PDF continua quando não há avaliação do professor."
   }
  ],
  "remocoes": [],

@@ -93,8 +93,10 @@ const gordura = (soma, idade) => 495 / (1.097 - .00046971 * soma + .00000056 * s
   await pg.evaluate(() => assTabChange('composicao')); v = await ler(pg);
   conferir('aluno: % Composição com gordura e massa magra, sem texto de PDF', /Gordura corporal/.test(v.texto) && /Massa magra/.test(v.texto) && !/PDF/.test(v.texto), v.texto.slice(0, 400));
   await pg.screenshot({path: SHOTS + '/329-composicao.png', fullPage: true});
+  const abaFotos = await pg.evaluate(() => { const b = document.querySelector('[data-asstab="fotos"]'); return getComputedStyle(b).display; });
+  conferir('aluno: aba Fotos some (fotos vão pelo WhatsApp)', abaFotos === 'none');
   await pg.evaluate(() => assTabChange('fotos')); v = await ler(pg);
-  conferir('aluno: Fotos avisa que as fotos ainda ficam com o professor', /fotos da avaliação ainda não vão/.test(v.texto));
+  conferir('aluno: se cair na aba Fotos, volta ao Resumo', await pg.evaluate(() => assTab) === 'resumo' && /Comparativo geral/.test(v.texto));
   // Nova avaliação chega com a tela aberta: atualiza sozinha.
   await pg.evaluate(ar => { assTabChange('resumo'); window.__AP_STUDENT_CONTEXT.area = {...ar, assessments: [...ar.assessments, {date: '2026-12-01', weight: 65, fat: null, lean: null, circumference: {waist: 72}}]}; APstudentUI.repaint(); }, area);
   v = await ler(pg);
@@ -102,6 +104,7 @@ const gordura = (soma, idade) => 495 / (1.097 - .00046971 * soma + .00000056 * s
   // Dado adulterado não entra.
   await pg.evaluate(ar => { window.__AP_STUDENT_CONTEXT.area = {...ar, assessments: [{date: '2026-12-01', weight: '<img src=x onerror=alert(1)>', fat: null, lean: null, circumference: {}}]}; APstudentUI.repaint(); }, area);
   v = await ler(pg);
+  conferir('aluno: sem avaliação do professor, a aba Fotos volta', await pg.evaluate(() => getComputedStyle(document.querySelector('[data-asstab="fotos"]')).display) !== 'none');
   conferir('aluno: dado inválido é ignorado (volta ao vazio)', v.datas.length === 0 && /Nenhuma avaliação ainda/.test(v.texto) && /aparece aqui sozinha/.test(v.texto), v.texto.slice(0, 300));
   await pg.screenshot({path: SHOTS + '/329-vazio.png', fullPage: true});
   await c.close();
