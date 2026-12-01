@@ -73,6 +73,7 @@
   "AgendaPersonal-1.12.326-Descanso-Aluno-Fora-Do-App-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.328-Aluno-So-Dias-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -838,6 +839,23 @@
     "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-aluno-so-dias-1.12.328.cjs a partir de 1.12.327/433; SHA-256 1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c",
     "aprovado": "sim: Tiago aprovou no chat (\"Sim pode\", 01/12/2026 13:34) depois de ver a prévia de Meus treinos.",
     "assinado": "sim: PR #105 mesclado (commit 243cf818291d4202593de4997eb2dc6ba9286798); execução 46704833420; pré-lançamento conteudo-46704833420-1 (assinado SHA-256 4b449e83aefd4e44989e4fd62532c90bc9268e2d9c9f934ae5c6bdc2ce0d37d4; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.329",
+   "sequencia": 435,
+   "arquivo": "AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json",
+   "sha256": "e9bf5aca70bc64065107bea6b833f612840d851d112c0d310e69b63f3e55bddd",
+   "origem": "main",
+   "titulo": "Avaliação física aparece sozinha para o aluno",
+   "status": {
+    "proposto": "sim: PR em rascunho do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 e9bf5aca70bc64065107bea6b833f612840d851d112c0d310e69b63f3e55bddd",
+    "aprovado": "não",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -6367,6 +6385,33 @@
    ],
    "depende_de": [
     "pacote-1-12-324-treinos-por-dia-da-semana"
+   ]
+  },
+  {
+   "id": "pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno",
+   "titulo": "Avaliação física aparece sozinha para o aluno",
+   "tipo": "pacote-completo",
+   "versao": "1.12.329",
+   "sequencia": 435,
+   "arquivo": "AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-avaliacao-automatica",
+     "area": "geral",
+     "antes": null,
+     "depois": "f3fca872e335d06a106f0c884be7007f1873c7a24152f50487ad070d36dc23aa"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "7e9d0b62a538f4c370e5248a2c6ede597b039e2e71f582bcab2e88d1df4f0b13",
+     "depois": "0292b58e29897347f13c71a0909302c16d32db74503b6af316a6962abaf35d84"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-326-descanso-do-aluno-avisa-fora-do-app"
    ]
   }
  ],

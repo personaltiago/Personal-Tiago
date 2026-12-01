@@ -107,6 +107,9 @@ const CADEIA = [
   // Gerado pelo Claude (01/12/2026, tools/gerar-aluno-so-dias-1.12.328.cjs) a partir da referência 1.12.327/433, a pedido do
   // Tiago: Meus treinos do aluno só por dia da semana (sem Treinos A–E nem "Treino A/B/C").
   ['1.12.328', 'AgendaPersonal-1.12.328-Aluno-So-Dias-Para-Revisar.agenda.json', '1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c', 'main'],
+  // Gerado pelo Claude (01/12/2026, tools/gerar-avaliacao-automatica-1.12.329.cjs) a partir da referência 1.12.328/434, a pedido do
+  // Tiago: avaliação física do professor aparece sozinha para o aluno (medidas, peso e composição; sem fotos).
+  ['1.12.329', 'AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json', 'e9bf5aca70bc64065107bea6b833f612840d851d112c0d310e69b63f3e55bddd', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
