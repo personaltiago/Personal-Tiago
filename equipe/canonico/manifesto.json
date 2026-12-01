@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-325-treino-em-dupla-dois-intervalos",
+  "id": "pacote-1-12-326-descanso-do-aluno-avisa-fora-do-app",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.325-Treino-Em-Dupla-Para-Revisar.agenda.json",
-  "sha256": "e85b0a70898e7b5dc9ea181dfd0a60329278bd02c6d08f8af11548903d9143d3",
-  "versao_efetiva": "1.12.325",
-  "sequencia_efetiva": 431,
-  "proxima_versao_livre": "1.12.326",
-  "proxima_sequencia_livre": 432,
-  "impressao": "01c14b1f6ff72960eb25bc09f29e3d436f7156c56d6dae28ec26e7d20d3baa33"
+  "arquivo": "AgendaPersonal-1.12.326-Descanso-Aluno-Fora-Do-App-Para-Revisar.agenda.json",
+  "sha256": "5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32",
+  "versao_efetiva": "1.12.326",
+  "sequencia_efetiva": 432,
+  "proxima_versao_livre": "1.12.327",
+  "proxima_sequencia_livre": 433,
+  "impressao": "ff13c7b6b8964f24f7700e0487f85a85500d0a937f3f365fc85ee4238f6758f1"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -800,8 +800,8 @@
    "titulo": "Descanso do aluno avisa fora do app",
    "status": {
     "proposto": "sim: PR em rascunho do Claude (01/12/2026, issue #99), gerado por tools/gerar-descanso-aluno-fora-do-app-1.12.326.cjs a partir de 1.12.325/431; SHA-256 5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: Tiago autorizou mesclar e assinar no chat (\"S\", 01/12/2026 06:33), depois da análise da issue #99.",
+    "assinado": "sim: PR #100 mesclado (commit 130d6b46f91666fc7cbefe0691324bb3aa7683cc); execução 46627894782 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46627894782-1 (arquivo assinado SHA-256 ff28c3f9074ece434957f11f096038bb23d2b7775b203daba0654d73b1ac61a9; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1195,6 +1195,11 @@
     "area": "alunos",
     "vezes": 1
    },
+   "ap-student-rest-native": {
+    "hash": "46ca36eaf3d71bda5ba4c6c5bcff7edcabd6891203543cbcd83f0a4b2e6cee32",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-student-finish-control": {
     "hash": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
     "area": "alunos",
@@ -1441,7 +1446,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "e869f1a22ee3a43b93fedc0167152fdb12e31a8f16c381212657b9860e25629f",
+    "hash": "7e9d0b62a538f4c370e5248a2c6ede597b039e2e71f582bcab2e88d1df4f0b13",
     "area": "geral",
     "vezes": 1
    }
@@ -3279,6 +3284,10 @@
    {
     "hash": "e869f1a22ee3a43b93fedc0167152fdb12e31a8f16c381212657b9860e25629f",
     "desde": "1.12.324"
+   },
+   {
+    "hash": "7e9d0b62a538f4c370e5248a2c6ede597b039e2e71f582bcab2e88d1df4f0b13",
+    "desde": "1.12.326"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4787,6 +4796,12 @@
    {
     "hash": "6bbf333d7ff15b46c1e8c74f60cc8f29bb4b9d250b1efb2ef9d98463d1b5a3c6",
     "desde": "1.12.325"
+   }
+  ],
+  "index.html|ap-student-rest-native": [
+   {
+    "hash": "46ca36eaf3d71bda5ba4c6c5bcff7edcabd6891203543cbcd83f0a4b2e6cee32",
+    "desde": "1.12.326"
    }
   ]
  },

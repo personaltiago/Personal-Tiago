@@ -341,8 +341,8 @@
   },
   "1.12.326": {
    "proposto": "sim: PR em rascunho do Claude (01/12/2026, issue #99), gerado por tools/gerar-descanso-aluno-fora-do-app-1.12.326.cjs a partir de 1.12.325/431; SHA-256 5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32",
-   "aprovado": "não",
-   "assinado": "não",
+   "aprovado": "sim: Tiago autorizou mesclar e assinar no chat (\"S\", 01/12/2026 06:33), depois da análise da issue #99.",
+   "assinado": "sim: PR #100 mesclado (commit 130d6b46f91666fc7cbefe0691324bb3aa7683cc); execução 46627894782 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46627894782-1 (arquivo assinado SHA-256 ff28c3f9074ece434957f11f096038bb23d2b7775b203daba0654d73b1ac61a9; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
