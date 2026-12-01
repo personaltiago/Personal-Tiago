@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-328-meus-treinos-do-aluno-so-por-dia-da-semana",
+  "id": "pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.328-Aluno-So-Dias-Para-Revisar.agenda.json",
-  "sha256": "1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c",
-  "versao_efetiva": "1.12.328",
-  "sequencia_efetiva": 434,
-  "proxima_versao_livre": "1.12.329",
-  "proxima_sequencia_livre": 435,
-  "impressao": "4f8474432848ced25e1d3b2ff32385303ef860ab5265ddcce27c9d14b84fa9c1"
+  "arquivo": "AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json",
+  "sha256": "55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
+  "versao_efetiva": "1.12.329",
+  "sequencia_efetiva": 435,
+  "proxima_versao_livre": "1.12.330",
+  "proxima_sequencia_livre": 436,
+  "impressao": "0d2fe7d4dd1bf2a154c9c65754ab6aaad0327db1a5333b7c8ffd0771c765a224"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -853,9 +853,9 @@
    "origem": "main",
    "titulo": "Avaliação física aparece sozinha para o aluno",
    "status": {
-    "proposto": "sim: PR em rascunho do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
-    "aprovado": "não",
-    "assinado": "não",
+    "proposto": "sim: PR #107 do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
+    "aprovado": "sim: Tiago aprovou no chat (\"Se você falou que tá certo tá certo ... agora me devolvo para instalar\", 01/12/2026 17:34), depois de decidir que as fotos não vão para o app (17:27).",
+    "assinado": "sim: PR #107 mesclado (commit c1898a51793e4c26e3086921e8f1022fc79999cc); execução 46750394009 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46750394009-1 (arquivo assinado SHA-256 94de075617f21bb7ded4d587fb97762304ce4d04e23ebc41dea5555780304cfa; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1274,6 +1274,11 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-avaliacao-automatica": {
+    "hash": "81899ecd15f68a384d7b594bb7dc58949760ef76548f4f480e9d887c65ec69d0",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-login-controls": {
     "hash": "8ce744b66526a5dd9701d5ef5bcd2336df4348ef34d722f0d4db74b1658acf73",
     "area": "geral",
@@ -1500,7 +1505,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "7e9d0b62a538f4c370e5248a2c6ede597b039e2e71f582bcab2e88d1df4f0b13",
+    "hash": "0292b58e29897347f13c71a0909302c16d32db74503b6af316a6962abaf35d84",
     "area": "geral",
     "vezes": 1
    }
@@ -3346,6 +3351,10 @@
    {
     "hash": "7e9d0b62a538f4c370e5248a2c6ede597b039e2e71f582bcab2e88d1df4f0b13",
     "desde": "1.12.326"
+   },
+   {
+    "hash": "0292b58e29897347f13c71a0909302c16d32db74503b6af316a6962abaf35d84",
+    "desde": "1.12.329"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4868,6 +4877,12 @@
    {
     "hash": "46ca36eaf3d71bda5ba4c6c5bcff7edcabd6891203543cbcd83f0a4b2e6cee32",
     "desde": "1.12.326"
+   }
+  ],
+  "index.html|ap-avaliacao-automatica": [
+   {
+    "hash": "81899ecd15f68a384d7b594bb7dc58949760ef76548f4f480e9d887c65ec69d0",
+    "desde": "1.12.329"
    }
   ]
  },

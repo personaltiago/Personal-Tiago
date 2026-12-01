@@ -364,9 +364,9 @@
    "validado": "não"
   },
   "1.12.329": {
-   "proposto": "sim: PR em rascunho do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
-   "aprovado": "não",
-   "assinado": "não",
+   "proposto": "sim: PR #107 do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
+   "aprovado": "sim: Tiago aprovou no chat (\"Se você falou que tá certo tá certo ... agora me devolvo para instalar\", 01/12/2026 17:34), depois de decidir que as fotos não vão para o app (17:27).",
+   "assinado": "sim: PR #107 mesclado (commit c1898a51793e4c26e3086921e8f1022fc79999cc); execução 46750394009 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46750394009-1 (arquivo assinado SHA-256 94de075617f21bb7ded4d587fb97762304ce4d04e23ebc41dea5555780304cfa; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
