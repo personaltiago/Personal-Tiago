@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-326-descanso-do-aluno-avisa-fora-do-app",
+  "id": "pacote-1-12-327-treino-em-dupla-com-os-nomes-dos-alunos",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.326-Descanso-Aluno-Fora-Do-App-Para-Revisar.agenda.json",
-  "sha256": "5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32",
-  "versao_efetiva": "1.12.326",
-  "sequencia_efetiva": 432,
-  "proxima_versao_livre": "1.12.327",
-  "proxima_sequencia_livre": 433,
-  "impressao": "ff13c7b6b8964f24f7700e0487f85a85500d0a937f3f365fc85ee4238f6758f1"
+  "arquivo": "AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json",
+  "sha256": "8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65",
+  "versao_efetiva": "1.12.327",
+  "sequencia_efetiva": 433,
+  "proxima_versao_livre": "1.12.328",
+  "proxima_sequencia_livre": 434,
+  "impressao": "27e54becdc484cdf0773d555a07821bade0f6edafda6b2e895223d26d4b11084"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -818,8 +818,8 @@
    "titulo": "Treino em dupla com os nomes dos alunos",
    "status": {
     "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-dupla-com-nomes-1.12.327.cjs a partir de 1.12.326/432; SHA-256 8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: Tiago aprovou no chat (\"Beleza pode colocar\", 01/12/2026 06:57) depois de ver as prévias (janela dos nomes, intervalos nomeados, faixa arrastada).",
+    "assinado": "sim: PR #102 mesclado (commit e2017894e340b874b7f1ac44e07beca877603bc7); execução 46631740737 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46631740737-1 (arquivo assinado SHA-256 0b70042af7b39106a9b4e15d5368dbc96151499db76c56932f4785d95f6ffa29; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -2241,12 +2241,12 @@
     "vezes": 1
    },
    "ap-treino-dupla-css": {
-    "hash": "64d1f3bf618a0e442d843658a6b1b6f48692232ad1b73391de6b1a63ff6eb2c8",
+    "hash": "304bd75c9faab0fe6d99a03f8f8b337d40cc26e545c0f2a6cb4c7a9a9c810833",
     "area": "geral",
     "vezes": 1
    },
    "ap-treino-dupla": {
-    "hash": "6bbf333d7ff15b46c1e8c74f60cc8f29bb4b9d250b1efb2ef9d98463d1b5a3c6",
+    "hash": "c9acd71f1f30210498df95ce310c465089a0d112db5d12206b669375d34096df",
     "area": "geral",
     "vezes": 1
    },
@@ -4808,12 +4808,20 @@
    {
     "hash": "64d1f3bf618a0e442d843658a6b1b6f48692232ad1b73391de6b1a63ff6eb2c8",
     "desde": "1.12.325"
+   },
+   {
+    "hash": "304bd75c9faab0fe6d99a03f8f8b337d40cc26e545c0f2a6cb4c7a9a9c810833",
+    "desde": "1.12.327"
    }
   ],
   "professor.html|ap-treino-dupla": [
    {
     "hash": "6bbf333d7ff15b46c1e8c74f60cc8f29bb4b9d250b1efb2ef9d98463d1b5a3c6",
     "desde": "1.12.325"
+   },
+   {
+    "hash": "c9acd71f1f30210498df95ce310c465089a0d112db5d12206b669375d34096df",
+    "desde": "1.12.327"
    }
   ],
   "index.html|ap-student-rest-native": [

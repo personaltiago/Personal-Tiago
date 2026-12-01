@@ -349,8 +349,8 @@
   },
   "1.12.327": {
    "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-dupla-com-nomes-1.12.327.cjs a partir de 1.12.326/432; SHA-256 8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65",
-   "aprovado": "não",
-   "assinado": "não",
+   "aprovado": "sim: Tiago aprovou no chat (\"Beleza pode colocar\", 01/12/2026 06:57) depois de ver as prévias (janela dos nomes, intervalos nomeados, faixa arrastada).",
+   "assinado": "sim: PR #102 mesclado (commit e2017894e340b874b7f1ac44e07beca877603bc7); execução 46631740737 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46631740737-1 (arquivo assinado SHA-256 0b70042af7b39106a9b4e15d5368dbc96151499db76c56932f4785d95f6ffa29; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
