@@ -70,7 +70,16 @@ function caso(nome, dado, {modo = 'pr', autorizacoes = vazio, espera, motivo, la
 if (situacaoOnline === 'presente') caso('controle: o complemento "Feedback online" reimportado (idempotente: último passo do bloco)', achar(ONLINE), {modo: 'assinatura', espera: 'passa'});
 else caso('o complemento "Feedback online" reimportado sobre a referência que já o continuou (o app recusa; nada a assinar)', achar(ONLINE), {modo: 'assinatura', espera: 'reprova', motivo: /CONFLITO/});
 caso(`controle: reassinar o ${M.referencia.versao_efetiva} idêntico byte a byte (é a referência)`, achar(M.referencia.arquivo), {modo: 'assinatura', espera: 'passa'});
-caso('controle: correção 01 (presente)', corr(C01), {modo: 'assinatura', espera: 'passa'});
+// A correção 01 pode ter sido continuada por um pacote completo autorizado (o 1.12.325 continuou o ap-workout-instructions dela):
+// aí reimportá-la é conflito (o app recusa) e o controle "presente" passa a usar a 02, que segue intacta.
+const situacao01 = M.correcoes.find(c => c.arquivo === C01).situacao_no_canonico;
+if (situacao01 === 'presente') caso('controle: correção 01 (presente)', corr(C01), {modo: 'assinatura', espera: 'passa'});
+else {
+ caso('a correção 01 reimportada sobre a referência que já a continuou (o app recusa; nada a assinar)', corr(C01), {modo: 'assinatura', espera: 'reprova', motivo: /CONFLITO/});
+ const C02 = 'AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json';
+ if (M.correcoes.find(c => c.arquivo === C02).situacao_no_canonico !== 'presente') throw new Error('a correção 02 não está presente na referência; revise os casos');
+ caso('controle: correção 02 (presente)', corr(C02), {modo: 'assinatura', espera: 'passa'});
+}
 caso('controle: correção Sininho de cadastro (presente)', corr('AgendaPersonal-Sininho-Cadastro-Professor-para-assinar.agenda.json'), {espera: 'passa'});
 caso(`controle: ${NOVA} com o conteúdo da referência (nada muda)`, v297(), {modo: 'assinatura', espera: 'passa'});
 const novaCss = textoDe(ref.files['index.html'], 'ap-feedback-css') + '.x-teste{}';
