@@ -346,6 +346,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.327": {
+   "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-dupla-com-nomes-1.12.327.cjs a partir de 1.12.326/432; SHA-256 8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

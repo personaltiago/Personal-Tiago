@@ -1,0 +1,30 @@
+{
+ "versao": "1.12.327",
+ "sequencia": 433,
+ "titulo": "Treino em dupla com os nomes dos alunos",
+ "base": {
+  "referencia": "pacote-1-12-326-descanso-do-aluno-avisa-fora-do-app",
+  "impressao": "ff13c7b6b8964f24f7700e0487f85a85500d0a937f3f365fc85ee4238f6758f1"
+ },
+ "pedido": "Tiago pediu (01/12/2026 06:41, chat), sobre a dupla: poder pôr o nome dos dois alunos no lugar de Aluno 1 e Aluno 2, nos botões e nas contagens, para não se confundir; os nomes não precisam ficar gravados, ele escreve a cada treino e pode inverter. Depois (06:51): a faixa do segundo aluno também poder ser arrastada, como a do primeiro.",
+ "aprovado_por": "Pedido explícito do Tiago no chat (citado acima). Aprovação visual e de publicação: pendente.",
+ "gerador": "tools/gerar-dupla-com-nomes-1.12.327.cjs (troca do bloco ap-treino-dupla e um ajuste no ap-treino-dupla-css, sobre a referência 1.12.326)",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-treino-dupla-css",
+   "antes": "64d1f3bf618a0e442d843658a6b1b6f48692232ad1b73391de6b1a63ff6eb2c8",
+   "depois": "304bd75c9faab0fe6d99a03f8f8b337d40cc26e545c0f2a6cb4c7a9a9c810833",
+   "motivo": "Botão Dupla quebra nomes longos; alça de arrastar na faixa do segundo aluno (mesmo visual da faixa do primeiro)."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-treino-dupla",
+   "antes": "6bbf333d7ff15b46c1e8c74f60cc8f29bb4b9d250b1efb2ef9d98463d1b5a3c6",
+   "depois": "c9acd71f1f30210498df95ce310c465089a0d112db5d12206b669375d34096df",
+   "motivo": "Bloco da dupla reescrito: janela \"Treino em dupla\" com os nomes dos dois alunos (o primeiro preenchido com o primeiro nome do aluno da ficha); nomes nos botões de intervalo, nas duas faixas e no aviso nativo do segundo aluno; dupla e nomes valem só para o treino em andamento (zerados em startWorkoutSession; antes a dupla ligada ficava gravada entre treinos). O intervalo de sempre (primeiro aluno) não muda; o aviso nativo dele continua com o nome do aluno da ficha. A faixa do segundo aluno ganha a mesma alça de arrastar da faixa do primeiro (pointer + setas do teclado; posição guardada só na sessão)."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

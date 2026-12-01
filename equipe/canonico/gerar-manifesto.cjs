@@ -101,6 +101,9 @@ const CADEIA = [
   // Gerado pelo Claude (01/12/2026, tools/gerar-descanso-aluno-fora-do-app-1.12.326.cjs) a partir da referência 1.12.325/431,
   // pela issue #99: o fim do descanso do aluno passa a avisar fora do app (alarme nativo do APK ao sair do app).
   ['1.12.326', 'AgendaPersonal-1.12.326-Descanso-Aluno-Fora-Do-App-Para-Revisar.agenda.json', '5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32', 'main'],
+  // Gerado pelo Claude (01/12/2026, tools/gerar-dupla-com-nomes-1.12.327.cjs) a partir da referência 1.12.326/432, a pedido do
+  // Tiago: nomes dos dois alunos no treino em dupla, no lugar de Aluno 1 e Aluno 2.
+  ['1.12.327', 'AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json', '8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
