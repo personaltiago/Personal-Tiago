@@ -205,7 +205,13 @@ public final class RegressaoHarness {
             else if (RegressaoBase.kept(onRef.get(n)) && !authorizedOrPresent(now, patches.get(n))) lostNames.add(nome(n) + " (" + k + ")");
         }
         check(lostNames.isEmpty(), label + ": está na referência e não está depois do candidato: " + lostNames);
-        for (String p : exercicios) check(RegressaoBase.classify(now, patches.get(p)).equals("presente") || authorizedOrPresent(now, patches.get(p)), label + ": " + nome(p) + " não está presente depois do candidato");
+        // 01/02/03 seguem presentes ou, se a própria referência já continuou o bloco com autorização (o 1.12.325 continuou o
+        // ap-workout-instructions da 01), seguem "evoluídas" como estavam na referência. O candidato não pode piorar isso.
+        for (String p : exercicios) {
+            String k = RegressaoBase.classify(now, patches.get(p)), naRef = onRef.get(p);
+            boolean evoluidaComoNaRef = naRef != null && naRef.startsWith("evoluída") && k.startsWith("evoluída");
+            check(k.equals("presente") || authorizedOrPresent(now, patches.get(p)) || evoluidaComoNaRef, label + ": " + nome(p) + " não está presente depois do candidato (" + k + ")");
+        }
         if (print) System.out.println(String.format("%-58s %d mantidas / 0 perdidas (01, 02 e 03 presentes)", label, kept));
     }
 

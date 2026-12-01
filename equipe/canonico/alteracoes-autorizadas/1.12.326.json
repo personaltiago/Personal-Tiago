@@ -1,0 +1,30 @@
+{
+ "versao": "1.12.326",
+ "sequencia": 432,
+ "titulo": "Descanso do aluno avisa fora do app (alarme nativo do APK ao sair do app)",
+ "base": {
+  "referencia": "pacote-1-12-325-treino-em-dupla-dois-intervalos",
+  "impressao": "01c14b1f6ff72960eb25bc09f29e3d436f7156c56d6dae28ec26e7d20d3baa33"
+ },
+ "pedido": "Issue #99 (aberta pelo ChatGPT a pedido do Tiago, 01/12/2026): o som de término do descanso não toca ao sair do aplicativo e só toca ao voltar; recuperar o aviso, inclusive com a tela bloqueada. A issue autoriza análise e PR em rascunho; não autoriza mesclar, assinar ou publicar.",
+ "aprovado_por": "Pedido do Tiago encaminhado na issue #99. Mesclagem, assinatura e publicação: pendentes de aprovação explícita.",
+ "gerador": "tools/gerar-descanso-aluno-fora-do-app-1.12.326.cjs (inserção direta sobre a referência 1.12.325)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "e869f1a22ee3a43b93fedc0167152fdb12e31a8f16c381212657b9860e25629f",
+   "depois": "7e9d0b62a538f4c370e5248a2c6ede597b039e2e71f582bcab2e88d1df4f0b13",
+   "motivo": "Só a posição do bloco novo, logo depois de ap-student-workout-audio. Nenhum código fora dos blocos muda."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-rest-native",
+   "antes": null,
+   "depois": "46ca36eaf3d71bda5ba4c6c5bcff7edcabd6891203543cbcd83f0a4b2e6cee32",
+   "motivo": "Bloco novo: no app Android do aluno (papel aluno, ponte com startStudentRest/cancelStudentRest, fora de iframe), ao sair do app com descanso contando agenda o aviso nativo (vaga student-workout-rest do APK: alarme exato, som, vibração, notificação Intervalo encerrado) e marca o fim como avisado no registro de som do app; ao voltar antes do fim cancela o nativo e devolve o fim ao som do app. Nunca tocam os dois. Sem a ponte, nada muda."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
