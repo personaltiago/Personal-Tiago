@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**01/12/2026 (Claude): 1.12.328 (seq 434) "Meus treinos do aluno só por dia da semana" proposto (PR em rascunho).** Tiago (13:20, print de iPhone de aluno): ainda aparecia "Treinos A–E / Seg. a sex." e "Treino A/B/C" — o 1.12.324 só tinha mudado o padrão e respeitava a escolha antiga do aluno. Agora (ap-student-ui) a lista é sempre por dia, sem o seletor e sem as letras; treinos sem dia ficam em "Sem dia definido", nenhum some. Testes: bateria obrigatória e Chrome `equipe/testes/navegador/aluno-so-dias-328/` (9/9; o 1.12.327 reproduz o print). Os nomes "DIA A/B/C" vêm do texto da ficha, não do app.
+
 **01/12/2026 (Claude): 1.12.327 instalado no aparelho do Tiago — canônico 1.12.327.** Tiago (07:17): "Funcionou perfeitamente tanto nome quanto o disparo do tempo depois quando acabou o descanso" — dupla com nomes e aviso de fim validados no aparelho dele. Pendente: confirmar no celular de um aluno Android o aviso do descanso com a tela bloqueada (1.12.326).
 
 **01/12/2026 (Claude): 1.12.327 (seq 433) "Treino em dupla com os nomes dos alunos" aprovado pelo Tiago (06:57), mesclado (PR #102) e assinado (execução 46631740737, pré-lançamento conteudo-46631740737-1, SHA-256 do assinado 0b70042af7b3…; sem a assinatura, idêntico ao proposto). Referência passa a 1.12.327/433. Falta o Tiago importar, publicar (no lugar de 1.12.324–326; inclui todas) e testar no aparelho.**

@@ -354,6 +354,14 @@
    "publicado": "não",
    "instalado": "sim: no aparelho do Tiago; ele confirmou no chat (01/12/2026 07:17: \"Funcionou perfeitamente tanto nome quanto o disparo do tempo depois quando acabou o descanso\").",
    "validado": "parcial: Tiago validou no aparelho dele a dupla com nomes e o aviso de fim de descanso (07:17). Falta confirmar o descanso do aluno fora do app (1.12.326) no celular de um aluno Android."
+  },
+  "1.12.328": {
+   "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-aluno-so-dias-1.12.328.cjs a partir de 1.12.327/433; SHA-256 1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

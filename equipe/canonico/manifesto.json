@@ -72,6 +72,7 @@
   "AgendaPersonal-1.12.325-Treino-Em-Dupla-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.326-Descanso-Aluno-Fora-Do-App-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.328-Aluno-So-Dias-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -823,6 +824,23 @@
     "publicado": "não",
     "instalado": "sim: no aparelho do Tiago; ele confirmou no chat (01/12/2026 07:17: \"Funcionou perfeitamente tanto nome quanto o disparo do tempo depois quando acabou o descanso\").",
     "validado": "parcial: Tiago validou no aparelho dele a dupla com nomes e o aviso de fim de descanso (07:17). Falta confirmar o descanso do aluno fora do app (1.12.326) no celular de um aluno Android."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.328",
+   "sequencia": 434,
+   "arquivo": "AgendaPersonal-1.12.328-Aluno-So-Dias-Para-Revisar.agenda.json",
+   "sha256": "1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c",
+   "origem": "main",
+   "titulo": "Meus treinos do aluno só por dia da semana",
+   "status": {
+    "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-aluno-so-dias-1.12.328.cjs a partir de 1.12.327/433; SHA-256 1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -6325,6 +6343,26 @@
    ],
    "depende_de": [
     "pacote-1-12-325-treino-em-dupla-dois-intervalos"
+   ]
+  },
+  {
+   "id": "pacote-1-12-328-meus-treinos-do-aluno-so-por-dia-da-semana",
+   "titulo": "Meus treinos do aluno só por dia da semana",
+   "tipo": "pacote-completo",
+   "versao": "1.12.328",
+   "sequencia": 434,
+   "arquivo": "AgendaPersonal-1.12.328-Aluno-So-Dias-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-ui",
+     "area": "alunos",
+     "antes": "18f41e8ec6c546552815805aba4a1d5d8b37f22e933edd803b6b1104fce657b1",
+     "depois": "c1cf70f4580573a4dacd4829020f6779c787e6b229c344fb49aa9b55d6d63408"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-324-treinos-por-dia-da-semana"
    ]
   }
  ],
