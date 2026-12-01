@@ -91,6 +91,10 @@ const CADEIA = [
   // do professor e um link de WhatsApp para avisar o pagamento, na cor que o aluno escolheu no app; nova seção
   // "Pagamento pendente" em Alunos (Gestão) para ver e desbloquear. Desbloqueio continua sempre manual.
   ['1.12.323', 'AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json', '6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d', 'main'],
+  // Gerado pelo Claude (30/11/2026, tools/gerar-fichas-por-dia-1.12.324.cjs) a partir da referência 1.12.323/429, a pedido do
+  // Tiago: sai a "Sequência A / B / C" das fichas (tudo por dia da semana, dias pela ordem onde faltavam) e o app do aluno
+  // abre no treino do dia (ou no próximo).
+  ['1.12.324', 'AgendaPersonal-1.12.324-Treinos-Por-Dia-Para-Revisar.agenda.json', '5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

@@ -322,6 +322,14 @@
    "publicado": "sim: o Tiago publicou pelo app (\"Publicar para Android e iPhone\") e o servidor confirmou (print 30/11/2026 13:43: \"Versão 1.12.323 confirmada para professor e alunos no Android, iPhone e navegador\"), depois que o Worker corrigido (PR #90, redirect:'manual') foi publicado no Sites",
    "instalado": "sim: no aparelho do Tiago, recebido pela publicação do servidor; print do Tiago (30/11/2026 19:08, Atualizar aplicativo: \"Versão instalada: 1.12.323\")",
    "validado": "não"
+  },
+  "1.12.324": {
+   "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-fichas-por-dia-1.12.324.cjs a partir de 1.12.323/429; SHA-256 5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

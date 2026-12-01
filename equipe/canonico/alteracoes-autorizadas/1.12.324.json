@@ -1,0 +1,44 @@
+{
+ "versao": "1.12.324",
+ "sequencia": 430,
+ "titulo": "Treinos por dia da semana: sai a Sequência A / B / C; aluno abre no treino do dia",
+ "base": {
+  "referencia": "pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix",
+  "impressao": "0d34e035d677b1b7a931076ad53483c2faceb2c32edda0e0167f239af0fb33bd"
+ },
+ "pedido": "Tiago pediu (30/11/2026, chat, 23:20–23:22), mostrando o app de um aluno: o cartão da tela inicial deve mostrar o treino do dia (o de quarta na quarta) para o aluno já iniciar; se ele faltou, escolhe outro treino. Depois: \"Pode excluir então esse negócio de ABC, deixar só dia da semana e deixar tudo certo para seguir a ordem dos dias para o treino.\"",
+ "aprovado_por": "Pedido explícito do Tiago no chat (citado acima). Aprovação visual e de publicação: pendente.",
+ "gerador": "tools/gerar-fichas-por-dia-1.12.324.cjs (substituição de texto direta sobre a referência 1.12.323, mesmo padrão dos geradores 1.12.322/1.12.323)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-student-model",
+   "antes": "c14c81396196b066c11711524c59727b833335b9553f6a1cafcfa4bd129698d7",
+   "depois": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
+   "motivo": "workouts(): o dia de cada treino passa a ser o dia guardado (0–6) ou, sem ele, o dia pela ordem do treino na ficha (1º segunda … 6º sábado, 7º domingo; do 8º em diante sem dia), sem depender de organization. Assim uma ficha que ainda chegue do servidor marcada como sequência (cópia antiga da conta) já segue os dias."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-ui",
+   "antes": "0eab5185ce9075abd797311f8e3a8c7c56aee0a32c104eb7332dda1ccc5d9242",
+   "depois": "18f41e8ec6c546552815805aba4a1d5d8b37f22e933edd803b6b1104fce657b1",
+   "motivo": "Cartão da tela inicial: treino de hoje; sem treino hoje, o próximo programado (título \"Próximo treino · <dia>\") em vez do 1º da ficha; o botão Iniciar treino abre esse mesmo treino. Na prévia do professor, Meus treinos abre em Seg–Sex salvo se a visão Treinos A–E foi escolhida."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "18f52cd209f0544fd76c827658d44b3b9a2c384795a6d0eb7e7cf29cf96751f7",
+   "depois": "e869f1a22ee3a43b93fedc0167152fdb12e31a8f16c381212657b9860e25629f",
+   "motivo": "openWorkouts(): Meus treinos abre em Seg–Sex por padrão (antes: Treinos A–E); respeita se o aluno escolheu a outra visão. A visão Treinos A–E continua disponível para o aluno escolher qualquer treino (inclusive treino de sábado/domingo, que a visão Seg–Sex não lista)."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "86e8d42d454faddfab2c514c6f0eca5c381dc8ec6dc317cef4e04592c8747015",
+   "depois": "327c00532510c67526ea558e51101fe156b5175c9460f3676cc0349ff3ac7cae",
+   "motivo": "(1) Ficha: sai a opção Sequência A / B / C; o campo Organização fica oculto (só Dia da semana). (2) Nova função apWeekdayOrder e normalizeState: toda ficha vira organization week; treino sem dia válido recebe o dia pela ordem; dia já escolhido não muda; nada é apagado. (3) Editor de treino: seletor de dia sempre visível, com o dia pela ordem como valor inicial. (4) workoutDayLabel usa o mesmo dia pela ordem (\"Sem dia definido\" do 8º em diante). (5) Cópia de workouts() da prévia do professor: mesmo dia pela ordem do index.html."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
