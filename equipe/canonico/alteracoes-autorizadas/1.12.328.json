@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.328",
+ "sequencia": 434,
+ "titulo": "Meus treinos do aluno só por dia da semana",
+ "base": {
+  "referencia": "pacote-1-12-327-treino-em-dupla-com-os-nomes-dos-alunos",
+  "impressao": "27e54becdc484cdf0773d555a07821bade0f6edafda6b2e895223d26d4b11084"
+ },
+ "pedido": "Tiago (01/12/2026 13:20, chat, com print de iPhone de aluno em Meus treinos): \"Ainda tá aparecendo a segunda e terça e ABC\" — continuação do pedido de 30/11 23:22 (\"excluir esse negócio de ABC, deixar só dia da semana\").",
+ "aprovado_por": "Pedido explícito do Tiago no chat. Aprovação visual e de publicação: pendente.",
+ "gerador": "tools/gerar-aluno-so-dias-1.12.328.cjs",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-student-ui",
+   "antes": "18f41e8ec6c546552815805aba4a1d5d8b37f22e933edd803b6b1104fce657b1",
+   "depois": "c1cf70f4580573a4dacd4829020f6779c787e6b229c344fb49aa9b55d6d63408",
+   "motivo": "renderWorkouts: Meus treinos sempre por dia da semana (wsMode days), seletor Organização (Treinos A–E / Seg. a sex.) oculto; cartões sem \"Treino A/B/C\": título é o dia ou \"Sem dia definido\", linha de baixo só o nome da ficha."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
