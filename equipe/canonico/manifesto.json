@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix",
+  "id": "pacote-1-12-324-treinos-por-dia-da-semana",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json",
-  "sha256": "6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d",
-  "versao_efetiva": "1.12.323",
-  "sequencia_efetiva": 429,
-  "proxima_versao_livre": "1.12.324",
-  "proxima_sequencia_livre": 430,
-  "impressao": "0d34e035d677b1b7a931076ad53483c2faceb2c32edda0e0167f239af0fb33bd"
+  "arquivo": "AgendaPersonal-1.12.324-Treinos-Por-Dia-Para-Revisar.agenda.json",
+  "sha256": "5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8",
+  "versao_efetiva": "1.12.324",
+  "sequencia_efetiva": 430,
+  "proxima_versao_livre": "1.12.325",
+  "proxima_sequencia_livre": 431,
+  "impressao": "0ad5b148136301edf686b0fd00a282fea0f8e919a7d14a6be07c965c8a53e83a"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -764,8 +764,8 @@
    "titulo": "Treinos por dia da semana",
    "status": {
     "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-fichas-por-dia-1.12.324.cjs a partir de 1.12.323/429; SHA-256 5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: Tiago aprovou no chat (\"Tá tudo aprovado pode ir mesclar\", 30/11/2026 23:39) depois de ver as prévias do app do aluno (quarta e sábado).",
+    "assinado": "sim: PR #95 mesclado (commit d1e650418734fe2a2855389f373ea87eeb216363); execução 46570099283 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46570099283-1 (arquivo assinado SHA-256 b4db5e665850575788a17e8732c433570661e21b7695789d17c6e8d246eda6ba; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -970,7 +970,7 @@
     "vezes": 1
    },
    "ap-student-model": {
-    "hash": "c14c81396196b066c11711524c59727b833335b9553f6a1cafcfa4bd129698d7",
+    "hash": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
     "area": "alunos",
     "vezes": 1
    },
@@ -1150,7 +1150,7 @@
     "vezes": 1
    },
    "ap-student-ui": {
-    "hash": "0eab5185ce9075abd797311f8e3a8c7c56aee0a32c104eb7332dda1ccc5d9242",
+    "hash": "18f41e8ec6c546552815805aba4a1d5d8b37f22e933edd803b6b1104fce657b1",
     "area": "alunos",
     "vezes": 1
    },
@@ -1405,7 +1405,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "18f52cd209f0544fd76c827658d44b3b9a2c384795a6d0eb7e7cf29cf96751f7",
+    "hash": "e869f1a22ee3a43b93fedc0167152fdb12e31a8f16c381212657b9860e25629f",
     "area": "geral",
     "vezes": 1
    }
@@ -2182,7 +2182,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "86e8d42d454faddfab2c514c6f0eca5c381dc8ec6dc317cef4e04592c8747015",
+    "hash": "327c00532510c67526ea558e51101fe156b5175c9460f3676cc0349ff3ac7cae",
     "area": "geral",
     "vezes": 1
    }
@@ -2645,6 +2645,10 @@
    {
     "hash": "c14c81396196b066c11711524c59727b833335b9553f6a1cafcfa4bd129698d7",
     "desde": "1.12.323"
+   },
+   {
+    "hash": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
+    "desde": "1.12.324"
    }
   ],
   "index.html|ap-student-areas-css": [
@@ -2877,6 +2881,10 @@
    {
     "hash": "0eab5185ce9075abd797311f8e3a8c7c56aee0a32c104eb7332dda1ccc5d9242",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "18f41e8ec6c546552815805aba4a1d5d8b37f22e933edd803b6b1104fce657b1",
+    "desde": "1.12.324"
    }
   ],
   "index.html|ap-student-workout-audio": [
@@ -3221,6 +3229,10 @@
    {
     "hash": "18f52cd209f0544fd76c827658d44b3b9a2c384795a6d0eb7e7cf29cf96751f7",
     "desde": "1.12.314"
+   },
+   {
+    "hash": "e869f1a22ee3a43b93fedc0167152fdb12e31a8f16c381212657b9860e25629f",
+    "desde": "1.12.324"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4221,6 +4233,10 @@
    {
     "hash": "86e8d42d454faddfab2c514c6f0eca5c381dc8ec6dc317cef4e04592c8747015",
     "desde": "1.12.323"
+   },
+   {
+    "hash": "327c00532510c67526ea558e51101fe156b5175c9460f3676cc0349ff3ac7cae",
+    "desde": "1.12.324"
    }
   ],
   "avaliacoes.html|ap-native-store": [

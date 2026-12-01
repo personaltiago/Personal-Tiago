@@ -325,8 +325,8 @@
   },
   "1.12.324": {
    "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-fichas-por-dia-1.12.324.cjs a partir de 1.12.323/429; SHA-256 5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8",
-   "aprovado": "não",
-   "assinado": "não",
+   "aprovado": "sim: Tiago aprovou no chat (\"Tá tudo aprovado pode ir mesclar\", 30/11/2026 23:39) depois de ver as prévias do app do aluno (quarta e sábado).",
+   "assinado": "sim: PR #95 mesclado (commit d1e650418734fe2a2855389f373ea87eeb216363); execução 46570099283 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46570099283-1 (arquivo assinado SHA-256 b4db5e665850575788a17e8732c433570661e21b7695789d17c6e8d246eda6ba; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
