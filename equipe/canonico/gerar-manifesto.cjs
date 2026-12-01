@@ -95,6 +95,9 @@ const CADEIA = [
   // Tiago: sai a "Sequência A / B / C" das fichas (tudo por dia da semana, dias pela ordem onde faltavam) e o app do aluno
   // abre no treino do dia (ou no próximo).
   ['1.12.324', 'AgendaPersonal-1.12.324-Treinos-Por-Dia-Para-Revisar.agenda.json', '5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8', 'main'],
+  // Gerado pelo Claude (30/11/2026, tools/gerar-treino-dupla-1.12.325.cjs) a partir da referência 1.12.324/430, a pedido do
+  // Tiago: botão Dupla no treino do professor (intervalos do Aluno 1 e do Aluno 2) e instruções num botão só, começando ocultas.
+  ['1.12.325', 'AgendaPersonal-1.12.325-Treino-Em-Dupla-Para-Revisar.agenda.json', 'e85b0a70898e7b5dc9ea181dfd0a60329278bd02c6d08f8af11548903d9143d3', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
