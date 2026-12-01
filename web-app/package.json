@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "node scripts/preview-rest.mjs",
     "build": "bash scripts/build.sh",
     "validate": "node scripts/validate-artifact.mjs"
   },
@@ -10,8 +11,7 @@
     "esbuild": "0.25.12",
     "fake-indexeddb": "6.2.6",
     "fflate": "0.8.3",
-    "firebase": "13.4.0",
-    "workerd": "1.20261129.1"
+    "firebase": "13.4.0"
   },
   "overrides": {
     "@grpc/grpc-js": "1.14.7"

@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenda Personal — teste de descanso</title>
+<style>body{font:18px system-ui;max-width:500px;margin:40px auto;padding:24px;background:#100d16;color:#f4eff9}button{font:inherit;padding:16px;margin:8px 0;background:#8c22d4;color:white;border:1px solid #b98ed5;border-radius:12px}p{line-height:1.6}#exRestText{font-variant-numeric:tabular-nums}#apWebRestStatus{font-size:16px}h1{font-size:26px}</style>
+<body data-view="exercise"><h1>Teste com aluno fictício</h1><p>Agachamento · intervalo de 6 segundos</p><button id="start">Marcar série feita</button><button id="cancel">Parar descanso</button><div><button id="exRestButton"><span id="exRestText">Iniciar descanso</span></button></div><p id="exElapsedDetail"></p>
+<script>
+window.__AP_STUDENT_CONTEXT={role:'student',storageId:'aluno-ficticio',area:{enabled:true}};
+let data={active:{treino:{startedAt:Date.now(),restUntil:0,lastExercise:0,workoutSnapshot:{exercises:[{name:'Agachamento'}]}}}},fallbacks=0;
+function prefs(){return {sound:true}}
+function exStore(){return structuredClone(data)}
+function exSave(next){data=structuredClone(next);return true}
+function updateExerciseTick(){const seconds=Math.max(0,Math.ceil((data.active.treino.restUntil-Date.now())/1000));document.getElementById('exRestText').textContent=seconds?'Descanso: 00:'+String(seconds).padStart(2,'0'):'Iniciar descanso';document.getElementById('exElapsedDetail').textContent='Tempo: '+Math.floor((Date.now()-data.active.treino.startedAt)/1000)+' s'}
+window.APWorkoutAudio={prime(){},async restFile(){return null},async play(kind){if(kind==='rest')fallbacks++}};
+setInterval(updateExerciseTick,1000);
+</script><script src="/app/student-rest.js"></script><script>
+document.getElementById('start').onclick=()=>{const next=exStore();next.active.treino.restUntil=Date.now()+6000;exSave(next)};
+document.getElementById('cancel').onclick=()=>{const next=exStore();next.active.treino.restUntil=0;exSave(next)};
+window.APRestFixture={data:()=>exStore(),fallbacks:()=>fallbacks};
+</script></body></html>

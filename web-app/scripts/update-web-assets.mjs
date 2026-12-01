@@ -1,5 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url),assets={};
+assets['student-rest.js']={type:'text/javascript;charset=utf-8',binary:false,body:await readFile(new URL('web/student-rest.js',root),'utf8')};
 for(const [name,type]of Object.entries({'index.html':'text/html;charset=utf-8','web.css':'text/css;charset=utf-8','boot.js':'text/javascript;charset=utf-8','registration-notices.js':'text/javascript;charset=utf-8','registration-notices.css':'text/css;charset=utf-8','platform.js':'text/javascript;charset=utf-8','publication-panel.js':'text/javascript;charset=utf-8','firebase-loader.js':'text/javascript;charset=utf-8','firebase.js':'text/javascript;charset=utf-8','login-session.js':'text/javascript;charset=utf-8','sw.js':'text/javascript;charset=utf-8','icon.png':'image/png','icon-192.png':'image/png','teacher-sync-model.js':'text/javascript;charset=utf-8','teacher-sync-preferences.js':'text/javascript;charset=utf-8','teacher-sync.js':'text/javascript;charset=utf-8','teacher-sync.css':'text/css;charset=utf-8'})){
  const bytes=await readFile(new URL('web/'+name,root)),binary=name.endsWith('.png');assets[name]={type,binary,body:binary?bytes.toString('base64'):bytes.toString('utf8')};
 }
