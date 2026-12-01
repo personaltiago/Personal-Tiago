@@ -43,6 +43,15 @@ async function sendOriginal(){
  assert.equal(response.status,201);
 }
 let source=await readFile(new URL('../app/workout-audio.js',import.meta.url),'utf8');
+if(process.env.AGENDA_AUDIO_WEB==='1'){
+ const boot=await readFile(new URL('../web/boot.js',import.meta.url),'utf8');
+ const start=boot.indexOf(' function page(name)'),end=boot.indexOf(' function show(record)',start);
+ const host={NAMES:['index.html'],current:{bundle:{files:{'index.html':'<html><head></head><body><script id="ap-workout-audio">'+source+'</script><script id="ap-student-workout-audio">/* original */</script></body></html>'}}},location:{origin:'https://fixture.invalid'},failure:message=>{throw Error(message)}};
+ vm.createContext(host);vm.runInContext(boot.slice(start,end),host);
+ source=host.page('index.html').match(/<script id="ap-workout-audio">([\s\S]*?)<\/script>/)[1];
+ assert.match(source,/async function restFile\(/);
+ assert.match(host.page('index.html'),/src="\/app\/student-rest.js"/);
+}
 if(process.env.AGENDA_AUDIO_CANDIDATE){
  const bundle=JSON.parse(await readFile(process.env.AGENDA_AUDIO_CANDIDATE,'utf8'));
  assert.equal(bundle.version,'1.12.231');
@@ -142,7 +151,12 @@ assert.equal(student.audio.options('rest').removed,true,'a reused slot does not 
 await student.audio.chooseOption('rest','rest-2');
 await student.audio.play('rest');
 assert.equal(student.played.at(-1),6);
+if(process.env.AGENDA_AUDIO_WEB==='1'){
+ const file=await student.audio.restFile();assert.equal(new Uint8Array(await file.arrayBuffer())[0],6,'background media uses the selected extra audio');
+ student.host.prefs=()=>({sound:false});assert.equal(await student.audio.restFile(),null,'background audio respects mute');delete student.host.prefs;
+}
 await student.audio.chooseOption('rest','default');
+if(process.env.AGENDA_AUDIO_WEB==='1')assert.equal(await student.audio.restFile(),null,'default choice never leaks another audio');
 await student.audio.play('rest');
 assert.equal(student.played.at(-1),'beep');
 await student.audio.play('cardio');

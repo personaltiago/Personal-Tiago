@@ -39,6 +39,20 @@
   html=html.replace(/function openUpdates\(\)\s*\{/,'function openUpdates(){if(window.APWebPlatform)return APWebPlatform.openUpdates();').replace(/function openAppUpdates\(\)\s*\{/,'function openAppUpdates(){if(window.APWebPlatform)return APWebPlatform.openUpdates();');
   html=html.replace(/window\.Android\?\.(getUpdateStatus|getPublishableUpdate|applyPublishedUpdate)/g,'(window.Android||window.APWebPlatform)?.$1').replace(/\bAndroid\.(getUpdateStatus|getPublishableUpdate|applyPublishedUpdate)\(/g,'(window.Android||window.APWebPlatform).$1(');
   if(name==='index.html'){
+   // Web-only rest adapter. The signed source/export remains byte-identical.
+   // Enable only when both API anchors are present; older packages keep their own implementation.
+   const shared=/<script\b[^>]*\bid=["']ap-workout-audio["'][^>]*>[\s\S]*?<\/script>/i;
+   const student=/<script\b[^>]*\bid=["']ap-student-workout-audio["'][^>]*>[\s\S]*?<\/script>/i;
+   const audioBlock=html.match(shared)?.[0];
+   if(audioBlock?.includes('async function localFile(kind)')&&audioBlock.includes('retry,localFile,options,')&&student.test(html)){
+    html=html.replace(shared,block=>block.replace('async function localFile(kind)',`async function restFile(){
+     const id=await ensure();if(id?.role!=='student'||blocked||!soundEnabled())return null;
+     const selected=studentChoices.rest,entry=selected?extraAvailable(selected)?selected:null:entries.rest;
+     return entry?.custom?{type:entry.type,arrayBuffer:async()=>entry.data.slice(0)}:null;
+    }
+    async function localFile(kind)`).replace('retry,localFile,options,','retry,localFile,restFile,options,'));
+    html=html.replace(student,'<script id="ap-student-workout-audio" src="/app/student-rest.js"></script>');
+   }
    html=html.replace(/(<script\b[^>]*\bid=["']ap-distribution-controls["'][^>]*>[\s\S]*?<\/script>)/i, '$1<script src="/app/publication-panel.js"></script>');
    for(const [id,file]of [['ap-firebase-loader','firebase-loader.js'],['ap-login-session','login-session.js']])
     html=html.replace(new RegExp('<script\\b[^>]*\\bid=["\']'+id+'["\'][^>]*>[\\s\\S]*?<\\/script>','i'),'<script id="'+id+'" src="/app/'+file+'"></script>');

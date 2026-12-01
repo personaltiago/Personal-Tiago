@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "bash scripts/build.sh",
-    "validate": "node scripts/validate-artifact.mjs"
+    "validate": "node scripts/validate-artifact.mjs && npm run test:rest",
+    "dev": "node scripts/preview-rest.mjs",
+    "test:rest": "node tests/student-rest.mjs && node tests/student-rest-adapter.mjs && AGENDA_AUDIO_WEB=1 node tests/workout-audio-options.mjs"
   },
   "devDependencies": {
     "esbuild": "0.25.12",
