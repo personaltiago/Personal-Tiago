@@ -69,6 +69,7 @@
   "AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.324-Treinos-Por-Dia-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.325-Treino-Em-Dupla-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -766,6 +767,23 @@
     "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-fichas-por-dia-1.12.324.cjs a partir de 1.12.323/429; SHA-256 5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8",
     "aprovado": "sim: Tiago aprovou no chat (\"Tá tudo aprovado pode ir mesclar\", 30/11/2026 23:39) depois de ver as prévias do app do aluno (quarta e sábado).",
     "assinado": "sim: PR #95 mesclado (commit d1e650418734fe2a2855389f373ea87eeb216363); execução 46570099283 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46570099283-1 (arquivo assinado SHA-256 b4db5e665850575788a17e8732c433570661e21b7695789d17c6e8d246eda6ba; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.325",
+   "sequencia": 431,
+   "arquivo": "AgendaPersonal-1.12.325-Treino-Em-Dupla-Para-Revisar.agenda.json",
+   "sha256": "e85b0a70898e7b5dc9ea181dfd0a60329278bd02c6d08f8af11548903d9143d3",
+   "origem": "main",
+   "titulo": "Treino em dupla: dois intervalos",
+   "status": {
+    "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-treino-dupla-1.12.325.cjs a partir de 1.12.324/430; SHA-256 e85b0a70898e7b5dc9ea181dfd0a60329278bd02c6d08f8af11548903d9143d3",
+    "aprovado": "não",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -6111,6 +6129,55 @@
     "base-1.12.273",
     "pacote-1-12-314-treino-por-texto-e-orientacoes",
     "pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix"
+   ]
+  },
+  {
+   "id": "pacote-1-12-325-treino-em-dupla-dois-intervalos",
+   "titulo": "Treino em dupla: dois intervalos",
+   "tipo": "pacote-completo",
+   "versao": "1.12.325",
+   "sequencia": 431,
+   "arquivo": "AgendaPersonal-1.12.325-Treino-Em-Dupla-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-instructions",
+     "area": "professor",
+     "antes": "f73b09e5de74b72b546e5871dc77d281d7734d6d826f3f02e10741b15d42faf0",
+     "depois": "d94181d0d1244ffdfc50a5df324b60993f8a14249b83221f57de911ebb5e3bd0"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-corrections",
+     "area": "professor",
+     "antes": "6539de12b5884d46a8f3d6851207d727b73650b5767a0392f55663216db196e6",
+     "depois": "fd9e09c52e9c318fc631fdb087fd02e4e15627ac83cc3262063c5a382b4ebb5d"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-dupla-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "64d1f3bf618a0e442d843658a6b1b6f48692232ad1b73391de6b1a63ff6eb2c8"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-dupla",
+     "area": "geral",
+     "antes": null,
+     "depois": "6bbf333d7ff15b46c1e8c74f60cc8f29bb4b9d250b1efb2ef9d98463d1b5a3c6"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "327c00532510c67526ea558e51101fe156b5175c9460f3676cc0349ff3ac7cae",
+     "depois": "ae4dddf0ebd8852f259705f38ff974b86534325ec138d8c48dfaba02ebc0e23a"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-291-correcoes-de-exercicios-incluidas",
+    "pacote-1-12-324-treinos-por-dia-da-semana"
    ]
   }
  ],

@@ -1,0 +1,51 @@
+{
+ "versao": "1.12.325",
+ "sequencia": 431,
+ "titulo": "Treino em dupla: dois intervalos; instruções num botão só, começando ocultas",
+ "base": {
+  "referencia": "pacote-1-12-324-treinos-por-dia-da-semana",
+  "impressao": "0ad5b148136301edf686b0fd00a282fea0f8e919a7d14a6be07c965c8a53e83a"
+ },
+ "pedido": "Tiago pediu (30/11/2026 23:35, chat): vai dar aula para alunos em dupla e quer dois intervalos individuais; Mostrar e Ocultar instruções num botão só que alterna; no professor o treino sempre começa com as instruções ocultas; o espaço que sobra vira o botão Dupla, que ativa dois botões de intervalo (ativa um quando um aluno termina, depois o outro; o primeiro ativado desperta primeiro). Respostas dele (23:37): mesma ficha para os dois; tempo da ficha; aviso igual ao de hoje (som, vibração e tela bloqueada). Pedido específico sobre o descanso do treino, como exige o CLAUDE.md.",
+ "aprovado_por": "Pedido explícito do Tiago no chat (citado acima). Aprovação visual e de publicação: pendente.",
+ "gerador": "tools/gerar-treino-dupla-1.12.325.cjs (substituição de texto direta sobre a referência 1.12.324)",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-workout-instructions",
+   "antes": "f73b09e5de74b72b546e5871dc77d281d7734d6d826f3f02e10741b15d42faf0",
+   "depois": "d94181d0d1244ffdfc50a5df324b60993f8a14249b83221f57de911ebb5e3bd0",
+   "motivo": "Instruções de cada exercício começam ocultas (antes: visíveis). Mostrar instruções vira um botão só que alterna (rótulo Mostrar/Ocultar conforme o estado); o botão Ocultar instruções fica oculto. Ao iniciar o treino (startWorkoutSession) as instruções voltam a ocultas."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-workout-corrections",
+   "antes": "6539de12b5884d46a8f3d6851207d727b73650b5767a0392f55663216db196e6",
+   "depois": "fd9e09c52e9c318fc631fdb087fd02e4e15627ac83cc3262063c5a382b4ebb5d",
+   "motivo": "startTeacherSeriesRest: com a dupla ativada, marcar uma série não inicia o intervalo automático (ele reiniciaria o intervalo do Aluno 1 ao marcar a série do outro aluno). Sem a dupla, nada muda."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "327c00532510c67526ea558e51101fe156b5175c9460f3676cc0349ff3ac7cae",
+   "depois": "ae4dddf0ebd8852f259705f38ff974b86534325ec138d8c48dfaba02ebc0e23a",
+   "motivo": "Só a posição dos dois blocos novos antes de </body> (uma quebra de linha). Nenhum código fora dos blocos muda."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-treino-dupla-css",
+   "antes": null,
+   "depois": "64d1f3bf618a0e442d843658a6b1b6f48692232ad1b73391de6b1a63ff6eb2c8",
+   "motivo": "Bloco novo: estilos do botão Dupla, dos botões Aluno 1/Aluno 2 lado a lado e da faixa de contagem do Aluno 2 (mesmo visual da faixa de intervalo existente, acima dela)."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-treino-dupla",
+   "antes": null,
+   "depois": "6bbf333d7ff15b46c1e8c74f60cc8f29bb4b9d250b1efb2ef9d98463d1b5a3c6",
+   "motivo": "Bloco novo: botão Dupla (liga/desliga, guardado no aparelho); com ele ligado, o intervalo de cada exercício vira Aluno 1 (o intervalo de sempre, sem mudança) e Aluno 2 (segunda vaga nativa do APK, Android.startStudentRest/cancelStudentRest, já existente e não usada por nenhuma página; sem ela, conta no app com som e vibração). Faixa ALUNO 2 com contagem e X para encerrar; a faixa do Aluno 1 passa a dizer ALUNO 1 na dupla."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
