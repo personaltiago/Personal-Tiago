@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**01/12/2026 23:5x (Claude): site do aluno — etapa 1 (entrada só para aluno) em PR de rascunho.** Tiago (23:44): no site novo do aluno, entrada igual à do app, sem "Professor"; escolheu a versão com um botão principal ("1", 23:46). `site-aluno/montar.cjs` injeta o bloco `ap-site-aluno-entrada` numa cópia do index do pacote (o pacote não muda). Mantido "Entrar com e-mail e senha" para alunos com essa conta. Testado no Chrome (entrada e formulário de e-mail como Aluno, sem erros). Nada publicado; Firebase não tocado.
+
 **01/12/2026 (Claude): 1.12.329 (seq 435) "Avaliação física aparece sozinha para o aluno" aprovado (17:34), mesclado (PR #107) e assinado (execução 46750394009, conteudo-46750394009-1; assinado SHA-256 94de0756…, sem a assinatura idêntico ao proposto). Referência 1.12.329/435. Falta importar, publicar e testar com um aluno.**
 - **Pedido (Tiago, 16:25):** na tela "Avaliações corporais" do aluno as abas pediam PDF, mas o professor já tem a avaliação completa. Escolheu a etapa 1 (medidas, peso e composição; fotos depois) e autorizou levar esses dados ao Firebase ("Sim a 1", 16:27). Às 17:27 decidiu que fotos não vão para o app (ele manda pelo WhatsApp).
 - **Antes:** a avaliação ficava só no aparelho do professor (IndexedDB `tiago-lima-avaliacoes-v1`); para o aluno ia só o treino. A tela do aluno era a prévia antiga (PDF + demonstração).
