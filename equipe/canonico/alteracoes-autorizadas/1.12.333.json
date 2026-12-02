@@ -1,0 +1,30 @@
+{
+ "versao": "1.12.333",
+ "sequencia": 439,
+ "titulo": "Evolução mostra a primeira carga e quanto o aluno subiu",
+ "base": {
+  "referencia": "pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte",
+  "impressao": "f56de2e51f61db2d3a5b384ab6a712f1b9845d537552047ff6cca7e59c662e61"
+ },
+ "pedido": "Tiago (02/12/2026 09:27–09:30, chat, print circulado): \"tem que ficar registrado o primeiro peso para sempre, pra pessoa ver a evolução, a carga atual e o peso a mais que ela está pegando\".",
+ "aprovado_por": "Pedido explícito do Tiago no chat. Mesclagem, assinatura e publicação: pendentes de aprovação.",
+ "gerador": "tools/gerar-evolucao-primeira-carga-1.12.333.cjs (inserção direta sobre a referência 1.12.332)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-primeira-carga",
+   "antes": null,
+   "depois": "9c4aedcc9f92cc5cd7ef430feba33b2a60375862e833192c54cd3b89232bacbe",
+   "motivo": "Bloco novo (depois de ap-evolucao-sem-fotos): na aba Cargas da Evolução do aluno, depois que a tela é montada, troca o resumo de cada exercício (antes: Primeira/Última/Variação no período) por Primeira carga (1ª série concluída do primeiro treino com carga, em todo o histórico), Carga atual (maior carga do treino mais recente) e Evolução (atual − primeira). Usa APEvolutionReport.report com start 0. Não muda o gráfico, o período, o histórico por série, a aba Repetições nem o que é salvo."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "64668748e19271607232929da6ee8ad1603c58a64a1f4359aa10a5db3ec7b2d2",
+   "depois": "88c0abb2530ff5a2a9aa7c318d3a036a52d702b14566869f277d1f457b81ad2b",
+   "motivo": "Só a posição do bloco novo, logo depois de ap-evolucao-sem-fotos."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

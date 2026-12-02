@@ -394,6 +394,14 @@
    "publicado": "não",
    "instalado": "sim: Tiago confirmou no chat (\"Já estalei\", 02/12/2026 09:13) que importou o arquivo assinado conteudo-46887146024-1 no app dele.",
    "validado": "não"
+  },
+  "1.12.333": {
+   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-primeira-carga-1.12.333.cjs a partir de 1.12.332/438; SHA-256 fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [
