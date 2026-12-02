@@ -51,11 +51,11 @@ const treino = {id: 'w1', name: 'Treino A', exercises: [{name: 'Supino Inclinado
   r = await resumo(pg);
   conferir('15/15/15 → 15/16/15: ▲ +0,3 verde', igual(r['Supino Inclinado com Halteres'], ['Média inicial: 15 kg', 'Média atual: 15,3 kg', 'Evolução: ▲ +0,3 kg [up]']), JSON.stringify(r['Supino Inclinado com Halteres']));
   conferir('tríceps igual: 0 kg cinza', igual(r['Tríceps na Polia com Corda'], ['Média inicial: 30 kg', 'Média atual: 30 kg', 'Evolução: 0 kg [flat]']), JSON.stringify(r['Tríceps na Polia com Corda']));
-  await pg.screenshot({path: SHOTS + '/335-sobe.png'}); await c.close();
+  await pg.locator('#historyContent .ev-ex-row').first().screenshot({path: SHOTS + '/335-sobe.png'}); await c.close();
   ({pg, c} = await abrir('/335.html', [sessao(HOJE - 7 * DIA, [15, 15, 15], [30, 30, 30]), sessao(HOJE, [15, 15, 12], [30, 30, 30])]));
   r = await resumo(pg);
   conferir('15/15/15 → 15/15/12: Regressão ▼ −1 vermelho', igual(r['Supino Inclinado com Halteres'], ['Média inicial: 15 kg', 'Média atual: 14 kg', 'Regressão: ▼ −1 kg [down]']), JSON.stringify(r['Supino Inclinado com Halteres']));
-  await pg.screenshot({path: SHOTS + '/335-cai.png'}); await c.close();
+  await pg.locator('#historyContent .ev-ex-row').first().screenshot({path: SHOTS + '/335-cai.png'}); await c.close();
   // 3) Mais séries com menos peso não conta como evolução (a soma contaria).
   ({pg, c} = await abrir('/335.html', [sessao(HOJE - 7 * DIA, [15, 15, 15], [30, 30, 30]), sessao(HOJE, [14, 14, 14, 14], [30, 30, 30])]));
   r = await resumo(pg);
