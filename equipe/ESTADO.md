@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 18:20: 1.12.336 assinado (conteudo-46982868009-1); sem a assinatura idêntico ao proposto.**
 **02/12/2026 (Claude): proposto 1.12.336 (seq 442), Publicar pelo app via GitHub (SHA-256 bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b).**
 - **Pedido:** Tiago (17:55–17:58) quer continuar publicando pelo botão do app, sem depender do Claude.
 - **Como:** só o bloco `ap-distribution-controls` (index.html; fonte legível `tools/publicar-github/ap-distribution-controls.js`). O botão Publicar chama `POST /repos/personaltiago/Personal-Tiago/actions/workflows/publicar-site-aluno.yml/dispatches` (ref main, inputs versao/notas) com a chave de publicação do GitHub guardada só no aparelho (localStorage `ap-publicacao-github`) e espera `https://agenda-personal-bdb58.web.app/api/manifest` mostrar a versão. `publicar-site-aluno.yml`: entrada `notas`, versão validada por expressão regular, sem `${{ }}` dentro de comandos. Hosting: CORS `*` em `/api/manifest`, `/api/bundle/**`, `/api/android-installer`.

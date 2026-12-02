@@ -422,7 +422,7 @@
   "1.12.336": {
    "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-publicar-pelo-github-1.12.336.cjs a partir de 1.12.335/441; SHA-256 bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b",
    "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 18:11), depois de ver as capturas da Central (chave e publicação concluída).",
-   "assinado": "não",
+   "assinado": "sim: PR #146 mesclado; execução 46982868009 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46982868009-1 (arquivo assinado SHA-256 feffcc860e81f4c7df2e5dd8dacf8797d6e07a4023fcdffd246929109c998e1a; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
