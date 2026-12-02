@@ -246,11 +246,35 @@ function montar(pacotePath, saida) {
   // Qual pacote está no ar: o aviso de versão nova (ap-site-aluno-atualiza) e o sincronizar-site-aluno.yml leem este arquivo.
   const sha256 = require('node:crypto').createHash('sha256').update(fs.readFileSync(pacotePath)).digest('hex');
   fs.writeFileSync(path.join(saida, 'versao.json'), JSON.stringify({version: pacote.version, sequence: pacote.sequence, sha256, indice}) + '\n');
+  distribuicao(pacote, fs.readFileSync(pacotePath), saida);
   return path.join(saida, 'index.html');
+}
+
+// Etapa 2 da saída do ChatGPT (Tiago, 02/12/2026 16:21 "Pode começar a etapa 2"): o próprio site passa a servir, como arquivos
+// fixos, o que o APK do professor lê do servidor do ChatGPT (UpdateManager.SITE_URL): /api/manifest (versão publicada) e
+// /api/bundle/<uuid> (o pacote ASSINADO, byte a byte). Mesmo formato que o APK exige (UpdateManifest.validate): format 1,
+// appId, bridgeVersion 3, dataSchema 4, size até 32 MB, sha256 e bundlePath /api/bundle/<36 caracteres>.
+// O instalador Android (/api/android-installer) é escrito pelo publicar-site-aluno.yml a partir da Release oficial do GitHub.
+// Enquanto o APK não apontar para cá, estes arquivos não mudam nada para ninguém.
+const APP_ID = 'com.tiagolima.agendapersonal';
+function distribuicao(pacote, bytes, saida, agora = new Date()) {
+  if (bytes.length < 1 || bytes.length > 32 * 1024 * 1024) throw new Error('pacote fora do tamanho aceito pelo APK (1 byte a 32 MB)');
+  if (pacote.appId !== APP_ID || pacote.bridgeVersion !== 3 || pacote.dataSchema !== 4) throw new Error('pacote de outro app ou formato');
+  if (!/^\d+\.\d+\.\d+$/.test(pacote.version) || !Number.isSafeInteger(pacote.sequence) || pacote.sequence < 1) throw new Error('versão inválida');
+  const sha256 = require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+  // Nome fixo por conteúdo (o mesmo pacote sempre gera o mesmo endereço): primeiros 32 hex do SHA-256 no formato 8-4-4-4-12.
+  const id = [sha256.slice(0, 8), sha256.slice(8, 12), sha256.slice(12, 16), sha256.slice(16, 20), sha256.slice(20, 32)].join('-');
+  const notas = String(pacote.update && pacote.update.summary || pacote.notes || '').trim().slice(0, 1200);
+  const manifesto = {available: true, format: 1, appId: APP_ID, bridgeVersion: 3, dataSchema: 4, version: pacote.version,
+    sequence: pacote.sequence, size: bytes.length, sha256, bundlePath: '/api/bundle/' + id, notes: notas, publishedAt: agora.toISOString()};
+  fs.mkdirSync(path.join(saida, 'api', 'bundle'), {recursive: true});
+  fs.writeFileSync(path.join(saida, 'api', 'bundle', id), bytes);
+  fs.writeFileSync(path.join(saida, 'api', 'manifest'), JSON.stringify(manifesto));
+  return manifesto;
 }
 if (require.main === module) {
   const [pac, out = path.join(__dirname, 'public')] = process.argv.slice(2);
   if (!pac) { console.error('uso: node site-aluno/montar.cjs <pacote.agenda.json> [saida]'); process.exit(2); }
   console.log(montar(path.resolve(pac), path.resolve(out)));
 }
-module.exports = {montar, BLOCO, BLOCO_API, API};
+module.exports = {montar, distribuicao, BLOCO, BLOCO_API, API};
