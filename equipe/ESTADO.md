@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 (Claude): proposto em PR — site do aluno: tela "Instalar" ao abrir o link (Android: 1 toque + pergunta do sistema; iPhone: 2 toques do Safari) e prévia do link com o ícone AP no WhatsApp (pedido do Tiago, 10:40). Só `site-aluno/montar.cjs`. Chrome 13/13 (`equipe/testes/navegador/site-instalar-direto/`).**
 **02/12/2026 (Claude): `sincronizar-site-aluno.yml` só segue publicação MAIS NOVA que a do site (nunca volta de versão). Fluxo desligado até este ajuste entrar; site republicado à mão com 1.12.333 (já com o aviso de versão nova e `versao.json`).**
 **02/12/2026 (Claude): #129 (aviso de versão nova) mesclado. #123: `sincronizar-site-aluno.yml` — o site segue sozinho, em até ~15 min, a versão que o Tiago publica pelo app (só pacote aprovado e assinado da cadeia). Aprovados pelo Tiago às 10:25.**
 **02/12/2026 (Claude): proposto em PR — aviso de versão nova no site do aluno (pedido do Tiago, 10:17): janela "Nova versão do aplicativo / Atualizar agora" e aviso no sininho quando o site no ar tem versão mais nova que a página aberta. Só `site-aluno/montar.cjs` (bloco `ap-site-aluno-atualiza` + `versao.json`); não muda o pacote. Teste no Chrome 12/12 (`equipe/testes/navegador/site-aviso-atualizacao/`).**

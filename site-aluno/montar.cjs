@@ -61,7 +61,68 @@ const INSTALAVEL = '<link rel="manifest" href="/manifest.webmanifest">'
   + '<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">'
   + '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
   + '<meta name="apple-mobile-web-app-title" content="Agenda Personal">'
-  + '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">';
+  + '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+  // Prévia do link no WhatsApp (foto do ícone AP, título e texto), como o link antigo do github.io.
+  + '<meta property="og:type" content="website"><meta property="og:site_name" content="Agenda Personal">'
+  + '<meta property="og:title" content="Agenda Personal — Instale no seu celular">'
+  + '<meta property="og:description" content="Toque para abrir e instalar o app do aluno.">'
+  + '<meta property="og:url" content="https://agenda-personal-bdb58.web.app/">'
+  + '<meta property="og:image" content="https://agenda-personal-bdb58.web.app/icon-512.png">'
+  + '<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">'
+  + '<meta name="description" content="Toque para abrir e instalar o app do aluno.">';
+
+// Instalar direto ao abrir o link (pedido do Tiago, 02/12/2026 10:40): fora do app instalado, aparece uma tela com um botão
+// "Instalar". No Android (Chrome) o botão abre a pergunta do próprio sistema (beforeinstallprompt); nenhum site instala sem esse
+// toque. No iPhone a Apple não deixa o site abrir a instalação: a tela mostra os dois toques do Safari. Se já estiver instalado
+// (aberto pelo ícone) ou o navegador não oferecer instalação, nada aparece. "Continuar sem instalar" evita prender o aluno.
+const BLOCO_INSTALAR = `<script id="ap-site-aluno-instalar">(function(){
+'use strict';
+var solto=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(solto)return;
+var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+var pedido=null,tela=null;
+var VERDE='#a8f03c';
+function base(conteudo){
+  if(tela&&tela.isConnected)tela.remove();
+  tela=document.createElement('div');tela.id='apSiteInstalar';tela.setAttribute('role','dialog');tela.setAttribute('aria-modal','true');tela.setAttribute('aria-labelledby','apSiteInstalarT');
+  tela.style.cssText='position:fixed;inset:0;z-index:2147482980;display:flex;align-items:center;justify-content:center;padding:28px 22px;background:radial-gradient(120% 60% at 50% 0%,rgba(168,240,60,.16),transparent 60%),#07080a;color:#f3f5f0;font-family:Roboto,Arial,sans-serif;text-align:center;overflow:auto';
+  tela.innerHTML='<div style="width:100%;max-width:360px"><img src="/icon-192.png" alt="" width="112" height="112" style="display:block;margin:0 auto 22px;border-radius:26px;box-shadow:0 10px 40px rgba(168,240,60,.25)">'
+   +'<h1 id="apSiteInstalarT" style="margin:0 0 8px;font-size:26px;line-height:1.2">Agenda Personal</h1>'+conteudo
+   +'<button type="button" data-i="pular" style="margin-top:18px;border:0;background:transparent;color:#8d9188;font-size:14px;min-height:40px">Continuar sem instalar</button></div>';
+  tela.querySelector('[data-i="pular"]').onclick=fechar;
+  (document.body||document.documentElement).appendChild(tela);
+}
+function fechar(){if(tela){tela.remove();tela=null}try{sessionStorage.setItem('ap-site-instalar-pulou','1')}catch(e){}}
+function pulou(){try{return sessionStorage.getItem('ap-site-instalar-pulou')==='1'}catch(e){return false}}
+function android(){
+  if(!pedido||pulou())return;
+  base('<p style="margin:0 0 26px;font-size:16px;line-height:1.45;color:#c4c8bf">Instale o app do aluno no seu celular.</p>'
+   +'<button type="button" data-i="instalar" style="display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:'+VERDE+';color:#0b0d08;font-size:18px;font-weight:800;box-shadow:0 8px 28px rgba(168,240,60,.35)">Instalar</button>');
+  tela.querySelector('[data-i="instalar"]').onclick=function(){
+    var p=pedido;pedido=null;if(!p)return;
+    p.prompt();
+    Promise.resolve(p.userChoice).then(function(r){if(r&&r.outcome==='accepted')pronto();else fechar()}).catch(fechar);
+  };
+}
+function pronto(){
+  base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf">Pronto! O app está sendo instalado.<br>Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial.</p>');
+  tela.querySelector('[data-i="pular"]').textContent='Fechar';
+}
+function iphone(){
+  if(pulou())return;
+  var seta='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  var mais='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-5px"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  var passo=function(n,t){return '<div style="display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;margin-top:10px;border-radius:14px;background:#14161a;border:1px solid #2a2e27"><b style="flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:'+VERDE+';color:#0b0d08">'+n+'</b><span style="font-size:15.5px;line-height:1.4">'+t+'</span></div>'};
+  base('<p style="margin:0 0 14px;font-size:16px;line-height:1.45;color:#c4c8bf">Para instalar no iPhone:</p>'
+   +passo(1,'Toque em <b>Compartilhar</b> '+seta+' na barra do Safari')
+   +passo(2,'Toque em <b>Adicionar à Tela de Início</b> '+mais));
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;android()});
+window.addEventListener('appinstalled',function(){pedido=null;pronto()});
+function iniciar(){if(ios)iphone()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
+window.APSiteInstalar=Object.freeze({android:android,iphone:iphone});
+})();</script>`;
 const MANIFESTO = {
   id: '/', name: 'Agenda Personal', short_name: 'Agenda Personal',
   description: 'Área do aluno: treinos, evolução, agenda e pagamentos.',
@@ -153,7 +214,7 @@ function montar(pacotePath, saida) {
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
   fs.mkdirSync(saida, {recursive: true});
   const indice = require('node:crypto').createHash('sha256').update(html).digest('hex');
-  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
+  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence, indice) + BLOCO_INSTALAR + html.slice(fim);
   // O desvio dos endereços /api/ precisa vir antes de qualquer script da página.
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
   if (!head) throw new Error('index.html sem <head>');
