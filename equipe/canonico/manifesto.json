@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.332",
-  "sequencia": 438,
-  "arquivo": "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
-  "sha256": "5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
+  "versao": "1.12.333",
+  "sequencia": 439,
+  "arquivo": "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
+  "sha256": "fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou no chat (02/12/2026 09:13, \"Já estalei\") que instalou o 1.12.332 assinado (conteudo-46887146024-1, SHA-256 45973acb…), depois de abrir a página do pré-lançamento (print às 09:08). Confirmação por mensagem, sem print da versão instalada. O 1.12.332 inclui o 1.12.331 e anteriores. Antes: 1.12.327 — Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu",
+  "id": "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
-  "sha256": "fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
-  "versao_efetiva": "1.12.333",
-  "sequencia_efetiva": 439,
-  "proxima_versao_livre": "1.12.334",
-  "proxima_sequencia_livre": 440,
-  "impressao": "f7718967c31a36cfefec763a98b2f54a096659adb683bbf2dc9b5f5469116440"
+  "arquivo": "AgendaPersonal-1.12.334-Servidor-Firebase-Para-Revisar.agenda.json",
+  "sha256": "8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075",
+  "versao_efetiva": "1.12.334",
+  "sequencia_efetiva": 440,
+  "proxima_versao_livre": "1.12.335",
+  "proxima_sequencia_livre": 441,
+  "impressao": "31fbe2d1406d21670c1dc134231226110ad0fbffc933e61fef23c2347c5528ec"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -930,7 +930,7 @@
     "aprovado": "sim: Tiago aprovou no chat (\"aprova a 333\", 02/12/2026 09:44).",
     "assinado": "sim: PR #124 mesclado (commit 6a3032255c9fe34817f4fd90385214baa9193cd9); execução 46894856094 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46894856094-1 (arquivo assinado SHA-256 13bd6077b90fd2125514b9e405a1e7c498612cdc7d8e462f05b376a1625a49ca; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "sim (site do aluno): execução 46896760113 do Publicar site do aluno (02/12/2026 ~09:55, Tiago: \"Eu quero instalar, pode fazer o app\"), já com o site instalável (PR #126), agenda-personal-bdb58.web.app.",
-    "instalado": "não",
+    "instalado": "sim: Tiago confirmou no chat (\"eu já instalei 33\", 02/12/2026 14:42) que instalou o 1.12.333 assinado (conteudo-46894856094-1) no app dele.",
     "validado": "não"
    }
   },
@@ -945,7 +945,7 @@
    "status": {
     "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-servidor-firebase-1.12.334.cjs a partir de 1.12.333/439; SHA-256 8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075",
     "aprovado": "sim: Tiago aprovou no chat (\"Aprovo\", 02/12/2026 14:50), depois de publicar as regras do Firestore (14:46).",
-    "assinado": "não",
+    "assinado": "sim: PR #136 mesclado (commit ddca60f1538ef3086bfde7db422215fabf9ab1c1); execução 46950215824 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46950215824-1 (arquivo assinado SHA-256 3a9c87d622c25bbbe4f26bd4f32494d082258db7d2e1857c0ef88252219e27b6; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -954,6 +954,11 @@
  ],
  "blocos": {
   "index.html": {
+   "ap-servidor-firebase": {
+    "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-native-store": {
     "hash": "e666831ebde1e9b141829b990c2658e258d1d706d881994500bb23a165638822",
     "area": "geral",
@@ -1615,12 +1620,17 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "88c0abb2530ff5a2a9aa7c318d3a036a52d702b14566869f277d1f457b81ad2b",
+    "hash": "72a063b8d79110a1b4b7843be3b9196a68be79b26e3320745dad4595c20fd84c",
     "area": "geral",
     "vezes": 1
    }
   },
   "professor.html": {
+   "ap-servidor-firebase": {
+    "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-native-store": {
     "hash": "20d8148e583bbc8cc6650bcf2e3cff20d2e8a3ca502506f4538d0b7f8e5c97a1",
     "area": "geral",
@@ -2407,7 +2417,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "00c347c3a39e64fea4c99d989fd955c6e7fc0eb4e5e6a6526e977a321d7a8fd8",
+    "hash": "85d6e78e1712468a9ffabe187c1a952a51d74702681db8e20bd0d85576d484bf",
     "area": "geral",
     "vezes": 1
    }
@@ -2550,6 +2560,11 @@
    }
   },
   "cadastro.html": {
+   "ap-servidor-firebase": {
+    "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-registration-photo-css": {
     "hash": "154e06cca94e88c701d76dd4f05457873b6978530e1f17055f48e9df661ebe0e",
     "area": "cadastro",
@@ -2621,7 +2636,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "c64db7319bbad5d0cfe1ad8eefbb6bf16f538b14c76b5b383bc8fdc4474a47f8",
+    "hash": "86d79bde7e2a70cc86b47ac13a3a33df536ba32d8fd7ddeb809e774e2d7dae7e",
     "area": "geral",
     "vezes": 1
    }
@@ -3486,6 +3501,10 @@
    {
     "hash": "88c0abb2530ff5a2a9aa7c318d3a036a52d702b14566869f277d1f457b81ad2b",
     "desde": "1.12.333"
+   },
+   {
+    "hash": "72a063b8d79110a1b4b7843be3b9196a68be79b26e3320745dad4595c20fd84c",
+    "desde": "1.12.334"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4506,6 +4525,10 @@
    {
     "hash": "00c347c3a39e64fea4c99d989fd955c6e7fc0eb4e5e6a6526e977a321d7a8fd8",
     "desde": "1.12.330"
+   },
+   {
+    "hash": "85d6e78e1712468a9ffabe187c1a952a51d74702681db8e20bd0d85576d484bf",
+    "desde": "1.12.334"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -4754,6 +4777,10 @@
    {
     "hash": "c64db7319bbad5d0cfe1ad8eefbb6bf16f538b14c76b5b383bc8fdc4474a47f8",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "86d79bde7e2a70cc86b47ac13a3a33df536ba32d8fd7ddeb809e774e2d7dae7e",
+    "desde": "1.12.334"
    }
   ],
   "professor.html|ap-registration-hub-css": [
@@ -5048,6 +5075,24 @@
    {
     "hash": "9c4aedcc9f92cc5cd7ef430feba33b2a60375862e833192c54cd3b89232bacbe",
     "desde": "1.12.333"
+   }
+  ],
+  "index.html|ap-servidor-firebase": [
+   {
+    "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+    "desde": "1.12.334"
+   }
+  ],
+  "professor.html|ap-servidor-firebase": [
+   {
+    "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+    "desde": "1.12.334"
+   }
+  ],
+  "cadastro.html|ap-servidor-firebase": [
+   {
+    "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+    "desde": "1.12.334"
    }
   ]
  },
