@@ -40,11 +40,12 @@ function overdue(area){
   const s=window.APBilling.status(b);
   return s.kind==='overdue'&&(b.manualOverdue===true||(typeof s.days==='number'&&s.days<=-1));
 }
-// Tela "Mensalidade pendente" no visual pedido pelo Tiago (imagem de 02/12/2026), na cor do tema do aluno.
+// Tela "Mensalidade pendente": é a própria imagem enviada pelo Tiago (02/12/2026, versão roxa, já sem "Atualizações do
+// aplicativo"). Só as partes coloridas com brilho mudam para a cor do tema do aluno (recoloridas no aparelho); valor,
+// vencimento e chave Pix são escritos com os dados do aluno (na imagem esses textos foram apagados).
 function whats(){const d=String(window.__AP_STUDENT_CONTEXT?.area?.trainer?.whatsapp||'').replace(/\\D/g,'');return /^55\\d{10,11}$/.test(d)?d:''}
 function accent(){try{const c=(typeof prefs==='function'?prefs():{})?.color;if(c&&/^#[0-9a-f]{6}$/i.test(c))return c.toLowerCase()}catch(_){}return '#138cff'}
 function rgbOf(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
-function lum(r,g,b){const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)}
 function money(c){return c==null?'a combinar':(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function dmy(d){const p=String(d||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -55,100 +56,90 @@ function waHref(b){
   const msg='Olá! Realizei o pagamento da minha mensalidade ('+money(b.amountCents)+(b.dueDate?', vencimento '+dmy(b.dueDate):'')+'). Vou mandar o comprovante aqui.';
   return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg);
 }
-const ICON={
-  cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01" stroke-width="2.4"/></svg>',
-  key:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="8.5" r="4.5"/><path d="M12.3 11.7 4 20M6.5 17.5l2.2 2.2M8.8 15.2l1.8 1.8"/></svg>',
-  copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>',
-  send:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.2 13.8M21 3l-6.8 18-4-7.2L3 9.8 21 3Z"/></svg>',
-  sync:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.6l1.7-2.1M20 20v-4.5h-4.5"/></svg>',
-  out:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>',
-  pay:'<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="5" width="38" height="38" rx="10" fill="rgba(var(--apb-rgb),.12)"/><rect x="12" y="12" width="9" height="9" rx="2"/><rect x="27" y="12" width="9" height="9" rx="2"/><rect x="12" y="27" width="9" height="9" rx="2"/><path d="M27 27h4v4M36 27v.01M27 36h.01M31.5 36H36v-4.5" stroke-linecap="round"/></svg>'
-};
+const TELA='__IMG_TELA__';
+function hsv(r,g,b){const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return [h,mx?d/mx:0,mx/255]}
+// Recolore o roxo da imagem (bordas, brilhos, botões, cadeado, faixa, reflexos) para o tom do tema; preto, cinza, branco e o
+// ícone do Pix (verde-água, ~175°, longe do roxo ~250–300°) não mudam.
+const cache={};
+function recolor(hex){
+  if(cache[hex])return cache[hex];
+  cache[hex]=new Promise(ok=>{const im=new Image();im.onload=()=>{
+    const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
+    const [tr,tg,tb]=rgbOf(hex),[th,ts,tv]=hsv(tr,tg,tb);
+    const d=x.getImageData(0,0,c.width,c.height),p=d.data;
+    for(let i=0;i<p.length;i+=4){
+      const r=p[i],g=p[i+1],b=p[i+2];if(b<=g+6)continue;
+      const [h,s,v]=hsv(r,g,b),dh=Math.abs(h-274);if(dh>42||s<.06)continue;
+      const w=Math.min(1,(42-dh)/14)*Math.min(1,(s-.06)/.14);
+      // mesmo brilho (v), matiz e saturação do tema
+      const S=s*(.35+.65*ts),V=v*(.55+.45*tv),C=V*S,X=C*(1-Math.abs((th/60)%2-1)),m=V-C,k=Math.floor(th/60)%6;
+      const [a,bb,cc]=[[C,X,0],[X,C,0],[0,C,X],[0,X,C],[X,0,C],[C,0,X]][k];
+      p[i]=r+((a+m)*255-r)*w;p[i+1]=g+((bb+m)*255-g)*w;p[i+2]=b+((cc+m)*255-b)*w;
+    }
+    x.putImageData(d,0,0);ok(c.toDataURL('image/jpeg',.9));
+  };im.onerror=()=>ok(TELA);im.src=TELA});
+  return cache[hex];
+}
 const CSS=\`
-#apStudentAccessBlocked.apb{--apb-bg:#07070a;background:radial-gradient(120% 55% at 50% -8%,rgba(var(--apb-rgb),.34),transparent 62%),radial-gradient(60% 22% at 50% 104%,rgba(var(--apb-rgb),.12),transparent 70%),linear-gradient(180deg,#0d0c11 0%,var(--apb-bg) 55%,#050507 100%)!important;color:#f3f1f6;font-family:Roboto,"Segoe UI",Arial,sans-serif!important;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))!important;align-items:flex-start!important;overscroll-behavior:contain}
-#apStudentAccessBlocked.apb::before,#apStudentAccessBlocked.apb::after{content:"";position:fixed;bottom:0;width:clamp(84px,26vw,132px);aspect-ratio:138/462;pointer-events:none;background:no-repeat center bottom/100% 100%}
-#apStudentAccessBlocked.apb::before{left:0;background-image:url(__IMG_BL__);-webkit-mask-image:radial-gradient(95% 78% at 0% 100%,#000 40%,transparent 100%);mask-image:radial-gradient(95% 78% at 0% 100%,#000 40%,transparent 100%)}
-#apStudentAccessBlocked.apb::after{right:0;aspect-ratio:143/500;background-image:url(__IMG_BR__);-webkit-mask-image:radial-gradient(95% 78% at 100% 100%,#000 40%,transparent 100%);mask-image:radial-gradient(95% 78% at 100% 100%,#000 40%,transparent 100%)}
-.apb-hero{position:relative;width:calc(100% + 32px);margin:calc(-1 * max(18px,env(safe-area-inset-top))) -16px -16px;padding-top:max(18px,env(safe-area-inset-top));height:clamp(150px,44vw,200px);box-sizing:content-box;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;overflow:hidden}
-.apb-ph{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 97%);mask-image:linear-gradient(180deg,#000 55%,transparent 97%)}
-.apb-p{position:absolute;top:0;bottom:0;width:62%;background:no-repeat center/cover}
-.apb-p.l{left:0;background-image:url(__IMG_HL__);background-position:left top;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)}
-.apb-p.r{right:0;background-image:url(__IMG_HR__);background-position:right top;-webkit-mask-image:linear-gradient(270deg,#000 62%,transparent 100%);mask-image:linear-gradient(270deg,#000 62%,transparent 100%)}
-.apb-w{position:relative;z-index:1;width:100%;max-width:440px;margin:0 auto auto;display:flex;flex-direction:column;align-items:center;text-align:center}
-.apb-shield{position:relative;z-index:2;width:clamp(96px,29vw,124px);height:auto;margin:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.7))}
-.apb-shield .lk{filter:drop-shadow(0 0 8px rgba(var(--apb-rgb),.85)) drop-shadow(0 0 18px rgba(var(--apb-rgb),.45))}
-.apb-ban{position:relative;z-index:2;width:100%;padding:14px 58px 13px;background:linear-gradient(180deg,#1b1a20,#0c0b0f);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.apb-ban::before{content:"";position:absolute;inset:0;clip-path:inherit;padding:1.5px;background:linear-gradient(90deg,rgba(var(--apb-rgb),.95),rgba(var(--apb-rgb),.35) 30%,rgba(var(--apb-rgb),.35) 70%,rgba(var(--apb-rgb),.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.apb-ban::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;background:rgb(var(--apb-rgb));box-shadow:0 0 12px 2px rgba(var(--apb-rgb),.8)}
-.apb-chev{position:absolute;top:50%;width:26px;height:18px;margin-top:-9px;color:rgb(var(--apb-rgb));filter:drop-shadow(0 0 6px rgba(var(--apb-rgb),.85))}
-.apb-chev path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.apb-chev.l{left:20px}.apb-chev.r{right:20px;transform:scaleX(-1)}
-.apb-t{margin:0;font-family:"sans-serif-condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif;font-stretch:condensed;font-style:italic;font-weight:900;font-size:34px;line-height:1.05;letter-spacing:-.3px;text-transform:uppercase;white-space:nowrap;outline:none;display:inline-block;transform-origin:center}
-.apb-t .a{background:linear-gradient(180deg,#fff 0%,#d9d9de 48%,#9a9aa3 52%,#e8e8ec 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
-.apb-t .b{color:rgb(var(--apb-rgb));text-shadow:0 0 14px rgba(var(--apb-rgb),.55)}
-.apb-lead{margin:16px 6px 6px;font-size:clamp(16px,4.6vw,19px);line-height:1.3;font-weight:700;color:#ecebf0}
-.apb-sub{margin:0 10px;font-size:clamp(14px,3.9vw,16px);line-height:1.4;color:#b9b7c2}
-.apb-hr{width:100%;height:1px;margin:16px 0 18px;background:linear-gradient(90deg,transparent,rgba(var(--apb-rgb),.9),transparent);box-shadow:0 0 10px rgba(var(--apb-rgb),.6)}
-.apb-card{width:100%;padding:18px 16px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(26,25,31,.92),rgba(10,10,13,.94));border:1.5px solid rgba(var(--apb-rgb),.85);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 22px rgba(var(--apb-rgb),.28),inset 0 1px 0 rgba(255,255,255,.05);text-align:left}
-.apb-row{display:grid;grid-template-columns:clamp(52px,16vw,72px) 1px 1fr;gap:clamp(10px,3.4vw,14px);align-items:center}
-.apb-ic{width:clamp(48px,14vw,64px);height:auto;color:rgb(var(--apb-rgb));justify-self:center;filter:drop-shadow(0 0 10px rgba(var(--apb-rgb),.45))}
-.apb-vr{align-self:stretch;background:linear-gradient(180deg,transparent,rgba(255,255,255,.2),transparent)}
-.apb-lb{margin:0;font-size:15px;font-weight:600;color:#ecebf0}
-.apb-v{margin:2px 0 8px;font-size:clamp(34px,10.5vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.5px;color:rgb(var(--apb-rgb));text-shadow:0 0 18px rgba(var(--apb-rgb),.45);white-space:nowrap}
-.apb-ln{display:flex;align-items:center;gap:8px;margin:5px 0 0;font-size:clamp(13.5px,3.7vw,15px);color:#d8d6de;min-width:0}
-.apb-ln svg,.apb-btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.apb-ln b{color:#fff;font-weight:700;word-break:break-all;user-select:all}
-.apb-btn{-webkit-appearance:none;appearance:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:0;border-radius:14px;font:700 16px/1.2 Roboto,"Segoe UI",Arial,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,filter .12s}
-.apb-btn:active{transform:scale(.98);filter:brightness(1.1)}
-.apb-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.apb-copy{margin-top:16px;color:#fff;border:1.5px solid rgba(var(--apb-rgb),.9);background:linear-gradient(180deg,rgba(var(--apb-rgb),.42),rgba(var(--apb-rgb),.16));box-shadow:0 0 14px rgba(var(--apb-rgb),.3),inset 0 1px 0 rgba(255,255,255,.12)}
-.apb-st:empty{display:none}
-.apb-st{margin:8px 0 0;font-size:13px;text-align:center;color:#9fe2bd}
-.apb-wa{margin-top:18px;min-height:60px;font-size:clamp(16px,4.6vw,18px);color:var(--apb-on);border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),rgb(var(--apb-rgb));box-shadow:0 8px 26px rgba(var(--apb-rgb),.45),0 0 0 1px rgba(0,0,0,.4)}
-.apb-wa svg{width:24px;height:24px}
-.apb-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:14px}
-.apb-two.one{grid-template-columns:1fr}
-.apb-sec{min-height:50px;padding:6px 10px;font-size:clamp(13px,3.5vw,14.5px);line-height:1.15;font-weight:600;color:#f1f0f4;border:1.5px solid rgba(255,255,255,.55);background:linear-gradient(180deg,#1d1c22,#0d0d11)}
-.apb-sec:active{border-color:rgb(var(--apb-rgb))}
-.apb-no{margin:4px 0 0;font-size:14px;color:#c9c7d0}
-@media (max-height:700px){.apb-hero{height:120px}.apb-shield{width:84px}.apb-lead{margin-top:12px}.apb-hr{margin:12px 0 14px}.apb-wa{margin-top:14px}}
-@media (prefers-reduced-motion:reduce){.apb-btn{transition:none}}
+#apStudentAccessBlocked.apb{background:#050507!important;color:#fff;padding:0!important;align-items:center!important;justify-content:center!important;overscroll-behavior:contain;font-family:"Nunito Sans",Nunito,Roboto,"Segoe UI",Arial,sans-serif!important}
+#apStudentAccessBlocked.apb::before{content:"";position:fixed;inset:-40px;background:var(--apb-img) center/cover no-repeat;filter:blur(26px) brightness(.26) saturate(1.05);pointer-events:none}
+.apb-st{position:relative;z-index:1;width:min(100vw,640px);aspect-ratio:1122/1402;container-type:inline-size;margin:auto;flex:none}
+.apb-st>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 3%,#000 96%,transparent);mask-image:linear-gradient(180deg,transparent,#000 3%,#000 96%,transparent)}
+.apb-st>img.v{visibility:hidden}
+.apb-tx{position:absolute;left:calc(100cqw*452/1122);height:calc(100cqw*44/1122);display:flex;align-items:center;white-space:nowrap;line-height:1;color:#f4f2f6;font-size:calc(100cqw*38/1122);letter-spacing:-.01em}
+.apb-tx b{font-weight:800;color:#fff}
+.apb-val{position:absolute;left:calc(100cqw*393/1122);top:calc(100cqw*666/1122);height:calc(100cqw*96/1122);display:flex;align-items:center;white-space:nowrap;font-weight:800;font-size:calc(100cqw*86/1122);letter-spacing:-.025em;line-height:1;color:rgb(var(--apb-rgb));background:linear-gradient(180deg,rgb(var(--apb-hi)) 8%,rgb(var(--apb-rgb)) 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 calc(100cqw*9/1122) rgba(var(--apb-rgb),.75)) drop-shadow(0 0 calc(100cqw*24/1122) rgba(var(--apb-rgb),.4))}
+.apb-hs{position:absolute;display:block;border:0;margin:0;padding:0;background:transparent;border-radius:calc(100cqw*22/1122);cursor:pointer;-webkit-tap-highlight-color:transparent;color:transparent;font-size:1px;overflow:hidden}
+.apb-hs:active{background:rgba(255,255,255,.08)}
+.apb-hs:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.apb-hs[aria-disabled="true"]{cursor:default}
+.apb-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;max-width:88vw;padding:10px 16px;border-radius:12px;background:rgba(20,20,24,.95);border:1px solid rgba(var(--apb-rgb),.7);color:#fff;font:600 14px/1.3 Roboto,Arial,sans-serif;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.apb-toast:empty{display:none}
+.apb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 \`;
-let lastKey='';
+function box(x0,y0,x1,y1){return 'left:'+(x0/11.22)+'%;top:'+(y0/14.02)+'%;width:'+((x1-x0)/11.22)+'%;height:'+((y1-y0)/14.02)+'%'}
+let lastKey='',toastT=0;
+function toast(el,t){const n=el.querySelector('.apb-toast');if(!n)return;n.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{n.textContent=''},2600)}
+function fitText(el){
+  const st=el.querySelector('.apb-st');if(!st)return;const W=st.clientWidth;
+  for(const [sel,max] of [['.apb-val',960],['.apb-tx',965]])for(const n of el.querySelectorAll(sel)){
+    n.style.transform='';n.style.transformOrigin='left center';const room=W*(max-(sel==='.apb-val'?393:452))/1122,w=n.scrollWidth;
+    if(w>room)n.style.transform='scaleX('+(room/w).toFixed(3)+')';
+  }
+}
 function design(){
   const el=document.getElementById('apStudentAccessBlocked'),ctx=window.__AP_STUDENT_CONTEXT,area=ctx?.area,b=area?.billing;
   if(!el||el.hidden||ctx?.role!=='student'||area?.enabled!==false||area?.paymentBlocked!==true||!b)return;
-  const ac=accent(),[r,g,bb]=rgbOf(ac),on=lum(r,g,bb)>.42?'#121116':'#ffffff',wa=waHref(b);
-  // No site do aluno (Firebase Hosting) não há atualizações do app: o botão some.
-  const showUpd=!(window.__AP_SITE_ALUNO===true||/\\.(web\\.app|firebaseapp\\.com)$/.test(location.hostname));
-  const key=[ac,b.pixKey,b.amountCents,b.dueDate,wa,showUpd].join('|');
-  if(key===lastKey&&el.querySelector('.apb-w'))return;
+  const ac=accent(),[r,g,bb]=rgbOf(ac),wa=waHref(b);
+  const key=[ac,b.pixKey,b.amountCents,b.dueDate,wa].join('|');
+  if(key===lastKey&&el.querySelector('.apb-st'))return;
   lastKey=key;
-  el.classList.add('apb');el.style.setProperty('--apb-rgb',r+','+g+','+bb);el.style.setProperty('--apb-on',on);
-  const shield='<svg class="apb-shield" viewBox="0 0 120 132" aria-hidden="true"><defs><linearGradient id="apbMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f6"/><stop offset=".35" stop-color="#8d8d96"/><stop offset=".6" stop-color="#e2e2e6"/><stop offset="1" stop-color="#5d5d66"/></linearGradient><radialGradient id="apbIn" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="rgba('+r+','+g+','+bb+',.42)"/><stop offset="1" stop-color="#0b0a0e"/></radialGradient></defs><path d="M60 4 108 20v40c0 34-21 56-48 68C33 116 12 94 12 60V20Z" fill="url(#apbIn)" stroke="url(#apbMetal)" stroke-width="5" stroke-linejoin="round"/><path d="M60 13 99 26v34c0 28-17 47-39 57-22-10-39-29-39-57V26Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/><g class="lk"><path d="M45 56v-9a15 15 0 0 1 30 0v9" fill="none" stroke="'+ac+'" stroke-width="7" stroke-linecap="round"/><rect x="36" y="55" width="48" height="40" rx="8" fill="'+ac+'"/><rect x="36" y="55" width="48" height="40" rx="8" fill="url(#apbMetal)" opacity=".14"/><path d="M60 70a5 5 0 0 0-2.6 9.3L56 87h8l-1.4-7.7A5 5 0 0 0 60 70Z" fill="#0b0a0e"/></g></svg>';
-  const card=b.pixKey
-    ?'<div class="apb-card"><div class="apb-row"><span class="apb-ic">'+ICON.pay+'</span><span class="apb-vr"></span><div style="min-width:0"><p class="apb-lb">Pagamento via Pix</p><p class="apb-v">'+esc(money(b.amountCents))+'</p>'+(b.dueDate?'<p class="apb-ln">'+ICON.cal+'<span>Vencimento em '+esc(dmy(b.dueDate))+'</span></p>':'')+'<p class="apb-ln">'+ICON.key+'<span>Chave Pix: <b id="apAccessPixKey">'+esc(b.pixKey)+'</b></span></p></div></div><button type="button" class="apb-btn apb-copy" data-access-action="copy-pix">'+ICON.copy+'Copiar chave Pix</button><p id="apAccessPixStatus" class="apb-st" role="status"></p></div>'
-    :'<div class="apb-card"><p class="apb-lb">Pagamento</p><p class="apb-v">'+esc(money(b.amountCents))+'</p>'+(b.dueDate?'<p class="apb-ln">'+ICON.cal+'<span>Vencimento em '+esc(dmy(b.dueDate))+'</span></p>':'')+'<p class="apb-no">Chave Pix ainda não configurada. Fale com seu professor.</p></div>';
-  el.innerHTML='<style>'+CSS+'</style><div class="apb-w"><div class="apb-hero"><div class="apb-ph"><i class="apb-p l"></i><i class="apb-p r"></i></div>'+shield+'</div>'
-    +'<div class="apb-ban"><svg class="apb-chev l" viewBox="0 0 26 18" aria-hidden="true"><path d="M2 2l7 7-7 7M9.5 2l7 7-7 7M17 2l7 7-7 7"/></svg><h1 id="apStudentAccessTitle" class="apb-t" tabindex="-1"><span class="a">Mensalidade </span><span class="b">pendente</span></h1><svg class="apb-chev r" viewBox="0 0 26 18" aria-hidden="true"><path d="M2 2l7 7-7 7M9.5 2l7 7-7 7M17 2l7 7-7 7"/></svg></div>'
-    +'<p class="apb-lead">Seu acesso está temporariamente bloqueado até a confirmação do pagamento.</p><p class="apb-sub">Assim que o pagamento for realizado e confirmado, seu acesso será liberado.</p><div class="apb-hr"></div>'
-    +card
-    +(wa?'<a class="apb-btn apb-wa" href="'+esc(wa)+'" target="_blank" rel="noopener noreferrer">'+ICON.send+'Já paguei, avisar no WhatsApp</a>':'')
-    +'<div class="apb-two'+(showUpd?'':' one')+'">'+(showUpd?'<button type="button" class="apb-btn apb-sec" data-access-action="updates">'+ICON.sync+'Atualizações do aplicativo</button>':'')+'<button type="button" class="apb-btn apb-sec" data-access-action="logout">'+ICON.out+'Sair da conta</button></div></div>';
+  const hi=[r,g,bb].map(v=>Math.round(v+(255-v)*.55)).join(',');
+  el.classList.add('apb');el.style.setProperty('--apb-rgb',r+','+g+','+bb);el.style.setProperty('--apb-hi',hi);
+  const pix=b.pixKey?esc(b.pixKey):'não configurada';
+  el.innerHTML='<style>'+CSS+'</style><div class="apb-st"><img class="v" alt="" draggable="false">'
+    +'<h1 id="apStudentAccessTitle" class="apb-sr" tabindex="-1">Mensalidade pendente</h1>'
+    +'<p class="apb-sr">Seu acesso está temporariamente bloqueado até a confirmação do pagamento. Assim que o pagamento for realizado e confirmado, seu acesso será liberado.</p>'
+    +'<span class="apb-val">'+esc(money(b.amountCents))+'</span>'
+    +(b.dueDate?'<span class="apb-tx" style="top:calc(100cqw*772/1122)"><span>Vencimento em '+esc(dmy(b.dueDate))+'</span></span>':'')
+    +'<span class="apb-tx" style="top:calc(100cqw*818/1122)"><span>Chave Pix: <b id="apAccessPixKey">'+pix+'</b></span></span>'
+    +'<button type="button" class="apb-hs" data-access-action="copy-pix" style="'+box(215,884,902,975)+'"'+(b.pixKey?'':' aria-disabled="true"')+'>Copiar chave Pix</button>'
+    +(wa?'<a class="apb-hs" href="'+esc(wa)+'" target="_blank" rel="noopener noreferrer" style="'+box(165,1030,958,1135)+'">Já paguei, avisar no WhatsApp</a>':'<button type="button" class="apb-hs" data-access-action="no-whats" aria-disabled="true" style="'+box(165,1030,958,1135)+'">Já paguei, avisar no WhatsApp</button>')
+    +'<button type="button" class="apb-hs" data-access-action="logout" style="'+box(596,1155,972,1245)+'">Sair da conta</button>'
+    +'</div><p id="apAccessPixStatus" class="apb-toast" role="status"></p>';
+  const img=el.querySelector('.apb-st>img');
+  recolor(ac).then(src=>{if(!img.isConnected)return;img.onload=()=>{img.classList.remove('v');fitText(el)};img.src=src;el.style.setProperty('--apb-img','url("'+src+'")')});
+  fitText(el);
   const copy=el.querySelector('[data-access-action="copy-pix"]');
-  if(copy)copy.onclick=async()=>{const st=el.querySelector('#apAccessPixStatus');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(b.pixKey);else{const ta=document.createElement('textarea');ta.value=b.pixKey;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw Error('copy')}if(st)st.textContent='Chave Pix copiada.'}catch(_){if(st)st.textContent='Toque e segure a chave acima para copiar.'}};
-  const up=el.querySelector('[data-access-action="updates"]');if(up)up.onclick=()=>window.APaccounts?.openUpdates?.();
+  copy.onclick=async()=>{
+    if(!b.pixKey)return toast(el,'Chave Pix ainda não configurada. Fale com seu professor.');
+    try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(b.pixKey);else{const ta=document.createElement('textarea');ta.value=b.pixKey;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw Error('copy')}toast(el,'Chave Pix copiada.')}
+    catch(_){toast(el,'Não foi possível copiar. Chave Pix: '+b.pixKey)}
+  };
+  const nw=el.querySelector('[data-access-action="no-whats"]');if(nw)nw.onclick=()=>toast(el,'Avise seu professor que você já pagou.');
   el.querySelector('[data-access-action="logout"]').onclick=()=>window.APaccounts?.logout?.();
-  fit();
 }
-// O título ocupa uma linha só: se a fonte do aparelho for mais larga, diminui até caber na faixa.
-function fit(){
-  const el=document.getElementById('apStudentAccessBlocked'),h=el?.querySelector('.apb-t'),ban=el?.querySelector('.apb-ban');
-  if(!h||!ban)return;
-  h.style.fontSize='';const cs=getComputedStyle(ban),room=ban.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  let size=34;while(size>18&&h.scrollWidth>room){size-=1;h.style.fontSize=size+'px'}
-}
-addEventListener('resize',()=>fit());
+addEventListener('resize',()=>{const el=document.getElementById('apStudentAccessBlocked');if(el&&!el.hidden)fitText(el)});
 let busy=false;
 function check(){
   if(busy)return;
@@ -182,10 +173,9 @@ function ready(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();</script>`;
 
-// Fotos do fundo: recortes da imagem enviada pelo Tiago (02/12/2026), sem mudar a cor; o escudo vermelho original foi apagado
-// do recorte porque o escudo da tela é desenhado na cor do tema por cima.
-const IMGS = Object.fromEntries(['hl', 'hr', 'bl', 'br'].map(n => ['__IMG_' + n.toUpperCase() + '__',
-  'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', 'bloqueio-332', n + '.jpg')).toString('base64')]));
+// Imagem da tela: a enviada pelo Tiago (02/12/2026), sem o valor, o vencimento, a chave Pix e o botão "Atualizações do
+// aplicativo" (o "Sair da conta" ocupa o lugar dos dois botões). Ver tools/assets/bloqueio-332/LEIA-ME.md.
+const IMGS = {__IMG_TELA__: 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', 'bloqueio-332', 'tela.jpg')).toString('base64')};
 const BLOCO_FINAL = Object.entries(IMGS).reduce((t, [k, v]) => t.split(k).join(v), BLOCO);
 assert.ok(!/__IMG_/.test(BLOCO_FINAL));
 
