@@ -43,20 +43,22 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebK
   // Android: veio do WhatsApp para o Chrome (?instalar=1) e o Chrome não oferece → o app já está instalado.
   ({c, pg} = await abrir({userAgent: ANDROID}));
   await pg.goto(URL + '?instalar=1'); await pg.waitForTimeout(3000);
-  conferir('Android: no Chrome sem oferta (já instalado) → "abra pelo ícone AP"', /O app já está instalado neste celular/.test(await tela(pg)), await tela(pg));
-  await pg.click('#apSiteInstalar [data-i="pular"]'); await pg.waitForTimeout(150);
-  conferir('Android: "Continuar aqui mesmo" leva ao login', (await tela(pg)) === '' && await pg.evaluate(() => !!document.querySelector('input[type="email"], input[type="password"]')));
+  conferir('Android: no Chrome sem oferta (já instalado) → "abra pelo ícone AP", sem continuar', /O app já está instalado neste celular\. Abra pelo ícone AP na sua tela inicial\.$/.test(await tela(pg)) && !(await pg.$('#apSiteInstalar [data-i="pular"]')), await tela(pg));
   await c.close();
   // Computador (nem Android nem iPhone) sem oferta: nada aparece.
   ({c, pg} = await abrir({isMobile: false, hasTouch: false}));
-  conferir('computador sem oferta do navegador: nada aparece', (await tela(pg)) === '');
+  await pg.waitForTimeout(2600);
+  conferir('computador: "abra este link no seu celular", sem continuar', /O app do aluno é para o celular/.test(await tela(pg)) && !(await pg.$('#apSiteInstalar [data-i="pular"]')), await tela(pg));
+  await c.close();
+  // Reserva do Tiago: ?navegador=1 deixa usar no navegador.
+  ({c, pg} = await abrir({userAgent: ANDROID}));
+  await pg.goto(URL + '?navegador=1'); await pg.waitForTimeout(2800);
+  conferir('reserva ?navegador=1: sem tela de instalar, login acessível', (await tela(pg)) === '' && await pg.evaluate(() => !!document.querySelector('input[type="email"], input[type="password"]')));
   await c.close();
   // iPhone (Safari): instruções dos 2 toques.
   ({c, pg} = await abrir({userAgent: IPHONE}));
-  conferir('iPhone: mostra Abrir no Safari e os 2 toques do Safari', /Para instalar no iPhone: 1 Se abriu dentro do WhatsApp, toque em Abrir no Safari 2 Toque em Compartilhar na barra do Safari 3 Toque em Adicionar à Tela de Início Continuar sem instalar/.test(await tela(pg)), await tela(pg));
+  conferir('iPhone: Abrir no Safari, 2 toques e "Já instalou? Abra pelo ícone", sem continuar', /Para instalar no iPhone: 1 Se abriu dentro do WhatsApp, toque em Abrir no Safari 2 Toque em Compartilhar na barra do Safari 3 Toque em Adicionar à Tela de Início Já instalou\? Abra pelo ícone AP na sua tela inicial\.$/.test(await tela(pg)) && !(await pg.$('#apSiteInstalar [data-i="pular"]')), await tela(pg));
   await pg.screenshot({path: SHOTS + '/iphone-instalar.png'});
-  await pg.click('#apSiteInstalar [data-i="pular"]'); await pg.waitForTimeout(150);
-  conferir('"Continuar sem instalar" fecha', (await tela(pg)) === '');
   await c.close();
   // Já instalado (aberto pelo ícone): nada aparece.
   ({c, pg} = await abrir({userAgent: IPHONE}, () => { Object.defineProperty(navigator, 'standalone', {get: () => true}); }));
