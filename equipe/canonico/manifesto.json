@@ -80,6 +80,7 @@
   "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.334-Servidor-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -966,6 +967,23 @@
     "assinado": "sim: PR #139 mesclado (commit 6c5991b7f240eda0fc7449cbab5910b4b6d2ce30); execução 46958770729 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46958770729-1 (arquivo assinado SHA-256 86736c18ce383f254a38f90899ec9d78ea250b50a6c3a12ec48f3fdf1cf0e5cc; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "sim: Tiago publicou pelo app; site do aluno pela sincronização (execução de 02/12/2026 20:20Z).",
     "instalado": "sim: Tiago confirmou no chat (\"Já foi instalado já foi conferido tá tudo certo\", 02/12/2026 16:21).",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.336",
+   "sequencia": 442,
+   "arquivo": "AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json",
+   "sha256": "bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b",
+   "origem": "main",
+   "titulo": "Publicar pelo app continua igual, agora pelo GitHub",
+   "status": {
+    "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-publicar-pelo-github-1.12.336.cjs a partir de 1.12.335/441; SHA-256 bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não"
    }
   }
@@ -6859,6 +6877,26 @@
    ],
    "depende_de": [
     "pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu"
+   ]
+  },
+  {
+   "id": "pacote-1-12-336-publicar-pelo-app-continua-igual-agora-pelo-github",
+   "titulo": "Publicar pelo app continua igual, agora pelo GitHub",
+   "tipo": "pacote-completo",
+   "versao": "1.12.336",
+   "sequencia": 442,
+   "arquivo": "AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-distribution-controls",
+     "area": "geral",
+     "antes": "78e4244e9993a236df166103c6ddd61f0b35515d1df8fb9b858a4254c0f0f67f",
+     "depois": "17eb1fe06cac84fbada7a5929c4928a2a1b3d85d1b15356f6cb81968cfd83cab"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-301-publicar-barra-nao-vai-a-100-no-erro"
    ]
   }
  ],

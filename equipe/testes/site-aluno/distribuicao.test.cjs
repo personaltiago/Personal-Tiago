@@ -32,5 +32,6 @@ t('instalador: sem SHA-256 é recusado', () => assert.throws(() => instalador({.
 const fb = JSON.parse(fs.readFileSync(path.join(RAIZ, 'site-aluno/firebase.json'), 'utf8')).hosting.headers;
 t('Hosting: manifesto e instalador sem cache, pacote imutável', () => {
   const h = s => Object.fromEntries((fb.find(x => x.source === s) || {headers: []}).headers.map(x => [x.key, x.value]));
+  assert.equal(h('/api/manifest')['Access-Control-Allow-Origin'], '*'); // o app (origem appassets) lê o manifesto ao publicar
   assert.equal(h('/api/manifest')['Cache-Control'], 'no-store'); assert.equal(h('/api/android-installer')['Cache-Control'], 'no-store'); assert.match(h('/api/bundle/**')['Cache-Control'], /immutable/); });
 console.log(`\n${ok} ok, 0 falha(s)`);

@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.336",
+ "sequencia": 442,
+ "titulo": "Publicar pelo app continua igual, agora pelo GitHub",
+ "base": {
+  "referencia": "pacote-1-12-335-evolucao-pela-media-das-series-com-seta-de-subida-e-de-queda",
+  "impressao": "a26dcfd825a40856e1d5900e0fd4ad505a21500d1ce058433fd726bde0490807"
+ },
+ "pedido": "Tiago (02/12/2026 17:55–17:58): \"quero continuar do mesmo jeito: pego a atualização, subo e clico para mandar para o Android e o iPhone… não quero ter que ficar pedindo para você atualizar\". Etapa 2 da saída do ChatGPT (autorizada às 16:21).",
+ "aprovado_por": "Pedido do Tiago no chat. Mesclagem e assinatura: pendentes de aprovação.",
+ "gerador": "tools/gerar-publicar-pelo-github-1.12.336.cjs (troca o conteúdo do bloco sobre a referência 1.12.335)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-distribution-controls",
+   "antes": "78e4244e9993a236df166103c6ddd61f0b35515d1df8fb9b858a4254c0f0f67f",
+   "depois": "17eb1fe06cac84fbada7a5929c4928a2a1b3d85d1b15356f6cb81968cfd83cab",
+   "motivo": "Botão Publicar da Central de atualizações: em vez de enviar o arquivo ao servidor do ChatGPT (/api/publish), pede ao GitHub (workflow publicar-site-aluno.yml, só pacote assinado) e espera o site do Firebase confirmar a versão; chave de publicação do GitHub guardada só no aparelho; links e textos sem o ChatGPT. Fonte: tools/publicar-github/ap-distribution-controls.js."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
