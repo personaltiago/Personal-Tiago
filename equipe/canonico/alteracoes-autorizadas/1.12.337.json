@@ -1,0 +1,30 @@
+{
+ "versao": "1.12.337",
+ "sequencia": 443,
+ "titulo": "Personalização sem a opção Imagem de fundo",
+ "base": {
+  "referencia": "pacote-1-12-336-publicar-pelo-app-continua-igual-agora-pelo-github",
+  "impressao": "2e28e9ed475a0a864d59ce02b973c0ee897cb455b0a39c4fc05a2a8d271301fc"
+ },
+ "pedido": "Tiago (02/12/2026 19:06–19:15, print da Personalização do aluno): \"tem alguma coisa ali embaixo… tema de fundo, a gente clicava e não dava nada, então já elimina\".",
+ "aprovado_por": "Pedido do Tiago no chat. Mesclagem e assinatura: pendentes de aprovação.",
+ "gerador": "tools/gerar-sem-imagem-fundo-1.12.337.cjs",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-sem-imagem-fundo",
+   "antes": null,
+   "depois": "0a7d955fc1071b4c289e585d63e4c0606e7b227334ba6d2945becdd117ba5e8a",
+   "motivo": "Bloco novo: esconde a linha Imagem de fundo (openBackgrounds) e o diálogo #bgDialog da Personalização; não apaga código nem preferência."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "72a063b8d79110a1b4b7843be3b9196a68be79b26e3320745dad4595c20fd84c",
+   "depois": "4f590b5e4071623f2b60cf74df8abdf756c12605667028796fd42688772ac382",
+   "motivo": "Só a posição do bloco novo no fim do <head>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
