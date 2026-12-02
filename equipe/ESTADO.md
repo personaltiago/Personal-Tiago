@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 16:05: 1.12.335 assinado (conteudo-46958770729-1); sem a assinatura idêntico ao proposto.**
 **02/12/2026 (Claude): proposto 1.12.335 (seq 441), Evolução pela média das séries (SHA-256 a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa).**
 - **Pedido:** Tiago (15:49–15:53): considerar todas as séries e marcar queda com seta vermelha; escolheu a média (a soma muda com o número de séries).
 - **Como:** só o bloco `ap-evolucao-primeira-carga` (index.html): Média inicial (1º treino com carga, todo o histórico), Média atual (treino mais recente), ▲ verde / ▼ vermelho com título "Regressão" / cinza. Séries não concluídas ficam fora. Gráfico e histórico por série sem mudança (o gráfico continua pela maior carga da sessão).
