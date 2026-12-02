@@ -1,0 +1,30 @@
+{
+ "versao": "1.12.331",
+ "sequencia": 437,
+ "titulo": "Evolução do aluno sem fotos e sem exemplo",
+ "base": {
+  "referencia": "pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp",
+  "impressao": "d581b2754bb5f57d1638ec741393d9357133ab809a5ee88bca112a24c5d7d937"
+ },
+ "pedido": "Tiago (02/12/2026 06:58, chat): na Evolução do aluno, excluir a parte de Fotos, puxar as medidas sem fotos e tirar o exemplo com dados fictícios — só informações reais. Aprovado às 06:59 (\"pode prosseguir em paz alterações\").",
+ "aprovado_por": "Pedido explícito do Tiago no chat. Mesclagem, assinatura e publicação: pendentes de aprovação da versão pronta.",
+ "gerador": "tools/gerar-evolucao-sem-fotos-1.12.331.cjs (inserção direta sobre a referência 1.12.330)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-sem-fotos",
+   "antes": null,
+   "depois": "b4486ae4c8ff5590f24f08d0353d8afbf76e80d312c69b74702dc9a432674198",
+   "motivo": "Bloco novo: esconde a aba Fotos em Minha evolução e nas Avaliações corporais (e redireciona quem cair nela), desliga a prévia com dados fictícios e os botões de exemplo (evPreview/assDemo sempre falsos), e ajusta a grade das abas para 4 colunas."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "93d9288a9966680c0796d6a445c70cc98fb68c39d9629e9da4f3e0e2052433b7",
+   "depois": "a6489290a7a879f51ca5488f2f218dd05bccdbbf085e9be528a5ebbf45d3e52f",
+   "motivo": "Só a posição do bloco novo, logo depois de ap-contato-professor."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

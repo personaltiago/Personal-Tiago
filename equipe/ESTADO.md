@@ -1,5 +1,11 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 (Claude): 1.12.331 (seq 437) "Evolução do aluno sem fotos e sem exemplo" proposto em PR de rascunho (SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e). Referência continua 1.12.330/436.**
+- **Pedido (Tiago, 06:58):** tirar Fotos da Evolução, puxar as medidas sem fotos e tirar o exemplo com dados fictícios.
+- **Como** (`tools/gerar-evolucao-sem-fotos-1.12.331.cjs`, autorização `alteracoes-autorizadas/1.12.331.json`): index.html, bloco `ap-evolucao-sem-fotos` depois de `ap-contato-professor`: some a aba Fotos (Minha evolução e Avaliações corporais), prévia/exemplo nunca ligam (`evPreview`/`assDemo` falsos, botões ocultos), grade das abas em 4 colunas. Medidas/Peso continuam abrindo as Avaliações com as medidas do professor (1.12.329).
+- **Testes:** verificar-pacote, testar-verificador, mecanismo real, 18/18 Android, verificar_funcionalidades e Chrome `equipe/testes/navegador/evolucao-sem-fotos-331/` (11/11).
+- **Ainda depende do ChatGPT:** "Não foi possível atualizar" na Evolução do site novo some só quando o servidor de distribuição liberar a origem `https://agenda-personal-bdb58.web.app`.
+
 **02/12/2026 (Claude): 1.12.330 (seq 436) "Aluno fala com o professor pelo WhatsApp" aprovado (06:59), mesclado (PR #114) e assinado (execução 46866445836, conteudo-46866445836-1; assinado SHA-256 2a063be1…, sem a assinatura idêntico ao proposto). Referência 1.12.330/436. PR #113 (site do aluno: /api para o servidor de distribuição) mesclado.**
 - **Pedido (Tiago, 05:45/06:22):** no site do aluno falta falar com o professor pelo WhatsApp e identificar o grupo; "pode fazer todas as alterações".
 - **Como** (`tools/gerar-contato-professor-1.12.330.cjs`, autorização `alteracoes-autorizadas/1.12.330.json`): professor.html, bloco `ap-contato-professor-campo` (campo "Seu WhatsApp" no perfil, validação DDD+número, grava em `state.trainerProfile.whatsapp`); index.html, bloco `ap-contato-professor` (junta `trainer.whatsapp` à área enviada por `APaccounts.stage`, sem caminho novo no Firebase; botão de WhatsApp no cartão "Seu profissional", Início e Perfil, abre `https://wa.me/55…`; o botão do grupo no topo ganha ícone de pessoas e o grupo também aparece no Perfil como "Grupo da turma" — decisão do Tiago às 06:49). Uma correção só: mesmo assunto.
