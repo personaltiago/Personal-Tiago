@@ -21,6 +21,9 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   pré-lançamento registrado no manifesto (criado pelo fluxo de assinatura), confere com `conferir-pacote.cjs` (aprovado e assinado
   no manifesto, proposto com o SHA-256 do manifesto, assinado sem a assinatura idêntico ao proposto), monta e publica em
   `agenda-personal-bdb58.web.app`.
+- `.github/workflows/sincronizar-site-aluno.yml` (02/12/2026, pedido do Tiago): a cada 15 min compara a versão publicada pelo app
+  (`/api/manifest` do servidor de distribuição) com a do site (`versao.json`, escrito pelo `montar.cjs`). Se mudou e a versão publicada
+  é pacote completo aprovado e assinado da cadeia, dispara o "Publicar site do aluno" com ela. Fora da cadeia: só avisa.
 - Segredo necessário: `FIREBASE_HOSTING_SA`, chave JSON de uma conta de serviço só com o papel "Administrador do Firebase Hosting".
 
 ## Dados do aluno (servidor do site de distribuição)
