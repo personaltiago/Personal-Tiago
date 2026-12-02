@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 (Claude): proposto em PR — site do aluno só instalado (Tiago, 11:11: "não quero que usem no navegador, quero que sempre instale"). Fora do app instalado, a tela de instalar não tem "continuar" (Android, iPhone e computador). Reserva de suporte: `?navegador=1`. Chrome 13/13.**
 **02/12/2026 (Claude): proposto em PR — tela Instalar também dentro do WhatsApp (Tiago, 10:48: o link abria direto no login). No Android, "Instalar" abre o link no Chrome (intent) quando o navegador do WhatsApp não oferece instalação; sem "Continuar sem instalar" no Android. iPhone ganhou "Abrir no Safari". Chrome 14/14.**
 **02/12/2026 (Claude): proposto em PR — site do aluno: tela "Instalar" ao abrir o link (Android: 1 toque + pergunta do sistema; iPhone: 2 toques do Safari) e prévia do link com o ícone AP no WhatsApp (pedido do Tiago, 10:40). Só `site-aluno/montar.cjs`. Chrome 13/13 (`equipe/testes/navegador/site-instalar-direto/`).**
 **02/12/2026 (Claude): `sincronizar-site-aluno.yml` só segue publicação MAIS NOVA que a do site (nunca volta de versão). Fluxo desligado até este ajuste entrar; site republicado à mão com 1.12.333 (já com o aviso de versão nova e `versao.json`).**

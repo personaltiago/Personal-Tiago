@@ -75,11 +75,13 @@ const INSTALAVEL = '<link rel="manifest" href="/manifest.webmanifest">'
 // botão "Instalar". No Chrome do Android o botão abre a pergunta do próprio sistema (beforeinstallprompt); nenhum site instala sem
 // esse toque. Dentro do WhatsApp (janela de navegador do app, onde o Android não oferece instalação) o botão abre o link no Chrome
 // (intent), e lá a pergunta aparece. No iPhone a Apple não deixa o site abrir a instalação: a tela mostra os toques do Safari.
-// Aberto pelo ícone (já instalado): nada aparece.
+// Aberto pelo ícone (já instalado): nada aparece. Pedido de 11:11: no navegador ninguém usa o app, só instala — a tela não tem
+// "continuar". Reserva só para o Tiago (suporte): o endereço com ?navegador=1 deixa usar no navegador.
 const BLOCO_INSTALAR = `<script id="ap-site-aluno-instalar">(function(){
 'use strict';
 var solto=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
 if(solto)return;
+if(/[?&]navegador=1(&|$)/.test(location.search))return;
 var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),andr=/Android/i.test(ua);
 var veioDoIntent=/[?&]instalar=1(&|$)/.test(location.search);
 var pedido=null,tela=null,VERDE='#a8f03c';
@@ -114,7 +116,7 @@ function pronto(){
   base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf">Pronto! O app está sendo instalado.<br>Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial.</p>');
 }
 function jaInstalado(){
-  base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf">O app já está instalado neste celular.<br>Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial.</p>','Continuar aqui mesmo');
+  base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf">O app já está instalado neste celular.<br>Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial.</p>');
 }
 function iphone(){
   var seta='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
@@ -123,13 +125,18 @@ function iphone(){
   base('<p style="margin:0 0 14px;font-size:16px;line-height:1.45;color:#c4c8bf">Para instalar no iPhone:</p>'
    +passo(1,'Se abriu dentro do WhatsApp, toque em <b>Abrir no Safari</b>')
    +passo(2,'Toque em <b>Compartilhar</b> '+seta+' na barra do Safari')
-   +passo(3,'Toque em <b>Adicionar à Tela de Início</b> '+mais),'Continuar sem instalar');
+   +passo(3,'Toque em <b>Adicionar à Tela de Início</b> '+mais)
+   +'<p style="margin:18px 0 0;font-size:14px;line-height:1.45;color:#8d9188">Já instalou? Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial.</p>');
 }
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;if(andr||!ios)telaAndroid()});
 window.addEventListener('appinstalled',function(){pedido=null;pronto()});
+function computador(){
+  if(pedido)return;
+  base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf">O app do aluno é para o celular.<br>Abra este link no seu celular e instale.</p>');
+}
 function iniciar(){
   if(ios)return iphone();
-  if(!andr)return;
+  if(!andr){setTimeout(computador,2500);return}
   // Android: a tela aparece logo. Se em 2,5 s o navegador não oferecer a instalação, estamos numa janela sem instalação
   // (WhatsApp) e o botão abre o Chrome; se já viemos do Chrome e ele não oferece, o app já está instalado.
   telaAndroid();
