@@ -54,6 +54,32 @@ function montar(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',montar,{once:true});else montar();
 })();</script>`;
 
+// Instalar na tela inicial (Chrome/Android e iPhone): manifesto com nome, ícones e modo app. Os ícones são os do app
+// (site-aluno/icones, cópia dos ícones da raiz). Sem service worker: o Chrome no celular não exige mais (versão 108+).
+const INSTALAVEL = '<link rel="manifest" href="/manifest.webmanifest">'
+  + '<link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png">'
+  + '<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">'
+  + '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
+  + '<meta name="apple-mobile-web-app-title" content="Agenda Personal">'
+  + '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">';
+const MANIFESTO = {
+  id: '/', name: 'Agenda Personal', short_name: 'Agenda Personal',
+  description: 'Área do aluno: treinos, evolução, agenda e pagamentos.',
+  lang: 'pt-BR', start_url: '/', scope: '/', display: 'standalone', orientation: 'portrait',
+  background_color: '#08070c', theme_color: '#08070c',
+  icons: [
+    {src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any'},
+    {src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any'},
+    {src: '/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable'},
+    {src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable'}
+  ]
+};
+function copiarIcones(saida) {
+  const pasta = path.join(__dirname, 'icones');
+  for (const nome of fs.readdirSync(pasta).filter(n => /^icon-[a-z0-9-]+\.png$/.test(n))) fs.copyFileSync(path.join(pasta, nome), path.join(saida, nome));
+  fs.writeFileSync(path.join(saida, 'manifest.webmanifest'), JSON.stringify(MANIFESTO, null, 1) + '\n');
+}
+
 function montar(pacotePath, saida) {
   const pacote = JSON.parse(fs.readFileSync(pacotePath, 'utf8'));
   if (!pacote.agendaSignature) console.warn('aviso: pacote sem assinatura — use só para prévia, nunca para publicar.');
@@ -66,8 +92,9 @@ function montar(pacotePath, saida) {
   // O desvio dos endereços /api/ precisa vir antes de qualquer script da página.
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
   if (!head) throw new Error('index.html sem <head>');
-  saidaHtml = saidaHtml.replace(head[0], head[0] + BLOCO_API);
+  saidaHtml = saidaHtml.replace(head[0], head[0] + BLOCO_API + INSTALAVEL);
   fs.writeFileSync(path.join(saida, 'index.html'), saidaHtml);
+  copiarIcones(saida);
   return path.join(saida, 'index.html');
 }
 if (require.main === module) {
