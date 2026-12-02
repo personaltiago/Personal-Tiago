@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 10:13 (Tiago): site do aluno instalado no celular dele pelo Chrome ("Deu certo, instalou") — validação da instalação na tela inicial (PR #126) em aparelho real, Android. iPhone ainda não testado.**
 **02/12/2026 (Claude): PR #126 (site instalável) mesclado e site do aluno republicado com 1.12.333 (execução 46896760113). Falta o Tiago confirmar a instalação no celular.**
 **02/12/2026 (Claude): proposto em PR — site do aluno instalável na tela inicial (Tiago, 09:50: Chrome dizia "Não é possível instalar o app"). Causa confirmada no Chrome (Page.getInstallabilityErrors = no-manifest). `montar.cjs` passa a gravar `manifest.webmanifest` + ícones do app e os links no `<head>`; com isso o Chrome não aponta erro. Não muda o pacote do app.**
 **02/12/2026 (Claude): 1.12.333 (seq 439) "Evolução mostra a primeira carga e quanto o aluno subiu" aprovado (09:44), mesclado (PR #124) e assinado (execução 46894856094, conteudo-46894856094-1; assinado SHA-256 13bd6077…, sem a assinatura idêntico ao proposto). Referência 1.12.333/439. Ainda não instalado nem publicado.**
