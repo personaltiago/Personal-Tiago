@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.327",
-  "sequencia": 433,
-  "arquivo": "AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json",
-  "sha256": "8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65",
+  "versao": "1.12.332",
+  "sequencia": 438,
+  "arquivo": "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
+  "sha256": "5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
+  "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou no chat (02/12/2026 09:13, \"Já estalei\") que instalou o 1.12.332 assinado (conteudo-46887146024-1, SHA-256 45973acb…), depois de abrir a página do pré-lançamento (print às 09:08). Confirmação por mensagem, sem print da versão instalada. O 1.12.332 inclui o 1.12.331 e anteriores. Antes: 1.12.327 — Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
   "id": "pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte",
@@ -911,7 +911,7 @@
     "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 08:59), depois de ver a tela de mensalidade pendente nas 8 cores de tema.",
     "assinado": "sim: PR #120 mesclado (commit fb019eb926e9dd0f93d55fe19b331af96cc27858); execução 46887146024 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46887146024-1 (arquivo assinado SHA-256 45973acb9d6e1086dc236e757ac11cecfe94eb1bee9aa7ae72c081364069fb5d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
-    "instalado": "não",
+    "instalado": "sim: Tiago confirmou no chat (\"Já estalei\", 02/12/2026 09:13) que importou o arquivo assinado conteudo-46887146024-1 no app dele.",
     "validado": "não"
    }
   }
