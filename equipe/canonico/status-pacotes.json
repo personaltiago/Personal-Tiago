@@ -372,9 +372,9 @@
    "validado": "não"
   },
   "1.12.330": {
-   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
-   "aprovado": "não",
-   "assinado": "não",
+   "proposto": "sim: PR #114 do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
+   "aprovado": "sim: Tiago aprovou no chat (\"pode prosseguir você já fez pode prosseguir em paz alterações\", 02/12/2026 06:59), depois de ajustar o lugar do WhatsApp e o ícone do grupo (06:49).",
+   "assinado": "sim: PR #114 mesclado (commit bf400b835fecbef1cdfb104b934566a749d4270d); execução 46866445836 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46866445836-1 (arquivo assinado SHA-256 2a063be1b45b1f814b4c7fe58317d20be61b70019c84fee4bcbda0deb7678a0d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
