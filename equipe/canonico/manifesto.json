@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno",
+  "id": "pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json",
-  "sha256": "55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
-  "versao_efetiva": "1.12.329",
-  "sequencia_efetiva": 435,
-  "proxima_versao_livre": "1.12.330",
-  "proxima_sequencia_livre": 436,
-  "impressao": "0d2fe7d4dd1bf2a154c9c65754ab6aaad0327db1a5333b7c8ffd0771c765a224"
+  "arquivo": "AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json",
+  "sha256": "f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
+  "versao_efetiva": "1.12.330",
+  "sequencia_efetiva": 436,
+  "proxima_versao_livre": "1.12.331",
+  "proxima_sequencia_livre": 437,
+  "impressao": "d581b2754bb5f57d1638ec741393d9357133ab809a5ee88bca112a24c5d7d937"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -871,9 +871,9 @@
    "origem": "main",
    "titulo": "Aluno fala com o professor pelo WhatsApp",
    "status": {
-    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
-    "aprovado": "não",
-    "assinado": "não",
+    "proposto": "sim: PR #114 do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
+    "aprovado": "sim: Tiago aprovou no chat (\"pode prosseguir você já fez pode prosseguir em paz alterações\", 02/12/2026 06:59), depois de ajustar o lugar do WhatsApp e o ícone do grupo (06:49).",
+    "assinado": "sim: PR #114 mesclado (commit bf400b835fecbef1cdfb104b934566a749d4270d); execução 46866445836 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46866445836-1 (arquivo assinado SHA-256 2a063be1b45b1f814b4c7fe58317d20be61b70019c84fee4bcbda0deb7678a0d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1297,6 +1297,11 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-contato-professor": {
+    "hash": "eb3fad15f0151f5cef10e31f712b9e6af05918bce8bbcf76c874189036e6e319",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-login-controls": {
     "hash": "8ce744b66526a5dd9701d5ef5bcd2336df4348ef34d722f0d4db74b1658acf73",
     "area": "geral",
@@ -1523,7 +1528,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "0292b58e29897347f13c71a0909302c16d32db74503b6af316a6962abaf35d84",
+    "hash": "93d9288a9966680c0796d6a445c70cc98fb68c39d9629e9da4f3e0e2052433b7",
     "area": "geral",
     "vezes": 1
    }
@@ -2309,8 +2314,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-contato-professor-campo": {
+    "hash": "705b1a8b8b213de88c1bee6d25391280a1749a535b5e53e3f1fa265a86626002",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "ae4dddf0ebd8852f259705f38ff974b86534325ec138d8c48dfaba02ebc0e23a",
+    "hash": "00c347c3a39e64fea4c99d989fd955c6e7fc0eb4e5e6a6526e977a321d7a8fd8",
     "area": "geral",
     "vezes": 1
    }
@@ -3373,6 +3383,10 @@
    {
     "hash": "0292b58e29897347f13c71a0909302c16d32db74503b6af316a6962abaf35d84",
     "desde": "1.12.329"
+   },
+   {
+    "hash": "93d9288a9966680c0796d6a445c70cc98fb68c39d9629e9da4f3e0e2052433b7",
+    "desde": "1.12.330"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4389,6 +4403,10 @@
    {
     "hash": "ae4dddf0ebd8852f259705f38ff974b86534325ec138d8c48dfaba02ebc0e23a",
     "desde": "1.12.325"
+   },
+   {
+    "hash": "00c347c3a39e64fea4c99d989fd955c6e7fc0eb4e5e6a6526e977a321d7a8fd8",
+    "desde": "1.12.330"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -4901,6 +4919,18 @@
    {
     "hash": "81899ecd15f68a384d7b594bb7dc58949760ef76548f4f480e9d887c65ec69d0",
     "desde": "1.12.329"
+   }
+  ],
+  "index.html|ap-contato-professor": [
+   {
+    "hash": "eb3fad15f0151f5cef10e31f712b9e6af05918bce8bbcf76c874189036e6e319",
+    "desde": "1.12.330"
+   }
+  ],
+  "professor.html|ap-contato-professor-campo": [
+   {
+    "hash": "705b1a8b8b213de88c1bee6d25391280a1749a535b5e53e3f1fa265a86626002",
+    "desde": "1.12.330"
    }
   ]
  },
