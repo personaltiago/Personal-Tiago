@@ -72,6 +72,68 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time;
         allow delete: if workoutId == 'atual' && ownerTeacher();
       }
+
+      // Saída do servidor do ChatGPT (etapa 1, autorizada pelo Tiago em 02/12/2026). Os dados que antes ficavam no R2 do
+      // ChatGPT Sites ficam aqui; o bloco ap-servidor-firebase do app atende as mesmas rotas /api/* lendo e gravando estes
+      // documentos com o token do usuário. Cada aluno só vê o que é dele; o professor vê os dos seus alunos.
+      function profileOf() { return get(/databases/$(database)/documents/usuarios/$(uid)).data; }
+      function approvedSelf() {
+        return signedIn() && request.auth.uid == uid && !teacher()
+          && relatedStudent(profileOf()) && profileOf().get('ativo', false) == true;
+      }
+      function teacherOfStudent() { return teacher() && relatedStudent(profileOf()); }
+
+      // Treino que o aluno registrou e enviou (antes: student-workouts/v1/{uid}/{hash}). Imutável.
+      match /sessoes/{sessionId} {
+        allow get, list: if approvedSelf() || teacherOfStudent();
+        allow create: if approvedSelf() && sessionId.matches('^[a-f0-9]{64}$')
+          && request.resource.data.keys().hasOnly(['uid', 'professorId', 'recordKey', 'receivedAt', 'json'])
+          && request.resource.data.keys().hasAll(['uid', 'professorId', 'recordKey', 'receivedAt', 'json'])
+          && request.resource.data.uid == uid
+          && request.resource.data.professorId == 'R2EmnDVcvMWt7TjPxOP6DjW1VOn1'
+          && request.resource.data.recordKey is string && request.resource.data.recordKey.size() <= 600
+          && request.resource.data.receivedAt is string && request.resource.data.receivedAt.size() <= 40
+          && request.resource.data.json is string && request.resource.data.json.size() <= 500000;
+        allow update, delete: if false;
+      }
+
+      // Pedido de feedback (antes: workout-feedback/v1/{uid}/{id}). O professor cria; o aluno responde uma vez.
+      match /feedback/{feedbackId} {
+        allow get, list: if approvedSelf() || teacherOfStudent();
+        allow create: if teacherOfStudent() && profileOf().get('ativo', false) == true
+          && feedbackId.matches('^[A-Za-z0-9_-]{1,160}$')
+          && request.resource.data.keys().hasOnly(['uid', 'professorId', 'sessao', 'criadoEm', 'respondido', 'resposta'])
+          && request.resource.data.keys().hasAll(['uid', 'professorId', 'sessao', 'criadoEm', 'respondido', 'resposta'])
+          && request.resource.data.uid == uid
+          && request.resource.data.professorId == 'R2EmnDVcvMWt7TjPxOP6DjW1VOn1'
+          && request.resource.data.sessao is string && request.resource.data.sessao.size() <= 32000
+          && request.resource.data.criadoEm is string && request.resource.data.criadoEm.size() <= 40
+          && request.resource.data.respondido == false && request.resource.data.resposta == '';
+        allow update: if approvedSelf() && resource.data.respondido == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['respondido', 'resposta'])
+          && request.resource.data.respondido == true
+          && request.resource.data.resposta is string && request.resource.data.resposta.size() > 0
+          && request.resource.data.resposta.size() <= 8000;
+        allow delete: if false;
+      }
+
+      // Evolução do aluno, calculada pelo app do professor a cada sincronização da agenda.
+      match /evolucao/{docId} {
+        allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent());
+        allow create, update: if docId == 'atual' && teacherOfStudent()
+          && request.resource.data.keys().hasOnly(['revision', 'updatedAt', 'studentId', 'bloqueio', 'json'])
+          && request.resource.data.revision is string && request.resource.data.revision.size() <= 60
+          && request.resource.data.updatedAt is string && request.resource.data.updatedAt.size() <= 40
+          && request.resource.data.studentId is string && request.resource.data.studentId.size() <= 200
+          && request.resource.data.bloqueio is string && request.resource.data.bloqueio.size() <= 40
+          && request.resource.data.json is string && request.resource.data.json.size() <= 900000;
+        allow delete: if docId == 'atual' && teacherOfStudent();
+      }
+    }
+
+    // Sincronização da conta do professor (antes: teacher-agenda/v1/ no ChatGPT). Só o próprio professor.
+    match /professor/{teacherUid}/{document=**} {
+      allow read, write: if teacher() && request.auth.uid == teacherUid;
     }
     // Push tokens are server-only (Admin SDK/IAM); clients never enumerate them.
     match /avisosAparelhos/{document=**} { allow read, write: if false; }
