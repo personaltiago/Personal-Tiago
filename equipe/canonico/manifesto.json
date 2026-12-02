@@ -903,11 +903,11 @@
    "versao": "1.12.332",
    "sequencia": 438,
    "arquivo": "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
-   "sha256": "85ca0c917106d5b233c580ebfccb2791b47229bd3e21a563f3882663e50c51c3",
+   "sha256": "5bbd3d826c1d0f41446b7ee0588d466a6202fb0e28089adb2c80457793a2481e",
    "origem": "main",
    "titulo": "Mensalidade atrasada bloqueia no dia seguinte",
    "status": {
-    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 85ca0c917106d5b233c580ebfccb2791b47229bd3e21a563f3882663e50c51c3",
+    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 5bbd3d826c1d0f41446b7ee0588d466a6202fb0e28089adb2c80457793a2481e",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -6610,7 +6610,7 @@
      "id": "ap-bloqueio-atraso",
      "area": "geral",
      "antes": null,
-     "depois": "7535e60e3fef71c24a9d1f8b4a6aa03aaf98a2c313cd0da852014618dbd8ae21"
+     "depois": "b11d00f47f3354d69c6104c8f9cda1305903bff701288b14d8555c5bb436babe"
     },
     {
      "pagina": "index.html",

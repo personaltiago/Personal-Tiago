@@ -37,11 +37,30 @@ const area = billing => ({version: 2, enabled: true, plans: [{id: 'p1', name: 'T
     const {pg, c} = await abrir('/332.html', area(b)); const v = await estado(pg);
     conferir(nome, v.bloqueado === esperado, JSON.stringify({bloqueado: v.bloqueado, enabled: v.enabled}));
     if (esperado && nome.startsWith('venceu ontem')) {
-      conferir('tela mostra Mensalidade pendente, valor, vencimento e Pix', /Mensalidade pendente/.test(v.texto) && /150,00/.test(v.texto) && /01\/12\/2026/.test(v.texto) && /65999990000/.test(v.texto) && /Já paguei/.test(v.texto), v.texto.slice(0, 200));
+      conferir('tela mostra Mensalidade pendente, valor, vencimento e Pix', /Mensalidade pendente/i.test(v.texto) && /150,00/.test(v.texto) && /01\/12\/2026/.test(v.texto) && /65999990000/.test(v.texto) && /Já paguei/.test(v.texto), v.texto.slice(0, 200));
       conferir('sem WhatsApp do professor: botão continua como antes (chave Pix)', await pg.evaluate(() => document.querySelector('#apStudentAccessBlocked a[href^="https://wa.me/"]')?.href.startsWith('https://wa.me/5565999990000?text=')));
       await pg.evaluate(() => { window.__AP_STUDENT_CONTEXT.area = {...window.__AP_STUDENT_CONTEXT.area, trainer: {name: 'Tiago Teste', whatsapp: '5565988887777'}}; APstudentUI.repaint(); APStudentAccess.refresh(); }); await pg.waitForTimeout(200);
       conferir('com WhatsApp do professor: "Já paguei" vai para ele, com a mensagem', await pg.evaluate(() => { const a = document.querySelector('#apStudentAccessBlocked a[href^="https://wa.me/"]'); return !!a && a.href.startsWith('https://wa.me/5565988887777?text=') && decodeURIComponent(a.href).includes('vencimento 01/12/2026'); }));
       await pg.screenshot({path: SHOTS + '/332-bloqueio.png'});
+      // Visual da imagem do Tiago (02/12): tela cheia, opaca, na cor do tema do aluno.
+      const vis = await pg.evaluate(() => { const el = document.getElementById('apStudentAccessBlocked'), r = el.getBoundingClientRect();
+        const pts = [[10, 10], [200, 400], [400, 900], [20, 880]].map(([x, y]) => el.contains(document.elementFromPoint(x, y)));
+        return {design: !!el.querySelector('.apb-w > .apb-shield') && el.querySelector('.apb-w > .apb-ban') && el.querySelector('.apb-w > .apb-card'), cheia: r.top <= 0 && r.left <= 0 && r.width >= innerWidth && r.height >= innerHeight, cobre: pts.every(Boolean),
+          z: +getComputedStyle(el).zIndex, rgb: el.style.getPropertyValue('--apb-rgb'), titulo: el.querySelector('h1')?.innerText, botoes: [...el.querySelectorAll('.apb-btn')].map(b => b.innerText.trim())}; });
+      conferir('visual novo: escudo, faixa, cartão Pix e botões', vis.design && /MENSALIDADE PENDENTE|Mensalidade pendente/i.test(vis.titulo) && vis.botoes.join('|') === 'Copiar chave Pix|Já paguei, avisar no WhatsApp|Atualizações do aplicativo|Sair da conta', JSON.stringify(vis.botoes));
+      conferir('ocupa a tela inteira e nada por baixo aparece', vis.cheia && vis.cobre && vis.z >= 2147483000, JSON.stringify(vis));
+      conferir('cor padrão do tema (azul) aplicada', vis.rgb === '19,140,255', vis.rgb);
+      for (const [cor, rgb, nome] of [['#e11d48', '225,29,72', 'vermelho'], ['#22c55e', '34,197,94', 'verde'], ['#a855f7', '168,85,247', 'roxo'], ['#facc15', '250,204,21', 'amarelo']]) {
+        await pg.evaluate(c => { savePref('color', c); APOverdueBlock.design(); }, cor); await pg.waitForTimeout(150);
+        const v2 = await pg.evaluate(() => { const el = document.getElementById('apStudentAccessBlocked'); return {rgb: el.style.getPropertyValue('--apb-rgb'), on: getComputedStyle(el.querySelector('.apb-wa')).color}; });
+        conferir('tema ' + nome + ' muda a cor da tela', v2.rgb === rgb, v2.rgb);
+        if (nome === 'amarelo') conferir('tema claro: texto do botão fica escuro (legível)', v2.on === 'rgb(18, 17, 22)', v2.on);
+        await pg.screenshot({path: SHOTS + '/332-bloqueio-' + nome + '.png'});
+      }
+      await pg.setViewportSize({width: 360, height: 640}); await pg.waitForTimeout(150);
+      conferir('celular pequeno: título numa linha e sem estourar a largura', await pg.evaluate(() => { const el = document.getElementById('apStudentAccessBlocked'), h = el.querySelector('h1'); return h.getBoundingClientRect().height < 50 && el.scrollWidth <= innerWidth; }));
+      await pg.screenshot({path: SHOTS + '/332-bloqueio-pequeno.png', fullPage: false});
+      await pg.setViewportSize({width: 412, height: 915}); await pg.evaluate(() => savePref('color', '#138cff'));
       conferir('iniciar treino fica bloqueado', await pg.evaluate(() => { try { return beginExerciseWorkout('p1') === null; } catch (e) { return 'erro ' + e.message; } }) === true);
       // Professor registra o pagamento: chega área nova com vencimento em janeiro.
       await pg.evaluate(ar => { window.__AP_STUDENT_CONTEXT.area = ar; APstudentUI.repaint(); window.APStudentAccess.refresh(); }, area(cobranca('2027-01-01')));

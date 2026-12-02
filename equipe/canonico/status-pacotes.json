@@ -388,7 +388,7 @@
    "validado": "não"
   },
   "1.12.332": {
-   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 85ca0c917106d5b233c580ebfccb2791b47229bd3e21a563f3882663e50c51c3",
+   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 5bbd3d826c1d0f41446b7ee0588d466a6202fb0e28089adb2c80457793a2481e",
    "aprovado": "não",
    "assinado": "não",
    "publicado": "não",
