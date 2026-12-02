@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo",
+  "id": "pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json",
-  "sha256": "3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
-  "versao_efetiva": "1.12.331",
-  "sequencia_efetiva": 437,
-  "proxima_versao_livre": "1.12.332",
-  "proxima_sequencia_livre": 438,
-  "impressao": "6b50706d9cf25d93c5b94519d0167123322c165e302d7526027a128b2d1870d8"
+  "arquivo": "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
+  "sha256": "5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
+  "versao_efetiva": "1.12.332",
+  "sequencia_efetiva": 438,
+  "proxima_versao_livre": "1.12.333",
+  "proxima_sequencia_livre": 439,
+  "impressao": "f56de2e51f61db2d3a5b384ab6a712f1b9845d537552047ff6cca7e59c662e61"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -907,9 +907,9 @@
    "origem": "main",
    "titulo": "Mensalidade atrasada bloqueia no dia seguinte",
    "status": {
-    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
-    "aprovado": "não",
-    "assinado": "não",
+    "proposto": "sim: PR #120 do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
+    "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 08:59), depois de ver a tela de mensalidade pendente nas 8 cores de tema.",
+    "assinado": "sim: PR #120 mesclado (commit fb019eb926e9dd0f93d55fe19b331af96cc27858); execução 46887146024 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46887146024-1 (arquivo assinado SHA-256 45973acb9d6e1086dc236e757ac11cecfe94eb1bee9aa7ae72c081364069fb5d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1393,6 +1393,11 @@
     "area": "alunos",
     "vezes": 1
    },
+   "ap-bloqueio-atraso": {
+    "hash": "876eba3c476ca408df5914e8b69bbd59435b0ad12c54a5008279491c2d017173",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-student-inline-video": {
     "hash": "fc1c940c7e1990b77bddcfa1d2b94e64ef6e490ef3adf3c03b9bdd6ad86cd684",
     "area": "alunos",
@@ -1569,7 +1574,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "a6489290a7a879f51ca5488f2f218dd05bccdbbf085e9be528a5ebbf45d3e52f",
+    "hash": "64668748e19271607232929da6ee8ad1603c58a64a1f4359aa10a5db3ec7b2d2",
     "area": "geral",
     "vezes": 1
    }
@@ -3432,6 +3437,10 @@
    {
     "hash": "a6489290a7a879f51ca5488f2f218dd05bccdbbf085e9be528a5ebbf45d3e52f",
     "desde": "1.12.331"
+   },
+   {
+    "hash": "64668748e19271607232929da6ee8ad1603c58a64a1f4359aa10a5db3ec7b2d2",
+    "desde": "1.12.332"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4982,6 +4991,12 @@
    {
     "hash": "b4486ae4c8ff5590f24f08d0353d8afbf76e80d312c69b74702dc9a432674198",
     "desde": "1.12.331"
+   }
+  ],
+  "index.html|ap-bloqueio-atraso": [
+   {
+    "hash": "876eba3c476ca408df5914e8b69bbd59435b0ad12c54a5008279491c2d017173",
+    "desde": "1.12.332"
    }
   ]
  },

@@ -388,9 +388,9 @@
    "validado": "não"
   },
   "1.12.332": {
-   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
-   "aprovado": "não",
-   "assinado": "não",
+   "proposto": "sim: PR #120 do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
+   "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 08:59), depois de ver a tela de mensalidade pendente nas 8 cores de tema.",
+   "assinado": "sim: PR #120 mesclado (commit fb019eb926e9dd0f93d55fe19b331af96cc27858); execução 46887146024 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46887146024-1 (arquivo assinado SHA-256 45973acb9d6e1086dc236e757ac11cecfe94eb1bee9aa7ae72c081364069fb5d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
