@@ -9,6 +9,10 @@ on:
       versao:
         description: 'Versão assinada do pacote (ex.: 1.12.329)'
         required: true
+      notas:
+        description: 'O que mudou nesta versão (aparece para quem atualiza; opcional)'
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -28,8 +32,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSAO: ${{ inputs.versao }}
+          AP_NOTAS: ${{ inputs.notas }}
         run: |
           set -euo pipefail
+          # O pedido pode vir do botão Publicar do app (chave de publicação do Tiago): só aceita número de versão.
+          [[ "$VERSAO" =~ ^1\.[0-9]{1,3}\.[0-9]{1,4}$ ]] || { echo "::error::Versão inválida."; exit 1; }
           mkdir -p "$RUNNER_TEMP/pacote"
           tag=$(node -e "const m=require('./equipe/canonico/manifesto.json');const p=m.pacotes.find(x=>x.versao===process.argv[1]&&x.tipo==='pacote-completo');const t=(String(p?.status?.assinado||'').match(/conteudo-\d+-\d+/)||[])[0];if(!t)process.exit(1);console.log(t)" "$VERSAO")
           autor=$(gh api "repos/${{ github.repository }}/releases/tags/$tag" --jq '.author.login')
@@ -43,6 +50,7 @@ jobs:
       - name: Publicar no Firebase Hosting
         env:
           FIREBASE_HOSTING_SA: ${{ secrets.FIREBASE_HOSTING_SA }}
+          VERSAO: ${{ inputs.versao }}
         run: |
           set -euo pipefail
           umask 077
@@ -54,4 +62,4 @@ jobs:
           # Confere o formato da chave sem mostrar o conteúdo (só tipo, projeto e e-mail da conta, que não são segredo).
           node -e "let j;try{j=JSON.parse(require('fs').readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS,'utf8'))}catch(e){const t=require('fs').readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS,'utf8');console.error('A chave FIREBASE_HOSTING_SA não é um JSON válido. Tamanho:',t.length,'| linhas:',t.split(String.fromCharCode(10)).length,'| começa com {:',t.trim().startsWith('{'),'| termina com }:',t.trim().endsWith('}'),'| tem service_account:',t.includes('service_account'),'| tem END PRIVATE KEY:',t.includes('END PRIVATE KEY'),'| erro:',String(e.message).replace(/position [0-9]+.*/,'').slice(0,60));process.exit(1)}console.log('tipo:',j.type,'| projeto:',j.project_id,'| conta:',j.client_email,'| chave privada:',/BEGIN PRIVATE KEY/.test(j.private_key||'')?'presente':'AUSENTE');if(j.type!=='service_account'||!/BEGIN PRIVATE KEY/.test(j.private_key||''))process.exit(1)"
           cd site-aluno
-          npx --yes firebase-tools@14 deploy --only hosting --project agenda-personal-bdb58 --non-interactive --message "Site do aluno ${{ inputs.versao }}"
+          npx --yes firebase-tools@14 deploy --only hosting --project agenda-personal-bdb58 --non-interactive --message "Site do aluno $VERSAO"

@@ -264,7 +264,8 @@ function distribuicao(pacote, bytes, saida, agora = new Date()) {
   const sha256 = require('node:crypto').createHash('sha256').update(bytes).digest('hex');
   // Nome fixo por conteúdo (o mesmo pacote sempre gera o mesmo endereço): primeiros 32 hex do SHA-256 no formato 8-4-4-4-12.
   const id = [sha256.slice(0, 8), sha256.slice(8, 12), sha256.slice(12, 16), sha256.slice(16, 20), sha256.slice(20, 32)].join('-');
-  const notas = String(pacote.update && pacote.update.summary || pacote.notes || '').trim().slice(0, 1200);
+  // Texto do professor no botão Publicar (AP_NOTAS, entrada "notas" do publicar-site-aluno.yml); sem ele, o resumo do pacote.
+  const notas = String(process.env.AP_NOTAS || pacote.update && pacote.update.summary || pacote.notes || '').trim().slice(0, 1200);
   const manifesto = {available: true, format: 1, appId: APP_ID, bridgeVersion: 3, dataSchema: 4, version: pacote.version,
     sequence: pacote.sequence, size: bytes.length, sha256, bundlePath: '/api/bundle/' + id, notes: notas, publishedAt: agora.toISOString()};
   fs.mkdirSync(path.join(saida, 'api', 'bundle'), {recursive: true});
