@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou no chat (02/12/2026 09:13, \"Já estalei\") que instalou o 1.12.332 assinado (conteudo-46887146024-1, SHA-256 45973acb…), depois de abrir a página do pré-lançamento (print às 09:08). Confirmação por mensagem, sem print da versão instalada. O 1.12.332 inclui o 1.12.331 e anteriores. Antes: 1.12.327 — Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt",
+  "id": "pacote-1-12-335-evolucao-pela-media-das-series-com-seta-de-subida-e-de-queda",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.334-Servidor-Firebase-Para-Revisar.agenda.json",
-  "sha256": "8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075",
-  "versao_efetiva": "1.12.334",
-  "sequencia_efetiva": 440,
-  "proxima_versao_livre": "1.12.335",
-  "proxima_sequencia_livre": 441,
-  "impressao": "31fbe2d1406d21670c1dc134231226110ad0fbffc933e61fef23c2347c5528ec"
+  "arquivo": "AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json",
+  "sha256": "a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa",
+  "versao_efetiva": "1.12.335",
+  "sequencia_efetiva": 441,
+  "proxima_versao_livre": "1.12.336",
+  "proxima_sequencia_livre": 442,
+  "impressao": "a26dcfd825a40856e1d5900e0fd4ad505a21500d1ce058433fd726bde0490807"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -963,7 +963,7 @@
    "status": {
     "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-media-1.12.335.cjs a partir de 1.12.334/440; SHA-256 a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa",
     "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 15:58), depois de ver as capturas do resumo (sobe e cai).",
-    "assinado": "não",
+    "assinado": "sim: PR #139 mesclado (commit 6c5991b7f240eda0fc7449cbab5910b4b6d2ce30); execução 46958770729 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46958770729-1 (arquivo assinado SHA-256 86736c18ce383f254a38f90899ec9d78ea250b50a6c3a12ec48f3fdf1cf0e5cc; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1403,7 +1403,7 @@
     "vezes": 1
    },
    "ap-evolucao-primeira-carga": {
-    "hash": "9c4aedcc9f92cc5cd7ef430feba33b2a60375862e833192c54cd3b89232bacbe",
+    "hash": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
     "area": "geral",
     "vezes": 1
    },
@@ -5093,6 +5093,10 @@
    {
     "hash": "9c4aedcc9f92cc5cd7ef430feba33b2a60375862e833192c54cd3b89232bacbe",
     "desde": "1.12.333"
+   },
+   {
+    "hash": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
+    "desde": "1.12.335"
    }
   ],
   "index.html|ap-servidor-firebase": [
