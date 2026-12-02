@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 15:24: 1.12.334 instalado e publicado pelo Tiago. `canonico` = 1.12.334. Falta: abrir a tela de professor (envia a agenda ao Firestore) e testar com um aluno.**
+**02/12/2026 15:20: 1.12.334 assinado (conteudo-46950215824-1, SHA-256 3a9c87d6…; sem a assinatura idêntico ao proposto). 1.12.333 instalado pelo Tiago (14:42): `canonico` = 1.12.333.**
 **02/12/2026 (Claude): saída do servidor do ChatGPT, etapa 1 — proposto 1.12.334 (seq 440) em PR de rascunho (SHA-256 8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075).**
 - **Pedido:** Tiago (14:00–14:27) quer sair do ChatGPT Sites; aceitou perder o histórico que só existe lá; autorizou o Firebase para a etapa 1 (14:24). Levantamento em `claude/levantamento-sair-do-chatgpt-2026-12-02.md` (projeto).
 - **Como:** bloco `ap-servidor-firebase` (`tools/servidor-firebase/ponte.js`) no começo do `<head>` de index, professor e cadastro: atende `/api/student-workout(s)`, `/api/student-evolution`, `/api/feedback-request|inbox|submit` e `/api/teacher-agenda` pelo Firestore (REST, token do usuário), com as mesmas validações e respostas do servidor antigo. Fotos, áudios, publicação e instalador continuam no servidor antigo.
