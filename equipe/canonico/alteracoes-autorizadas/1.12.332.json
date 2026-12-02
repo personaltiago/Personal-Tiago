@@ -6,7 +6,7 @@
   "referencia": "pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo",
   "impressao": "6b50706d9cf25d93c5b94519d0167123322c165e302d7526027a128b2d1870d8"
  },
- "pedido": "Tiago (02/12/2026 07:56–07:57, chat): aluna em atraso entrou normalmente, sem a tela de pagamento. \"A pessoa atrasou, é pagar hoje, não pagou, amanhã já tem que aparecer\", sem ele precisar arquivar. Visual (02/12/2026 08:23): igual à imagem enviada pelo Tiago (escudo com cadeado, faixa \"MENSALIDADE PENDENTE\", cartão Pix, botões), um pouco maior, nas cores do tema do aluno, e sem nada aparecendo por baixo.",
+ "pedido": "Tiago (02/12/2026 07:56–07:57, chat): aluna em atraso entrou normalmente, sem a tela de pagamento. \"A pessoa atrasou, é pagar hoje, não pagou, amanhã já tem que aparecer\", sem ele precisar arquivar. Visual (02/12/2026 08:23): igual à imagem enviada pelo Tiago (escudo com cadeado, faixa \"MENSALIDADE PENDENTE\", cartão Pix, botões), um pouco maior, nas cores do tema do aluno, e sem nada aparecendo por baixo. Ajuste (08:32): manter as fotos de fundo da imagem como estão (sem mudar a cor); só os elementos da tela seguem o tema.",
  "area_protegida": "Financeiro (CLAUDE.md §5): pedido específico do Tiago. Não muda cobrança, pagamentos, valores, vencimentos nem o arquivamento automático; só o que o app do aluno mostra quando o vencimento que ele já recebe passou.",
  "aprovado_por": "Pedido explícito do Tiago no chat. Mesclagem, assinatura e publicação: pendentes de aprovação.",
  "gerador": "tools/gerar-bloqueio-atraso-1.12.332.cjs (inserção direta sobre a referência 1.12.331)",
@@ -15,8 +15,8 @@
    "pagina": "index.html",
    "id": "ap-bloqueio-atraso",
    "antes": null,
-   "depois": "b11d00f47f3354d69c6104c8f9cda1305903bff701288b14d8555c5bb436babe",
-   "motivo": "Bloco novo (depois de ap-student-access): com cobrança ligada e vencimento passado (a partir do dia seguinte) ou atraso marcado pelo professor, o app do aluno passa a tratar a área como bloqueada por pagamento (enabled:false, paymentBlocked:true, plans:[]) só em memória e chama APStudentAccess.refresh, mostrando a tela Mensalidade pendente; vencimento novo na sincronização libera. O botão \"Já paguei, avisar no WhatsApp\" usa trainer.whatsapp quando houver. Também redesenha a tela \"Mensalidade pendente\" (só o caso de pagamento; a tela genérica de acesso suspenso não muda) no visual da imagem do Tiago: tela cheia opaca, cor do tema do aluno (prefs().color; texto escuro no botão quando a cor é clara), título ajustado para caber numa linha, botão Atualizações escondido no site do aluno."
+   "depois": "16b6ad4c9c3666b3d66336eeb9625b6aa96914d6d75ba69a1a5b860b22e387c7",
+   "motivo": "Bloco novo (depois de ap-student-access): com cobrança ligada e vencimento passado (a partir do dia seguinte) ou atraso marcado pelo professor, o app do aluno passa a tratar a área como bloqueada por pagamento (enabled:false, paymentBlocked:true, plans:[]) só em memória e chama APStudentAccess.refresh, mostrando a tela Mensalidade pendente; vencimento novo na sincronização libera. O botão \"Já paguei, avisar no WhatsApp\" usa trainer.whatsapp quando houver. Também redesenha a tela \"Mensalidade pendente\" (só o caso de pagamento; a tela genérica de acesso suspenso não muda) no visual da imagem do Tiago: tela cheia opaca, cor do tema do aluno (prefs().color; texto escuro no botão quando a cor é clara), título ajustado para caber numa linha, botão Atualizações escondido no site do aluno. Fotos de fundo: recortes da imagem do Tiago (tools/assets/bloqueio-332/*.jpg, ~54 KB, embutidos no bloco), sem mudança de cor; o escudo vermelho original foi apagado do recorte e o escudo na cor do tema fica por cima."
   },
   {
    "pagina": "index.html",

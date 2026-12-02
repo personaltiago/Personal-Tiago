@@ -45,7 +45,7 @@ const area = billing => ({version: 2, enabled: true, plans: [{id: 'p1', name: 'T
       // Visual da imagem do Tiago (02/12): tela cheia, opaca, na cor do tema do aluno.
       const vis = await pg.evaluate(() => { const el = document.getElementById('apStudentAccessBlocked'), r = el.getBoundingClientRect();
         const pts = [[10, 10], [200, 400], [400, 900], [20, 880]].map(([x, y]) => el.contains(document.elementFromPoint(x, y)));
-        return {design: !!el.querySelector('.apb-w > .apb-shield') && el.querySelector('.apb-w > .apb-ban') && el.querySelector('.apb-w > .apb-card'), cheia: r.top <= 0 && r.left <= 0 && r.width >= innerWidth && r.height >= innerHeight, cobre: pts.every(Boolean),
+        return {design: !!el.querySelector('.apb-w > .apb-hero .apb-shield') && el.querySelectorAll('.apb-hero .apb-p').length === 2 && el.querySelector('.apb-w > .apb-ban') && el.querySelector('.apb-w > .apb-card'), cheia: r.top <= 0 && r.left <= 0 && r.width >= innerWidth && r.height >= innerHeight, cobre: pts.every(Boolean),
           z: +getComputedStyle(el).zIndex, rgb: el.style.getPropertyValue('--apb-rgb'), titulo: el.querySelector('h1')?.innerText, botoes: [...el.querySelectorAll('.apb-btn')].map(b => b.innerText.trim())}; });
       conferir('visual novo: escudo, faixa, cartão Pix e botões', vis.design && /MENSALIDADE PENDENTE|Mensalidade pendente/i.test(vis.titulo) && vis.botoes.join('|') === 'Copiar chave Pix|Já paguei, avisar no WhatsApp|Atualizações do aplicativo|Sair da conta', JSON.stringify(vis.botoes));
       conferir('ocupa a tela inteira e nada por baixo aparece', vis.cheia && vis.cobre && vis.z >= 2147483000, JSON.stringify(vis));

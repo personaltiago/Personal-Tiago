@@ -65,14 +65,19 @@ const ICON={
   pay:'<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="5" width="38" height="38" rx="10" fill="rgba(var(--apb-rgb),.12)"/><rect x="12" y="12" width="9" height="9" rx="2"/><rect x="27" y="12" width="9" height="9" rx="2"/><rect x="12" y="27" width="9" height="9" rx="2"/><path d="M27 27h4v4M36 27v.01M27 36h.01M31.5 36H36v-4.5" stroke-linecap="round"/></svg>'
 };
 const CSS=\`
-#apStudentAccessBlocked.apb{--apb-bg:#07070a;background:radial-gradient(120% 55% at 50% -8%,rgba(var(--apb-rgb),.34),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(var(--apb-rgb),.22),transparent 70%),linear-gradient(180deg,#0d0c11 0%,var(--apb-bg) 55%,#050507 100%)!important;color:#f3f1f6;font-family:Roboto,"Segoe UI",Arial,sans-serif!important;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))!important;align-items:flex-start!important;overscroll-behavior:contain}
-#apStudentAccessBlocked.apb::before,#apStudentAccessBlocked.apb::after{content:"";position:fixed;top:-10%;bottom:-10%;width:38%;pointer-events:none;opacity:.55;background:repeating-linear-gradient(118deg,transparent 0 46px,rgba(var(--apb-rgb),.0) 46px 47px,rgba(var(--apb-rgb),.38) 47px 49px,transparent 49px 120px)}
-#apStudentAccessBlocked.apb::before{left:-14%;mask-image:linear-gradient(90deg,#000,transparent);-webkit-mask-image:linear-gradient(90deg,#000,transparent)}
-#apStudentAccessBlocked.apb::after{right:-14%;transform:scaleX(-1);mask-image:linear-gradient(90deg,#000,transparent);-webkit-mask-image:linear-gradient(90deg,#000,transparent)}
-.apb-w{position:relative;z-index:1;width:100%;max-width:440px;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
-.apb-shield{width:clamp(92px,27vw,116px);height:auto;margin:2px 0 -14px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.7))}
+#apStudentAccessBlocked.apb{--apb-bg:#07070a;background:radial-gradient(120% 55% at 50% -8%,rgba(var(--apb-rgb),.34),transparent 62%),radial-gradient(60% 22% at 50% 104%,rgba(var(--apb-rgb),.12),transparent 70%),linear-gradient(180deg,#0d0c11 0%,var(--apb-bg) 55%,#050507 100%)!important;color:#f3f1f6;font-family:Roboto,"Segoe UI",Arial,sans-serif!important;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))!important;align-items:flex-start!important;overscroll-behavior:contain}
+#apStudentAccessBlocked.apb::before,#apStudentAccessBlocked.apb::after{content:"";position:fixed;bottom:0;width:clamp(84px,26vw,132px);aspect-ratio:138/462;pointer-events:none;background:no-repeat center bottom/100% 100%}
+#apStudentAccessBlocked.apb::before{left:0;background-image:url(__IMG_BL__);-webkit-mask-image:radial-gradient(95% 78% at 0% 100%,#000 40%,transparent 100%);mask-image:radial-gradient(95% 78% at 0% 100%,#000 40%,transparent 100%)}
+#apStudentAccessBlocked.apb::after{right:0;aspect-ratio:143/500;background-image:url(__IMG_BR__);-webkit-mask-image:radial-gradient(95% 78% at 100% 100%,#000 40%,transparent 100%);mask-image:radial-gradient(95% 78% at 100% 100%,#000 40%,transparent 100%)}
+.apb-hero{position:relative;width:calc(100% + 32px);margin:calc(-1 * max(18px,env(safe-area-inset-top))) -16px -16px;padding-top:max(18px,env(safe-area-inset-top));height:clamp(150px,44vw,200px);box-sizing:content-box;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;overflow:hidden}
+.apb-ph{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 97%);mask-image:linear-gradient(180deg,#000 55%,transparent 97%)}
+.apb-p{position:absolute;top:0;bottom:0;width:62%;background:no-repeat center/cover}
+.apb-p.l{left:0;background-image:url(__IMG_HL__);background-position:left top;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)}
+.apb-p.r{right:0;background-image:url(__IMG_HR__);background-position:right top;-webkit-mask-image:linear-gradient(270deg,#000 62%,transparent 100%);mask-image:linear-gradient(270deg,#000 62%,transparent 100%)}
+.apb-w{position:relative;z-index:1;width:100%;max-width:440px;margin:0 auto auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.apb-shield{position:relative;z-index:2;width:clamp(96px,29vw,124px);height:auto;margin:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.7))}
 .apb-shield .lk{filter:drop-shadow(0 0 8px rgba(var(--apb-rgb),.85)) drop-shadow(0 0 18px rgba(var(--apb-rgb),.45))}
-.apb-ban{position:relative;width:100%;padding:14px 58px 13px;background:linear-gradient(180deg,#1b1a20,#0c0b0f);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.apb-ban{position:relative;z-index:2;width:100%;padding:14px 58px 13px;background:linear-gradient(180deg,#1b1a20,#0c0b0f);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .apb-ban::before{content:"";position:absolute;inset:0;clip-path:inherit;padding:1.5px;background:linear-gradient(90deg,rgba(var(--apb-rgb),.95),rgba(var(--apb-rgb),.35) 30%,rgba(var(--apb-rgb),.35) 70%,rgba(var(--apb-rgb),.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .apb-ban::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;background:rgb(var(--apb-rgb));box-shadow:0 0 12px 2px rgba(var(--apb-rgb),.8)}
 .apb-chev{position:absolute;top:50%;width:26px;height:18px;margin-top:-9px;color:rgb(var(--apb-rgb));filter:drop-shadow(0 0 6px rgba(var(--apb-rgb),.85))}
@@ -106,7 +111,7 @@ const CSS=\`
 .apb-sec{min-height:50px;padding:6px 10px;font-size:clamp(13px,3.5vw,14.5px);line-height:1.15;font-weight:600;color:#f1f0f4;border:1.5px solid rgba(255,255,255,.55);background:linear-gradient(180deg,#1d1c22,#0d0d11)}
 .apb-sec:active{border-color:rgb(var(--apb-rgb))}
 .apb-no{margin:4px 0 0;font-size:14px;color:#c9c7d0}
-@media (max-height:700px){.apb-shield{width:80px}.apb-lead{margin-top:12px}.apb-hr{margin:12px 0 14px}.apb-wa{margin-top:14px}}
+@media (max-height:700px){.apb-hero{height:120px}.apb-shield{width:84px}.apb-lead{margin-top:12px}.apb-hr{margin:12px 0 14px}.apb-wa{margin-top:14px}}
 @media (prefers-reduced-motion:reduce){.apb-btn{transition:none}}
 \`;
 let lastKey='';
@@ -124,7 +129,7 @@ function design(){
   const card=b.pixKey
     ?'<div class="apb-card"><div class="apb-row"><span class="apb-ic">'+ICON.pay+'</span><span class="apb-vr"></span><div style="min-width:0"><p class="apb-lb">Pagamento via Pix</p><p class="apb-v">'+esc(money(b.amountCents))+'</p>'+(b.dueDate?'<p class="apb-ln">'+ICON.cal+'<span>Vencimento em '+esc(dmy(b.dueDate))+'</span></p>':'')+'<p class="apb-ln">'+ICON.key+'<span>Chave Pix: <b id="apAccessPixKey">'+esc(b.pixKey)+'</b></span></p></div></div><button type="button" class="apb-btn apb-copy" data-access-action="copy-pix">'+ICON.copy+'Copiar chave Pix</button><p id="apAccessPixStatus" class="apb-st" role="status"></p></div>'
     :'<div class="apb-card"><p class="apb-lb">Pagamento</p><p class="apb-v">'+esc(money(b.amountCents))+'</p>'+(b.dueDate?'<p class="apb-ln">'+ICON.cal+'<span>Vencimento em '+esc(dmy(b.dueDate))+'</span></p>':'')+'<p class="apb-no">Chave Pix ainda não configurada. Fale com seu professor.</p></div>';
-  el.innerHTML='<style>'+CSS+'</style><div class="apb-w">'+shield
+  el.innerHTML='<style>'+CSS+'</style><div class="apb-w"><div class="apb-hero"><div class="apb-ph"><i class="apb-p l"></i><i class="apb-p r"></i></div>'+shield+'</div>'
     +'<div class="apb-ban"><svg class="apb-chev l" viewBox="0 0 26 18" aria-hidden="true"><path d="M2 2l7 7-7 7M9.5 2l7 7-7 7M17 2l7 7-7 7"/></svg><h1 id="apStudentAccessTitle" class="apb-t" tabindex="-1"><span class="a">Mensalidade </span><span class="b">pendente</span></h1><svg class="apb-chev r" viewBox="0 0 26 18" aria-hidden="true"><path d="M2 2l7 7-7 7M9.5 2l7 7-7 7M17 2l7 7-7 7"/></svg></div>'
     +'<p class="apb-lead">Seu acesso está temporariamente bloqueado até a confirmação do pagamento.</p><p class="apb-sub">Assim que o pagamento for realizado e confirmado, seu acesso será liberado.</p><div class="apb-hr"></div>'
     +card
@@ -177,6 +182,13 @@ function ready(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();</script>`;
 
+// Fotos do fundo: recortes da imagem enviada pelo Tiago (02/12/2026), sem mudar a cor; o escudo vermelho original foi apagado
+// do recorte porque o escudo da tela é desenhado na cor do tema por cima.
+const IMGS = Object.fromEntries(['hl', 'hr', 'bl', 'br'].map(n => ['__IMG_' + n.toUpperCase() + '__',
+  'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', 'bloqueio-332', n + '.jpg')).toString('base64')]));
+const BLOCO_FINAL = Object.entries(IMGS).reduce((t, [k, v]) => t.split(k).join(v), BLOCO);
+assert.ok(!/__IMG_/.test(BLOCO_FINAL));
+
 function gerar(basePath) {
   const { agendaSignature, ...base } = JSON.parse(fs.readFileSync(basePath, 'utf8'));
   // não assino aqui — isso é feito pelo fluxo oficial de assinatura (agendaSignature fica de fora).
@@ -185,7 +197,7 @@ function gerar(basePath) {
   assert.ok(ini > 0, 'bloco ap-student-access não encontrado');
   const fim = index.indexOf('</script>', ini) + '</script>'.length;
   return { ...base, version: VERSION, sequence: SEQUENCE, notes: NOTES, update: { category: 'general', title: TITLE, summary: SUMMARY },
-    files: { ...base.files, 'index.html': index.slice(0, fim) + BLOCO + index.slice(fim) } };
+    files: { ...base.files, 'index.html': index.slice(0, fim) + BLOCO_FINAL + index.slice(fim) } };
 }
 
 if (require.main === module) {
