@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 (Claude): proposto em PR — aviso de versão nova no site do aluno (pedido do Tiago, 10:17): janela "Nova versão do aplicativo / Atualizar agora" e aviso no sininho quando o site no ar tem versão mais nova que a página aberta. Só `site-aluno/montar.cjs` (bloco `ap-site-aluno-atualiza` + `versao.json`); não muda o pacote. Teste no Chrome 12/12 (`equipe/testes/navegador/site-aviso-atualizacao/`).**
 **02/12/2026 10:13 (Tiago): site do aluno instalado no celular dele pelo Chrome ("Deu certo, instalou") — validação da instalação na tela inicial (PR #126) em aparelho real, Android. iPhone ainda não testado.**
 **02/12/2026 (Claude): PR #126 (site instalável) mesclado e site do aluno republicado com 1.12.333 (execução 46896760113). Falta o Tiago confirmar a instalação no celular.**
 **02/12/2026 (Claude): proposto em PR — site do aluno instalável na tela inicial (Tiago, 09:50: Chrome dizia "Não é possível instalar o app"). Causa confirmada no Chrome (Page.getInstallabilityErrors = no-manifest). `montar.cjs` passa a gravar `manifest.webmanifest` + ícones do app e os links no `<head>`; com isso o Chrome não aponta erro. Não muda o pacote do app.**
