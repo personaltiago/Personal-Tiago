@@ -16,3 +16,9 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   no manifesto, proposto com o SHA-256 do manifesto, assinado sem a assinatura idêntico ao proposto), monta e publica em
   `agenda-personal-bdb58.web.app`.
 - Segredo necessário: `FIREBASE_HOSTING_SA`, chave JSON de uma conta de serviço só com o papel "Administrador do Firebase Hosting".
+
+## Dados do aluno (servidor do site de distribuição)
+- Registros do professor (evolução), treinos enviados, feedback, fotos e áudios do aluno ficam no servidor do site de distribuição
+  (ChatGPT Sites). No site do Firebase, o bloco `ap-site-aluno-api` leva os endereços relativos `/api/…` do aluno para lá.
+- Para funcionar, esse servidor precisa aceitar a origem `https://agenda-personal-bdb58.web.app` (CORS). Pedido a ser feito no
+  ChatGPT. Sem isso, essas partes mostram "Não foi possível atualizar", como antes, sem perder dados.

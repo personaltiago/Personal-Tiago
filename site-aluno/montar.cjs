@@ -7,6 +7,25 @@
 // Uso: node site-aluno/montar.cjs <pacote.agenda.json> [pasta-de-saida]
 const fs = require('node:fs'), path = require('node:path');
 
+// O servidor dos dados do aluno (registros do professor, treinos enviados, feedback, fotos e áudios) continua sendo o do site de
+// distribuição. No site do Firebase, os endereços relativos /api/… do aluno são levados para lá. O servidor precisa aceitar a origem
+// do site novo (CORS); sem isso as chamadas falham como antes, sem perder dados.
+const API = 'https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
+const BLOCO_API = `<script id="ap-site-aluno-api">(function(){
+'use strict';
+var API=${JSON.stringify(API)},ALUNO=/^\\/api\\/(student-workouts?|student-photos?|student-evolution|feedback-(request|inbox|submit)|workout-audio)(\\/[a-z0-9-]+)*$/,base=window.fetch.bind(window);
+window.fetch=function(input,init){
+  try{
+    var url=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.href);
+    if(url.origin===location.origin&&ALUNO.test(url.pathname)){
+      var alvo=API+url.pathname+url.search;
+      return base(typeof input==='string'||input instanceof URL?alvo:new Request(alvo,input),init);
+    }
+  }catch(e){}
+  return base(input,init);
+};
+})();</script>`;
+
 const BLOCO = `<style id="ap-site-aluno-entrada-css">
 .screen .choices,.screen .divider{display:none!important}
 .screen .main{padding-top:clamp(18px,7vh,64px)!important}
@@ -43,7 +62,12 @@ function montar(pacotePath, saida) {
   const fim = html.lastIndexOf('</body></html>');
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
   fs.mkdirSync(saida, {recursive: true});
-  fs.writeFileSync(path.join(saida, 'index.html'), html.slice(0, fim) + BLOCO + html.slice(fim));
+  let saidaHtml = html.slice(0, fim) + BLOCO + html.slice(fim);
+  // O desvio dos endereços /api/ precisa vir antes de qualquer script da página.
+  const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
+  if (!head) throw new Error('index.html sem <head>');
+  saidaHtml = saidaHtml.replace(head[0], head[0] + BLOCO_API);
+  fs.writeFileSync(path.join(saida, 'index.html'), saidaHtml);
   return path.join(saida, 'index.html');
 }
 if (require.main === module) {
@@ -51,4 +75,4 @@ if (require.main === module) {
   if (!pac) { console.error('uso: node site-aluno/montar.cjs <pacote.agenda.json> [saida]'); process.exit(2); }
   console.log(montar(path.resolve(pac), path.resolve(out)));
 }
-module.exports = {montar, BLOCO};
+module.exports = {montar, BLOCO, BLOCO_API, API};
