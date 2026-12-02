@@ -9,3 +9,10 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   "Entrar com o Google" e "Entrar com e-mail e senha" (há alunos com essa conta). Sem o cartão "Professor".
 - Ainda não feito: hospedagem no Firebase, publicação pelo APK, instalação pela tela inicial, tela acesa no treino e as adaptações
   web do site atual (login, Firebase, descanso).
+
+## Publicar (etapa 2, em PR)
+- `.github/workflows/publicar-site-aluno.yml`: só manual (Actions → "Publicar site do aluno" → versão). Baixa o arquivo assinado do
+  pré-lançamento registrado no manifesto (criado pelo fluxo de assinatura), confere com `conferir-pacote.cjs` (aprovado e assinado
+  no manifesto, proposto com o SHA-256 do manifesto, assinado sem a assinatura idêntico ao proposto), monta e publica em
+  `agenda-personal-bdb58.web.app`.
+- Segredo necessário: `FIREBASE_HOSTING_SA`, chave JSON de uma conta de serviço só com o papel "Administrador do Firebase Hosting".
