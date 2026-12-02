@@ -116,6 +116,9 @@ const CADEIA = [
   // Gerado pelo Claude (02/12/2026, tools/gerar-evolucao-sem-fotos-1.12.331.cjs) a partir da referência 1.12.330/436, a pedido do
   // Tiago: Evolução do aluno sem aba Fotos e sem prévia com dados fictícios.
   ['1.12.331', 'AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json', '3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e', 'main'],
+  // Gerado pelo Claude (02/12/2026, tools/gerar-bloqueio-atraso-1.12.332.cjs) a partir da referência 1.12.331/437, a pedido do
+  // Tiago: mensalidade vencida bloqueia o aluno no dia seguinte, sem arquivar.
+  ['1.12.332', 'AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json', '85ca0c917106d5b233c580ebfccb2791b47229bd3e21a563f3882663e50c51c3', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

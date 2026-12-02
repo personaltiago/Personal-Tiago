@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 (Claude): 1.12.332 (seq 438) "Mensalidade atrasada bloqueia no dia seguinte" proposto em PR de rascunho (SHA-256 85ca0c917106d5b233c580ebfccb2791b47229bd3e21a563f3882663e50c51c3). Referência continua 1.12.331/437.**
+- **Pedido (Tiago, 07:56):** aluna em atraso entrou normalmente; a tela de pagamento tem que aparecer no dia seguinte ao vencimento, sem ele arquivar.
+- **Antes:** a tela só aparecia com o aluno arquivado por pagamento; o arquivamento automático roda no aparelho do professor no 5º dia.
+- **Como** (`tools/gerar-bloqueio-atraso-1.12.332.cjs`, autorização `alteracoes-autorizadas/1.12.332.json`; área financeira com pedido específico): index.html, bloco `ap-bloqueio-atraso` depois de `ap-student-access`: o app do aluno confere `area.billing` com `APBilling.status`; vencido desde ontem (ou atraso marcado) → área tratada como bloqueada só em memória e `APStudentAccess.refresh()` mostra "Mensalidade pendente". Vencimento novo na sincronização libera. "Já paguei, avisar no WhatsApp" usa o WhatsApp do professor (1.12.330) quando houver.
+- **Risco:** aluno com vencimento desatualizado no Financeiro será bloqueado. Conferir vencimentos antes de publicar.
+- **Testes:** verificar-pacote, testar-verificador, mecanismo real, 18/18 Android, verificar_funcionalidades e Chrome `equipe/testes/navegador/bloqueio-atraso-332/` (16/16).
+
 **02/12/2026 (Claude): 1.12.331 (seq 437) "Evolução do aluno sem fotos e sem exemplo" aprovado (07:44), mesclado (PR #116) e assinado (execução 46874437318, conteudo-46874437318-1; assinado SHA-256 56c3e230…, sem a assinatura idêntico ao proposto). Referência 1.12.331/437. Site do aluno republicado com ela. PR #118 (site sem o item Atualizações) parado: o Tiago interrompeu, aguardando decisão.**
 - **Pedido (Tiago, 06:58):** tirar Fotos da Evolução, puxar as medidas sem fotos e tirar o exemplo com dados fictícios.
 - **Como** (`tools/gerar-evolucao-sem-fotos-1.12.331.cjs`, autorização `alteracoes-autorizadas/1.12.331.json`): index.html, bloco `ap-evolucao-sem-fotos` depois de `ap-contato-professor`: some a aba Fotos (Minha evolução e Avaliações corporais), prévia/exemplo nunca ligam (`evPreview`/`assDemo` falsos, botões ocultos), grade das abas em 4 colunas. Medidas/Peso continuam abrindo as Avaliações com as medidas do professor (1.12.329).

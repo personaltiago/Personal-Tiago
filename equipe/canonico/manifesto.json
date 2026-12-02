@@ -76,6 +76,7 @@
   "AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -892,6 +893,23 @@
     "proposto": "sim: PR #116 do Claude (02/12/2026), gerado por tools/gerar-evolucao-sem-fotos-1.12.331.cjs a partir de 1.12.330/436; SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
     "aprovado": "sim: Tiago pediu no chat (\"Só essa aba fotos some\", 02/12/2026 07:44), depois de ver o site do aluno ainda com a aba Fotos.",
     "assinado": "sim: PR #116 mesclado (commit 5d256fd60ff72a482dbf8f5d878462c6175489cc); execução 46874437318 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46874437318-1 (arquivo assinado SHA-256 56c3e2304cea6f0dac4b5ac69efd401491e34ba6f5304ae09b1c03526eeaf677; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.332",
+   "sequencia": 438,
+   "arquivo": "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
+   "sha256": "85ca0c917106d5b233c580ebfccb2791b47229bd3e21a563f3882663e50c51c3",
+   "origem": "main",
+   "titulo": "Mensalidade atrasada bloqueia no dia seguinte",
+   "status": {
+    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 85ca0c917106d5b233c580ebfccb2791b47229bd3e21a563f3882663e50c51c3",
+    "aprovado": "não",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -6577,6 +6595,33 @@
    ],
    "depende_de": [
     "pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp"
+   ]
+  },
+  {
+   "id": "pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte",
+   "titulo": "Mensalidade atrasada bloqueia no dia seguinte",
+   "tipo": "pacote-completo",
+   "versao": "1.12.332",
+   "sequencia": 438,
+   "arquivo": "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-bloqueio-atraso",
+     "area": "geral",
+     "antes": null,
+     "depois": "7535e60e3fef71c24a9d1f8b4a6aa03aaf98a2c313cd0da852014618dbd8ae21"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "a6489290a7a879f51ca5488f2f218dd05bccdbbf085e9be528a5ebbf45d3e52f",
+     "depois": "64668748e19271607232929da6ee8ad1603c58a64a1f4359aa10a5db3ec7b2d2"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo"
    ]
   }
  ],
