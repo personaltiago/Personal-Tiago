@@ -370,6 +370,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.330": {
+   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [
