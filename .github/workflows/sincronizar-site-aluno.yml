@@ -1,7 +1,7 @@
 # O site do aluno acompanha o que o Tiago publica pelo app (Central de atualizações → "Publicar para os alunos").
 # Pedido do Tiago (02/12/2026 09:19): "quando eu subir uma atualização no meu app do celular tem que ir pro site".
 # A cada 15 minutos: lê a versão publicada (/api/manifest do servidor de distribuição) e a versão no ar no site (versao.json).
-# Se a publicada for MAIS NOVA (sequência maior; nunca volta de versão), e for for um pacote completo APROVADO e ASSINADO da cadeia do GitHub, dispara o
+# Se a publicada for MAIS NOVA (sequência maior; nunca volta de versão) e for um pacote completo APROVADO e ASSINADO da cadeia do GitHub, dispara o
 # "Publicar site do aluno" com essa versão (ele baixa o arquivo assinado, confere e publica). Versão fora da cadeia
 # (por exemplo, uma correção por área publicada só pelo app) não vai para o site: o fluxo avisa e não faz nada.
 # Não usa segredos além do GITHUB_TOKEN; não assina nada e não mexe em dados de alunos.
