@@ -1,0 +1,64 @@
+'use strict';
+// Teste da tela "Instalar" do site do aluno (site-aluno/montar.cjs, bloco ap-site-aluno-instalar) e da prévia do link (og:).
+// Sem rede. Uso: node equipe/testes/navegador/site-instalar-direto/site-instalar-direto-chrome.cjs <pacote-assinado.agenda.json> [pasta]
+const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/pwc/node_modules/playwright-core');
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
+const {montar} = require('../../../../site-aluno/montar.cjs');
+const PACOTE = process.argv[2], SHOTS = process.argv[3] || '/tmp/t-site-instalar';
+let ok = 0, falhas = 0;
+const conferir = (nome, cond, detalhe = '') => { if (cond) ok++; else falhas++; console.log((cond ? 'OK   ' : 'FALHA') + ' ' + nome + (detalhe ? ' — ' + detalhe : '')); };
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+(async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-')); montar(PACOTE, dir); fs.mkdirSync(SHOTS, {recursive: true});
+  const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  const og = k => (html.match(new RegExp('<meta property="og:' + k + '" content="([^"]*)"')) || [])[1];
+  conferir('prévia do link: título, texto e foto do ícone', og('title') === 'Agenda Personal — Instale no seu celular' && /instalar/.test(og('description')) && og('image') === 'https://agenda-personal-bdb58.web.app/icon-512.png' && fs.existsSync(path.join(dir, 'icon-512.png')));
+  const tipos = {'.html': 'text/html; charset=utf-8', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json'};
+  const srv = http.createServer((q, r) => { let f = q.url.split('?')[0]; f = path.join(dir, f === '/' ? 'index.html' : f); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, {'Content-Type': tipos[path.extname(f)] || 'application/octet-stream'}); r.end(fs.readFileSync(f)); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const URL = 'http://localhost:' + srv.address().port + '/';
+  const nav = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox']});
+  const erros = [];
+  const abrir = async (opts = {}, init) => { const c = await nav.newContext({viewport: {width: 412, height: 915}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'pt-BR', ...opts}); if (init) await c.addInitScript(init); const pg = await c.newPage(); pg.on('pageerror', e => erros.push(e.message)); await pg.route('https://**', r => r.abort()); await pg.goto(URL); await pg.waitForTimeout(700); return {c, pg}; };
+  const tela = pg => pg.evaluate(() => { const t = document.getElementById('apSiteInstalar'); return t ? t.innerText.replace(/\s+/g, ' ').trim() : ''; });
+  // Android/Chrome: o navegador oferece a instalação (beforeinstallprompt).
+  let {c, pg} = await abrir();
+  conferir('sem oferta do navegador: nada aparece', (await tela(pg)) === '');
+  await pg.evaluate(() => { const e = new Event('beforeinstallprompt', {cancelable: true}); window.__chamou = 0; e.prompt = () => { window.__chamou++; return Promise.resolve(); }; e.userChoice = Promise.resolve({outcome: 'accepted'}); window.dispatchEvent(e); window.__evento = e; });
+  await pg.waitForTimeout(200);
+  conferir('Android: aparece a tela com um botão "Instalar"', /Agenda Personal Instale o app do aluno no seu celular\. Instalar Continuar sem instalar/.test(await tela(pg)), await tela(pg));
+  conferir('Android: a pergunta do sistema fica para o botão (preventDefault)', await pg.evaluate(() => window.__evento.defaultPrevented));
+  await pg.screenshot({path: SHOTS + '/android-instalar.png'});
+  await pg.click('#apSiteInstalar [data-i="instalar"]'); await pg.waitForTimeout(200);
+  conferir('Android: tocar em Instalar abre a pergunta do sistema', await pg.evaluate(() => window.__chamou === 1));
+  conferir('Android: aceitou → "Pronto! … ícone AP"', /Pronto! O app está sendo instalado/.test(await tela(pg)), await tela(pg));
+  await pg.screenshot({path: SHOTS + '/android-pronto.png'});
+  await c.close();
+  // Recusou a pergunta do sistema: a tela fecha e o aluno segue para o login.
+  ({c, pg} = await abrir());
+  await pg.evaluate(() => { const e = new Event('beforeinstallprompt', {cancelable: true}); e.prompt = () => Promise.resolve(); e.userChoice = Promise.resolve({outcome: 'dismissed'}); window.dispatchEvent(e); });
+  await pg.waitForTimeout(150); await pg.click('#apSiteInstalar [data-i="instalar"]'); await pg.waitForTimeout(200);
+  conferir('Android: recusou → tela some e o login continua acessível', (await tela(pg)) === '' && await pg.evaluate(() => !!document.querySelector('input[type="email"], input[type="password"]')));
+  await c.close();
+  // iPhone (Safari): instruções dos 2 toques.
+  ({c, pg} = await abrir({userAgent: IPHONE}));
+  conferir('iPhone: mostra os 2 toques do Safari', /Para instalar no iPhone: 1 Toque em Compartilhar na barra do Safari 2 Toque em Adicionar à Tela de Início Continuar sem instalar/.test(await tela(pg)), await tela(pg));
+  await pg.screenshot({path: SHOTS + '/iphone-instalar.png'});
+  await pg.click('#apSiteInstalar [data-i="pular"]'); await pg.waitForTimeout(150);
+  conferir('"Continuar sem instalar" fecha', (await tela(pg)) === '');
+  await pg.reload(); await pg.waitForTimeout(700);
+  conferir('depois de "Continuar sem instalar", não volta na mesma sessão', (await tela(pg)) === '');
+  await c.close();
+  // Já instalado (aberto pelo ícone): nada aparece.
+  ({c, pg} = await abrir({userAgent: IPHONE}, () => { Object.defineProperty(navigator, 'standalone', {get: () => true}); }));
+  conferir('app instalado (iPhone, pelo ícone): nada aparece', (await tela(pg)) === '');
+  await c.close();
+  ({c, pg} = await abrir({}, () => { const m = window.matchMedia; window.matchMedia = q => q === '(display-mode: standalone)' ? {matches: true, media: q, addEventListener() {}, removeEventListener() {}} : m.call(window, q); }));
+  await pg.evaluate(() => { const e = new Event('beforeinstallprompt', {cancelable: true}); e.prompt = () => Promise.resolve(); e.userChoice = Promise.resolve({outcome: 'accepted'}); window.dispatchEvent(e); });
+  await pg.waitForTimeout(150);
+  conferir('app instalado (Android, pelo ícone): nada aparece', (await tela(pg)) === '');
+  await c.close();
+  conferir('nenhum erro de página', erros.length === 0, erros.join(' | '));
+  await nav.close(); srv.close();
+  console.log(`\n${ok} ok, ${falhas} falha(s). Capturas em ${SHOTS}`); process.exit(falhas ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
