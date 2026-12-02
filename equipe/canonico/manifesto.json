@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou no chat (02/12/2026 09:13, \"Já estalei\") que instalou o 1.12.332 assinado (conteudo-46887146024-1, SHA-256 45973acb…), depois de abrir a página do pré-lançamento (print às 09:08). Confirmação por mensagem, sem print da versão instalada. O 1.12.332 inclui o 1.12.331 e anteriores. Antes: 1.12.327 — Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-336-publicar-pelo-app-continua-igual-agora-pelo-github",
+  "id": "pacote-1-12-337-personalizacao-sem-a-opcao-imagem-de-fundo",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json",
-  "sha256": "bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b",
-  "versao_efetiva": "1.12.336",
-  "sequencia_efetiva": 442,
-  "proxima_versao_livre": "1.12.337",
-  "proxima_sequencia_livre": 443,
-  "impressao": "2e28e9ed475a0a864d59ce02b973c0ee897cb455b0a39c4fc05a2a8d271301fc"
+  "arquivo": "AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json",
+  "sha256": "4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38",
+  "versao_efetiva": "1.12.337",
+  "sequencia_efetiva": 443,
+  "proxima_versao_livre": "1.12.338",
+  "proxima_sequencia_livre": 444,
+  "impressao": "e69d23ae7db653e6773dedb99c52052b7457040ee2788417615af6502e700cd8"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -999,8 +999,8 @@
    "status": {
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sem-imagem-fundo-1.12.337.cjs a partir de 1.12.336/442; SHA-256 4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38",
     "aprovado": "sim: Tiago aprovou no chat (\"Beleza está coberta… vai lá atualiza no site direto para o aluno\", 02/12/2026 19:30), depois de ver a captura e o teste pelo caminho Perfil → Configurações.",
-    "assinado": "não",
-    "publicado": "não",
+    "assinado": "sim: PR #149 mesclado; execução 46995810958 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46995810958-1 (arquivo assinado SHA-256 0bdc6fae4bca9418f7bc3ee3ebe7187d86718902c165f115b0574d140f34840d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "pedido: Tiago (19:30) \"atualiza no site direto para o aluno\"; publicação pelo publicar-site-aluno.yml depois deste registro.",
     "instalado": "não",
     "validado": "não"
    }
@@ -1330,6 +1330,11 @@
    },
    "ap-brand-logo-cleanup": {
     "hash": "45abca98c6c23f81fdd37f0f1e5db9a639266757c5eba3b48bbb1fe1f3c254ad",
+    "area": "geral",
+    "vezes": 1
+   },
+   "ap-sem-imagem-fundo": {
+    "hash": "0a7d955fc1071b4c289e585d63e4c0606e7b227334ba6d2945becdd117ba5e8a",
     "area": "geral",
     "vezes": 1
    },
@@ -1674,7 +1679,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "72a063b8d79110a1b4b7843be3b9196a68be79b26e3320745dad4595c20fd84c",
+    "hash": "4f590b5e4071623f2b60cf74df8abdf756c12605667028796fd42688772ac382",
     "area": "geral",
     "vezes": 1
    }
@@ -3563,6 +3568,10 @@
    {
     "hash": "72a063b8d79110a1b4b7843be3b9196a68be79b26e3320745dad4595c20fd84c",
     "desde": "1.12.334"
+   },
+   {
+    "hash": "4f590b5e4071623f2b60cf74df8abdf756c12605667028796fd42688772ac382",
+    "desde": "1.12.337"
    }
   ],
   "professor.html|ap-native-store": [
@@ -5155,6 +5164,12 @@
    {
     "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
     "desde": "1.12.334"
+   }
+  ],
+  "index.html|ap-sem-imagem-fundo": [
+   {
+    "hash": "0a7d955fc1071b4c289e585d63e4c0606e7b227334ba6d2945becdd117ba5e8a",
+    "desde": "1.12.337"
    }
   ]
  },

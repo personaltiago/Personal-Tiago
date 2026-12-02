@@ -430,8 +430,8 @@
   "1.12.337": {
    "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sem-imagem-fundo-1.12.337.cjs a partir de 1.12.336/442; SHA-256 4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38",
    "aprovado": "sim: Tiago aprovou no chat (\"Beleza está coberta… vai lá atualiza no site direto para o aluno\", 02/12/2026 19:30), depois de ver a captura e o teste pelo caminho Perfil → Configurações.",
-   "assinado": "não",
-   "publicado": "não",
+   "assinado": "sim: PR #149 mesclado; execução 46995810958 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46995810958-1 (arquivo assinado SHA-256 0bdc6fae4bca9418f7bc3ee3ebe7187d86718902c165f115b0574d140f34840d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+   "publicado": "pedido: Tiago (19:30) \"atualiza no site direto para o aluno\"; publicação pelo publicar-site-aluno.yml depois deste registro.",
    "instalado": "não",
    "validado": "não"
   }
