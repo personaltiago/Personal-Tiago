@@ -21,6 +21,7 @@ t('mesmo pacote → mesmo endereço (sem lixo a cada publicação)', () => { con
 t('notas com no máximo 1200 caracteres', () => assert.ok(typeof m.notes === 'string' && m.notes.length > 0 && m.notes.length <= 1200));
 t('pacote de outro app é recusado', () => assert.throws(() => distribuicao({...pacote, appId: 'outro'}, bytes, fs.mkdtempSync(path.join(os.tmpdir(), 'x-')))));
 t('pacote acima de 32 MB é recusado', () => assert.throws(() => distribuicao(pacote, Buffer.alloc(32 * 1024 * 1024 + 1), fs.mkdtempSync(path.join(os.tmpdir(), 'x-')))));
+t('site traz cadastro.html e avaliacoes.html (mascote e avaliação do aluno), sem professor.html', () => { assert.equal(fs.readFileSync(path.join(saida, 'cadastro.html'), 'utf8'), pacote.files['cadastro.html']); assert.equal(fs.readFileSync(path.join(saida, 'avaliacoes.html'), 'utf8'), pacote.files['avaliacoes.html']); assert.ok(!fs.existsSync(path.join(saida, 'professor.html'))); });
 t('site continua com index.html e versao.json', () => { assert.ok(fs.existsSync(path.join(saida, 'index.html'))); assert.equal(JSON.parse(fs.readFileSync(path.join(saida, 'versao.json'))).sequence, pacote.sequence); });
 // Instalador Android: release oficial fictícia no formato do GitHub.
 const repo = 'personaltiago/Personal-Tiago', tag = 'android-1.214-conteudo-1.12.335-123', url = 'https://github.com/' + repo + '/releases/download/' + tag + '/AgendaPersonal-Android.apk';

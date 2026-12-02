@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 18:30 (Claude): correção do site do aluno: mascote não carregava ("Tentar carregar o pet", print do Tiago 18:19).** Causa: o site só publicava index.html; `APMascotArt.load` busca `cadastro.html` ao lado. `site-aluno/montar.cjs` passa a publicar também `cadastro.html` e `avaliacoes.html` (sem `professor.html`). Reproduzido e conferido no Chrome (só index → erro; com os arquivos → carrega). `distribuicao.test.cjs` 13/13. **Mesmo PR (mesmo relato da aluna, 18:22):** a tela de instalar no Android dizia "o app já está instalado" quando o Chrome não oferecia a instalação, sem conferir; a aluna com o app antigo do ChatGPT não conseguia instalar. Agora só diz isso se o Chrome confirmar (`getInstalledRelatedApps` + `related_applications` no manifesto); senão mostra os passos pelo menu ⋮ do Chrome ("Instalar app"). site-instalar-direto 14/14; site-aviso-atualizacao 13/13.
 **02/12/2026 18:20: 1.12.336 assinado (conteudo-46982868009-1); sem a assinatura idêntico ao proposto.**
 **02/12/2026 (Claude): proposto 1.12.336 (seq 442), Publicar pelo app via GitHub (SHA-256 bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b).**
 - **Pedido:** Tiago (17:55–17:58) quer continuar publicando pelo botão do app, sem depender do Claude.

@@ -118,6 +118,24 @@ function pronto(){
 function jaInstalado(){
   base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf">O app já está instalado neste celular.<br>Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial.</p>');
 }
+// O Chrome não abriu a pergunta (já recusou antes, celular com pouco uso do site, Chrome antigo…): passos pelo menu ⋮.
+// Antes este caso dizia "já está instalado" sem conferir, e a aluna com o app antigo do ChatGPT ficou sem conseguir instalar
+// (Tiago, 02/12/2026 18:22). Agora só diz "já instalado" quando o próprio Chrome confirma (getInstalledRelatedApps).
+function menuChrome(){
+  var pontos='<b style="display:inline-block;padding:0 6px;border-radius:6px;background:#2a2e27">⋮</b>';
+  var passo=function(n,t){return '<div style="display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;margin-top:10px;border-radius:14px;background:#14161a;border:1px solid #2a2e27"><b style="flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:'+VERDE+';color:#0b0d08">'+n+'</b><span style="font-size:15.5px;line-height:1.4">'+t+'</span></div>'};
+  base('<p style="margin:0 0 14px;font-size:16px;line-height:1.45;color:#c4c8bf">Para instalar pelo Chrome:</p>'
+   +passo(1,'Toque nos três pontinhos '+pontos+' no canto de cima do Chrome')
+   +passo(2,'Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>')
+   +passo(3,'Confirme em <b>Instalar</b>')
+   +'<p style="margin:18px 0 0;font-size:14px;line-height:1.45;color:#8d9188">Já instalou? Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial. Não precisa apagar o app antigo.</p>');
+}
+function semOferta(){
+  if(pedido)return;
+  var g=navigator.getInstalledRelatedApps;
+  if(typeof g!=='function')return menuChrome();
+  Promise.resolve(g.call(navigator)).then(function(l){if(pedido)return;if(l&&l.length)jaInstalado();else menuChrome()}).catch(function(){if(!pedido)menuChrome()});
+}
 function iphone(){
   var seta='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
   var mais='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-5px"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
@@ -138,15 +156,18 @@ function iniciar(){
   if(ios)return iphone();
   if(!andr){setTimeout(computador,2500);return}
   // Android: a tela aparece logo. Se em 2,5 s o navegador não oferecer a instalação, estamos numa janela sem instalação
-  // (WhatsApp) e o botão abre o Chrome; se já viemos do Chrome e ele não oferece, o app já está instalado.
+  // (WhatsApp) e o botão abre o Chrome; se já viemos do Chrome e ele não oferece: "já instalado" só se o Chrome confirmar,
+  // senão os passos pelo menu ⋮ do Chrome.
   telaAndroid();
-  setTimeout(function(){if(!pedido&&veioDoIntent)jaInstalado()},2500);
+  setTimeout(function(){if(!pedido&&veioDoIntent)semOferta()},2500);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
 window.APSiteInstalar=Object.freeze({android:telaAndroid,iphone:iphone});
 })();</script>`;
 const MANIFESTO = {
   id: '/', name: 'Agenda Personal', short_name: 'Agenda Personal',
+  // Permite ao Chrome confirmar se este app já está instalado (getInstalledRelatedApps), em vez de adivinhar.
+  related_applications: [{platform: 'webapp', url: 'https://agenda-personal-bdb58.web.app/manifest.webmanifest'}],
   description: 'Área do aluno: treinos, evolução, agenda e pagamentos.',
   lang: 'pt-BR', start_url: '/', scope: '/', display: 'standalone', orientation: 'portrait',
   background_color: '#08070c', theme_color: '#08070c',
@@ -242,6 +263,13 @@ function montar(pacotePath, saida) {
   if (!head) throw new Error('index.html sem <head>');
   saidaHtml = saidaHtml.replace(head[0], head[0] + BLOCO_API + INSTALAVEL);
   fs.writeFileSync(path.join(saida, 'index.html'), saidaHtml);
+  // O mascote do aluno (arte, casas, gestos) e a avaliação física são lidos de cadastro.html e avaliacoes.html ao lado do index
+  // (APMascotArt.load busca new URL('cadastro.html', document.baseURI)). Sem eles, o site mostrava "Tentar carregar o pet"
+  // (aluna, print do Tiago 02/12/2026 18:19). O painel do professor (professor.html) continua fora: professor usa o app.
+  for (const nome of ['cadastro.html', 'avaliacoes.html']) {
+    if (typeof pacote.files[nome] !== 'string' || !pacote.files[nome].includes('</html>')) throw new Error(nome + ' ausente no pacote');
+    fs.writeFileSync(path.join(saida, nome), pacote.files[nome]);
+  }
   copiarIcones(saida);
   // Qual pacote está no ar: o aviso de versão nova (ap-site-aluno-atualiza) e o sincronizar-site-aluno.yml leem este arquivo.
   const sha256 = require('node:crypto').createHash('sha256').update(fs.readFileSync(pacotePath)).digest('hex');

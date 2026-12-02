@@ -40,10 +40,18 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebK
   conferir('Android (Chrome): aceitou → "Pronto! … ícone AP"', /Pronto! O app está sendo instalado/.test(await tela(pg)), await tela(pg));
   await pg.screenshot({path: SHOTS + '/android-pronto.png'});
   await c.close();
-  // Android: veio do WhatsApp para o Chrome (?instalar=1) e o Chrome não oferece → o app já está instalado.
+  // Android: veio do WhatsApp para o Chrome (?instalar=1), o Chrome não oferece e confirma que o app já está instalado.
   ({c, pg} = await abrir({userAgent: ANDROID}));
+  await pg.addInitScript(() => { navigator.getInstalledRelatedApps = async () => [{platform: 'webapp', url: location.origin + '/manifest.webmanifest'}]; });
   await pg.goto(URL + '?instalar=1'); await pg.waitForTimeout(3000);
-  conferir('Android: no Chrome sem oferta (já instalado) → "abra pelo ícone AP", sem continuar', /O app já está instalado neste celular\. Abra pelo ícone AP na sua tela inicial\.$/.test(await tela(pg)) && !(await pg.$('#apSiteInstalar [data-i="pular"]')), await tela(pg));
+  conferir('Android: no Chrome sem oferta e o Chrome confirma instalado → "abra pelo ícone AP", sem continuar', /O app já está instalado neste celular\. Abra pelo ícone AP na sua tela inicial\.$/.test(await tela(pg)) && !(await pg.$('#apSiteInstalar [data-i="pular"]')), await tela(pg));
+  await c.close();
+  // Android: Chrome sem oferta e sem app instalado (ex.: aluna com o app antigo do ChatGPT): passos pelo menu ⋮, nunca "já instalado".
+  ({c, pg} = await abrir({userAgent: ANDROID}));
+  await pg.addInitScript(() => { navigator.getInstalledRelatedApps = async () => []; });
+  await pg.goto(URL + '?instalar=1'); await pg.waitForTimeout(3000);
+  conferir('Android: Chrome sem oferta e nada instalado → passos do menu ⋮ (Instalar app), sem dizer "já instalado"', /Para instalar pelo Chrome:.*três pontinhos.*Instalar app.*Não precisa apagar o app antigo/.test(await tela(pg)) && !/já está instalado/.test(await tela(pg)), await tela(pg));
+  await pg.screenshot({path: SHOTS + '/android-menu-chrome.png'});
   await c.close();
   // Computador (nem Android nem iPhone) sem oferta: nada aparece.
   ({c, pg} = await abrir({isMobile: false, hasTouch: false}));
