@@ -410,6 +410,14 @@
    "publicado": "sim (app): Tiago publicou pela Central de atualizações (02/12/2026 15:23). Site do aluno: pela sincronização automática.",
    "instalado": "sim: Tiago confirmou no chat (\"Eu já instalei\", 02/12/2026 15:24) e publicou o 1.12.334 pelo app (print 15:23: \"Versão 1.12.334 confirmada para professor e alunos\").",
    "validado": "não"
+  },
+  "1.12.335": {
+   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-media-1.12.335.cjs a partir de 1.12.334/440; SHA-256 a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

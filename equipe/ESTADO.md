@@ -1,5 +1,10 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 (Claude): proposto 1.12.335 (seq 441), Evolução pela média das séries (SHA-256 a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa).**
+- **Pedido:** Tiago (15:49–15:53): considerar todas as séries e marcar queda com seta vermelha; escolheu a média (a soma muda com o número de séries).
+- **Como:** só o bloco `ap-evolucao-primeira-carga` (index.html): Média inicial (1º treino com carga, todo o histórico), Média atual (treino mais recente), ▲ verde / ▼ vermelho com título "Regressão" / cinza. Séries não concluídas ficam fora. Gráfico e histórico por série sem mudança (o gráfico continua pela maior carga da sessão).
+- **Testes:** Chrome 13/13 (`equipe/testes/navegador/evolucao-media-335/`).
+- **Reverter:** reinstalar o 1.12.334 assinado.
 **02/12/2026 15:24: 1.12.334 instalado e publicado pelo Tiago. `canonico` = 1.12.334. Falta: abrir a tela de professor (envia a agenda ao Firestore) e testar com um aluno.**
 **02/12/2026 15:20: 1.12.334 assinado (conteudo-46950215824-1, SHA-256 3a9c87d6…; sem a assinatura idêntico ao proposto). 1.12.333 instalado pelo Tiago (14:42): `canonico` = 1.12.333.**
 **02/12/2026 (Claude): saída do servidor do ChatGPT, etapa 1 — proposto 1.12.334 (seq 440) em PR de rascunho (SHA-256 8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075).**

@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.335",
+ "sequencia": 441,
+ "titulo": "Evolução pela média das séries, com seta de subida e de queda",
+ "base": {
+  "referencia": "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt",
+  "impressao": "31fbe2d1406d21670c1dc134231226110ad0fbffc933e61fef23c2347c5528ec"
+ },
+ "pedido": "Tiago (02/12/2026 15:49–15:53): a evolução tem que considerar todas as séries e marcar com seta vermelha para baixo quando o aluno faz menos; escolheu a média das séries (\"Pode ser então você pode fazer\", 15:53).",
+ "aprovado_por": "Pedido do Tiago no chat. Mesclagem e assinatura: pendentes de aprovação.",
+ "gerador": "tools/gerar-evolucao-media-1.12.335.cjs (troca o conteúdo do bloco sobre a referência 1.12.334)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-primeira-carga",
+   "antes": "9c4aedcc9f92cc5cd7ef430feba33b2a60375862e833192c54cd3b89232bacbe",
+   "depois": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
+   "motivo": "Resumo de cada exercício (aba Cargas) passa a comparar a MÉDIA das séries concluídas com carga do primeiro treino (fixa) e do mais recente; ▲ verde quando sobe, ▼ vermelho com o título Regressão quando cai. Rótulos: Média inicial, Média atual."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

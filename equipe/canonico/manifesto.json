@@ -79,6 +79,7 @@
   "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.334-Servidor-Firebase-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -948,6 +949,23 @@
     "assinado": "sim: PR #136 mesclado (commit ddca60f1538ef3086bfde7db422215fabf9ab1c1); execução 46950215824 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46950215824-1 (arquivo assinado SHA-256 3a9c87d622c25bbbe4f26bd4f32494d082258db7d2e1857c0ef88252219e27b6; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "sim (app): Tiago publicou pela Central de atualizações (02/12/2026 15:23). Site do aluno: pela sincronização automática.",
     "instalado": "sim: Tiago confirmou no chat (\"Eu já instalei\", 02/12/2026 15:24) e publicou o 1.12.334 pelo app (print 15:23: \"Versão 1.12.334 confirmada para professor e alunos\").",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.335",
+   "sequencia": 441,
+   "arquivo": "AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json",
+   "sha256": "a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa",
+   "origem": "main",
+   "titulo": "Evolução pela média das séries, com seta de subida e de queda",
+   "status": {
+    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-media-1.12.335.cjs a partir de 1.12.334/440; SHA-256 a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não"
    }
   }
@@ -6816,6 +6834,26 @@
    "depende_de": [
     "base-1.12.273",
     "pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp",
+    "pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu"
+   ]
+  },
+  {
+   "id": "pacote-1-12-335-evolucao-pela-media-das-series-com-seta-de-subida-e-de-queda",
+   "titulo": "Evolução pela média das séries, com seta de subida e de queda",
+   "tipo": "pacote-completo",
+   "versao": "1.12.335",
+   "sequencia": 441,
+   "arquivo": "AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-primeira-carga",
+     "area": "geral",
+     "antes": "9c4aedcc9f92cc5cd7ef430feba33b2a60375862e833192c54cd3b89232bacbe",
+     "depois": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a"
+    }
+   ],
+   "depende_de": [
     "pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu"
    ]
   }
