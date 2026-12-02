@@ -1,10 +1,10 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.332",
-  "sequencia": 438,
-  "arquivo": "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
-  "sha256": "5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
+  "versao": "1.12.333",
+  "sequencia": 439,
+  "arquivo": "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
+  "sha256": "fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
@@ -929,7 +929,7 @@
     "aprovado": "sim: Tiago aprovou no chat (\"aprova a 333\", 02/12/2026 09:44).",
     "assinado": "sim: PR #124 mesclado (commit 6a3032255c9fe34817f4fd90385214baa9193cd9); execução 46894856094 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46894856094-1 (arquivo assinado SHA-256 13bd6077b90fd2125514b9e405a1e7c498612cdc7d8e462f05b376a1625a49ca; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "sim (site do aluno): execução 46896760113 do Publicar site do aluno (02/12/2026 ~09:55, Tiago: \"Eu quero instalar, pode fazer o app\"), já com o site instalável (PR #126), agenda-personal-bdb58.web.app.",
-    "instalado": "não",
+    "instalado": "sim: Tiago confirmou no chat (\"eu já instalei 33\", 02/12/2026 14:42) que instalou o 1.12.333 assinado (conteudo-46894856094-1) no app dele.",
     "validado": "não"
    }
   }
