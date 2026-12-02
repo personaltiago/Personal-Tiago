@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 (Claude): saída do ChatGPT, etapa 2, passo 1 (PR em rascunho).** O site do aluno (Hosting) passa a servir também `/api/manifest`, `/api/bundle/<uuid>` (pacote assinado, byte a byte) e `/api/android-installer` (Release oficial do APK), no formato que o APK exige (`UpdateManifest.validate`). Arquivos: `site-aluno/montar.cjs` (`distribuicao`), `site-aluno/instalador-android.cjs`, `site-aluno/firebase.json`, `publicar-site-aluno.yml`. Não muda nada para ninguém até o APK 1.214 apontar para o site (passo 2, pendente de aprovação). Testes: `equipe/testes/site-aluno/distribuicao.test.cjs` 12/12; site-aviso-atualizacao 13/13; site-instalar-direto 13/13. Decisões do Tiago (16:21–16:57): publicar = ele diz "publica" e o Claude dispara; só ele usa o APK. Levantamento: `claude/levantamento-etapa2-publicacao-2026-12-02.md` (projeto).
 **02/12/2026 16:21: 1.12.335 instalado e conferido pelo Tiago. `canonico` = 1.12.335.**
 **02/12/2026 16:05: 1.12.335 assinado (conteudo-46958770729-1); sem a assinatura idêntico ao proposto.**
 **02/12/2026 (Claude): proposto 1.12.335 (seq 441), Evolução pela média das séries (SHA-256 a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa).**

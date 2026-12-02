@@ -38,6 +38,8 @@ jobs:
           gh api "repos/${{ github.repository }}/releases/assets/$asset" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/pacote/assinado.agenda.json"
           node site-aluno/conferir-pacote.cjs "$VERSAO" "$RUNNER_TEMP/pacote/assinado.agenda.json"
           node site-aluno/montar.cjs "$RUNNER_TEMP/pacote/assinado.agenda.json" site-aluno/public
+          # Instalador Android oficial (etapa 2 da saída do ChatGPT): o APK do professor passa a ler /api/android-installer daqui.
+          gh api "repos/${{ github.repository }}/releases/latest" | node site-aluno/instalador-android.cjs "${{ github.repository }}" site-aluno/public/api/android-installer
       - name: Publicar no Firebase Hosting
         env:
           FIREBASE_HOSTING_SA: ${{ secrets.FIREBASE_HOSTING_SA }}
