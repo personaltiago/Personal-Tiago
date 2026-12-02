@@ -998,7 +998,7 @@
    "titulo": "Personalização sem a opção Imagem de fundo",
    "status": {
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sem-imagem-fundo-1.12.337.cjs a partir de 1.12.336/442; SHA-256 4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38",
-    "aprovado": "não",
+    "aprovado": "sim: Tiago aprovou no chat (\"Beleza está coberta… vai lá atualiza no site direto para o aluno\", 02/12/2026 19:30), depois de ver a captura e o teste pelo caminho Perfil → Configurações.",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",
