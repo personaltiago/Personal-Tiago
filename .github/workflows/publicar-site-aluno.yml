@@ -1,0 +1,53 @@
+# Publica o site do aluno no Firebase Hosting (plano gratuito) — só quando o Tiago manda, à mão (Actions → Run workflow).
+# Decisão de 01/12/2026: APK só para o professor; aluno pelo site. Monta o site a partir do pacote ASSINADO da versão escolhida,
+# conferido contra o proposto aprovado da main (site-aluno/conferir-pacote.cjs). Não assina nada e não usa a chave do app.
+# Precisa do segredo FIREBASE_HOSTING_SA: chave JSON de uma conta de serviço só com o papel "Administrador do Firebase Hosting".
+name: Publicar site do aluno
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Versão assinada do pacote (ex.: 1.12.329)'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: publicar-site-aluno
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Baixar e conferir o pacote assinado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pacote"
+          tag=$(node -e "const m=require('./equipe/canonico/manifesto.json');const p=m.pacotes.find(x=>x.versao===process.argv[1]&&x.tipo==='pacote-completo');const t=(String(p?.status?.assinado||'').match(/conteudo-\d+-\d+/)||[])[0];if(!t)process.exit(1);console.log(t)" "$VERSAO")
+          autor=$(gh api "repos/${{ github.repository }}/releases/tags/$tag" --jq '.author.login')
+          test "$autor" = "github-actions[bot]"
+          asset=$(gh api "repos/${{ github.repository }}/releases/tags/$tag" --jq '[.assets[]|select(.name|endswith("-Assinado.agenda.json"))]|if length==1 then .[0].id else error("esperava 1 arquivo assinado") end')
+          gh api "repos/${{ github.repository }}/releases/assets/$asset" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/pacote/assinado.agenda.json"
+          node site-aluno/conferir-pacote.cjs "$VERSAO" "$RUNNER_TEMP/pacote/assinado.agenda.json"
+          node site-aluno/montar.cjs "$RUNNER_TEMP/pacote/assinado.agenda.json" site-aluno/public
+      - name: Publicar no Firebase Hosting
+        env:
+          FIREBASE_HOSTING_SA: ${{ secrets.FIREBASE_HOSTING_SA }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$FIREBASE_HOSTING_SA"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_HOSTING_SA" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          unset FIREBASE_HOSTING_SA
+          cd site-aluno
+          npx --yes firebase-tools@14 deploy --only hosting --project agenda-personal-bdb58 --non-interactive --message "Site do aluno ${{ inputs.versao }}"
