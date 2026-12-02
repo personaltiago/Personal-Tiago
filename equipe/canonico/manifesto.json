@@ -980,7 +980,7 @@
    "titulo": "Publicar pelo app continua igual, agora pelo GitHub",
    "status": {
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-publicar-pelo-github-1.12.336.cjs a partir de 1.12.335/441; SHA-256 bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b",
-    "aprovado": "não",
+    "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 18:11), depois de ver as capturas da Central (chave e publicação concluída).",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",

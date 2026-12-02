@@ -7,7 +7,7 @@
   "impressao": "a26dcfd825a40856e1d5900e0fd4ad505a21500d1ce058433fd726bde0490807"
  },
  "pedido": "Tiago (02/12/2026 17:55–17:58): \"quero continuar do mesmo jeito: pego a atualização, subo e clico para mandar para o Android e o iPhone… não quero ter que ficar pedindo para você atualizar\". Etapa 2 da saída do ChatGPT (autorizada às 16:21).",
- "aprovado_por": "Pedido do Tiago no chat. Mesclagem e assinatura: pendentes de aprovação.",
+ "aprovado_por": "Tiago no chat (\"Aprovado\", 02/12/2026 18:11).",
  "gerador": "tools/gerar-publicar-pelo-github-1.12.336.cjs (troca o conteúdo do bloco sobre a referência 1.12.335)",
  "alteracoes": [
   {
