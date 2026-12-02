@@ -380,9 +380,9 @@
    "validado": "não"
   },
   "1.12.331": {
-   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-sem-fotos-1.12.331.cjs a partir de 1.12.330/436; SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
-   "aprovado": "não",
-   "assinado": "não",
+   "proposto": "sim: PR #116 do Claude (02/12/2026), gerado por tools/gerar-evolucao-sem-fotos-1.12.331.cjs a partir de 1.12.330/436; SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
+   "aprovado": "sim: Tiago pediu no chat (\"Só essa aba fotos some\", 02/12/2026 07:44), depois de ver o site do aluno ainda com a aba Fotos.",
+   "assinado": "sim: PR #116 mesclado (commit 5d256fd60ff72a482dbf8f5d878462c6175489cc); execução 46874437318 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46874437318-1 (arquivo assinado SHA-256 56c3e2304cea6f0dac4b5ac69efd401491e34ba6f5304ae09b1c03526eeaf677; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"

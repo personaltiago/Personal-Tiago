@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp",
+  "id": "pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json",
-  "sha256": "f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
-  "versao_efetiva": "1.12.330",
-  "sequencia_efetiva": 436,
-  "proxima_versao_livre": "1.12.331",
-  "proxima_sequencia_livre": 437,
-  "impressao": "d581b2754bb5f57d1638ec741393d9357133ab809a5ee88bca112a24c5d7d937"
+  "arquivo": "AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json",
+  "sha256": "3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
+  "versao_efetiva": "1.12.331",
+  "sequencia_efetiva": 437,
+  "proxima_versao_livre": "1.12.332",
+  "proxima_sequencia_livre": 438,
+  "impressao": "6b50706d9cf25d93c5b94519d0167123322c165e302d7526027a128b2d1870d8"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -889,9 +889,9 @@
    "origem": "main",
    "titulo": "Evolução do aluno sem fotos e sem exemplo",
    "status": {
-    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-sem-fotos-1.12.331.cjs a partir de 1.12.330/436; SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
-    "aprovado": "não",
-    "assinado": "não",
+    "proposto": "sim: PR #116 do Claude (02/12/2026), gerado por tools/gerar-evolucao-sem-fotos-1.12.331.cjs a partir de 1.12.330/436; SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
+    "aprovado": "sim: Tiago pediu no chat (\"Só essa aba fotos some\", 02/12/2026 07:44), depois de ver o site do aluno ainda com a aba Fotos.",
+    "assinado": "sim: PR #116 mesclado (commit 5d256fd60ff72a482dbf8f5d878462c6175489cc); execução 46874437318 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46874437318-1 (arquivo assinado SHA-256 56c3e2304cea6f0dac4b5ac69efd401491e34ba6f5304ae09b1c03526eeaf677; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1320,6 +1320,11 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-evolucao-sem-fotos": {
+    "hash": "b4486ae4c8ff5590f24f08d0353d8afbf76e80d312c69b74702dc9a432674198",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-login-controls": {
     "hash": "8ce744b66526a5dd9701d5ef5bcd2336df4348ef34d722f0d4db74b1658acf73",
     "area": "geral",
@@ -1546,7 +1551,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "93d9288a9966680c0796d6a445c70cc98fb68c39d9629e9da4f3e0e2052433b7",
+    "hash": "a6489290a7a879f51ca5488f2f218dd05bccdbbf085e9be528a5ebbf45d3e52f",
     "area": "geral",
     "vezes": 1
    }
@@ -3405,6 +3410,10 @@
    {
     "hash": "93d9288a9966680c0796d6a445c70cc98fb68c39d9629e9da4f3e0e2052433b7",
     "desde": "1.12.330"
+   },
+   {
+    "hash": "a6489290a7a879f51ca5488f2f218dd05bccdbbf085e9be528a5ebbf45d3e52f",
+    "desde": "1.12.331"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4949,6 +4958,12 @@
    {
     "hash": "705b1a8b8b213de88c1bee6d25391280a1749a535b5e53e3f1fa265a86626002",
     "desde": "1.12.330"
+   }
+  ],
+  "index.html|ap-evolucao-sem-fotos": [
+   {
+    "hash": "b4486ae4c8ff5590f24f08d0353d8afbf76e80d312c69b74702dc9a432674198",
+    "desde": "1.12.331"
    }
   ]
  },

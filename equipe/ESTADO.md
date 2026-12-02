@@ -1,6 +1,6 @@
 # Agenda Personal — ESTADO
 
-**02/12/2026 (Claude): 1.12.331 (seq 437) "Evolução do aluno sem fotos e sem exemplo" proposto em PR de rascunho (SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e). Referência continua 1.12.330/436.**
+**02/12/2026 (Claude): 1.12.331 (seq 437) "Evolução do aluno sem fotos e sem exemplo" aprovado (07:44), mesclado (PR #116) e assinado (execução 46874437318, conteudo-46874437318-1; assinado SHA-256 56c3e230…, sem a assinatura idêntico ao proposto). Referência 1.12.331/437. Site do aluno republicado com ela. PR #118 (site sem o item Atualizações) parado: o Tiago interrompeu, aguardando decisão.**
 - **Pedido (Tiago, 06:58):** tirar Fotos da Evolução, puxar as medidas sem fotos e tirar o exemplo com dados fictícios.
 - **Como** (`tools/gerar-evolucao-sem-fotos-1.12.331.cjs`, autorização `alteracoes-autorizadas/1.12.331.json`): index.html, bloco `ap-evolucao-sem-fotos` depois de `ap-contato-professor`: some a aba Fotos (Minha evolução e Avaliações corporais), prévia/exemplo nunca ligam (`evPreview`/`assDemo` falsos, botões ocultos), grade das abas em 4 colunas. Medidas/Peso continuam abrindo as Avaliações com as medidas do professor (1.12.329).
 - **Testes:** verificar-pacote, testar-verificador, mecanismo real, 18/18 Android, verificar_funcionalidades e Chrome `equipe/testes/navegador/evolucao-sem-fotos-331/` (11/11).
