@@ -81,6 +81,7 @@
   "AgendaPersonal-1.12.334-Servidor-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -982,6 +983,23 @@
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-publicar-pelo-github-1.12.336.cjs a partir de 1.12.335/441; SHA-256 bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b",
     "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 18:11), depois de ver as capturas da Central (chave e publicação concluída).",
     "assinado": "sim: PR #146 mesclado; execução 46982868009 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46982868009-1 (arquivo assinado SHA-256 feffcc860e81f4c7df2e5dd8dacf8797d6e07a4023fcdffd246929109c998e1a; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.337",
+   "sequencia": 443,
+   "arquivo": "AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json",
+   "sha256": "4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38",
+   "origem": "main",
+   "titulo": "Personalização sem a opção Imagem de fundo",
+   "status": {
+    "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sem-imagem-fundo-1.12.337.cjs a partir de 1.12.336/442; SHA-256 4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38",
+    "aprovado": "sim: Tiago aprovou no chat (\"Beleza está coberta… vai lá atualiza no site direto para o aluno\", 02/12/2026 19:30), depois de ver a captura e o teste pelo caminho Perfil → Configurações.",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -6901,6 +6919,33 @@
    ],
    "depende_de": [
     "pacote-1-12-301-publicar-barra-nao-vai-a-100-no-erro"
+   ]
+  },
+  {
+   "id": "pacote-1-12-337-personalizacao-sem-a-opcao-imagem-de-fundo",
+   "titulo": "Personalização sem a opção Imagem de fundo",
+   "tipo": "pacote-completo",
+   "versao": "1.12.337",
+   "sequencia": 443,
+   "arquivo": "AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-sem-imagem-fundo",
+     "area": "geral",
+     "antes": null,
+     "depois": "0a7d955fc1071b4c289e585d63e4c0606e7b227334ba6d2945becdd117ba5e8a"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "72a063b8d79110a1b4b7843be3b9196a68be79b26e3320745dad4595c20fd84c",
+     "depois": "4f590b5e4071623f2b60cf74df8abdf756c12605667028796fd42688772ac382"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt"
    ]
   }
  ],
