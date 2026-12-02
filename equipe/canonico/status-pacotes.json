@@ -378,6 +378,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.331": {
+   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-sem-fotos-1.12.331.cjs a partir de 1.12.330/436; SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

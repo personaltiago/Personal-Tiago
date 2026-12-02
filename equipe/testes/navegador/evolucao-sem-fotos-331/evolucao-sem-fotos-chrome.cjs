@@ -1,0 +1,54 @@
+'use strict';
+// Teste do 1.12.331 (Evolução do aluno sem aba Fotos e sem prévia com dados fictícios), com o 1.12.330 como comparação.
+// Página real do aluno, dados FICTÍCIOS, sem rede. Uso: node equipe/testes/navegador/evolucao-sem-fotos-331/evolucao-sem-fotos-chrome.cjs [pasta]
+const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/pwc/node_modules/playwright-core');
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
+const RAIZ = path.resolve(__dirname, '../../../..'), SHOTS = process.argv[2] || '/tmp/t331';
+const P331 = 'AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json', P330 = 'AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json';
+let ok = 0, falhas = 0;
+const conferir = (nome, cond, detalhe = '') => { if (cond) ok++; else falhas++; console.log((cond ? 'OK   ' : 'FALHA') + ' ' + nome + (detalhe ? ' — ' + detalhe : '')); };
+(async () => {
+  const p331 = JSON.parse(fs.readFileSync(path.join(RAIZ, P331), 'utf8')), p330 = JSON.parse(fs.readFileSync(path.join(RAIZ, P330), 'utf8'));
+  fs.mkdirSync(SHOTS, {recursive: true});
+  const html = p331.files['index.html'], i = html.indexOf('<script id="ap-evolucao-sem-fotos">');
+  conferir('versão e sequência', p331.version === '1.12.331' && p331.sequence === 437 && !('agendaSignature' in p331));
+  conferir('só index.html muda, com um bloco novo', Object.keys(p330.files).every(f => f === 'index.html' || p331.files[f] === p330.files[f]) && html.slice(0, i) + html.slice(html.indexOf('</script>', i) + 9) === p330.files['index.html']);
+  const paginas = {'/331.html': html, '/330.html': p330.files['index.html']};
+  const servidor = http.createServer((req, res) => { const c = paginas[req.url.split('?')[0]]; if (c === undefined) { res.writeHead(404); return res.end(); } res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'}); res.end(c); });
+  await new Promise(r => servidor.listen(0, '127.0.0.1', r));
+  const BASE = 'http://127.0.0.1:' + servidor.address().port;
+  const nav = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox']});
+  const erros = [];
+  const area = {version: 2, enabled: true, plans: [], trainer: {name: 'Tiago Teste'}, assessments: [{date: '2026-09-10', weight: 70, fat: 30, lean: 49, circumference: {waist: 79}}, {date: '2026-11-27', weight: 66, fat: 27, lean: 48.2, circumference: {waist: 74}}]};
+  const abrir = async url => {
+    const c = await nav.newContext({viewport: {width: 412, height: 915}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'pt-BR', timezoneId: 'America/Cuiaba'});
+    const pg = await c.newPage(); pg.on('pageerror', e => erros.push(url + ': ' + e.message)); await pg.route('https://**', r => r.abort());
+    await pg.goto(BASE + url); await pg.waitForTimeout(600);
+    await pg.evaluate(ar => { window.__AP_STUDENT_CONTEXT = {role: 'student', storageId: 'aluno-teste', profile: {name: 'Aluna Teste', gender: 'Feminino'}, area: ar}; window.dispatchEvent(new Event('ap-student-ready')); APstudentUI.repaint(); route('history'); renderHistory(); }, area);
+    await pg.waitForTimeout(300); return {pg, c};
+  };
+  const ler = pg => pg.evaluate(() => { const vis = e => !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0; const c = document.getElementById('historyContent');
+    return {abas: [...document.querySelectorAll('#historyScreen [data-evtab]')].filter(vis).map(b => b.textContent.trim()), previa: vis(c.querySelector('.ev-sample-bar')), exemplo: [...c.querySelectorAll('[data-ev-preview]')].some(vis), texto: c.innerText.slice(0, 300), preview: evPreview}; });
+  let {pg, c} = await abrir('/331.html'); let v = await ler(pg);
+  conferir('Minha evolução: abas sem Fotos', JSON.stringify(v.abas) === '["Cargas","Repetições","Medidas","Peso"]', JSON.stringify(v.abas));
+  conferir('Minha evolução: sem botão "Ver exemplo visual"', !v.exemplo && /Sua evolução começa no primeiro treino/.test(v.texto), v.texto);
+  await pg.screenshot({path: SHOTS + '/331-evolucao.png'});
+  await pg.evaluate(() => { evTogglePreview(); renderHistory(); }); v = await ler(pg);
+  conferir('prévia com dados fictícios nunca liga', !v.previa && v.preview === false && !/Prévia visual/.test(v.texto));
+  await pg.evaluate(() => evChangeTab('fotos')); v = await ler(pg);
+  conferir('evChangeTab("fotos") volta a Cargas sem erro', await pg.evaluate(() => evTab === 'cargas' && document.getElementById('assessmentsScreen').hidden !== false));
+  await pg.evaluate(() => evChangeTab('medidas')); await pg.waitForTimeout(300);
+  const a = await pg.evaluate(() => { const vis = e => !!e && getComputedStyle(e).display !== 'none'; const s = document.getElementById('assessmentsScreen'); return {aberta: !s.hidden, abas: [...s.querySelectorAll('[data-asstab]')].filter(vis).map(b => b.textContent.trim()), datas: [...s.querySelectorAll('.ass-date-card:not(.add) .date')].map(e => e.textContent), exemplo: /exemplo|fictíc/i.test(s.innerText)}; });
+  conferir('Medidas abre as Avaliações com as medidas do professor', a.aberta && JSON.stringify(a.datas) === '["10/09/2026","27/11/2026"]', JSON.stringify(a));
+  conferir('Avaliações: sem aba Fotos e sem exemplo', !a.abas.some(t => /Fotos/.test(t)) && a.abas.length === 4 && !a.exemplo, JSON.stringify(a.abas));
+  await pg.evaluate(() => assTabChange('fotos')); 
+  conferir('assTabChange("fotos") fica no Resumo', await pg.evaluate(() => assTab === 'resumo'));
+  await pg.screenshot({path: SHOTS + '/331-avaliacoes.png'});
+  await c.close();
+  ({pg, c} = await abrir('/330.html')); v = await ler(pg);
+  conferir('1.12.330 (antes): tinha Fotos e "Ver exemplo visual"', v.abas.includes('Fotos') && v.exemplo);
+  await c.close();
+  conferir('nenhum erro de página', erros.length === 0, erros.join(' | '));
+  await nav.close(); servidor.close();
+  console.log(`\n${ok} ok, ${falhas} falha(s). Capturas em ${SHOTS}`); process.exit(falhas ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

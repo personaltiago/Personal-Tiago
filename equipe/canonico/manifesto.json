@@ -75,6 +75,7 @@
   "AgendaPersonal-1.12.328-Aluno-So-Dias-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -874,6 +875,23 @@
     "proposto": "sim: PR #114 do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
     "aprovado": "sim: Tiago aprovou no chat (\"pode prosseguir você já fez pode prosseguir em paz alterações\", 02/12/2026 06:59), depois de ajustar o lugar do WhatsApp e o ícone do grupo (06:49).",
     "assinado": "sim: PR #114 mesclado (commit bf400b835fecbef1cdfb104b934566a749d4270d); execução 46866445836 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46866445836-1 (arquivo assinado SHA-256 2a063be1b45b1f814b4c7fe58317d20be61b70019c84fee4bcbda0deb7678a0d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.331",
+   "sequencia": 437,
+   "arquivo": "AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json",
+   "sha256": "3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
+   "origem": "main",
+   "titulo": "Evolução do aluno sem fotos e sem exemplo",
+   "status": {
+    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-sem-fotos-1.12.331.cjs a partir de 1.12.330/436; SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
+    "aprovado": "não",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -6517,6 +6535,33 @@
    "depende_de": [
     "pacote-1-12-325-treino-em-dupla-dois-intervalos",
     "pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno"
+   ]
+  },
+  {
+   "id": "pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo",
+   "titulo": "Evolução do aluno sem fotos e sem exemplo",
+   "tipo": "pacote-completo",
+   "versao": "1.12.331",
+   "sequencia": 437,
+   "arquivo": "AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-sem-fotos",
+     "area": "geral",
+     "antes": null,
+     "depois": "b4486ae4c8ff5590f24f08d0353d8afbf76e80d312c69b74702dc9a432674198"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "93d9288a9966680c0796d6a445c70cc98fb68c39d9629e9da4f3e0e2052433b7",
+     "depois": "a6489290a7a879f51ca5488f2f218dd05bccdbbf085e9be528a5ebbf45d3e52f"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp"
    ]
   }
  ],
