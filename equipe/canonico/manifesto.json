@@ -74,6 +74,7 @@
   "AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.328-Aluno-So-Dias-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -856,6 +857,23 @@
     "proposto": "sim: PR #107 do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
     "aprovado": "sim: Tiago aprovou no chat (\"Se você falou que tá certo tá certo ... agora me devolvo para instalar\", 01/12/2026 17:34), depois de decidir que as fotos não vão para o app (17:27).",
     "assinado": "sim: PR #107 mesclado (commit c1898a51793e4c26e3086921e8f1022fc79999cc); execução 46750394009 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46750394009-1 (arquivo assinado SHA-256 94de075617f21bb7ded4d587fb97762304ce4d04e23ebc41dea5555780304cfa; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.330",
+   "sequencia": 436,
+   "arquivo": "AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json",
+   "sha256": "4ac8eacf0a8feb7afa462cca38094ff34bbf1a4184589ab69e2d5741c38be932",
+   "origem": "main",
+   "titulo": "Aluno fala com o professor pelo WhatsApp",
+   "status": {
+    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 4ac8eacf0a8feb7afa462cca38094ff34bbf1a4184589ab69e2d5741c38be932",
+    "aprovado": "não",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -6427,6 +6445,48 @@
    ],
    "depende_de": [
     "pacote-1-12-326-descanso-do-aluno-avisa-fora-do-app"
+   ]
+  },
+  {
+   "id": "pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp",
+   "titulo": "Aluno fala com o professor pelo WhatsApp",
+   "tipo": "pacote-completo",
+   "versao": "1.12.330",
+   "sequencia": 436,
+   "arquivo": "AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-contato-professor",
+     "area": "geral",
+     "antes": null,
+     "depois": "2f4f2d9e30defd0da6f7d1708638a5e852a973b133d8b118895ebe3a467ae7e9"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "0292b58e29897347f13c71a0909302c16d32db74503b6af316a6962abaf35d84",
+     "depois": "93d9288a9966680c0796d6a445c70cc98fb68c39d9629e9da4f3e0e2052433b7"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-contato-professor-campo",
+     "area": "geral",
+     "antes": null,
+     "depois": "705b1a8b8b213de88c1bee6d25391280a1749a535b5e53e3f1fa265a86626002"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "ae4dddf0ebd8852f259705f38ff974b86534325ec138d8c48dfaba02ebc0e23a",
+     "depois": "00c347c3a39e64fea4c99d989fd955c6e7fc0eb4e5e6a6526e977a321d7a8fd8"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-325-treino-em-dupla-dois-intervalos",
+    "pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno"
    ]
   }
  ],

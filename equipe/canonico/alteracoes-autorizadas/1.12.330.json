@@ -1,0 +1,46 @@
+{
+ "versao": "1.12.330",
+ "sequencia": 436,
+ "titulo": "Aluno fala com o professor pelo WhatsApp",
+ "base": {
+  "referencia": "pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno",
+  "impressao": "0d2fe7d4dd1bf2a154c9c65754ab6aaad0327db1a5333b7c8ffd0771c765a224"
+ },
+ "pedido": "Tiago (02/12/2026 05:45, chat, com prints do site do aluno): falta o botão de entrar em contato com o professor pelo WhatsApp, direto, e o de entrar no grupo. Às 06:22: \"pode fazer todas as alterações\" (botão Falar com o professor com o campo do WhatsApp dele e o rótulo \"Grupo\" no ícone do grupo).",
+ "aprovado_por": "Pedido explícito do Tiago no chat. Mesclagem, assinatura e publicação: pendentes de aprovação.",
+ "gerador": "tools/gerar-contato-professor-1.12.330.cjs (inserção direta sobre a referência 1.12.329)",
+ "motivo_uma_correcao": "Botão de WhatsApp do professor e rótulo do ícone do grupo são o mesmo assunto (contato do aluno com o professor pelo WhatsApp) e ficam no mesmo lugar da tela inicial do aluno.",
+ "firebase": "Não muda regras nem cria caminho: o número (só dígitos, 55+DDD+número) vai em trainer.whatsapp dentro do payload da área do aluno já gravada em usuarios/{aluno}/treinos/atual. É o número que o professor digita para os alunos usarem.",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "0292b58e29897347f13c71a0909302c16d32db74503b6af316a6962abaf35d84",
+   "depois": "93d9288a9966680c0796d6a445c70cc98fb68c39d9629e9da4f3e0e2052433b7",
+   "motivo": "Só a posição do bloco novo, logo depois de ap-avaliacao-automatica."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-contato-professor",
+   "antes": null,
+   "depois": "2f4f2d9e30defd0da6f7d1708638a5e852a973b133d8b118895ebe3a467ae7e9",
+   "motivo": "Bloco novo. Professor: envolve APaccounts.stage para juntar trainer.whatsapp (lido de APtrainerWhatsapp do painel do professor) e reenvia as áreas quando o número muda. Aluno: botão de WhatsApp no cartão Seu profissional (Início e Perfil) que abre https://wa.me/<número>, só com número válido e aluno liberado; rótulo Grupo no ícone do grupo."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "ae4dddf0ebd8852f259705f38ff974b86534325ec138d8c48dfaba02ebc0e23a",
+   "depois": "00c347c3a39e64fea4c99d989fd955c6e7fc0eb4e5e6a6526e977a321d7a8fd8",
+   "motivo": "Só a posição do bloco novo, no fim da página."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-contato-professor-campo",
+   "antes": null,
+   "depois": "705b1a8b8b213de88c1bee6d25391280a1749a535b5e53e3f1fa265a86626002",
+   "motivo": "Bloco novo: campo Seu WhatsApp no perfil do professor (depois do CREF), validação (DDD + número), gravação em state.trainerProfile.whatsapp antes do salvar original e window.APtrainerWhatsapp()."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
