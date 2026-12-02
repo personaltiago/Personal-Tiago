@@ -56,12 +56,14 @@ const area = billing => ({version: 2, enabled: true, plans: [{id: 'p1', name: 'T
       // Pixel de uma parte vermelha da imagem (borda do botão do WhatsApp) deve seguir o tema; o preto do fundo não muda.
       const px = () => pg.evaluate(() => new Promise(ok => { const i = document.querySelector('#apStudentAccessBlocked .apb-st>img'), c = document.createElement('canvas'); c.width = 1122; c.height = 1402; const x = c.getContext('2d'); x.drawImage(i, 0, 0); const a = x.getImageData(190, 1085, 1, 1).data, z = x.getImageData(625, 1215, 1, 1).data; ok({btn: [a[0], a[1], a[2]], fundo: [z[0], z[1], z[2]]}); }));
       const p0 = await px();
-      conferir('tema azul: botão do WhatsApp fica azul', p0.btn[2] > p0.btn[0] + 40, JSON.stringify(p0));
-      for (const [cor, rgb, nome, teste] of [['#e11d48', '225,29,72', 'vermelho', c => c[0] > c[1] + 80], ['#22c55e', '34,197,94', 'verde', c => c[1] > c[0] + 40], ['#a855f7', '168,85,247', 'roxo', c => c[2] > c[1] + 60 && c[0] > c[1] + 30], ['#facc15', '250,204,21', 'amarelo', c => c[0] > 150 && c[1] > 120 && c[2] < c[1] - 60]]) {
+      // As 8 cores de tema do app (index.html, #themes): o botão do WhatsApp na imagem fica com o matiz do tema (±12°).
+      const matiz = ([r, g, b]) => { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 0; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; return h < 0 ? h + 360 : h; };
+      for (const [cor, nome] of [['#f52283', 'rosa'], ['#f0444a', 'vermelho'], ['#ff942e', 'laranja'], ['#ffd43d', 'amarelo'], ['#00d98d', 'verde'], ['#06d0d2', 'ciano'], ['#138cff', 'azul'], ['#8f35df', 'roxo']]) {
+        const rgb = [1, 3, 5].map(i => parseInt(cor.slice(i, i + 2), 16)).join(',');
         await pg.evaluate(c => { savePref('color', c); APOverdueBlock.design(); }, cor);
         await pg.waitForFunction(r => { const el = document.getElementById('apStudentAccessBlocked'), i = el.querySelector('.apb-st>img'); return el.style.getPropertyValue('--apb-rgb') === r && i && i.complete && !i.classList.contains('v'); }, rgb, {timeout: 8000});
-        const p1 = await px();
-        conferir('tema ' + nome + ': partes vermelhas mudam para a cor do tema', teste(p1.btn) && Math.max(...p1.fundo) < 60, JSON.stringify(p1));
+        const p1 = await px(), alvo = matiz(rgb.split(',').map(Number)), dif = Math.abs(((matiz(p1.btn) - alvo + 540) % 360) - 180);
+        conferir('tema ' + nome + ' (' + cor + '): partes coloridas na cor do tema, fundo preto igual', dif <= 12 && Math.max(...p1.btn) > 120 && Math.max(...p1.fundo) < 60, JSON.stringify({...p1, dif: Math.round(dif)}));
         await pg.screenshot({path: SHOTS + '/332-bloqueio-' + nome + '.png'});
       }
       await pg.setViewportSize({width: 360, height: 640}); await pg.waitForTimeout(250);
