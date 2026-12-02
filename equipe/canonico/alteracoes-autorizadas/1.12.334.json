@@ -1,0 +1,58 @@
+{
+ "versao": "1.12.334",
+ "sequencia": 440,
+ "titulo": "Treinos, evolução e feedback saem do servidor do ChatGPT",
+ "base": {
+  "referencia": "pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu",
+  "impressao": "f7718967c31a36cfefec763a98b2f54a096659adb683bbf2dc9b5f5469116440"
+ },
+ "pedido": "Tiago (02/12/2026 14:00–14:27): sair do servidor do ChatGPT (\"quero me libertar do chat\"); aceitou perder o histórico que só existe lá (14:24); autorizou o Firebase para a etapa 1 (\"autorizo o Firebase para a etapa 1\", 14:24).",
+ "aprovado_por": "Pedido e autorização do Tiago no chat. Mesclagem, assinatura, publicação das regras e do pacote: pendentes de aprovação.",
+ "gerador": "tools/gerar-servidor-firebase-1.12.334.cjs (inserção direta sobre a referência 1.12.333)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-servidor-firebase",
+   "antes": null,
+   "depois": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+   "motivo": "Bloco novo no começo do <head>: ponte que atende /api/student-workout(s), /api/student-evolution, /api/feedback-request|inbox|submit e /api/teacher-agenda pelo Firestore (tools/servidor-firebase/ponte.js), no lugar do servidor do ChatGPT. Fotos, áudios, publicação e instalador continuam no servidor antigo."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "88c0abb2530ff5a2a9aa7c318d3a036a52d702b14566869f277d1f457b81ad2b",
+   "depois": "72a063b8d79110a1b4b7843be3b9196a68be79b26e3320745dad4595c20fd84c",
+   "motivo": "Só a posição do bloco novo no <head>."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-servidor-firebase",
+   "antes": null,
+   "depois": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+   "motivo": "Bloco novo no começo do <head>: ponte que atende /api/student-workout(s), /api/student-evolution, /api/feedback-request|inbox|submit e /api/teacher-agenda pelo Firestore (tools/servidor-firebase/ponte.js), no lugar do servidor do ChatGPT. Fotos, áudios, publicação e instalador continuam no servidor antigo."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "00c347c3a39e64fea4c99d989fd955c6e7fc0eb4e5e6a6526e977a321d7a8fd8",
+   "depois": "85d6e78e1712468a9ffabe187c1a952a51d74702681db8e20bd0d85576d484bf",
+   "motivo": "Só a posição do bloco novo no <head>."
+  },
+  {
+   "pagina": "cadastro.html",
+   "id": "ap-servidor-firebase",
+   "antes": null,
+   "depois": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+   "motivo": "Bloco novo no começo do <head>: ponte que atende /api/student-workout(s), /api/student-evolution, /api/feedback-request|inbox|submit e /api/teacher-agenda pelo Firestore (tools/servidor-firebase/ponte.js), no lugar do servidor do ChatGPT. Fotos, áudios, publicação e instalador continuam no servidor antigo."
+  },
+  {
+   "pagina": "cadastro.html",
+   "id": "#fora-dos-blocos",
+   "antes": "c64db7319bbad5d0cfe1ad8eefbb6bf16f538b14c76b5b383bc8fdc4474a47f8",
+   "depois": "86d79bde7e2a70cc86b47ac13a3a33df536ba32d8fd7ddeb809e774e2d7dae7e",
+   "motivo": "Só a posição do bloco novo no <head>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
