@@ -112,7 +112,7 @@ const CADEIA = [
   ['1.12.329', 'AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json', '55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344', 'main'],
   // Gerado pelo Claude (02/12/2026, tools/gerar-contato-professor-1.12.330.cjs) a partir da referência 1.12.329/435, a pedido do
   // Tiago: aluno fala com o professor pelo WhatsApp e o ícone do grupo ganha o nome Grupo.
-  ['1.12.330', 'AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json', 'efb6027297f538a31a332aa02018881496d8cbe2a100036bd0f1658b9f4535f0', 'main'],
+  ['1.12.330', 'AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json', 'f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
