@@ -77,6 +77,7 @@
   "AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -912,6 +913,23 @@
     "assinado": "sim: PR #120 mesclado (commit fb019eb926e9dd0f93d55fe19b331af96cc27858); execução 46887146024 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46887146024-1 (arquivo assinado SHA-256 45973acb9d6e1086dc236e757ac11cecfe94eb1bee9aa7ae72c081364069fb5d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "sim: Tiago confirmou no chat (\"Já estalei\", 02/12/2026 09:13) que importou o arquivo assinado conteudo-46887146024-1 no app dele.",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.333",
+   "sequencia": 439,
+   "arquivo": "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
+   "sha256": "fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
+   "origem": "main",
+   "titulo": "Evolução mostra a primeira carga e quanto o aluno subiu",
+   "status": {
+    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-primeira-carga-1.12.333.cjs a partir de 1.12.332/438; SHA-256 fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não"
    }
   }
@@ -6637,6 +6655,33 @@
    ],
    "depende_de": [
     "pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo"
+   ]
+  },
+  {
+   "id": "pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu",
+   "titulo": "Evolução mostra a primeira carga e quanto o aluno subiu",
+   "tipo": "pacote-completo",
+   "versao": "1.12.333",
+   "sequencia": 439,
+   "arquivo": "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-primeira-carga",
+     "area": "geral",
+     "antes": null,
+     "depois": "9c4aedcc9f92cc5cd7ef430feba33b2a60375862e833192c54cd3b89232bacbe"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "64668748e19271607232929da6ee8ad1603c58a64a1f4359aa10a5db3ec7b2d2",
+     "depois": "88c0abb2530ff5a2a9aa7c318d3a036a52d702b14566869f277d1f457b81ad2b"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte"
    ]
   }
  ],

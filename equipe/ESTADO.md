@@ -1,5 +1,10 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 (Claude): 1.12.333 (seq 439) "Evolução mostra a primeira carga e quanto o aluno subiu" proposto em PR de rascunho (SHA-256 fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119). Referência continua 1.12.332/438.**
+- **Pedido (Tiago, 09:27–09:30):** o primeiro peso fica registrado para sempre; mostrar carga atual e quanto subiu.
+- **Como** (`tools/gerar-evolucao-primeira-carga-1.12.333.cjs`, autorização `alteracoes-autorizadas/1.12.333.json`): index.html, bloco `ap-evolucao-primeira-carga` depois de `ap-evolucao-sem-fotos`: na aba Cargas, o resumo de cada exercício vira Primeira carga (1ª série do primeiro treino, todo o histórico) / Carga atual (maior do treino mais recente) / Evolução (diferença). Gráfico, período, histórico por série e Repetições não mudam.
+- **Testes:** verificar-pacote, testar-verificador, mecanismo real, Android, verificar_funcionalidades e Chrome `equipe/testes/navegador/evolucao-primeira-carga-333/` (12/12).
+- **Instalar/reverter:** instalar o assinado no lugar do 1.12.332; reverter = reinstalar o 1.12.332 assinado (conteudo-46887146024-1).
 **02/12/2026 (Claude): 1.12.332 (seq 438) "Mensalidade atrasada bloqueia no dia seguinte" aprovado (08:59), mesclado (PR #120) e assinado (execução 46887146024, conteudo-46887146024-1; assinado SHA-256 45973acb…, sem a assinatura idêntico ao proposto). Referência 1.12.332/438. Instalado no aparelho do Tiago (ele confirmou às 09:13); canônico passa a 1.12.332. Ainda não publicado para os alunos (site do aluno segue com a 1.12.331). PR #118 (site sem o item Atualizações) segue parado, aguardando decisão.**
 - **Pedido (Tiago, 07:56):** aluna em atraso entrou normalmente; a tela de pagamento tem que aparecer no dia seguinte ao vencimento, sem ele arquivar.
 - **Antes:** a tela só aparecia com o aluno arquivado por pagamento; o arquivamento automático roda no aparelho do professor no 5º dia.
