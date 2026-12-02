@@ -9,6 +9,10 @@ on:
       versao:
         description: 'Versão assinada do pacote (ex.: 1.12.329)'
         required: true
+      previa:
+        description: 'Nome de um link de teste (ex.: teste-332). Vazio = publica no site dos alunos.'
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -52,4 +56,14 @@ jobs:
           # Confere o formato da chave sem mostrar o conteúdo (só tipo, projeto e e-mail da conta, que não são segredo).
           node -e "let j;try{j=JSON.parse(require('fs').readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS,'utf8'))}catch(e){const t=require('fs').readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS,'utf8');console.error('A chave FIREBASE_HOSTING_SA não é um JSON válido. Tamanho:',t.length,'| linhas:',t.split(String.fromCharCode(10)).length,'| começa com {:',t.trim().startsWith('{'),'| termina com }:',t.trim().endsWith('}'),'| tem service_account:',t.includes('service_account'),'| tem END PRIVATE KEY:',t.includes('END PRIVATE KEY'),'| erro:',String(e.message).replace(/position [0-9]+.*/,'').slice(0,60));process.exit(1)}console.log('tipo:',j.type,'| projeto:',j.project_id,'| conta:',j.client_email,'| chave privada:',/BEGIN PRIVATE KEY/.test(j.private_key||'')?'presente':'AUSENTE');if(j.type!=='service_account'||!/BEGIN PRIVATE KEY/.test(j.private_key||''))process.exit(1)"
           cd site-aluno
-          npx --yes firebase-tools@14 deploy --only hosting --project agenda-personal-bdb58 --non-interactive --message "Site do aluno ${{ inputs.versao }}"
+          if [ -n "${{ inputs.previa }}" ]; then
+            # Link de teste (canal de prévia do Firebase Hosting): não muda o site dos alunos e expira em 7 dias.
+            echo "${{ inputs.previa }}" | grep -Eq '^[a-z0-9-]{1,40}$'
+            npx --yes firebase-tools@14 hosting:channel:deploy "${{ inputs.previa }}" --expires 7d --project agenda-personal-bdb58 --non-interactive --json > "$RUNNER_TEMP/canal.json"
+            url=$(node -e "const j=require(process.argv[1]);const r=j.result||{};const v=Object.values(r)[0]||{};console.log(v.url||'')" "$RUNNER_TEMP/canal.json")
+            test -n "$url"
+            echo "LINK DE TESTE: $url"
+            echo "Link de teste (${{ inputs.versao }}): $url" >> "$GITHUB_STEP_SUMMARY"
+          else
+            npx --yes firebase-tools@14 deploy --only hosting --project agenda-personal-bdb58 --non-interactive --message "Site do aluno ${{ inputs.versao }}"
+          fi
