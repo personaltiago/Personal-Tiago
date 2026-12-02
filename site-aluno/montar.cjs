@@ -83,11 +83,12 @@ function copiarIcones(saida) {
 // Aviso de versão nova (pedido do Tiago, 02/12/2026 10:17): ao abrir, ao voltar para o app e a cada 5 min, o site lê /versao.json.
 // Se o site no ar tem sequência maior que a desta página, mostra "Nova versão do aplicativo" com "Atualizar agora" (recarrega)
 // e põe o mesmo aviso no sininho do aluno (APnotifications.receiveUpdate, o aviso "app-available" que o app já tem).
+// Atualização só do app do professor (index.html do pacote igual) não gera aviso para o aluno.
 // "Agora não" só esconde até a próxima vez que o app for aberto ou voltar da segunda tela (para não recarregar no meio do treino).
-function blocoAtualiza(versao, sequencia) {
+function blocoAtualiza(versao, sequencia, indice) {
   return `<script id="ap-site-aluno-atualiza">(function(){
 'use strict';
-var ATUAL={version:${JSON.stringify(versao)},sequence:${Number(sequencia)}};
+var ATUAL={version:${JSON.stringify(versao)},sequence:${Number(sequencia)},indice:${JSON.stringify(indice)}};
 window.__AP_SITE_ALUNO=true;window.__AP_SITE_VERSAO=ATUAL;
 var nova=null,adiado=0,tela=null;
 // Mesma cor de tema que o Início usa (APStudentTheme), com o escolhido nas preferências como reserva.
@@ -126,6 +127,8 @@ function conferir(){
   var u='/versao.json?t='+Date.now();
   fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
     if(!v||!Number.isSafeInteger(v.sequence)||v.sequence<=ATUAL.sequence)return;
+    // Mudança só do app do professor (a página do aluno é a mesma): sem aviso; a versão nova entra na próxima abertura.
+    if(v.indice&&v.indice===ATUAL.indice)return;
     nova={version:String(v.version||'').slice(0,40),sequence:v.sequence};
     trocarAbrir();sininho();mostrar();
   }).catch(function(){});
@@ -149,7 +152,8 @@ function montar(pacotePath, saida) {
   const fim = html.lastIndexOf('</body></html>');
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
   fs.mkdirSync(saida, {recursive: true});
-  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence) + html.slice(fim);
+  const indice = require('node:crypto').createHash('sha256').update(html).digest('hex');
+  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
   // O desvio dos endereços /api/ precisa vir antes de qualquer script da página.
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
   if (!head) throw new Error('index.html sem <head>');
@@ -158,7 +162,7 @@ function montar(pacotePath, saida) {
   copiarIcones(saida);
   // Qual pacote está no ar: o aviso de versão nova (ap-site-aluno-atualiza) e o sincronizar-site-aluno.yml leem este arquivo.
   const sha256 = require('node:crypto').createHash('sha256').update(fs.readFileSync(pacotePath)).digest('hex');
-  fs.writeFileSync(path.join(saida, 'versao.json'), JSON.stringify({version: pacote.version, sequence: pacote.sequence, sha256}) + '\n');
+  fs.writeFileSync(path.join(saida, 'versao.json'), JSON.stringify({version: pacote.version, sequence: pacote.sequence, sha256, indice}) + '\n');
   return path.join(saida, 'index.html');
 }
 if (require.main === module) {

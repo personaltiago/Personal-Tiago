@@ -30,10 +30,15 @@ const conferir = (nome, cond, detalhe = '') => { if (cond) ok++; else falhas++; 
   const estado = () => pg.evaluate(() => ({aviso: !!document.getElementById('apSiteAtualiza'), sino: APnotifications.unread(), site: window.__AP_SITE_VERSAO, flag: window.__AP_SITE_ALUNO}));
   await pg.goto(URL); await entrar();
   let e = await estado();
-  conferir('página sabe a própria versão', e.site.sequence === atual.sequence && e.site.version === atual.version && e.flag === true, JSON.stringify(e.site));
+  conferir('página sabe a própria versão', e.site.sequence === atual.sequence && e.site.version === atual.version && e.site.indice === atual.indice && /^[0-9a-f]{64}$/.test(atual.indice) && e.flag === true, JSON.stringify(e.site));
   conferir('mesma versão no ar: sem aviso e sem item no sininho', !e.aviso && e.sino === 0, JSON.stringify(e));
-  // Publica versão nova; o aluno volta para o app (visibilitychange).
-  noAr = {version: '9.9.9', sequence: atual.sequence + 1, sha256: 'x'};
+  // Versão nova só do app do professor (index.html igual): o aluno não vê aviso.
+  noAr = {version: '9.9.8', sequence: atual.sequence + 1, sha256: 'y', indice: atual.indice};
+  await pg.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await pg.waitForTimeout(600);
+  e = await estado();
+  conferir('mudança só do professor: aluno sem aviso e sem item no sininho', !e.aviso && e.sino === 0, JSON.stringify(e));
+  // Publica versão nova que muda a página do aluno; o aluno volta para o app (visibilitychange).
+  noAr = {version: '9.9.9', sequence: atual.sequence + 1, sha256: 'x', indice: 'outro'};
   await pg.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await pg.waitForTimeout(600);
   e = await estado();
   conferir('versão nova: aparece "Nova versão do aplicativo"', e.aviso && /Nova versão do aplicativo/.test(await pg.locator('#apSiteAtualiza').innerText()), JSON.stringify(e));
@@ -53,7 +58,7 @@ const conferir = (nome, cond, detalhe = '') => { if (cond) ok++; else falhas++; 
   e = await estado();
   conferir('versão em dia depois de atualizar: sem aviso', !e.aviso, JSON.stringify(e));
   // Botão "Baixar atualização" do sininho recarrega no site.
-  noAr = {version: '9.9.9', sequence: atual.sequence + 1, sha256: 'x'};
+  noAr = {version: '9.9.9', sequence: atual.sequence + 1, sha256: 'x', indice: 'outro'};
   await pg.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await pg.waitForTimeout(600);
   await pg.click('#apSiteAtualiza [data-a="nao"]');
   const antes2 = cargas;
