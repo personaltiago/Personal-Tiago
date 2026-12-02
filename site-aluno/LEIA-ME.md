@@ -9,6 +9,10 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   "Entrar com o Google" e "Entrar com e-mail e senha" (há alunos com essa conta). Sem o cartão "Professor".
 - Instalação pela tela inicial (02/12/2026): `montar.cjs` grava `manifest.webmanifest` e os ícones do app (`site-aluno/icones`, cópia
   dos `icon-*.png` da raiz) e põe o link no `<head>`. Sem service worker (o Chrome no celular não exige desde a versão 108).
+- Aviso de versão nova (02/12/2026): bloco `ap-site-aluno-atualiza`, injetado só no site. Ao abrir, ao voltar para o app e a cada
+  5 min, lê `/versao.json` (gravado pelo `montar.cjs`). Se a sequência no ar for maior que a da página: janela "Nova versão do
+  aplicativo" (Atualizar agora = recarregar; "Agora não" esconde até voltar para o app) e o aviso "Atualização do aplicativo
+  disponível" no sininho (`APnotifications.receiveUpdate`). Depois de recarregar, o sininho mostra "Aplicativo atualizado".
 - Ainda não feito: publicação pelo APK, tela acesa no treino e as adaptações
   web do site atual (login, Firebase, descanso).
 
