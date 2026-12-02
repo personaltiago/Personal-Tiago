@@ -372,7 +372,7 @@
    "validado": "não"
   },
   "1.12.330": {
-   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 4ac8eacf0a8feb7afa462cca38094ff34bbf1a4184589ab69e2d5741c38be932",
+   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 efb6027297f538a31a332aa02018881496d8cbe2a100036bd0f1658b9f4535f0",
    "aprovado": "não",
    "assinado": "não",
    "publicado": "não",

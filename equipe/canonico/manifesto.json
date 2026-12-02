@@ -867,11 +867,11 @@
    "versao": "1.12.330",
    "sequencia": 436,
    "arquivo": "AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json",
-   "sha256": "4ac8eacf0a8feb7afa462cca38094ff34bbf1a4184589ab69e2d5741c38be932",
+   "sha256": "efb6027297f538a31a332aa02018881496d8cbe2a100036bd0f1658b9f4535f0",
    "origem": "main",
-   "titulo": "Aluno fala com o professor pelo WhatsApp",
+   "titulo": "WhatsApp do aluno fala direto com o professor",
    "status": {
-    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 4ac8eacf0a8feb7afa462cca38094ff34bbf1a4184589ab69e2d5741c38be932",
+    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 efb6027297f538a31a332aa02018881496d8cbe2a100036bd0f1658b9f4535f0",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -6448,8 +6448,8 @@
    ]
   },
   {
-   "id": "pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp",
-   "titulo": "Aluno fala com o professor pelo WhatsApp",
+   "id": "pacote-1-12-330-whatsapp-do-aluno-fala-direto-com-o-professor",
+   "titulo": "WhatsApp do aluno fala direto com o professor",
    "tipo": "pacote-completo",
    "versao": "1.12.330",
    "sequencia": 436,
@@ -6460,7 +6460,7 @@
      "id": "ap-contato-professor",
      "area": "geral",
      "antes": null,
-     "depois": "2f4f2d9e30defd0da6f7d1708638a5e852a973b133d8b118895ebe3a467ae7e9"
+     "depois": "759217e62993dee22eb5bbc5005db658cba8208e15b5b2d76cb0a17e14589c56"
     },
     {
      "pagina": "index.html",

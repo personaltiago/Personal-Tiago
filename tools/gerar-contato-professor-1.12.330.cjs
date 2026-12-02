@@ -2,8 +2,8 @@
 
 // Gera o pacote 1.12.330 / 436 (sem assinatura) a partir da referência 1.12.329 / 435.
 //
-// Pedido (Tiago, chat, 02/12/2026 05:45 e 06:22): no app do aluno falta "entrar em contato com o professor" pelo WhatsApp dele,
-// direto, e não dá para saber qual ícone é o do grupo. "Pode fazer todas as alterações."
+// Pedido (Tiago, chat, 02/12/2026 05:45, 06:22 e 06:43): no app do aluno falta "entrar em contato com o professor" pelo WhatsApp
+// dele, direto. Decisão: o ícone do WhatsApp no topo do Início fala com o professor e o grupo vai para o Perfil.
 // Uma correção só, com motivo: as duas mudanças são o mesmo assunto (contato do aluno com o professor pelo WhatsApp) e ficam no
 // mesmo lugar da tela inicial do aluno.
 //
@@ -11,8 +11,8 @@
 //    em state.trainerProfile.whatsapp só com dígitos; window.APtrainerWhatsapp() devolve o número salvo.
 //  - index.html, bloco novo ap-contato-professor (depois de ap-avaliacao-automatica):
 //    professor: junta trainer.whatsapp à área do aluno que já é enviada (APaccounts.stage), sem caminho novo no Firebase;
-//    aluno: botão de WhatsApp no cartão "Seu profissional" (Início e Perfil), que abre a conversa com o professor
-//    (https://wa.me/55…); e o rótulo "Grupo" embaixo do ícone do grupo da turma.
+//    aluno: o ícone do WhatsApp no topo do Início passa a abrir a conversa direto com o professor (https://wa.me/55…), com o
+//    nome "Professor"; o grupo da turma sai do topo e vira o item "Grupo da turma" no Perfil (decisão do Tiago, 06:43).
 // Não muda treino, descanso, login, financeiro, avaliações nem o link do grupo.
 //
 // Uso: node tools/gerar-contato-professor-1.12.330.cjs [pacote-1.12.329.agenda.json] [saida.agenda.json]
@@ -23,10 +23,10 @@ const assert = require('node:assert/strict');
 
 const VERSION = '1.12.330';
 const SEQUENCE = 436;
-const TITLE = 'Aluno fala com o professor pelo WhatsApp';
-const SUMMARY = 'O aluno ganha um botão para falar com o professor no WhatsApp, e o ícone do grupo passa a ter o nome Grupo.';
-const NOTES = 'O cartão "Seu profissional" do aluno, no Início e no Perfil, ganhou um botão de WhatsApp que abre a conversa direto com o professor. O ícone do grupo da turma, no topo do Início, passa a mostrar o nome "Grupo" embaixo.\n\n'
-  + 'Para o botão aparecer, o professor informa o número em Mais → seu perfil → "Seu WhatsApp" e salva. O número chega aos alunos junto com o treino, na próxima sincronização.\n\n'
+const TITLE = 'WhatsApp do aluno fala direto com o professor';
+const SUMMARY = 'O ícone do WhatsApp no topo do aluno passa a falar direto com o professor; o grupo da turma vai para o Perfil.';
+const NOTES = 'No Início do aluno, o ícone do WhatsApp no topo passa a abrir a conversa direto com o professor, com o nome "Professor" embaixo. O grupo da turma saiu do topo e virou o item "Grupo da turma" no Perfil do aluno, com o mesmo link de antes.\n\n'
+  + 'Para o ícone do professor aparecer, informe seu número em Mais → seu perfil → "Seu WhatsApp" e salve. O número chega aos alunos junto com o treino, na próxima sincronização.\n\n'
   + 'Não muda treino, descanso, login, financeiro nem avaliações. Inclui tudo do 1.12.329 e deve ser instalado no lugar dele.';
 assert.ok(SUMMARY.length <= 200); assert.ok(NOTES.length <= 4000);
 
@@ -96,18 +96,33 @@ if(base&&typeof base.stage==='function'){
 // ---------- Aluno ----------
 function open(url){try{if(window.Android?.openExternal){Android.openExternal(url);return}}catch(e){}window.open(url,'_blank','noopener,noreferrer')}
 function paint(){
-  const ctx=window.__AP_STUDENT_CONTEXT,area=ctx?.area,d=area?.enabled===true?apWhatsDigits(area.trainer?.whatsapp):'';
-  for(const id of ['apHomeProfessional','apProfileProfessional']){
-    const bar=document.getElementById(id);if(!bar)continue;
-    let b=bar.querySelector('.ap-professional-whatsapp');
-    if(!d||bar.hidden){b?.remove();continue}
-    if(!b){b=document.createElement('button');b.type='button';b.className='ap-professional-whatsapp';b.innerHTML=ICON;bar.append(b)}
-    const name=String(area.trainer?.name||'professor').split(/\\s+/)[0];
-    b.setAttribute('aria-label','Falar com '+name+' no WhatsApp');b.title='Falar com '+name+' no WhatsApp';
-    b.onclick=()=>open('https://wa.me/'+d);
+  const ctx=window.__AP_STUDENT_CONTEXT,area=ctx?.area,on=area?.enabled===true,d=on?apWhatsDigits(area.trainer?.whatsapp):'';
+  const name=String(area?.trainer?.name||'professor').split(/\\s+/)[0];
+  // Topo do Início: o ícone do WhatsApp fala direto com o professor (o grupo vai para o Perfil).
+  const actions=document.querySelector('#homeScroll .home-actions');
+  let top=document.getElementById('apTeacherWhatsButton');
+  if(!d||!actions){top?.remove()}
+  else{
+    if(!top){top=document.createElement('button');top.id='apTeacherWhatsButton';top.type='button';top.className='home-bell ap-group-button ap-teacher-whats';top.innerHTML=ICON+'<span class="ap-icon-label" aria-hidden="true">Professor</span>';}
+    if(actions.firstElementChild!==top)actions.prepend(top);
+    top.setAttribute('aria-label','Falar com '+name+' no WhatsApp');top.title='Falar com '+name+' no WhatsApp';
+    top.onclick=()=>open('https://wa.me/'+d);
   }
-  const g=document.getElementById('apGroupButton');
-  if(g&&!g.querySelector('.ap-icon-label')){const s=document.createElement('span');s.className='ap-icon-label';s.textContent='Grupo';s.setAttribute('aria-hidden','true');g.append(s)}
+  // Perfil: "Grupo da turma", com o mesmo link que o professor cadastrou.
+  const link=on&&/^https:\\/\\/chat\\.whatsapp\\.com\\/[A-Za-z0-9]{10,40}$/.test(area.trainer?.groupLink||'')?area.trainer.groupLink:'';
+  const list=document.querySelector('#profileScreen .profile-options')||document.querySelector('.profile-options');
+  let item=document.getElementById('apGroupProfileOption');
+  if(!link||!list){item?.remove()}
+  else{
+    if(!item){
+      item=document.createElement('button');item.id='apGroupProfileOption';item.type='button';item.className='profile-option';
+      const chevron=list.querySelector('.profile-chevron svg')?.outerHTML||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+      item.innerHTML='<span class="ap-profile-wa-icon" aria-hidden="true">'+ICON+'</span><div><strong>Grupo da turma</strong><small>Entre no grupo do WhatsApp</small></div><span class="profile-chevron" aria-hidden="true">'+chevron+'</span>';
+      const after=[...list.querySelectorAll('.profile-option')].find(b=>/Minhas avaliações/.test(b.textContent));
+      after?after.after(item):list.prepend(item);
+    }
+    item.onclick=()=>open(link);
+  }
 }
 function hook(){
   const ui=window.APstudentUI;if(!ui||ui.__apContatoHook||typeof ui.repaint!=='function')return;
@@ -118,11 +133,11 @@ function ready(){
   hook();paint();
   for(const ev of ['ap-student-ready','ap-account-changed'])window.addEventListener(ev,()=>{hook();setTimeout(paint,0)});
   // O cartão e o ícone do grupo são refeitos por outro bloco: confere de novo quando a tela muda.
-  const obs=new MutationObserver(()=>{const g=document.getElementById('apGroupButton');const need=(g&&!g.querySelector('.ap-icon-label'))||[...document.querySelectorAll('.ap-professional-bar:not([hidden])')].some(b=>!b.querySelector('.ap-professional-whatsapp'));if(need)paint()});
+  const obs=new MutationObserver(()=>{const area=window.__AP_STUDENT_CONTEXT?.area,on=area?.enabled===true;const need=(on&&apWhatsDigits(area.trainer?.whatsapp)&&!document.getElementById('apTeacherWhatsButton'))||(on&&area.trainer?.groupLink&&!document.getElementById('apGroupProfileOption'));if(need)paint()});
   const home=document.getElementById('studentHome')||document.body;obs.observe(home,{childList:true,subtree:true});
   const prof=document.getElementById('profileScroll');if(prof&&!home.contains(prof))obs.observe(prof,{childList:true,subtree:true});
   const style=document.createElement('style');
-  style.textContent='.ap-professional-whatsapp{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--home-accent,var(--prof-accent,#c8b4dd)) 45%,transparent);background:color-mix(in srgb,var(--home-accent,var(--prof-accent,#c8b4dd)) 12%,transparent);color:var(--home-accent,var(--prof-accent,#c8b4dd));padding:0;cursor:pointer}.ap-professional-whatsapp svg{width:22px;height:22px}.ap-professional-whatsapp:focus-visible{outline:2px solid var(--home-accent,#c8b4dd);outline-offset:3px}#apGroupButton{position:relative}#apGroupButton .ap-icon-label{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-size:9.5px;line-height:1;font-weight:600;letter-spacing:.02em;white-space:nowrap;color:inherit;opacity:.85;pointer-events:none}';
+  style.textContent='#apGroupButton{display:none!important}.ap-teacher-whats{position:relative}.ap-teacher-whats svg{width:24px;height:24px}.ap-teacher-whats .ap-icon-label{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-size:9.5px;line-height:1;font-weight:600;letter-spacing:.02em;white-space:nowrap;color:inherit;opacity:.85;pointer-events:none}.ap-profile-wa-icon{display:grid;place-items:center;flex:none;color:var(--prof-accent)}.ap-profile-wa-icon svg{width:27px;height:27px}';
   document.head.appendChild(style);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
