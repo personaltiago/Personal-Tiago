@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#100c17">
 
 <title>Instale o Agenda Personal</title>
-<meta name="description" content="Toque para instalar o app do aluno.">
+<meta name="description" content="Instale o Agenda Personal. Escolha Android ou iPhone para continuar.">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Agenda Personal">
 <meta property="og:url" content="https://personaltiago.github.io/Personal-Tiago/instalar.html">
 <meta property="og:title" content="Agenda Personal — Instale no seu celular">
-<meta property="og:description" content="Toque para instalar o app do aluno.">
+<meta property="og:description" content="Escolha Android ou iPhone para continuar.">
 <meta property="og:image" content="https://personaltiago.github.io/Personal-Tiago/icon-512.png">
 <meta property="og:image:secure_url" content="https://personaltiago.github.io/Personal-Tiago/icon-512.png">
 <meta property="og:image:type" content="image/png">
@@ -23,7 +23,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Agenda Personal — Instale no seu celular">
-<meta name="twitter:description" content="Toque para instalar o app do aluno.">
+<meta name="twitter:description" content="Escolha Android ou iPhone para continuar.">
 <meta name="twitter:image" content="https://personaltiago.github.io/Personal-Tiago/icon-512.png">
 
 <link rel="icon" type="image/png" href="icon-64.png">
@@ -175,18 +175,6 @@ h1{
   line-height:1.4;
 }
 
-.instalar{
-  justify-content:center;
-  min-height:62px;
-  text-align:center;
-  box-shadow:0 10px 30px rgba(121,47,186,.45);
-}
-
-.instalar strong{
-  font-size:20px;
-  letter-spacing:.2px;
-}
-
 .choice:hover{
   filter:brightness(1.12);
 }
@@ -242,27 +230,60 @@ details p{
   <h1>Instale o<br>Agenda Personal</h1>
 
   <p class="intro">
-    Toque no botão e confirme a instalação.
+    Escolha seu celular para continuar.
   </p>
 
-  <!-- Instalador independente (pedido do Tiago, 02/12/2026 11:29): este endereço fica fora do app instalado, então sempre
-       mostra o botão, inclusive em celular que já tem o app. Android: abre o site do aluno no Chrome (fora do WhatsApp), onde
-       aparece a pergunta "Instalar app?". iPhone e outros: abre o site do aluno, que mostra os passos do Safari. -->
-  <a class="choice android instalar" id="instalar" href="https://agenda-personal-bdb58.web.app/?instalar=1">
-    <span class="label"><strong>Instalar</strong></span>
-  </a>
+  <nav class="choices" aria-label="Opções de instalação">
+
+    <a
+      class="choice android"
+      id="android"
+      href="https://agenda-personal-bdb58.web.app/?instalar=1"
+    >
+      <span class="symbol">
+        <svg viewBox="0 0 32 36" aria-hidden="true">
+          <path d="M8 10 5 5l1.5-.8 3 5a14 14 0 0 1 13 0l3-5L27 5l-3 5a10 10 0 0 1 4 8H4a10 10 0 0 1 4-8Zm2 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm12 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM4 20h24v9a3 3 0 0 1-3 3h-1v3h-4v-3h-8v3H8v-3H7a3 3 0 0 1-3-3Z"/>
+        </svg>
+      </span>
+
+      <span class="label">
+        <strong>Instalar no Android</strong>
+        <small>Abra no Chrome e instale pela tela inicial</small>
+      </span>
+    </a>
+
+    <a
+      class="choice"
+      href="https://agenda-personal-bdb58.web.app/?instalar=1"
+    >
+      <span class="symbol">
+        <svg viewBox="0 0 24 28" aria-hidden="true">
+          <path d="M17 0c.3 3-1.8 5.7-4.6 6 .1-2.9 2-5.2 4.6-6ZM20.7 20.5c-.7 1.7-1 2.4-2 3.8-1.3 1.8-3.1 4-5.2 3.7-1.9-.1-2.4-1.2-4.9-1.2s-3.1 1.1-5 1.2c-2 .2-3.6-1.8-4.9-3.6C-4.8 18 0 8.4 5 8.3c2.1 0 3.4 1.2 5.1 1.2s2.8-1.2 5.1-1.2c1.8 0 3.8 1 5.1 2.6-4.5 2.4-3.8 8.4.4 9.6Z" transform="translate(3 0) scale(.87 1)"/>
+        </svg>
+      </span>
+
+      <span class="label">
+        <strong>Instalar no iPhone</strong>
+        <small>Versão web pelo Safari</small>
+      </span>
+    </a>
+
+  </nav>
+
 </main>
+<!-- Instalador independente (Tiago, 02/12/2026 11:29–11:34): fica fora do endereço do app, então aparece sempre, mesmo em
+     celular que já tem o app. Android: abre o site do aluno no Chrome (também quando o link abre dentro do WhatsApp), onde
+     aparece "Instalar app?". iPhone: abre o site do aluno, que mostra os passos do Safari. APK só para o professor (01/12). -->
 <script>
 (function(){
-  var b=document.getElementById('instalar'),ua=navigator.userAgent||'';
-  if(!/Android/i.test(ua))return;
-  b.addEventListener('click',function(e){
+  var a=document.getElementById('android');
+  if(!a||!/Android/i.test(navigator.userAgent||''))return;
+  a.addEventListener('click',function(e){
     e.preventDefault();
     location.href='intent://agenda-personal-bdb58.web.app/?instalar=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://agenda-personal-bdb58.web.app/?instalar=1')+';end';
   });
 })();
 </script>
-
 </body>
 </html>
 
