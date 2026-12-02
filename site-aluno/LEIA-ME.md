@@ -7,7 +7,9 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   `ap-site-aluno-entrada`. O site deve ser montado só a partir de pacote **assinado** da cadeia.
 - Etapa 1 (01/12, em revisão): entrada só para aluno, com o mesmo visual do app. Título "Área do aluno", botão principal
   "Entrar com o Google" e "Entrar com e-mail e senha" (há alunos com essa conta). Sem o cartão "Professor".
-- Ainda não feito: hospedagem no Firebase, publicação pelo APK, instalação pela tela inicial, tela acesa no treino e as adaptações
+- Instalação pela tela inicial (02/12/2026): `montar.cjs` grava `manifest.webmanifest` e os ícones do app (`site-aluno/icones`, cópia
+  dos `icon-*.png` da raiz) e põe o link no `<head>`. Sem service worker (o Chrome no celular não exige desde a versão 108).
+- Ainda não feito: publicação pelo APK, tela acesa no treino e as adaptações
   web do site atual (login, Firebase, descanso).
 
 ## Publicar (etapa 2, em PR)
