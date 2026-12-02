@@ -27,6 +27,8 @@ window.fetch=function(input,init){
 })();</script>`;
 
 const BLOCO = `<style id="ap-site-aluno-entrada-css">
+/* No site a atualização chega sozinha: o aluno não tem o que instalar. */
+#apProfileUpdates{display:none!important}
 .screen .choices,.screen .divider{display:none!important}
 .screen .main{padding-top:clamp(18px,7vh,64px)!important}
 .screen .main .heading{margin-bottom:28px}
