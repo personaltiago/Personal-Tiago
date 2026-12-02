@@ -1,6 +1,6 @@
 # Agenda Personal — ESTADO
 
-**02/12/2026 (Claude): 1.12.333 (seq 439) "Evolução mostra a primeira carga e quanto o aluno subiu" proposto em PR de rascunho (SHA-256 fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119). Referência continua 1.12.332/438.**
+**02/12/2026 (Claude): 1.12.333 (seq 439) "Evolução mostra a primeira carga e quanto o aluno subiu" aprovado (09:44), mesclado (PR #124) e assinado (execução 46894856094, conteudo-46894856094-1; assinado SHA-256 13bd6077…, sem a assinatura idêntico ao proposto). Referência 1.12.333/439. Ainda não instalado nem publicado.**
 - **Pedido (Tiago, 09:27–09:30):** o primeiro peso fica registrado para sempre; mostrar carga atual e quanto subiu.
 - **Como** (`tools/gerar-evolucao-primeira-carga-1.12.333.cjs`, autorização `alteracoes-autorizadas/1.12.333.json`): index.html, bloco `ap-evolucao-primeira-carga` depois de `ap-evolucao-sem-fotos`: na aba Cargas, o resumo de cada exercício vira Primeira carga (1ª série do primeiro treino, todo o histórico) / Carga atual (maior do treino mais recente) / Evolução (diferença). Gráfico, período, histórico por série e Repetições não mudam.
 - **Testes:** verificar-pacote, testar-verificador, mecanismo real, Android, verificar_funcionalidades e Chrome `equipe/testes/navegador/evolucao-primeira-carga-333/` (12/12).

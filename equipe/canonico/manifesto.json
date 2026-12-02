@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou no chat (02/12/2026 09:13, \"Já estalei\") que instalou o 1.12.332 assinado (conteudo-46887146024-1, SHA-256 45973acb…), depois de abrir a página do pré-lançamento (print às 09:08). Confirmação por mensagem, sem print da versão instalada. O 1.12.332 inclui o 1.12.331 e anteriores. Antes: 1.12.327 — Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte",
+  "id": "pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
-  "sha256": "5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
-  "versao_efetiva": "1.12.332",
-  "sequencia_efetiva": 438,
-  "proxima_versao_livre": "1.12.333",
-  "proxima_sequencia_livre": 439,
-  "impressao": "f56de2e51f61db2d3a5b384ab6a712f1b9845d537552047ff6cca7e59c662e61"
+  "arquivo": "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
+  "sha256": "fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
+  "versao_efetiva": "1.12.333",
+  "sequencia_efetiva": 439,
+  "proxima_versao_livre": "1.12.334",
+  "proxima_sequencia_livre": 440,
+  "impressao": "f7718967c31a36cfefec763a98b2f54a096659adb683bbf2dc9b5f5469116440"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -925,9 +925,9 @@
    "origem": "main",
    "titulo": "Evolução mostra a primeira carga e quanto o aluno subiu",
    "status": {
-    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-primeira-carga-1.12.333.cjs a partir de 1.12.332/438; SHA-256 fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
-    "aprovado": "não",
-    "assinado": "não",
+    "proposto": "sim: PR #124 do Claude (02/12/2026), gerado por tools/gerar-evolucao-primeira-carga-1.12.333.cjs a partir de 1.12.332/438; SHA-256 fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
+    "aprovado": "sim: Tiago aprovou no chat (\"aprova a 333\", 02/12/2026 09:44).",
+    "assinado": "sim: PR #124 mesclado (commit 6a3032255c9fe34817f4fd90385214baa9193cd9); execução 46894856094 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46894856094-1 (arquivo assinado SHA-256 13bd6077b90fd2125514b9e405a1e7c498612cdc7d8e462f05b376a1625a49ca; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1361,6 +1361,11 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-evolucao-primeira-carga": {
+    "hash": "9c4aedcc9f92cc5cd7ef430feba33b2a60375862e833192c54cd3b89232bacbe",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-login-controls": {
     "hash": "8ce744b66526a5dd9701d5ef5bcd2336df4348ef34d722f0d4db74b1658acf73",
     "area": "geral",
@@ -1592,7 +1597,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "64668748e19271607232929da6ee8ad1603c58a64a1f4359aa10a5db3ec7b2d2",
+    "hash": "88c0abb2530ff5a2a9aa7c318d3a036a52d702b14566869f277d1f457b81ad2b",
     "area": "geral",
     "vezes": 1
    }
@@ -3459,6 +3464,10 @@
    {
     "hash": "64668748e19271607232929da6ee8ad1603c58a64a1f4359aa10a5db3ec7b2d2",
     "desde": "1.12.332"
+   },
+   {
+    "hash": "88c0abb2530ff5a2a9aa7c318d3a036a52d702b14566869f277d1f457b81ad2b",
+    "desde": "1.12.333"
    }
   ],
   "professor.html|ap-native-store": [
@@ -5015,6 +5024,12 @@
    {
     "hash": "876eba3c476ca408df5914e8b69bbd59435b0ad12c54a5008279491c2d017173",
     "desde": "1.12.332"
+   }
+  ],
+  "index.html|ap-evolucao-primeira-carga": [
+   {
+    "hash": "9c4aedcc9f92cc5cd7ef430feba33b2a60375862e833192c54cd3b89232bacbe",
+    "desde": "1.12.333"
    }
   ]
  },
