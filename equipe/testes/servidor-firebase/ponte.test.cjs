@@ -1,0 +1,98 @@
+'use strict';
+// Testa tools/servidor-firebase/ponte.js com um Firestore falso (API REST em memória). Dados FICTÍCIOS.
+// As regras de segurança são testadas à parte, no emulador oficial (firebase/security/test/servidor-firebase.test.cjs).
+// Uso: node --test equipe/testes/servidor-firebase/ponte.test.cjs
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs'),path=require('node:path');
+const TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1',ORIGEM='https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
+const BASE='https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
+const banco=new Map();let relogio=0;const chamadasServidorAntigo=[];
+const docJson=(p,d)=>({name:'projects/x/databases/(default)/documents/'+p,fields:d.fields,updateTime:d.updateTime});
+async function falso(url,init={}){
+ if(!url.startsWith(BASE)){chamadasServidorAntigo.push(url);return new Response('{"antigo":true}',{status:200})}
+ const u=new URL(url),p=decodeURIComponent(u.pathname.split('/documents/')[1]),m=(init.method||'GET').toUpperCase();
+ const segs=p.split('/');const ehColecao=segs.length%2===1;
+ if(m==='GET'&&!ehColecao){const d=banco.get(p);return d?new Response(JSON.stringify(docJson(p,d)),{status:200}):new Response('{}',{status:404})}
+ if(m==='GET'&&ehColecao){const filhos=[...banco.keys()].filter(k=>k.startsWith(p+'/')&&k.split('/').length===segs.length+1).sort();const ini=Number(u.searchParams.get('pageToken')||0),n=Number(u.searchParams.get('pageSize')||50);
+  const pag=filhos.slice(ini,ini+n);return new Response(JSON.stringify({documents:pag.map(k=>docJson(k,banco.get(k))),...(ini+n<filhos.length?{nextPageToken:String(ini+n)}:{})}),{status:200})}
+ if(m==='POST'){const id=u.searchParams.get('documentId'),k=p+'/'+id;if(banco.has(k))return new Response(JSON.stringify({error:{status:'ALREADY_EXISTS'}}),{status:409});banco.set(k,{fields:JSON.parse(init.body).fields,updateTime:'t'+(++relogio)});return new Response(JSON.stringify(docJson(k,banco.get(k))),{status:200})}
+ if(m==='PATCH'){const ex=u.searchParams.get('currentDocument.exists'),ut=u.searchParams.get('currentDocument.updateTime'),atual=banco.get(p);
+  if(ex==='false'&&atual||ut&&(!atual||atual.updateTime!==ut))return new Response(JSON.stringify({error:{status:'FAILED_PRECONDITION'}}),{status:400});
+  banco.set(p,{fields:JSON.parse(init.body).fields,updateTime:'t'+(++relogio)});return new Response(JSON.stringify(docJson(p,banco.get(p))),{status:200})}
+ if(m==='DELETE'){banco.delete(p);return new Response('{}',{status:200})}
+ return new Response('{}',{status:400});
+}
+const window={fetch:falso,location:{origin:'https://agenda-personal-bdb58.web.app'}};
+new Function('window','globalThis',fs.readFileSync(path.resolve(__dirname,'../../../tools/servidor-firebase/ponte.js'),'utf8'))(window,window);
+const token=uid=>'x.'+Buffer.from(JSON.stringify({user_id:uid,sub:uid})).toString('base64url')+'.assinatura-fake-0123456789';
+const chamar=async(uid,rota,body,metodo='POST')=>{const r=await window.fetch(ORIGEM+rota,{method:metodo,headers:{Authorization:'Bearer '+token(uid),'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});return {status:r.status,body:await r.json()}};
+const s=(k,v)=>({stringValue:v}),b=v=>({booleanValue:v});
+function aluno(uid,ativo=true,prof=TEACHER){banco.set('usuarios/'+uid,{fields:{perfil:s(0,'aluno'),professorId:s(0,prof),ativo:b(ativo)},updateTime:'t0'})}
+aluno('aluna1');aluno('aluna2');aluno('pendente',false);
+const agora=Date.now();
+const treino=(id,cargas,off=0)=>({id,incomplete:false,startedAt:agora-3600000-off,finishedAt:agora-60000-off,workoutName:'Treino A',intensity:'Intensa',comment:'bom',exerciseRecords:[{exerciseId:'e1',name:'Crucifixo Máquina',reps:'12',loads:cargas,done:[true,true,true]}]});
+
+test('rotas migradas não vão ao servidor antigo; as outras continuam indo',async()=>{
+ await chamar('aluna1','/api/student-photo',{});assert.equal(chamadasServidorAntigo.length,1);
+ const r=await chamar('aluna1','/api/student-workout',{workout:treino('w1',[40,50,55])});assert.equal(chamadasServidorAntigo.length,1);assert.equal(r.status,201);
+});
+test('aluno envia treino; repetir o mesmo treino não duplica (200)',async()=>{
+ const r=await chamar('aluna1','/api/student-workout',{workout:treino('w1',[40,50,55])});assert.equal(r.status,200);assert.equal(r.body.saved,true);
+ assert.equal([...banco.keys()].filter(k=>k.startsWith('usuarios/aluna1/sessoes/')).length,1);
+});
+test('treino inválido é recusado (422); aluno pendente e professor não enviam (403)',async()=>{
+ assert.equal((await chamar('aluna1','/api/student-workout',{workout:{id:'x'}})).status,422);
+ assert.equal((await chamar('pendente','/api/student-workout',{workout:treino('w9',[1,1,1])})).status,403);
+ assert.equal((await chamar(TEACHER,'/api/student-workout',{workout:treino('w9',[1,1,1])})).status,403);
+});
+test('professor lista os treinos do aluno (normalizados, com paginação)',async()=>{
+ for(let i=2;i<=55;i++)await chamar('aluna1','/api/student-workout',{workout:treino('w'+i,[10,20,30],i*86400000)});
+ let r=await chamar(TEACHER,'/api/student-workouts',{uid:'aluna1'});assert.equal(r.status,200);assert.equal(r.body.workouts.length,50);assert.ok(r.body.cursor);
+ const r2=await chamar(TEACHER,'/api/student-workouts',{uid:'aluna1',cursor:r.body.cursor});assert.equal(r2.body.workouts.length,5);assert.equal(r2.body.cursor,null);
+ assert.deepEqual(r.body.workouts.concat(r2.body.workouts).find(w=>w.id==='w1').exerciseRecords[0].loads,[40,50,55]);
+ assert.equal((await chamar('aluna2','/api/student-workouts',{uid:'aluna1'})).status,403);
+});
+test('feedback: professor pede, aluno vê, responde uma vez; inbox do professor mostra a resposta',async()=>{
+ const sessao={id:'sess1',uid:'aluna2',studentId:'st2',studentName:'Aluna Dois',planName:'Plano',dayName:'Dia A',startedAt:agora-7200000,finishedAt:agora-3600000};
+ let r=await chamar(TEACHER,'/api/feedback-request',{session:sessao});assert.equal(r.status,201);assert.equal(r.body.item.response,null);
+ r=await chamar(TEACHER,'/api/feedback-request',{session:sessao});assert.equal(r.status,200);
+ assert.equal((await chamar(TEACHER,'/api/feedback-request',{session:{...sessao,dayName:'Outro'}})).status,409);
+ assert.equal((await chamar(TEACHER,'/api/feedback-request',{session:{...sessao,id:'sess2',uid:'pendente'}})).status,403);
+ r=await chamar('aluna2','/api/feedback-inbox',{});assert.equal(r.body.items.length,1);assert.equal(r.body.items[0].dayName,'Dia A');
+ assert.equal((await chamar('aluna2','/api/feedback-submit',{id:'sess1',intensity:'Forte',comment:'',allowPublish:true,mutationId:'m1'})).status,422);
+ r=await chamar('aluna2','/api/feedback-submit',{id:'sess1',intensity:'Intensa',comment:' ótimo ',allowPublish:true,mutationId:'m1'});assert.equal(r.status,201);assert.equal(r.body.item.response.comment,'ótimo');
+ r=await chamar('aluna2','/api/feedback-submit',{id:'sess1',intensity:'Leve',comment:'mudou',allowPublish:false,mutationId:'m2'});assert.equal(r.status,200);assert.equal(r.body.item.response.intensity,'Intensa');
+ r=await chamar(TEACHER,'/api/feedback-inbox',{uid:'aluna2'});assert.equal(r.body.items[0].response.intensity,'Intensa');
+ assert.equal((await chamar('aluna1','/api/feedback-submit',{id:'sess1',intensity:'Leve',comment:'',allowPublish:true,mutationId:'m3'})).status,404);
+});
+test('feedback inbox com treinos online (includeOnline): comentários dos treinos enviados',async()=>{
+ let r=await chamar('aluna1','/api/feedback-inbox',{includeOnline:true});assert.equal(r.body.items.length,0);assert.equal(r.body.cursor,'online:');
+ r=await chamar('aluna1','/api/feedback-inbox',{includeOnline:true,cursor:'online:'});assert.equal(r.body.items.length,50);assert.ok(r.body.items.every(i=>i.source==='online'&&/^online_[a-f0-9]{64}$/.test(i.id)));
+});
+test('agenda do professor: grava em partes, lê de volta igual, conflito e reenvio idempotente',async()=>{
+ const alunos=[{id:'st1',firebaseUid:'aluna1'},{id:'st2',firebaseUid:'aluna2'},{id:'st3'}];
+ const execs=[{studentId:'st1',id:'ex1'}];
+ const snap={agenda:{students:alunos,workoutExecutions:execs,grande:'x'.repeat(700000)},assessments:{clients:[{id:'c1'}]},appearance:{version:1,values:{brand:1,theme:1,design:1,backgrounds:1,iconFinish:1,teacherText:1,mascot:1,petVisible:1}}};
+ assert.deepEqual((await chamar(TEACHER,'/api/teacher-agenda',undefined,'GET')).body,{available:false});
+ let r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:'11111111-1111-4111-8111-111111111111',mutationId:'mutacao-0000000001',snapshot:snap});assert.equal(r.status,201);const rev1=r.body.revision;
+ assert.ok([...banco.keys()].filter(k=>k.includes('/revisoes/'+rev1+'/partes/')).length>=3);
+ let g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');assert.equal(g.body.revision,rev1);assert.equal(g.body.snapshot.agenda.grande.length,700000);assert.ok(g.body.snapshot.appearance);
+ g=await chamar(TEACHER,'/api/teacher-agenda',undefined,'GET');assert.equal(g.body.snapshot.appearance,undefined);
+ r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:rev1,mutationId:'mutacao-0000000001',snapshot:snap});assert.equal(r.body.alreadySaved,true);
+ assert.equal((await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:'22222222-2222-4222-8222-222222222222',mutationId:'mutacao-0000000002',snapshot:snap})).status,409);
+ r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:rev1,mutationId:'mutacao-0000000003',snapshot:{...snap,agenda:{...snap.agenda,grande:'y'}}});assert.equal(r.status,201);const rev2=r.body.revision;
+ r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:rev2,mutationId:'mutacao-0000000004',snapshot:{...snap,agenda:{...snap.agenda,grande:'z'}}});assert.equal(r.status,201);
+ await new Promise(r=>setTimeout(r,20));
+ assert.equal([...banco.keys()].filter(k=>k.includes('/revisoes/'+rev1)).length,0,'revisão antiga apagada');
+ assert.equal((await chamar('aluna1','/api/teacher-agenda',undefined,'GET')).status,403);
+ assert.equal((await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:null,mutationId:'mutacao-0000000005',snapshot:{agenda:{students:[],workoutRest:{}},assessments:{clients:[]}}})).status,422);
+});
+test('evolução: publicada para cada aluno com conta ao sincronizar; aluno lê a sua',async()=>{
+ const r=await chamar('aluna1','/api/student-evolution',{});assert.equal(r.status,200);assert.equal(r.body.available,true);assert.equal(r.body.studentId,'st1');assert.ok(Array.isArray(r.body.workouts));
+ assert.ok(banco.has('usuarios/aluna2/evolucao/atual'));assert.equal(banco.has('usuarios/undefined/evolucao/atual'),false);
+ assert.equal((await chamar('aluna1','/api/student-evolution',{cursor:'bad'})).status,422);
+});
+test('chamada relativa do site (/api/…) também é atendida pela ponte',async()=>{
+ const antes=chamadasServidorAntigo.length;const r=await window.fetch('/api/feedback-inbox',{method:'POST',headers:{Authorization:'Bearer '+token('aluna2')},body:'{}'});
+ assert.equal(r.status,200);assert.equal(chamadasServidorAntigo.length,antes);
+});
+test('sem token: 401',async()=>{const r=await window.fetch(ORIGEM+'/api/student-workout',{method:'POST',body:'{}'});assert.equal(r.status,401)});

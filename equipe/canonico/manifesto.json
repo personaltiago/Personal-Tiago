@@ -78,6 +78,7 @@
   "AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.334-Servidor-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -929,6 +930,23 @@
     "aprovado": "sim: Tiago aprovou no chat (\"aprova a 333\", 02/12/2026 09:44).",
     "assinado": "sim: PR #124 mesclado (commit 6a3032255c9fe34817f4fd90385214baa9193cd9); execução 46894856094 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46894856094-1 (arquivo assinado SHA-256 13bd6077b90fd2125514b9e405a1e7c498612cdc7d8e462f05b376a1625a49ca; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "sim (site do aluno): execução 46896760113 do Publicar site do aluno (02/12/2026 ~09:55, Tiago: \"Eu quero instalar, pode fazer o app\"), já com o site instalável (PR #126), agenda-personal-bdb58.web.app.",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.334",
+   "sequencia": 440,
+   "arquivo": "AgendaPersonal-1.12.334-Servidor-Firebase-Para-Revisar.agenda.json",
+   "sha256": "8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075",
+   "origem": "main",
+   "titulo": "Treinos, evolução e feedback saem do servidor do ChatGPT",
+   "status": {
+    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-servidor-firebase-1.12.334.cjs a partir de 1.12.333/439; SHA-256 8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075",
+    "aprovado": "sim: Tiago aprovou no chat (\"Aprovo\", 02/12/2026 14:50), depois de publicar as regras do Firestore (14:46).",
+    "assinado": "não",
+    "publicado": "não",
     "instalado": "não",
     "validado": "não"
    }
@@ -6697,6 +6715,63 @@
    ],
    "depende_de": [
     "pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte"
+   ]
+  },
+  {
+   "id": "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt",
+   "titulo": "Treinos, evolução e feedback saem do servidor do ChatGPT",
+   "tipo": "pacote-completo",
+   "versao": "1.12.334",
+   "sequencia": 440,
+   "arquivo": "AgendaPersonal-1.12.334-Servidor-Firebase-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": null,
+     "depois": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "88c0abb2530ff5a2a9aa7c318d3a036a52d702b14566869f277d1f457b81ad2b",
+     "depois": "72a063b8d79110a1b4b7843be3b9196a68be79b26e3320745dad4595c20fd84c"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": null,
+     "depois": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "00c347c3a39e64fea4c99d989fd955c6e7fc0eb4e5e6a6526e977a321d7a8fd8",
+     "depois": "85d6e78e1712468a9ffabe187c1a952a51d74702681db8e20bd0d85576d484bf"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": null,
+     "depois": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "c64db7319bbad5d0cfe1ad8eefbb6bf16f538b14c76b5b383bc8fdc4474a47f8",
+     "depois": "86d79bde7e2a70cc86b47ac13a3a33df536ba32d8fd7ddeb809e774e2d7dae7e"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp",
+    "pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu"
    ]
   }
  ],

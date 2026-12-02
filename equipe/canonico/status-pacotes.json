@@ -402,6 +402,14 @@
    "publicado": "sim (site do aluno): execução 46896760113 do Publicar site do aluno (02/12/2026 ~09:55, Tiago: \"Eu quero instalar, pode fazer o app\"), já com o site instalável (PR #126), agenda-personal-bdb58.web.app.",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.334": {
+   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-servidor-firebase-1.12.334.cjs a partir de 1.12.333/439; SHA-256 8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075",
+   "aprovado": "sim: Tiago aprovou no chat (\"Aprovo\", 02/12/2026 14:50), depois de publicar as regras do Firestore (14:46).",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [
