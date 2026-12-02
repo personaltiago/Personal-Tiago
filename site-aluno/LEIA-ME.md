@@ -14,8 +14,8 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   aplicativo" (Atualizar agora = recarregar; "Agora não" esconde até voltar para o app) e o aviso "Atualização do aplicativo
   disponível" no sininho (`APnotifications.receiveUpdate`). Depois de recarregar, o sininho mostra "Aplicativo atualizado".
 - Instalar ao abrir o link (02/12/2026): bloco `ap-site-aluno-instalar`. Fora do app instalado: Android/Chrome mostra uma tela com
-  "Instalar" (abre a pergunta do sistema, `beforeinstallprompt`); iPhone mostra os 2 toques do Safari. "Continuar sem instalar"
-  fecha até o fim da sessão. Prévia do link (og:) com o ícone AP, para o WhatsApp.
+  "Instalar" (abre a pergunta do sistema, `beforeinstallprompt`); dentro do WhatsApp (sem oferta de instalação) o botão abre o
+  link no Chrome (intent, `?instalar=1`); sem oferta nem no Chrome = já instalado. iPhone: Abrir no Safari + 2 toques. Prévia do link (og:) com o ícone AP, para o WhatsApp.
 - Ainda não feito: publicação pelo APK, tela acesa no treino e as adaptações
   web do site atual (login, Firebase, descanso).
 

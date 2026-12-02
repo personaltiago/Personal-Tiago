@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 (Claude): proposto em PR — tela Instalar também dentro do WhatsApp (Tiago, 10:48: o link abria direto no login). No Android, "Instalar" abre o link no Chrome (intent) quando o navegador do WhatsApp não oferece instalação; sem "Continuar sem instalar" no Android. iPhone ganhou "Abrir no Safari". Chrome 14/14.**
 **02/12/2026 (Claude): proposto em PR — site do aluno: tela "Instalar" ao abrir o link (Android: 1 toque + pergunta do sistema; iPhone: 2 toques do Safari) e prévia do link com o ícone AP no WhatsApp (pedido do Tiago, 10:40). Só `site-aluno/montar.cjs`. Chrome 13/13 (`equipe/testes/navegador/site-instalar-direto/`).**
 **02/12/2026 (Claude): `sincronizar-site-aluno.yml` só segue publicação MAIS NOVA que a do site (nunca volta de versão). Fluxo desligado até este ajuste entrar; site republicado à mão com 1.12.333 (já com o aviso de versão nova e `versao.json`).**
 **02/12/2026 (Claude): #129 (aviso de versão nova) mesclado. #123: `sincronizar-site-aluno.yml` — o site segue sozinho, em até ~15 min, a versão que o Tiago publica pelo app (só pacote aprovado e assinado da cadeia). Aprovados pelo Tiago às 10:25.**
