@@ -405,7 +405,7 @@
   },
   "1.12.334": {
    "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-servidor-firebase-1.12.334.cjs a partir de 1.12.333/439; SHA-256 8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075",
-   "aprovado": "não",
+   "aprovado": "sim: Tiago aprovou no chat (\"Aprovo\", 02/12/2026 14:50), depois de publicar as regras do Firestore (14:46).",
    "assinado": "não",
    "publicado": "não",
    "instalado": "não",

@@ -7,7 +7,7 @@
   "impressao": "f7718967c31a36cfefec763a98b2f54a096659adb683bbf2dc9b5f5469116440"
  },
  "pedido": "Tiago (02/12/2026 14:00–14:27): sair do servidor do ChatGPT (\"quero me libertar do chat\"); aceitou perder o histórico que só existe lá (14:24); autorizou o Firebase para a etapa 1 (\"autorizo o Firebase para a etapa 1\", 14:24).",
- "aprovado_por": "Pedido e autorização do Tiago no chat. Mesclagem, assinatura, publicação das regras e do pacote: pendentes de aprovação.",
+ "aprovado_por": "Tiago no chat (\"Aprovo\", 02/12/2026 14:50). Regras do Firestore publicadas por ele no Cloud Shell (14:46).",
  "gerador": "tools/gerar-servidor-firebase-1.12.334.cjs (inserção direta sobre a referência 1.12.333)",
  "alteracoes": [
   {
