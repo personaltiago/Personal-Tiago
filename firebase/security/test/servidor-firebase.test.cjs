@@ -104,3 +104,19 @@ test('foto: formato e tamanho conferidos; pendente e professor não gravam; prof
  await assertFails(setDoc(doc(ctx(TEACHER),'usuarios','sf-alice','foto','atual'),foto('sf-alice')));
  await assertSucceeds(getDoc(doc(ctx(TEACHER),'usuarios','sf-alice','foto','atual')));
 });
+
+// Etapa 3: sons do treino — alunos aprovados do professor só leem; ninguém além do professor grava.
+test('sons: aluno aprovado lê; pendente, aluno de outro professor e anônimo não; aluno não grava',async()=>{
+ await env.withSecurityRulesDisabled(async c=>{const db=c.firestore();
+  await setDoc(doc(db,'professor',TEACHER,'audios','rest'),{kind:'rest',revision:'r'.repeat(20)});
+  await setDoc(doc(db,'professor',TEACHER,'audiopartes','rest-'+'r'.repeat(20)+'-0'),{dado:'AAAA'});});
+ await assertSucceeds(getDoc(doc(ctx('sf-alice'),'professor',TEACHER,'audios','rest')));
+ await assertSucceeds(getDoc(doc(ctx('sf-alice'),'professor',TEACHER,'audiopartes','rest-'+'r'.repeat(20)+'-0')));
+ await assertFails(getDoc(doc(ctx('sf-pend'),'professor',TEACHER,'audios','rest')));
+ await assertFails(getDoc(doc(ctx('sf-outro'),'professor',TEACHER,'audios','rest')));
+ await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(),'professor',TEACHER,'audios','rest')));
+ await assertFails(setDoc(doc(ctx('sf-alice'),'professor',TEACHER,'audios','rest'),{kind:'rest'}));
+ await assertFails(setDoc(doc(ctx('sf-alice'),'professor',TEACHER,'audiopartes','x'),{dado:'A'}));
+ await assertFails(getDoc(doc(ctx('sf-alice'),'professor',TEACHER,'agenda','atual')));
+ await assertSucceeds(setDoc(doc(ctx(TEACHER),'professor',TEACHER,'audios','pause'),{kind:'pause'}));
+});

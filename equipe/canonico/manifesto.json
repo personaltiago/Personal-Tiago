@@ -1,10 +1,10 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.336",
-  "sequencia": 442,
-  "arquivo": "AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json",
-  "sha256": "bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b",
+  "versao": "1.12.338",
+  "sequencia": 444,
+  "arquivo": "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
+  "sha256": "237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
@@ -83,6 +83,7 @@
   "AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1018,6 +1019,23 @@
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-foto-perfil-firebase-1.12.338.cjs a partir de 1.12.337/443; SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
     "aprovado": "sim: Tiago aprovou no chat (\"Pode fazer\", 02/12/2026 20:16), depois de publicar as regras do Firestore (20:15).",
     "assinado": "sim: PR #152 mesclado; execução 47002687011 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47002687011-1 (arquivo assinado SHA-256 48e6e0e3c710fc7bc574d23dada3885c4047c23400c71e8e97e404766f7d56c3; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "sim: pelo botão Publicar do app (Tiago, confirmado 02/12/2026 21:41).",
+    "instalado": "sim: Tiago confirmou no chat (\"Já foi publicado\", 02/12/2026 21:41).",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.339",
+   "sequencia": 445,
+   "arquivo": "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
+   "sha256": "e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
+   "origem": "main",
+   "titulo": "Sons do treino fora do servidor do ChatGPT",
+   "status": {
+    "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sons-firebase-1.12.339.cjs a partir de 1.12.338/444; SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
+    "aprovado": "sim: Tiago aprovou no chat (\"pode fazer tá aprovado\", 02/12/2026 21:41), depois de publicar as regras do Firestore (21:39).",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -7037,6 +7055,40 @@
    "depende_de": [
     "base-1.12.273",
     "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt"
+   ]
+  },
+  {
+   "id": "pacote-1-12-339-sons-do-treino-fora-do-servidor-do-chatgpt",
+   "titulo": "Sons do treino fora do servidor do ChatGPT",
+   "tipo": "pacote-completo",
+   "versao": "1.12.339",
+   "sequencia": 445,
+   "arquivo": "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+     "depois": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+     "depois": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+     "depois": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt"
    ]
   }
  ],

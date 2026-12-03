@@ -151,6 +151,18 @@ service cloud.firestore {
     match /professor/{teacherUid}/{document=**} {
       allow read, write: if teacher() && request.auth.uid == teacherUid;
     }
+    // Sons do treino do professor (etapa 3, Tiago 02/12/2026): alunos aprovados desse professor só LEEM os sons
+    // (professor/{T}/audios e professor/{T}/audiopartes). Gravar continua só o professor (regra acima).
+    match /professor/{teacherUid}/audios/{kind} {
+      allow get, list: if signedIn() && approvedStudentOf(teacherUid);
+    }
+    match /professor/{teacherUid}/audiopartes/{parte} {
+      allow get: if signedIn() && approvedStudentOf(teacherUid);
+    }
+    function approvedStudentOf(teacherUid) {
+      let p = get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+      return p.get('perfil', '') == 'aluno' && p.get('professorId', '') == teacherUid && p.get('ativo', false) == true;
+    }
     // Push tokens are server-only (Admin SDK/IAM); clients never enumerate them.
     match /avisosAparelhos/{document=**} { allow read, write: if false; }
     match /{document=**} { allow read, write: if false; }

@@ -125,6 +125,7 @@ const CADEIA = [
   ['1.12.336', 'AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json', 'bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b', 'main'],
   ['1.12.337', 'AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json', '4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38', 'main'],
   ['1.12.338', 'AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json', '237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99', 'main'],
+  ['1.12.339', 'AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json', 'e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
