@@ -32,7 +32,7 @@ const agora=Date.now();
 const treino=(id,cargas,off=0)=>({id,incomplete:false,startedAt:agora-3600000-off,finishedAt:agora-60000-off,workoutName:'Treino A',intensity:'Intensa',comment:'bom',exerciseRecords:[{exerciseId:'e1',name:'Crucifixo Máquina',reps:'12',loads:cargas,done:[true,true,true]}]});
 
 test('rotas migradas não vão ao servidor antigo; as outras continuam indo',async()=>{
- await chamar('aluna1','/api/student-photo',{});assert.equal(chamadasServidorAntigo.length,1);
+ await chamar(TEACHER,'/api/workout-audio',undefined,'GET');assert.equal(chamadasServidorAntigo.length,1);
  const r=await chamar('aluna1','/api/student-workout',{workout:treino('w1',[40,50,55])});assert.equal(chamadasServidorAntigo.length,1);assert.equal(r.status,201);
 });
 test('aluno envia treino; repetir o mesmo treino não duplica (200)',async()=>{
@@ -96,3 +96,27 @@ test('chamada relativa do site (/api/…) também é atendida pela ponte',async(
  assert.equal(r.status,200);assert.equal(chamadasServidorAntigo.length,antes);
 });
 test('sem token: 401',async()=>{const r=await window.fetch(ORIGEM+'/api/student-workout',{method:'POST',body:'{}'});assert.equal(r.status,401)});
+
+// Etapa 3: foto de perfil do aluno (só ela).
+const jpeg=(w=320,h=320)=>'data:image/jpeg;base64,'+Buffer.from([0xFF,0xD8,0xFF,0xC0,0x00,0x11,0x08,h>>8,h&255,w>>8,w&255,0x03,1,0x22,0,2,0x11,1,3,0x11,1,0xFF,0xD9]).toString('base64');
+test('foto de perfil: aluno envia para o Firestore (não vai ao servidor antigo); repetir não duplica',async()=>{
+ const antes=chamadasServidorAntigo.length;
+ let r=await chamar('aluna1','/api/student-photo',{photo:jpeg(),mutationId:'m'.repeat(20)});assert.equal(r.status,201);assert.equal(r.body.revision,'m'.repeat(20));
+ r=await chamar('aluna1','/api/student-photo',{photo:jpeg(),mutationId:'m'.repeat(20)});assert.equal(r.status,200);
+ assert.equal(chamadasServidorAntigo.length,antes);
+ const d=banco.get('usuarios/aluna1/foto/atual');assert.equal(d.fields.uid.stringValue,'aluna1');assert.equal(d.fields.professorId.stringValue,TEACHER);
+});
+test('foto de perfil: formato e tamanho conferidos; pendente e professor não enviam',async()=>{
+ assert.equal((await chamar('aluna1','/api/student-photo',{photo:'data:image/png;base64,AAAA',mutationId:'n'.repeat(20)})).status,422);
+ assert.equal((await chamar('aluna1','/api/student-photo',{photo:jpeg(1024,1024),mutationId:'n'.repeat(20)})).status,422);
+ assert.equal((await chamar('aluna1','/api/student-photo',{photo:jpeg(),mutationId:'curto'})).status,422);
+ assert.equal((await chamar('pendente','/api/student-photo',{photo:jpeg(),mutationId:'n'.repeat(20)})).status,403);
+ assert.equal((await chamar(TEACHER,'/api/student-photo',{photo:jpeg(),mutationId:'n'.repeat(20)})).status,403);
+});
+test('foto de perfil: professor recebe só as fotos novas; aluno não lista',async()=>{
+ await chamar('aluna2','/api/student-photo',{photo:'',mutationId:'q'.repeat(20)});
+ let r=await chamar(TEACHER,'/api/student-photos',{students:[{uid:'aluna1',revision:''},{uid:'aluna2',revision:'q'.repeat(20)},{uid:'semfoto',revision:''}]});
+ assert.equal(r.status,200);assert.deepEqual(r.body.photos.map(p=>p.uid),['aluna1']);assert.equal(r.body.photos[0].photo,jpeg());
+ r=await chamar(TEACHER,'/api/student-photos',{students:[{uid:'aluna1',revision:'m'.repeat(20)}]});assert.equal(r.body.photos.length,0);
+ assert.equal((await chamar('aluna1','/api/student-photos',{students:[{uid:'aluna1',revision:''}]})).status,403);
+});

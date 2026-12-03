@@ -118,6 +118,22 @@ service cloud.firestore {
       }
 
       // Evolução do aluno, calculada pelo app do professor a cada sincronização da agenda.
+      // Foto de PERFIL do aluno (antes: student-photos/v1/{uid}.json no servidor do ChatGPT). Etapa 3, Tiago 02/12/2026.
+      // Só a foto de perfil: fotos de avaliação nunca saem do app do professor.
+      match /foto/{docId} {
+        allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent());
+        allow create, update: if docId == 'atual' && approvedSelf()
+          && request.resource.data.keys().hasOnly(['uid', 'professorId', 'photo', 'revision', 'updatedAt'])
+          && request.resource.data.keys().hasAll(['uid', 'professorId', 'photo', 'revision', 'updatedAt'])
+          && request.resource.data.uid == uid
+          && request.resource.data.professorId == 'R2EmnDVcvMWt7TjPxOP6DjW1VOn1'
+          && request.resource.data.photo is string && request.resource.data.photo.size() <= 160000
+          && (request.resource.data.photo == '' || request.resource.data.photo.matches('^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$'))
+          && request.resource.data.revision is string && request.resource.data.revision.matches('^[a-zA-Z0-9_-]{16,100}$')
+          && request.resource.data.updatedAt is string && request.resource.data.updatedAt.size() <= 40;
+        allow delete: if false;
+      }
+
       match /evolucao/{docId} {
         allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent());
         allow create, update: if docId == 'atual' && teacherOfStudent()

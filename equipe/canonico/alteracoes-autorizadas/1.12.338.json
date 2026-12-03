@@ -1,0 +1,44 @@
+{
+ "versao": "1.12.338",
+ "sequencia": 444,
+ "titulo": "Foto de perfil do aluno fora do servidor do ChatGPT",
+ "base": {
+  "referencia": "pacote-1-12-337-personalizacao-sem-a-opcao-imagem-de-fundo",
+  "impressao": "e69d23ae7db653e6773dedb99c52052b7457040ee2788417615af6502e700cd8"
+ },
+ "pedido": "Tiago (02/12/2026 20:04–20:06): saída do ChatGPT, etapa 3, só a foto de PERFIL (\"é foto do perfil… pode seguir com as fotos\"); fotos de avaliação ficam só no app do professor; sons do treino fora (sem pedido).",
+ "aprovado_por": "Pedido do Tiago no chat. Mesclagem, assinatura e publicação das regras: pendentes.",
+ "gerador": "tools/gerar-foto-perfil-firebase-1.12.338.cjs",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-servidor-firebase",
+   "antes": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+   "depois": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+   "motivo": "A ponte (tools/servidor-firebase/ponte.js) passa a atender /api/student-photo e /api/student-photos pelo Firestore (usuarios/{uid}/foto/atual), no lugar do servidor do ChatGPT."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-photo-sync",
+   "antes": "7e7adcb2d9a1bbded2b067d50b42477ab9c1535551245a354361a322a5fa0f49",
+   "depois": "ec07a7a209fef00c9c542ae643c7147dc561bc7bb110d57b884f3c9cfe43264d",
+   "motivo": "Marca local de foto enviada passa de agenda_student_photo_sync_v1_ para _v2_: o celular do aluno reenvia sozinho, uma vez, a foto que já tem salva."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-servidor-firebase",
+   "antes": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+   "depois": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+   "motivo": "A ponte (tools/servidor-firebase/ponte.js) passa a atender /api/student-photo e /api/student-photos pelo Firestore (usuarios/{uid}/foto/atual), no lugar do servidor do ChatGPT."
+  },
+  {
+   "pagina": "cadastro.html",
+   "id": "ap-servidor-firebase",
+   "antes": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+   "depois": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+   "motivo": "A ponte (tools/servidor-firebase/ponte.js) passa a atender /api/student-photo e /api/student-photos pelo Firestore (usuarios/{uid}/foto/atual), no lugar do servidor do ChatGPT."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

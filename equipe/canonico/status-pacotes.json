@@ -434,6 +434,14 @@
    "publicado": "pedido: Tiago (19:30) \"atualiza no site direto para o aluno\"; publicação pelo publicar-site-aluno.yml depois deste registro.",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.338": {
+   "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-foto-perfil-firebase-1.12.338.cjs a partir de 1.12.337/443; SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

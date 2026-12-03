@@ -17,7 +17,7 @@ if(global.__AP_SERVIDOR_FIREBASE)return;
 const ORIGEM='https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
 const BASE='https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
 const TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1';
-const ROTAS=new Set(['/api/student-workout','/api/student-workouts','/api/student-evolution','/api/feedback-request','/api/feedback-inbox','/api/feedback-submit','/api/teacher-agenda']);
+const ROTAS=new Set(['/api/student-workout','/api/student-workouts','/api/student-evolution','/api/feedback-request','/api/feedback-inbox','/api/feedback-submit','/api/teacher-agenda','/api/student-photo','/api/student-photos']);
 const FEEDBACK_INTENSITIES=['Muito leve','Leve','Moderada','Pouco intensa','Intensa','Muito intensa','Muito, muito intensa','Exaustão máxima'];
 const TEACHER_AGENDA_MAX=8*1024*1024,PARTE=250000;
 const original=global.fetch.bind(global);
@@ -146,6 +146,37 @@ async function corpo(init,limite){const t=typeof init?.body==='string'?init.body
 async function alunoAprovado(db,uid){if(uid===TEACHER)throw new ApiError(403,'Entre com a conta do aluno para enviar seus registros.');const p=await db.get('usuarios/'+uid);if(!p||p.perfil!=='aluno'||p.professorId!==TEACHER||p.ativo!==true)throw new ApiError(403,'Seu cadastro precisa estar aprovado por este professor.')}
 function soProfessor(uid,msg){if(uid!==TEACHER)throw new ApiError(403,msg||'Somente a conta do professor pode fazer isso.')}
 
+// Etapa 3 (Tiago, 02/12/2026 20:06 "Pode seguir com as fotos"): foto de PERFIL do aluno (só ela; fotos de avaliação nunca saem do
+// app do professor). Guardada em usuarios/{uid}/foto/atual, com a mesma validação do servidor antigo (JPEG até 512×512, até 160 mil caracteres).
+function validPhoto(photo){
+ if(photo==='')return true;
+ if(typeof photo!=='string'||photo.length>160000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(photo))return false;
+ let bytes;try{bytes=Uint8Array.from(atob(photo.slice(23)),c=>c.charCodeAt(0))}catch(_){return false}
+ if(bytes[0]!==255||bytes[1]!==216||bytes.at(-2)!==255||bytes.at(-1)!==217)return false;
+ for(let p=2;p+9<bytes.length;){if(bytes[p++]!==255)return false;let marker=bytes[p++];while(marker===255)marker=bytes[p++];if(marker===218||marker===217)break;const length=bytes[p]*256+bytes[p+1];if(length<2||p+length>bytes.length)return false;
+  if([192,193,194].includes(marker)){const height=bytes[p+3]*256+bytes[p+4],width=bytes[p+5]*256+bytes[p+6];return width>0&&height>0&&width<=512&&height<=512}p+=length}
+ return false;
+}
+async function uploadStudentPhoto(db,uid,init){
+ await alunoAprovado(db,uid);const data=await corpo(init,180000);
+ if(!data||Object.keys(data).some(k=>!['photo','mutationId'].includes(k))||!validPhoto(data.photo)||!/^[a-zA-Z0-9_-]{16,100}$/.test(data.mutationId||''))throw new ApiError(422,'A foto não é compatível. Escolha a foto novamente.');
+ const doc='usuarios/'+uid+'/foto/atual';
+ for(let n=0;n<3;n++){
+  const old=await db.get(doc);
+  if(old?.revision===data.mutationId)return resposta({saved:true,revision:old.revision});
+  const ok=await db.gravar(doc,{uid,professorId:TEACHER,photo:data.photo,revision:data.mutationId,updatedAt:new Date().toISOString()},old?old.__updateTime:null);
+  if(ok)return resposta({saved:true,revision:data.mutationId},201);
+ }throw new ApiError(409,'Outra foto foi recebida. Tente novamente.');
+}
+async function teacherPhotos(db,uid,init){
+ soProfessor(uid);const data=await corpo(init,16000);
+ if(!Array.isArray(data?.students)||data.students.length>50||data.students.some(s=>!s||!/^[A-Za-z0-9_-]{1,128}$/.test(s.uid||'')||typeof s.revision!=='string'||s.revision.length>100))throw new ApiError(422,'Lista de alunos inválida.');
+ const photos=[],seen=new Set();
+ for(const s of data.students){if(seen.has(s.uid))continue;seen.add(s.uid);let r=null;try{r=await db.get('usuarios/'+s.uid+'/foto/atual')}catch(e){if(e.status===403)continue;throw e}
+  if(r&&r.uid===s.uid&&r.professorId===TEACHER&&r.revision!==s.revision)photos.push({uid:s.uid,photo:r.photo,revision:r.revision,updatedAt:r.updatedAt})}
+ return resposta({photos});
+}
+
 async function studentWorkout(db,uid,init){
  await alunoAprovado(db,uid);const data=await corpo(init,500000);
  const workout=data&&Object.keys(data).every(k=>k==='workout')?normalizedWorkout(data.workout):null;if(!workout)throw new ApiError(422,'Envie um treino finalizado com registros válidos.');
@@ -273,6 +304,8 @@ async function atender(url,init){
   if(path==='/api/feedback-inbox'&&m==='POST')return await feedbackInbox(db,uid,init);
   if(path==='/api/feedback-submit'&&m==='POST')return await submitFeedback(db,uid,init);
   if(path==='/api/teacher-agenda'&&(m==='GET'||m==='POST'))return await teacherAgenda(db,uid,init,url);
+  if(path==='/api/student-photo'&&m==='POST')return await uploadStudentPhoto(db,uid,init);
+  if(path==='/api/student-photos'&&m==='POST')return await teacherPhotos(db,uid,init);
   return resposta({error:'Endereço indisponível.'},404);
  }catch(e){if(e instanceof ApiError)return resposta({error:e.message},e.status);return resposta({error:'Não foi possível concluir agora. Tente novamente.'},503)}
 }
