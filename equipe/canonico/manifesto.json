@@ -82,6 +82,7 @@
   "AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1001,6 +1002,23 @@
     "aprovado": "sim: Tiago aprovou no chat (\"Beleza está coberta… vai lá atualiza no site direto para o aluno\", 02/12/2026 19:30), depois de ver a captura e o teste pelo caminho Perfil → Configurações.",
     "assinado": "sim: PR #149 mesclado; execução 46995810958 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46995810958-1 (arquivo assinado SHA-256 0bdc6fae4bca9418f7bc3ee3ebe7187d86718902c165f115b0574d140f34840d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "pedido: Tiago (19:30) \"atualiza no site direto para o aluno\"; publicação pelo publicar-site-aluno.yml depois deste registro.",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.338",
+   "sequencia": 444,
+   "arquivo": "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
+   "sha256": "237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
+   "origem": "main",
+   "titulo": "Foto de perfil do aluno fora do servidor do ChatGPT",
+   "status": {
+    "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-foto-perfil-firebase-1.12.338.cjs a partir de 1.12.337/443; SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
+    "aprovado": "sim: Tiago aprovou no chat (\"Pode fazer\", 02/12/2026 20:16), depois de publicar as regras do Firestore (20:15).",
+    "assinado": "não",
+    "publicado": "não",
     "instalado": "não",
     "validado": "não"
    }
@@ -6960,6 +6978,48 @@
     }
    ],
    "depende_de": [
+    "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt"
+   ]
+  },
+  {
+   "id": "pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt",
+   "titulo": "Foto de perfil do aluno fora do servidor do ChatGPT",
+   "tipo": "pacote-completo",
+   "versao": "1.12.338",
+   "sequencia": 444,
+   "arquivo": "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+     "depois": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-photo-sync",
+     "area": "geral",
+     "antes": "7e7adcb2d9a1bbded2b067d50b42477ab9c1535551245a354361a322a5fa0f49",
+     "depois": "ec07a7a209fef00c9c542ae643c7147dc561bc7bb110d57b884f3c9cfe43264d"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+     "depois": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+     "depois": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
     "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt"
    ]
   }

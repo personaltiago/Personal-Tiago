@@ -81,3 +81,26 @@ test('professor/: só o professor lê e grava a própria sincronização',async(
  await assertFails(setDoc(doc(ctx('sf-alice'),'professor',TEACHER,'agenda','atual'),{revision:'x'}));
  await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(),'professor',TEACHER,'agenda','atual')));
 });
+
+// Etapa 3: foto de perfil do aluno.
+const foto=(uid,extra={})=>({uid,professorId:TEACHER,photo:'data:image/jpeg;base64,/9j/2Q==',revision:'r'.repeat(20),updatedAt:'2026-12-02T00:00:00.000Z',...extra});
+test('foto: aluno aprovado grava e troca a própria; não grava a de outro; não apaga',async()=>{
+ const db=ctx('sf-alice');
+ await assertSucceeds(setDoc(doc(db,'usuarios','sf-alice','foto','atual'),foto('sf-alice')));
+ await assertSucceeds(setDoc(doc(db,'usuarios','sf-alice','foto','atual'),foto('sf-alice',{revision:'s'.repeat(20)})));
+ await assertSucceeds(getDoc(doc(db,'usuarios','sf-alice','foto','atual')));
+ await assertFails(setDoc(doc(db,'usuarios','sf-bob','foto','atual'),foto('sf-bob')));
+ await assertFails(getDoc(doc(db,'usuarios','sf-bob','foto','atual')));
+ await assertFails(deleteDoc(doc(db,'usuarios','sf-alice','foto','atual')));
+ await assertFails(setDoc(doc(db,'usuarios','sf-alice','foto','outra'),foto('sf-alice')));
+});
+test('foto: formato e tamanho conferidos; pendente e professor não gravam; professor lê',async()=>{
+ const db=ctx('sf-alice');
+ await assertFails(setDoc(doc(db,'usuarios','sf-alice','foto','atual'),foto('sf-alice',{photo:'data:image/png;base64,AAAA'})));
+ await assertFails(setDoc(doc(db,'usuarios','sf-alice','foto','atual'),foto('sf-alice',{photo:'data:image/jpeg;base64,'+'A'.repeat(160000)})));
+ await assertFails(setDoc(doc(db,'usuarios','sf-alice','foto','atual'),{...foto('sf-alice'),extra:1}));
+ await assertFails(setDoc(doc(db,'usuarios','sf-alice','foto','atual'),foto('sf-alice',{professorId:'outro'})));
+ await assertFails(setDoc(doc(ctx('sf-pend'),'usuarios','sf-pend','foto','atual'),foto('sf-pend')));
+ await assertFails(setDoc(doc(ctx(TEACHER),'usuarios','sf-alice','foto','atual'),foto('sf-alice')));
+ await assertSucceeds(getDoc(doc(ctx(TEACHER),'usuarios','sf-alice','foto','atual')));
+});
