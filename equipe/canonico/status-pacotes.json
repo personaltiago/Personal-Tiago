@@ -437,7 +437,7 @@
   },
   "1.12.338": {
    "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-foto-perfil-firebase-1.12.338.cjs a partir de 1.12.337/443; SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
-   "aprovado": "não",
+   "aprovado": "sim: Tiago aprovou no chat (\"Pode fazer\", 02/12/2026 20:16), depois de publicar as regras do Firestore (20:15).",
    "assinado": "não",
    "publicado": "não",
    "instalado": "não",
