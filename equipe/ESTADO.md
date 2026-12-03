@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 19:50: 1.12.336 instalado e publicado pelo Tiago pelo botão novo (19:04, "Publicação concluída"): a publicação já não passa pelo servidor do ChatGPT. `canonico` = 1.12.336. 1.12.337 publicado no site do aluno (19:45). Pendente: APK 1.214 instalado pelo Tiago.**
+**02/12/2026 18:10 (Claude): APK Android 1.214 gerado** (PR #144 mesclado; execução 46978850462; Release `android-1.214-conteudo-1.12.269-46978850462`; SHA-256 `e01e350d5471b5fcdfd5a05fca1367044d3b14a25f9c6bde1c198b16f51b6254`). Conferido contra o 1.213: mesmo pacote e mesmo certificado (`1166c0b2…`), versionCode 1094, permissões, atividades, serviços, receptores e provedores iguais; mudam só AndroidManifest (versão), classes.dex, agenda-build.json e baseline.prof; o endereço do ChatGPT some do código (4 → 0) e o do site entra (0 → 4). Site republicado com o 1.12.335 já servindo `/api/manifest`, `/api/bundle` e `/api/android-installer` (PR #143). **Não instalado ainda**; falta o Tiago instalar e testar.
 **02/12/2026 20:25: 1.12.338 assinado (conteudo-47002687011-1); sem a assinatura idêntico ao proposto.**
 **02/12/2026 (Claude): saída do ChatGPT, etapa 3 (só foto de perfil): proposto 1.12.338 (seq 444, SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99).**
 - **Pedido:** Tiago 20:04–20:06 ("é foto do perfil… pode seguir com as fotos"). Fotos de avaliação ficam só no app do professor. Sons do treino: fora (sem pedido; tocam no som do descanso).
