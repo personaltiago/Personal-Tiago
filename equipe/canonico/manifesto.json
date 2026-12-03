@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou no chat (02/12/2026 09:13, \"Já estalei\") que instalou o 1.12.332 assinado (conteudo-46887146024-1, SHA-256 45973acb…), depois de abrir a página do pré-lançamento (print às 09:08). Confirmação por mensagem, sem print da versão instalada. O 1.12.332 inclui o 1.12.331 e anteriores. Antes: 1.12.327 — Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-337-personalizacao-sem-a-opcao-imagem-de-fundo",
+  "id": "pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json",
-  "sha256": "4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38",
-  "versao_efetiva": "1.12.337",
-  "sequencia_efetiva": 443,
-  "proxima_versao_livre": "1.12.338",
-  "proxima_sequencia_livre": 444,
-  "impressao": "e69d23ae7db653e6773dedb99c52052b7457040ee2788417615af6502e700cd8"
+  "arquivo": "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
+  "sha256": "237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
+  "versao_efetiva": "1.12.338",
+  "sequencia_efetiva": 444,
+  "proxima_versao_livre": "1.12.339",
+  "proxima_sequencia_livre": 445,
+  "impressao": "4cb7ddbee05f9178c0f9483b8d779d7f750763e1ee001801ce353460a1d65e4d"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1017,7 +1017,7 @@
    "status": {
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-foto-perfil-firebase-1.12.338.cjs a partir de 1.12.337/443; SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
     "aprovado": "sim: Tiago aprovou no chat (\"Pode fazer\", 02/12/2026 20:16), depois de publicar as regras do Firestore (20:15).",
-    "assinado": "não",
+    "assinado": "sim: PR #152 mesclado; execução 47002687011 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47002687011-1 (arquivo assinado SHA-256 48e6e0e3c710fc7bc574d23dada3885c4047c23400c71e8e97e404766f7d56c3; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1027,7 +1027,7 @@
  "blocos": {
   "index.html": {
    "ap-servidor-firebase": {
-    "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+    "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
     "area": "geral",
     "vezes": 1
    },
@@ -1487,7 +1487,7 @@
     "vezes": 1
    },
    "ap-photo-sync": {
-    "hash": "7e7adcb2d9a1bbded2b067d50b42477ab9c1535551245a354361a322a5fa0f49",
+    "hash": "ec07a7a209fef00c9c542ae643c7147dc561bc7bb110d57b884f3c9cfe43264d",
     "area": "geral",
     "vezes": 1
    },
@@ -1704,7 +1704,7 @@
   },
   "professor.html": {
    "ap-servidor-firebase": {
-    "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+    "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
     "area": "geral",
     "vezes": 1
    },
@@ -2638,7 +2638,7 @@
   },
   "cadastro.html": {
    "ap-servidor-firebase": {
-    "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
+    "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
     "area": "geral",
     "vezes": 1
    },
@@ -3282,6 +3282,10 @@
    {
     "hash": "7e7adcb2d9a1bbded2b067d50b42477ab9c1535551245a354361a322a5fa0f49",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "ec07a7a209fef00c9c542ae643c7147dc561bc7bb110d57b884f3c9cfe43264d",
+    "desde": "1.12.338"
    }
   ],
   "index.html|ap-home-assessments": [
@@ -5170,18 +5174,30 @@
    {
     "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
     "desde": "1.12.334"
+   },
+   {
+    "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+    "desde": "1.12.338"
    }
   ],
   "professor.html|ap-servidor-firebase": [
    {
     "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
     "desde": "1.12.334"
+   },
+   {
+    "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+    "desde": "1.12.338"
    }
   ],
   "cadastro.html|ap-servidor-firebase": [
    {
     "hash": "92c97a0faa1fd7e2c95b4ec22d1a9e8fe6c523185ba21d2503aa1ce3a9f63a6e",
     "desde": "1.12.334"
+   },
+   {
+    "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+    "desde": "1.12.338"
    }
   ],
   "index.html|ap-sem-imagem-fundo": [

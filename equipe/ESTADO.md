@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 20:25: 1.12.338 assinado (conteudo-47002687011-1); sem a assinatura idêntico ao proposto.**
 **02/12/2026 (Claude): saída do ChatGPT, etapa 3 (só foto de perfil): proposto 1.12.338 (seq 444, SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99).**
 - **Pedido:** Tiago 20:04–20:06 ("é foto do perfil… pode seguir com as fotos"). Fotos de avaliação ficam só no app do professor. Sons do treino: fora (sem pedido; tocam no som do descanso).
 - **Como:** ponte (`tools/servidor-firebase/ponte.js`, bloco `ap-servidor-firebase` em index/professor/cadastro) atende `/api/student-photo` e `/api/student-photos` pelo Firestore `usuarios/{uid}/foto/atual` (mesma validação do servidor antigo: JPEG até 512×512, até 160 mil caracteres). `ap-photo-sync`: marca local `_v1_` → `_v2_` (cada aluno reenvia sozinho, uma vez, a foto salva no celular). Regras novas em `firebase/firestore.rules` (`match /foto/{docId}`) — PRECISAM ser publicadas (Cloud Shell) ANTES de publicar o 1.12.338. **Publicadas pelo Tiago em 02/12/2026 20:15 ("Deploy complete!").**
