@@ -11,15 +11,15 @@
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou no chat (02/12/2026 09:13, \"Já estalei\") que instalou o 1.12.332 assinado (conteudo-46887146024-1, SHA-256 45973acb…), depois de abrir a página do pré-lançamento (print às 09:08). Confirmação por mensagem, sem print da versão instalada. O 1.12.332 inclui o 1.12.331 e anteriores. Antes: 1.12.327 — Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt",
+  "id": "pacote-1-12-339-sons-do-treino-fora-do-servidor-do-chatgpt",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
-  "sha256": "237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
-  "versao_efetiva": "1.12.338",
-  "sequencia_efetiva": 444,
-  "proxima_versao_livre": "1.12.339",
-  "proxima_sequencia_livre": 445,
-  "impressao": "4cb7ddbee05f9178c0f9483b8d779d7f750763e1ee001801ce353460a1d65e4d"
+  "arquivo": "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
+  "sha256": "e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
+  "versao_efetiva": "1.12.339",
+  "sequencia_efetiva": 445,
+  "proxima_versao_livre": "1.12.340",
+  "proxima_sequencia_livre": 446,
+  "impressao": "095122cca04f843761a559f590c31fa533bcbcdf91ebe1c1fffb4c9e6cdb9e83"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1035,7 +1035,7 @@
    "status": {
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sons-firebase-1.12.339.cjs a partir de 1.12.338/444; SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
     "aprovado": "sim: Tiago aprovou no chat (\"pode fazer tá aprovado\", 02/12/2026 21:41), depois de publicar as regras do Firestore (21:39).",
-    "assinado": "não",
+    "assinado": "sim: PR #154 mesclado; execução 47014146386 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47014146386-1 (arquivo assinado SHA-256 007720c180587193e9b58d785c12822335b781902ca0df8fb558289b18878442; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1045,7 +1045,7 @@
  "blocos": {
   "index.html": {
    "ap-servidor-firebase": {
-    "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
     "area": "geral",
     "vezes": 1
    },
@@ -1722,7 +1722,7 @@
   },
   "professor.html": {
    "ap-servidor-firebase": {
-    "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
     "area": "geral",
     "vezes": 1
    },
@@ -2656,7 +2656,7 @@
   },
   "cadastro.html": {
    "ap-servidor-firebase": {
-    "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
     "area": "geral",
     "vezes": 1
    },
@@ -5196,6 +5196,10 @@
    {
     "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
     "desde": "1.12.338"
+   },
+   {
+    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+    "desde": "1.12.339"
    }
   ],
   "professor.html|ap-servidor-firebase": [
@@ -5206,6 +5210,10 @@
    {
     "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
     "desde": "1.12.338"
+   },
+   {
+    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+    "desde": "1.12.339"
    }
   ],
   "cadastro.html|ap-servidor-firebase": [
@@ -5216,6 +5224,10 @@
    {
     "hash": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
     "desde": "1.12.338"
+   },
+   {
+    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+    "desde": "1.12.339"
    }
   ],
   "index.html|ap-sem-imagem-fundo": [

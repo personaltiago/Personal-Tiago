@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 21:50: 1.12.339 assinado (conteudo-47014146386-1); sem a assinatura idêntico ao proposto.**
 **02/12/2026 (Claude): saída do ChatGPT, etapa 3 — sons do treino: proposto 1.12.339 (seq 445, SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da).**
 - **Pedido:** Tiago 20:34–20:37 ("bora tirar a próxima pendência"; a pendência apresentada era os sons, encostando no som do descanso).
 - **Como:** só a ponte (`ap-servidor-firebase`) atende `/api/workout-audio` (catálogo com `choices=1`, baixar `…/{tipo}?revision=`, enviar, `…/default`) pelo Firestore: `professor/{T}/audios/{tipo}` + pedaços de até 700 mil caracteres em `professor/{T}/audiopartes/{tipo}-{revisão}-{i}`, conferindo SHA-256. `ap-workout-audio` (quando e como o som toca) igual ao 1.12.338. Regras: alunos aprovados do professor só LEEM `audios`/`audiopartes` — PRECISAM ser publicadas (Cloud Shell) ANTES de publicar o 1.12.339. **Publicadas pelo Tiago em 02/12/2026 21:39.** 1.12.338 publicado pelo Tiago (confirmado 21:41). Sons personalizados que estavam no ChatGPT: o professor envia de novo uma vez.
