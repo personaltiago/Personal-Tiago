@@ -1,5 +1,6 @@
 # Agenda Personal — ESTADO
 
+**02/12/2026 22:15: 1.12.339 instalado e publicado pelo Tiago. `canonico` = 1.12.339. Nenhuma função do app depende mais do servidor do ChatGPT (treinos, evolução, feedback, agenda, publicação, foto de perfil, sons). `sincronizar-site-aluno.yml` desativado (lia o manifesto do ChatGPT; a publicação agora é pelo botão). Falta: esperar 2–3 dias e desligar o servidor do ChatGPT.**
 **02/12/2026 21:50: 1.12.339 assinado (conteudo-47014146386-1); sem a assinatura idêntico ao proposto.**
 **02/12/2026 (Claude): saída do ChatGPT, etapa 3 — sons do treino: proposto 1.12.339 (seq 445, SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da).**
 - **Pedido:** Tiago 20:34–20:37 ("bora tirar a próxima pendência"; a pendência apresentada era os sons, encostando no som do descanso).

@@ -1,10 +1,10 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.338",
-  "sequencia": 444,
-  "arquivo": "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
-  "sha256": "237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
+  "versao": "1.12.339",
+  "sequencia": 445,
+  "arquivo": "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
+  "sha256": "e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
@@ -1036,8 +1036,8 @@
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sons-firebase-1.12.339.cjs a partir de 1.12.338/444; SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
     "aprovado": "sim: Tiago aprovou no chat (\"pode fazer tá aprovado\", 02/12/2026 21:41), depois de publicar as regras do Firestore (21:39).",
     "assinado": "sim: PR #154 mesclado; execução 47014146386 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47014146386-1 (arquivo assinado SHA-256 007720c180587193e9b58d785c12822335b781902ca0df8fb558289b18878442; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-    "publicado": "não",
-    "instalado": "não",
+    "publicado": "sim: pelo botão Publicar do app (Tiago, 02/12/2026 22:15).",
+    "instalado": "sim: Tiago confirmou no chat (\"já instalei já publiquei\", 02/12/2026 22:15).",
     "validado": "não"
    }
   }
