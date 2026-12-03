@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.338",
-  "sequencia": 444,
-  "arquivo": "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
-  "sha256": "237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
+  "versao": "1.12.339",
+  "sequencia": 445,
+  "arquivo": "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
+  "sha256": "e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
   "motivo": "Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou no chat (02/12/2026 09:13, \"Já estalei\") que instalou o 1.12.332 assinado (conteudo-46887146024-1, SHA-256 45973acb…), depois de abrir a página do pré-lançamento (print às 09:08). Confirmação por mensagem, sem print da versão instalada. O 1.12.332 inclui o 1.12.331 e anteriores. Antes: 1.12.327 — Último pacote completo ASSINADO e INSTALADO no aparelho do Tiago: ele confirmou (30/11/2026, ~10:19) que após instalar conseguiu aprovar a aluna Luna na tela \"Alunos para aprovar\" — a própria funcionalidade corrigida pelo 1.12.322, só existe funcionando com esse pacote. O 1.12.322 inclui o 1.12.320 (que inclui o 1.12.317, 1.12.316 e anteriores). Antes: 1.12.316 (prints de Mais > Smartwatch, 25/11/2026 22:07–22:08)."
  },
  "referencia": {
-  "id": "pacote-1-12-339-sons-do-treino-fora-do-servidor-do-chatgpt",
+  "id": "pacote-1-12-340-lista-de-sons-do-professor",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
-  "sha256": "e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
-  "versao_efetiva": "1.12.339",
-  "sequencia_efetiva": 445,
-  "proxima_versao_livre": "1.12.340",
-  "proxima_sequencia_livre": 446,
-  "impressao": "095122cca04f843761a559f590c31fa533bcbcdf91ebe1c1fffb4c9e6cdb9e83"
+  "arquivo": "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
+  "sha256": "0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
+  "versao_efetiva": "1.12.340",
+  "sequencia_efetiva": 446,
+  "proxima_versao_livre": "1.12.341",
+  "proxima_sequencia_livre": 447,
+  "impressao": "a304797dedd18fa789d743e88f6291495698936937f07a6f48e31239371bbfb2"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1037,8 +1037,8 @@
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sons-firebase-1.12.339.cjs a partir de 1.12.338/444; SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
     "aprovado": "sim: Tiago aprovou no chat (\"pode fazer tá aprovado\", 02/12/2026 21:41), depois de publicar as regras do Firestore (21:39).",
     "assinado": "sim: PR #154 mesclado; execução 47014146386 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47014146386-1 (arquivo assinado SHA-256 007720c180587193e9b58d785c12822335b781902ca0df8fb558289b18878442; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-    "publicado": "não",
-    "instalado": "não",
+    "publicado": "sim: pelo botão Publicar do app (Tiago, 02/12/2026 22:15).",
+    "instalado": "sim: Tiago confirmou no chat (\"já instalei já publiquei\", 02/12/2026 22:15).",
     "validado": "não"
    }
   },
@@ -1053,7 +1053,7 @@
    "status": {
     "proposto": "sim: PR do Claude (03/12/2026), gerado por tools/gerar-biblioteca-sons-1.12.340.cjs a partir de 1.12.339/445; SHA-256 0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
     "aprovado": "sim: Tiago aprovou no chat (\"Tá aprovado\", 02/12/2026 23:58), depois de ver a captura da lista.",
-    "assinado": "não",
+    "assinado": "sim: PR #157 mesclado; execução 47032213919 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47032213919-1 (arquivo assinado SHA-256 f5cc58d0ca74e632d09ba4119aab9e10dde07c1b791fa4dd9c36326e94fdd0bd; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -2529,8 +2529,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-sons-biblioteca": {
+    "hash": "ac52817b867eb84e5635881b4e183308aedc48665bf5a2f9b53addbcfd7e8466",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "85d6e78e1712468a9ffabe187c1a952a51d74702681db8e20bd0d85576d484bf",
+    "hash": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8",
     "area": "geral",
     "vezes": 1
    }
@@ -4654,6 +4659,10 @@
    {
     "hash": "85d6e78e1712468a9ffabe187c1a952a51d74702681db8e20bd0d85576d484bf",
     "desde": "1.12.334"
+   },
+   {
+    "hash": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8",
+    "desde": "1.12.340"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -5252,6 +5261,12 @@
    {
     "hash": "0a7d955fc1071b4c289e585d63e4c0606e7b227334ba6d2945becdd117ba5e8a",
     "desde": "1.12.337"
+   }
+  ],
+  "professor.html|ap-sons-biblioteca": [
+   {
+    "hash": "ac52817b867eb84e5635881b4e183308aedc48665bf5a2f9b53addbcfd7e8466",
+    "desde": "1.12.340"
    }
   ]
  },
