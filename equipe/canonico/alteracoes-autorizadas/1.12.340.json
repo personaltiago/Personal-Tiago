@@ -1,0 +1,30 @@
+{
+ "versao": "1.12.340",
+ "sequencia": 446,
+ "titulo": "Lista de sons do professor",
+ "base": {
+  "referencia": "pacote-1-12-339-sons-do-treino-fora-do-servidor-do-chatgpt",
+  "impressao": "095122cca04f843761a559f590c31fa533bcbcdf91ebe1c1fffb4c9e6cdb9e83"
+ },
+ "pedido": "Tiago (02/12/2026 22:35–23:50): na aba Professor dos sons, escolher vários áudios de uma vez, ver a lista ao tocar no quadradinho do aviso, ouvir, apagar com X e escolher qual usar (\"Pode\", 23:50).",
+ "aprovado_por": "Pedido do Tiago no chat. Mesclagem e assinatura: pendentes de aprovação.",
+ "gerador": "tools/gerar-biblioteca-sons-1.12.340.cjs",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-sons-biblioteca",
+   "antes": null,
+   "depois": "ac52817b867eb84e5635881b4e183308aedc48665bf5a2f9b53addbcfd7e8466",
+   "motivo": "Bloco novo: lista de sons do professor por aviso (vários arquivos, ▶, ✕, tocar no nome para usar); usar entrega o arquivo ao mesmo campo de arquivo do app (pauseAudioInput, cardioSoundInput, restSoundInput, lessonSoundInput)."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "85d6e78e1712468a9ffabe187c1a952a51d74702681db8e20bd0d85576d484bf",
+   "depois": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8",
+   "motivo": "Só a posição do bloco novo antes de </body>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

@@ -450,6 +450,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.340": {
+   "proposto": "sim: PR do Claude (03/12/2026), gerado por tools/gerar-biblioteca-sons-1.12.340.cjs a partir de 1.12.339/445; SHA-256 0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [
