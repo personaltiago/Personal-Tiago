@@ -442,6 +442,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.339": {
+   "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sons-firebase-1.12.339.cjs a partir de 1.12.338/444; SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

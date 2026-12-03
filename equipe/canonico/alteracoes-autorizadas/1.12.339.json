@@ -1,0 +1,37 @@
+{
+ "versao": "1.12.339",
+ "sequencia": 445,
+ "titulo": "Sons do treino fora do servidor do ChatGPT",
+ "base": {
+  "referencia": "pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt",
+  "impressao": "4cb7ddbee05f9178c0f9483b8d779d7f750763e1ee001801ce353460a1d65e4d"
+ },
+ "pedido": "Tiago (02/12/2026 20:34–20:37): \"bora tirar a próxima pendência\" — a próxima era os sons do treino, apresentada como encostando no som do descanso (só muda de onde o som é baixado). Saída do ChatGPT, etapa 3.",
+ "aprovado_por": "Pedido do Tiago no chat. Mesclagem, assinatura e publicação das regras: pendentes.",
+ "gerador": "tools/gerar-sons-firebase-1.12.339.cjs",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-servidor-firebase",
+   "antes": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+   "depois": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+   "motivo": "A ponte (tools/servidor-firebase/ponte.js) passa a atender /api/workout-audio (catálogo, baixar, enviar, voltar ao padrão) pelo Firestore (professor/{T}/audios e audiopartes), no lugar do servidor do ChatGPT. ap-workout-audio (quando e como o som toca) não muda."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-servidor-firebase",
+   "antes": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+   "depois": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+   "motivo": "A ponte (tools/servidor-firebase/ponte.js) passa a atender /api/workout-audio (catálogo, baixar, enviar, voltar ao padrão) pelo Firestore (professor/{T}/audios e audiopartes), no lugar do servidor do ChatGPT. ap-workout-audio (quando e como o som toca) não muda."
+  },
+  {
+   "pagina": "cadastro.html",
+   "id": "ap-servidor-firebase",
+   "antes": "4147dc495fef3af0420aec2e573da56f20ea77b90ff2a7d3991ed743dcd08249",
+   "depois": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+   "motivo": "A ponte (tools/servidor-firebase/ponte.js) passa a atender /api/workout-audio (catálogo, baixar, enviar, voltar ao padrão) pelo Firestore (professor/{T}/audios e audiopartes), no lugar do servidor do ChatGPT. ap-workout-audio (quando e como o som toca) não muda."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

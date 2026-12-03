@@ -32,7 +32,7 @@ const agora=Date.now();
 const treino=(id,cargas,off=0)=>({id,incomplete:false,startedAt:agora-3600000-off,finishedAt:agora-60000-off,workoutName:'Treino A',intensity:'Intensa',comment:'bom',exerciseRecords:[{exerciseId:'e1',name:'Crucifixo Máquina',reps:'12',loads:cargas,done:[true,true,true]}]});
 
 test('rotas migradas não vão ao servidor antigo; as outras continuam indo',async()=>{
- await chamar(TEACHER,'/api/workout-audio',undefined,'GET');assert.equal(chamadasServidorAntigo.length,1);
+ await chamar(TEACHER,'/api/android-installer',undefined,'GET');assert.equal(chamadasServidorAntigo.length,1);
  const r=await chamar('aluna1','/api/student-workout',{workout:treino('w1',[40,50,55])});assert.equal(chamadasServidorAntigo.length,1);assert.equal(r.status,201);
 });
 test('aluno envia treino; repetir o mesmo treino não duplica (200)',async()=>{
@@ -119,4 +119,38 @@ test('foto de perfil: professor recebe só as fotos novas; aluno não lista',asy
  assert.equal(r.status,200);assert.deepEqual(r.body.photos.map(p=>p.uid),['aluna1']);assert.equal(r.body.photos[0].photo,jpeg());
  r=await chamar(TEACHER,'/api/student-photos',{students:[{uid:'aluna1',revision:'m'.repeat(20)}]});assert.equal(r.body.photos.length,0);
  assert.equal((await chamar('aluna1','/api/student-photos',{students:[{uid:'aluna1',revision:''}]})).status,403);
+});
+
+// Etapa 3: sons do treino (só muda de onde o som é baixado).
+const somFalso=n=>{const u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=(i*7)%256;return u};
+const enviarSom=async(uid,kind,bytes,mutationId,baseRevision)=>{const q=new URLSearchParams({mutationId,name:'Apito.mp3',...(baseRevision?{baseRevision}:{})});
+ const r=await window.fetch(ORIGEM+'/api/workout-audio/'+kind+'?'+q,{method:'POST',headers:{Authorization:'Bearer '+token(uid),'Content-Type':'audio/mpeg'},body:new Blob([bytes])});return {status:r.status,body:await r.json()}};
+test('sons: catálogo vazio; professor envia som grande (em pedaços) e o aluno baixa igual, sem ir ao servidor antigo',async()=>{
+ const antes=chamadasServidorAntigo.length;
+ let r=await chamar('aluna1','/api/workout-audio?choices=1',undefined,'GET');assert.equal(r.status,200);assert.equal(r.body.sounds.rest,null);assert.ok('rest-2' in r.body.extraSounds);
+ const som=somFalso(2*1024*1024+123),rev='r'.repeat(20);
+ r=await enviarSom(TEACHER,'rest',som,rev);assert.equal(r.status,201);assert.equal(r.body.entry.bytes,som.length);assert.equal(r.body.entry.custom,true);
+ assert.ok([...banco.keys()].filter(k=>k.startsWith('professor/'+TEACHER+'/audiopartes/rest-'+rev)).length>=3);
+ r=await chamar('aluna1','/api/workout-audio',undefined,'GET');assert.equal(r.body.sounds.rest.revision,rev);assert.equal(r.body.sounds.rest.name,'Apito.mp3');
+ const d=await window.fetch(ORIGEM+'/api/workout-audio/rest?revision='+rev,{headers:{Authorization:'Bearer '+token('aluna1')}});
+ assert.equal(d.status,200);assert.equal(d.headers.get('Content-Type'),'audio/mpeg');assert.equal(Number(d.headers.get('Content-Length')),som.length);
+ assert.deepEqual(new Uint8Array(await d.arrayBuffer()),som);
+ assert.equal(chamadasServidorAntigo.length,antes);
+});
+test('sons: trocar apaga os pedaços antigos; base errada é recusada; repetir o mesmo envio não duplica',async()=>{
+ const r1='r'.repeat(20),r2='s'.repeat(20);
+ assert.equal((await enviarSom(TEACHER,'rest',somFalso(5000),r2,'x'.repeat(20))).status,409);
+ let r=await enviarSom(TEACHER,'rest',somFalso(5000),r2,r1);assert.equal(r.status,201);
+ assert.equal([...banco.keys()].filter(k=>k.includes('/audiopartes/rest-'+r1)).length,0);
+ r=await enviarSom(TEACHER,'rest',somFalso(5000),r2,r1);assert.equal(r.status,200);assert.equal(r.body.alreadySaved,true);
+ assert.equal((await window.fetch(ORIGEM+'/api/workout-audio/rest?revision='+r1,{headers:{Authorization:'Bearer '+token('aluna1')}})).status,409);
+});
+test('sons: voltar ao padrão; só o professor altera; aluno pendente não lê; acima de 8 MB recusado',async()=>{
+ const r2='s'.repeat(20),r3='t'.repeat(20);
+ let r=await chamar(TEACHER,'/api/workout-audio/rest/default',{mutationId:r3,baseRevision:r2});assert.equal(r.status,201);assert.equal(r.body.entry.custom,false);assert.equal(r.body.entry.name,'Sinal padrão');
+ assert.equal([...banco.keys()].filter(k=>k.includes('/audiopartes/rest-')).length,0);
+ assert.equal((await enviarSom('aluna1','pause',somFalso(100),'u'.repeat(20))).status,403);
+ assert.equal((await chamar('pendente','/api/workout-audio',undefined,'GET')).status,403);
+ assert.equal((await enviarSom(TEACHER,'pause',somFalso(8*1024*1024+1),'v'.repeat(20))).status,413);
+ assert.equal((await enviarSom(TEACHER,'nao-existe',somFalso(10),'w'.repeat(20))).status,422);
 });

@@ -177,6 +177,61 @@ async function teacherPhotos(db,uid,init){
  return resposta({photos});
 }
 
+// Etapa 3, sons do treino (Tiago, 02/12/2026 20:34–20:37 "bora tirar a próxima pendência"): os sons personalizados do professor
+// (descanso, pausa, cardio e as opções extras) saem do servidor do ChatGPT e vão para o Firestore. Muda só DE ONDE o som é baixado;
+// quando e como ele toca (descanso, alarme, cronômetro) continua no app, sem mudança. Mesmo contrato do servidor antigo.
+// Firestore: professor/{T}/audios/{kind} (dados do som) e professor/{T}/audiopartes/{kind}-{revisão}-{i} (o arquivo em pedaços).
+const AUDIO_KINDS=['pause','rest','cardio'],AUDIO_MAX=8*1024*1024,AUDIO_PARTE=700000;
+const AUDIO_SLOTS=[...AUDIO_KINDS,...['rest','cardio'].flatMap(k=>[2,3,4,5].map(n=>k+'-'+n))];
+const audioRevision=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{16,100}$/.test(v);
+function audioEntry(d,kind){
+ if(!d)return null;const custom=d.mode==='custom';
+ if(d.kind!==kind||d.professorId!==TEACHER||!audioRevision(d.revision)||!['custom','default'].includes(d.mode)||!Number.isSafeInteger(d.bytes)||d.bytes<0||d.bytes>AUDIO_MAX)throw new ApiError(503,'Não foi possível ler a configuração de áudio.');
+ return {kind,professorId:TEACHER,revision:d.revision,custom,name:custom?d.name:'Sinal padrão',type:custom?d.type:'',bytes:d.bytes,sha256:custom?d.sha256:'',updatedAt:d.updatedAt};
+}
+async function audioUser(db,uid,soProf){if(uid===TEACHER)return;if(soProf)throw new ApiError(403,'Somente o professor pode alterar os áudios do treino.');await alunoAprovado(db,uid)}
+const audioDoc=kind=>'professor/'+TEACHER+'/audios/'+kind,audioParte=(kind,rev,i)=>'professor/'+TEACHER+'/audiopartes/'+kind+'-'+rev+'-'+i;
+function b64(bytes){let t='';for(let i=0;i<bytes.length;i+=32768)t+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(t)}
+function deB64(t){const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function bytesDe(body){if(body==null)return new Uint8Array();if(body instanceof Uint8Array)return body;if(body instanceof ArrayBuffer)return new Uint8Array(body);if(ArrayBuffer.isView(body))return new Uint8Array(body.buffer,body.byteOffset,body.byteLength);if(typeof body.arrayBuffer==='function')return new Uint8Array(await body.arrayBuffer());if(typeof body==='string')return new TextEncoder().encode(body);throw new ApiError(422,'Escolha um arquivo de áudio válido.')}
+async function workoutAudioManifest(db,uid,url){
+ await audioUser(db,uid,false);const extras=new URL(url).searchParams.get('choices')==='1',slots=extras?AUDIO_SLOTS:AUDIO_KINDS;
+ const entries=[];for(const kind of slots)entries.push([kind,audioEntry(await db.get(audioDoc(kind)),kind)]);
+ return resposta({version:1,professorId:TEACHER,sounds:Object.fromEntries(entries.slice(0,AUDIO_KINDS.length)),extraSounds:extras?Object.fromEntries(entries.slice(AUDIO_KINDS.length)):undefined});
+}
+async function workoutAudioDownload(db,uid,url,kind){
+ await audioUser(db,uid,false);if(!AUDIO_SLOTS.includes(kind))throw new ApiError(422,'Este tipo de áudio não é compartilhado.');
+ const revision=new URL(url).searchParams.get('revision');if(!audioRevision(revision))throw new ApiError(422,'A versão do áudio é inválida.');
+ const d=await db.get(audioDoc(kind)),entry=audioEntry(d,kind);
+ if(!entry||!entry.custom||entry.revision!==revision)throw new ApiError(409,'O áudio foi alterado. Atualize a configuração para baixar a versão atual.');
+ const out=new Uint8Array(entry.bytes);let pos=0;
+ for(let i=0;i<d.partes;i++){const p=await db.get(audioParte(kind,revision,i));if(!p)throw new ApiError(409,'O áudio foi alterado. Atualize a configuração para baixar a versão atual.');const u=deB64(p.dado);out.set(u,pos);pos+=u.length}
+ if(pos!==entry.bytes||await sha256Bytes(out)!==entry.sha256)throw new ApiError(503,'Não foi possível ler o áudio. Tente novamente.');
+ return new Response(out,{status:200,headers:{'Content-Type':entry.type,'Content-Length':String(entry.bytes),'Cache-Control':'private, no-store'}});
+}
+async function sha256Bytes(u){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function apagarPartes(db,kind,rev,partes){for(let i=0;i<(partes||0);i++){try{await db.apagar(audioParte(kind,rev,i))}catch(_){}}}
+async function workoutAudioSave(db,uid,url,init,kind,reset){
+ await audioUser(db,uid,true);if(!AUDIO_SLOTS.includes(kind))throw new ApiError(422,'Este tipo de áudio não é compartilhado.');
+ let mutationId,baseRevision,name='',type='',bytes=new Uint8Array();
+ if(reset){const data=await corpo(init,1500);if(!data||Object.keys(data).some(k=>!['mutationId','baseRevision'].includes(k)))throw new ApiError(422,'Solicitação de áudio inválida.');mutationId=data.mutationId;baseRevision=data.baseRevision??null}
+ else{const u=new URL(url);mutationId=u.searchParams.get('mutationId');baseRevision=u.searchParams.get('baseRevision')||null;
+  name=String(u.searchParams.get('name')||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim();type=String(new Headers(init?.headers||{}).get('Content-Type')||'').split(';')[0].trim().toLowerCase();
+  if(!name||name.length>100||!/^audio\/[a-z0-9.+_-]+$/.test(type))throw new ApiError(422,'Escolha um arquivo de áudio válido.');
+  bytes=await bytesDe(init?.body);if(bytes.byteLength>AUDIO_MAX)throw new ApiError(413,'O áudio ultrapassa 8 MB.');if(!bytes.byteLength)throw new ApiError(422,'O arquivo de áudio está vazio.')}
+ if(!audioRevision(mutationId)||baseRevision!==null&&!audioRevision(baseRevision))throw new ApiError(422,'A identificação do envio de áudio é inválida.');
+ const atual=await db.get(audioDoc(kind)),old=audioEntry(atual,kind),sha=reset?'':await sha256Bytes(bytes);
+ if(old?.revision===mutationId){if(old.custom===reset||old.sha256!==sha||!reset&&(old.name!==name||old.type!==type))throw new ApiError(409,'Este envio já foi usado para outro áudio.');return resposta({saved:true,entry:old,alreadySaved:true})}
+ if((old?.revision||null)!==baseRevision)throw new ApiError(409,'Outro aparelho alterou este áudio. Confira a escolha da conta antes de reenviar.');
+ const texto=reset?'':b64(bytes),partes=Math.ceil(texto.length/AUDIO_PARTE);
+ for(let i=0;i<partes;i++)await db.gravar(audioParte(kind,mutationId,i),{dado:texto.slice(i*AUDIO_PARTE,(i+1)*AUDIO_PARTE)});
+ const updatedAt=new Date().toISOString(),meta={kind,professorId:TEACHER,revision:mutationId,mode:reset?'default':'custom',name,type,bytes:bytes.byteLength,sha256:sha,updatedAt,partes};
+ const ok=await db.gravar(audioDoc(kind),meta,atual?atual.__updateTime:null);
+ if(!ok){await apagarPartes(db,kind,mutationId,partes);throw new ApiError(409,'Outro áudio foi enviado ao mesmo tempo. Confira a escolha da conta.')}
+ if(atual)await apagarPartes(db,kind,atual.revision,atual.partes);
+ return resposta({saved:true,entry:audioEntry(meta,kind)},201);
+}
+
 async function studentWorkout(db,uid,init){
  await alunoAprovado(db,uid);const data=await corpo(init,500000);
  const workout=data&&Object.keys(data).every(k=>k==='workout')?normalizedWorkout(data.workout):null;if(!workout)throw new ApiError(422,'Envie um treino finalizado com registros válidos.');
@@ -306,6 +361,10 @@ async function atender(url,init){
   if(path==='/api/teacher-agenda'&&(m==='GET'||m==='POST'))return await teacherAgenda(db,uid,init,url);
   if(path==='/api/student-photo'&&m==='POST')return await uploadStudentPhoto(db,uid,init);
   if(path==='/api/student-photos'&&m==='POST')return await teacherPhotos(db,uid,init);
+  if(path==='/api/workout-audio'&&m==='GET')return await workoutAudioManifest(db,uid,url);
+  const audio=path.match(/^\/api\/workout-audio\/([a-z0-9-]+)(\/default)?$/);
+  if(audio&&m==='POST')return await workoutAudioSave(db,uid,url,init,audio[1],!!audio[2]);
+  if(audio&&!audio[2]&&m==='GET')return await workoutAudioDownload(db,uid,url,audio[1]);
   return resposta({error:'Endereço indisponível.'},404);
  }catch(e){if(e instanceof ApiError)return resposta({error:e.message},e.status);return resposta({error:'Não foi possível concluir agora. Tente novamente.'},503)}
 }
@@ -315,11 +374,11 @@ global.fetch=function(input,init){
   // Chamadas relativas (/api/…) do site do aluno também passam por aqui.
   if(typeof url==='string'&&/^\/api\//.test(url))url=ORIGEM+url;
   else if(typeof url==='string'&&global.location&&url.startsWith(global.location.origin+'/api/'))url=ORIGEM+url.slice(global.location.origin.length);
-  if(typeof url==='string'&&url.startsWith(ORIGEM+'/api/')){const path=new URL(url).pathname;if(ROTAS.has(path)){
-   if(typeof input!=='string'&&!(input instanceof URL))return input.text().then(body=>atender(url,{method:input.method,headers:input.headers,body:init?.body??body,...init}));
+  if(typeof url==='string'&&url.startsWith(ORIGEM+'/api/')){const path=new URL(url).pathname;if(ROTAS.has(path)||/^\/api\/workout-audio(\/[a-z0-9-]+(\/default)?)?$/.test(path)){
+   if(typeof input!=='string'&&!(input instanceof URL))return input.arrayBuffer().then(body=>atender(url,{method:input.method,headers:input.headers,body:init?.body??(/workout-audio/.test(url)?body:new TextDecoder().decode(body)),...init}));
    return atender(url,init||{});}}
  }catch(_){}
  return original(input,init);
 };
-global.__AP_SERVIDOR_FIREBASE=Object.freeze({rotas:[...ROTAS],atender});
+global.__AP_SERVIDOR_FIREBASE=Object.freeze({rotas:[...ROTAS,'/api/workout-audio'],atender});
 })(window);
