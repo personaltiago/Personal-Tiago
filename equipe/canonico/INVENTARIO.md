@@ -63,6 +63,7 @@ Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifest
 | 1.12.337 | 443 | completo | 1.12.337-Sem-Imagem-De-Fundo-Para-Revisar (`4f66d7a22f0a`) | main | sim: PR do Claude (02/12/2026), gerado por tools/gerar-sem-imagem-fundo-1.12.337.cjs a partir de 1.12.336/442; SHA-256 4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38 | sim: Tiago aprovou no chat ("Beleza está coberta… vai lá atualiza no site direto para o aluno", 02/12/2026 19:30), depois de ver a captura e o teste pelo caminho Perfil → Configurações. | sim: PR #149 mesclado; execução 46995810958 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46995810958-1 (arquivo assinado SHA-256 0bdc6fae4bca9418f7bc3ee3ebe7187d86718902c165f115b0574d140f34840d; sem a assinatura, idêntico ao proposto, conferido pelo Claude). | sim (site do aluno): publicar-site-aluno.yml a pedido do Tiago (19:30), concluído 02/12/2026 19:45. | não | não |
 | 1.12.338 | 444 | completo | 1.12.338-Foto-Perfil-Firebase-Para-Revisar (`237639c56061`) | main | sim: PR do Claude (02/12/2026), gerado por tools/gerar-foto-perfil-firebase-1.12.338.cjs a partir de 1.12.337/443; SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99 | sim: Tiago aprovou no chat ("Pode fazer", 02/12/2026 20:16), depois de publicar as regras do Firestore (20:15). | sim: PR #152 mesclado; execução 47002687011 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47002687011-1 (arquivo assinado SHA-256 48e6e0e3c710fc7bc574d23dada3885c4047c23400c71e8e97e404766f7d56c3; sem a assinatura, idêntico ao proposto, conferido pelo Claude). | sim: pelo botão Publicar do app (Tiago, confirmado 02/12/2026 21:41). | sim: Tiago confirmou no chat ("Já foi publicado", 02/12/2026 21:41). | não |
 | 1.12.339 | 445 | completo | 1.12.339-Sons-Firebase-Para-Revisar (`e4ecf321df02`) | main | sim: PR do Claude (02/12/2026), gerado por tools/gerar-sons-firebase-1.12.339.cjs a partir de 1.12.338/444; SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da | sim: Tiago aprovou no chat ("pode fazer tá aprovado", 02/12/2026 21:41), depois de publicar as regras do Firestore (21:39). | sim: PR #154 mesclado; execução 47014146386 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47014146386-1 (arquivo assinado SHA-256 007720c180587193e9b58d785c12822335b781902ca0df8fb558289b18878442; sem a assinatura, idêntico ao proposto, conferido pelo Claude). | não | não | não |
+| 1.12.340 | 446 | completo | 1.12.340-Lista-De-Sons-Para-Revisar (`0640a97499a7`) | main | sim: PR do Claude (03/12/2026), gerado por tools/gerar-biblioteca-sons-1.12.340.cjs a partir de 1.12.339/445; SHA-256 0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1 | sim: Tiago aprovou no chat ("Tá aprovado", 02/12/2026 23:58), depois de ver a captura da lista. | não | não | não | não |
 
 "publicado" = distribuído ao app web dos alunos ou ao repositório de distribuição; nenhuma evidência disso foi verificada pelo Claude.
 
@@ -70,79 +71,80 @@ Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifest
 
 Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou complemento) mudou em relação à anterior da cadeia (identificador estável `pacote-<versão>-<título>`). "evoluída" = uma versão posterior continuou o mesmo bloco; "AUSENTE" = o bloco não está como nenhuma versão posterior o deixou.
 
-| Funcionalidade | Versão | Blocos | Depende de | 1.12.338 | 1.12.339 |
-|---|---|---|---|---|---|
-| `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | 1.12.274 | professor:#fora-dos-blocos | `base-1.12.273` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-276-cadastro-e-instalacao-dos-alunos` | 1.12.276 | professor:ap-registration-link-editor-css, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-278-grupo-da-turma` | 1.12.278 | index:ap-student-identity-css, index:ap-student-identity-controls, professor:ap-more-menu-glyphs, professor:ap-more-organization, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-276-cadastro-e-instalacao-dos-alunos` | ok (3 evoluídos) | ok (3 evoluídos) |
-| `pacote-1-12-281-links-dos-alunos` | 1.12.281 | index:ap-single-navigation, professor:ap-registration-hub-css, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-278-grupo-da-turma` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-282-feedback-do-aluno` | 1.12.282 | index:ap-feedback-sync, index:ap-feedback-card, index:ap-feedback-student, index:#fora-dos-blocos | `base-1.12.273` | ok (4 evoluídos) | ok (4 evoluídos) |
-| `pacote-1-12-283-alunos-para-aprovar` | 1.12.283 | index:ap-student-accounts, professor:ap-registration-hub-css, professor:ap-more-menu-glyphs, professor:ap-more-organization, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-278-grupo-da-turma`, `pacote-1-12-281-links-dos-alunos` | ok (3 evoluídos) | ok (3 evoluídos) |
-| `pacote-1-12-285-excluidos-da-lista` | 1.12.285 | professor:ap-more-menu-glyphs, professor:ap-more-organization, professor:#fora-dos-blocos | `pacote-1-12-283-alunos-para-aprovar` | ok (3 evoluídos) | ok (3 evoluídos) |
-| `pacote-1-12-286-recados-no-modo-claro` | 1.12.286 | professor:ap-teacher-mascot-card-css | `base-1.12.273` | incorporada | incorporada |
-| `pacote-1-12-288-janelas-como-pagina` | 1.12.288 | professor:dialog-scroll-lock-pages, professor:#fora-dos-blocos | `pacote-1-12-285-excluidos-da-lista` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-291-correcoes-de-exercicios-incluidas` | 1.12.291 | professor:ap-workout-instructions, professor:ap-workout-corrections, professor:ap-workout-export | `base-1.12.273` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-292-sino-do-feedback-no-topo-do-aluno` | 1.12.292 | index:ap-feedback-css, index:ap-feedback-student, professor:ap-feedback-css | `base-1.12.273`, `pacote-1-12-282-feedback-do-aluno` | ok (3 evoluídos) | ok (3 evoluídos) |
-| `pacote-1-12-294-icone-do-feedback-personalizavel` | 1.12.294 | index:ap-feedback-css, index:ap-feedback-student, professor:ap-feedback-css | `pacote-1-12-292-sino-do-feedback-no-topo-do-aluno` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-295-feedback-pelo-icone-do-topo` | 1.12.295 | index:ap-feedback-student | `pacote-1-12-294-icone-do-feedback-personalizavel` | ok (1 evoluído) | ok (1 evoluído) |
-| `complemento-feedback-somente-no-topo` | 1.12.296 | index:ap-feedback-student | `pacote-1-12-295-feedback-pelo-icone-do-topo` | ok (1 evoluído) | ok (1 evoluído) |
-| `complemento-feedback-online-compartilhar` | 1.12.297 | index:ap-feedback-sync, index:ap-feedback-student | `complemento-feedback-somente-no-topo`, `pacote-1-12-282-feedback-do-aluno` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-298-feedback-online-e-compartilhamento` | 1.12.298 |  | — | incorporada | incorporada |
-| `pacote-1-12-299-mensalidade-corrigida-e-imc-por-idade` | 1.12.299 | professor:ap-finance-wallet-model, professor:ap-finance-results-model, professor:ap-pix-receipt, professor:ap-finance-replacements, professor:#fora-dos-blocos, avaliacoes:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-288-janelas-como-pagina` | ok (4 evoluídos) | ok (4 evoluídos) |
-| `pacote-1-12-300-pagamentos-repetidos-mensalidade-e-imc-por-idade` | 1.12.300 | professor:ap-finance-duplicates-css, professor:ap-pix-receipt, professor:ap-finance-replacements, professor:#fora-dos-blocos | `pacote-1-12-299-mensalidade-corrigida-e-imc-por-idade` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-301-publicar-barra-nao-vai-a-100-no-erro` | 1.12.301 | index:ap-distribution-controls | `base-1.12.273` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-302-nome-nos-feedbacks` | 1.12.302 | index:ap-feedback-card, index:ap-feedback-student, professor:ap-feedback-card, professor:ap-feedback-teacher, professor:ap-feedback-name-css, professor:ap-feedback-name, professor:#fora-dos-blocos | `base-1.12.273`, `complemento-feedback-online-compartilhar`, `pacote-1-12-282-feedback-do-aluno`, `pacote-1-12-300-pagamentos-repetidos-mensalidade-e-imc-por-idade` | ok (4 evoluídos) | ok (4 evoluídos) |
-| `pacote-1-12-303-tamanho-das-letras-e-feedback-com-cartoes-proprios` | 1.12.303 | professor:ap-more-menu-glyphs, professor:ap-more-organization, professor:ap-feedback-name, professor:#fora-dos-blocos | `pacote-1-12-285-excluidos-da-lista`, `pacote-1-12-302-nome-nos-feedbacks` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-304-icones-do-perfil-do-aluno` | 1.12.304 | index:#fora-dos-blocos | `pacote-1-12-282-feedback-do-aluno` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-305-aluno-arquivado-sai-da-agenda` | 1.12.305 | professor:ap-student-archive, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-303-tamanho-das-letras-e-feedback-com-cartoes-proprios` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-306-arquivar-sozinho-quem-nao-paga` | 1.12.306 | professor:ap-finance-auto-archive-css, professor:ap-finance-auto-archive, professor:#fora-dos-blocos | `pacote-1-12-305-aluno-arquivado-sai-da-agenda` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-307-carga-da-ficha-atualizada-pelo-treino` | 1.12.307 | professor:ap-workout-series-loads, professor:ap-workout-load-update, professor:#fora-dos-blocos | `pacote-1-12-306-arquivar-sozinho-quem-nao-paga` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-308-feedback-na-cor-do-tema` | 1.12.308 | professor:ap-feedback-theme-css, professor:ap-feedback-theme, professor:#fora-dos-blocos | `pacote-1-12-307-carga-da-ficha-atualizada-pelo-treino` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-309-simbolo-nos-feedbacks` | 1.12.309 | index:ap-feedback-card, index:ap-feedback-symbol-student, index:#fora-dos-blocos, professor:ap-feedback-card, professor:ap-feedback-theme, professor:ap-feedback-symbol-css, professor:ap-feedback-symbol, professor:#fora-dos-blocos | `pacote-1-12-302-nome-nos-feedbacks`, `pacote-1-12-304-icones-do-perfil-do-aluno`, `pacote-1-12-308-feedback-na-cor-do-tema` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-310-sons-e-alertas-no-mais` | 1.12.310 | professor:ap-more-organization, professor:#fora-dos-blocos | `pacote-1-12-303-tamanho-das-letras-e-feedback-com-cartoes-proprios`, `pacote-1-12-309-simbolo-nos-feedbacks` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-311-aviso-de-novo-cadastro-na-tela-bloqueada` | 1.12.311 | index:ap-push-avisos, index:#fora-dos-blocos, professor:ap-push-avisos-teacher, professor:#fora-dos-blocos | `pacote-1-12-309-simbolo-nos-feedbacks`, `pacote-1-12-310-sons-e-alertas-no-mais` | ok (4 evoluídos) | ok (4 evoluídos) |
-| `pacote-1-12-312-aviso-de-novo-cadastro-na-tela` | 1.12.312 | index:ap-aviso-cadastro, index:#fora-dos-blocos, index:ap-push-avisos, professor:ap-aviso-cadastro-teacher, professor:#fora-dos-blocos, professor:ap-push-avisos-teacher | `pacote-1-12-311-aviso-de-novo-cadastro-na-tela-bloqueada` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-313-aviso-no-relogio` | 1.12.313 | index:ap-aviso-relogio-css, index:ap-aviso-relogio, index:#fora-dos-blocos, professor:ap-aviso-relogio-css, professor:ap-aviso-relogio, professor:#fora-dos-blocos | `pacote-1-12-312-aviso-de-novo-cadastro-na-tela` | ok (6 evoluídos) | ok (6 evoluídos) |
-| `pacote-1-12-314-treino-por-texto-e-orientacoes` | 1.12.314 | index:ap-orientacoes-aluno-css, index:ap-orientacoes-aluno, index:#fora-dos-blocos, professor:ap-treino-texto-css, professor:ap-treino-texto, professor:#fora-dos-blocos | `pacote-1-12-313-aviso-no-relogio` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-315-criar-treino-manual-no-aluno-e-ficha` | 1.12.315 | professor:#fora-dos-blocos | `pacote-1-12-314-treino-por-texto-e-orientacoes` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-316-smartwatch-no-treino` | 1.12.316 | index:ap-aviso-relogio-css, index:ap-aviso-relogio, professor:ap-aviso-relogio-css, professor:ap-aviso-relogio | `pacote-1-12-313-aviso-no-relogio` | incorporada | incorporada |
-| `pacote-1-12-317-cronometro-livre-no-treino` | 1.12.317 | professor:ap-cronometro-livre-css, professor:ap-cronometro-livre, professor:#fora-dos-blocos | `pacote-1-12-315-criar-treino-manual-no-aluno-e-ficha` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor` | 1.12.320 | avaliacoes:ap-protocolos-dobras-css, avaliacoes:ap-fotos-medidas, avaliacoes:#fora-dos-blocos | `pacote-1-12-299-mensalidade-corrigida-e-imc-por-idade` | incorporada | incorporada |
-| `pacote-1-12-322-corrige-lista-de-alunos-para-aprovar` | 1.12.322 | professor:#fora-dos-blocos | `pacote-1-12-317-cronometro-livre-no-treino` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix` | 1.12.323 | index:ap-student-model, index:ap-student-access, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-322-corrige-lista-de-alunos-para-aprovar` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-324-treinos-por-dia-da-semana` | 1.12.324 | index:ap-student-model, index:ap-student-ui, index:#fora-dos-blocos, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-314-treino-por-texto-e-orientacoes`, `pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix` | ok (3 evoluídos) | ok (3 evoluídos) |
-| `pacote-1-12-325-treino-em-dupla-dois-intervalos` | 1.12.325 | professor:ap-workout-instructions, professor:ap-workout-corrections, professor:ap-treino-dupla-css, professor:ap-treino-dupla, professor:#fora-dos-blocos | `pacote-1-12-291-correcoes-de-exercicios-incluidas`, `pacote-1-12-324-treinos-por-dia-da-semana` | ok (3 evoluídos) | ok (3 evoluídos) |
-| `pacote-1-12-326-descanso-do-aluno-avisa-fora-do-app` | 1.12.326 | index:ap-student-rest-native, index:#fora-dos-blocos | `pacote-1-12-324-treinos-por-dia-da-semana` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-327-treino-em-dupla-com-os-nomes-dos-alunos` | 1.12.327 | professor:ap-treino-dupla-css, professor:ap-treino-dupla | `pacote-1-12-325-treino-em-dupla-dois-intervalos` | incorporada | incorporada |
-| `pacote-1-12-328-meus-treinos-do-aluno-so-por-dia-da-semana` | 1.12.328 | index:ap-student-ui | `pacote-1-12-324-treinos-por-dia-da-semana` | incorporada | incorporada |
-| `pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno` | 1.12.329 | index:ap-avaliacao-automatica, index:#fora-dos-blocos | `pacote-1-12-326-descanso-do-aluno-avisa-fora-do-app` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp` | 1.12.330 | index:ap-contato-professor, index:#fora-dos-blocos, professor:ap-contato-professor-campo, professor:#fora-dos-blocos | `pacote-1-12-325-treino-em-dupla-dois-intervalos`, `pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo` | 1.12.331 | index:ap-evolucao-sem-fotos, index:#fora-dos-blocos | `pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte` | 1.12.332 | index:ap-bloqueio-atraso, index:#fora-dos-blocos | `pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu` | 1.12.333 | index:ap-evolucao-primeira-carga, index:#fora-dos-blocos | `pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte` | ok (2 evoluídos) | ok (2 evoluídos) |
-| `pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt` | 1.12.334 | index:ap-servidor-firebase, index:#fora-dos-blocos, professor:ap-servidor-firebase, professor:#fora-dos-blocos, cadastro:ap-servidor-firebase, cadastro:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp`, `pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu` | ok (4 evoluídos) | ok (4 evoluídos) |
-| `pacote-1-12-335-evolucao-pela-media-das-series-com-seta-de-subida-e-de-queda` | 1.12.335 | index:ap-evolucao-primeira-carga | `pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu` | incorporada | incorporada |
-| `pacote-1-12-336-publicar-pelo-app-continua-igual-agora-pelo-github` | 1.12.336 | index:ap-distribution-controls | `pacote-1-12-301-publicar-barra-nao-vai-a-100-no-erro` | incorporada | incorporada |
-| `pacote-1-12-337-personalizacao-sem-a-opcao-imagem-de-fundo` | 1.12.337 | index:ap-sem-imagem-fundo, index:#fora-dos-blocos | `pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt` | incorporada | incorporada |
-| `pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt` | 1.12.338 | index:ap-servidor-firebase, index:ap-photo-sync, professor:ap-servidor-firebase, cadastro:ap-servidor-firebase | `base-1.12.273`, `pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt` | incorporada | ok (3 evoluídos) |
-| `pacote-1-12-339-sons-do-treino-fora-do-servidor-do-chatgpt` | 1.12.339 | index:ap-servidor-firebase, professor:ap-servidor-firebase, cadastro:ap-servidor-firebase | `pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt` | posterior | incorporada |
+| Funcionalidade | Versão | Blocos | Depende de | 1.12.338 | 1.12.339 | 1.12.340 |
+|---|---|---|---|---|---|---|
+| `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | 1.12.274 | professor:#fora-dos-blocos | `base-1.12.273` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-276-cadastro-e-instalacao-dos-alunos` | 1.12.276 | professor:ap-registration-link-editor-css, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-278-grupo-da-turma` | 1.12.278 | index:ap-student-identity-css, index:ap-student-identity-controls, professor:ap-more-menu-glyphs, professor:ap-more-organization, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-276-cadastro-e-instalacao-dos-alunos` | ok (3 evoluídos) | ok (3 evoluídos) | ok (3 evoluídos) |
+| `pacote-1-12-281-links-dos-alunos` | 1.12.281 | index:ap-single-navigation, professor:ap-registration-hub-css, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-278-grupo-da-turma` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-282-feedback-do-aluno` | 1.12.282 | index:ap-feedback-sync, index:ap-feedback-card, index:ap-feedback-student, index:#fora-dos-blocos | `base-1.12.273` | ok (4 evoluídos) | ok (4 evoluídos) | ok (4 evoluídos) |
+| `pacote-1-12-283-alunos-para-aprovar` | 1.12.283 | index:ap-student-accounts, professor:ap-registration-hub-css, professor:ap-more-menu-glyphs, professor:ap-more-organization, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-278-grupo-da-turma`, `pacote-1-12-281-links-dos-alunos` | ok (3 evoluídos) | ok (3 evoluídos) | ok (3 evoluídos) |
+| `pacote-1-12-285-excluidos-da-lista` | 1.12.285 | professor:ap-more-menu-glyphs, professor:ap-more-organization, professor:#fora-dos-blocos | `pacote-1-12-283-alunos-para-aprovar` | ok (3 evoluídos) | ok (3 evoluídos) | ok (3 evoluídos) |
+| `pacote-1-12-286-recados-no-modo-claro` | 1.12.286 | professor:ap-teacher-mascot-card-css | `base-1.12.273` | incorporada | incorporada | incorporada |
+| `pacote-1-12-288-janelas-como-pagina` | 1.12.288 | professor:dialog-scroll-lock-pages, professor:#fora-dos-blocos | `pacote-1-12-285-excluidos-da-lista` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-291-correcoes-de-exercicios-incluidas` | 1.12.291 | professor:ap-workout-instructions, professor:ap-workout-corrections, professor:ap-workout-export | `base-1.12.273` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-292-sino-do-feedback-no-topo-do-aluno` | 1.12.292 | index:ap-feedback-css, index:ap-feedback-student, professor:ap-feedback-css | `base-1.12.273`, `pacote-1-12-282-feedback-do-aluno` | ok (3 evoluídos) | ok (3 evoluídos) | ok (3 evoluídos) |
+| `pacote-1-12-294-icone-do-feedback-personalizavel` | 1.12.294 | index:ap-feedback-css, index:ap-feedback-student, professor:ap-feedback-css | `pacote-1-12-292-sino-do-feedback-no-topo-do-aluno` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-295-feedback-pelo-icone-do-topo` | 1.12.295 | index:ap-feedback-student | `pacote-1-12-294-icone-do-feedback-personalizavel` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `complemento-feedback-somente-no-topo` | 1.12.296 | index:ap-feedback-student | `pacote-1-12-295-feedback-pelo-icone-do-topo` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `complemento-feedback-online-compartilhar` | 1.12.297 | index:ap-feedback-sync, index:ap-feedback-student | `complemento-feedback-somente-no-topo`, `pacote-1-12-282-feedback-do-aluno` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-298-feedback-online-e-compartilhamento` | 1.12.298 |  | — | incorporada | incorporada | incorporada |
+| `pacote-1-12-299-mensalidade-corrigida-e-imc-por-idade` | 1.12.299 | professor:ap-finance-wallet-model, professor:ap-finance-results-model, professor:ap-pix-receipt, professor:ap-finance-replacements, professor:#fora-dos-blocos, avaliacoes:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-288-janelas-como-pagina` | ok (4 evoluídos) | ok (4 evoluídos) | ok (4 evoluídos) |
+| `pacote-1-12-300-pagamentos-repetidos-mensalidade-e-imc-por-idade` | 1.12.300 | professor:ap-finance-duplicates-css, professor:ap-pix-receipt, professor:ap-finance-replacements, professor:#fora-dos-blocos | `pacote-1-12-299-mensalidade-corrigida-e-imc-por-idade` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-301-publicar-barra-nao-vai-a-100-no-erro` | 1.12.301 | index:ap-distribution-controls | `base-1.12.273` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-302-nome-nos-feedbacks` | 1.12.302 | index:ap-feedback-card, index:ap-feedback-student, professor:ap-feedback-card, professor:ap-feedback-teacher, professor:ap-feedback-name-css, professor:ap-feedback-name, professor:#fora-dos-blocos | `base-1.12.273`, `complemento-feedback-online-compartilhar`, `pacote-1-12-282-feedback-do-aluno`, `pacote-1-12-300-pagamentos-repetidos-mensalidade-e-imc-por-idade` | ok (4 evoluídos) | ok (4 evoluídos) | ok (4 evoluídos) |
+| `pacote-1-12-303-tamanho-das-letras-e-feedback-com-cartoes-proprios` | 1.12.303 | professor:ap-more-menu-glyphs, professor:ap-more-organization, professor:ap-feedback-name, professor:#fora-dos-blocos | `pacote-1-12-285-excluidos-da-lista`, `pacote-1-12-302-nome-nos-feedbacks` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-304-icones-do-perfil-do-aluno` | 1.12.304 | index:#fora-dos-blocos | `pacote-1-12-282-feedback-do-aluno` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-305-aluno-arquivado-sai-da-agenda` | 1.12.305 | professor:ap-student-archive, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-303-tamanho-das-letras-e-feedback-com-cartoes-proprios` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-306-arquivar-sozinho-quem-nao-paga` | 1.12.306 | professor:ap-finance-auto-archive-css, professor:ap-finance-auto-archive, professor:#fora-dos-blocos | `pacote-1-12-305-aluno-arquivado-sai-da-agenda` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-307-carga-da-ficha-atualizada-pelo-treino` | 1.12.307 | professor:ap-workout-series-loads, professor:ap-workout-load-update, professor:#fora-dos-blocos | `pacote-1-12-306-arquivar-sozinho-quem-nao-paga` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-308-feedback-na-cor-do-tema` | 1.12.308 | professor:ap-feedback-theme-css, professor:ap-feedback-theme, professor:#fora-dos-blocos | `pacote-1-12-307-carga-da-ficha-atualizada-pelo-treino` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-309-simbolo-nos-feedbacks` | 1.12.309 | index:ap-feedback-card, index:ap-feedback-symbol-student, index:#fora-dos-blocos, professor:ap-feedback-card, professor:ap-feedback-theme, professor:ap-feedback-symbol-css, professor:ap-feedback-symbol, professor:#fora-dos-blocos | `pacote-1-12-302-nome-nos-feedbacks`, `pacote-1-12-304-icones-do-perfil-do-aluno`, `pacote-1-12-308-feedback-na-cor-do-tema` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-310-sons-e-alertas-no-mais` | 1.12.310 | professor:ap-more-organization, professor:#fora-dos-blocos | `pacote-1-12-303-tamanho-das-letras-e-feedback-com-cartoes-proprios`, `pacote-1-12-309-simbolo-nos-feedbacks` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-311-aviso-de-novo-cadastro-na-tela-bloqueada` | 1.12.311 | index:ap-push-avisos, index:#fora-dos-blocos, professor:ap-push-avisos-teacher, professor:#fora-dos-blocos | `pacote-1-12-309-simbolo-nos-feedbacks`, `pacote-1-12-310-sons-e-alertas-no-mais` | ok (4 evoluídos) | ok (4 evoluídos) | ok (4 evoluídos) |
+| `pacote-1-12-312-aviso-de-novo-cadastro-na-tela` | 1.12.312 | index:ap-aviso-cadastro, index:#fora-dos-blocos, index:ap-push-avisos, professor:ap-aviso-cadastro-teacher, professor:#fora-dos-blocos, professor:ap-push-avisos-teacher | `pacote-1-12-311-aviso-de-novo-cadastro-na-tela-bloqueada` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-313-aviso-no-relogio` | 1.12.313 | index:ap-aviso-relogio-css, index:ap-aviso-relogio, index:#fora-dos-blocos, professor:ap-aviso-relogio-css, professor:ap-aviso-relogio, professor:#fora-dos-blocos | `pacote-1-12-312-aviso-de-novo-cadastro-na-tela` | ok (6 evoluídos) | ok (6 evoluídos) | ok (6 evoluídos) |
+| `pacote-1-12-314-treino-por-texto-e-orientacoes` | 1.12.314 | index:ap-orientacoes-aluno-css, index:ap-orientacoes-aluno, index:#fora-dos-blocos, professor:ap-treino-texto-css, professor:ap-treino-texto, professor:#fora-dos-blocos | `pacote-1-12-313-aviso-no-relogio` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-315-criar-treino-manual-no-aluno-e-ficha` | 1.12.315 | professor:#fora-dos-blocos | `pacote-1-12-314-treino-por-texto-e-orientacoes` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-316-smartwatch-no-treino` | 1.12.316 | index:ap-aviso-relogio-css, index:ap-aviso-relogio, professor:ap-aviso-relogio-css, professor:ap-aviso-relogio | `pacote-1-12-313-aviso-no-relogio` | incorporada | incorporada | incorporada |
+| `pacote-1-12-317-cronometro-livre-no-treino` | 1.12.317 | professor:ap-cronometro-livre-css, professor:ap-cronometro-livre, professor:#fora-dos-blocos | `pacote-1-12-315-criar-treino-manual-no-aluno-e-ficha` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor` | 1.12.320 | avaliacoes:ap-protocolos-dobras-css, avaliacoes:ap-fotos-medidas, avaliacoes:#fora-dos-blocos | `pacote-1-12-299-mensalidade-corrigida-e-imc-por-idade` | incorporada | incorporada | incorporada |
+| `pacote-1-12-322-corrige-lista-de-alunos-para-aprovar` | 1.12.322 | professor:#fora-dos-blocos | `pacote-1-12-317-cronometro-livre-no-treino` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix` | 1.12.323 | index:ap-student-model, index:ap-student-access, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-322-corrige-lista-de-alunos-para-aprovar` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-324-treinos-por-dia-da-semana` | 1.12.324 | index:ap-student-model, index:ap-student-ui, index:#fora-dos-blocos, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-314-treino-por-texto-e-orientacoes`, `pacote-1-12-323-pagamento-pendente-tela-de-bloqueio-com-pix` | ok (3 evoluídos) | ok (3 evoluídos) | ok (3 evoluídos) |
+| `pacote-1-12-325-treino-em-dupla-dois-intervalos` | 1.12.325 | professor:ap-workout-instructions, professor:ap-workout-corrections, professor:ap-treino-dupla-css, professor:ap-treino-dupla, professor:#fora-dos-blocos | `pacote-1-12-291-correcoes-de-exercicios-incluidas`, `pacote-1-12-324-treinos-por-dia-da-semana` | ok (3 evoluídos) | ok (3 evoluídos) | ok (3 evoluídos) |
+| `pacote-1-12-326-descanso-do-aluno-avisa-fora-do-app` | 1.12.326 | index:ap-student-rest-native, index:#fora-dos-blocos | `pacote-1-12-324-treinos-por-dia-da-semana` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-327-treino-em-dupla-com-os-nomes-dos-alunos` | 1.12.327 | professor:ap-treino-dupla-css, professor:ap-treino-dupla | `pacote-1-12-325-treino-em-dupla-dois-intervalos` | incorporada | incorporada | incorporada |
+| `pacote-1-12-328-meus-treinos-do-aluno-so-por-dia-da-semana` | 1.12.328 | index:ap-student-ui | `pacote-1-12-324-treinos-por-dia-da-semana` | incorporada | incorporada | incorporada |
+| `pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno` | 1.12.329 | index:ap-avaliacao-automatica, index:#fora-dos-blocos | `pacote-1-12-326-descanso-do-aluno-avisa-fora-do-app` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp` | 1.12.330 | index:ap-contato-professor, index:#fora-dos-blocos, professor:ap-contato-professor-campo, professor:#fora-dos-blocos | `pacote-1-12-325-treino-em-dupla-dois-intervalos`, `pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo` | 1.12.331 | index:ap-evolucao-sem-fotos, index:#fora-dos-blocos | `pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte` | 1.12.332 | index:ap-bloqueio-atraso, index:#fora-dos-blocos | `pacote-1-12-331-evolucao-do-aluno-sem-fotos-e-sem-exemplo` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
+| `pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu` | 1.12.333 | index:ap-evolucao-primeira-carga, index:#fora-dos-blocos | `pacote-1-12-332-mensalidade-atrasada-bloqueia-no-dia-seguinte` | ok (2 evoluídos) | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt` | 1.12.334 | index:ap-servidor-firebase, index:#fora-dos-blocos, professor:ap-servidor-firebase, professor:#fora-dos-blocos, cadastro:ap-servidor-firebase, cadastro:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-330-aluno-fala-com-o-professor-pelo-whatsapp`, `pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu` | ok (4 evoluídos) | ok (4 evoluídos) | ok (5 evoluídos) |
+| `pacote-1-12-335-evolucao-pela-media-das-series-com-seta-de-subida-e-de-queda` | 1.12.335 | index:ap-evolucao-primeira-carga | `pacote-1-12-333-evolucao-mostra-a-primeira-carga-e-quanto-o-aluno-subiu` | incorporada | incorporada | incorporada |
+| `pacote-1-12-336-publicar-pelo-app-continua-igual-agora-pelo-github` | 1.12.336 | index:ap-distribution-controls | `pacote-1-12-301-publicar-barra-nao-vai-a-100-no-erro` | incorporada | incorporada | incorporada |
+| `pacote-1-12-337-personalizacao-sem-a-opcao-imagem-de-fundo` | 1.12.337 | index:ap-sem-imagem-fundo, index:#fora-dos-blocos | `pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt` | incorporada | incorporada | incorporada |
+| `pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt` | 1.12.338 | index:ap-servidor-firebase, index:ap-photo-sync, professor:ap-servidor-firebase, cadastro:ap-servidor-firebase | `base-1.12.273`, `pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt` | incorporada | ok (3 evoluídos) | ok (3 evoluídos) |
+| `pacote-1-12-339-sons-do-treino-fora-do-servidor-do-chatgpt` | 1.12.339 | index:ap-servidor-firebase, professor:ap-servidor-firebase, cadastro:ap-servidor-firebase | `pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt` | posterior | incorporada | incorporada |
+| `pacote-1-12-340-lista-de-sons-do-professor` | 1.12.340 | professor:ap-sons-biblioteca, professor:#fora-dos-blocos | `pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt` | posterior | posterior | incorporada |
 
 ## 3. Correções por área da raiz da main
 
-| Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.338 | 1.12.339 |
-|---|---|---|---|---|---|
-| `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída |
-| `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | presente | presente |
-| `correcao-professor-catalogo-exercicios-duplicatas` | 03-Corrigir-Duplicatas-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-corrections | evoluída | evoluída |
-| `correcao-professor-apagar-exercicio-do-catalogo` | Apagar-Exercicio-do-Catalogo-Assinado | professor/exercicios | professor:ap-workout-previous-series | presente | presente |
-| `correcao-professor-apagar-exercicio-do-catalogo` | Apagar-Exercicio-do-Catalogo | professor/exercicios | professor:ap-workout-previous-series | presente | presente |
-| `correcao-raposinha-tres-fases` | Pets-Raposinha | pets/geral | index:ap-student-mascot-model, index:ap-student-mascot-art, index:ap-mascot-homes, cadastro:ap-mascot-home-assets | conflito+aplicável | conflito+aplicável |
-| `correcao-pix-historico-mensal` | Pix-Comprovantes-Sem-Arquivos | pagamentos/recibos | professor:ap-pix-receipt-model, professor:ap-pix-receipt, professor:ap-pix-receipt-css | presente+evoluída | presente+evoluída |
-| `correcao-professor-ficha-selecionada-recolhivel-v2` | Professor-Ficha-Recolhivel-253 | professor/exercicios | professor:ap-workout-export, professor:ap-workout-export-css | evoluída+presente | evoluída+presente |
-| `correcao-professor-avisos-cadastros-pendentes` | Sininho-Cadastro-Professor-para-assinar | professor/painel | professor:ap-teacher-features | presente | presente |
-| `correcao-restaurar-testar-e-enviar-sons-do-treino` | Testar-Enviar-Sons-Treino-para-assinar | sons/audios | index:ap-workout-audio, professor:ap-workout-audio | presente | presente |
-| `correcao-feedback-somente-no-topo` | Feedback-Somente-No-Topo-Para-Assinar | evolucao/feedback | index:ap-feedback-student | evoluída | evoluída |
-| `correcao-feedback-online-compartilhar` | Feedback-Online-Compartilhar-Para-Assinar | evolucao/feedback | index:ap-feedback-sync, index:ap-feedback-student | presente+evoluída | presente+evoluída |
+| Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.338 | 1.12.339 | 1.12.340 |
+|---|---|---|---|---|---|---|
+| `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída | evoluída |
+| `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | presente | presente | presente |
+| `correcao-professor-catalogo-exercicios-duplicatas` | 03-Corrigir-Duplicatas-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-corrections | evoluída | evoluída | evoluída |
+| `correcao-professor-apagar-exercicio-do-catalogo` | Apagar-Exercicio-do-Catalogo-Assinado | professor/exercicios | professor:ap-workout-previous-series | presente | presente | presente |
+| `correcao-professor-apagar-exercicio-do-catalogo` | Apagar-Exercicio-do-Catalogo | professor/exercicios | professor:ap-workout-previous-series | presente | presente | presente |
+| `correcao-raposinha-tres-fases` | Pets-Raposinha | pets/geral | index:ap-student-mascot-model, index:ap-student-mascot-art, index:ap-mascot-homes, cadastro:ap-mascot-home-assets | conflito+aplicável | conflito+aplicável | conflito+aplicável |
+| `correcao-pix-historico-mensal` | Pix-Comprovantes-Sem-Arquivos | pagamentos/recibos | professor:ap-pix-receipt-model, professor:ap-pix-receipt, professor:ap-pix-receipt-css | presente+evoluída | presente+evoluída | presente+evoluída |
+| `correcao-professor-ficha-selecionada-recolhivel-v2` | Professor-Ficha-Recolhivel-253 | professor/exercicios | professor:ap-workout-export, professor:ap-workout-export-css | evoluída+presente | evoluída+presente | evoluída+presente |
+| `correcao-professor-avisos-cadastros-pendentes` | Sininho-Cadastro-Professor-para-assinar | professor/painel | professor:ap-teacher-features | presente | presente | presente |
+| `correcao-restaurar-testar-e-enviar-sons-do-treino` | Testar-Enviar-Sons-Treino-para-assinar | sons/audios | index:ap-workout-audio, professor:ap-workout-audio | presente | presente | presente |
+| `correcao-feedback-somente-no-topo` | Feedback-Somente-No-Topo-Para-Assinar | evolucao/feedback | index:ap-feedback-student | evoluída | evoluída | evoluída |
+| `correcao-feedback-online-compartilhar` | Feedback-Online-Compartilhar-Para-Assinar | evolucao/feedback | index:ap-feedback-sync, index:ap-feedback-student | presente+evoluída | presente+evoluída | presente+evoluída |
 
 ## 4. Pull Requests
 
@@ -188,15 +190,31 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 | relogio | 7 | 0 | 0 | 0 |
 | sons | 12 | 0 | 0 | 0 |
 
+### 1.12.338 → 1.12.340
+
+| Área | Iguais | Alterados | Removidos | Novos |
+|---|---|---|---|---|
+| agenda | 10 | 0 | 0 | 0 |
+| alunos | 14 | 0 | 0 | 0 |
+| avaliacoes | 8 | 0 | 0 | 0 |
+| cadastro | 5 | 0 | 0 | 0 |
+| evolucao | 15 | 0 | 0 | 0 |
+| geral | 203 | index.html:ap-servidor-firebase, professor.html:ap-servidor-firebase, professor.html:#fora-dos-blocos, cadastro.html:ap-servidor-firebase | 0 | professor.html:ap-sons-biblioteca |
+| pagamentos | 14 | 0 | 0 | 0 |
+| pets | 25 | 0 | 0 | 0 |
+| professor | 20 | 0 | 0 | 0 |
+| relogio | 7 | 0 | 0 | 0 |
+| sons | 12 | 0 | 0 | 0 |
+
 ## 6. Componentes compartilhados (aluno x professor)
 
-| Componente | 1.12.338 | 1.12.339 |
-|---|---|---|
-| `ap-workout-audio` | igual | igual |
-| `ap-workout-audio-options-css` | igual | igual |
-| `ap-workout-audio-options-ui` | ausente nos dois | ausente nos dois |
-| `ap-feedback-model` | igual | igual |
-| `ap-feedback-css` | igual | igual |
+| Componente | 1.12.338 | 1.12.339 | 1.12.340 |
+|---|---|---|---|
+| `ap-workout-audio` | igual | igual | igual |
+| `ap-workout-audio-options-css` | igual | igual | igual |
+| `ap-workout-audio-options-ui` | ausente nos dois | ausente nos dois | ausente nos dois |
+| `ap-feedback-model` | igual | igual | igual |
+| `ap-feedback-css` | igual | igual | igual |
 
 ## 7. Raposinha (`AgendaPersonal-Pets-Raposinha.agenda.json`)
 

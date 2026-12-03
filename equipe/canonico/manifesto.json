@@ -84,6 +84,7 @@
   "AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1036,6 +1037,23 @@
     "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sons-firebase-1.12.339.cjs a partir de 1.12.338/444; SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
     "aprovado": "sim: Tiago aprovou no chat (\"pode fazer tá aprovado\", 02/12/2026 21:41), depois de publicar as regras do Firestore (21:39).",
     "assinado": "sim: PR #154 mesclado; execução 47014146386 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47014146386-1 (arquivo assinado SHA-256 007720c180587193e9b58d785c12822335b781902ca0df8fb558289b18878442; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.340",
+   "sequencia": 446,
+   "arquivo": "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
+   "sha256": "0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
+   "origem": "main",
+   "titulo": "Lista de sons do professor",
+   "status": {
+    "proposto": "sim: PR do Claude (03/12/2026), gerado por tools/gerar-biblioteca-sons-1.12.340.cjs a partir de 1.12.339/445; SHA-256 0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
+    "aprovado": "sim: Tiago aprovou no chat (\"Tá aprovado\", 02/12/2026 23:58), depois de ver a captura da lista.",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -7101,6 +7119,33 @@
    ],
    "depende_de": [
     "pacote-1-12-338-foto-de-perfil-do-aluno-fora-do-servidor-do-chatgpt"
+   ]
+  },
+  {
+   "id": "pacote-1-12-340-lista-de-sons-do-professor",
+   "titulo": "Lista de sons do professor",
+   "tipo": "pacote-completo",
+   "versao": "1.12.340",
+   "sequencia": 446,
+   "arquivo": "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-sons-biblioteca",
+     "area": "geral",
+     "antes": null,
+     "depois": "ac52817b867eb84e5635881b4e183308aedc48665bf5a2f9b53addbcfd7e8466"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "85d6e78e1712468a9ffabe187c1a952a51d74702681db8e20bd0d85576d484bf",
+     "depois": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt"
    ]
   }
  ],
