@@ -1052,7 +1052,7 @@
    "titulo": "Lista de sons do professor",
    "status": {
     "proposto": "sim: PR do Claude (03/12/2026), gerado por tools/gerar-biblioteca-sons-1.12.340.cjs a partir de 1.12.339/445; SHA-256 0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
-    "aprovado": "não",
+    "aprovado": "sim: Tiago aprovou no chat (\"Tá aprovado\", 02/12/2026 23:58), depois de ver a captura da lista.",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",
