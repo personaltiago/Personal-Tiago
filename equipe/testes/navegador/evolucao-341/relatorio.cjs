@@ -20,9 +20,17 @@ const pkg=require('../../../../AgendaPersonal-1.12.341-Evolucao-Fisica-Para-Revi
  await tab('composicao');assert.match(await body.innerText(),/38,0 mm/);assert.match(await body.innerText(),/25,00/);
  await tab('peso');assert.match(await body.innerText(),/64,0 kg/);await body.locator('select').selectOption('1');assert.match(await body.innerText(),/70,0 kg/);
  await tab('medidas');assert.match(await body.innerText(),/JP7/);await tab('resumo');assert.ok(await body.locator('.ass-date-card').count());
- await tab('compartilhar');await body.getByRole('button',{name:'Compartilhar',exact:true}).click();assert.equal(await page.evaluate(()=>png.type),'image/png');
+ await page.evaluate(()=>route('history'));await page.locator('.ap341-entry').click();
+ assert.ok(await page.locator('[data-asstab="compartilhar"]').evaluate(b=>b.classList.contains('active')));
+ await body.getByRole('button',{name:'Compartilhar',exact:true}).click();assert.equal(await page.evaluate(()=>png.type),'image/png');
  const canvas=body.locator('canvas');assert.deepEqual(await canvas.evaluate(c=>[c.width,c.height]),[1080,1620]);
  if(process.argv[2])fs.writeFileSync(process.argv[2],Buffer.from(await canvas.evaluate(c=>c.toDataURL().split(',')[1]),'base64'));
+ if(process.argv[3]){
+   await body.locator('.poster').screenshot({path:path.join(process.argv[3],'Compartilhar-rosa.png')});
+   await page.evaluate(()=>{window.__AP_STUDENT_CONTEXT.profile.gender='Masculino';window.renderAssessments();});
+   await body.locator('.poster.masculino button.original').waitFor();
+   await body.locator('.poster').screenshot({path:path.join(process.argv[3],'Compartilhar-azul.png')});
+ }
  for(const width of [320,360,390,430,740]){await page.setViewportSize({width,height:800});assert.ok(await canvas.evaluate(c=>c.getBoundingClientRect().right<=innerWidth));}
  await page.evaluate(()=>{window.__AP_STUDENT_CONTEXT={role:'student',storageId:'outro',profile:{},area:{version:2,enabled:true,plans:[],assessments:[]}};dispatchEvent(new Event('ap-student-ready'));window.renderAssessments();});
  assert.equal(await canvas.count(),0);assert.deepEqual(errors,[]);console.log('Aprovado: duas avaliações, JP3 e JP7, cinco abas, PNG, cancelamento, cinco larguras e troca de aluno.');
