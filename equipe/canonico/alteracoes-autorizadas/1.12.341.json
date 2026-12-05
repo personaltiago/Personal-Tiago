@@ -1,0 +1,44 @@
+{
+ "versao": "1.12.341",
+ "sequencia": 447,
+ "titulo": "Evolução física e compartilhamento",
+ "base": {
+  "referencia": "pacote-1-12-340-lista-de-sons-do-professor",
+  "impressao": "a304797dedd18fa789d743e88f6291495698936937f07a6f48e31239371bbfb2"
+ },
+ "pedido": "Tiago, 05/12/2026: corrigir dobras, protocolo, IMC e integrar compartilhamento.",
+ "aprovado_por": "Pacote em revisão.",
+ "gerador": "tools/evolucao-341/gerar.cjs",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-avaliacao-automatica",
+   "antes": "81899ecd15f68a384d7b594bb7dc58949760ef76548f4f480e9d887c65ec69d0",
+   "depois": "cea58346d94d3a2a345a1ff8b6b8558f78ea00a38e121c9df6ebf73958f6963c",
+   "motivo": "Transmitir detalhes da avaliação."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-relatorio-css",
+   "antes": null,
+   "depois": "f68f7b7ce11be0c426d8cd10788a99739b22434f8c0e106f36810b8bfa50dde5",
+   "motivo": "Tela e relatório da avaliação selecionada."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-relatorio",
+   "antes": null,
+   "depois": "33d06fac8a3e168c8bb362b25641353dc19821d43ee12d3816e56b67a132ca07",
+   "motivo": "Tela e relatório da avaliação selecionada."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "4f590b5e4071623f2b60cf74df8abdf756c12605667028796fd42688772ac382",
+   "depois": "d664d6e43a570c4c70d9511890ccbd8eaa0b55de1b950a8c02afd435acf9a7b4",
+   "motivo": "Tela e relatório da avaliação selecionada."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

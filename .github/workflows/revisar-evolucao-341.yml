@@ -1,0 +1,45 @@
+name: Revisar avaliação física 341
+on:
+  pull_request:
+    paths:
+      - 'tools/evolucao-341/**'
+      - 'tools/evolucao-compartilhar-revisao/**'
+      - 'equipe/testes/navegador/evolucao-341/**'
+      - '.github/workflows/revisar-evolucao-341.yml'
+permissions:
+  contents: read
+jobs:
+  avaliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Gerar candidato e conferir integridade
+        run: |
+          node tools/evolucao-341/gerar.cjs
+          sha256sum -c tools/evolucao-341/SHA256SUMS
+          git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+          node equipe/testes/regressao/verificar-pacote.cjs --modo pr *1.12.341*.agenda.json
+          python3 -I equipe/testes/regressao/mecanismo-real.py --candidato *1.12.341*.agenda.json
+      - name: Testar o pacote e a página do aluno
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          python3 -I equipe/testes/testes-oficiais-android.py *1.12.341*.agenda.json
+          node equipe/testes/navegador/evolucao-341/relatorio.cjs relatorio-ficticio.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolucao-341-para-revisar
+          path: |
+            AgendaPersonal-1.12.341-Evolucao-Fisica-Para-Revisar.agenda.json
+            relatorio-ficticio.png

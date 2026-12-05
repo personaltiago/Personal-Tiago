@@ -37,11 +37,11 @@ const createEvolutionReview = function createEvolutionReview(){
     function asset(img,x,y,w,h){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;if(!(iw>0&&ih>0))throw Error('Ativo inválido');const scale=Math.min(w/iw,h/ih);c.drawImage(img,x+(w-iw*scale)/2,y+(h-ih*scale)/2,iw*scale,ih*scale)}
     function section(title,subtitle,x,y,w,h,list,unit){box(x,y,w,h);txt(title,x+20,y+34,30,700,ink,'left',w-40);txt(subtitle,x+20,y+72,21,400,light,'left',w-40);const rowH=Math.min(62,(h-120)/Math.max(1,list.length));list.forEach((r,i)=>{const yy=y+102+i*rowH;txt(r.label,x+20,yy+rowH/2,24,400,ink,'left',w-174);chip(fmt(r.value,unit),x+w-150,yy+5,130,rowH-10);if(i<list.length-1)line(x+20,yy+rowH,x+w-20,yy+rowH)});}
     txt('Minha Evolução Física',40,70,49,700,ink,'left',m.female?880:1000);
-    txt('Avaliação atual do seu corpo',42,120,28,400,light);
+    txt('Avaliação corporal',42,120,28,400,light);
     txt(dateText(m.date),42,160,23,400,light);
     if(m.female)asset(assets.butterfly,928,38,110,110);
     box(30,205,1020,250);
-    txt('Peso atual',64,280,28);txt(fmt(m.weight,'kg'),64,336,49,700,ink,'left',260);
+    txt('Peso da avaliação',64,280,28);txt(fmt(m.weight,'kg'),64,336,49,700,ink,'left',260);
     line(350,243,350,415);line(700,243,700,415);
     const cx=525,cy=330,r=86;c.lineWidth=32;c.strokeStyle=light;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke();
     if(m.fatPercent!==null){c.strokeStyle=a;c.beginPath();c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*m.fatPercent/100);c.stroke()}
