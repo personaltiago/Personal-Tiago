@@ -458,6 +458,14 @@
    "publicado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
    "instalado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
    "validado": "não"
+  },
+  "1.12.341": {
+   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-devedores-1.12.341.cjs a partir de 1.12.340/446; SHA-256 6b2f97c8c07e212cc6d17163e1067210ac9e1315069b67861c2e3094bb147841",
+   "aprovado": "não: o Tiago autorizou fazer (06/12/2026 17:04); a aprovação do pacote pronto ainda não foi dada",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

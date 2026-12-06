@@ -85,6 +85,7 @@
   "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.341-Devedores-Sem-Arquivar-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1056,6 +1057,23 @@
     "assinado": "sim: PR #157 mesclado; execução 47032213919 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47032213919-1 (arquivo assinado SHA-256 f5cc58d0ca74e632d09ba4119aab9e10dde07c1b791fa4dd9c36326e94fdd0bd; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
     "instalado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.341",
+   "sequencia": 447,
+   "arquivo": "AgendaPersonal-1.12.341-Devedores-Sem-Arquivar-Para-Revisar.agenda.json",
+   "sha256": "6b2f97c8c07e212cc6d17163e1067210ac9e1315069b67861c2e3094bb147841",
+   "origem": "main",
+   "titulo": "Devedores: sem arquivar sozinho e com Excluir aluno",
+   "status": {
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-devedores-1.12.341.cjs a partir de 1.12.340/446; SHA-256 6b2f97c8c07e212cc6d17163e1067210ac9e1315069b67861c2e3094bb147841",
+    "aprovado": "não: o Tiago autorizou fazer (06/12/2026 17:04); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não"
    }
   }
@@ -7161,6 +7179,34 @@
    ],
    "depende_de": [
     "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt"
+   ]
+  },
+  {
+   "id": "pacote-1-12-341-devedores-sem-arquivar-sozinho-e-com-excluir-aluno",
+   "titulo": "Devedores: sem arquivar sozinho e com Excluir aluno",
+   "tipo": "pacote-completo",
+   "versao": "1.12.341",
+   "sequencia": 447,
+   "arquivo": "AgendaPersonal-1.12.341-Devedores-Sem-Arquivar-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-finance-auto-archive",
+     "area": "geral",
+     "antes": "5d470f0dc6ec81146ae5c98438a7ce635ffb04a12d42d00f38e37601e2ad77bf",
+     "depois": "02ddc6a65ee5e77030899a915a885b2ea1fc4f6cda433b937576a504c84c0a92"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8",
+     "depois": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-306-arquivar-sozinho-quem-nao-paga",
+    "pacote-1-12-340-lista-de-sons-do-professor"
    ]
   }
  ],

@@ -1,0 +1,32 @@
+{
+ "versao": "1.12.341",
+ "sequencia": 447,
+ "titulo": "Devedores: sem arquivar sozinho e com Excluir aluno",
+ "base": {
+  "referencia": "pacote-1-12-340-lista-de-sons-do-professor",
+  "impressao": "a304797dedd18fa789d743e88f6291495698936937f07a6f48e31239371bbfb2"
+ },
+ "pedido": "Tiago (06/12/2026 16:57–17:04): arquivado é só arquivado; mensalidade vencida bloqueia o aluno (tela Mensalidade pendente) até o professor marcar pago; em devedores, as opções Pago e Deletar. \"Tá tudo certo… pode fazer o resto\" (17:04).",
+ "aprovado_por": "PENDENTE: o Tiago aprovou fazer o pacote (17:04); a aprovação do pacote pronto, para assinar e publicar, ainda não foi dada.",
+ "gerador": "tools/gerar-devedores-1.12.341.cjs (duas trocas em professor.html sobre a referência 1.12.340)",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-finance-auto-archive",
+   "antes": "5d470f0dc6ec81146ae5c98438a7ce635ffb04a12d42d00f38e37601e2ad77bf",
+   "depois": "02ddc6a65ee5e77030899a915a885b2ea1fc4f6cda433b937576a504c84c0a92",
+   "motivo": "overdue() passa a devolver lista vazia: o app deixa de arquivar sozinho quem completa 5 dias de atraso e a janela de decisão não abre mais. O restante do bloco fica igual; quem já está arquivado por atraso continua arquivado e Desfazer/Reativar funcionam."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8",
+   "depois": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
+   "motivo": "No Financeiro, o cartão de quem está em atraso troca o botão Arquivar por atraso por Excluir aluno (deleteStudent de sempre, com a confirmação de sempre). Marcar pago e Cobrar no WhatsApp não mudam. Sai da tela: o botão Arquivar por atraso (a ação markPaymentOverdue continua para Marcar atraso e Retirar atraso). Nenhum bloco ap-* é removido."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.340 assinado devolve o arquivamento automático e o botão Arquivar por atraso."
+ ]
+}
