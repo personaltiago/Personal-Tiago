@@ -20,75 +20,86 @@ function recolor341(canvas, accent, female) {
   }
   ctx.putImageData(pixels,0,0);
 }
-// Coordinates are in the native 1024 × 1536 artwork. Only static artwork is bundled.
+// Modelo 4:5 do Tiago (06/12/2026 17:50). O fundo (relatorio-*.webp, 1122 x 1402) traz todo o desenho; aqui só se escrevem os valores
+// e o anel de gordura. Coordenadas na arte nativa. "w" é a largura do texto de exemplo na arte: a fonte do aparelho é esticada
+// na horizontal para ter a mesma largura (fonte diferente da arte, mesma mancha de texto).
+const REPORT_SPEC = {
+  feminino: {
+    weight:{ref:'42,7 kg',w:176,capH:33,x:213,base:424,align:'left'}, pct:{ref:'13,6%',w:116,capH:27.5,x:569,base:392,align:'center'},
+    fatMass:{ref:'5,8 kg',w:124,capH:30,x:843,base:368,align:'left'}, leanMass:{ref:'36,8 kg',w:165,capH:31,x:850,base:467,align:'left'},
+    digit:{ref:'7',w:22,capH:21.5,x:286,base:573,align:'center'},
+    fold:{ref:'10,1 mm',w:106,capH:18.5,x:444,ends:[713,759,803,849,893,937,982],dy:-7,max:140},
+    girth:{ref:'29,0 cm',w:96,capH:15.8,x:976.5,ends:[679,711,743,774,805,837,867,898,928,958,989,1020],dy:-4,max:128},
+    soma:{ref:'58,1 mm',w:112,capH:15.8,x:456.5,base:1029,max:140},
+    ring:{cx:565,cy:398.5,r:95},
+    base:[[0,[251,59,214]],[20,[247,43,212]],[40,[240,14,213]],[60,[238,19,214]],[80,[239,46,218]],[100,[237,65,221]],[120,[242,85,226]],[140,[247,119,231]],[160,[249,149,235]],[180,[250,174,238]],[200,[250,191,241]],[220,[251,187,241]],[240,[251,167,236]],[260,[252,158,236]],[300,[252,110,228]],[340,[252,57,214]],[360,[251,59,214]]],
+    arc:[[270,[240,2,214]],[280,[235,2,211]],[300,[217,2,195]],[320,[174,1,158]],[360,[174,1,158]]]},
+  masculino: {
+    weight:{ref:'42,7 kg',w:185,capH:36,x:204,base:404,align:'left'}, pct:{ref:'13,6%',w:118,capH:27,x:568.5,base:369,align:'center'},
+    fatMass:{ref:'5,8 kg',w:126,capH:31,x:859,base:345,align:'left'}, leanMass:{ref:'36,8 kg',w:156,capH:30,x:863,base:448,align:'left'},
+    digit:{ref:'7',w:19,capH:21,x:295.5,base:553,align:'center'},
+    fold:{ref:'10,1 mm',w:106,capH:18.5,x:445,ends:[697,743,787,831,874,917,961],dy:-6,max:140},
+    girth:{ref:'29,0 cm',w:94,capH:16.5,x:977.5,ends:[664,695,725,755,785,815,846,876,906,937,967,999],dy:-4,max:128},
+    soma:{ref:'58,1 mm',w:109,capH:15.4,x:454,base:1014,max:140},
+    ring:{cx:562,cy:376.5,r:96},
+    base:[[0,[0,158,253]],[20,[0,172,253]],[40,[0,186,252]],[60,[0,199,253]],[80,[0,209,253]],[100,[5,215,253]],[120,[55,216,252]],[140,[89,220,252]],[160,[112,225,251]],[180,[130,230,252]],[200,[147,234,252]],[220,[147,235,253]],[240,[114,223,253]],[260,[84,215,253]],[300,[30,180,253]],[320,[0,160,253]],[340,[0,148,253]],[360,[0,158,253]]],
+    arc:[[270,[0,165,253]],[280,[1,154,253]],[300,[0,131,253]],[320,[0,96,254]],[360,[0,96,254]]]},
+};
 function drawReport(canvas, model, background, fmt) {
+  const W=1122, H=1402;
   canvas.width = 1080;
-  canvas.height = 1620;
+  canvas.height = 1350;
   const ctx = canvas.getContext('2d');
-  ctx.scale(1080 / 1024, 1080 / 1024);
-  ctx.drawImage(background, 0, 0, 1024, 1536);
-  const pink = model.female;
-  if(pink){
-    function field(value,x,y,size,width,align='center',ink='#fff'){
-      if(value==='')return;
-      ctx.font='700 '+size+'px Arial,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=ink;
-      ctx.fillText(value,x,y,width);
+  ctx.scale(1080 / W, 1350 / H);
+  ctx.drawImage(background, 0, 0, W, H);
+  const spec = REPORT_SPEC[model.female ? 'feminino' : 'masculino'];
+  const FONT = '"Helvetica Neue", Arial, "Liberation Sans", sans-serif';
+  const val = (v, unit, digits) => Number.isFinite(v) ? fmt(v, unit, digits) : '—';
+  function put(str, o, x, base, color, max) {
+    if (str === '' || str == null) return;
+    const size = o.capH / 0.716;
+    ctx.font = '700 ' + size + 'px ' + FONT;
+    const ref = ctx.measureText(o.ref).width;
+    let sx = Math.min(1.5, Math.max(0.8, o.w / ref));
+    const cap = max || o.max;
+    const width = ctx.measureText(str).width * sx;
+    if (cap && width > cap) sx *= cap / width;
+    ctx.save();
+    ctx.translate(x, base); ctx.scale(sx, 1);
+    ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = color;
+    ctx.lineJoin = 'round'; ctx.lineWidth = size * 0.05; ctx.strokeStyle = color;
+    ctx.strokeText(str, 0, 0); ctx.fillText(str, 0, 0);
+    ctx.restore();
+  }
+  const WHITE = '#ffffff', INK = '#0b0b1f';
+  // anel de gordura: base em degradê cônico (cores medidas na arte) e arco mais escuro por cima
+  const stops = list => list.map(([deg, c]) => [deg / 360, 'rgb(' + c.join(',') + ')']);
+  const ring = spec.ring;
+  if (Number.isFinite(model.fatPercent)) {
+    const cone = (list, from) => {
+      if (ctx.createConicGradient) { const g = ctx.createConicGradient(from || 0, ring.cx, ring.cy); for (const [p, c] of stops(list)) g.addColorStop(p, c); return g; }
+      const g = ctx.createLinearGradient(ring.cx - ring.r, ring.cy, ring.cx + ring.r, ring.cy); const mid = list[Math.floor(list.length / 2)][1];
+      g.addColorStop(0, 'rgb(' + mid.join(',') + ')'); g.addColorStop(1, 'rgb(' + list[0][1].join(',') + ')'); return g;
+    };
+    ctx.lineWidth = 32; ctx.lineCap = 'butt';
+    ctx.strokeStyle = cone(spec.base); ctx.beginPath(); ctx.arc(ring.cx, ring.cy, ring.r, 0, Math.PI * 2); ctx.stroke();
+    if (model.fatPercent > 0) {
+      const end = -Math.PI / 2 + Math.PI * 2 * Math.min(100, model.fatPercent) / 100;
+      ctx.strokeStyle = cone(spec.arc); ctx.beginPath(); ctx.arc(ring.cx, ring.cy, ring.r, -Math.PI / 2, end); ctx.stroke();
     }
-    field(fmt(model.weight,'kg'),258,339,53,199);
-    field(fmt(model.fatMass,'kg'),776,278,43,160,'left');
-    field(fmt(model.leanMass,'kg'),781,389,43,177,'left');
-    if(Number.isFinite(model.fatPercent)){
-      ctx.beginPath();ctx.arc(516,329,98,-Math.PI/2,-Math.PI/2+2*Math.PI*model.fatPercent/100);ctx.lineWidth=35;ctx.strokeStyle='#e800be';ctx.stroke();
-      field(fmt(model.fatPercent)+'%',516,305,43,136);
-    }
-    if(model.protocol)field(String(model.protocol),252,514,38,33);
-    const ids=['tricipital','subescapular','suprailiaca','peitoral','axilarMedia','abdominal','coxa'];
-    const foldY=[665,723,780,836,890,944,998];
-    model.folds.forEach(r=>{const idx=ids.indexOf(r.id);if(idx>=0)field(fmt(r.value,'mm'),391,foldY[idx],25,117,'center','#08091a');});
-    const girthY=[629,669,708,747,784,822,860,898,936,974,1011,1049];
-    model.girths.forEach((r,i)=>field(fmt(r.value,'cm'),909,girthY[i],24,126,'center','#08091a'));
-    field(fmt(model.foldSum,'mm'),403,1070,28,118);
-    recolor341(canvas,model.accent,true);return canvas;
   }
-  function text(value, x, y, size, width, align='left', bold=true, color='#fff') {
-    ctx.textBaseline='middle'; ctx.textAlign=align; ctx.fillStyle=color;
-    ctx.font=(bold?'700 ':'400 ')+size+'px Arial, sans-serif';
-    ctx.fillText(value,x,y,width);
-  }
-  text(fmt(model.weight,'kg'),pink?163:168,340,53,197);
-  text(fmt(model.fatMass,'kg'),pink?773:790,pink?280:284,44,198);
-  text(fmt(model.leanMass,'kg'),pink?773:790,pink?388:390,44,198);
-  const cx=515, cy=pink?329:330, r=pink?100:97;
-  function arc(from,to,color) {
-    ctx.beginPath(); ctx.lineWidth=32; ctx.strokeStyle=color;
-    ctx.arc(cx,cy,r,from,to);ctx.stroke();
-  }
-  const grad=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
-  grad.addColorStop(0,pink?'#ffc4f0':'#b1f4ff');grad.addColorStop(1,pink?'#e825d4':'#00caf7');
-  if(model.fatPercent!==null)arc(0,Math.PI*2,grad);
-  if(model.fatPercent>0)arc(-Math.PI/2,-Math.PI/2+Math.PI*2*model.fatPercent/100,pink?'#e800be':'#0878ff');
-  text(fmt(model.fatPercent).replace(/,0$/,'')+(model.fatPercent===null?'':'%'),cx,cy-22,42,154,'center');
-  text('gordura',cx,cy+15,25,144,'center',false);text('corporal',cx,cy+41,25,144,'center',false);
-  const titleX=pink?182:195;
-  text(model.protocol?'As '+model.protocol+' dobras':'Dobras',titleX,pink?515:503,36,287);
-  text('cutâneas',titleX,pink?548:536,36,287);
-  const top=pink?637:626,end=pink?1024:989;
-  const step=(end-top)/Math.max(1,model.folds.length);
-  for(const [i,row] of model.folds.entries()){
-    const y=top+(i+0.5)*step,x=314,w=155;
-    text(row.label,70,y,29,237,'left',false);
-    const chip=ctx.createLinearGradient(0,y-21,0,y+21);
-    chip.addColorStop(0,pink?'#ffe5fa':'#d9efff');chip.addColorStop(1,pink?'#f29be4':'#86beff');
-    ctx.fillStyle=chip;ctx.beginPath();ctx.roundRect(x,y-21,w,42,13);ctx.fill();
-    text(fmt(row.value,'mm'),x+w/2,y+1,26,w-12,'center',true,'#08091a');
-    if(i+1<model.folds.length){ctx.fillStyle='#7f8392';ctx.fillRect(62,y+step/2,408,1);}
-  }
-  if(!model.folds.length)text('Não informadas',72,top+48,28,370,'left',false);
-  const sx=pink?318:334,sy=pink?1048:1015;
-  const total=ctx.createLinearGradient(sx,sy,sx+145,sy+45);
-  total.addColorStop(0,pink?'#ff4de9':'#02bcff');total.addColorStop(1,pink?'#cb009e':'#0055cb');
-  ctx.fillStyle=total;ctx.beginPath();ctx.roundRect(sx,sy,147,43,11);ctx.fill();
-  text(fmt(model.foldSum,'mm'),pink?389:408,pink?1069:1038,26,135,'center');
-  model.girths.forEach((row,i)=>text(fmt(row.value,'cm'),903,(pink?629:619)+i*(pink?38.35:35.6),24,145,'center',true,'#090a16'));
-  recolor341(canvas,model.accent,false);
+  put(val(model.weight, 'kg'), spec.weight, spec.weight.x, spec.weight.base, WHITE, 200);
+  put(Number.isFinite(model.fatPercent) ? fmt(model.fatPercent) + '%' : '—', spec.pct, spec.pct.x, spec.pct.base, WHITE, 120);
+  put(val(model.fatMass, 'kg'), spec.fatMass, spec.fatMass.x, spec.fatMass.base, WHITE, 165);
+  put(val(model.leanMass, 'kg'), spec.leanMass, spec.leanMass.x, spec.leanMass.base, WHITE, 180);
+  if (model.protocol === 3 || model.protocol === 7) put(String(model.protocol), spec.digit, spec.digit.x, spec.digit.base, WHITE, 34);
+  const ids = ['tricipital','subescapular','suprailiaca','peitoral','axilarMedia','abdominal','coxa'];
+  ids.forEach((id, i) => {
+    const row = (model.folds || []).find(r => r.id === id);
+    put(val(row && row.value, 'mm'), spec.fold, spec.fold.x, spec.fold.ends[i] + spec.fold.dy, INK);
+  });
+  spec.girth.ends.forEach((end, i) => put(val(model.girths[i] && model.girths[i].value, 'cm'), spec.girth, spec.girth.x, end + spec.girth.dy, INK));
+  put(val(model.foldSum, 'mm'), spec.soma, spec.soma.x, spec.soma.base, WHITE);
+  recolor341(canvas, model.accent, model.female);
+  return canvas;
 }

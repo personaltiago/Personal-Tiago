@@ -35,7 +35,7 @@ const pkg=require('../../../../AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para
  for(const key of ['resumo','medidas','peso','composicao']){await tab(key);assert.ok(await share.isVisible(),'botão visível em '+key);assert.match(await share.textContent(),/Compartilhar/);}
  const nav=await page.locator('.ass-nav').boundingBox(),sb=await share.boundingBox();assert.ok(sb.y+sb.height<=nav.y+1,'botão fica acima do menu inferior');
  await page.evaluate(()=>{window.png=null;});await share.click();await page.waitForFunction(()=>!!window.png);
- const r=await blobOf();assert.deepEqual([r.type,r.name,r.w,r.h],['image/png','minha-evolucao-fisica.png',1080,1620]);
+ const r=await blobOf();assert.deepEqual([r.type,r.name,r.w,r.h],['image/png','minha-evolucao-fisica.png',1080,1350]);
  if(process.argv[2])fs.writeFileSync(process.argv[2],Buffer.from(await page.evaluate(()=>new Promise(res=>{const x=new FileReader();x.onload=()=>res(x.result.split(',')[1]);x.readAsDataURL(window.png);})),'base64'));
  assert.ok(await share.isEnabled());
  if(process.argv[3]){await tab('composicao');await page.screenshot({path:path.join(process.argv[3],'05-Botao-embaixo.png')});
@@ -66,6 +66,6 @@ const pkg=require('../../../../AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para
  await page.evaluate(()=>{window.dl=0;const o=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.download)window.dl++;return o.call(this);};});
  await share.click();await page.waitForFunction(()=>!document.querySelector('.ap342-share').disabled);assert.equal(await page.evaluate(()=>window.dl),0);
  await page.evaluate(()=>{window.__AP_STUDENT_CONTEXT={role:'student',storageId:'outro',profile:{},area:{version:2,enabled:true,plans:[],assessments:[]}};dispatchEvent(new Event('ap-student-ready'));window.renderAssessments();});
- assert.ok(await share.isHidden());assert.match(await body.textContent(),/Nenhuma avaliação ainda/);assert.deepEqual(errors,[]);console.log('Aprovado: duas avaliações, JP3 e JP7, quatro abas sem Compartilhar, botão embaixo, PNG 1080x1620, salvar sem compartilhar nativo, cancelamento, cinco larguras sem quebra de texto e troca de aluno.');
+ assert.ok(await share.isHidden());assert.match(await body.textContent(),/Nenhuma avaliação ainda/);assert.deepEqual(errors,[]);console.log('Aprovado: duas avaliações, JP3 e JP7, quatro abas sem Compartilhar, botão embaixo, PNG 1080x1350, salvar sem compartilhar nativo, cancelamento, cinco larguras sem quebra de texto e troca de aluno.');
  }finally{await br.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
