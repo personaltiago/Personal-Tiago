@@ -12,6 +12,11 @@ on:
       - 'tools/*segredos*'
       - 'tools/*csp*'
       - '.github/**'
+      - 'tools/servidor-firebase/**'
+      - 'tools/publicar-github/**'
+      - 'site-aluno/**'
+      - 'equipe/testes/servidor-firebase/**'
+      - 'equipe/testes/site-aluno/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +40,8 @@ jobs:
       - run: node --test equipe/seguranca/testes/*.test.cjs
       - run: node tools/atualizar-csp-cadastro.cjs --conferir
       - run: node tools/verificar-segredos.cjs
+      - run: node --test equipe/testes/servidor-firebase/ponte.test.cjs
+      - run: node --test equipe/testes/site-aluno/distribuicao.test.cjs
       - run: npm ci --ignore-scripts --prefix firebase/security
       - run: npm audit --audit-level=moderate --prefix firebase/security
       - name: Firestore emulado, sem projeto real
