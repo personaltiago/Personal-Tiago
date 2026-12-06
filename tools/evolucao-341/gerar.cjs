@@ -13,7 +13,10 @@ replace('lean:c?c.lean:null,circumference};','lean:c?c.lean:null,circumference,d
 replace('if(r.weight!==null)rec.weight=r.weight;', 'if(r.details)rec.details=r.details;\n    if(r.weight!==null)rec.weight=r.weight;');
 const assets=Object.fromEntries(['relatorio-masculino','relatorio-feminino','botao-masculino','botao-feminino'].map(key=>[key,'data:image/webp;base64,'+fs.readFileSync(path.join(__dirname,key+'.webp')).toString('base64')]));
 const api=require('../evolucao-compartilhar-revisao/evolucao-compartilhar.cjs');
-const ui=read('tela.js').replace('/* REPORT */',()=>read('arte.js')).replace('/* FACTORY */ null',()=>api.toString()).replace('/* ARTE */ {}',()=>JSON.stringify(assets));
+for(const key of ['relatorio-feminino','botao-feminino'])assets[key]='data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'referencias',key+'.png')).toString('base64');
+const refs=Object.fromEntries(['resumo','medidas','medidas-jp3','peso','composicao'].map(key=>[key,'data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'referencias',key+'.png')).toString('base64')]));
+const refUi=read('referencia.js').replace('/* REF_ASSETS */ {}',()=>JSON.stringify(refs));
+const ui=read('tela.js').replace('/* REFERENCE */',()=>refUi).replace('/* REPORT */',()=>read('arte.js')).replace('/* FACTORY */ null',()=>api.toString()).replace('/* ARTE */ {}',()=>JSON.stringify(assets));
 replace('</body></html>','<style id="ap-evolucao-relatorio-css">'+read('tela.css')+'</style><script id="ap-evolucao-relatorio">'+ui+'</script></body></html>');
 pkg.files['index.html']=html;delete pkg.agendaSignature;
 Object.assign(pkg,{version:'1.12.341',sequence:447,notes:'A avaliação do aluno inclui as dobras do protocolo utilizado, os perímetros e os indicadores disponíveis. Escolha uma data e compartilhe o relatório em imagem.',update:{category:'general',title:'Evolução física e compartilhamento',summary:'Avaliação por data, protocolo de dobras e relatório em imagem.'}});

@@ -3,6 +3,7 @@
   if(window.__AP_PUBLIC_REGISTER)return;
   const factory=/* FACTORY */ null, api=factory(), art=/* ARTE */ {};
   /* REPORT */
+  /* REFERENCE */
   const names=['tricipital','subescapular','suprailiaca','peitoral','axilarMedia','abdominal','coxa'];
   const keys=['triceps','subscapular','suprailiac','pectoral','midaxillary','abdominal','thigh'];
   const circum=['neck','shoulder','chest','armLeft','armRight','waist','abdomen','hip','thighLeft','thighRight','calfLeft','calfRight'];
@@ -24,7 +25,14 @@
   function install(){
     const screen=document.getElementById('assessmentsScreen'),body=document.getElementById('assBody'),tabs=screen?.querySelector('.ass-tabs');
     if(!tabs)return;
-    const extra=el('button','Compartilhar');extra.dataset.asstab='compartilhar';tabs.append(extra);
+    const extra=el('button');extra.type='button';extra.dataset.asstab='compartilhar';tabs.append(extra);
+    const iconPaths={composicao:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>',compartilhar:'<path d="M12 15V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>'};
+    for(const [key,label] of [['resumo','Resumo'],['medidas','Medidas'],['peso','Peso'],['composicao','Composição'],['compartilhar','Compartilhar']]){
+      const b=tabs.querySelector('[data-asstab="'+key+'"]'),icon=b.querySelector('[data-ass-icon]')||el('span');
+      icon.setAttribute('aria-hidden','true');
+      if(iconPaths[key])icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[key]+'</svg>';
+      b.replaceChildren(icon,el('span',label,'ap341-tab-label'));
+    }
     const entry=el('button','Compartilhar','ap341-entry');
     entry.type='button';entry.onclick=()=>{openAssessments('medidas');extra.click();};
     document.querySelector('[data-evtab="medidas"]')?.parentElement.after(entry);
@@ -37,7 +45,7 @@
     window.renderAssessments=function(...args){
       const ticket=++epoch,ctx=window.__AP_STUDENT_CONTEXT;
       if(lastOwner!==ctx?.storageId){chosen=null;lastOwner=ctx?.storageId;}
-      if(!['medidas','peso','composicao','compartilhar'].includes(assTab))return original.apply(this,args);
+      if(!['resumo','medidas','peso','composicao','compartilhar'].includes(assTab))return original.apply(this,args);
       const pref=prefs(),g=String(ctx?.profile?.gender||APstudentStorage.getItem('agenda_demo_genero')||'').toLowerCase();
       const variant=chosen||(['feminino','masculino'].includes(g)?g:'masculino');
       const accent=/^#[0-9a-f]{6}$/i.test(pref.color)?pref.color:(variant==='feminino'?'#f52283':'#138cff');
@@ -45,33 +53,28 @@
       screen.querySelectorAll('[data-ass-icon]').forEach(n=>{n.innerHTML=evIcon(n.dataset.assIcon);});
       screen.querySelectorAll('[data-assnav]').forEach(n=>{n.innerHTML=iconSvg(pref.icons||'padrao',n.dataset.assnav);});
       for(const b of tabs.querySelectorAll('[data-asstab]')){const on=b.dataset.asstab===assTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));}
-      const root=el('div',null,'ap341');body.replaceChildren(root);
       const list=assReadData(),idx=Math.min(Math.max(0,assSelected),list.length-1);
+      const fmt=(v,...args)=>Number.isFinite(v)?api.fmt(v,...args):'';
+      screen.toggleAttribute('data-ref-resumo',assTab==='resumo'&&idx>=0);
+      if(assTab==='resumo'){
+        const result=original.apply(this,args);
+        if(idx<0)return result;
+        const rec=list[idx],old=idx>0?list[assCompare==='previous'?idx-1:0]:null;
+        for(const section of body.querySelectorAll('.ass-section')){
+          if(section.querySelector('h2')?.textContent==='Comparativo geral')section.hidden=true;
+        }
+        body.prepend(reference341('resumo',rec,old,idx,list,assessment(rec,variant,accent),idx>0?assessment(old,variant,accent):null,accent,fmt));
+        return result;
+      }
+      if(idx>=0&&assTab!=='compartilhar'){
+        const rec=list[idx];
+        body.replaceChildren(reference341(assTab,rec,null,idx,list,assessment(rec,variant,accent),null,accent,fmt));
+        return;
+      }
+      const root=el('div',null,'ap341');body.replaceChildren(root);
       if(idx<0){root.append(panel('Nenhuma avaliação ainda'));return;}
       const select=el('select');select.setAttribute('aria-label','Selecionar avaliação');list.forEach((r,i)=>select.add(new Option(r.date,String(i),false,i===idx)));select.onchange=()=>assSelectDate(Number(select.value));root.append(select);
-      const rec=list[idx],m=assessment(rec,variant,accent),fmt=api.fmt;
-      if(assTab==='peso'){
-        const box=panel(idx===list.length-1?'Peso atual':'Peso da avaliação');box.className='peso';
-        const icon=el('span',null,'peso-icon');icon.innerHTML=evIcon('weight');box.prepend(icon);
-        box.append(el('p',idx===list.length-1?'Avaliação atual':'Avaliação selecionada'),select,el('strong',fmt(m.weight,'kg'),'weight'));root.append(box);return;
-      }
-      if(assTab==='medidas'){
-        for(const [label,rows,unit] of [['Medidas corporais',m.girths,'cm'],[m.protocol?'Dobras cutâneas · JP'+m.protocol:'Dobras cutâneas',m.folds,'mm']]){
-          const box=panel(label);box.append(el('p',unit==='cm'?'Circunferências em centímetros.':'Espessura em milímetros.'));
-          if(!rows.length)box.append(el('p','Não informadas nesta avaliação.'));
-          root.append(table(box,rows.map(r=>[r.label,fmt(r.value,unit)])));
-        }return;
-      }
-      if(assTab==='composicao'){
-        const box=panel('Gordura corporal estimada');box.className='composition';
-        const percent=fmt(m.fatPercent)+(m.fatPercent===null?'':'%'),ring=el('div',percent,'ring');
-        ring.append(el('small','gordura'));ring.style.setProperty('--part',(m.fatPercent||0)+'%');
-        box.append(el('strong',percent,'percent'),ring);root.append(table(box,[['Massa gorda',fmt(m.fatMass,'kg')],['Massa magra',fmt(m.leanMass,'kg')]]));
-        const heading=el('header');heading.append(el('h2','Leitura rápida da avaliação'),el('p','Principais indicadores do seu estado atual.'));root.append(heading);
-        const grid=el('div',null,'grid');for(const [label,value,icon] of [['Peso corporal',fmt(m.weight,'kg'),'weight'],['IMC',fmt(m.bmi,'',2),'ruler'],['Relação cintura-quadril (RCQ)',fmt(m.whr,'',2),'ruler'],[m.protocol?'Soma das '+m.protocol+' dobras cutâneas':'Soma das dobras cutâneas',fmt(m.foldSum,'mm'),'reps']]){
-          const card=el('section'),symbol=el('span');symbol.innerHTML=evIcon(icon);card.append(symbol,el('span',label),el('strong',value));grid.append(card);
-        }root.append(grid,el('p','Massa magra estimada pelas dobras cutâneas: é tudo o que não é gordura, não só o músculo.'));return;
-      }
+      const rec=list[idx],m=assessment(rec,variant,accent);
       if(!['feminino','masculino'].includes(g)){const v=el('select');v.setAttribute('aria-label','Modelo');for(const name of ['masculino','feminino'])v.add(new Option(name,name,false,name===variant));v.onchange=()=>{chosen=v.value;window.renderAssessments();};root.append(v);}
       const poster=el('div',null,'poster '+variant),canvas=el('canvas'),btn=el('button','Preparando imagem…'),notice=el('p','A imagem contém seus dados de avaliação.');btn.disabled=true;poster.append(canvas,btn);root.append(poster,notice);
       const current=()=>epoch===ticket&&canvas.isConnected&&ctx?.storageId===window.__AP_STUDENT_CONTEXT?.storageId;
@@ -79,7 +82,14 @@
         drawReport(canvas,m,bg,fmt);const file=await api.prepare(canvas);if(!current())return;
         const save=()=>{if(current()&&!screen.hidden)api.download(file,document,URL);};
         let can=false;try{can=!!navigator.share&&navigator.canShare?.({files:[file]});}catch{}
-        btn.textContent=can?'Compartilhar':'Salvar imagem';btn.disabled=false;if(can){btn.style.backgroundImage='url('+buttonArt.src+')';btn.classList.add('original');}
+        btn.textContent=can?'Compartilhar':'Salvar imagem';btn.disabled=false;if(can){
+          let buttonSrc=buttonArt.src;
+          if(m.accent.toLowerCase()!==(m.female?'#f52283':'#138cff')){
+            const c=el('canvas');c.width=buttonArt.naturalWidth;c.height=buttonArt.naturalHeight;
+            c.getContext('2d').drawImage(buttonArt,0,0);recolor341(c,m.accent,m.female);buttonSrc=c.toDataURL();
+          }
+          btn.style.backgroundImage='url('+buttonSrc+')';btn.classList.add('original');
+        }
         btn.onclick=can?async()=>{if(!current()||screen.hidden)return;if(await api.share(file,navigator)==='salvar'&&current()){btn.classList.remove('original');btn.style.backgroundImage='';btn.textContent='Salvar imagem';btn.onclick=save;}}:save;
       })().catch(()=>{if(current()){btn.disabled=false;btn.textContent='Tentar novamente';btn.onclick=()=>window.renderAssessments();}});
     };
