@@ -28,8 +28,8 @@
    "pagina": "index.html",
    "id": "ap-evolucao-relatorio",
    "antes": null,
-   "depois": "207a8b3b614b740c5df6255bfcbd54e443d078958e86cae0f4b4d37d1c9ff350",
-   "motivo": "Novo: telas Resumo/Medidas/Peso/Composição por data e aba Compartilhar (relatório em imagem). Imagens em WebP e retocadas (3 defeitos de arte corrigidos). Sem a aba Compartilhar: botão fixo embaixo gera a imagem e abre o compartilhar do aparelho (pedido do Tiago, 06/12/2026 17:22)."
+   "depois": "8a2cf287d5566afe527c9ae9bdc6c0d58558de9ce17ebcfc047351e35d745585",
+   "motivo": "Novo: telas Resumo/Medidas/Peso/Composição por data e aba Compartilhar (relatório em imagem). Imagens em WebP e retocadas (3 defeitos de arte corrigidos). Sem a aba Compartilhar: botão fixo embaixo gera a imagem e abre o compartilhar do aparelho (pedido do Tiago, 06/12/2026 17:22). Imagem enviada sem o botão desenhado: rodapé do modelo limpo (referencias/limpar_rodape.py)."
   },
   {
    "pagina": "index.html",

@@ -1,6 +1,6 @@
 """Retoque final das imagens de referência já preparadas (1.12.342). Determinístico.
-Corrige: (1) riscado branco e traço sobrando no rótulo "% Gordura" do resumo; (2) traço sobrando depois de "Soma das" na composição;
-(3) buraco entre "As" e "dobras" no título do relatório feminino. Uso: python3 retocar.py <pasta com os PNG> <pasta de saída>
+Corrige: (1) riscado branco e traço sobrando no rótulo "% Gordura" do resumo; (2) traço sobrando depois de "Soma das" na composição.
+Uso: python3 retocar.py <pasta com os PNG> <pasta de saída>
 Saída: WebP (qualidade 92) no lugar de PNG, para o pacote não crescer 9 MB."""
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np, sys
@@ -27,10 +27,4 @@ for k, yy in enumerate(range(934, 950)):
     t = k / 15; c[yy, 683:722] = np.rint(topo * (1 - t) + base * t).astype('uint8')
 save(c, 'composicao')
 for n in ['medidas', 'medidas-jp3', 'peso']: save(load(n), n)
-# 3) relatório feminino: fecha o buraco entre "As" e "dobras" (desloca a palavra 30 px para a esquerda)
-f = load("relatorio-feminino"); y0, y1 = 490, 527
-palavra = f[y0:y1, 272:402].copy()
-for i in range(229, 272): f[y0:y1, i] = f[y0:y1, 176]
-f[y0:y1, 242:372] = palavra
-for i in range(372, 402): f[y0:y1, i] = f[y0:y1, 405]
-save(f, 'relatorio-feminino')
+# (O relatório feminino NÃO é retocado: o espaço entre "As" e "dobras" é onde o app escreve o número do protocolo.)

@@ -4,8 +4,8 @@
 //     pago e a opção deletar… pode fazer o resto". ap-finance-auto-archive: overdue() devolve lista vazia (ninguém é arquivado sozinho);
 //     Financeiro, cartão em atraso: "Arquivar por atraso" sai e entra "Excluir aluno" (deleteStudent de sempre, com a confirmação de sempre).
 //  2) Evolução física (index.html): rascunho #163 do ChatGPT (dobras do protocolo, IMC, telas Resumo/Medidas/Peso/Composição e
-//     relatório compartilhável), CORRIGIDO: imagens em WebP (o pacote cresceria 9 MB em PNG), retoque de três defeitos de arte
-//     ("% Gordura" riscado, traço depois de "Soma das", buraco em "As dobras cutâneas") — ver tools/evolucao-342/referencias/retocar.py.
+//     relatório compartilhável), CORRIGIDO: imagens em WebP (o pacote cresceria 9 MB em PNG), retoque de dois defeitos de arte e limpeza do rodapé do relatório
+//     ("% Gordura" riscado e traço depois de "Soma das"; rodapé sem o botão desenhado) — ver tools/evolucao-342/referencias/retocar.py.
 //  Tiago, 06/12/2026 17:12: "arruma todos os defeitos dele e junta os dois e me entrega essa nova versão 1.12.342".
 // Não muda: bloqueio Mensalidade pendente do aluno (1.12.332), descanso, alarmes, notificações, Firebase, login, mascotes.
 // Reverter = reinstalar o 1.12.340 assinado.

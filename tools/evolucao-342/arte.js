@@ -41,7 +41,7 @@ function drawReport(canvas, model, background, fmt) {
       ctx.beginPath();ctx.arc(516,329,98,-Math.PI/2,-Math.PI/2+2*Math.PI*model.fatPercent/100);ctx.lineWidth=35;ctx.strokeStyle='#e800be';ctx.stroke();
       field(fmt(model.fatPercent)+'%',516,305,43,136);
     }
-    if(model.protocol)field(String(model.protocol),252,509,36,33);
+    if(model.protocol)field(String(model.protocol),252,514,38,33);
     const ids=['tricipital','subescapular','suprailiaca','peitoral','axilarMedia','abdominal','coxa'];
     const foldY=[665,723,780,836,890,944,998];
     model.folds.forEach(r=>{const idx=ids.indexOf(r.id);if(idx>=0)field(fmt(r.value,'mm'),391,foldY[idx],25,117,'center','#08091a');});

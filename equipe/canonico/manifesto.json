@@ -1065,11 +1065,11 @@
    "versao": "1.12.342",
    "sequencia": 448,
    "arquivo": "AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json",
-   "sha256": "77de8653c6afeb47392472b88a3311d399334bc57fac9e1a4b68df6658baf746",
+   "sha256": "a9dde37c1a904d14781b7ca73726019d77268797aff82040ba1241640dc7d627",
    "origem": "main",
    "titulo": "Evolução física com compartilhar, e devedores sem arquivar sozinho",
    "status": {
-    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 77de8653c6afeb47392472b88a3311d399334bc57fac9e1a4b68df6658baf746",
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 a9dde37c1a904d14781b7ca73726019d77268797aff82040ba1241640dc7d627",
     "aprovado": "não: o Tiago pediu para montar (06/12/2026 17:12); a aprovação do pacote pronto ainda não foi dada",
     "assinado": "não",
     "publicado": "não",
@@ -7208,7 +7208,7 @@
      "id": "ap-evolucao-relatorio",
      "area": "geral",
      "antes": null,
-     "depois": "207a8b3b614b740c5df6255bfcbd54e443d078958e86cae0f4b4d37d1c9ff350"
+     "depois": "8a2cf287d5566afe527c9ae9bdc6c0d58558de9ce17ebcfc047351e35d745585"
     },
     {
      "pagina": "index.html",
