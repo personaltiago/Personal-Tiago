@@ -35,7 +35,10 @@
     const shareBtn=el('button',null,'ap342-share');
     shareBtn.type='button';shareBtn.innerHTML='<span class="ap342-share-icon">'+shareIcon+'</span><span class="ap342-share-label">Compartilhar</span>';shareBtn.hidden=true;tabs.append(shareBtn);
     const bar={set hidden(v){shareBtn.hidden=!!v;}};
-    const shareLabel=text=>{shareBtn.querySelector('.ap342-share-label').textContent=text;};
+    const sendBtn=el('button',null,'ap342-send');sendBtn.type='button';sendBtn.innerHTML='<span class="ap342-share-icon">'+shareIcon+'</span><span class="ap342-send-label">Compartilhar</span>';
+    const shareLabel=text=>{sendBtn.querySelector('.ap342-send-label').textContent=text;};
+    let preview=false,previewUrl=null;
+    tabs.addEventListener('click',e=>{if(e.target.closest('[data-asstab]'))preview=false;},true);
     let job=null,busy=false;
     screen.querySelector('.ass-header-label h1').textContent='Acompanhe sua evolução física.';
     screen.querySelector('.ass-header-label p').hidden=true;
@@ -54,16 +57,25 @@
       shareLabel(job.can===false?'Salvar imagem':'Compartilhar');
     }
     const ctxId=()=>window.__AP_STUDENT_CONTEXT?.storageId;
-    shareBtn.onclick=async()=>{
+    shareBtn.onclick=()=>{if(screen.hidden||!job)return;preview=true;window.renderAssessments();el('assScroll').scrollTop=0;};
+    sendBtn.onclick=async()=>{
       if(busy||!job||screen.hidden)return;
-      const mine=job;busy=true;shareBtn.disabled=true;
+      const mine=job;busy=true;sendBtn.disabled=true;
       try{
         const file=await mine.promise;
         if(await api.share(file,navigator)==='salvar')api.download(file,document,URL);
         shareLabel(mine.can===false?'Salvar imagem':'Compartilhar');
       }catch{
         job=null;shareLabel('Tentar novamente');
-      }finally{busy=false;shareBtn.disabled=false;}
+      }finally{busy=false;sendBtn.disabled=false;}
+    };
+    const previewView=()=>{
+      const root=el('div',null,'ap342-preview'),box=el('div',null,'ap342-preview-box'),img=el('img');img.alt='Prévia da imagem de evolução que será compartilhada';
+      box.append(el('span','Gerando a prévia…','ap342-preview-wait'));
+      const mine=job;
+      mine.promise.then(file=>{if(job!==mine||!root.isConnected)return;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);img.src=previewUrl;box.replaceChildren(img);}).catch(()=>{box.replaceChildren(el('span','Não foi possível gerar a prévia.','ap342-preview-wait'));});
+      root.append(el('p','Prévia da imagem que será compartilhada','ap342-preview-title'),box,sendBtn);
+      return root;
     };
 
     // Tela cheia: a arte vai de borda a borda, sem as faixas pretas e sem sobra embaixo.
@@ -88,16 +100,23 @@
     window.renderAssessments=function(...args){
       const ticket=++epoch,ctx=window.__AP_STUDENT_CONTEXT;
       if(lastOwner!==ctx?.storageId){lastOwner=ctx?.storageId;job=null;}
-      if(!['resumo','medidas','peso','composicao'].includes(assTab)){bar.hidden=true;return original.apply(this,args);}
+      if(!['resumo','medidas','peso','composicao'].includes(assTab)){preview=false;bar.hidden=true;return original.apply(this,args);}
       const pref=prefs(),g=String(ctx?.profile?.gender||APstudentStorage.getItem('agenda_demo_genero')||'').toLowerCase();
       const variant=g==='feminino'?'feminino':'masculino';
       const accent=/^#[0-9a-f]{6}$/i.test(pref.color)?pref.color:(variant==='feminino'?'#f52283':'#138cff');
       screen.style.setProperty('--ass-accent',accent);screen.classList.toggle('ass-light',pref.mode==='claro');
       screen.querySelectorAll('[data-ass-icon]').forEach(n=>{n.innerHTML=evIcon(n.dataset.assIcon);});
       screen.querySelectorAll('[data-assnav]').forEach(n=>{n.innerHTML=iconSvg(pref.icons||'padrao',n.dataset.assnav);});
-      for(const b of tabs.querySelectorAll('[data-asstab]')){const on=b.dataset.asstab===assTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));}
+      for(const b of tabs.querySelectorAll('[data-asstab]')){const on=!preview&&b.dataset.asstab===assTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));}
       const list=assReadData(),idx=Math.min(Math.max(0,assSelected),list.length-1);
       const fmt=(v,...args)=>Number.isFinite(v)?api.fmt(v,...args):'';
+      if(idx<0)preview=false;
+      shareBtn.classList.toggle('active',preview);shareBtn.setAttribute('aria-pressed',String(preview));
+      if(preview){
+        const rec=list[idx],m=assessment(rec,variant,accent);
+        prepareShare(rec,m,variant,fmt,ticket);bar.hidden=false;screen.removeAttribute('data-ref-resumo');
+        body.replaceChildren(previewView());return;
+      }
       screen.toggleAttribute('data-ref-resumo',assTab==='resumo'&&idx>=0);
       if(assTab==='resumo'){
         const result=original.apply(this,args);
