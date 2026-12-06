@@ -177,4 +177,13 @@ test('AP-004: fotos do professor para vários alunos mantêm ordem, dedupe e ign
  assert.equal(r.status,200);assert.deepEqual(r.body.photos.map(p=>p.uid),uids);
  const ig=await chamar(TEACHER,'/api/student-photos',{students:[{uid:'lote3',revision:'rev'+String(3).padStart(18,'0')}]});
  assert.deepEqual(ig.body.photos,[]);
+ });
+
+test('AP-005: evolução agrupada por aluno entrega a cada aluno só os seus treinos, sem duplicar',async()=>{
+ const g=await chamar(TEACHER,'/api/teacher-agenda',undefined,'GET');
+ const ex=(sid,id,off)=>({id,studentId:sid,date:'2026-12-0'+(1+off),totalExercises:1,exercises:[{name:'Supino',sets:3,reps:'10',load:20}]});
+ const snap={agenda:{students:[{id:'sA',firebaseUid:'aluna1'},{id:'sB',firebaseUid:'aluna2'}],workoutExecutions:[ex('sA','a1',0),ex('sB','b1',1),ex('sA','a2',2),ex('sA','a1',0),ex('outro','z1',3)]},assessments:{clients:[]}};
+ const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:g.body.revision,mutationId:'mutacao-ap005-0001',snapshot:snap});assert.equal(r.status,201);
+ const a=await chamar('aluna1','/api/student-evolution',{}),b=await chamar('aluna2','/api/student-evolution',{});
+ assert.equal(a.body.workouts.length,2);assert.equal(b.body.workouts.length,1);
 });
