@@ -338,14 +338,16 @@ async function apagarRevisao(db,rev,partes){for(let i=0;i<partes;i++)await db.ap
 // Evolução de cada aluno com conta: o mesmo cálculo que o servidor antigo fazia na hora da consulta.
 async function publicarEvolucao(db,snapshot,revision,updatedAt){
  const model=global.APTeacherEvolutionModel;if(!model?.fromTeacher)return {falhas:["modelo"]};
- const agenda=snapshot.agenda,porUid=new Map(),falhas=[];
+ const agenda=snapshot.agenda,porUid=new Map(),falhas=[],porAluno=new Map();
+ // Agrupa as execuções por aluno uma única vez (antes: uma varredura completa por aluno).
+ for(const raw of Array.isArray(agenda.workoutExecutions)?agenda.workoutExecutions:[]){const k=raw?.studentId;if(typeof k!=='string')continue;if(!porAluno.has(k))porAluno.set(k,[]);porAluno.get(k).push(raw)}
  for(const s of agenda.students){if(typeof s?.firebaseUid!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(s.firebaseUid))continue;if(!porUid.has(s.firebaseUid))porUid.set(s.firebaseUid,[]);porUid.get(s.firebaseUid).push(s)}
  for(const [uid,lista] of porUid){
   let doc;
   if(lista.length!==1)doc={revision,updatedAt,studentId:'',bloqueio:'vinculo',json:'[]'};
   else{const student=lista[0];
    if(student.archived===true||student.workoutInactive===true)doc={revision,updatedAt,studentId:student.id,bloqueio:'inativo',json:'[]'};
-   else{const unique=new Map();for(const raw of Array.isArray(agenda.workoutExecutions)?agenda.workoutExecutions:[]){if(raw?.studentId!==student.id)continue;const w=model.fromTeacher(raw);if(w&&!unique.has(w.teacherRecordId))unique.set(w.teacherRecordId,w)}
+   else{const unique=new Map();for(const raw of porAluno.get(student.id)||[]){const w=model.fromTeacher(raw);if(w&&!unique.has(w.teacherRecordId))unique.set(w.teacherRecordId,w)}
     let all=[...unique.values()].sort((a,b)=>a.finishedAt-b.finishedAt||a.teacherRecordId.localeCompare(b.teacherRecordId)),json=JSON.stringify(all);
     while(json.length>850000&&all.length){all=all.slice(1);json=JSON.stringify(all)}
     doc={revision,updatedAt,studentId:student.id,bloqueio:'',json}}}
