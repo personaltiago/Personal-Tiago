@@ -471,7 +471,7 @@
    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-343.cjs a partir de 1.12.342/448 (anel Evolução geral e frase do troféu na Resumo); SHA-256 9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
    "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 19:03 ('Beleza pode publicar me devolve aqui')",
    "assinado": "sim: PR #176 mesclado na main (ff2cbb2); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47713891664-1 (arquivo ...-Assinado.agenda.json)",
-   "publicado": "não",
+   "publicado": "sim: fluxo Publicar site do aluno (execução 47714644185, 06/12/2026 ~19:15, versão 1.12.343) terminou com sucesso no Firebase Hosting; a versão Android 'latest' do GitHub não mudou",
    "instalado": "não",
    "validado": "não"
   }
