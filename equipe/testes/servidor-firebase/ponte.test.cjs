@@ -6,10 +6,12 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 const TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1',ORIGEM='https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
 const BASE='https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
 const banco=new Map();let relogio=0;const chamadasServidorAntigo=[];
+let falharEvolucao=false;
 const docJson=(p,d)=>({name:'projects/x/databases/(default)/documents/'+p,fields:d.fields,updateTime:d.updateTime});
 async function falso(url,init={}){
  if(!url.startsWith(BASE)){chamadasServidorAntigo.push(url);return new Response('{"antigo":true}',{status:200})}
  const u=new URL(url),p=decodeURIComponent(u.pathname.split('/documents/')[1]),m=(init.method||'GET').toUpperCase();
+ if(falharEvolucao&&m!=='GET'&&p.includes('/evolucao/atual'))return new Response('{"error":{"status":"UNAVAILABLE"}}',{status:503});
  const segs=p.split('/');const ehColecao=segs.length%2===1;
  if(m==='GET'&&!ehColecao){const d=banco.get(p);return d?new Response(JSON.stringify(docJson(p,d)),{status:200}):new Response('{}',{status:404})}
  if(m==='GET'&&ehColecao){const filhos=[...banco.keys()].filter(k=>k.startsWith(p+'/')&&k.split('/').length===segs.length+1).sort();const ini=Number(u.searchParams.get('pageToken')||0),n=Number(u.searchParams.get('pageSize')||50);
@@ -153,4 +155,17 @@ test('sons: voltar ao padrão; só o professor altera; aluno pendente não lê; 
  assert.equal((await chamar('pendente','/api/workout-audio',undefined,'GET')).status,403);
  assert.equal((await enviarSom(TEACHER,'pause',somFalso(8*1024*1024+1),'v'.repeat(20))).status,413);
  assert.equal((await enviarSom(TEACHER,'nao-existe',somFalso(10),'w'.repeat(20))).status,422);
+});
+
+test('AP-002: falha ao propagar evolução não vira sucesso silencioso; agenda continua gravada e a pendência é informada',async()=>{
+ const g=await chamar(TEACHER,'/api/teacher-agenda',undefined,'GET');
+ const snap={agenda:{students:[{id:'st1',firebaseUid:'aluna1'}],workoutExecutions:[]},assessments:{clients:[]}};
+ falharEvolucao=true;
+ try{
+  const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:g.body.revision,mutationId:'mutacao-ap002-0001',snapshot:snap});
+  assert.equal(r.status,201);assert.equal(r.body.saved,true);assert.equal(r.body.evolucaoPendente,1);
+ }finally{falharEvolucao=false}
+ const g2=await chamar(TEACHER,'/api/teacher-agenda',undefined,'GET');
+ const ok=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:g2.body.revision,mutationId:'mutacao-ap002-0002',snapshot:snap});
+ assert.equal(ok.status,201);assert.equal(ok.body.evolucaoPendente,undefined);
 });
