@@ -86,6 +86,7 @@
   "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1072,6 +1073,23 @@
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
     "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 18:40 (Finalmente está perfeito, bora lá) e autorizou merge e assinatura, sem publicar",
     "assinado": "sim: PR #174 mesclado na main (7b9ede9); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47711706372-1 (arquivo ...-Assinado.agenda.json), que não é o latest",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.343",
+   "sequencia": 449,
+   "arquivo": "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
+   "sha256": "9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
+   "origem": "main",
+   "titulo": "Resumo da evolução com anel e frase do troféu",
+   "status": {
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-343.cjs a partir de 1.12.342/448 (anel Evolução geral e frase do troféu na Resumo); SHA-256 9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
+    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -7275,6 +7293,26 @@
     "pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno",
     "pacote-1-12-337-personalizacao-sem-a-opcao-imagem-de-fundo",
     "pacote-1-12-340-lista-de-sons-do-professor"
+   ]
+  },
+  {
+   "id": "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
+   "titulo": "Resumo da evolução com anel e frase do troféu",
+   "tipo": "pacote-completo",
+   "versao": "1.12.343",
+   "sequencia": 449,
+   "arquivo": "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-relatorio",
+     "area": "geral",
+     "antes": "6af62b4cca654f064d44b2ac0c5458ca63895ce0b99b17849c0469dd20637bfb",
+     "depois": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho"
    ]
   }
  ],

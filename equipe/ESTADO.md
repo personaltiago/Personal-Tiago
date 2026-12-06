@@ -1,5 +1,10 @@
 # Agenda Personal — ESTADO
 
+**06/12/2026 (Claude): proposto 1.12.343 (seq 449), anel "Evolução geral" e frase do troféu na Resumo (SHA-256 9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d).** Pedido do Tiago 06/12 18:49 ("inventa alguma coisa, alguma frase"; "Tá, pode ser"). Parte da referência 1.12.342/448 (assinada). Mudança só no bloco `ap-evolucao-relatorio` do index.html (`tools/gerar-343.cjs`, autorização `alteracoes-autorizadas/1.12.343.json`).
+- **Regra do anel (minha, não do Tiago):** evolução geral = variação % da massa magra − variação % da massa gorda em kg, comparando com a base escolhida (Inicial ou Anterior); o anel enche até 25%; nota negativa deixa o anel vazio; primeira avaliação mostra "—". Frase do troféu por faixa da nota (≥10, ≥3, entre −3 e 3, ≤−3 e sem comparação). Também corrige a linha "% Gordura" que ficava sobreposta aos números.
+- **Testes:** verificador, mecanismo real, oficiais Android, funcionalidades, conferir-raiz e Chrome (`equipe/testes/navegador/evolucao-343/resumo.cjs`, mais o teste da Evolução e o de devedores contra o 343). Em aparelho: não testado.
+- **Estado:** proposto. Aprovado/assinado/publicado/instalado/validado: não. **Reverter:** reinstalar o 1.12.342 assinado.
+
 **06/12/2026 18:40 (Claude): 1.12.342 aprovado pelo Tiago, mesclado (#174, 7b9ede9) e ASSINADO** pelo fluxo oficial (pré-lançamento `conteudo-47711706372-1`, não é o latest; nada publicado para os alunos). Falta: publicar (só com pedido do Tiago), instalar e validar no aparelho. Pendente: fórmula do anel Evolução geral e da frase do troféu na Resumo.
 
 **06/12/2026 (Claude): proposto 1.12.342 (seq 448), Evolução física + devedores sem arquivar sozinho (SHA-256 8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7).** Pedido do Tiago 06/12 17:12: "arruma todos os defeitos dele e junta os dois e me entrega essa nova versão 1.12.342". Substitui o 1.12.341 de devedores (PR #173) e o rascunho #163 (Evolução física, ChatGPT).
