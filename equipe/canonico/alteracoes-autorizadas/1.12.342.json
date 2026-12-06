@@ -21,14 +21,14 @@
    "pagina": "index.html",
    "id": "ap-evolucao-relatorio-css",
    "antes": null,
-   "depois": "e7bc954d2fb27ce784d96bb3bed0ceb78ad686638c0173b723e54747b20a3873",
+   "depois": "b279d0b74e6183f82d5dbdc0a65b7fc9655808beefba5b3cde63d78c75501521",
    "motivo": "Novo: estilo das telas Resumo, Medidas, Peso, Composição e do relatório compartilhável da avaliação."
   },
   {
    "pagina": "index.html",
    "id": "ap-evolucao-relatorio",
    "antes": null,
-   "depois": "1b278892b488b5ae71a4b3da67c223d6fc3b5e8f8ef461a488b27c395dfeaf69",
+   "depois": "12997dd90853286bdb89a2aa3f029d864589f3bb176f241ba7210aa96961c6d6",
    "motivo": "Novo: telas Resumo/Medidas/Peso/Composição por data e aba Compartilhar (relatório em imagem). Imagens em WebP e retocadas (3 defeitos de arte corrigidos). Compartilhar é um botão na mesma linha das 4 abas (cinco botões, pedido do Tiago, 06/12/2026 18:06; antes, 17:22, era um botão fixo embaixo): gera a imagem e abre o compartilhar do aparelho. Imagem enviada no modelo 4:5 do Tiago (06/12/2026 17:50), sem o botão desenhado: fundo limpo (referencias/modelo45.py) e valores desenhados por canvas."
   },
   {

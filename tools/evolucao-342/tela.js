@@ -65,6 +65,25 @@
         job=null;shareLabel('Tentar novamente');
       }finally{busy=false;shareBtn.disabled=false;}
     };
+
+    // Tela cheia: a arte vai de borda a borda, sem as faixas pretas e sem sobra embaixo.
+    const BARS={resumo:[62,52]};
+    const frame=(root,tab)=>{
+      const [w,h]=root.style.aspectRatio.split('/').map(Number),[l,r]=BARS[tab]||[0,0],cw=w-l-r;
+      const wrap=el('div',null,'ap342-frame'),crop=el('div',null,'ap342-crop'),fill=el('div',null,'ap342-fill');
+      crop.style.aspectRatio=cw+'/'+h;root.style.width=(w/cw*100)+'%';root.style.marginLeft=(-l/cw*100)+'%';root.style.maxWidth='none';
+      crop.append(root);wrap.append(crop,fill);
+      const img=root.querySelector('img');
+      const paint=()=>{try{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);
+        const y=c.height-2,px=i=>{const d=x.getImageData(Math.round((c.width-1)*i),y,1,1).data;return 'rgb('+d[0]+','+d[1]+','+d[2]+')';};
+        wrap.style.background='linear-gradient(90deg,'+px(l/w+.02)+','+px(.5)+','+px(1-r/w-.02)+')';}catch(e){}};
+      if(img.complete&&img.naturalWidth)paint();else img.addEventListener('load',paint,{once:true});
+      const size=()=>{if(!wrap.isConnected)return;const sc=screen.getBoundingClientRect(),sr=document.getElementById('assScroll');
+        wrap.style.marginLeft='0px';const left=wrap.getBoundingClientRect().left;wrap.style.marginLeft=(sc.left-left)+'px';wrap.style.width=sc.width+'px';
+        const room=sr.clientHeight-(crop.getBoundingClientRect().bottom-sr.getBoundingClientRect().top+sr.scrollTop);fill.style.height=Math.max(0,Math.ceil(room))+'px';};
+      requestAnimationFrame(()=>{size();requestAnimationFrame(size);});addEventListener('resize',size);
+      return wrap;
+    };
     let epoch=0,lastOwner;
     window.renderAssessments=function(...args){
       const ticket=++epoch,ctx=window.__AP_STUDENT_CONTEXT;
@@ -87,14 +106,14 @@
         for(const section of body.querySelectorAll('.ass-section')){
           if(section.querySelector('h2')?.textContent==='Comparativo geral')section.hidden=true;
         }
-        body.replaceChildren(reference341('resumo',rec,old,idx,list,assessment(rec,variant,accent),idx>0?assessment(old,variant,accent):null,accent,fmt));
+        body.replaceChildren(frame(reference341('resumo',rec,old,idx,list,assessment(rec,variant,accent),idx>0?assessment(old,variant,accent):null,accent,fmt),'resumo'));
         return result;
       }
       bar.hidden=idx<0;
       if(idx>=0){
         const rec=list[idx],m=assessment(rec,variant,accent);
         prepareShare(rec,m,variant,fmt,ticket);
-        body.replaceChildren(reference341(assTab,rec,null,idx,list,m,null,accent,fmt));
+        body.replaceChildren(frame(reference341(assTab,rec,null,idx,list,m,null,accent,fmt),assTab));
         return;
       }
       const root=el('div',null,'ap341');body.replaceChildren(root);root.append(panel('Nenhuma avaliação ainda'));

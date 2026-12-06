@@ -26,3 +26,8 @@
 #assessmentsScreen .ass-tabs{gap:5px;border:0;background:none;overflow:visible}
 #assessmentsScreen .ass-tabs button:not(.ap342-share){border:1.5px solid color-mix(in srgb,var(--ass-accent) 70%,#061923);border-radius:12px;background:#0b1f3a}
 #assessmentsScreen .ass-tabs button.active:not(.ap342-share){background:color-mix(in srgb,var(--ass-accent) 22%,#0b1f3a);border-color:var(--ass-accent);box-shadow:0 0 10px color-mix(in srgb,var(--ass-accent) 55%,transparent),inset 0 0 0 1px var(--ass-accent);font-weight:700}
+
+#assessmentsScreen .ap342-frame{display:block;overflow:hidden;margin:0}
+#assessmentsScreen .ap342-crop{position:relative;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+#assessmentsScreen .ap342-crop>.ap341-reference{position:relative}
+#assessmentsScreen .ap342-fill{width:100%}
