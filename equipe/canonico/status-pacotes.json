@@ -458,6 +458,14 @@
    "publicado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
    "instalado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
    "validado": "não"
+  },
+  "1.12.342": {
+   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
+   "aprovado": "não: o Tiago pediu para montar (06/12/2026 17:12); a aprovação do pacote pronto ainda não foi dada",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

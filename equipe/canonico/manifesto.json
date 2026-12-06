@@ -85,6 +85,7 @@
   "AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1056,6 +1057,23 @@
     "assinado": "sim: PR #157 mesclado; execução 47032213919 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47032213919-1 (arquivo assinado SHA-256 f5cc58d0ca74e632d09ba4119aab9e10dde07c1b791fa4dd9c36326e94fdd0bd; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
     "publicado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
     "instalado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.342",
+   "sequencia": 448,
+   "arquivo": "AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json",
+   "sha256": "8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
+   "origem": "main",
+   "titulo": "Evolução física com compartilhar, e devedores sem arquivar sozinho",
+   "status": {
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
+    "aprovado": "não: o Tiago pediu para montar (06/12/2026 17:12); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não"
    }
   }
@@ -7161,6 +7179,64 @@
    ],
    "depende_de": [
     "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt"
+   ]
+  },
+  {
+   "id": "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho",
+   "titulo": "Evolução física com compartilhar, e devedores sem arquivar sozinho",
+   "tipo": "pacote-completo",
+   "versao": "1.12.342",
+   "sequencia": 448,
+   "arquivo": "AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-avaliacao-automatica",
+     "area": "geral",
+     "antes": "81899ecd15f68a384d7b594bb7dc58949760ef76548f4f480e9d887c65ec69d0",
+     "depois": "cea58346d94d3a2a345a1ff8b6b8558f78ea00a38e121c9df6ebf73958f6963c"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-relatorio-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "b774e6abd212d52123d7ac66644ba0a31952f7e9b59ce62f0818d6386e23a20d"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-relatorio",
+     "area": "geral",
+     "antes": null,
+     "depois": "6af62b4cca654f064d44b2ac0c5458ca63895ce0b99b17849c0469dd20637bfb"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "4f590b5e4071623f2b60cf74df8abdf756c12605667028796fd42688772ac382",
+     "depois": "d664d6e43a570c4c70d9511890ccbd8eaa0b55de1b950a8c02afd435acf9a7b4"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-finance-auto-archive",
+     "area": "geral",
+     "antes": "5d470f0dc6ec81146ae5c98438a7ce635ffb04a12d42d00f38e37601e2ad77bf",
+     "depois": "f1196689d11b586b6ea7060e8437cc5d51025b39dd76e77205af8b9330b60985"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8",
+     "depois": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-306-arquivar-sozinho-quem-nao-paga",
+    "pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno",
+    "pacote-1-12-337-personalizacao-sem-a-opcao-imagem-de-fundo",
+    "pacote-1-12-340-lista-de-sons-do-professor"
    ]
   }
  ],
