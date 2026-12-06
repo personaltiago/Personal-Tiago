@@ -34,4 +34,3 @@ for i in range(229, 272): f[y0:y1, i] = f[y0:y1, 176]
 f[y0:y1, 242:372] = palavra
 for i in range(372, 402): f[y0:y1, i] = f[y0:y1, 405]
 save(f, 'relatorio-feminino')
-save(load('botao-feminino'), 'botao-feminino')

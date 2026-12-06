@@ -460,7 +460,7 @@
    "validado": "não"
   },
   "1.12.342": {
-   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 a4f3b11e590581610ce468be9ea42177546c7aee8e9a587e57fe394ae43def0c",
+   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 77de8653c6afeb47392472b88a3311d399334bc57fac9e1a4b68df6658baf746",
    "aprovado": "não: o Tiago pediu para montar (06/12/2026 17:12); a aprovação do pacote pronto ainda não foi dada",
    "assinado": "não",
    "publicado": "não",

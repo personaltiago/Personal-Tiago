@@ -21,15 +21,15 @@
    "pagina": "index.html",
    "id": "ap-evolucao-relatorio-css",
    "antes": null,
-   "depois": "0453b7896ed22e7ccb0a3ebbd237aab48391976fc62f10c3379b4e4cd204bbd9",
+   "depois": "24cf54535056a5891a37daa9bd8ee2e3218ded4344a74b4301cdc4a72cb675c5",
    "motivo": "Novo: estilo das telas Resumo, Medidas, Peso, Composição e do relatório compartilhável da avaliação."
   },
   {
    "pagina": "index.html",
    "id": "ap-evolucao-relatorio",
    "antes": null,
-   "depois": "ce432141bdd7ff88e0d52f494bb33b64fab263141ff1ede6601a6638b5a47117",
-   "motivo": "Novo: telas Resumo/Medidas/Peso/Composição por data e aba Compartilhar (relatório em imagem). Imagens em WebP e retocadas (3 defeitos de arte corrigidos)."
+   "depois": "207a8b3b614b740c5df6255bfcbd54e443d078958e86cae0f4b4d37d1c9ff350",
+   "motivo": "Novo: telas Resumo/Medidas/Peso/Composição por data e aba Compartilhar (relatório em imagem). Imagens em WebP e retocadas (3 defeitos de arte corrigidos). Sem a aba Compartilhar: botão fixo embaixo gera a imagem e abre o compartilhar do aparelho (pedido do Tiago, 06/12/2026 17:22)."
   },
   {
    "pagina": "index.html",

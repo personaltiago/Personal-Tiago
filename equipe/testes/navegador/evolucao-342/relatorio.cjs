@@ -13,7 +13,7 @@ const pkg=require('../../../../AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para
  const assessments=APassessmentSync.summarize({assessments:[{date:'2026-08-01',data:{...data,protocol:'jp3'}},{date:'2026-09-01',data:{...data,protocol:'jp7',weight:70}}]});
  window.__AP_STUDENT_CONTEXT={role:'student',storageId:'teste',profile:{gender:'Feminino'},area:{version:2,enabled:true,plans:[],assessments}};
  dispatchEvent(new Event('ap-student-ready'));APstudentUI.repaint();route('history');renderHistory();evChangeTab('medidas');
- Object.defineProperty(navigator,'canShare',{value:()=>true});Object.defineProperty(navigator,'share',{value:async({files})=>{window.png=files[0];throw new DOMException('Cancelado','AbortError');}});
+ Object.defineProperty(navigator,'canShare',{value:()=>true,configurable:true});Object.defineProperty(navigator,'share',{configurable:true,value:async({files})=>{window.png=files[0];throw new DOMException('Cancelado','AbortError');}});
  });
  const tab=v=>page.locator('[data-asstab="'+v+'"]').click(),body=page.locator('#assBody');
  await body.locator('select').first().selectOption('0');assert.match(await body.textContent(),/Tricipital/);assert.doesNotMatch(await body.textContent(),/Subescapular/);
@@ -24,33 +24,48 @@ const pkg=require('../../../../AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para
    for(const [key,name] of [['resumo','01-Resumo'],['medidas','02-Medidas'],['peso','03-Peso'],['composicao','04-Composicao']]){
      await tab(key);
      await page.locator('.ap341-reference img').evaluate(el=>el.decode());
-     await page.screenshot({path:path.join(process.argv[3],name+'.png')});
+     await page.waitForTimeout(900);await page.screenshot({path:path.join(process.argv[3],name+'.png')});
    }
  }
- await page.evaluate(()=>route('history'));await page.locator('.ap341-entry').click();
- assert.ok(await page.locator('[data-asstab="compartilhar"]').evaluate(b=>b.classList.contains('active')));
- await body.getByRole('button',{name:'Compartilhar',exact:true}).click();assert.equal(await page.evaluate(()=>png.type),'image/png');
- const canvas=body.locator('canvas');assert.deepEqual(await canvas.evaluate(c=>[c.width,c.height]),[1080,1620]);
- if(process.argv[2])fs.writeFileSync(process.argv[2],Buffer.from(await canvas.evaluate(c=>c.toDataURL().split(',')[1]),'base64'));
- if(process.argv[3]){
-   await page.screenshot({path:path.join(process.argv[3],'05-Compartilhar.png')});
-   await page.evaluate(()=>{window.__AP_STUDENT_CONTEXT.profile.gender='Masculino';window.renderAssessments();});
-   await body.locator('.poster.masculino button.original').waitFor();
-   await body.locator('.poster').screenshot({path:path.join(process.argv[3],'Compartilhar-azul.png')});
- }
- for(const width of [320,360,390,430,740]){await page.setViewportSize({width,height:800});assert.ok(await canvas.evaluate(c=>c.getBoundingClientRect().right<=innerWidth));}
+ // 342: sem a aba Compartilhar; botão fixo embaixo que gera a imagem e abre o compartilhar do aparelho.
+ assert.equal(await page.locator('[data-asstab="compartilhar"]').count(),0);assert.equal(await page.locator('.ap341-entry').count(),0);
+ assert.equal(await page.locator('.ass-tabs button:visible').count(),4);
+ const share=page.locator('.ap342-share');
+ const blobOf=()=>page.evaluate(async()=>{const f=window.png;const u=URL.createObjectURL(f);const im=new Image();im.src=u;await im.decode();return {type:f.type,name:f.name,w:im.naturalWidth,h:im.naturalHeight,size:f.size,data:await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.slice(-400));x.readAsDataURL(f);})};});
+ for(const key of ['resumo','medidas','peso','composicao']){await tab(key);assert.ok(await share.isVisible(),'botão visível em '+key);assert.match(await share.textContent(),/Compartilhar/);}
+ const nav=await page.locator('.ass-nav').boundingBox(),sb=await share.boundingBox();assert.ok(sb.y+sb.height<=nav.y+1,'botão fica acima do menu inferior');
+ await page.evaluate(()=>{window.png=null;});await share.click();await page.waitForFunction(()=>!!window.png);
+ const r=await blobOf();assert.deepEqual([r.type,r.name,r.w,r.h],['image/png','minha-evolucao-fisica.png',1080,1620]);
+ if(process.argv[2])fs.writeFileSync(process.argv[2],Buffer.from(await page.evaluate(()=>new Promise(res=>{const x=new FileReader();x.onload=()=>res(x.result.split(',')[1]);x.readAsDataURL(window.png);})),'base64'));
+ assert.ok(await share.isEnabled());
+ if(process.argv[3]){await tab('composicao');await page.screenshot({path:path.join(process.argv[3],'05-Botao-embaixo.png')});
+   await page.evaluate(()=>{window.__AP_STUDENT_CONTEXT.profile.gender='Masculino';window.renderAssessments();window.png=null;});await share.click();await page.waitForFunction(()=>!!window.png);
+   fs.writeFileSync(path.join(process.argv[3],'relatorio-azul.png'),Buffer.from(await page.evaluate(()=>new Promise(res=>{const x=new FileReader();x.onload=()=>res(x.result.split(',')[1]);x.readAsDataURL(window.png);})),'base64'));
+   await page.evaluate(()=>{window.__AP_STUDENT_CONTEXT.profile.gender='Feminino';window.renderAssessments();});}
+ // sem compartilhar nativo: baixa o arquivo
+ await page.evaluate(()=>{Object.defineProperty(navigator,'canShare',{value:undefined,configurable:true});});await tab('peso');
+ await page.waitForFunction(()=>/Salvar imagem/.test(document.querySelector('.ap342-share').textContent));
+ const [dl]=await Promise.all([page.waitForEvent('download'),share.click()]);assert.equal(dl.suggestedFilename(),'minha-evolucao-fisica.png');
+ await page.evaluate(()=>{Object.defineProperty(navigator,'canShare',{value:()=>true,configurable:true});});await tab('resumo');
+ // tabs sem texto quebrado em várias larguras
+ for(const width of [320,360,390,430,740]){await page.setViewportSize({width,height:800});
+   const bad=await page.evaluate(()=>[...document.querySelectorAll('.ass-tabs button')].filter(b=>b.offsetParent).map(b=>({t:b.textContent,h:b.getBoundingClientRect().height,o:b.scrollWidth>b.clientWidth+1})).filter(x=>x.h>60||x.o));
+   assert.deepEqual(bad,[],'abas quebradas em '+width);assert.ok(await share.evaluate(b=>b.getBoundingClientRect().right<=innerWidth));}
  await page.setViewportSize({width:390,height:844});
+ // cores diferentes geram imagens diferentes
  const samples=new Set();
  for(const color of ['#f52283','#f0444a','#ff942e','#ffd43d','#00d98d','#06d0d2','#138cff','#8f35df','#b6bec7']){
-   await page.evaluate(c=>{chooseColor(c);window.renderAssessments();},color);
+   await page.evaluate(c=>{chooseColor(c);window.renderAssessments();window.png=null;},color);
    await tab('peso');
    if(color!=='#f52283')await page.waitForFunction(()=>document.querySelector('.ap341-reference img').src.startsWith('data:image/png')&&document.querySelector('.ap341-reference img').naturalWidth>0);
    assert.equal(await page.locator('#assessmentsScreen').evaluate(e=>e.style.getPropertyValue('--ass-accent')),color);
-   await tab('compartilhar');await body.getByRole('button',{name:'Compartilhar',exact:true}).click();
-   const data=await canvas.evaluate(c=>c.toDataURL());
-   assert.ok(!samples.has(data));samples.add(data);
+   await share.click();await page.waitForFunction(()=>!!window.png);const d=(await blobOf()).data+await page.evaluate(()=>window.png.size);
+   assert.ok(!samples.has(d));samples.add(d);
  }
+ // cancelar não baixa nada e o botão volta
+ await page.evaluate(()=>{window.dl=0;const o=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.download)window.dl++;return o.call(this);};});
+ await share.click();await page.waitForFunction(()=>!document.querySelector('.ap342-share').disabled);assert.equal(await page.evaluate(()=>window.dl),0);
  await page.evaluate(()=>{window.__AP_STUDENT_CONTEXT={role:'student',storageId:'outro',profile:{},area:{version:2,enabled:true,plans:[],assessments:[]}};dispatchEvent(new Event('ap-student-ready'));window.renderAssessments();});
- assert.equal(await canvas.count(),0);assert.match(await body.textContent(),/Nenhuma avaliação ainda/);assert.deepEqual(errors,[]);console.log('Aprovado: duas avaliações, JP3 e JP7, cinco abas, PNG, cancelamento, cinco larguras e troca de aluno.');
+ assert.ok(await share.isHidden());assert.match(await body.textContent(),/Nenhuma avaliação ainda/);assert.deepEqual(errors,[]);console.log('Aprovado: duas avaliações, JP3 e JP7, quatro abas sem Compartilhar, botão embaixo, PNG 1080x1620, salvar sem compartilhar nativo, cancelamento, cinco larguras sem quebra de texto e troca de aluno.');
  }finally{await br.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

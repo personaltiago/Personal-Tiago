@@ -1,17 +1,9 @@
-#assessmentsScreen .ass-tabs{display:grid;grid-template-columns:.88fr .93fr .70fr 1.17fr 1.32fr;gap:0}
+#assessmentsScreen .ass-tabs{display:grid;grid-template-columns:1fr .98fr .72fr 1.3fr;gap:0}
 #assessmentsScreen .ass-tabs button:not([data-asstab="fotos"]){min-width:0;min-height:48px;padding:3px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:clamp(8px,2.5vw,13px);line-height:1.12;white-space:nowrap}
 #assessmentsScreen .ass-tabs button>span:first-child{display:grid;place-items:center}
 #assessmentsScreen .ass-tabs svg{width:17px;height:17px;display:block}
 
 .ap341{display:grid;gap:12px;padding:8px 3px 18px}.ap341 section{padding:16px;border:1px solid var(--ass-accent);border-radius:14px;background:linear-gradient(135deg,#241a37,#091b34);color:white}.ap341 h2,.ap341 p{margin:4px 0 10px}.ap341 select,.ap341 button{font:inherit;min-height:44px;border:1px solid var(--ass-accent);background:#121b30;color:white;border-radius:12px;padding:8px}.ap341 select{justify-self:end}.ap341 dl{margin:0}.ap341 dl div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #46556c}.ap341 dd{margin:0;font-weight:bold}.ap341 canvas{width:100%;height:auto}.ap341 .weight{font-size:clamp(42px,13vw,80px);display:block;text-align:center}.ap341 .ring{margin:10px auto;display:grid;place-items:center;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,#19172c 51%,transparent 53%),conic-gradient(var(--ass-accent) var(--part),#c3b4d9 0);font-weight:bold}.ap341 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ap341 .grid strong{display:block;font-size:1.4em}
-.ap341 .poster{position:relative;width:100%;overflow:hidden;border-radius:8px;background:#040819}
-.ap341 .poster canvas{display:block}
-.ap341 .poster button{position:absolute;left:9%;width:82%;top:85%;height:8%;min-height:0;padding:0;border-radius:999px;color:white;background:#0a1024;border:2px solid #69cdff;font-weight:700;font-size:clamp(16px,4vw,26px)}
-.ap341 .poster.feminino button{border-color:#ff8be5}
-.ap341 .poster button.original{top:84.6354%;height:8.7891%;left:0;width:100%;border:0;border-radius:0;background-size:100% 100%;background-color:transparent;color:transparent}
-.ap341 .poster.feminino button.original{top:85.15625%;height:11.1979%}
-.ap341 .poster button:focus-visible{outline:3px solid white;outline-offset:-4px}
-.ap341-entry{display:block;margin:8px 0 8px auto;border:1px solid currentColor;border-radius:10px;padding:9px 16px;color:var(--ev-accent,#ef53ad);background:#07172d;font:inherit;font-weight:650}
 #assessmentsScreen .ap341{color:#fff;background:radial-gradient(ellipse at 50% 100%,#04306a,#041c40 78%);min-height:65vh;align-content:start;padding:12px 8px 20px}
 .ap341 section{border-color:#d9aaff;box-shadow:0 0 7px #b57aff60;background:linear-gradient(120deg,#291537,#1b193b);border-radius:15px}
 .ap341 .peso{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px;margin-top:16px;padding:clamp(14px,5vw,30px)}
@@ -24,3 +16,9 @@
 .ap341 .grid section{display:grid;align-content:start;gap:5px;background:#06224a;border-color:#65c5f1;box-shadow:none}.ap341 .grid svg{color:#ff6bc5}.ap341 header{margin-top:8px}.ap341 header p{opacity:.85}.ap341 .grid+p{font-style:italic}
 
 #assessmentsScreen[data-ref-resumo] .ass-pdf-alert.ap-ass-auto{display:none}
+#assessmentsScreen .ap342-share-bar{flex:none;padding:8px 14px 10px;background:linear-gradient(to top,rgba(2,12,32,.96) 62%,rgba(2,12,32,0))}
+#assessmentsScreen .ap342-share-bar[hidden]{display:none}
+#assessmentsScreen .ap342-share{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--ass-accent);border-radius:999px;background:#07102a;color:#fff;font-weight:700;font-size:clamp(16px,4.4vw,20px);box-shadow:0 0 12px color-mix(in srgb,var(--ass-accent) 55%,transparent),inset 0 0 10px color-mix(in srgb,var(--ass-accent) 22%,transparent)}
+#assessmentsScreen .ap342-share svg{width:24px;height:24px;flex:none}
+#assessmentsScreen .ap342-share:disabled{opacity:.7}
+#assessmentsScreen .ap342-share:focus-visible{outline:3px solid #fff;outline-offset:2px}

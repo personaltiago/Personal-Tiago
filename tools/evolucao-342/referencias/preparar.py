@@ -60,4 +60,3 @@ clean=np.array(Image.open(dst.parent/'relatorio-feminino.webp').convert('RGB'))
 d=np.hypot(X-np.clip(X,170,852),Y-1387); mix=np.clip((92-d)/12,0,1)[...,None]
 f=np.rint(f*(1-mix)+clean*mix).astype('uint8')
 save(f,'relatorio-feminino',0,1536)
-save(original,'botao-feminino',1308,1480)

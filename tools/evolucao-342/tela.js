@@ -25,29 +25,53 @@
   function install(){
     const screen=document.getElementById('assessmentsScreen'),body=document.getElementById('assBody'),tabs=screen?.querySelector('.ass-tabs');
     if(!tabs)return;
-    const extra=el('button');extra.type='button';extra.dataset.asstab='compartilhar';tabs.append(extra);
-    const iconPaths={composicao:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>',compartilhar:'<path d="M12 15V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>'};
-    for(const [key,label] of [['resumo','Resumo'],['medidas','Medidas'],['peso','Peso'],['composicao','Composição'],['compartilhar','Compartilhar']]){
+    const iconPaths={composicao:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>'},shareIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>';
+    for(const [key,label] of [['resumo','Resumo'],['medidas','Medidas'],['peso','Peso'],['composicao','Composição']]){
       const b=tabs.querySelector('[data-asstab="'+key+'"]'),icon=b.querySelector('[data-ass-icon]')||el('span');
       icon.setAttribute('aria-hidden','true');
       if(iconPaths[key])icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[key]+'</svg>';
       b.replaceChildren(icon,el('span',label,'ap341-tab-label'));
     }
-    const entry=el('button','Compartilhar','ap341-entry');
-    entry.type='button';entry.onclick=()=>{openAssessments('medidas');extra.click();};
-    document.querySelector('[data-evtab="medidas"]')?.parentElement.after(entry);
+    const bar=el('div',null,'ap342-share-bar'),shareBtn=el('button',null,'ap342-share');
+    shareBtn.type='button';shareBtn.innerHTML=shareIcon+'<span>Compartilhar</span>';bar.hidden=true;bar.append(shareBtn);
+    (screen.querySelector('.ass-nav')||screen.lastElementChild).before(bar);
+    const shareLabel=text=>{shareBtn.querySelector('span').textContent=text;};
+    let job=null,busy=false;
     screen.querySelector('.ass-header-label h1').textContent='Acompanhe sua evolução física.';
     screen.querySelector('.ass-header-label p').hidden=true;
-    const original=window.renderAssessments,change=window.assTabChange;
-    extra.onclick=()=>{assTab='compartilhar';window.renderAssessments();document.getElementById('assScroll').scrollTop=0;};
-    window.assTabChange=function(tab){return tab==='compartilhar'?extra.click():change.call(this,tab);};
-    let epoch=0,lastOwner,chosen;
+    const original=window.renderAssessments;
+    function prepareShare(rec,m,variant,fmt,ticket){
+      const key=JSON.stringify([ctxId(),variant,m]);
+      if(!job||job.key!==key){
+        const mine=job={key,can:null,promise:(async()=>{
+          const bg=await asset('relatorio-'+variant),canvas=document.createElement('canvas');
+          drawReport(canvas,m,bg,fmt);const file=await api.prepare(canvas);
+          let can=false;try{can=!!navigator.share&&!!navigator.canShare?.({files:[file]});}catch{}
+          mine.can=can;if(job===mine&&!busy)shareLabel(can?'Compartilhar':'Salvar imagem');return file;
+        })()};
+        mine.promise.catch(()=>{});
+      }
+      shareLabel(job.can===false?'Salvar imagem':'Compartilhar');
+    }
+    const ctxId=()=>window.__AP_STUDENT_CONTEXT?.storageId;
+    shareBtn.onclick=async()=>{
+      if(busy||!job||screen.hidden)return;
+      const mine=job;busy=true;shareBtn.disabled=true;
+      try{
+        const file=await mine.promise;
+        if(await api.share(file,navigator)==='salvar')api.download(file,document,URL);
+        shareLabel(mine.can===false?'Salvar imagem':'Compartilhar');
+      }catch{
+        job=null;shareLabel('Tentar novamente');
+      }finally{busy=false;shareBtn.disabled=false;}
+    };
+    let epoch=0,lastOwner;
     window.renderAssessments=function(...args){
       const ticket=++epoch,ctx=window.__AP_STUDENT_CONTEXT;
-      if(lastOwner!==ctx?.storageId){chosen=null;lastOwner=ctx?.storageId;}
-      if(!['resumo','medidas','peso','composicao','compartilhar'].includes(assTab))return original.apply(this,args);
+      if(lastOwner!==ctx?.storageId){lastOwner=ctx?.storageId;job=null;}
+      if(!['resumo','medidas','peso','composicao'].includes(assTab)){bar.hidden=true;return original.apply(this,args);}
       const pref=prefs(),g=String(ctx?.profile?.gender||APstudentStorage.getItem('agenda_demo_genero')||'').toLowerCase();
-      const variant=chosen||(['feminino','masculino'].includes(g)?g:'masculino');
+      const variant=g==='feminino'?'feminino':'masculino';
       const accent=/^#[0-9a-f]{6}$/i.test(pref.color)?pref.color:(variant==='feminino'?'#f52283':'#138cff');
       screen.style.setProperty('--ass-accent',accent);screen.classList.toggle('ass-light',pref.mode==='claro');
       screen.querySelectorAll('[data-ass-icon]').forEach(n=>{n.innerHTML=evIcon(n.dataset.assIcon);});
@@ -66,32 +90,14 @@
         body.prepend(reference341('resumo',rec,old,idx,list,assessment(rec,variant,accent),idx>0?assessment(old,variant,accent):null,accent,fmt));
         return result;
       }
-      if(idx>=0&&assTab!=='compartilhar'){
-        const rec=list[idx];
-        body.replaceChildren(reference341(assTab,rec,null,idx,list,assessment(rec,variant,accent),null,accent,fmt));
+      bar.hidden=idx<0;
+      if(idx>=0){
+        const rec=list[idx],m=assessment(rec,variant,accent);
+        prepareShare(rec,m,variant,fmt,ticket);
+        body.replaceChildren(reference341(assTab,rec,null,idx,list,m,null,accent,fmt));
         return;
       }
-      const root=el('div',null,'ap341');body.replaceChildren(root);
-      if(idx<0){root.append(panel('Nenhuma avaliação ainda'));return;}
-      const select=el('select');select.setAttribute('aria-label','Selecionar avaliação');list.forEach((r,i)=>select.add(new Option(r.date,String(i),false,i===idx)));select.onchange=()=>assSelectDate(Number(select.value));root.append(select);
-      const rec=list[idx],m=assessment(rec,variant,accent);
-      if(!['feminino','masculino'].includes(g)){const v=el('select');v.setAttribute('aria-label','Modelo');for(const name of ['masculino','feminino'])v.add(new Option(name,name,false,name===variant));v.onchange=()=>{chosen=v.value;window.renderAssessments();};root.append(v);}
-      const poster=el('div',null,'poster '+variant),canvas=el('canvas'),btn=el('button','Preparando imagem…'),notice=el('p','A imagem contém seus dados de avaliação.');btn.disabled=true;poster.append(canvas,btn);root.append(poster,notice);
-      const current=()=>epoch===ticket&&canvas.isConnected&&ctx?.storageId===window.__AP_STUDENT_CONTEXT?.storageId;
-      (async()=>{const bg=await asset('relatorio-'+variant),buttonArt=await asset('botao-'+variant);if(!current())return;
-        drawReport(canvas,m,bg,fmt);const file=await api.prepare(canvas);if(!current())return;
-        const save=()=>{if(current()&&!screen.hidden)api.download(file,document,URL);};
-        let can=false;try{can=!!navigator.share&&navigator.canShare?.({files:[file]});}catch{}
-        btn.textContent=can?'Compartilhar':'Salvar imagem';btn.disabled=false;if(can){
-          let buttonSrc=buttonArt.src;
-          if(m.accent.toLowerCase()!==(m.female?'#f52283':'#138cff')){
-            const c=el('canvas');c.width=buttonArt.naturalWidth;c.height=buttonArt.naturalHeight;
-            c.getContext('2d').drawImage(buttonArt,0,0);recolor341(c,m.accent,m.female);buttonSrc=c.toDataURL();
-          }
-          btn.style.backgroundImage='url('+buttonSrc+')';btn.classList.add('original');
-        }
-        btn.onclick=can?async()=>{if(!current()||screen.hidden)return;if(await api.share(file,navigator)==='salvar'&&current()){btn.classList.remove('original');btn.style.backgroundImage='';btn.textContent='Salvar imagem';btn.onclick=save;}}:save;
-      })().catch(()=>{if(current()){btn.disabled=false;btn.textContent='Tentar novamente';btn.onclick=()=>window.renderAssessments();}});
+      const root=el('div',null,'ap341');body.replaceChildren(root);root.append(panel('Nenhuma avaliação ainda'));
     };
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
