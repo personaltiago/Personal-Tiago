@@ -461,8 +461,8 @@
   },
   "1.12.342": {
    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
-   "aprovado": "não: o Tiago pediu para montar (06/12/2026 17:12); a aprovação do pacote pronto ainda não foi dada",
-   "assinado": "não",
+   "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 18:40 (Finalmente está perfeito, bora lá) e autorizou merge e assinatura, sem publicar",
+   "assinado": "sim: PR #174 mesclado na main (7b9ede9); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47711706372-1 (arquivo ...-Assinado.agenda.json), que não é o latest",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
