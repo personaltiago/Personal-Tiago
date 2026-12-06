@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-340-lista-de-sons-do-professor",
+  "id": "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
-  "sha256": "0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
-  "versao_efetiva": "1.12.340",
-  "sequencia_efetiva": 446,
-  "proxima_versao_livre": "1.12.341",
-  "proxima_sequencia_livre": 447,
-  "impressao": "a304797dedd18fa789d743e88f6291495698936937f07a6f48e31239371bbfb2"
+  "arquivo": "AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json",
+  "sha256": "8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
+  "versao_efetiva": "1.12.342",
+  "sequencia_efetiva": 448,
+  "proxima_versao_livre": "1.12.343",
+  "proxima_sequencia_livre": 449,
+  "impressao": "6291889899e3d2ccc18cc4dfdea951f5b7113c7ae81d91ef7789986b4afef7b6"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -86,6 +86,7 @@
   "AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1070,7 +1071,24 @@
    "titulo": "Evolução física com compartilhar, e devedores sem arquivar sozinho",
    "status": {
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
-    "aprovado": "não: o Tiago pediu para montar (06/12/2026 17:12); a aprovação do pacote pronto ainda não foi dada",
+    "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 18:40 (Finalmente está perfeito, bora lá) e autorizou merge e assinatura, sem publicar",
+    "assinado": "sim: PR #174 mesclado na main (7b9ede9); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47711706372-1 (arquivo ...-Assinado.agenda.json), que não é o latest",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.343",
+   "sequencia": 449,
+   "arquivo": "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
+   "sha256": "9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
+   "origem": "main",
+   "titulo": "Resumo da evolução com anel e frase do troféu",
+   "status": {
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-343.cjs a partir de 1.12.342/448 (anel Evolução geral e frase do troféu na Resumo); SHA-256 9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
+    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",
@@ -1501,7 +1519,7 @@
     "vezes": 1
    },
    "ap-avaliacao-automatica": {
-    "hash": "81899ecd15f68a384d7b594bb7dc58949760ef76548f4f480e9d887c65ec69d0",
+    "hash": "cea58346d94d3a2a345a1ff8b6b8558f78ea00a38e121c9df6ebf73958f6963c",
     "area": "geral",
     "vezes": 1
    },
@@ -1750,8 +1768,18 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-evolucao-relatorio-css": {
+    "hash": "b774e6abd212d52123d7ac66644ba0a31952f7e9b59ce62f0818d6386e23a20d",
+    "area": "geral",
+    "vezes": 1
+   },
+   "ap-evolucao-relatorio": {
+    "hash": "6af62b4cca654f064d44b2ac0c5458ca63895ce0b99b17849c0469dd20637bfb",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "4f590b5e4071623f2b60cf74df8abdf756c12605667028796fd42688772ac382",
+    "hash": "d664d6e43a570c4c70d9511890ccbd8eaa0b55de1b950a8c02afd435acf9a7b4",
     "area": "geral",
     "vezes": 1
    }
@@ -2473,7 +2501,7 @@
     "vezes": 1
    },
    "ap-finance-auto-archive": {
-    "hash": "5d470f0dc6ec81146ae5c98438a7ce635ffb04a12d42d00f38e37601e2ad77bf",
+    "hash": "f1196689d11b586b6ea7060e8437cc5d51025b39dd76e77205af8b9330b60985",
     "area": "geral",
     "vezes": 1
    },
@@ -2553,7 +2581,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8",
+    "hash": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
     "area": "geral",
     "vezes": 1
    }
@@ -3653,6 +3681,10 @@
    {
     "hash": "4f590b5e4071623f2b60cf74df8abdf756c12605667028796fd42688772ac382",
     "desde": "1.12.337"
+   },
+   {
+    "hash": "d664d6e43a570c4c70d9511890ccbd8eaa0b55de1b950a8c02afd435acf9a7b4",
+    "desde": "1.12.342"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4681,6 +4713,10 @@
    {
     "hash": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8",
     "desde": "1.12.340"
+   },
+   {
+    "hash": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
+    "desde": "1.12.342"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -5007,6 +5043,10 @@
    {
     "hash": "5d470f0dc6ec81146ae5c98438a7ce635ffb04a12d42d00f38e37601e2ad77bf",
     "desde": "1.12.306"
+   },
+   {
+    "hash": "f1196689d11b586b6ea7060e8437cc5d51025b39dd76e77205af8b9330b60985",
+    "desde": "1.12.342"
    }
   ],
   "professor.html|ap-workout-series-loads": [
@@ -5197,6 +5237,10 @@
    {
     "hash": "81899ecd15f68a384d7b594bb7dc58949760ef76548f4f480e9d887c65ec69d0",
     "desde": "1.12.329"
+   },
+   {
+    "hash": "cea58346d94d3a2a345a1ff8b6b8558f78ea00a38e121c9df6ebf73958f6963c",
+    "desde": "1.12.342"
    }
   ],
   "index.html|ap-contato-professor": [
@@ -5285,6 +5329,18 @@
    {
     "hash": "ac52817b867eb84e5635881b4e183308aedc48665bf5a2f9b53addbcfd7e8466",
     "desde": "1.12.340"
+   }
+  ],
+  "index.html|ap-evolucao-relatorio-css": [
+   {
+    "hash": "b774e6abd212d52123d7ac66644ba0a31952f7e9b59ce62f0818d6386e23a20d",
+    "desde": "1.12.342"
+   }
+  ],
+  "index.html|ap-evolucao-relatorio": [
+   {
+    "hash": "6af62b4cca654f064d44b2ac0c5458ca63895ce0b99b17849c0469dd20637bfb",
+    "desde": "1.12.342"
    }
   ]
  },
@@ -7237,6 +7293,26 @@
     "pacote-1-12-329-avaliacao-fisica-aparece-sozinha-para-o-aluno",
     "pacote-1-12-337-personalizacao-sem-a-opcao-imagem-de-fundo",
     "pacote-1-12-340-lista-de-sons-do-professor"
+   ]
+  },
+  {
+   "id": "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
+   "titulo": "Resumo da evolução com anel e frase do troféu",
+   "tipo": "pacote-completo",
+   "versao": "1.12.343",
+   "sequencia": 449,
+   "arquivo": "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-relatorio",
+     "area": "geral",
+     "antes": "6af62b4cca654f064d44b2ac0c5458ca63895ce0b99b17849c0469dd20637bfb",
+     "depois": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho"
    ]
   }
  ],

@@ -77,10 +77,25 @@ function reference341(tab, rec, old, selected, records, model, previous, accent,
     const delta=(a,b,u)=>Number.isFinite(a)&&Number.isFinite(b)?(b>a?'+':'')+fmt(b-a,u):'';
     text(pair(p.weight,m.weight,'kg'),516,520,24,'start',false);
     text(pair(p.leanMass,m.leanMass,'kg'),516,610,24,'start',false);
-    text(pair(p.fatPercent,m.fatPercent,'%'),516,682,24,'start',false);
+    text(pair(p.fatPercent,m.fatPercent,'%'),516,699,24,'start',false);
     text(delta(p.weight,m.weight,'kg'),831,506,23,'middle');
     text(delta(p.leanMass,m.leanMass,'kg'),831,603,23,'middle');
     text(delta(p.fatPercent,m.fatPercent,'%'),833,682,22,'middle');
+    // 1.12.343: anel "Evolução geral" e frase do troféu. Evolução geral = variação % da massa magra menos variação % da massa gorda (kg),
+    // comparando a avaliação atual com a base escolhida (Inicial ou Anterior). O anel enche até 25%. Sem avaliação anterior: sem número.
+    const fatKg=o=>Number.isFinite(o?.fatMass)?o.fatMass:(Number.isFinite(o?.weight)&&Number.isFinite(o?.fatPercent)?o.weight*o.fatPercent/100:NaN);
+    const pctChange=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&a>0?(b-a)/a*100:NaN;
+    const score=pctChange(p.leanMass,m.leanMass)-pctChange(fatKg(p),fatKg(m));
+    const has=Number.isFinite(score),pt=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+    const frac=has?Math.min(1,Math.max(0,score/25)):0;
+    const [cx,cy,rr]=[220,400,125.5],arc=document.createElementNS(ns,'path');
+    if(frac>=0.999){arc.setAttribute('d','M'+cx+' '+(cy-rr)+'A'+rr+' '+rr+' 0 1 1 '+(cx-0.01)+' '+(cy-rr));}
+    else if(frac>0){const a=frac*2*Math.PI;arc.setAttribute('d','M'+cx+' '+(cy-rr)+'A'+rr+' '+rr+' 0 '+(a>Math.PI?1:0)+' 1 '+(cx+rr*Math.sin(a)).toFixed(2)+' '+(cy-rr*Math.cos(a)).toFixed(2));}
+    if(frac>0){for(const [k,v] of Object.entries({fill:'none',stroke:accent,'stroke-width':24,'stroke-linecap':'round'}))arc.setAttribute(k,v);arc.style.filter='drop-shadow(0 0 6px '+accent+')';imageText.append(arc);}
+    const shown=has?Math.round(score*10)/10:NaN;
+    text(has?(shown>0?'+':'')+pt(shown===0?0:shown)+'%':'—',220,top+405,has?50:46,'middle');
+    const phrase=!has?'Primeira avaliação registrada. Bora evoluir!':score>=10?'Resultado excelente! Continue nesse ritmo.':score>=3?'Você está evoluindo. Siga firme no plano!':score>-3?'Composição estável. Constância é o caminho.':'Vamos ajustar o plano? Fale com seu professor.';
+    text(phrase,232,top+600,Math.min(27,660/(phrase.length*.55)),'start',true);
     const measure=(obj,id)=>obj?.girths?.find(x=>x.id===id)?.value;
     const stats=[[p.weight,m.weight,'kg',294,1123],[measure(p,'cintura'),measure(m,'cintura'),'cm',710,1123],[measure(p,'quadril'),measure(m,'quadril'),'cm',294,1384],[p.leanMass,m.leanMass,'kg',710,1384]];
     for(const [a,b,u,x,y] of stats){
