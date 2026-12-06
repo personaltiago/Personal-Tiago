@@ -19,7 +19,7 @@ const pkg=require('../../../../AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para
  await body.locator('select').first().selectOption('0');assert.match(await body.textContent(),/Tricipital/);assert.doesNotMatch(await body.textContent(),/Subescapular/);
  await tab('composicao');assert.match(await body.textContent(),/38,0 mm/);assert.match(await body.textContent(),/25,00/);
  await tab('peso');assert.match(await body.textContent(),/64,0 kg/);await body.locator('select').first().selectOption('1');assert.match(await body.textContent(),/70,0 kg/);
- await tab('medidas');assert.match(await body.textContent(),/10,0 mm/);await tab('resumo');assert.ok(await body.locator('.ass-date-card').count());
+ await tab('medidas');assert.match(await body.textContent(),/10,0 mm/);await tab('resumo');assert.equal(await body.locator('.ass-date-card, .ass-photos-grid, .ass-photo-missing, img[alt*="Foto"]').count(),0,'Resumo sem cartões nem fotos');assert.ok(await body.locator('select').count(),'Resumo ainda troca a avaliação pela data');
  if(process.argv[3]){
    for(const [key,name] of [['resumo','01-Resumo'],['medidas','02-Medidas'],['peso','03-Peso'],['composicao','04-Composicao']]){
      await tab(key);

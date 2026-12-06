@@ -16,9 +16,13 @@
 .ap341 .grid section{display:grid;align-content:start;gap:5px;background:#06224a;border-color:#65c5f1;box-shadow:none}.ap341 .grid svg{color:#ff6bc5}.ap341 header{margin-top:8px}.ap341 header p{opacity:.85}.ap341 .grid+p{font-style:italic}
 
 #assessmentsScreen[data-ref-resumo] .ass-pdf-alert.ap-ass-auto{display:none}
-#assessmentsScreen .ass-tabs .ap342-share{min-width:0;min-height:42px;padding:2px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:3px 3px 3px 5px;border:2px solid var(--ass-accent);border-radius:12px;background:color-mix(in srgb,var(--ass-accent) 16%,#061923);color:#fff;font-weight:700;font-size:clamp(8px,2.45vw,13px);line-height:1.12;white-space:nowrap;box-shadow:0 0 10px color-mix(in srgb,var(--ass-accent) 45%,transparent)}
+#assessmentsScreen .ass-tabs .ap342-share{min-width:0;min-height:48px;padding:3px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;border:2px solid var(--ass-accent);border-radius:12px;background:var(--ass-accent);color:#fff;font-weight:700;font-size:clamp(8px,2.45vw,13px);line-height:1.12;white-space:nowrap;box-shadow:0 0 10px color-mix(in srgb,var(--ass-accent) 45%,transparent)}
 #assessmentsScreen .ass-tabs .ap342-share[hidden]{display:none}
 #assessmentsScreen .ap342-share-icon{display:grid;place-items:center}
 #assessmentsScreen .ap342-share svg{width:17px;height:17px;display:block}
 #assessmentsScreen .ap342-share:disabled{opacity:.7}
 #assessmentsScreen .ap342-share:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+#assessmentsScreen .ass-tabs{gap:5px;border:0;background:none;overflow:visible}
+#assessmentsScreen .ass-tabs button:not(.ap342-share){border:1.5px solid color-mix(in srgb,var(--ass-accent) 70%,#061923);border-radius:12px;background:#0b1f3a}
+#assessmentsScreen .ass-tabs button.active:not(.ap342-share){background:color-mix(in srgb,var(--ass-accent) 22%,#0b1f3a);border-color:var(--ass-accent);box-shadow:0 0 10px color-mix(in srgb,var(--ass-accent) 55%,transparent),inset 0 0 0 1px var(--ass-accent);font-weight:700}

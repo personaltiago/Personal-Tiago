@@ -87,7 +87,7 @@
         for(const section of body.querySelectorAll('.ass-section')){
           if(section.querySelector('h2')?.textContent==='Comparativo geral')section.hidden=true;
         }
-        body.prepend(reference341('resumo',rec,old,idx,list,assessment(rec,variant,accent),idx>0?assessment(old,variant,accent):null,accent,fmt));
+        body.replaceChildren(reference341('resumo',rec,old,idx,list,assessment(rec,variant,accent),idx>0?assessment(old,variant,accent):null,accent,fmt));
         return result;
       }
       bar.hidden=idx<0;
