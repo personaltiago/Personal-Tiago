@@ -1091,7 +1091,7 @@
     "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 19:03 ('Beleza pode publicar me devolve aqui')",
     "assinado": "sim: PR #176 mesclado na main (ff2cbb2); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47713891664-1 (arquivo ...-Assinado.agenda.json)",
     "publicado": "sim: fluxo Publicar site do aluno (execução 47714644185, 06/12/2026 ~19:15, versão 1.12.343) terminou com sucesso no Firebase Hosting; a versão Android 'latest' do GitHub não mudou",
-    "instalado": "não",
+    "instalado": "sim: o Tiago confirmou no chat (06/12/2026 19:13, 'já instalei') a instalação do instalador assinado 1.12.343 no aparelho dele",
     "validado": "não"
    }
   }
