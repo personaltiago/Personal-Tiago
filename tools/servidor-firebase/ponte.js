@@ -323,14 +323,17 @@ async function teacherAgenda(db,uid,init,url){
  if(!ok){await apagarRevisao(db,revision,partes);throw new ApiError(409,'Outra agenda foi enviada ao mesmo tempo. Sincronize novamente.')}
  // Guarda a atual e a anterior; apaga a de antes da anterior.
  if(ptr?.anterior)apagarRevisao(db,ptr.anterior,ptr.partesAnterior).catch(()=>{});
- await publicarEvolucao(db,snapshot,revision,updatedAt).catch(()=>{});
- return resposta({saved:true,revision,updatedAt},201);
+ // A agenda já foi gravada; a evolução é propagada à parte. Falha nela não é sucesso integral: informa a pendência.
+ let evolucaoPendente=0;
+ try{evolucaoPendente=(await publicarEvolucao(db,snapshot,revision,updatedAt))?.falhas?.length||0}catch(_){evolucaoPendente=1}
+ if(evolucaoPendente)console.error("evolucao pendente de propagacao: "+evolucaoPendente+" aluno(s)");
+ return resposta({saved:true,revision,updatedAt,...(evolucaoPendente?{evolucaoPendente}:{})},201);
 }
 async function apagarRevisao(db,rev,partes){for(let i=0;i<partes;i++)await db.apagar('professor/'+TEACHER+'/revisoes/'+rev+'/partes/'+i);await db.apagar('professor/'+TEACHER+'/revisoes/'+rev)}
 // Evolução de cada aluno com conta: o mesmo cálculo que o servidor antigo fazia na hora da consulta.
 async function publicarEvolucao(db,snapshot,revision,updatedAt){
- const model=global.APTeacherEvolutionModel;if(!model?.fromTeacher)return;
- const agenda=snapshot.agenda,porUid=new Map();
+ const model=global.APTeacherEvolutionModel;if(!model?.fromTeacher)return {falhas:["modelo"]};
+ const agenda=snapshot.agenda,porUid=new Map(),falhas=[];
  for(const s of agenda.students){if(typeof s?.firebaseUid!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(s.firebaseUid))continue;if(!porUid.has(s.firebaseUid))porUid.set(s.firebaseUid,[]);porUid.get(s.firebaseUid).push(s)}
  for(const [uid,lista] of porUid){
   let doc;
@@ -341,8 +344,9 @@ async function publicarEvolucao(db,snapshot,revision,updatedAt){
     let all=[...unique.values()].sort((a,b)=>a.finishedAt-b.finishedAt||a.teacherRecordId.localeCompare(b.teacherRecordId)),json=JSON.stringify(all);
     while(json.length>850000&&all.length){all=all.slice(1);json=JSON.stringify(all)}
     doc={revision,updatedAt,studentId:student.id,bloqueio:'',json}}}
-  try{await db.gravar('usuarios/'+uid+'/evolucao/atual',doc)}catch(_){}
+  try{if(!await db.gravar('usuarios/'+uid+'/evolucao/atual',doc))falhas.push(uid)}catch(_){falhas.push(uid)}
  }
+ return {falhas};
 }
 
 async function atender(url,init){
