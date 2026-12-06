@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho",
+  "id": "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json",
-  "sha256": "8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
-  "versao_efetiva": "1.12.342",
-  "sequencia_efetiva": 448,
-  "proxima_versao_livre": "1.12.343",
-  "proxima_sequencia_livre": 449,
-  "impressao": "6291889899e3d2ccc18cc4dfdea951f5b7113c7ae81d91ef7789986b4afef7b6"
+  "arquivo": "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
+  "sha256": "9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
+  "versao_efetiva": "1.12.343",
+  "sequencia_efetiva": 449,
+  "proxima_versao_livre": "1.12.344",
+  "proxima_sequencia_livre": 450,
+  "impressao": "63144e951748981466ee1e9d873bc22ef9ff350360c302cc27b00f5b39f6a062"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1088,8 +1088,8 @@
    "titulo": "Resumo da evolução com anel e frase do troféu",
    "status": {
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-343.cjs a partir de 1.12.342/448 (anel Evolução geral e frase do troféu na Resumo); SHA-256 9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
-    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 19:03 ('Beleza pode publicar me devolve aqui')",
+    "assinado": "sim: PR #176 mesclado na main (ff2cbb2); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47713891664-1 (arquivo ...-Assinado.agenda.json)",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1774,7 +1774,7 @@
     "vezes": 1
    },
    "ap-evolucao-relatorio": {
-    "hash": "6af62b4cca654f064d44b2ac0c5458ca63895ce0b99b17849c0469dd20637bfb",
+    "hash": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d",
     "area": "geral",
     "vezes": 1
    },
@@ -5341,6 +5341,10 @@
    {
     "hash": "6af62b4cca654f064d44b2ac0c5458ca63895ce0b99b17849c0469dd20637bfb",
     "desde": "1.12.342"
+   },
+   {
+    "hash": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d",
+    "desde": "1.12.343"
    }
   ]
  },
