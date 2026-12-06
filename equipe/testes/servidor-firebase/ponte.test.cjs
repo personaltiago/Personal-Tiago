@@ -168,4 +168,13 @@ test('AP-002: falha ao propagar evolução não vira sucesso silencioso; agenda 
  const g2=await chamar(TEACHER,'/api/teacher-agenda',undefined,'GET');
  const ok=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:g2.body.revision,mutationId:'mutacao-ap002-0002',snapshot:snap});
  assert.equal(ok.status,201);assert.equal(ok.body.evolucaoPendente,undefined);
+ });
+
+test('AP-004: fotos do professor para vários alunos mantêm ordem, dedupe e ignoram revisão igual',async()=>{
+ const uids=[];for(let i=0;i<20;i++){const u='lote'+i;uids.push(u);aluno(u);banco.set('usuarios/'+u+'/foto/atual',{fields:{uid:s(0,u),professorId:s(0,TEACHER),photo:s(0,''),revision:s(0,'rev'+String(i).padStart(18,'0')),updatedAt:s(0,'2026-12-06T00:00:00Z')},updateTime:'tf'+i})}
+ const lista=[...uids.map(u=>({uid:u,revision:'velha'})),{uid:'lote0',revision:'velha'},{uid:'lote5',revision:'rev'+'5'.padStart(18,'0').replace(/^0*/,m=>m)}];
+ const r=await chamar(TEACHER,'/api/student-photos',{students:lista});
+ assert.equal(r.status,200);assert.deepEqual(r.body.photos.map(p=>p.uid),uids);
+ const ig=await chamar(TEACHER,'/api/student-photos',{students:[{uid:'lote3',revision:'rev'+String(3).padStart(18,'0')}]});
+ assert.deepEqual(ig.body.photos,[]);
 });

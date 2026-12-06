@@ -171,9 +171,14 @@ async function uploadStudentPhoto(db,uid,init){
 async function teacherPhotos(db,uid,init){
  soProfessor(uid);const data=await corpo(init,16000);
  if(!Array.isArray(data?.students)||data.students.length>50||data.students.some(s=>!s||!/^[A-Za-z0-9_-]{1,128}$/.test(s.uid||'')||typeof s.revision!=='string'||s.revision.length>100))throw new ApiError(422,'Lista de alunos inválida.');
- const photos=[],seen=new Set();
- for(const s of data.students){if(seen.has(s.uid))continue;seen.add(s.uid);let r=null;try{r=await db.get('usuarios/'+s.uid+'/foto/atual')}catch(e){if(e.status===403)continue;throw e}
-  if(r&&r.uid===s.uid&&r.professorId===TEACHER&&r.revision!==s.revision)photos.push({uid:s.uid,photo:r.photo,revision:r.revision,updatedAt:r.updatedAt})}
+ const unicos=[],seen=new Set();for(const s of data.students){if(seen.has(s.uid))continue;seen.add(s.uid);unicos.push(s)}
+ // Leituras em lotes de 8 (paralelismo limitado); a ordem original da lista é preservada.
+ const photos=[];
+ for(let i=0;i<unicos.length;i+=8){
+  const lote=await Promise.all(unicos.slice(i,i+8).map(async s=>{let r=null;try{r=await db.get('usuarios/'+s.uid+'/foto/atual')}catch(e){if(e.status===403)return null;throw e}
+   return r&&r.uid===s.uid&&r.professorId===TEACHER&&r.revision!==s.revision?{uid:s.uid,photo:r.photo,revision:r.revision,updatedAt:r.updatedAt}:null}));
+  for(const p of lote)if(p)photos.push(p);
+ }
  return resposta({photos});
 }
 
