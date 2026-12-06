@@ -32,10 +32,10 @@
       if(iconPaths[key])icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[key]+'</svg>';
       b.replaceChildren(icon,el('span',label,'ap341-tab-label'));
     }
-    const bar=el('div',null,'ap342-share-bar'),shareBtn=el('button',null,'ap342-share');
-    shareBtn.type='button';shareBtn.innerHTML=shareIcon+'<span>Compartilhar</span>';bar.hidden=true;bar.append(shareBtn);
-    (screen.querySelector('.ass-nav')||screen.lastElementChild).before(bar);
-    const shareLabel=text=>{shareBtn.querySelector('span').textContent=text;};
+    const shareBtn=el('button',null,'ap342-share');
+    shareBtn.type='button';shareBtn.innerHTML='<span class="ap342-share-icon">'+shareIcon+'</span><span class="ap342-share-label">Compartilhar</span>';shareBtn.hidden=true;tabs.append(shareBtn);
+    const bar={set hidden(v){shareBtn.hidden=!!v;}};
+    const shareLabel=text=>{shareBtn.querySelector('.ap342-share-label').textContent=text;};
     let job=null,busy=false;
     screen.querySelector('.ass-header-label h1').textContent='Acompanhe sua evolução física.';
     screen.querySelector('.ass-header-label p').hidden=true;
