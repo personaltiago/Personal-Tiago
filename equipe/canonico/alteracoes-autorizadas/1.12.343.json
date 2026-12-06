@@ -1,0 +1,25 @@
+{
+ "versao": "1.12.343",
+ "sequencia": 449,
+ "titulo": "Resumo da evolução com anel e frase do troféu",
+ "base": {
+  "referencia": "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho",
+  "impressao": "6291889899e3d2ccc18cc4dfdea951f5b7113c7ae81d91ef7789986b4afef7b6"
+ },
+ "pedido": "Tiago (06/12/2026 18:49): \"sobre o troféu lá, inventa alguma coisa, alguma frase\"; \"Tá, pode ser\" para o anel Evolução geral e a frase propostos. Também corrige o \"% Gordura\" sobreposto aos números (captura do Tiago, 18:21).",
+ "aprovado_por": "PENDENTE: o Tiago pediu para montar o pacote; a aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-343.cjs (index.html: só o bloco ap-evolucao-relatorio, via tools/evolucao-342/evolucao.cjs)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-relatorio",
+   "antes": "6af62b4cca654f064d44b2ac0c5458ca63895ce0b99b17849c0469dd20637bfb",
+   "depois": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d",
+   "motivo": "Tela Resumo: o anel Evolução geral (variação % da massa magra menos variação % da massa gorda, enche até 25%) e a frase do troféu passam a ser desenhados; a linha % Gordura deixa de ficar sobreposta. Mais nada muda no bloco."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.342 assinado devolve o Resumo com o anel e o troféu em branco."
+ ]
+}

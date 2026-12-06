@@ -1,0 +1,60 @@
+{
+ "versao": "1.12.342",
+ "sequencia": 448,
+ "titulo": "Evolução física com compartilhar, e devedores sem arquivar sozinho",
+ "base": {
+  "referencia": "pacote-1-12-340-lista-de-sons-do-professor",
+  "impressao": "a304797dedd18fa789d743e88f6291495698936937f07a6f48e31239371bbfb2"
+ },
+ "pedido": "Tiago (06/12/2026): (a) 16:57–17:04, devedores: arquivado é só arquivado; mensalidade vencida bloqueia o aluno até marcar pago; Pago e Deletar no devedor; \"pode fazer o resto\". (b) 17:12, sobre o rascunho #163 (Evolução física): \"arruma todos os defeitos dele e junta os dois e me entrega essa nova versão 1.12.342\".",
+ "aprovado_por": "PENDENTE: o Tiago pediu para montar o pacote (17:12); a aprovação do pacote pronto, para assinar e publicar, ainda não foi dada.",
+ "gerador": "tools/gerar-342.cjs (professor.html: 2 trocas; index.html: tools/evolucao-342/evolucao.cjs)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-avaliacao-automatica",
+   "antes": "81899ecd15f68a384d7b594bb7dc58949760ef76548f4f480e9d887c65ec69d0",
+   "depois": "cea58346d94d3a2a345a1ff8b6b8558f78ea00a38e121c9df6ebf73958f6963c",
+   "motivo": "Evolução física: a avaliação sincronizada passa a levar as dobras individuais do protocolo usado e o IMC (resumo enviado pelo professor)."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-relatorio-css",
+   "antes": null,
+   "depois": "b774e6abd212d52123d7ac66644ba0a31952f7e9b59ce62f0818d6386e23a20d",
+   "motivo": "Novo: estilo das telas Resumo, Medidas, Peso, Composição e do relatório compartilhável da avaliação."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-relatorio",
+   "antes": null,
+   "depois": "6af62b4cca654f064d44b2ac0c5458ca63895ce0b99b17849c0469dd20637bfb",
+   "motivo": "Novo: telas Resumo/Medidas/Peso/Composição por data e aba Compartilhar (relatório em imagem). Imagens em WebP e retocadas (3 defeitos de arte corrigidos). Compartilhar é um botão na mesma linha das 4 abas (cinco botões, pedido do Tiago, 06/12/2026 18:06; antes, 17:22, era um botão fixo embaixo): gera a imagem e abre o compartilhar do aparelho. Imagem enviada no modelo 4:5 do Tiago (06/12/2026 17:50), sem o botão desenhado: fundo limpo (referencias/modelo45.py) e valores desenhados por canvas."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "4f590b5e4071623f2b60cf74df8abdf756c12605667028796fd42688772ac382",
+   "depois": "d664d6e43a570c4c70d9511890ccbd8eaa0b55de1b950a8c02afd435acf9a7b4",
+   "motivo": "Evolução física: ligação dos dados novos (details) ao registro da avaliação."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-finance-auto-archive",
+   "antes": "5d470f0dc6ec81146ae5c98438a7ce635ffb04a12d42d00f38e37601e2ad77bf",
+   "depois": "f1196689d11b586b6ea7060e8437cc5d51025b39dd76e77205af8b9330b60985",
+   "motivo": "overdue() passa a devolver lista vazia: o app deixa de arquivar sozinho quem completa 5 dias de atraso e a janela de decisão não abre mais. O restante do bloco fica igual; quem já está arquivado por atraso continua arquivado e Desfazer/Reativar funcionam."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "6eedac9c387cb8b61afa5ebae124a5cecaa85b9566daf5861abc7912ca3089c8",
+   "depois": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
+   "motivo": "Financeiro: no cartão de quem está em atraso, o botão Arquivar por atraso sai e entra Excluir aluno (deleteStudent de sempre, com a confirmação de sempre). Marcar pago e Cobrar no WhatsApp não mudam. A ação markPaymentOverdue continua para Marcar atraso e Retirar atraso."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.340 assinado devolve o arquivamento automático, o botão Arquivar por atraso e a Evolução física anterior."
+ ]
+}
