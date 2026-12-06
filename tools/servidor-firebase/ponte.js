@@ -27,11 +27,13 @@ async function sha256(texto){return [...new Uint8Array(await crypto.subtle.diges
 function uuid(){return crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16))}
 
 // ---------- Firestore REST ----------
+const timeoutMs=()=>Number(globalThis.__AP_TIMEOUT_MS)||30000;
 function campos(obj){const f={};for(const [k,v] of Object.entries(obj)){if(typeof v==='boolean')f[k]={booleanValue:v};else if(Number.isInteger(v))f[k]={integerValue:String(v)};else f[k]={stringValue:String(v)}}return {fields:f}}
 function ler(doc){const o={};for(const [k,v] of Object.entries(doc?.fields||{}))o[k]='booleanValue' in v?v.booleanValue:'integerValue' in v?Number(v.integerValue):'stringValue' in v?v.stringValue:null;Object.defineProperty(o,'__updateTime',{value:doc?.updateTime,enumerable:false});return o}
 function fs(token){
  const h={Authorization:'Bearer '+token,'Content-Type':'application/json'};
- async function pedir(url,init){const r=await original(url,{...init,headers:h});if(r.status===404)return {status:404};let body=null;try{body=await r.json()}catch(_){}
+ // Timeout de 30 s por chamada ao Firestore. Gravações NÃO são repetidas aqui: se estourar, a gravação pode ter sido aplicada; o app reenvia com o mesmo mutationId (idempotente).
+ async function pedir(url,init){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),timeoutMs());let r;try{r=await original(url,{...init,headers:h,signal:ctl.signal})}catch(e){if(ctl.signal.aborted)throw new ApiError(504,'O servidor demorou para responder. Confira a conexão e tente novamente.');clearTimeout(t);throw e}if(r.status===404){clearTimeout(t);return {status:404}}let body=null;try{body=await r.json()}catch(_){}clearTimeout(t);
   if(!r.ok){const s=r.status,msg=body?.error?.status||'';return {status:s,erro:msg}}return {status:r.status,body}}
  const caminho=p=>p.split('/').map(encodeURIComponent).join('/');
  return {

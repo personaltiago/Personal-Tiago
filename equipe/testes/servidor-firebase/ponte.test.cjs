@@ -6,11 +6,12 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 const TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1',ORIGEM='https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
 const BASE='https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
 const banco=new Map();let relogio=0;const chamadasServidorAntigo=[];
-let falharEvolucao=false;
+let falharEvolucao=false,travarFirestore=false;
 const docJson=(p,d)=>({name:'projects/x/databases/(default)/documents/'+p,fields:d.fields,updateTime:d.updateTime});
 async function falso(url,init={}){
  if(!url.startsWith(BASE)){chamadasServidorAntigo.push(url);return new Response('{"antigo":true}',{status:200})}
  const u=new URL(url),p=decodeURIComponent(u.pathname.split('/documents/')[1]),m=(init.method||'GET').toUpperCase();
+ if(travarFirestore)return new Promise((_,rej)=>init.signal.addEventListener('abort',()=>rej(new Error('abortado'))));
  if(falharEvolucao&&m!=='GET'&&p.includes('/evolucao/atual'))return new Response('{"error":{"status":"UNAVAILABLE"}}',{status:503});
  const segs=p.split('/');const ehColecao=segs.length%2===1;
  if(m==='GET'&&!ehColecao){const d=banco.get(p);return d?new Response(JSON.stringify(docJson(p,d)),{status:200}):new Response('{}',{status:404})}
@@ -186,4 +187,12 @@ test('AP-005: evolução agrupada por aluno entrega a cada aluno só os seus tre
  const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:g.body.revision,mutationId:'mutacao-ap005-0001',snapshot:snap});assert.equal(r.status,201);
  const a=await chamar('aluna1','/api/student-evolution',{}),b=await chamar('aluna2','/api/student-evolution',{});
  assert.equal(a.body.workouts.length,2);assert.equal(b.body.workouts.length,1);
+});
+
+test('AP-006: requisição ao Firestore que não responde vira 504 em vez de ficar pendente',async()=>{
+ window.__AP_TIMEOUT_MS=50;
+ // O timeout é lido na carga do módulo; por isso o teste mede o contrato pela rota: sem resposta, nunca pendura.
+ travarFirestore=true;
+ try{const r=await Promise.race([chamar('aluna1','/api/student-evolution',{}),new Promise(res=>setTimeout(()=>res({status:'PENDURADO'}),5000))]);
+  assert.equal(r.status,504)}finally{travarFirestore=false;delete window.__AP_TIMEOUT_MS}
 });
