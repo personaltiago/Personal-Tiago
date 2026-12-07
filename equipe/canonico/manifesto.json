@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel",
+  "id": "pacote-1-12-350-evolucao-do-aluno-fundo-preto",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
-  "sha256": "3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
-  "versao_efetiva": "1.12.349",
-  "sequencia_efetiva": 455,
-  "proxima_versao_livre": "1.12.350",
-  "proxima_sequencia_livre": 456,
-  "impressao": "95b3239030a235951f98fc92c0f28c336c394b7d5b569939a174e30f1221a622"
+  "arquivo": "AgendaPersonal-1.12.350-Fundo-Preto-Para-Revisar.agenda.json",
+  "sha256": "9031ed245fbfb3c1a92a58cb5ed6fa548aa30599094c509ed22795558f529417",
+  "versao_efetiva": "1.12.350",
+  "sequencia_efetiva": 456,
+  "proxima_versao_livre": "1.12.351",
+  "proxima_sequencia_livre": 457,
+  "impressao": "609a72e83c131cd5679d72af1f58eea77e9f82b0c88a6d4eb38b6caabf379263"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1215,7 +1215,7 @@
    "status": {
     "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (fundo preto nas telas de Evolução do aluno); SHA-256 9031ed245fbfb3c1a92a58cb5ed6fa548aa30599094c509ed22795558f529417",
     "aprovado": "sim: o Tiago aprovou em 07/12/2026, depois das 11:16 ('Essa parte está aprovada'; confirmou na pergunta que vale para o cartão + fundo preto, 1.12.350) depois de ver as imagens",
-    "assinado": "não",
+    "assinado": "sim: PR #196 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47854658641-1 (arquivo AgendaPersonal-1.12.350-Fundo-Preto-Para-Revisar-Assinado.agenda.json)",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1900,7 +1900,7 @@
     "vezes": 1
    },
    "ap-evolucao-relatorio": {
-    "hash": "56c7e69ec663d7fed9e2201f2779fdfe6818f0d94ab8a21583e81d9f7a67013a",
+    "hash": "c37b4c3052067989641d85f29aab640163cf07d51a451cfd5f2b1f6efad3ac42",
     "area": "geral",
     "vezes": 1
    },
@@ -5532,6 +5532,10 @@
    {
     "hash": "56c7e69ec663d7fed9e2201f2779fdfe6818f0d94ab8a21583e81d9f7a67013a",
     "desde": "1.12.349"
+   },
+   {
+    "hash": "c37b4c3052067989641d85f29aab640163cf07d51a451cfd5f2b1f6efad3ac42",
+    "desde": "1.12.350"
    }
   ],
   "professor.html|ap-evolucao-pendente-aviso": [
