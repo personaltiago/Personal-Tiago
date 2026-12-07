@@ -522,6 +522,14 @@
    "publicado": "sim: workflow Publicar site do aluno concluído com sucesso às 10:28 (07/12/2026), versão 1.12.349; confirmado pelo Tiago no site (13:38)",
    "instalado": "não",
    "validado": "parcial: o Tiago conferiu no site do aluno (PDF removido, Compartilhar visível no Resumo, cartão igual à referência); não testado em aparelho de aluno real"
+  },
+  "1.12.350": {
+   "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (fotos de referência das medidas recodificadas em WebP); SHA-256 6f29a2055c017ba4589b5e257835a811507c926b494bc399844ea48219737374",
+   "aprovado": "não: o Tiago pediu para montar (07/12/2026, 'Pode'); a aprovação do pacote pronto ainda não foi dada",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

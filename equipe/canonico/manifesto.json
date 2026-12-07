@@ -93,6 +93,7 @@
   "AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.350-Fotos-Medidas-Leves-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1201,6 +1202,23 @@
     "publicado": "sim: workflow Publicar site do aluno concluído com sucesso às 10:28 (07/12/2026), versão 1.12.349; confirmado pelo Tiago no site (13:38)",
     "instalado": "não",
     "validado": "parcial: o Tiago conferiu no site do aluno (PDF removido, Compartilhar visível no Resumo, cartão igual à referência); não testado em aparelho de aluno real"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.350",
+   "sequencia": 456,
+   "arquivo": "AgendaPersonal-1.12.350-Fotos-Medidas-Leves-Para-Revisar.agenda.json",
+   "sha256": "6f29a2055c017ba4589b5e257835a811507c926b494bc399844ea48219737374",
+   "origem": "main",
+   "titulo": "Fotos de referência das medidas mais leves",
+   "status": {
+    "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (fotos de referência das medidas recodificadas em WebP); SHA-256 6f29a2055c017ba4589b5e257835a811507c926b494bc399844ea48219737374",
+    "aprovado": "não: o Tiago pediu para montar (07/12/2026, 'Pode'); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -7705,6 +7723,26 @@
    "depende_de": [
     "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
     "pacote-1-12-348-convite-para-escolher-o-pet"
+   ]
+  },
+  {
+   "id": "pacote-1-12-350-fotos-de-referencia-das-medidas-mais-leves",
+   "titulo": "Fotos de referência das medidas mais leves",
+   "tipo": "pacote-completo",
+   "versao": "1.12.350",
+   "sequencia": 456,
+   "arquivo": "AgendaPersonal-1.12.350-Fotos-Medidas-Leves-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "avaliacoes.html",
+     "id": "ap-fotos-medidas",
+     "area": "geral",
+     "antes": "3a4502a7582e125c3acac16201eb70cc1610270338256c3fb22b4eca1c22863c",
+     "depois": "a104b792adf8d512ede66c416a9d803b8b905cea69c6dd47f6be3fd5bf31a127"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor"
    ]
   }
  ],

@@ -1,0 +1,25 @@
+{
+ "versao": "1.12.350",
+ "sequencia": 456,
+ "titulo": "Fotos de referência das medidas mais leves",
+ "base": {
+  "referencia": "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel",
+  "impressao": "95b3239030a235951f98fc92c0f28c336c394b7d5b569939a174e30f1221a622"
+ },
+ "pedido": "Tiago (07/12/2026): \"Pode\" para recodificar as fotos de referência das medidas em WebP e liberar espaço no pacote (limite de 32 MiB do app); ele quer manter todas as fotos e o clique em Ver foto como estão.",
+ "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-350.cjs (fotos de tools/fotos-medidas-350/fotos.json, geradas por tools/fotos-medidas-350/codificar.py a partir do 1.12.349: mesmas dimensões, WebP qualidade 78)",
+ "alteracoes": [
+  {
+   "pagina": "avaliacoes.html",
+   "id": "ap-fotos-medidas",
+   "antes": "3a4502a7582e125c3acac16201eb70cc1610270338256c3fb22b4eca1c22863c",
+   "depois": "a104b792adf8d512ede66c416a9d803b8b905cea69c6dd47f6be3fd5bf31a127",
+   "motivo": "Só o conteúdo das 17 imagens do objeto assets (mesmos nomes de arquivo, mesmas dimensões, agora data:image/webp). O código, os estilos e as telas do bloco não mudam."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.349 devolve as fotos originais (mais pesadas)."
+ ]
+}
