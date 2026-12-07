@@ -1,0 +1,53 @@
+{
+ "versao": "1.12.344",
+ "sequencia": 450,
+ "titulo": "Aviso quando a evolução de um aluno não chega, e correções de velocidade da auditoria",
+ "base": {
+  "referencia": "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
+  "impressao": "63144e951748981466ee1e9d873bc22ef9ff350360c302cc27b00f5b39f6a062"
+ },
+ "pedido": "Tiago (06/12/2026): aprovou a ordem da auditoria e, ao ser proposto o aviso visual do AP-002 (1.12.344), respondeu \"Pode\".",
+ "aprovado_por": "PENDENTE: o Tiago pediu para montar o pacote; a aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-344.cjs (ap-servidor-firebase nas 3 páginas = tools/servidor-firebase/ponte.js atual; professor.html ganha o bloco ap-evolucao-pendente-aviso de tools/aviso-evolucao-344/aviso.js)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-servidor-firebase",
+   "antes": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+   "depois": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+   "motivo": "Ponte com as correções da auditoria: AP-002 (informa evolucaoPendente), AP-004 (fotos em lotes de 8), AP-005 (evolução agrupada por aluno), AP-006 (limite de 30 s no Firestore)."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-servidor-firebase",
+   "antes": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+   "depois": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+   "motivo": "Mesma ponte (cópia do professor)."
+  },
+  {
+   "pagina": "cadastro.html",
+   "id": "ap-servidor-firebase",
+   "antes": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+   "depois": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+   "motivo": "Mesma ponte (cópia do cadastro)."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-evolucao-pendente-aviso",
+   "antes": null,
+   "depois": "a5bc44a25a5db48bd99eec150a4289d2b59e15b6687360ed7fa12c9364ba6449",
+   "motivo": "Bloco novo: aviso visual com Tentar de novo quando a evolução de algum aluno não foi gravada. Só observa as respostas de POST /api/teacher-agenda."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
+   "depois": "01bcfa938c627a59c9be13e266c8fd682fe3490d7ede1d72e8ad27ac83833793",
+   "motivo": "Só a posição do bloco novo antes de </body>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.343 assinado remove o aviso e volta a ponte anterior."
+ ]
+}
