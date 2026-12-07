@@ -1,21 +1,33 @@
 'use strict';
 // Gera o 1.12.349 / 455 (sem assinatura) a partir da referência 1.12.348 / 454 (assinada).
-// Um só bloco novo em index.html (aluno): ap-sem-importar-pdf (tools/sem-importar-pdf-349/sem-pdf.js). Pedido do Tiago, 07/12/2026: o aluno não pode anexar PDF.
+// Duas mudanças em index.html (aluno), pedidas pelo Tiago em 07/12/2026:
+//  1) bloco novo ap-sem-importar-pdf (tools/sem-importar-pdf-349/sem-pdf.js): o aluno não pode anexar PDF;
+//  2) bloco ap-evolucao-relatorio: a aba "Compartilhar" passa a aparecer também quando a Evolução abre direto no Resumo (antes só aparecia depois de visitar Medidas, Peso ou Composição).
 // Uso: node tools/gerar-349.cjs [pacote-1.12.348.agenda.json] [saida.agenda.json]
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict'), crypto = require('node:crypto');
 const VERSION = '1.12.349', SEQUENCE = 455, BASE_VERSION = '1.12.348';
 const BASE_SHA = '77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3';
-const TITLE = 'Aluno não importa mais PDF';
-const SUMMARY = 'Some o botão de importar PDF da Evolução do aluno; as avaliações chegam pelo professor.';
-const NOTES = 'Aluno: a tela de Evolução (Avaliações corporais) não tem mais nenhum botão para importar PDF, a escolha de arquivo foi desativada e os textos foram ajustados. As avaliações continuam chegando pelo professor e o que o aluno já importou antes continua guardado e visível. Não mexe no professor, no descanso, nos alarmes, nas notificações nem nos dados. Inclui tudo do 1.12.348.';
+const TITLE = 'Evolução: sem PDF para o aluno e Compartilhar sempre visível';
+const SUMMARY = 'Aluno não importa PDF e a aba Compartilhar aparece logo no Resumo da Evolução.';
+const NOTES = 'Aluno, tela de Evolução: (1) não há mais nenhum botão para importar PDF (a escolha de arquivo foi desativada e os textos ajustados; o que o aluno já importou continua guardado); (2) a aba Compartilhar, que só aparecia depois de visitar Medidas, Peso ou Composição, agora aparece logo no Resumo. A imagem compartilhada é a mesma de sempre. Não mexe no professor, no descanso, nos alarmes, nas notificações nem nos dados. Inclui tudo do 1.12.348.';
 const BLOCO = fs.readFileSync(path.join(__dirname, 'sem-importar-pdf-349', 'sem-pdf.js'), 'utf8');
 assert.ok(!BLOCO.includes('</script'));
+function corrigirCompartilharNoResumo(html) {
+  const a = html.indexOf('<script id="ap-evolucao-relatorio">'), e = html.indexOf('</script>', a);
+  assert.ok(a > 0 && e > a, 'bloco ap-evolucao-relatorio não encontrado');
+  let b = html.slice(a, e);
+  const um = (velho, novo) => { assert.equal(b.split(velho).length, 2, 'trecho esperado uma vez: ' + velho.slice(0, 50)); b = b.replace(velho, () => novo); };
+  um("if(idx<0)return result;", "if(idx<0){bar.hidden=true;return result;}");
+  um("const rec=list[idx],old=idx>0?list[assCompare==='previous'?idx-1:0]:null;", "const rec=list[idx],old=idx>0?list[assCompare==='previous'?idx-1:0]:null;{const mCompartilhar=assessment(rec,variant,accent);prepareShare(rec,mCompartilhar,variant,fmt,ticket);bar.hidden=false;}");
+  return html.slice(0, a) + b + html.slice(e);
+}
 function gerar(basePath) {
   const bruto = fs.readFileSync(basePath);
   assert.equal(crypto.createHash('sha256').update(bruto).digest('hex'), BASE_SHA, 'a base não é o pacote 1.12.348');
   const { agendaSignature, ...base } = JSON.parse(bruto);
   assert.equal(base.version, BASE_VERSION);
   const files = { ...base.files };
+  files['index.html'] = corrigirCompartilharNoResumo(files['index.html']);
   const idx = files['index.html'];
   assert.equal(idx.split('id="ap-sem-importar-pdf"').length, 1);
   const fim = '</script></body></html>';

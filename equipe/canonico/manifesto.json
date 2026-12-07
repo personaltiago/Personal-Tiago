@@ -1191,11 +1191,11 @@
    "versao": "1.12.349",
    "sequencia": 455,
    "arquivo": "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
-   "sha256": "60c03d95e499aac736ef6412b70a586a8115d73fc8efc684068f00331e449a6d",
+   "sha256": "3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
    "origem": "main",
-   "titulo": "Aluno não importa mais PDF",
+   "titulo": "Evolução: sem PDF para o aluno e Compartilhar sempre visível",
    "status": {
-    "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF); SHA-256 60c03d95e499aac736ef6412b70a586a8115d73fc8efc684068f00331e449a6d",
+    "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF e Compartilhar visível no Resumo); SHA-256 3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
     "aprovado": "não: o Tiago pediu para montar (07/12/2026 09:57); a aprovação do pacote pronto ainda não foi dada",
     "assinado": "não",
     "publicado": "não",
@@ -7654,13 +7654,20 @@
    ]
   },
   {
-   "id": "pacote-1-12-349-aluno-nao-importa-mais-pdf",
-   "titulo": "Aluno não importa mais PDF",
+   "id": "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel",
+   "titulo": "Evolução: sem PDF para o aluno e Compartilhar sempre visível",
    "tipo": "pacote-completo",
    "versao": "1.12.349",
    "sequencia": 455,
    "arquivo": "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
    "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-relatorio",
+     "area": "geral",
+     "antes": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d",
+     "depois": "56c7e69ec663d7fed9e2201f2779fdfe6818f0d94ab8a21583e81d9f7a67013a"
+    },
     {
      "pagina": "index.html",
      "id": "ap-sem-importar-pdf",
@@ -7677,6 +7684,7 @@
     }
    ],
    "depende_de": [
+    "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
     "pacote-1-12-348-convite-para-escolher-o-pet"
    ]
   }

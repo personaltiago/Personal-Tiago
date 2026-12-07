@@ -1,15 +1,22 @@
 {
  "versao": "1.12.349",
  "sequencia": 455,
- "titulo": "Aluno não importa mais PDF",
+ "titulo": "Evolução: sem PDF para o aluno e Compartilhar sempre visível",
  "base": {
   "referencia": "pacote-1-12-348-convite-para-escolher-o-pet",
   "impressao": "a8195bb35aa2a9d527bdb2190a4625f1e9b53b040394496a92e77a3c76192f12"
  },
- "pedido": "Tiago (07/12/2026 09:57): o aluno não pode ter nenhuma maneira de anexar PDF (segurança).",
+ "pedido": "Tiago (07/12/2026 09:57 e 10:09): o aluno não pode ter nenhuma maneira de anexar PDF; e a Evolução deve ser como nas referências, com a aba Compartilhar visível.",
  "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
- "gerador": "tools/gerar-349.cjs (index.html ganha o bloco ap-sem-importar-pdf de tools/sem-importar-pdf-349/sem-pdf.js)",
+ "gerador": "tools/gerar-349.cjs (index.html ganha o bloco ap-sem-importar-pdf e duas trocas exatas em ap-evolucao-relatorio)",
  "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-relatorio",
+   "antes": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d",
+   "depois": "56c7e69ec663d7fed9e2201f2779fdfe6818f0d94ab8a21583e81d9f7a67013a",
+   "motivo": "Duas trocas exatas no renderAssessments: a aba Compartilhar passa a aparecer também no Resumo (prepara a imagem e mostra a aba quando há avaliação; esconde quando não há). Nada mais do bloco muda."
+  },
   {
    "pagina": "index.html",
    "id": "ap-sem-importar-pdf",
