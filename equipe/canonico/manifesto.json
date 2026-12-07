@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
+  "id": "pacote-1-12-344-aviso-quando-a-evolucao-de-um-aluno-nao-chega-e-correcoes-de-velocidade",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
-  "sha256": "9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
-  "versao_efetiva": "1.12.343",
-  "sequencia_efetiva": 449,
-  "proxima_versao_livre": "1.12.344",
-  "proxima_sequencia_livre": 450,
-  "impressao": "63144e951748981466ee1e9d873bc22ef9ff350360c302cc27b00f5b39f6a062"
+  "arquivo": "AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar.agenda.json",
+  "sha256": "fa92000810ec1c4d0ed43a5adcef4877a9ec60889600d6014b988328a148198b",
+  "versao_efetiva": "1.12.344",
+  "sequencia_efetiva": 450,
+  "proxima_versao_livre": "1.12.345",
+  "proxima_sequencia_livre": 451,
+  "impressao": "47e6b3297ffcda02be7425dbef726c8a94c928583f3f62ff9a803ddbb750aec3"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1106,8 +1106,8 @@
    "titulo": "Aviso quando a evolução de um aluno não chega, e correções de velocidade",
    "status": {
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-344.cjs a partir de 1.12.343/449 (aviso visual AP-002 e correções AP-004/005/006 da ponte); SHA-256 fa92000810ec1c4d0ed43a5adcef4877a9ec60889600d6014b988328a148198b",
-    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:01 ('Pôde')",
+    "assinado": "sim: PR #180 mesclado na main; o fluxo Assinar atualizações (execução 47719804653) terminou com sucesso e criou o pré-lançamento conteudo-47719804653-1 (arquivo AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar-Assinado.agenda.json)",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1117,7 +1117,7 @@
  "blocos": {
   "index.html": {
    "ap-servidor-firebase": {
-    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
     "area": "geral",
     "vezes": 1
    },
@@ -1804,7 +1804,7 @@
   },
   "professor.html": {
    "ap-servidor-firebase": {
-    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
     "area": "geral",
     "vezes": 1
    },
@@ -2598,8 +2598,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-evolucao-pendente-aviso": {
+    "hash": "a5bc44a25a5db48bd99eec150a4289d2b59e15b6687360ed7fa12c9364ba6449",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
+    "hash": "01bcfa938c627a59c9be13e266c8fd682fe3490d7ede1d72e8ad27ac83833793",
     "area": "geral",
     "vezes": 1
    }
@@ -2743,7 +2748,7 @@
   },
   "cadastro.html": {
    "ap-servidor-firebase": {
-    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
     "area": "geral",
     "vezes": 1
    },
@@ -4735,6 +4740,10 @@
    {
     "hash": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
     "desde": "1.12.342"
+   },
+   {
+    "hash": "01bcfa938c627a59c9be13e266c8fd682fe3490d7ede1d72e8ad27ac83833793",
+    "desde": "1.12.344"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -5307,6 +5316,10 @@
    {
     "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
     "desde": "1.12.339"
+   },
+   {
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+    "desde": "1.12.344"
    }
   ],
   "professor.html|ap-servidor-firebase": [
@@ -5321,6 +5334,10 @@
    {
     "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
     "desde": "1.12.339"
+   },
+   {
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+    "desde": "1.12.344"
    }
   ],
   "cadastro.html|ap-servidor-firebase": [
@@ -5335,6 +5352,10 @@
    {
     "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
     "desde": "1.12.339"
+   },
+   {
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+    "desde": "1.12.344"
    }
   ],
   "index.html|ap-sem-imagem-fundo": [
@@ -5363,6 +5384,12 @@
    {
     "hash": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d",
     "desde": "1.12.343"
+   }
+  ],
+  "professor.html|ap-evolucao-pendente-aviso": [
+   {
+    "hash": "a5bc44a25a5db48bd99eec150a4289d2b59e15b6687360ed7fa12c9364ba6449",
+    "desde": "1.12.344"
    }
   ]
  },
