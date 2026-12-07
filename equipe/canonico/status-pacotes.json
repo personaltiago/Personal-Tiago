@@ -498,6 +498,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.347": {
+   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-347.cjs a partir de 1.12.346/452 (Painel e Reposições só quando abertos); SHA-256 feaac4d8b0ce9cbf4b0e02e6270ad5112bc3230a67d3e196b694ed49d3134188",
+   "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

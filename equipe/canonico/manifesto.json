@@ -90,6 +90,7 @@
   "AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.345-Render-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1144,6 +1145,23 @@
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-346.cjs a partir de 1.12.345/451 (debounce das pesquisas); SHA-256 a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f",
     "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 21:16 ('pode assinar')",
     "assinado": "sim: PR #185 mesclado na main; o fluxo Assinar atualizações (execução 47728248211) terminou com sucesso e criou o pré-lançamento conteudo-47728248211-1",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.347",
+   "sequencia": 453,
+   "arquivo": "AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json",
+   "sha256": "feaac4d8b0ce9cbf4b0e02e6270ad5112bc3230a67d3e196b694ed49d3134188",
+   "origem": "main",
+   "titulo": "Salvar ainda mais rápido com muitos alunos",
+   "status": {
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-347.cjs a partir de 1.12.346/452 (Painel e Reposições só quando abertos); SHA-256 feaac4d8b0ce9cbf4b0e02e6270ad5112bc3230a67d3e196b694ed49d3134188",
+    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -7527,6 +7545,26 @@
      "area": "geral",
      "antes": "6e6628b571d60e70ebcfc5ae2bfe338e74416b450dfd08fe1c194955e14cbde7",
      "depois": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-345-app-do-professor-mais-rapido-com-muitos-alunos"
+   ]
+  },
+  {
+   "id": "pacote-1-12-347-salvar-ainda-mais-rapido-com-muitos-alunos",
+   "titulo": "Salvar ainda mais rápido com muitos alunos",
+   "tipo": "pacote-completo",
+   "versao": "1.12.347",
+   "sequencia": 453,
+   "arquivo": "AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-render-leve",
+     "area": "geral",
+     "antes": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314",
+     "depois": "f889545d2e8960b6fade5d984163c13dbb4c9a7bbafcbf3218a172137e2be26a"
     }
    ],
    "depende_de": [
