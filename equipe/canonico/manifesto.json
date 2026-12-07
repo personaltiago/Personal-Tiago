@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-345-app-do-professor-mais-rapido-com-muitos-alunos",
+  "id": "pacote-1-12-346-pesquisas-mais-leves",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.345-Render-Leve-Para-Revisar.agenda.json",
-  "sha256": "97c83f9c55f58b759c207ef19ba090f35900b06a7711f29c8ea3d16e38b97ac2",
-  "versao_efetiva": "1.12.345",
-  "sequencia_efetiva": 451,
-  "proxima_versao_livre": "1.12.346",
-  "proxima_sequencia_livre": 452,
-  "impressao": "a60ddb31062726849367f1763d2c6a1f04af4a596696ce9981c93e3b2347a73e"
+  "arquivo": "AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json",
+  "sha256": "a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f",
+  "versao_efetiva": "1.12.346",
+  "sequencia_efetiva": 452,
+  "proxima_versao_livre": "1.12.347",
+  "proxima_sequencia_livre": 453,
+  "impressao": "60bce8101119d6c474c565cb5339d2ec119016a8483f658d7487127d446c8279"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1142,8 +1142,8 @@
    "titulo": "Pesquisas mais leves",
    "status": {
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-346.cjs a partir de 1.12.345/451 (debounce das pesquisas); SHA-256 a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f",
-    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 21:16 ('pode assinar')",
+    "assinado": "sim: PR #185 mesclado na main; o fluxo Assinar atualizações (execução 47728248211) terminou com sucesso e criou o pré-lançamento conteudo-47728248211-1",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -2644,8 +2644,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-busca-debounce": {
+    "hash": "e137cab28ce6b98abfb9bdd80259f5066ab4ad6d4e623999d69893e944e57204",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "6e6628b571d60e70ebcfc5ae2bfe338e74416b450dfd08fe1c194955e14cbde7",
+    "hash": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670",
     "area": "geral",
     "vezes": 1
    }
@@ -4789,6 +4794,10 @@
    {
     "hash": "6e6628b571d60e70ebcfc5ae2bfe338e74416b450dfd08fe1c194955e14cbde7",
     "desde": "1.12.345"
+   },
+   {
+    "hash": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670",
+    "desde": "1.12.346"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -5441,6 +5450,12 @@
    {
     "hash": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314",
     "desde": "1.12.345"
+   }
+  ],
+  "professor.html|ap-busca-debounce": [
+   {
+    "hash": "e137cab28ce6b98abfb9bdd80259f5066ab4ad6d4e623999d69893e944e57204",
+    "desde": "1.12.346"
    }
   ]
  },
