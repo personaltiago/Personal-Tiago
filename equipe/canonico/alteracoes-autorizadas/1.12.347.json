@@ -1,0 +1,25 @@
+{
+ "versao": "1.12.347",
+ "sequencia": 453,
+ "titulo": "Salvar ainda mais rápido com muitos alunos",
+ "base": {
+  "referencia": "pacote-1-12-346-pesquisas-mais-leves",
+  "impressao": "60bce8101119d6c474c565cb5339d2ec119016a8483f658d7487127d446c8279"
+ },
+ "pedido": "Tiago (06/12/2026 21:43): \"Pode\" para tratar Painel e Reposições depois da medição com CPU 4x mais lenta (salvamento ~7 s -> ~1,4 s com 300 alunos).",
+ "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-347.cjs (professor.html ganha o bloco ap-render-leve de tools/render-leve-347/render-leve.js)",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-render-leve",
+   "antes": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314",
+   "depois": "f889545d2e8960b6fade5d984163c13dbb4c9a7bbafcbf3218a172137e2be26a",
+   "motivo": "Bloco ap-render-leve (1.12.345) ampliado: Painel/Mais e Reposições também só são redesenhados quando abertos; cabeçalho do professor, ponto de notificação e selo de mensalidades continuam atualizados; Reposições é desenhada por gancho no showScreen."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.346 assinado volta ao bloco anterior (Painel e Reposições redesenhados a cada salvamento)."
+ ]
+}

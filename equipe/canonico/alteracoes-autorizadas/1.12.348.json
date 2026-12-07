@@ -1,0 +1,39 @@
+{
+ "versao": "1.12.348",
+ "sequencia": 454,
+ "titulo": "Convite para escolher o pet",
+ "base": {
+  "referencia": "pacote-1-12-346-pesquisas-mais-leves",
+  "impressao": "60bce8101119d6c474c565cb5339d2ec119016a8483f658d7487127d446c8279"
+ },
+ "pedido": "Tiago (06/12/2026): cartão de convite do pet para aluno novo (imagem de referência enviada por ele); Quero meu pet leva à escolha normal, Agora não deixa tudo como estava.",
+ "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-348.cjs (index.html ganha o bloco ap-pet-convite de tools/pet-convite-348/convite.js; parte do pacote 1.12.347 ainda não assinado, PR #188)",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-render-leve",
+   "antes": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314",
+   "depois": "f889545d2e8960b6fade5d984163c13dbb4c9a7bbafcbf3218a172137e2be26a",
+   "motivo": "Herdado do 1.12.347 (PR #188, ainda não assinado): Painel/Mais e Reposições só redesenhados quando abertos."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-pet-convite",
+   "antes": null,
+   "depois": "b529e4dcb4ea03e6e89e0bb5fb6bfee50786829868b685d945c8fc65fc167b0c",
+   "motivo": "Bloco novo: cartão de convite do pet para aluno sem pet; resposta guardada por aluno neste aparelho."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "d664d6e43a570c4c70d9511890ccbd8eaa0b55de1b950a8c02afd435acf9a7b4",
+   "depois": "2cff40a7082ac760836a12a567f124ae8c7e6c4eec69e7f0f6866ac3a7c974ac",
+   "motivo": "Só a posição do bloco novo antes de </body>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.347 (ou o 1.12.346 assinado) remove o bloco; o painel volta ao botão + de sempre."
+ ]
+}
