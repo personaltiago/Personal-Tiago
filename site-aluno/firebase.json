@@ -21,10 +21,6 @@
             "value": "strict-origin-when-cross-origin"
           },
           {
-            "key": "X-Frame-Options",
-            "value": "DENY"
-          },
-          {
             "key": "Permissions-Policy",
             "value": "geolocation=(), microphone=(), payment=(), usb=(), camera=(self)"
           },
