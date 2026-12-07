@@ -522,6 +522,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.350": {
+   "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (fundo preto nas telas de Evolução do aluno); SHA-256 9031ed245fbfb3c1a92a58cb5ed6fa548aa30599094c509ed22795558f529417",
+   "aprovado": "sim: o Tiago aprovou em 07/12/2026, depois das 11:16 ('Essa parte está aprovada'; confirmou na pergunta que vale para o cartão + fundo preto, 1.12.350) depois de ver as imagens",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [
