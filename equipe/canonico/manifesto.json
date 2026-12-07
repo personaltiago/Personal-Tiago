@@ -93,6 +93,7 @@
   "AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.350-Fundo-Preto-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1198,6 +1199,23 @@
     "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF e Compartilhar visível no Resumo); SHA-256 3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
     "aprovado": "sim: o Tiago aprovou em 07/12/2026 10:16 ('Beleza pode assinar e me devolver aqui'), depois de ver a imagem de Compartilhar e a explicação do que mudou",
     "assinado": "sim: PR #194 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47840372157-1 (arquivo AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar-Assinado.agenda.json)",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.350",
+   "sequencia": 456,
+   "arquivo": "AgendaPersonal-1.12.350-Fundo-Preto-Para-Revisar.agenda.json",
+   "sha256": "9031ed245fbfb3c1a92a58cb5ed6fa548aa30599094c509ed22795558f529417",
+   "origem": "main",
+   "titulo": "Evolução do aluno: fundo preto",
+   "status": {
+    "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (fundo preto nas telas de Evolução do aluno); SHA-256 9031ed245fbfb3c1a92a58cb5ed6fa548aa30599094c509ed22795558f529417",
+    "aprovado": "não: o Tiago pediu o fundo preto (07/12/2026 11:01); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -7705,6 +7723,26 @@
    "depende_de": [
     "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
     "pacote-1-12-348-convite-para-escolher-o-pet"
+   ]
+  },
+  {
+   "id": "pacote-1-12-350-evolucao-do-aluno-fundo-preto",
+   "titulo": "Evolução do aluno: fundo preto",
+   "tipo": "pacote-completo",
+   "versao": "1.12.350",
+   "sequencia": 456,
+   "arquivo": "AgendaPersonal-1.12.350-Fundo-Preto-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-relatorio",
+     "area": "geral",
+     "antes": "56c7e69ec663d7fed9e2201f2779fdfe6818f0d94ab8a21583e81d9f7a67013a",
+     "depois": "c37b4c3052067989641d85f29aab640163cf07d51a451cfd5f2b1f6efad3ac42"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel"
    ]
   }
  ],
