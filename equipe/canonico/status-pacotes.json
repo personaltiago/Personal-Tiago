@@ -474,6 +474,22 @@
    "publicado": "sim: fluxo Publicar site do aluno (execução 47714644185, 06/12/2026 ~19:15, versão 1.12.343) terminou com sucesso no Firebase Hosting; a versão Android 'latest' do GitHub não mudou",
    "instalado": "sim: o Tiago confirmou no chat (06/12/2026 19:13, 'já instalei') a instalação do instalador assinado 1.12.343 no aparelho dele",
    "validado": "não"
+  },
+  "1.12.344": {
+   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-344.cjs a partir de 1.12.343/449 (aviso visual AP-002 e correções AP-004/005/006 da ponte); SHA-256 fa92000810ec1c4d0ed43a5adcef4877a9ec60889600d6014b988328a148198b",
+   "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:01 ('Pôde')",
+   "assinado": "sim: PR #180 mesclado na main; o fluxo Assinar atualizações (execução 47719804653) terminou com sucesso e criou o pré-lançamento conteudo-47719804653-1 (arquivo AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar-Assinado.agenda.json)",
+   "publicado": "sim: fluxo Publicar site do aluno (execução 47721431300, 06/12/2026 ~20:18, versão 1.12.344) terminou com sucesso no Firebase Hosting; as duas tentativas anteriores (47720376379 e 47721228082) falharam porque o status assinado ainda não estava na main; o instalador Android latest não foi tocado",
+   "instalado": "sim: o Tiago informou no chat (06/12/2026 20:16, 'eu instalei') e a tela do app mostrava Versão 1.12.344",
+   "validado": "não"
+  },
+  "1.12.345": {
+   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-345.cjs a partir de 1.12.344/450 (renderAll leve: só redesenha a tela aberta); SHA-256 97c83f9c55f58b759c207ef19ba090f35900b06a7711f29c8ea3d16e38b97ac2",
+   "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:36 ('Pode')",
+   "assinado": "sim: PR #183 mesclado na main; o fluxo Assinar atualizações (execução 47723822129) terminou com sucesso e criou o pré-lançamento conteudo-47723822129-1",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

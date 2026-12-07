@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
+  "id": "pacote-1-12-345-app-do-professor-mais-rapido-com-muitos-alunos",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
-  "sha256": "9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
-  "versao_efetiva": "1.12.343",
-  "sequencia_efetiva": 449,
-  "proxima_versao_livre": "1.12.344",
-  "proxima_sequencia_livre": 450,
-  "impressao": "63144e951748981466ee1e9d873bc22ef9ff350360c302cc27b00f5b39f6a062"
+  "arquivo": "AgendaPersonal-1.12.345-Render-Leve-Para-Revisar.agenda.json",
+  "sha256": "97c83f9c55f58b759c207ef19ba090f35900b06a7711f29c8ea3d16e38b97ac2",
+  "versao_efetiva": "1.12.345",
+  "sequencia_efetiva": 451,
+  "proxima_versao_livre": "1.12.346",
+  "proxima_sequencia_livre": 452,
+  "impressao": "a60ddb31062726849367f1763d2c6a1f04af4a596696ce9981c93e3b2347a73e"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -87,6 +87,8 @@
   "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.345-Render-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1094,12 +1096,46 @@
     "instalado": "sim: o Tiago confirmou no chat (06/12/2026 19:13, 'já instalei') a instalação do instalador assinado 1.12.343 no aparelho dele",
     "validado": "não"
    }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.344",
+   "sequencia": 450,
+   "arquivo": "AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar.agenda.json",
+   "sha256": "fa92000810ec1c4d0ed43a5adcef4877a9ec60889600d6014b988328a148198b",
+   "origem": "main",
+   "titulo": "Aviso quando a evolução de um aluno não chega, e correções de velocidade",
+   "status": {
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-344.cjs a partir de 1.12.343/449 (aviso visual AP-002 e correções AP-004/005/006 da ponte); SHA-256 fa92000810ec1c4d0ed43a5adcef4877a9ec60889600d6014b988328a148198b",
+    "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:01 ('Pôde')",
+    "assinado": "sim: PR #180 mesclado na main; o fluxo Assinar atualizações (execução 47719804653) terminou com sucesso e criou o pré-lançamento conteudo-47719804653-1 (arquivo AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar-Assinado.agenda.json)",
+    "publicado": "sim: fluxo Publicar site do aluno (execução 47721431300, 06/12/2026 ~20:18, versão 1.12.344) terminou com sucesso no Firebase Hosting; as duas tentativas anteriores (47720376379 e 47721228082) falharam porque o status assinado ainda não estava na main; o instalador Android latest não foi tocado",
+    "instalado": "sim: o Tiago informou no chat (06/12/2026 20:16, 'eu instalei') e a tela do app mostrava Versão 1.12.344",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.345",
+   "sequencia": 451,
+   "arquivo": "AgendaPersonal-1.12.345-Render-Leve-Para-Revisar.agenda.json",
+   "sha256": "97c83f9c55f58b759c207ef19ba090f35900b06a7711f29c8ea3d16e38b97ac2",
+   "origem": "main",
+   "titulo": "App do professor mais rápido com muitos alunos",
+   "status": {
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-345.cjs a partir de 1.12.344/450 (renderAll leve: só redesenha a tela aberta); SHA-256 97c83f9c55f58b759c207ef19ba090f35900b06a7711f29c8ea3d16e38b97ac2",
+    "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:36 ('Pode')",
+    "assinado": "sim: PR #183 mesclado na main; o fluxo Assinar atualizações (execução 47723822129) terminou com sucesso e criou o pré-lançamento conteudo-47723822129-1",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
   }
  ],
  "blocos": {
   "index.html": {
    "ap-servidor-firebase": {
-    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
     "area": "geral",
     "vezes": 1
    },
@@ -1786,7 +1822,7 @@
   },
   "professor.html": {
    "ap-servidor-firebase": {
-    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
     "area": "geral",
     "vezes": 1
    },
@@ -2580,8 +2616,18 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-evolucao-pendente-aviso": {
+    "hash": "a5bc44a25a5db48bd99eec150a4289d2b59e15b6687360ed7fa12c9364ba6449",
+    "area": "geral",
+    "vezes": 1
+   },
+   "ap-render-leve": {
+    "hash": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
+    "hash": "6e6628b571d60e70ebcfc5ae2bfe338e74416b450dfd08fe1c194955e14cbde7",
     "area": "geral",
     "vezes": 1
    }
@@ -2725,7 +2771,7 @@
   },
   "cadastro.html": {
    "ap-servidor-firebase": {
-    "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
     "area": "geral",
     "vezes": 1
    },
@@ -4717,6 +4763,14 @@
    {
     "hash": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
     "desde": "1.12.342"
+   },
+   {
+    "hash": "01bcfa938c627a59c9be13e266c8fd682fe3490d7ede1d72e8ad27ac83833793",
+    "desde": "1.12.344"
+   },
+   {
+    "hash": "6e6628b571d60e70ebcfc5ae2bfe338e74416b450dfd08fe1c194955e14cbde7",
+    "desde": "1.12.345"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -5289,6 +5343,10 @@
    {
     "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
     "desde": "1.12.339"
+   },
+   {
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+    "desde": "1.12.344"
    }
   ],
   "professor.html|ap-servidor-firebase": [
@@ -5303,6 +5361,10 @@
    {
     "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
     "desde": "1.12.339"
+   },
+   {
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+    "desde": "1.12.344"
    }
   ],
   "cadastro.html|ap-servidor-firebase": [
@@ -5317,6 +5379,10 @@
    {
     "hash": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
     "desde": "1.12.339"
+   },
+   {
+    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+    "desde": "1.12.344"
    }
   ],
   "index.html|ap-sem-imagem-fundo": [
@@ -5345,6 +5411,18 @@
    {
     "hash": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d",
     "desde": "1.12.343"
+   }
+  ],
+  "professor.html|ap-evolucao-pendente-aviso": [
+   {
+    "hash": "a5bc44a25a5db48bd99eec150a4289d2b59e15b6687360ed7fa12c9364ba6449",
+    "desde": "1.12.344"
+   }
+  ],
+  "professor.html|ap-render-leve": [
+   {
+    "hash": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314",
+    "desde": "1.12.345"
    }
   ]
  },
@@ -7317,6 +7395,82 @@
    ],
    "depende_de": [
     "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho"
+   ]
+  },
+  {
+   "id": "pacote-1-12-344-aviso-quando-a-evolucao-de-um-aluno-nao-chega-e-correcoes-de-velocidade",
+   "titulo": "Aviso quando a evolução de um aluno não chega, e correções de velocidade",
+   "tipo": "pacote-completo",
+   "versao": "1.12.344",
+   "sequencia": 450,
+   "arquivo": "AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+     "depois": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+     "depois": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-evolucao-pendente-aviso",
+     "area": "geral",
+     "antes": null,
+     "depois": "a5bc44a25a5db48bd99eec150a4289d2b59e15b6687360ed7fa12c9364ba6449"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "c369138955d9c90d7513204e23bf4fa30974156160a8faaab4c0b9191418ce26",
+     "depois": "01bcfa938c627a59c9be13e266c8fd682fe3490d7ede1d72e8ad27ac83833793"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "855d46689ed1972e1f4172074d945f3235158113f2d1010f100eed3d2383a969",
+     "depois": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-339-sons-do-treino-fora-do-servidor-do-chatgpt",
+    "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho"
+   ]
+  },
+  {
+   "id": "pacote-1-12-345-app-do-professor-mais-rapido-com-muitos-alunos",
+   "titulo": "App do professor mais rápido com muitos alunos",
+   "tipo": "pacote-completo",
+   "versao": "1.12.345",
+   "sequencia": 451,
+   "arquivo": "AgendaPersonal-1.12.345-Render-Leve-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-render-leve",
+     "area": "geral",
+     "antes": null,
+     "depois": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "01bcfa938c627a59c9be13e266c8fd682fe3490d7ede1d72e8ad27ac83833793",
+     "depois": "6e6628b571d60e70ebcfc5ae2bfe338e74416b450dfd08fe1c194955e14cbde7"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-344-aviso-quando-a-evolucao-de-um-aluno-nao-chega-e-correcoes-de-velocidade"
    ]
   }
  ],
