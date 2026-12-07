@@ -1198,9 +1198,9 @@
     "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF e Compartilhar visível no Resumo); SHA-256 3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
     "aprovado": "sim: o Tiago aprovou em 07/12/2026 10:16 ('Beleza pode assinar e me devolver aqui'), depois de ver a imagem de Compartilhar e a explicação do que mudou",
     "assinado": "sim: PR #194 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47840372157-1 (arquivo AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar-Assinado.agenda.json)",
-    "publicado": "não",
+    "publicado": "sim: workflow Publicar site do aluno concluído com sucesso às 10:28 (07/12/2026), versão 1.12.349; confirmado pelo Tiago no site (13:38)",
     "instalado": "não",
-    "validado": "não"
+    "validado": "parcial: o Tiago conferiu no site do aluno (PDF removido, Compartilhar visível no Resumo, cartão igual à referência); não testado em aparelho de aluno real"
    }
   }
  ],
