@@ -490,6 +490,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.346": {
+   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-346.cjs a partir de 1.12.345/451 (debounce das pesquisas); SHA-256 a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f",
+   "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

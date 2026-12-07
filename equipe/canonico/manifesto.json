@@ -89,6 +89,7 @@
   "AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.345-Render-Leve-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1126,6 +1127,23 @@
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-345.cjs a partir de 1.12.344/450 (renderAll leve: só redesenha a tela aberta); SHA-256 97c83f9c55f58b759c207ef19ba090f35900b06a7711f29c8ea3d16e38b97ac2",
     "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:36 ('Pode')",
     "assinado": "sim: PR #183 mesclado na main; o fluxo Assinar atualizações (execução 47723822129) terminou com sucesso e criou o pré-lançamento conteudo-47723822129-1",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.346",
+   "sequencia": 452,
+   "arquivo": "AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json",
+   "sha256": "a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f",
+   "origem": "main",
+   "titulo": "Pesquisas mais leves",
+   "status": {
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-346.cjs a partir de 1.12.345/451 (debounce das pesquisas); SHA-256 a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f",
+    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -7471,6 +7489,33 @@
    ],
    "depende_de": [
     "pacote-1-12-344-aviso-quando-a-evolucao-de-um-aluno-nao-chega-e-correcoes-de-velocidade"
+   ]
+  },
+  {
+   "id": "pacote-1-12-346-pesquisas-mais-leves",
+   "titulo": "Pesquisas mais leves",
+   "tipo": "pacote-completo",
+   "versao": "1.12.346",
+   "sequencia": 452,
+   "arquivo": "AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-busca-debounce",
+     "area": "geral",
+     "antes": null,
+     "depois": "e137cab28ce6b98abfb9bdd80259f5066ab4ad6d4e623999d69893e944e57204"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "6e6628b571d60e70ebcfc5ae2bfe338e74416b450dfd08fe1c194955e14cbde7",
+     "depois": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-345-app-do-professor-mais-rapido-com-muitos-alunos"
    ]
   }
  ],
