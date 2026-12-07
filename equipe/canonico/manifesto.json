@@ -1180,8 +1180,8 @@
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
     "aprovado": "sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema)",
     "assinado": "sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar-Assinado.agenda.json)",
-    "publicado": "não",
-    "instalado": "não",
+    "publicado": "sim: fluxo Publicar site do aluno (execução 47830430952, 07/12/2026, versão 1.12.348) terminou com sucesso no Firebase Hosting, depois do ajuste do PR #191 (escolher o arquivo assinado pela versão); a tentativa anterior (47828827897) falhou por haver dois assinados no mesmo pré-lançamento",
+    "instalado": "sim: o Tiago informou no chat (07/12/2026 09:21, 'Eu instalei'); falta confirmar a versão que o app mostra",
     "validado": "não"
    }
   }
