@@ -1108,8 +1108,8 @@
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-344.cjs a partir de 1.12.343/449 (aviso visual AP-002 e correções AP-004/005/006 da ponte); SHA-256 fa92000810ec1c4d0ed43a5adcef4877a9ec60889600d6014b988328a148198b",
     "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:01 ('Pôde')",
     "assinado": "sim: PR #180 mesclado na main; o fluxo Assinar atualizações (execução 47719804653) terminou com sucesso e criou o pré-lançamento conteudo-47719804653-1 (arquivo AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar-Assinado.agenda.json)",
-    "publicado": "não",
-    "instalado": "não",
+    "publicado": "sim: fluxo Publicar site do aluno (execução 47721431300, 06/12/2026 ~20:18, versão 1.12.344) terminou com sucesso no Firebase Hosting; as duas tentativas anteriores (47720376379 e 47721228082) falharam porque o status assinado ainda não estava na main; o instalador Android latest não foi tocado",
+    "instalado": "sim: o Tiago informou no chat (06/12/2026 20:16, 'eu instalei') e a tela do app mostrava Versão 1.12.344",
     "validado": "não"
    }
   }
