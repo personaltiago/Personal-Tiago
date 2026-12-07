@@ -1,0 +1,32 @@
+{
+ "versao": "1.12.346",
+ "sequencia": 452,
+ "titulo": "Pesquisas mais leves",
+ "base": {
+  "referencia": "pacote-1-12-345-app-do-professor-mais-rapido-com-muitos-alunos",
+  "impressao": "a60ddb31062726849367f1763d2c6a1f04af4a596696ce9981c93e3b2347a73e"
+ },
+ "pedido": "Tiago (06/12/2026 21:10): \"vamos continuar com o resto ... esse app tem que ficar bom\"; o debounce das pesquisas foi apontado por mim antes como próximo item.",
+ "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-346.cjs (professor.html ganha o bloco ap-busca-debounce de tools/busca-debounce-346/busca.js)",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-busca-debounce",
+   "antes": null,
+   "depois": "e137cab28ce6b98abfb9bdd80259f5066ab4ad6d4e623999d69893e944e57204",
+   "motivo": "Bloco novo: as pesquisas esperam 200 ms de pausa na digitação e redesenham a lista uma vez; embrulha só o oninput que a tela já tinha."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "6e6628b571d60e70ebcfc5ae2bfe338e74416b450dfd08fe1c194955e14cbde7",
+   "depois": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670",
+   "motivo": "Só a posição do bloco novo antes de </body>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.345 assinado remove o bloco e volta a redesenhar a lista a cada tecla."
+ ]
+}
