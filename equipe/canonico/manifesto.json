@@ -91,6 +91,7 @@
   "AgendaPersonal-1.12.345-Render-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1160,6 +1161,23 @@
    "titulo": "Salvar ainda mais rápido com muitos alunos",
    "status": {
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-347.cjs a partir de 1.12.346/452 (Painel e Reposições só quando abertos); SHA-256 feaac4d8b0ce9cbf4b0e02e6270ad5112bc3230a67d3e196b694ed49d3134188",
+    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.348",
+   "sequencia": 454,
+   "arquivo": "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
+   "sha256": "8a9deef31227debcfdb0b19d42e0b94464e75d58c9474efc74de3765e1fc803f",
+   "origem": "main",
+   "titulo": "Convite para escolher o pet",
+   "status": {
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 8a9deef31227debcfdb0b19d42e0b94464e75d58c9474efc74de3765e1fc803f",
     "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
     "assinado": "não",
     "publicado": "não",
@@ -7569,6 +7587,33 @@
    ],
    "depende_de": [
     "pacote-1-12-345-app-do-professor-mais-rapido-com-muitos-alunos"
+   ]
+  },
+  {
+   "id": "pacote-1-12-348-convite-para-escolher-o-pet",
+   "titulo": "Convite para escolher o pet",
+   "tipo": "pacote-completo",
+   "versao": "1.12.348",
+   "sequencia": 454,
+   "arquivo": "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-pet-convite",
+     "area": "geral",
+     "antes": null,
+     "depois": "1677b2c8e5e4b477dbfbefa4d0c1d8d273d8a99283884871084f8ba2ef108d5c"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "d664d6e43a570c4c70d9511890ccbd8eaa0b55de1b950a8c02afd435acf9a7b4",
+     "depois": "2cff40a7082ac760836a12a567f124ae8c7e6c4eec69e7f0f6866ac3a7c974ac"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho"
    ]
   }
  ],
