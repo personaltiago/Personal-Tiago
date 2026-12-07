@@ -1,0 +1,32 @@
+{
+ "versao": "1.12.349",
+ "sequencia": 455,
+ "titulo": "Aviso antes de a agenda atingir o limite",
+ "base": {
+  "referencia": "pacote-1-12-348-convite-para-escolher-o-pet",
+  "impressao": "a8195bb35aa2a9d527bdb2190a4625f1e9b53b040394496a92e77a3c76192f12"
+ },
+ "pedido": "Tiago (07/12/2026): \"Bora continuar a arrumar\" depois da auditoria; AP-013 (limite de 8 MB da agenda sem aviso prévio).",
+ "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-349.cjs (professor.html ganha o bloco ap-limite-agenda-aviso de tools/aviso-limite-349/aviso.js)",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-limite-agenda-aviso",
+   "antes": null,
+   "depois": "2fb77d3bf8efefc7c7d69afee31466f9a3e3050db7431bbbf06c37c4fb8e6c57",
+   "motivo": "Bloco novo: faixa de aviso quando o envio da agenda passa de 6 MB."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670",
+   "depois": "7f88a6733b30fa0c2e6c0b173581cbbc4ce00022841e7a1e9903a86adeff3565",
+   "motivo": "Só a posição do bloco novo antes de </body>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.348 remove o bloco."
+ ]
+}

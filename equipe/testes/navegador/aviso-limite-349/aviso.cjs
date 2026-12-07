@@ -1,0 +1,21 @@
+'use strict';
+// Teste do aviso de limite da agenda (1.12.349) no Chrome. Uso: PWC=<caminho do playwright-core> CHROME=/usr/bin/google-chrome node aviso.cjs [pacote]
+const {chromium}=require(process.env.PWC||'playwright-core'),fs=require('fs'),path=require('path'),assert=require('assert');
+const raiz=path.resolve(__dirname,'../../../..'),pk=JSON.parse(fs.readFileSync(path.resolve(process.argv[2]||path.join(raiz,'AgendaPersonal-1.12.349-Limite-Agenda-Para-Revisar.agenda.json')),'utf8'));
+const m=/<script id="ap-limite-agenda-aviso">([\s\S]*?)<\/script>/.exec(pk.files['professor.html']);assert.ok(m,'bloco ausente no pacote');
+(async()=>{const br=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
+const page=await br.newPage({viewport:{width:390,height:844}});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><body><p>x</p></body>'}));await page.goto('http://app.test/');
+await page.evaluate(()=>{window.__chamadas=[];window.fetch=async(u,i)=>{window.__chamadas.push([String(u),(i&&i.method)||'GET',i&&i.body?i.body.length:0]);return {ok:true,tag:'resp-original'}}});
+await page.addScriptTag({content:m[1]});
+const post=n=>page.evaluate(async n=>{const r=await fetch('/api/teacher-agenda',{method:'POST',body:'a'.repeat(n)});return r.tag},n);
+const faixa=()=>page.evaluate(()=>document.getElementById('apLimiteAgendaAviso')?.textContent||null);
+assert.equal(await post(5*1048576),'resp-original');assert.equal(await faixa(),null,'5 MB não avisa');
+await page.evaluate(()=>fetch('/api/teacher-agenda?x=1'));assert.equal(await faixa(),null,'GET não avisa');
+await page.evaluate(()=>fetch('/api/outra',{method:'POST',body:'a'.repeat(7*1048576)}));assert.equal(await faixa(),null,'outra rota não avisa');
+assert.equal(await post(6.5*1048576),'resp-original');let t=await faixa();assert.ok(/6,5 MB de 8 MB/.test(t)&&/continuam no aparelho/.test(t),t);
+await post(6.6*1048576);assert.equal(await page.evaluate(()=>document.querySelectorAll('#apLimiteAgendaAviso').length),1,'não duplica');
+await post(7.8*1048576);t=await faixa();assert.ok(/7,8 MB/.test(t)&&/quase cheia/.test(t),t);
+await page.locator('#apLimiteAgendaAviso button').click();assert.equal(await faixa(),null,'× fecha');
+const ch=await page.evaluate(()=>window.__chamadas.length);assert.equal(ch,6,'todas as chamadas chegam ao fetch original: '+ch);
+assert.deepEqual(errs,[]);await page.screenshot({path:'/tmp/perf/limite.png'});console.log('OK aviso de limite: 5 MB/GET/outra rota não avisam; 6,5 e 7,8 MB avisam; fecha; envio inalterado');await br.close()})().catch(e=>{console.error(e.message);process.exit(1)});

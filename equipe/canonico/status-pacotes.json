@@ -514,6 +514,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.349": {
+   "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aviso quando a agenda passa de 6 MB; AP-013); SHA-256 8498ce87be99c9e81db916bc16a0b141272badcbb6f7e5b5ad4ec8a03dd8a6f5",
+   "aprovado": "não: o Tiago pediu para continuar as correções (07/12/2026 09:36); a aprovação do pacote pronto ainda não foi dada",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

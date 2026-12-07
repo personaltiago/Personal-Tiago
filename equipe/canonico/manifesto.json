@@ -92,6 +92,7 @@
   "AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.349-Limite-Agenda-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1180,6 +1181,23 @@
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
     "aprovado": "sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema)",
     "assinado": "sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar-Assinado.agenda.json)",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.349",
+   "sequencia": 455,
+   "arquivo": "AgendaPersonal-1.12.349-Limite-Agenda-Para-Revisar.agenda.json",
+   "sha256": "8498ce87be99c9e81db916bc16a0b141272badcbb6f7e5b5ad4ec8a03dd8a6f5",
+   "origem": "main",
+   "titulo": "Aviso antes de a agenda atingir o limite",
+   "status": {
+    "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aviso quando a agenda passa de 6 MB; AP-013); SHA-256 8498ce87be99c9e81db916bc16a0b141272badcbb6f7e5b5ad4ec8a03dd8a6f5",
+    "aprovado": "não: o Tiago pediu para continuar as correções (07/12/2026 09:36); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -7633,6 +7651,33 @@
    ],
    "depende_de": [
     "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho"
+   ]
+  },
+  {
+   "id": "pacote-1-12-349-aviso-antes-de-a-agenda-atingir-o-limite",
+   "titulo": "Aviso antes de a agenda atingir o limite",
+   "tipo": "pacote-completo",
+   "versao": "1.12.349",
+   "sequencia": 455,
+   "arquivo": "AgendaPersonal-1.12.349-Limite-Agenda-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-limite-agenda-aviso",
+     "area": "geral",
+     "antes": null,
+     "depois": "2fb77d3bf8efefc7c7d69afee31466f9a3e3050db7431bbbf06c37c4fb8e6c57"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670",
+     "depois": "7f88a6733b30fa0c2e6c0b173581cbbc4ce00022841e7a1e9903a86adeff3565"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-346-pesquisas-mais-leves"
    ]
   }
  ],
