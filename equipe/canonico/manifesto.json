@@ -1173,11 +1173,11 @@
    "versao": "1.12.348",
    "sequencia": 454,
    "arquivo": "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
-   "sha256": "8a9deef31227debcfdb0b19d42e0b94464e75d58c9474efc74de3765e1fc803f",
+   "sha256": "77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
    "origem": "main",
    "titulo": "Convite para escolher o pet",
    "status": {
-    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 8a9deef31227debcfdb0b19d42e0b94464e75d58c9474efc74de3765e1fc803f",
+    "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
     "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
     "assinado": "não",
     "publicado": "não",
@@ -7602,7 +7602,7 @@
      "id": "ap-pet-convite",
      "area": "geral",
      "antes": null,
-     "depois": "1677b2c8e5e4b477dbfbefa4d0c1d8d273d8a99283884871084f8ba2ef108d5c"
+     "depois": "b529e4dcb4ea03e6e89e0bb5fb6bfee50786829868b685d945c8fc65fc167b0c"
     },
     {
      "pagina": "index.html",

@@ -508,7 +508,7 @@
    "validado": "não"
   },
   "1.12.348": {
-   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 8a9deef31227debcfdb0b19d42e0b94464e75d58c9474efc74de3765e1fc803f",
+   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
    "assinado": "não",
    "publicado": "não",
