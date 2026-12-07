@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-348-convite-para-escolher-o-pet",
+  "id": "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
-  "sha256": "77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
-  "versao_efetiva": "1.12.348",
-  "sequencia_efetiva": 454,
-  "proxima_versao_livre": "1.12.349",
-  "proxima_sequencia_livre": 455,
-  "impressao": "a8195bb35aa2a9d527bdb2190a4625f1e9b53b040394496a92e77a3c76192f12"
+  "arquivo": "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
+  "sha256": "3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
+  "versao_efetiva": "1.12.349",
+  "sequencia_efetiva": 455,
+  "proxima_versao_livre": "1.12.350",
+  "proxima_sequencia_livre": 456,
+  "impressao": "95b3239030a235951f98fc92c0f28c336c394b7d5b569939a174e30f1221a622"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1196,8 +1196,8 @@
    "titulo": "Evolução: sem PDF para o aluno e Compartilhar sempre visível",
    "status": {
     "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF e Compartilhar visível no Resumo); SHA-256 3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
-    "aprovado": "não: o Tiago pediu para montar (07/12/2026 09:57); a aprovação do pacote pronto ainda não foi dada",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago aprovou em 07/12/2026 10:16 ('Beleza pode assinar e me devolver aqui'), depois de ver a imagem de Compartilhar e a explicação do que mudou",
+    "assinado": "sim: PR #194 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47840372157-1 (arquivo AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar-Assinado.agenda.json)",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1882,7 +1882,7 @@
     "vezes": 1
    },
    "ap-evolucao-relatorio": {
-    "hash": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d",
+    "hash": "56c7e69ec663d7fed9e2201f2779fdfe6818f0d94ab8a21583e81d9f7a67013a",
     "area": "geral",
     "vezes": 1
    },
@@ -1891,8 +1891,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-sem-importar-pdf": {
+    "hash": "c9adcc642ee1f6dfb48b019d81ca12512d22597ddab7fcd7452ec91686321b82",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "2cff40a7082ac760836a12a567f124ae8c7e6c4eec69e7f0f6866ac3a7c974ac",
+    "hash": "928908ee6fcd16ea65dfaaba4b97e816d6f49c368cebc05aac5654cdf1779250",
     "area": "geral",
     "vezes": 1
    }
@@ -3817,6 +3822,10 @@
    {
     "hash": "2cff40a7082ac760836a12a567f124ae8c7e6c4eec69e7f0f6866ac3a7c974ac",
     "desde": "1.12.348"
+   },
+   {
+    "hash": "928908ee6fcd16ea65dfaaba4b97e816d6f49c368cebc05aac5654cdf1779250",
+    "desde": "1.12.349"
    }
   ],
   "professor.html|ap-native-store": [
@@ -5501,6 +5510,10 @@
    {
     "hash": "9b8c7ce7ed714857cb621fd2dc41d22e8dba0577478f901b30f187fcb999737d",
     "desde": "1.12.343"
+   },
+   {
+    "hash": "56c7e69ec663d7fed9e2201f2779fdfe6818f0d94ab8a21583e81d9f7a67013a",
+    "desde": "1.12.349"
    }
   ],
   "professor.html|ap-evolucao-pendente-aviso": [
@@ -5529,6 +5542,12 @@
    {
     "hash": "b529e4dcb4ea03e6e89e0bb5fb6bfee50786829868b685d945c8fc65fc167b0c",
     "desde": "1.12.348"
+   }
+  ],
+  "index.html|ap-sem-importar-pdf": [
+   {
+    "hash": "c9adcc642ee1f6dfb48b019d81ca12512d22597ddab7fcd7452ec91686321b82",
+    "desde": "1.12.349"
    }
   ]
  },
