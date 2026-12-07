@@ -1,0 +1,32 @@
+{
+ "versao": "1.12.345",
+ "sequencia": 451,
+ "titulo": "App do professor mais rápido com muitos alunos",
+ "base": {
+  "referencia": "pacote-1-12-344-aviso-quando-a-evolucao-de-um-aluno-nao-chega-e-correcoes-de-velocidade",
+  "impressao": "47e6b3297ffcda02be7425dbef726c8a94c928583f3f62ff9a803ddbb750aec3"
+ },
+ "pedido": "Tiago (06/12/2026 20:26): relatou que o app fica mais pesado a cada aluno e respondeu \"então você pode continuar melhorando\" depois da medição e da proposta de redesenhar só a tela aberta.",
+ "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-345.cjs (professor.html ganha o bloco ap-render-leve de tools/render-leve-345/render-leve.js)",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-render-leve",
+   "antes": null,
+   "depois": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314",
+   "motivo": "Bloco novo: dentro do renderAll, Semana, Disponibilidade, Treinos, Financeiro e Hoje só são redesenhadas quando abertas; o showScreen já as desenha ao entrar; o selo de mensalidades continua atualizado."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "01bcfa938c627a59c9be13e266c8fd682fe3490d7ede1d72e8ad27ac83833793",
+   "depois": "6e6628b571d60e70ebcfc5ae2bfe338e74416b450dfd08fe1c194955e14cbde7",
+   "motivo": "Só a posição do bloco novo antes de </body>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.344 assinado remove o bloco e volta a redesenhar todas as telas a cada salvamento."
+ ]
+}
