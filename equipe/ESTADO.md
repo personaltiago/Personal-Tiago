@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**07/12/2026 (Claude): Tiago aprovou o 1.12.350 (fundo preto + cartão de compartilhar) e o PR #196 foi mesclado: assinado (pré-lançamento conteudo-47854658641-1). Ainda não publicado nem instalado. Pendente: botão Compartilhar no APK (WebView sem navigator.share de arquivos) exige mudança nativa no Android.**
+
 **07/12/2026 (Claude): PROPOSTO 1.12.350 / 456 (sem assinar): fundo preto nas abas Medidas, Peso e Composição da Evolução do aluno (pedido do Tiago às 11:01; com tema verde o fundo ficava oliva). Gerador tools/gerar-350.cjs a partir do 1.12.349/455; uma troca exata em `ap-evolucao-relatorio` (reference341): antes de recolorir a imagem de referência, o azul-marinho do fundo, alcançado a partir das bordas, vira preto. Cartões, textos, abas e imagem de Compartilhar não mudam. SHA-256 do arquivo: ver status-pacotes.json. Testes: verificador (aprovado, só ap-evolucao-relatorio alterado, autorizado), testar-verificador 46/46, mecanismo real aprovado, testes oficiais Android 18/18, funcionalidades aprovado (2 avisos antigos), Chrome navegador/fundo-preto-350 (temas verde, amarelo, rosa e azul; falha no 349 e passa no 350), sem-importar-pdf-349 e pet-convite-348 seguem passando. Reverter: reinstalar o 1.12.349. Instalar só depois da aprovação do Tiago.**
 
 **07/12/2026 (Claude): Tiago aprovou (10:16) e o PR #194 foi mesclado: 1.12.349 assinado (pré-lançamento conteudo-47840372157-1). A referência passa a ser o 1.12.349. Ainda não publicado nem instalado.**
