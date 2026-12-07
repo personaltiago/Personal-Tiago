@@ -41,7 +41,7 @@ jobs:
           tag=$(node -e "const m=require('./equipe/canonico/manifesto.json');const p=m.pacotes.find(x=>x.versao===process.argv[1]&&x.tipo==='pacote-completo');const t=(String(p?.status?.assinado||'').match(/conteudo-\d+-\d+/)||[])[0];if(!t)process.exit(1);console.log(t)" "$VERSAO")
           autor=$(gh api "repos/${{ github.repository }}/releases/tags/$tag" --jq '.author.login')
           test "$autor" = "github-actions[bot]"
-          asset=$(gh api "repos/${{ github.repository }}/releases/tags/$tag" --jq '[.assets[]|select(.name|endswith("-Assinado.agenda.json"))]|if length==1 then .[0].id else error("esperava 1 arquivo assinado") end')
+          asset=$(gh api "repos/${{ github.repository }}/releases/tags/$tag" --jq "[.assets[]|select((.name|endswith(\"-Assinado.agenda.json\")) and (.name|contains(\"-${VERSAO}-\")))]|if length==1 then .[0].id else error(\"esperava 1 arquivo assinado da versão ${VERSAO}\") end")
           gh api "repos/${{ github.repository }}/releases/assets/$asset" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/pacote/assinado.agenda.json"
           node site-aluno/conferir-pacote.cjs "$VERSAO" "$RUNNER_TEMP/pacote/assinado.agenda.json"
           node site-aluno/montar.cjs "$RUNNER_TEMP/pacote/assinado.agenda.json" site-aluno/public
