@@ -1,0 +1,32 @@
+{
+ "versao": "1.12.349",
+ "sequencia": 455,
+ "titulo": "Aluno não importa mais PDF",
+ "base": {
+  "referencia": "pacote-1-12-348-convite-para-escolher-o-pet",
+  "impressao": "a8195bb35aa2a9d527bdb2190a4625f1e9b53b040394496a92e77a3c76192f12"
+ },
+ "pedido": "Tiago (07/12/2026 09:57): o aluno não pode ter nenhuma maneira de anexar PDF (segurança).",
+ "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-349.cjs (index.html ganha o bloco ap-sem-importar-pdf de tools/sem-importar-pdf-349/sem-pdf.js)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-sem-importar-pdf",
+   "antes": null,
+   "depois": "c9adcc642ee1f6dfb48b019d81ca12512d22597ddab7fcd7452ec91686321b82",
+   "motivo": "Bloco novo: esconde os botões de importar PDF da Evolução do aluno, desativa a escolha de arquivo e ajusta os textos. Nada é apagado."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "2cff40a7082ac760836a12a567f124ae8c7e6c4eec69e7f0f6866ac3a7c974ac",
+   "depois": "928908ee6fcd16ea65dfaaba4b97e816d6f49c368cebc05aac5654cdf1779250",
+   "motivo": "Só a posição do bloco novo antes de </body>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.348 devolve os botões de importar PDF."
+ ]
+}

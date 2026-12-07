@@ -514,6 +514,14 @@
    "publicado": "sim: fluxo Publicar site do aluno (execução 47830430952, 07/12/2026, versão 1.12.348) terminou com sucesso no Firebase Hosting, depois do ajuste do PR #191 (escolher o arquivo assinado pela versão); a tentativa anterior (47828827897) falhou por haver dois assinados no mesmo pré-lançamento",
    "instalado": "sim: o Tiago informou no chat (07/12/2026 09:21, 'Eu instalei'); falta confirmar a versão que o app mostra",
    "validado": "não"
+  },
+  "1.12.349": {
+   "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF); SHA-256 60c03d95e499aac736ef6412b70a586a8115d73fc8efc684068f00331e449a6d",
+   "aprovado": "não: o Tiago pediu para montar (07/12/2026 09:57); a aprovação do pacote pronto ainda não foi dada",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

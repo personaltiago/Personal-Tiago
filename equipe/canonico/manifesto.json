@@ -92,6 +92,7 @@
   "AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1182,6 +1183,23 @@
     "assinado": "sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar-Assinado.agenda.json)",
     "publicado": "sim: fluxo Publicar site do aluno (execução 47830430952, 07/12/2026, versão 1.12.348) terminou com sucesso no Firebase Hosting, depois do ajuste do PR #191 (escolher o arquivo assinado pela versão); a tentativa anterior (47828827897) falhou por haver dois assinados no mesmo pré-lançamento",
     "instalado": "sim: o Tiago informou no chat (07/12/2026 09:21, 'Eu instalei'); falta confirmar a versão que o app mostra",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.349",
+   "sequencia": 455,
+   "arquivo": "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
+   "sha256": "60c03d95e499aac736ef6412b70a586a8115d73fc8efc684068f00331e449a6d",
+   "origem": "main",
+   "titulo": "Aluno não importa mais PDF",
+   "status": {
+    "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF); SHA-256 60c03d95e499aac736ef6412b70a586a8115d73fc8efc684068f00331e449a6d",
+    "aprovado": "não: o Tiago pediu para montar (07/12/2026 09:57); a aprovação do pacote pronto ainda não foi dada",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não"
    }
   }
@@ -7633,6 +7651,33 @@
    ],
    "depende_de": [
     "pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho"
+   ]
+  },
+  {
+   "id": "pacote-1-12-349-aluno-nao-importa-mais-pdf",
+   "titulo": "Aluno não importa mais PDF",
+   "tipo": "pacote-completo",
+   "versao": "1.12.349",
+   "sequencia": 455,
+   "arquivo": "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-sem-importar-pdf",
+     "area": "geral",
+     "antes": null,
+     "depois": "c9adcc642ee1f6dfb48b019d81ca12512d22597ddab7fcd7452ec91686321b82"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "2cff40a7082ac760836a12a567f124ae8c7e6c4eec69e7f0f6866ac3a7c974ac",
+     "depois": "928908ee6fcd16ea65dfaaba4b97e816d6f49c368cebc05aac5654cdf1779250"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-348-convite-para-escolher-o-pet"
    ]
   }
  ],
