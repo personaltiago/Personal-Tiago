@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-346-pesquisas-mais-leves",
+  "id": "pacote-1-12-348-convite-para-escolher-o-pet",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json",
-  "sha256": "a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f",
-  "versao_efetiva": "1.12.346",
-  "sequencia_efetiva": 452,
-  "proxima_versao_livre": "1.12.347",
-  "proxima_sequencia_livre": 453,
-  "impressao": "60bce8101119d6c474c565cb5339d2ec119016a8483f658d7487127d446c8279"
+  "arquivo": "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
+  "sha256": "77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
+  "versao_efetiva": "1.12.348",
+  "sequencia_efetiva": 454,
+  "proxima_versao_livre": "1.12.349",
+  "proxima_sequencia_livre": 455,
+  "impressao": "a8195bb35aa2a9d527bdb2190a4625f1e9b53b040394496a92e77a3c76192f12"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1161,8 +1161,8 @@
    "titulo": "Salvar ainda mais rápido com muitos alunos",
    "status": {
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-347.cjs a partir de 1.12.346/452 (Painel e Reposições só quando abertos); SHA-256 feaac4d8b0ce9cbf4b0e02e6270ad5112bc3230a67d3e196b694ed49d3134188",
-    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema)",
+    "assinado": "sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar-Assinado.agenda.json); assinado junto com o 1.12.348, que o contém (PR #189 trouxe os dois commits; o PR #188 ficou redundante)",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1178,8 +1178,8 @@
    "titulo": "Convite para escolher o pet",
    "status": {
     "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
-    "aprovado": "não: o Tiago pediu para montar (06/12/2026 18:49); a aprovação do pacote pronto ainda não foi dada",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema)",
+    "assinado": "sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar-Assinado.agenda.json)",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1868,8 +1868,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-pet-convite": {
+    "hash": "b529e4dcb4ea03e6e89e0bb5fb6bfee50786829868b685d945c8fc65fc167b0c",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "d664d6e43a570c4c70d9511890ccbd8eaa0b55de1b950a8c02afd435acf9a7b4",
+    "hash": "2cff40a7082ac760836a12a567f124ae8c7e6c4eec69e7f0f6866ac3a7c974ac",
     "area": "geral",
     "vezes": 1
    }
@@ -2676,7 +2681,7 @@
     "vezes": 1
    },
    "ap-render-leve": {
-    "hash": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314",
+    "hash": "f889545d2e8960b6fade5d984163c13dbb4c9a7bbafcbf3218a172137e2be26a",
     "area": "geral",
     "vezes": 1
    },
@@ -3790,6 +3795,10 @@
    {
     "hash": "d664d6e43a570c4c70d9511890ccbd8eaa0b55de1b950a8c02afd435acf9a7b4",
     "desde": "1.12.342"
+   },
+   {
+    "hash": "2cff40a7082ac760836a12a567f124ae8c7e6c4eec69e7f0f6866ac3a7c974ac",
+    "desde": "1.12.348"
    }
   ],
   "professor.html|ap-native-store": [
@@ -5486,12 +5495,22 @@
    {
     "hash": "00e120598fc5a04032b0a782ea351bcc31a58065ef2b71f4904876748e152314",
     "desde": "1.12.345"
+   },
+   {
+    "hash": "f889545d2e8960b6fade5d984163c13dbb4c9a7bbafcbf3218a172137e2be26a",
+    "desde": "1.12.347"
    }
   ],
   "professor.html|ap-busca-debounce": [
    {
     "hash": "e137cab28ce6b98abfb9bdd80259f5066ab4ad6d4e623999d69893e944e57204",
     "desde": "1.12.346"
+   }
+  ],
+  "index.html|ap-pet-convite": [
+   {
+    "hash": "b529e4dcb4ea03e6e89e0bb5fb6bfee50786829868b685d945c8fc65fc167b0c",
+    "desde": "1.12.348"
    }
   ]
  },
