@@ -196,3 +196,41 @@ test('AP-006: requisição ao Firestore que não responde vira 504 em vez de fic
  try{const r=await Promise.race([chamar('aluna1','/api/student-evolution',{}),new Promise(res=>setTimeout(()=>res({status:'PENDURADO'}),5000))]);
   assert.equal(r.status,504)}finally{travarFirestore=false;delete window.__AP_TIMEOUT_MS}
 });
+
+test('AP-003: a ponte recusa no servidor o que o app deveria ter barrado (testes negativos da sincronização do professor)',async()=>{
+ const ok={agenda:{students:[{id:'n1'}]},assessments:{clients:[]}};
+ const enviar=(snapshot,extra={})=>chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:null,mutationId:'mutacao-neg-'+(++relogio)+'00000',snapshot,...extra});
+ const antes=[...banco.keys()].filter(k=>k.startsWith('professor/'+TEACHER+'/revisoes/')).length;
+ const recusa=async(nome,r,status)=>assert.equal(r.status,status,nome+' -> '+r.status+' '+JSON.stringify(r.body).slice(0,120));
+ // agenda no ponto de partida limpo desta prova: ainda não há agenda gravada depois do teste anterior? aceita 409 como "conflito de revisão" onde o ponteiro existe
+ const ptr=(await chamar(TEACHER,'/api/teacher-agenda',undefined,'GET')).body;const base=ptr.available?ptr.revision:null;
+ const env=(snapshot,extra={})=>chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:base,mutationId:'mutacao-neg-'+(++relogio)+'00000',snapshot,...extra});
+ await recusa('chave extra no snapshot',await env({...ok,extra:1}),422);
+ await recusa('sem agenda',await env({assessments:{clients:[]}}),422);
+ await recusa('students não é lista',await env({agenda:{students:{}},assessments:{clients:[]}}),422);
+ await recusa('clients ausente',await env({agenda:{students:[]},assessments:{}}),422);
+ await recusa('aluno sem id',await env({agenda:{students:[{nome:'x'}]},assessments:{clients:[]}}),422);
+ await recusa('ids de aluno repetidos',await env({agenda:{students:[{id:'a'},{id:'a'}]},assessments:{clients:[]}}),422);
+ await recusa('id gigante',await env({agenda:{students:[{id:'x'.repeat(201)}]},assessments:{clients:[]}}),422);
+ await recusa('__proto__ no meio dos dados',await env(JSON.parse('{"agenda":{"students":[],"__proto__":{"x":1}},"assessments":{"clients":[]}}')),422);
+ await recusa('constructor no meio dos dados',await env({agenda:{students:[],constructor:{a:1}},assessments:{clients:[]}}),422);
+ let fundo={};let p=fundo;for(let i=0;i<70;i++){p.n={};p=p.n}
+ await recusa('aninhamento acima de 64 níveis',await env({agenda:{students:[],fundo},assessments:{clients:[]}}),422);
+ await recusa('cronômetros do aparelho',await env({agenda:{students:[],lessonTimers:{}},assessments:{clients:[]}}),422);
+ await recusa('descanso do treino',await env({agenda:{students:[],workoutRest:{}},assessments:{clients:[]}}),422);
+ await recusa('rascunhos de treino',await env({agenda:{students:[],workoutDrafts:{}},assessments:{clients:[]}}),422);
+ await recusa('visual inválido',await env({...ok,appearance:{version:9,values:{}}}),422);
+ await recusa('acima de 8 MB',await env({agenda:{students:[{id:'g'}],grande:'z'.repeat(8*1024*1024+10)},assessments:{clients:[]}}),413);
+ await recusa('versão do protocolo desconhecida',await env(ok,{version:3}),422);
+ await recusa('baseRevision malformada',await env(ok,{baseRevision:'../../etc'}),422);
+ await recusa('mutationId curto',await env(ok,{mutationId:'curto'}),422);
+ await recusa('campo extra no corpo',await env(ok,{papel:'professor'}),422);
+ await recusa('corpo sem snapshot',await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:base,mutationId:'mutacao-neg-sem-snapshot'}),422);
+ // quem não é o professor não lê nem grava
+ await recusa('aluno ativo grava',await chamar('aluna1','/api/teacher-agenda',{version:2,baseRevision:base,mutationId:'mutacao-aluno-000001',snapshot:ok}),403);
+ await recusa('aluno pendente lê',await chamar('pendente','/api/teacher-agenda',undefined,'GET'),403);
+ await recusa('sem token',await window.fetch(ORIGEM+'/api/teacher-agenda',{method:'POST',body:'{}'}),401);
+ // nada disso pode ter gravado revisão nova
+ const depois=[...banco.keys()].filter(k=>k.startsWith('professor/'+TEACHER+'/revisoes/')).length;
+ assert.equal(depois,antes,'recusas não gravam nada no Firestore');
+});
