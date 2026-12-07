@@ -1,15 +1,15 @@
 'use strict';
-// Gera o 1.12.350 / 456 (sem assinatura) a partir da referência 1.12.349 / 455 (assinada).
+// Gera o 1.12.356 / 462 (sem assinatura) a partir da referência 1.12.349 / 455 (assinada).
 // Uma só mudança, em avaliacoes.html, bloco ap-fotos-medidas: as 17 fotos de referência (perímetros e dobras) passam a WebP
-// (tools/fotos-medidas-350/fotos.json, gerado por codificar.py: mesmas dimensões, qualidade 78). O código do bloco, os nomes e as telas não mudam.
-// Uso: node tools/gerar-350.cjs [pacote-1.12.349.agenda.json] [saida.agenda.json]
+// (tools/fotos-medidas-356/fotos.json, gerado por codificar.py: mesmas dimensões, qualidade 78). O código do bloco, os nomes e as telas não mudam.
+// Uso: node tools/gerar-356.cjs [pacote-1.12.349.agenda.json] [saida.agenda.json]
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict'), crypto = require('node:crypto');
-const VERSION = '1.12.350', SEQUENCE = 456, BASE_VERSION = '1.12.349';
+const VERSION = '1.12.356', SEQUENCE = 462, BASE_VERSION = '1.12.349';
 const BASE_SHA = '3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004';
 const TITLE = 'Fotos de referência das medidas mais leves';
 const SUMMARY = 'As 17 fotos de referência das medidas e dobras ficam com o mesmo tamanho e aparência, ocupando ~8x menos espaço.';
 const NOTES = 'Avaliação física: as 17 fotos de referência (perímetros e dobras cutâneas) que abrem em "Ver foto" foram recodificadas em WebP, com as mesmas dimensões. As telas, os botões, as miniaturas, o Anterior/Próxima e a troca Masculina/Feminina do peitoral continuam iguais. O pacote diminui cerca de 3,2 MB. Não mexe em dados, descanso, alarmes, notificações nem no professor. Inclui tudo do 1.12.349.';
-const FOTOS = JSON.parse(fs.readFileSync(path.join(__dirname, 'fotos-medidas-350', 'fotos.json'), 'utf8'));
+const FOTOS = JSON.parse(fs.readFileSync(path.join(__dirname, 'fotos-medidas-356', 'fotos.json'), 'utf8'));
 function trocarFotos(html) {
   const a = html.indexOf('<script id="ap-fotos-medidas">'), e = html.indexOf('</script>', a);
   assert.ok(a > 0 && e > a && html.indexOf('<script id="ap-fotos-medidas">', a + 1) < 0, 'bloco ap-fotos-medidas não encontrado uma vez');
@@ -32,7 +32,7 @@ function gerar(basePath) {
 if (require.main === module) {
   const root = path.resolve(__dirname, '..');
   const basePath = path.resolve(process.argv[2] || path.join(root, 'AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json'));
-  const destino = path.resolve(process.argv[3] || path.join(root, 'AgendaPersonal-1.12.350-Fotos-Medidas-Leves-Para-Revisar.agenda.json'));
+  const destino = path.resolve(process.argv[3] || path.join(root, 'AgendaPersonal-1.12.356-Fotos-Medidas-Leves-Para-Revisar.agenda.json'));
   const json = JSON.stringify(gerar(basePath));
   fs.writeFileSync(destino, json);
   console.log(destino);

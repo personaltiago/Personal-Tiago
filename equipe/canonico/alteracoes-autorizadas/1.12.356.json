@@ -1,6 +1,6 @@
 {
- "versao": "1.12.350",
- "sequencia": 456,
+ "versao": "1.12.356",
+ "sequencia": 462,
  "titulo": "Fotos de referência das medidas mais leves",
  "base": {
   "referencia": "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel",
@@ -8,7 +8,7 @@
  },
  "pedido": "Tiago (07/12/2026): \"Pode\" para recodificar as fotos de referência das medidas em WebP e liberar espaço no pacote (limite de 32 MiB do app); ele quer manter todas as fotos e o clique em Ver foto como estão.",
  "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
- "gerador": "tools/gerar-350.cjs (fotos de tools/fotos-medidas-350/fotos.json, geradas por tools/fotos-medidas-350/codificar.py a partir do 1.12.349: mesmas dimensões, WebP qualidade 78)",
+ "gerador": "tools/gerar-356.cjs (fotos de tools/fotos-medidas-356/fotos.json, geradas por tools/fotos-medidas-356/codificar.py a partir do 1.12.349: mesmas dimensões, WebP qualidade 78)",
  "alteracoes": [
   {
    "pagina": "avaliacoes.html",

@@ -1,11 +1,11 @@
 'use strict';
-// Teste do 1.12.350: as 17 fotos de referência das medidas, no Chrome, com o avaliacoes.html do próprio pacote.
+// Teste do 1.12.356: as 17 fotos de referência das medidas, no Chrome, com o avaliacoes.html do próprio pacote.
 // Abre cada "Ver foto" (9 perímetros e 7 dobras, com peitoral masculino e feminino), confere que a imagem carrega com as mesmas
 // dimensões da referência 1.12.349 e que a diferença de pixels para ela é pequena (PSNR). Também percorre Anterior/Próxima.
-// Uso: PWC=<playwright> CHROME=<chrome> node fotos.cjs [pacote-350] [pacote-349]
+// Uso: PWC=<playwright> CHROME=<chrome> node fotos.cjs [pacote-356] [pacote-349]
 const {chromium}=require(process.env.PWC||'playwright'),fs=require('fs'),path=require('path'),assert=require('assert');
 const raiz=path.resolve(__dirname,'../../../..');
-const novo=JSON.parse(fs.readFileSync(path.resolve(process.argv[2]||path.join(raiz,'AgendaPersonal-1.12.350-Fotos-Medidas-Leves-Para-Revisar.agenda.json')),'utf8'));
+const novo=JSON.parse(fs.readFileSync(path.resolve(process.argv[2]||path.join(raiz,'AgendaPersonal-1.12.356-Fotos-Medidas-Leves-Para-Revisar.agenda.json')),'utf8'));
 const base=JSON.parse(fs.readFileSync(path.resolve(process.argv[3]||path.join(raiz,'AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json')),'utf8'));
 async function colher(br,pk){
   const page=await br.newPage({viewport:{width:390,height:844}});const errs=[];page.on('pageerror',e=>errs.push(e.message));
@@ -50,4 +50,4 @@ for(let i=0;i<A.fotos.length;i++){const a=A.fotos[i],b=B.fotos[i];assert.equal(b
  assert.ok(p>=33,'foto muito diferente da original ('+p.toFixed(1)+' dB): '+a.chave);
  if(b.src)assert.ok(/data:image\/webp/.test(b.src),'não é WebP: '+b.chave)}
 console.log(linhas.join('\n'));
-console.log('OK fotos 350: '+B.fotos.length+' fotos abrem ('+B.botoes.length+' botões Ver foto com miniatura), mesmas dimensões da 1.12.349, pior PSNR '+pior.toFixed(1)+' dB, Anterior/Próxima e peitoral feminino funcionam, 0 erros');await br.close()})().catch(e=>{console.error('FALHOU',e.message);process.exit(1)});
+console.log('OK fotos 356: '+B.fotos.length+' fotos abrem ('+B.botoes.length+' botões Ver foto com miniatura), mesmas dimensões da 1.12.349, pior PSNR '+pior.toFixed(1)+' dB, Anterior/Próxima e peitoral feminino funcionam, 0 erros');await br.close()})().catch(e=>{console.error('FALHOU',e.message);process.exit(1)});

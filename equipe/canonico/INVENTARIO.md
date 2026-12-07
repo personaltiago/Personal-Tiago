@@ -72,7 +72,7 @@ Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifest
 | 1.12.347 | 453 | completo | 1.12.347-Painel-Leve-Para-Revisar (`feaac4d8b0ce`) | main | sim: PR do Claude (06/12/2026), gerado por tools/gerar-347.cjs a partir de 1.12.346/452 (Painel e Reposições só quando abertos); SHA-256 feaac4d8b0ce9cbf4b0e02e6270ad5112bc3230a67d3e196b694ed49d3134188 | sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema) | sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar-Assinado.agenda.json); assinado junto com o 1.12.348, que o contém (PR #189 trouxe os dois commits; o PR #188 ficou redundante) | não | não | não |
 | 1.12.348 | 454 | completo | 1.12.348-Convite-Pet-Para-Revisar (`77259c364429`) | main | sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3 | sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema) | sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar-Assinado.agenda.json) | sim: fluxo Publicar site do aluno (execução 47830430952, 07/12/2026, versão 1.12.348) terminou com sucesso no Firebase Hosting, depois do ajuste do PR #191 (escolher o arquivo assinado pela versão); a tentativa anterior (47828827897) falhou por haver dois assinados no mesmo pré-lançamento | sim: o Tiago informou no chat (07/12/2026 09:21, 'Eu instalei'); falta confirmar a versão que o app mostra | não |
 | 1.12.349 | 455 | completo | 1.12.349-Sem-Importar-Pdf-Para-Revisar (`3f3e10ed0708`) | main | sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF e Compartilhar visível no Resumo); SHA-256 3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004 | sim: o Tiago aprovou em 07/12/2026 10:16 ('Beleza pode assinar e me devolver aqui'), depois de ver a imagem de Compartilhar e a explicação do que mudou | sim: PR #194 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47840372157-1 (arquivo AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar-Assinado.agenda.json) | sim: workflow Publicar site do aluno concluído com sucesso às 10:28 (07/12/2026), versão 1.12.349; confirmado pelo Tiago no site (13:38) | não | parcial: o Tiago conferiu no site do aluno (PDF removido, Compartilhar visível no Resumo, cartão igual à referência); não testado em aparelho de aluno real |
-| 1.12.350 | 456 | completo | 1.12.350-Fotos-Medidas-Leves-Para-Revisar (`6f29a2055c01`) | main | sim: PR do Claude (07/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (fotos de referência das medidas recodificadas em WebP); SHA-256 6f29a2055c017ba4589b5e257835a811507c926b494bc399844ea48219737374 | não: o Tiago pediu para montar (07/12/2026, 'Pode'); a aprovação do pacote pronto ainda não foi dada | não | não | não | não |
+| 1.12.356 | 462 | completo | 1.12.356-Fotos-Medidas-Leves-Para-Revisar (`7e6d8534bfc2`) | main | sim: PR do Claude (07/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (fotos de referência das medidas recodificadas em WebP); SHA-256 7e6d8534bfc24f43329dc5f4ebb0c4d6bbc572171c97c46db4f5c901b5f5ee37 | não: o Tiago pediu para montar (07/12/2026, 'Pode'); a aprovação do pacote pronto ainda não foi dada | não | não | não | não |
 
 "publicado" = distribuído ao app web dos alunos ou ao repositório de distribuição; nenhuma evidência disso foi verificada pelo Claude.
 
@@ -80,7 +80,7 @@ Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifest
 
 Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou complemento) mudou em relação à anterior da cadeia (identificador estável `pacote-<versão>-<título>`). "evoluída" = uma versão posterior continuou o mesmo bloco; "AUSENTE" = o bloco não está como nenhuma versão posterior o deixou.
 
-| Funcionalidade | Versão | Blocos | Depende de | 1.12.340 | 1.12.342 | 1.12.343 | 1.12.344 | 1.12.345 | 1.12.346 | 1.12.347 | 1.12.348 | 1.12.349 | 1.12.350 |
+| Funcionalidade | Versão | Blocos | Depende de | 1.12.340 | 1.12.342 | 1.12.343 | 1.12.344 | 1.12.345 | 1.12.346 | 1.12.347 | 1.12.348 | 1.12.349 | 1.12.356 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | 1.12.274 | professor:#fora-dos-blocos | `base-1.12.273` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
 | `pacote-1-12-276-cadastro-e-instalacao-dos-alunos` | 1.12.276 | professor:ap-registration-link-editor-css, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) | ok (1 evoluído) |
@@ -145,11 +145,11 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `pacote-1-12-347-salvar-ainda-mais-rapido-com-muitos-alunos` | 1.12.347 | professor:ap-render-leve | `pacote-1-12-345-app-do-professor-mais-rapido-com-muitos-alunos` | posterior | posterior | posterior | posterior | posterior | posterior | incorporada | incorporada | incorporada | incorporada |
 | `pacote-1-12-348-convite-para-escolher-o-pet` | 1.12.348 | index:ap-pet-convite, index:#fora-dos-blocos | `pacote-1-12-342-evolucao-fisica-com-compartilhar-e-devedores-sem-arquivar-sozinho` | posterior | posterior | posterior | posterior | posterior | posterior | posterior | incorporada | ok (1 evoluído) | ok (1 evoluído) |
 | `pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel` | 1.12.349 | index:ap-evolucao-relatorio, index:ap-sem-importar-pdf, index:#fora-dos-blocos | `pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu`, `pacote-1-12-348-convite-para-escolher-o-pet` | posterior | posterior | posterior | posterior | posterior | posterior | posterior | posterior | incorporada | incorporada |
-| `pacote-1-12-350-fotos-de-referencia-das-medidas-mais-leves` | 1.12.350 | avaliacoes:ap-fotos-medidas | `pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor` | posterior | posterior | posterior | posterior | posterior | posterior | posterior | posterior | posterior | incorporada |
+| `pacote-1-12-356-fotos-de-referencia-das-medidas-mais-leves` | 1.12.356 | avaliacoes:ap-fotos-medidas | `pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor` | posterior | posterior | posterior | posterior | posterior | posterior | posterior | posterior | posterior | incorporada |
 
 ## 3. Correções por área da raiz da main
 
-| Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.340 | 1.12.342 | 1.12.343 | 1.12.344 | 1.12.345 | 1.12.346 | 1.12.347 | 1.12.348 | 1.12.349 | 1.12.350 |
+| Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.340 | 1.12.342 | 1.12.343 | 1.12.344 | 1.12.345 | 1.12.346 | 1.12.347 | 1.12.348 | 1.12.349 | 1.12.356 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída | evoluída | evoluída | evoluída | evoluída | evoluída | evoluída | evoluída | evoluída |
 | `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | presente | presente | presente | presente | presente | presente | presente | presente | presente | presente |
@@ -320,7 +320,7 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 | relogio | 7 | 0 | 0 | 0 |
 | sons | 12 | 0 | 0 | 0 |
 
-### 1.12.340 → 1.12.350
+### 1.12.340 → 1.12.356
 
 | Área | Iguais | Alterados | Removidos | Novos |
 |---|---|---|---|---|
@@ -338,7 +338,7 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 
 ## 6. Componentes compartilhados (aluno x professor)
 
-| Componente | 1.12.340 | 1.12.342 | 1.12.343 | 1.12.344 | 1.12.345 | 1.12.346 | 1.12.347 | 1.12.348 | 1.12.349 | 1.12.350 |
+| Componente | 1.12.340 | 1.12.342 | 1.12.343 | 1.12.344 | 1.12.345 | 1.12.346 | 1.12.347 | 1.12.348 | 1.12.349 | 1.12.356 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `ap-workout-audio` | igual | igual | igual | igual | igual | igual | igual | igual | igual | igual |
 | `ap-workout-audio-options-css` | igual | igual | igual | igual | igual | igual | igual | igual | igual | igual |
