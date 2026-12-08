@@ -66,3 +66,16 @@ test('regras atuais: a lista de exclusões do servidor é negada e o app segue s
   await assert.rejects(db.list('exclusoes'),e=>e.status===403);
   assert.deepEqual(await db.list('professor/'+TEACHER+'/excluidos'),[]);
 });
+
+test('diagnóstico: a ponte do 1.12.359 (referência) faz duas sincronizações seguidas no emulador?',async()=>{
+  const j2={location:{origin:'https://agenda-personal-bdb58.web.app'},fetch:(u,i)=>fetch(typeof u==='string'&&u.startsWith(PROD)?EMU+u.slice(PROD.length):u,i)};
+  new Function('window','globalThis',fs.readFileSync(path.resolve(__dirname,'../../../tools/exclusao-aluno/ponte-359.js'),'utf8'))(j2,j2);
+  const call=async(rota,body,metodo='POST')=>{const r=await j2.fetch(ORIGEM+rota,{method:metodo,headers:{Authorization:'Bearer '+token(TEACHER),'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});return {status:r.status,body:await r.json()};};
+  const ptr=await fetch(BASE+'/professor/'+TEACHER+'/agenda/atual',{headers:{Authorization:'Bearer '+token(TEACHER)}}).then(r=>r.json());
+  console.log('DIAG ponteiro updateTime',ptr.updateTime);
+  const pre=await fetch(BASE+'/professor/'+TEACHER+'/agenda/atual?currentDocument.updateTime='+encodeURIComponent(ptr.updateTime),{method:'PATCH',headers:{Authorization:'Bearer '+token(TEACHER),'Content-Type':'application/json'},body:JSON.stringify({fields:ptr.fields})});
+  console.log('DIAG PATCH com pré-condição',pre.status,(await pre.text()).slice(0,300));
+  const g=await call('/api/teacher-agenda?format=2',undefined,'GET');
+  const r=await call('/api/teacher-agenda',{version:2,baseRevision:g.body.revision,mutationId:'compat-referencia-0003',snapshot:{agenda:{students:[]},assessments:{clients:[]}}});
+  console.log('DIAG ponte 1.12.359 segunda sincronização',r.status,JSON.stringify(r.body));
+});
