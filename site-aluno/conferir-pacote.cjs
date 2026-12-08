@@ -13,7 +13,10 @@ if (!p) falha('versão fora da cadeia do manifesto');
 if (!/^sim/.test(p.status?.aprovado || '') || !/^sim/.test(p.status?.assinado || '')) falha('versão não está aprovada e assinada');
 const tag = (String(p.status.assinado).match(/conteudo-\d+-\d+/) || [])[0];
 if (!tag) falha('sem pré-lançamento registrado');
-const propostoTexto = fs.readFileSync(path.join(RAIZ, p.arquivo));
+// pacotes antigos foram tirados da raiz em 08/12/2026 (equipe/pacotes-antigos/); a versão em publicação costuma estar na raiz
+const propostoCaminho = [path.join(RAIZ, p.arquivo), path.join(RAIZ, 'equipe/pacotes-antigos', p.arquivo)].find(f => fs.existsSync(f));
+if (!propostoCaminho) falha('proposto da main não encontrado (nem na raiz, nem em equipe/pacotes-antigos)');
+const propostoTexto = fs.readFileSync(propostoCaminho);
 if (crypto.createHash('sha256').update(propostoTexto).digest('hex') !== p.sha256) falha('proposto da main difere do manifesto');
 const {agendaSignature, ...semAssinatura} = JSON.parse(fs.readFileSync(assinadoPath, 'utf8'));
 if (typeof agendaSignature !== 'string' || agendaSignature.length < 100) falha('arquivo sem assinatura');

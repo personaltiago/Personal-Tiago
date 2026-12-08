@@ -5,7 +5,9 @@ const fs = require('node:fs'), path = require('node:path'), os = require('node:o
 const {montar, distribuicao} = require('../../../site-aluno/montar.cjs'), {instalador} = require('../../../site-aluno/instalador-android.cjs');
 let ok = 0; const t = (nome, f) => { f(); ok++; console.log('OK   ' + nome); };
 const RAIZ = path.resolve(__dirname, '../../..');
-const pac = process.argv[2] || path.join(RAIZ, 'AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json');
+const PAC_335 = 'AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json';
+// o 1.12.335 foi tirado da raiz em 08/12/2026 (equipe/pacotes-antigos/); procura nas duas pastas
+const pac = process.argv[2] || [path.join(RAIZ, PAC_335), path.join(RAIZ, 'equipe/pacotes-antigos', PAC_335)].find(f => require('node:fs').existsSync(f));
 const validaApk = v => { // UpdateManifest.validate
   if (!v.available) return true;
   return v.format === 1 && v.appId === 'com.tiagolima.agendapersonal' && v.bridgeVersion === 3 && v.dataSchema === 4 && v.sequence >= 1
