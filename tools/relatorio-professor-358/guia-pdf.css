@@ -24,3 +24,6 @@
    tamanho por folha (a paginação passa as seções que não cabem para a folha seguinte); a página do aluno fica igual */
 .apg-prof{--apg-z:1.6;--apg-t:1.1}
 .apg-prof.apg-resumo-item{margin-top:8px}
+.apg-prof .apg-tabela{font-size:calc(14px * var(--apg-t,var(--pdf-type)) * var(--ap-ts,1) * var(--apg-z,1))}
+.apg-prof .apg-tabela th{font-size:calc(11.7px * var(--apg-t,var(--pdf-type)) * var(--ap-ts,1) * var(--apg-z,1))}
+.apg-prof .apg-tabela td{padding:7px 9px}

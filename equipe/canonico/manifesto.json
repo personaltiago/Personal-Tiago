@@ -1227,11 +1227,11 @@
    "versao": "1.12.358",
    "sequencia": 464,
    "arquivo": "AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar.agenda.json",
-   "sha256": "42977dc6c0b10ba7dd46a5a77601913b979bf06566ea31a24e7ead1d0f39a762",
+   "sha256": "d2ec0c40b0a4faa9580a0564ecf7e3872489b7e9232ca77f05cba23c79e068ec",
    "origem": "main",
    "titulo": "Avaliação: letra maior no guia do professor",
    "status": {
-    "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-358.cjs a partir de 1.12.357/463 (referência assinada): letra cerca de 60% maior e de tamanho fixo nas seções do professor do PDF da avaliação (guia, roteiro e indicadores explicados, inclusive nas folhas de continuação), resumo em uma coluna; SHA-256 42977dc6c0b10ba7dd46a5a77601913b979bf06566ea31a24e7ead1d0f39a762",
+    "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-358.cjs a partir de 1.12.357/463 (referência assinada): letra cerca de 60% maior e de tamanho fixo nas seções do professor do PDF da avaliação (guia, roteiro e indicadores explicados, inclusive nas folhas de continuação), resumo em uma coluna; SHA-256 d2ec0c40b0a4faa9580a0564ecf7e3872489b7e9232ca77f05cba23c79e068ec",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -7821,7 +7821,7 @@
      "id": "pdf-page-layout-source",
      "area": "avaliacoes",
      "antes": "b32926e31ad7af2cc86e816699b945189defbc002b05c923bf3d7f4aa08d648e",
-     "depois": "b1cbdecf832fd5e47b4ed29375b1c1e5c79309423e34694b700f8e68decc7a93"
+     "depois": "c7cf15ff99c74f4d6c55ad7a17f0e414b9e7c7f1941fc48c917b8192ddfca556"
     },
     {
      "pagina": "avaliacoes.html",
