@@ -16,15 +16,21 @@ let ok = 0, falhas = 0;
 const conferir = (nome, cond, detalhe = '') => { if (cond) ok++; else falhas++; console.log((cond ? 'OK   ' : 'FALHA') + ' ' + nome + (detalhe ? ' — ' + detalhe : '')); };
 
 // ---------------- Firestore falso (REST) com as travas das regras
-const banco = new Map(); let negarCommit = false, cairNa = 0, pedidos = 0;
+const banco = new Map(); let negarCommit = false, cairNa = 0, pedidos = 0, perderRespostaDoCommit = 0;
+const transacoes = new Map(); let nTx = 0; const versao = new Map(); let relogio = 0;
+const tocar = p => versao.set(p, 't' + (++relogio));
 const etapa = uid => (banco.get('exclusoes/' + uid) || {}).etapa || '';
 function aplicar(writes) {
   const prox = new Map(banco);
   for (const w of writes) {
-    if (w.delete) { prox.delete(w.delete.split('/documents/')[1]); continue; }
+    if (w.delete) { const c = w.delete.split('/documents/')[1], [col, uid] = c.split('/');
+      if (col === 'usuarios') { if (etapa(uid) !== 'iniciada') throw 403; if (c.split('/').length === 2 && prox.get(c) && prox.get(c).exclusaoGeracao !== banco.get('exclusoes/' + uid).geracao) throw 403; }
+      prox.delete(c); continue; }
     const p = w.update.name.split('/documents/')[1], dados = E.decodeFields(w.update.fields);
     for (const t of w.updateTransforms || []) dados[t.fieldPath] = new Date().toISOString();
     if (w.currentDocument?.exists && !prox.has(p)) throw 404;
+    if (w.currentDocument?.updateTime && versao.get(p) !== w.currentDocument.updateTime) throw 400;// pré-condição de versão
+    if (p.startsWith('exclusoes/') && w.updateMask && w.updateMask.fieldPaths.length === 0 && (prox.get(p)?.etapa !== 'iniciada')) throw 403;
     prox.set(p, w.updateMask ? {...prox.get(p), ...dados} : dados);
   }
   for (const w of writes.filter(x => x.update)) {
@@ -33,7 +39,7 @@ function aplicar(writes) {
     if (col === 'usuarios' && p.split('/').length === 2 && 'excluindo' in E.decodeFields(w.update.fields)) { const m = prox.get('exclusoes/' + uid); if (!m || m.etapa !== 'iniciada' || m.geracao !== d.exclusaoGeracao) throw 403; }
     if (col === 'exclusoes' && d.etapa === 'concluida' && prox.has('usuarios/' + uid)) throw 403;
   }
-  for (const [k, v] of prox) banco.set(k, v); for (const k of [...banco.keys()]) if (!prox.has(k)) banco.delete(k);
+  for (const [k, v] of prox) { if (JSON.stringify(banco.get(k)) !== JSON.stringify(v)) tocar(k); banco.set(k, v); } for (const k of [...banco.keys()]) if (!prox.has(k)) banco.delete(k);
 }
 async function firestore(route) {
   const req = route.request(), url = new URL(req.url()), metodo = req.method();
@@ -41,14 +47,25 @@ async function firestore(route) {
   const resp = (status, corpo) => route.fulfill({status, contentType: 'application/json', body: JSON.stringify(corpo)});
   const caminho = decodeURIComponent(url.pathname.replace(DOCS, '').replace(/^\//, ''));
   try {
-    if (metodo === 'POST' && url.pathname.endsWith('/documents:commit')) { if (negarCommit) return resp(403, {error: {message: 'PERMISSION_DENIED'}}); aplicar(JSON.parse(req.postData()).writes); return resp(200, {}); }
+    if (metodo === 'POST' && url.pathname.endsWith('/documents:beginTransaction')) { const id = 'tx' + (++nTx); transacoes.set(id, new Map()); return resp(200, {transaction: id}); }
+    if (metodo === 'POST' && url.pathname.endsWith('/documents:rollback')) { transacoes.delete(JSON.parse(req.postData()).transaction); return resp(200, {}); }
+    if (metodo === 'POST' && url.pathname.endsWith('/documents:commit')) {
+      if (negarCommit) return resp(403, {error: {message: 'PERMISSION_DENIED'}});
+      const corpo = JSON.parse(req.postData());
+      if (corpo.transaction) { const lidos = transacoes.get(corpo.transaction) || new Map(); transacoes.delete(corpo.transaction);
+        for (const [k, v] of lidos) if (JSON.stringify(banco.get(k) ?? null) !== v) return resp(409, {error: {message: 'ABORTED'}}); }
+      aplicar(corpo.writes);
+      if (perderRespostaDoCommit && corpo.writes.some(w => w.update?.name.includes('/exclusoes/'))) { perderRespostaDoCommit--; return route.abort('internetdisconnected'); }
+      return resp(200, {}); }
     if (metodo === 'DELETE') { const [col, uid] = caminho.split('/');
       if (col === 'usuarios') { if (etapa(uid) !== 'iniciada') return resp(403, {}); if (caminho.split('/').length === 2) { const u = banco.get(caminho); if (u && u.exclusaoGeracao !== banco.get('exclusoes/' + uid).geracao) return resp(403, {}); } }
       banco.delete(caminho); return resp(200, {}); }
     const partes = caminho.split('/');
     if (partes.length % 2 === 1) { const docs = [...banco.keys()].filter(k => k.startsWith(caminho + '/') && k.split('/').length === partes.length + 1).map(k => ({name: 'projects/x/databases/(default)/documents/' + k}));
       return resp(200, {documents: docs}); }
-    const d = banco.get(caminho); return d ? resp(200, {name: caminho, fields: E.encodeFields(d).fields}) : resp(404, {});
+    const tx = url.searchParams.get('transaction'); if (tx && transacoes.has(tx)) transacoes.get(tx).set(caminho, JSON.stringify(banco.get(caminho) ?? null));
+    const d = banco.get(caminho); if (d && !versao.has(caminho)) tocar(caminho);
+    return d ? resp(200, {name: caminho, fields: E.encodeFields(d).fields, updateTime: versao.get(caminho)}) : resp(404, {});
   } catch (e) { return resp(typeof e === 'number' ? e : 500, {error: {message: String(e)}}); }
 }
 function revisao(rev, snapshot) {
@@ -226,6 +243,88 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     await pg.waitForTimeout(1200);
     const ls = await pg.evaluate(() => ({a: localStorage.getItem('agenda_student_area_v2_uid-ana'), b: localStorage.getItem('agenda_student_v2_uid-ana:agenda_demo_x'), c: localStorage.getItem('outra_chave'), m: !!localStorage.getItem('agendaPersonalLimpeza_v1_uid-ana')}));
     conferir('aluno excluído: o aparelho apaga o que guardou desse login e mantém o resto', ls.a === null && ls.b === null && ls.c === 'fica' && ls.m, JSON.stringify(ls));
+    await ctx.close();
+  }
+  {
+    // Login já apagado pelo administrador: o Firebase recusa renovar o acesso → o aparelho limpa mesmo sem ler o marcador.
+    banco.clear();
+    const {ctx, pg} = await nova('/aluno.html', 'aluno-sem-login');
+    await pg.evaluate(async () => {
+      localStorage.setItem('agenda_student_area_v2_uid-zeca', '{"x":1}'); localStorage.setItem('agenda_student_v2_outro:x', 'pdf-do-outro');
+      const db = await new Promise(ok => { const r = indexedDB.open('agenda_personal_relatorios_pdf_v1', 1); r.onupgradeneeded = () => r.result.createObjectStore('pdfs', {keyPath: 'id'}); r.onsuccess = () => ok(r.result); });
+      await new Promise(ok => { const t = db.transaction('pdfs', 'readwrite'); t.objectStore('pdfs').put({id: 'pdf-zeca'}); t.objectStore('pdfs').put({id: 'pdf-do-outro'}); t.oncomplete = ok; }); db.close();
+      localStorage.setItem('agenda_student_v2_uid-zeca:agenda_demo_avaliacoes', '[{"pdf":"pdf-zeca"}]');
+      window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: {uid: 'uid-zeca', getIdToken: async force => { if (force) { const e = Error('x'); e.code = 'auth/user-not-found'; throw e; } return 't'; }}})}];
+      window.__antesDaLimpeza = true;
+      await APStudentDeletionCheck(); }).catch(() => {});
+    await pg.waitForTimeout(1500);
+    const r = await pg.evaluate(async () => { const db = await new Promise(ok => { const q = indexedDB.open('agenda_personal_relatorios_pdf_v1', 1); q.onsuccess = () => ok(q.result); });
+      const ids = await new Promise(ok => { const q = db.transaction('pdfs').objectStore('pdfs').getAllKeys(); q.onsuccess = () => ok(q.result); }); db.close();
+      return {area: localStorage.getItem('agenda_student_area_v2_uid-zeca'), escopo: localStorage.getItem('agenda_student_v2_uid-zeca:agenda_demo_avaliacoes'), outro: localStorage.getItem('agenda_student_v2_outro:x'), pdfs: ids, recarregou: window.__antesDaLimpeza !== true}; });
+    conferir('login apagado: limpa localStorage e PDFs desse login, mantém os do outro login e recarrega', r.area === null && r.escopo === null && r.outro === 'pdf-do-outro' && JSON.stringify(r.pdfs) === '["pdf-do-outro"]' && r.recarregou, JSON.stringify(r));
+    await ctx.close();
+  }
+  // ---------------- H. O servidor grava o início, mas a resposta se perde: a pendência fica e termina depois
+  {
+    banco.clear(); semear('uid-ana'); revisao('r1', {agenda: {students: [], payments: []}, assessments: {clients: []}}); banco.set('professor/' + T + '/agenda/atual', {revision: 'r1', anterior: '', partes: 1});
+    const {ctx, pg} = await nova('/prof.html', 'professor-resposta-perdida', {professor: true});
+    await preparar(pg); perderRespostaDoCommit = 1;
+    await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(1200);
+    const st = await statusTxt(pg), r = await leitura(pg);
+    conferir('resposta perdida: servidor travou, aparelho ainda não apagou, pendência mantida', banco.get('usuarios/uid-ana')?.excluindo === true && r.alunos.includes('s1') && Object.keys(r.exclusoes.jobs || {}).includes('s1') && /Não deu para confirmar/.test(st), st);
+    await pg.evaluate(() => APStudentDeletionUI.tick()); await pg.waitForTimeout(2000);
+    const r2 = await leitura(pg);
+    conferir('resposta perdida: na retomada, termina com a mesma geração', !r2.alunos.includes('s1') && Object.keys(r2.exclusoes.jobs || {}).length === 0 && banco.get('exclusoes/uid-ana')?.etapa === 'concluida' && ![...banco.keys()].some(k => k.startsWith('usuarios/uid-ana')));
+    await ctx.close();
+  }
+  // ---------------- I. Aparelho novo (sem nada guardado) recebe a exclusão iniciada em outro aparelho e termina
+  {
+    banco.clear(); semear('uid-ana'); revisao('r1', {agenda: {students: [], payments: []}, assessments: {clients: []}}); banco.set('professor/' + T + '/agenda/atual', {revision: 'r1', anterior: '', partes: 1});
+    const g = 'a'.repeat(32); banco.set('exclusoes/uid-ana', {uid: 'uid-ana', professorId: T, studentId: 's1', etapa: 'iniciada', iniciadaEm: '2026-12-08T12:00:00Z', geracao: g, historicoIds: ['s1']});
+    banco.set('usuarios/uid-ana', {...banco.get('usuarios/uid-ana'), excluindo: true, ativo: false, exclusaoGeracao: g});
+    const {ctx, pg} = await nova('/prof.html', 'professor-aparelho-novo', {professor: true});
+    await preparar(pg);
+    await pg.evaluate(() => APStudentDeletionUI.tick()); await pg.waitForTimeout(2500);
+    const r = await leitura(pg);
+    conferir('aparelho novo: adota a exclusão do servidor e termina', !r.alunos.includes('s1') && !r.avaliacoes.includes('ca') && banco.get('exclusoes/uid-ana')?.etapa === 'concluida' && ![...banco.keys()].some(k => k.startsWith('usuarios/uid-ana')), JSON.stringify(r.exclusoes));
+    await ctx.close();
+  }
+  // ---------------- J. Aparelho novo restaura backup antigo de um aluno excluído há tempos (dois ids, duas exclusões)
+  {
+    banco.clear(); banco.set('exclusoes/uid-ana', {uid: 'uid-ana', professorId: T, studentId: 's1-novo', etapa: 'concluida', geracao: 'b'.repeat(32), historicoIds: ['s1', 's1-novo']});
+    const {ctx, pg} = await nova('/prof.html', 'professor-backup-novo', {professor: true});
+    await preparar(pg);// o "backup" traz s1 (o id da PRIMEIRA exclusão), aulas, ficha e avaliação
+    await pg.evaluate(() => { dispatchEvent(new Event('ap-backup-ready')); }); await pg.waitForTimeout(2500);
+    const r = await leitura(pg);
+    conferir('backup antigo em aparelho novo: o aluno e o que era dele saem; o outro fica', !r.alunos.includes('s1') && r.alunos.includes('s2') && !r.fichas.includes('pa') && !r.avaliacoes.includes('ca') && r.avaliacoes.includes('cb'), JSON.stringify(r));
+    await ctx.close();
+  }
+  // ---------------- K. Aviso de 30 dias no Financeiro (nada é excluído sozinho)
+  {
+    const {ctx, pg} = await nova('/prof.html', 'professor-30-dias');
+    const n = await pg.evaluate(() => { const d = k => { const x = new Date(); x.setDate(x.getDate() - k); return iso(x); };
+      state.students.push({id: 'sf', name: 'Fernanda Fictícia', financeEnabled: true, dueDate: d(40), monthlyValue: '150', paymentReminderDays: 3},
+        {id: 'sg', name: 'Gabriel Fictício', financeEnabled: true, dueDate: d(10), monthlyValue: '150', paymentReminderDays: 3}); save();
+      financeView = 'overdue'; renderFinance();// aba "Em atraso" do Financeiro
+      const txt = id => document.querySelector('#financeList [data-student-id="' + id + '"] .apx-30')?.textContent || '';
+      return {f: txt('sf'), g: txt('sg'), alunos: state.students.map(s => s.id)}; });
+    conferir('aviso aparece para 40 dias de atraso e não para 10', /Em atraso há 40 dias.*nada é excluído sozinho/.test(n.f) && n.g === '', JSON.stringify(n));
+    conferir('aviso não apaga nem arquiva ninguém', n.alunos.includes('sf') && n.alunos.includes('sg') && await pg.evaluate(() => state.students.find(s => s.id === 'sf').archived !== true));
+    await pg.evaluate(() => { showScreen('finance'); financeView = 'overdue'; renderFinance(); }); await pg.waitForTimeout(300);
+    await pg.evaluate(() => document.querySelector('#financeList [data-student-id="sf"]')?.scrollIntoView({block: 'center'}));
+    await pg.screenshot({path: SHOTS + '/360-aviso-30-dias.png'});
+    await ctx.close();
+  }
+  // ---------------- L. Documento de treino do aluno é apagado e conferido
+  {
+    banco.clear(); semear('uid-ana'); revisao('r1', {agenda: {students: [], payments: []}, assessments: {clients: []}}); banco.set('professor/' + T + '/agenda/atual', {revision: 'r1', anterior: '', partes: 1});
+    const {ctx, pg} = await nova('/prof.html', 'professor-documentos', {professor: true});
+    await preparar(pg);
+    await pg.evaluate(async () => { state.students.find(s => s.id === 's1').trainingDocuments = [{id: 'doc-ana'}]; state.students.find(s => s.id === 's2').trainingDocuments = [{id: 'doc-bruno'}]; save();
+      const db = await workoutDocumentDb(); await new Promise(ok => { const t = db.transaction('documents', 'readwrite'); t.objectStore('documents').put({id: 'doc-ana', blob: 'x'}); t.objectStore('documents').put({id: 'doc-bruno', blob: 'y'}); t.oncomplete = ok; }); db.close(); });
+    await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(2500);
+    const docs = await pg.evaluate(async () => { const db = await workoutDocumentDb(); const ids = await new Promise(ok => { const q = db.transaction('documents').objectStore('documents').getAllKeys(); q.onsuccess = () => ok(q.result); }); db.close(); return ids; });
+    conferir('documento de treino do aluno apagado; o do outro aluno fica', JSON.stringify(docs) === '["doc-bruno"]', JSON.stringify(docs));
     await ctx.close();
   }
   // ---------------- G. Carregam sem erro (aluno e professor, 1.12.360 e 1.12.359)

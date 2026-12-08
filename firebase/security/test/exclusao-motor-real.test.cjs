@@ -183,3 +183,23 @@ test('excluído, voltou e excluído de novo: histórico com os dois ids; restaur
   const r=E.filterIncoming({state:{students:[{id:'s-'+uidA,firebaseUid:uidA}]},assessments:{clients:[{id:'x',agendaStudentId:'s-'+uidA}]},tombstones:E.tombstonesFromMarkers(markers)});
   assert.deepEqual(r.state.students,[]);assert.deepEqual(r.assessments.clients,[]);
 });
+
+test('lote de exclusão preso à versão do marcador: se o marcador muda entre a leitura e a gravação, o servidor recusa e nada é apagado',async()=>{
+  const uidA='mr-versao',uidB='mr-versao-b';await seed(uidA,uidB);const tdb=ctx(TEACHER);
+  await writeRevisions(tdb,{agenda:{students:[],payments:[]},assessments:{clients:[]}});
+  let job=await E.runRemote({db:rest(TEACHER),job:E.newJob({uid:uidA,studentId:'s-'+uidA}),saveJob:()=>{},teacherUid:TEACHER,stopAfterStart:true});
+  // Rede de verdade, mas logo antes do PRIMEIRO lote de exclusão chegar ao servidor, outra gravação muda o marcador.
+  let mexeu=false;
+  const fetchComCorrida=async(url,init)=>{
+    if(!mexeu&&String(url).endsWith(':commit')&&/tocadoEm/.test(String(init&&init.body))){mexeu=true;
+      await env.withSecurityRulesDisabled(async c=>{await updateDoc(doc(c.firestore(),'exclusoes',uidA),{tocadoEm:'outro-aparelho'});});}
+    return fetch(url,init);};
+  const db=E.restAdapter({base:BASE,token:token(TEACHER),fetch:fetchComCorrida});
+  const r=await E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:TEACHER});
+  assert.equal(mexeu,true);assert.equal(r.step,'obsoleto',r.lastError);
+  let s;await env.withSecurityRulesDisabled(async c=>{s=(await getDoc(doc(c.firestore(),'usuarios',uidA,'sessoes','a'.repeat(64)))).exists();});
+  assert.equal(s,true,'nada foi apagado pelo lote recusado');
+  // Uma nova tentativa (lê a versão nova) segue normalmente.
+  const again=await runUntilDone(rest(TEACHER),E.newJob({uid:uidA,studentId:'s-'+uidA}),makePushSync(tdb,()=>({agenda:{students:[],payments:[]},assessments:{clients:[]}})));
+  assert.equal(again.step,'feito',again.lastError);await assertClean(uidA,uidB);
+});

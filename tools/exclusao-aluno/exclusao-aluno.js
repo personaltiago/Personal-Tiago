@@ -156,8 +156,8 @@
     if(!m||m.geracao!==job.geracao)throw new Obsolete(m&&m.etapa==='concluida'?'Esta exclusão já foi concluída antes (ou o aluno se cadastrou de novo). Nada foi apagado agora.':'Outra exclusão deste aluno está em andamento.');
     return m;
   }
-  // Toda exclusão vai numa transação que lê o marcador: se a geração ou a etapa mudarem entre a leitura e a gravação,
-  // o servidor recusa o lote inteiro (nada é apagado por uma operação que não é mais a vigente).
+  // Toda exclusão vai num lote preso à versão do marcador lida: se a geração ou a etapa mudarem entre a leitura e a
+  // gravação, o servidor recusa o lote inteiro (nada é apagado por uma operação que não é mais a vigente).
   const mine=job=>m=>!!m&&m.geracao===job.geracao&&m.etapa==='iniciada';
   async function guarded(db,job,paths){
     for(let i=0;i<paths.length;i+=400){
@@ -334,15 +334,16 @@
         });
         await call(base.replace(/\/documents$/,'/documents:commit'),{method:'POST',body:JSON.stringify({writes})});
       }
-    // Exclusões numa transação que lê o documento-guarda: se ele mudar até o commit, o servidor recusa tudo.
+    // Exclusões presas ao documento-guarda (o marcador): lê o marcador e a versão dele; o lote leva um "toque" no marcador
+    // com a pré-condição "versão igual à lida". Se o marcador mudar entre a leitura e a gravação (outra geração,
+    // concluída), o servidor recusa o lote inteiro e nada é apagado.
     async function guardedDelete(paths,guardPath,check){
-      const root=base.replace(/\/documents$/,'/documents');
-      const t=await call(root+':beginTransaction',{method:'POST',body:JSON.stringify({options:{readWrite:{}}})});
-      const tx=t.body&&t.body.transaction;if(!tx)throw Error('O servidor não abriu a transação.');
-      const g=await call(base+'/'+enc(guardPath)+'?transaction='+encodeURIComponent(tx));
+      const g=await call(base+'/'+enc(guardPath));
       const guard=g.status===404?null:decodeFields(g.body&&g.body.fields);
-      if(!check(guard)){try{await call(root+':rollback',{method:'POST',body:JSON.stringify({transaction:tx})});}catch(_){}return false;}
-      await call(root+':commit',{method:'POST',body:JSON.stringify({writes:paths.map(p=>({delete:name(p)})),transaction:tx})});
+      if(!check(guard)||!g.body||!g.body.updateTime)return false;
+      const touch={update:{name:name(guardPath),fields:{}},updateMask:{fieldPaths:[]},updateTransforms:[{fieldPath:'tocadoEm',setToServerValue:'REQUEST_TIME'}],currentDocument:{updateTime:g.body.updateTime}};
+      try{await call(base.replace(/\/documents$/,'/documents:commit'),{method:'POST',body:JSON.stringify({writes:[touch,...paths.map(p=>({delete:name(p)}))]})});}
+      catch(e){if(e.status===400||e.status===409||e.status===412)return false;throw e;}
       return true;
     }
     return {

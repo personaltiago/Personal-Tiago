@@ -3,7 +3,7 @@
 // não há emulador de Authentication aqui. Dados fictícios.
 const test=require('node:test');const assert=require('node:assert/strict');const path=require('node:path');
 const {decide,checkProject,TEACHER,PROJECT}=require(path.resolve(__dirname,'../../../firebase/admin/apagar-conta-aluno.cjs'));
-const ok={etapa:'concluida',professorId:TEACHER};const uid='uidFicticio123';
+const ok={etapa:'concluida',professorId:TEACHER,concluidaEm:'2026-10-01T00:00:00Z'};const uid='uidFicticio123';
 test('só libera depois da exclusão concluída e sem cadastro novo',()=>{
   assert.equal(decide({uid,marker:ok,profileExists:false,authUser:{}}).ok,true);
   assert.equal(decide({uid,marker:{...ok,etapa:'apagando-conta'},profileExists:false,authUser:{}}).ok,true,'retomada');
@@ -22,4 +22,13 @@ test('projeto conferido antes de qualquer operação',()=>{
   assert.match(checkProject({typed:PROJECT,credentialProject:'outro-projeto',emulatorHost:''}),/credencial/);
   assert.match(checkProject({typed:PROJECT,credentialProject:PROJECT,emulatorHost:'127.0.0.1:8080'}),/EMULATOR/);
   assert.equal(checkProject({typed:'demo-teste',credentialProject:'',emulatorHost:'127.0.0.1:8080'}),'');
+});
+
+test('espera de 30 dias depois de concluída (o aparelho do aluno ainda pode precisar do login)',()=>{
+  const agora=Date.parse('2026-12-08T12:00:00Z');
+  const recente={etapa:'concluida',professorId:TEACHER,concluidaEm:'2026-12-01T00:00:00Z'};
+  assert.match(decide({uid,marker:recente,profileExists:false,authUser:{},agora}).motivo,/Espere 30 dias/);
+  assert.equal(decide({uid,marker:recente,profileExists:false,authUser:{},agora,semEspera:true}).ok,true);
+  assert.equal(decide({uid,marker:{...recente,concluidaEm:'2026-11-01T00:00:00Z'},profileExists:false,authUser:{},agora}).ok,true);
+  assert.equal(decide({uid,marker:{etapa:'concluida',professorId:TEACHER},profileExists:false,authUser:{},agora}).ok,false,'sem data');
 });

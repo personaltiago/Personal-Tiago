@@ -216,8 +216,12 @@ service cloud.firestore {
         && (!exists(userPath(uid)) || relatedStudent(get(userPath(uid)).data))
         && lockedAfter();
       allow update: if teacher() && resource.data.professorId == request.auth.uid
+        // Toque do lote de exclusão (vai com a pré-condição de versão do marcador): só durante a exclusão, só tocadoEm.
+        && ((resource.data.etapa == 'iniciada' && request.resource.data.etapa == 'iniciada'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tocadoEm'])
+            && request.resource.data.tocadoEm == request.time)
         // Concluir: só sem o cadastro principal. A conferência dos filhos e das cópias é feita antes, pelo app.
-        && ((resource.data.etapa == 'iniciada' && request.resource.data.etapa == 'concluida'
+          || (resource.data.etapa == 'iniciada' && request.resource.data.etapa == 'concluida'
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['etapa', 'concluidaEm'])
             && request.resource.data.concluidaEm == request.time
             && !exists(userPath(uid)))
@@ -228,7 +232,7 @@ service cloud.firestore {
             && request.resource.data.historicoIds.size() <= 50 && ctrlBumped()
             && request.resource.data.iniciadaEm == request.time && validStudentId() && validGeneration()
             && request.resource.data.geracao != resource.data.get('geracao', '')
-            && exists(userPath(uid)) && relatedStudent(get(userPath(uid)).data) && lockedAfter()));
+            && exists(userPath(uid)) && relatedStudent(get(userPath(uid)).data) && lockedAfter())));
       allow delete: if false;
     }
 

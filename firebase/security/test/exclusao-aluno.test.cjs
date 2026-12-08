@@ -191,3 +191,14 @@ test('professor confere que um cadastro não existe, mas não lê o de outro pro
   await assertFails(getDoc(doc(prof(),'usuarios','ex-k')));
   await assertFails(getDoc(doc(ctx('ex-g'),'usuarios','ex-nunca-existiu')));
 });
+
+test('toque do marcador (lote de exclusão preso à versão): só durante a exclusão e só o campo tocadoEm',async()=>{
+  await seed('ex-t');const p=prof();await startBatch(p,'ex-t');
+  await assertSucceeds(updateDoc(doc(p,'exclusoes','ex-t'),{tocadoEm:serverTimestamp()}));
+  await assertFails(updateDoc(doc(p,'exclusoes','ex-t'),{tocadoEm:serverTimestamp(),geracao:G2}));
+  await assertFails(updateDoc(doc(p,'exclusoes','ex-t'),{tocadoEm:'2026-01-01'}));
+  await assertFails(updateDoc(doc(ctx('ex-t'),'exclusoes','ex-t'),{tocadoEm:serverTimestamp()}));
+  // Toque + exclusões no mesmo lote.
+  const b=writeBatch(p);b.update(doc(p,'exclusoes','ex-t'),{tocadoEm:serverTimestamp()});b.delete(doc(p,'usuarios','ex-t','sessoes',H));b.delete(doc(p,'usuarios','ex-t','feedback','f1'));
+  await assertSucceeds(b.commit());
+});

@@ -14,6 +14,9 @@
 //   confere e devolve o marcador para 'concluida' (com contaApagadaEm). Se parar no meio, rodar de novo termina.
 // - Depois disso, se a pessoa voltar, cria um login novo e o cadastro cai em "Alunos para aprovar".
 const TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1';
+// Espera depois da exclusão concluída: dá tempo de o aparelho do aluno, ao voltar a ter internet, ler o marcador e
+// limpar o que guardou (sem o login, ele só descobre pelo erro de conta inexistente). --sem-espera ignora.
+const ESPERA_DIAS=30;
 const PROJECT='agenda-personal-bdb58';
 
 function checkProject({typed,credentialProject,emulatorHost}){
@@ -22,13 +25,16 @@ function checkProject({typed,credentialProject,emulatorHost}){
   if(emulatorHost&&!/^demo-/.test(typed))return 'FIRESTORE_EMULATOR_HOST está definido: recusado para o projeto real.';
   return '';
 }
-function decide({uid,marker,profileExists,authUser}){
+function decide({uid,marker,profileExists,authUser,agora=Date.now(),semEspera=false}){
   if(typeof uid!=='string'||!/^[A-Za-z0-9]{10,128}$/.test(uid))return {ok:false,motivo:'uid inválido.'};
   if(uid===TEACHER)return {ok:false,motivo:'Este é o login do professor. Nunca apagar.'};
   if(!marker)return {ok:false,motivo:'Não há exclusão registrada para este aluno. Exclua primeiro pelo app.'};
   if(marker.professorId!==TEACHER)return {ok:false,motivo:'A exclusão não foi feita pela conta do professor.'};
   if(!['concluida','apagando-conta'].includes(marker.etapa))return {ok:false,motivo:'A exclusão pelo app ainda não terminou. Abra o app e conclua.'};
   if(profileExists)return {ok:false,motivo:'Existe um cadastro novo com este login (o aluno voltou). Não apagar.'};
+  if(marker.etapa==='concluida'&&!semEspera){const v=marker.concluidaEm;const t=v&&typeof v.toDate==='function'?v.toDate().getTime():Date.parse(v||'');
+    if(!Number.isFinite(t))return {ok:false,motivo:'Não há data de conclusão no marcador. Use --sem-espera se tiver certeza.'};
+    const dias=Math.floor((agora-t)/86400000);if(dias<ESPERA_DIAS)return {ok:false,motivo:'Concluída há '+dias+' dia(s). Espere '+ESPERA_DIAS+' dias (o aparelho do aluno ainda pode precisar do login para limpar) ou use --sem-espera.'};}
   if(!authUser)return {ok:true,jaApagada:true,motivo:'A conta de login já não existe; só falta registrar no marcador.'};
   return {ok:true,motivo:'Conta de login pode ser apagada.'};
 }
@@ -36,7 +42,7 @@ function decide({uid,marker,profileExists,authUser}){
 async function main(argv){
   const i=argv.indexOf('--projeto');const typed=i>=0?argv[i+1]:'';
   const rest=argv.filter((a,k)=>a!=='--confirmar'&&a!=='--projeto'&&k!==i+1);
-  const uid=rest[0];const confirm=argv.includes('--confirmar');
+  const uid=rest.filter(a=>a!=='--sem-espera')[0];const confirm=argv.includes('--confirmar');const semEspera=argv.includes('--sem-espera');
   const path=require('node:path');const base={paths:[path.resolve(__dirname,'../functions')]};
   const {initializeApp}=require(require.resolve('firebase-admin/app',base));
   const {getFirestore,FieldValue}=require(require.resolve('firebase-admin/firestore',base));
@@ -53,14 +59,14 @@ async function main(argv){
   // Simulação: só lê.
   if(!confirm){
     const m=await markerRef.get(),p=await userRef.get();
-    const d=decide({uid,marker:m.exists?m.data():null,profileExists:p.exists,authUser});
+    const d=decide({uid,marker:m.exists?m.data():null,profileExists:p.exists,authUser,semEspera});
     console.log(d.motivo);if(d.ok)console.log('Simulação: nada foi apagado. Para apagar, rode de novo com --confirmar.');
     process.exitCode=d.ok?0:1;return;
   }
   // Trava contra cadastro novo, na mesma transação que confere que ele não existe.
   const d=await db.runTransaction(async tx=>{
     const m=await tx.get(markerRef),p=await tx.get(userRef);
-    const r=decide({uid,marker:m.exists?m.data():null,profileExists:p.exists,authUser});
+    const r=decide({uid,marker:m.exists?m.data():null,profileExists:p.exists,authUser,semEspera});
     if(r.ok&&m.data().etapa!=='apagando-conta')tx.update(markerRef,{etapa:'apagando-conta'});
     return r;
   });
@@ -72,5 +78,5 @@ async function main(argv){
   console.log('Conta de login apagada e conferida.');
 }
 
-module.exports={decide,checkProject,TEACHER,PROJECT};
+module.exports={decide,checkProject,TEACHER,PROJECT,ESPERA_DIAS};
 if(require.main===module)main(process.argv.slice(2)).catch(e=>{console.error(e.message||e);process.exitCode=1;});
