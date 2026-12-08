@@ -1,6 +1,6 @@
 # Exclusão definitiva do aluno: estado, mapa dos dados e pendências (08/12/2026)
 
-Pedido do Tiago às 10:45. Aprovação com 22 itens às 11:01. Três revisões independentes (11:19, 12:04, 12:50).
+Pedido do Tiago às 10:45. Aprovação com 22 itens às 11:01. Quatro revisões independentes (11:19, 12:04, 12:50, 13:22).
 PR #208 em **rascunho**. Nada mesclado, assinado ou publicado; regras **não** publicadas; nenhum dado real tocado.
 
 > Linguagem deste documento: "testado" quer dizer coberto por um teste automatizado listado abaixo (emulador oficial do
@@ -8,9 +8,10 @@ PR #208 em **rascunho**. Nada mesclado, assinado ou publicado; regras **não** p
 
 ## Decisão do backup (Tiago, 12:50)
 Sem cópia obrigatória dos dados do aluno antes de excluir. No lugar dela, **verificação obrigatória**: agenda
-sincronizada e sem conflitos; aluno bem identificado (login deste professor, nenhum outro aluno no mesmo login);
-simulação da exclusão conferindo que pagamentos recebidos, comprovantes e os dados de todos os outros alunos ficam
-iguais. Qualquer falha: nada é apagado. A política geral de backups do app fica para um trabalho separado.
+sincronizada e sem conflitos, confirmada no servidor (a revisão atual da conta tem os mesmos alunos, aulas, fichas e
+pagamentos deste aparelho); aluno bem identificado (login deste professor, nenhum outro aluno no mesmo login);
+simulação da exclusão conferindo, registro por registro (conteúdo, não só quantidade), que pagamentos recebidos,
+comprovantes, aulas compartilhadas, recursos compartilhados e tudo o que é dos outros alunos fica igual. Qualquer falha: nada é apagado. A política geral de backups do app fica para um trabalho separado.
 
 ## Ordem da exclusão
 1. Verificação obrigatória (acima).
@@ -34,6 +35,27 @@ exclusão pela geração do servidor.
 - Regras: o professor não recria um aluno excluído; treino e evolução com ids antigos são recusados; cadastro novo do
   mesmo login entra como pendente.
 
+## Cópia da conta: o que nunca é apagado
+- A ponte relê o ponteiro depois de qualquer erro ao gravá-lo: se ele já aponta para a revisão nova (resposta perdida),
+  a sincronização conta como feita e nada é apagado; se não deu para conferir, nada é apagado.
+- Nem a ponte nem a exclusão apagam a revisão que o ponteiro está usando (relido do servidor na hora de apagar).
+
+## Sinal público (`exclusoesPublicas/{sha256(login)}`)
+- Privacidade: o nome é o SHA-256 do login (o login é um código aleatório que não aparece em lugar público); o conteúdo
+  é só a data da exclusão mais recente desse login. Qualquer um pode ler um documento se já souber o login; ninguém lista.
+- Por geração: a data é atualizada a cada nova exclusão do mesmo login. O aparelho só limpa se essa data for posterior à
+  última vez em que ele viu uma sessão válida daquele login; um sinal antigo não apaga os dados de um cadastro novo.
+- Retenção (proposta, a confirmar): apagar o sinal 12 meses depois da exclusão. As regras deixam o professor apagar; o
+  app não apaga sozinho.
+- Conta só **desativada** no Firebase não é tratada como excluída (pode ser reativada); só "conta inexistente" conta.
+
+## Compatibilidade com as regras atuais (teste `compat-regras-atuais`)
+Contra a cópia das regras da main no 1.12.359 (as regras publicadas no console não foram conferidas daqui):
+sincronização da agenda funciona (antes desta rodada quebrava: a ponte lia `exclusoes`, que as regras atuais negam);
+exclusão de aluno com login é recusada pelo servidor sem apagar nada; aparelho do aluno não apaga nada; verificação do
+login funciona. Limite do emulador: a pré-condição de versão na URL do PATCH é lida como "versão 0", então a troca de
+ponteiro com base é recusada lá; a ponte do 1.12.359 (em uso) tem o mesmo resultado, e o teste exige resultado igual.
+
 ## Mapa dos armazenamentos
 | Onde | Tratamento |
 |---|---|
@@ -42,7 +64,7 @@ exclusão pela geração do servidor.
 | Documentos de treino (`agendaPersonalWorkoutDocs_v1`) | apagados e conferidos; falha segura a conclusão |
 | Firestore `usuarios/{uid}` e filhos | lotes presos à versão do marcador, conferência antes de concluir |
 | Cópia da conta `professor/{T}/revisoes` | conferida; ponte grava o principal antes das partes |
-| Partes órfãs de versões antigas (sem principal) | só listáveis com administrador: `firebase/admin/limpar-revisoes-orfas.cjs` |
+| Partes órfãs de versões antigas (sem principal) | só listáveis com administrador: `firebase/admin/limpar-revisoes-orfas.cjs`, com o app fechado em todos os aparelhos (`--manutencao`), no máximo 20 por vez, ponteiro protegido e segunda conferência de cada revisão antes de apagar |
 | Authentication | `firebase/admin/apagar-conta-aluno.cjs`, à mão, 30 dias depois de concluída |
 | Aparelho do aluno: localStorage do login e PDFs sem dono | apagados ao reconectar (marcador, login inexistente ou sinal público); falha ao abrir um armazenamento não marca a limpeza |
 | Aparelho do aluno: som do cardio | é do professor: fica |

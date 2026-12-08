@@ -1263,11 +1263,11 @@
    "versao": "1.12.360",
    "sequencia": 466,
    "arquivo": "AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json",
-   "sha256": "a48d3efdc56ee1cedd06d14bd1dc0653afe74f5833d7987b04cbc5480d05493c",
+   "sha256": "1e6d51e018c7d5ca0c9772ba8387a6ff487e6a2cdaa8fd225b6ddb0efc0cbe53",
    "origem": "main",
    "titulo": "Alunos: exclusão definitiva",
    "status": {
-    "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 a48d3efdc56ee1cedd06d14bd1dc0653afe74f5833d7987b04cbc5480d05493c",
+    "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 1e6d51e018c7d5ca0c9772ba8387a6ff487e6a2cdaa8fd225b6ddb0efc0cbe53",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -7927,21 +7927,21 @@
      "id": "ap-exclusao-aluno",
      "area": "geral",
      "antes": null,
-     "depois": "1bea137fc67297b003b9c7756be8d1811a4560e147ca1e4e0304a832eca7d488"
+     "depois": "ad4131bfbb6522a3ff541a464c4870d7317edefe8fca908c578cba72bfa0452c"
     },
     {
      "pagina": "index.html",
      "id": "ap-servidor-firebase",
      "area": "geral",
      "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
-     "depois": "3d9e0df2d91c5a474f2ddd683c51eaacd3d20c3fe517bd1a287945c97b66b84a"
+     "depois": "99a5caaedf8a5e7ffbfa3788b5fc3791b4e966b3e143bb7955857e01de29ff14"
     },
     {
      "pagina": "index.html",
      "id": "ap-exclusao-aluno-aluno",
      "area": "geral",
      "antes": null,
-     "depois": "e87d83eea7837f82dd56b7e3f6402179bc9b4f121ec0018605fa5309be11b807"
+     "depois": "7b87cf84dcb96f40e70b34f73876a69f1f76b4085551cf4af0f1f7bbcf15df3f"
     },
     {
      "pagina": "index.html",
@@ -7955,21 +7955,21 @@
      "id": "ap-exclusao-aluno",
      "area": "geral",
      "antes": null,
-     "depois": "1bea137fc67297b003b9c7756be8d1811a4560e147ca1e4e0304a832eca7d488"
+     "depois": "ad4131bfbb6522a3ff541a464c4870d7317edefe8fca908c578cba72bfa0452c"
     },
     {
      "pagina": "professor.html",
      "id": "ap-servidor-firebase",
      "area": "geral",
      "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
-     "depois": "3d9e0df2d91c5a474f2ddd683c51eaacd3d20c3fe517bd1a287945c97b66b84a"
+     "depois": "99a5caaedf8a5e7ffbfa3788b5fc3791b4e966b3e143bb7955857e01de29ff14"
     },
     {
      "pagina": "professor.html",
      "id": "ap-exclusao-aluno-ui",
      "area": "geral",
      "antes": null,
-     "depois": "c004d3521875289c6bc74db16441b3f352c53e387577f2627327194c6df80a1f"
+     "depois": "5e8f6c3a6203e49b97bda4ac566420cd7140cfcee40f549259baadf2e95917af"
     },
     {
      "pagina": "professor.html",
