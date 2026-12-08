@@ -9,6 +9,30 @@ service cloud.firestore {
       return data.get('perfil', '') == 'aluno'
         && data.get('professorId', '') == 'R2EmnDVcvMWt7TjPxOP6DjW1VOn1';
     }
+    // Exclusão definitiva do aluno (Tiago, 08/12/2026). Marcador exclusoes/{uid} com etapa:
+    //   'iniciada'       → o aluno não lê nem grava nada; só o professor apaga (filhos antes do principal);
+    //   'apagando-conta' → o procedimento administrativo está apagando o login (Admin SDK);
+    //   'concluida'      → acabou. Um cadastro novo do mesmo login entra como pendente, com outro id na agenda.
+    // Marcador e trava do cadastro nascem no MESMO lote (getAfter): não há instante com um sem o outro.
+    function markerPath(uid) { return /databases/$(database)/documents/exclusoes/$(uid); }
+    function userPath(uid) { return /databases/$(database)/documents/usuarios/$(uid); }
+    function markerStage(uid) {
+      return exists(markerPath(uid)) ? get(markerPath(uid)).data.get('etapa', '') : '';
+    }
+    function exclusionRunning(uid) { return markerStage(uid) in ['iniciada', 'apagando-conta']; }
+    function teacherDeleting(uid) { return teacher() && markerStage(uid) == 'iniciada'; }
+    function notDeleting(data) { return data.get('excluindo', false) != true; }
+    // Todos os ids da agenda já excluídos deste login (também de exclusões anteriores do mesmo login).
+    function markerIdList(m) { return m.get('historicoIds', [m.get('studentId', '')]); }
+    // Id da agenda de um aluno já excluído: aparelho desatualizado não regrava treino nem evolução com ele.
+    function excludedStudentId(uid, studentId) {
+      return exists(markerPath(uid)) && studentId in markerIdList(get(markerPath(uid)).data);
+    }
+    // Contador das exclusões do professor: sobe 1 no mesmo lote que inicia cada exclusão. A cópia da conta só é aceita
+    // com o contador vigente, então uma sincronização montada antes de uma exclusão é recusada e refeita.
+    function ctrlPath() { return /databases/$(database)/documents/professor/$(request.auth.uid)/controle/exclusoes; }
+    function ctrlN() { return exists(ctrlPath()) ? get(ctrlPath()).data.get('n', 0) : 0; }
+    function ctrlBumped() { return existsAfter(ctrlPath()) && getAfter(ctrlPath()).data.get('n', 0) == ctrlN() + 1; }
     function validPhoto(value) {
       return value is string && value.size() <= 120000
         && (value == '' || value.matches('^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]*={0,2}$'));
@@ -33,31 +57,46 @@ service cloud.firestore {
 
     match /usuarios/{uid} {
       // A missing own document must remain readable for the first registration.
+      // O professor também pode saber que um cadastro NÃO existe (a exclusão confere isso); nunca lê o de outro professor.
       allow get: if signedIn() && (request.auth.uid == uid
-        || (teacher() && relatedStudent(resource.data)));
+        || (teacher() && (resource == null || relatedStudent(resource.data))));
       // Requires the existing teacher query: perfil == aluno AND professorId == teacher UID.
       allow list: if teacher() && relatedStudent(resource.data);
+      // O aluno pode voltar a se cadastrar (pendente) depois de concluída; o professor nunca recria um excluído.
       allow create: if (signedIn() && request.auth.uid == uid && !teacher()
-          && validRegistration(request.resource.data))
-        || (teacher() && (uid == request.auth.uid || relatedStudent(request.resource.data)));
+          && validRegistration(request.resource.data) && !exclusionRunning(uid))
+        || (teacher() && (uid == request.auth.uid
+          || (relatedStudent(request.resource.data) && !exists(markerPath(uid)))));
       allow update: if (teacher() && (uid == request.auth.uid
-          || (relatedStudent(resource.data) && relatedStudent(request.resource.data))))
-        || (signedIn() && request.auth.uid == uid && !teacher()
+          || (relatedStudent(resource.data) && relatedStudent(request.resource.data)
+            && notDeleting(resource.data)
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['excluindo', 'exclusaoGeracao']))))
+        // Trava da exclusão: só no mesmo lote que grava o marcador 'iniciada' com a mesma geração.
+        || (teacher() && uid != request.auth.uid && relatedStudent(resource.data) && notDeleting(resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['excluindo', 'ativo', 'exclusaoGeracao'])
+          && request.resource.data.excluindo == true && request.resource.data.ativo == false
+          && existsAfter(markerPath(uid))
+          && getAfter(markerPath(uid)).data.get('etapa', '') == 'iniciada'
+          && getAfter(markerPath(uid)).data.get('geracao', '') == request.resource.data.exclusaoGeracao)
+        || (signedIn() && request.auth.uid == uid && !teacher() && notDeleting(resource.data)
           && relatedStudent(resource.data) && resource.data.get('ativo', true) == false
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fotoCadastro'])
           && validPhoto(request.resource.data.get('fotoCadastro', '')));
-      allow delete: if teacher() && uid != request.auth.uid && relatedStudent(resource.data);
+      allow delete: if teacher() && uid != request.auth.uid && relatedStudent(resource.data)
+        && resource.data.get('excluindo', false) == true && teacherDeleting(uid)
+        && get(markerPath(uid)).data.get('geracao', '') == resource.data.get('exclusaoGeracao', '');
 
       match /treinos/{workoutId} {
         function student() {
           return get(/databases/$(database)/documents/usuarios/$(uid)).data;
         }
         function ownerTeacher() { return teacher() && relatedStudent(student()); }
-        allow read: if workoutId == 'atual' && signedIn()
+        allow read: if (workoutId == 'atual' && teacherDeleting(uid)) || workoutId == 'atual' && signedIn()
           && (ownerTeacher() || (request.auth.uid == uid && relatedStudent(student())
             && student().get('ativo', false) == true));
         allow create, update: if workoutId == 'atual' && ownerTeacher()
-          && student().get('ativo', false) == true
+          && student().get('ativo', false) == true && notDeleting(student())
+          && !excludedStudentId(uid, request.resource.data.get('studentId', ''))
           && request.resource.data.keys().hasAll(['version', 'professorId', 'studentId',
             'studentUid', 'payload', 'updatedAt'])
           && request.resource.data.keys().hasOnly(['version', 'professorId', 'studentId',
@@ -70,7 +109,7 @@ service cloud.firestore {
           && request.resource.data.payload is string
           && request.resource.data.payload.toUtf8().size() <= 650000
           && request.resource.data.updatedAt == request.time;
-        allow delete: if workoutId == 'atual' && ownerTeacher();
+        allow delete: if (workoutId == 'atual' && ownerTeacher()) || teacherDeleting(uid);
       }
 
       // Saída do servidor do ChatGPT (etapa 1, autorizada pelo Tiago em 02/12/2026). Os dados que antes ficavam no R2 do
@@ -79,13 +118,14 @@ service cloud.firestore {
       function profileOf() { return get(/databases/$(database)/documents/usuarios/$(uid)).data; }
       function approvedSelf() {
         return signedIn() && request.auth.uid == uid && !teacher()
-          && relatedStudent(profileOf()) && profileOf().get('ativo', false) == true;
+          && relatedStudent(profileOf()) && profileOf().get('ativo', false) == true
+          && notDeleting(profileOf());
       }
       function teacherOfStudent() { return teacher() && relatedStudent(profileOf()); }
 
       // Treino que o aluno registrou e enviou (antes: student-workouts/v1/{uid}/{hash}). Imutável.
       match /sessoes/{sessionId} {
-        allow get, list: if approvedSelf() || teacherOfStudent();
+        allow get, list: if approvedSelf() || teacherOfStudent() || teacherDeleting(uid);
         allow create: if approvedSelf() && sessionId.matches('^[a-f0-9]{64}$')
           && request.resource.data.keys().hasOnly(['uid', 'professorId', 'recordKey', 'receivedAt', 'json'])
           && request.resource.data.keys().hasAll(['uid', 'professorId', 'recordKey', 'receivedAt', 'json'])
@@ -94,13 +134,14 @@ service cloud.firestore {
           && request.resource.data.recordKey is string && request.resource.data.recordKey.size() <= 600
           && request.resource.data.receivedAt is string && request.resource.data.receivedAt.size() <= 40
           && request.resource.data.json is string && request.resource.data.json.size() <= 500000;
-        allow update, delete: if false;
+        allow update: if false;
+        allow delete: if teacherDeleting(uid);
       }
 
       // Pedido de feedback (antes: workout-feedback/v1/{uid}/{id}). O professor cria; o aluno responde uma vez.
       match /feedback/{feedbackId} {
-        allow get, list: if approvedSelf() || teacherOfStudent();
-        allow create: if teacherOfStudent() && profileOf().get('ativo', false) == true
+        allow get, list: if approvedSelf() || teacherOfStudent() || teacherDeleting(uid);
+        allow create: if teacherOfStudent() && profileOf().get('ativo', false) == true && notDeleting(profileOf())
           && feedbackId.matches('^[A-Za-z0-9_-]{1,160}$')
           && request.resource.data.keys().hasOnly(['uid', 'professorId', 'sessao', 'criadoEm', 'respondido', 'resposta'])
           && request.resource.data.keys().hasAll(['uid', 'professorId', 'sessao', 'criadoEm', 'respondido', 'resposta'])
@@ -114,14 +155,14 @@ service cloud.firestore {
           && request.resource.data.respondido == true
           && request.resource.data.resposta is string && request.resource.data.resposta.size() > 0
           && request.resource.data.resposta.size() <= 8000;
-        allow delete: if false;
+        allow delete: if teacherDeleting(uid);
       }
 
       // Evolução do aluno, calculada pelo app do professor a cada sincronização da agenda.
       // Foto de PERFIL do aluno (antes: student-photos/v1/{uid}.json no servidor do ChatGPT). Etapa 3, Tiago 02/12/2026.
       // Só a foto de perfil: fotos de avaliação nunca saem do app do professor.
       match /foto/{docId} {
-        allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent());
+        allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent() || teacherDeleting(uid));
         allow create, update: if docId == 'atual' && approvedSelf()
           && request.resource.data.keys().hasOnly(['uid', 'professorId', 'photo', 'revision', 'updatedAt'])
           && request.resource.data.keys().hasAll(['uid', 'professorId', 'photo', 'revision', 'updatedAt'])
@@ -131,25 +172,124 @@ service cloud.firestore {
           && (request.resource.data.photo == '' || request.resource.data.photo.matches('^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$'))
           && request.resource.data.revision is string && request.resource.data.revision.matches('^[a-zA-Z0-9_-]{16,100}$')
           && request.resource.data.updatedAt is string && request.resource.data.updatedAt.size() <= 40;
-        allow delete: if false;
+        allow delete: if teacherDeleting(uid);
       }
 
       match /evolucao/{docId} {
-        allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent());
-        allow create, update: if docId == 'atual' && teacherOfStudent()
+        allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent() || teacherDeleting(uid));
+        allow create, update: if docId == 'atual' && teacherOfStudent() && notDeleting(profileOf())
+          && !excludedStudentId(uid, request.resource.data.get('studentId', ''))
           && request.resource.data.keys().hasOnly(['revision', 'updatedAt', 'studentId', 'bloqueio', 'json'])
           && request.resource.data.revision is string && request.resource.data.revision.size() <= 60
           && request.resource.data.updatedAt is string && request.resource.data.updatedAt.size() <= 40
           && request.resource.data.studentId is string && request.resource.data.studentId.size() <= 200
           && request.resource.data.bloqueio is string && request.resource.data.bloqueio.size() <= 40
           && request.resource.data.json is string && request.resource.data.json.size() <= 900000;
-        allow delete: if docId == 'atual' && teacherOfStudent();
+        allow delete: if (docId == 'atual' && teacherOfStudent()) || teacherDeleting(uid);
       }
+    }
+
+    // Marcador da exclusão definitiva: só uid, professor, id interno da agenda, etapa, geração e horários.
+    // O próprio aluno lê o dele (o aparelho descobre que precisa limpar). Nunca é apagado.
+    match /exclusoes/{uid} {
+      function lockedAfter() {
+        return !existsAfter(userPath(uid))
+          || (getAfter(userPath(uid)).data.get('excluindo', false) == true
+            && getAfter(userPath(uid)).data.get('exclusaoGeracao', '') == request.resource.data.geracao);
+      }
+      function validGeneration() {
+        return request.resource.data.geracao is string && request.resource.data.geracao.matches('^[a-f0-9]{32}$');
+      }
+      function validStudentId() {
+        return request.resource.data.studentId is string && request.resource.data.studentId.size() > 0
+          && request.resource.data.studentId.size() <= 200;
+      }
+      allow get: if teacher() || (signedIn() && request.auth.uid == uid);
+      allow list: if teacher();
+      allow create: if teacher() && uid != request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'professorId', 'studentId', 'etapa', 'iniciadaEm', 'geracao', 'historicoIds'])
+        && request.resource.data.keys().hasAll(['uid', 'professorId', 'studentId', 'etapa', 'iniciadaEm', 'geracao', 'historicoIds'])
+        && request.resource.data.historicoIds == [request.resource.data.studentId] && ctrlBumped()
+        && request.resource.data.uid == uid && request.resource.data.professorId == request.auth.uid
+        && validStudentId() && validGeneration()
+        && request.resource.data.etapa == 'iniciada' && request.resource.data.iniciadaEm == request.time
+        && (!exists(userPath(uid)) || relatedStudent(get(userPath(uid)).data))
+        && lockedAfter();
+      allow update: if teacher() && resource.data.professorId == request.auth.uid
+        // Toque do lote de exclusão (vai com a pré-condição de versão do marcador): só durante a exclusão, só tocadoEm.
+        && ((resource.data.etapa == 'iniciada' && request.resource.data.etapa == 'iniciada'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tocadoEm'])
+            && request.resource.data.tocadoEm == request.time)
+        // Concluir: só sem o cadastro principal. A conferência dos filhos e das cópias é feita antes, pelo app.
+          || (resource.data.etapa == 'iniciada' && request.resource.data.etapa == 'concluida'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['etapa', 'concluidaEm'])
+            && request.resource.data.concluidaEm == request.time
+            && !exists(userPath(uid)))
+          // Aluno que se cadastrou de novo, foi aprovado e vai ser excluído outra vez (nova geração, no mesmo lote da trava).
+          || (resource.data.etapa == 'concluida' && request.resource.data.etapa == 'iniciada'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['etapa', 'iniciadaEm', 'studentId', 'geracao', 'historicoIds'])
+            && request.resource.data.historicoIds == markerIdList(resource.data).concat([request.resource.data.studentId])
+            && request.resource.data.historicoIds.size() <= 50 && ctrlBumped()
+            && request.resource.data.iniciadaEm == request.time && validStudentId() && validGeneration()
+            && request.resource.data.geracao != resource.data.get('geracao', '')
+            && exists(userPath(uid)) && relatedStudent(get(userPath(uid)).data) && lockedAfter()));
+      allow delete: if false;
     }
 
     // Sincronização da conta do professor (antes: teacher-agenda/v1/ no ChatGPT). Só o próprio professor.
     match /professor/{teacherUid}/{document=**} {
-      allow read, write: if teacher() && request.auth.uid == teacherUid;
+      allow read: if teacher() && request.auth.uid == teacherUid;
+      allow write: if teacher() && request.auth.uid == teacherUid
+        && request.path != /databases/$(database)/documents/professor/$(teacherUid)/agenda/atual
+        && request.path != /databases/$(database)/documents/professor/$(teacherUid)/controle/exclusoes
+        && !string(request.path).matches('^/databases/[^/]+/documents/professor/[^/]+/excluidos/.*')
+        && !string(request.path).matches('^/databases/[^/]+/documents/professor/[^/]+/revisoes/[^/]+$');
+    }
+    // Ids da agenda excluídos (com ou sem login no app): criados no lote que sobe o contador; nunca mudam nem somem.
+    // É o que impede um backup antigo, num aparelho novo, de trazer de volta até o aluno que só existia na agenda.
+    match /professor/{teacherUid}/excluidos/{studentId} {
+      allow create: if teacher() && request.auth.uid == teacherUid
+        && studentId.matches('^[A-Za-z0-9_-]{1,200}$')
+        && request.resource.data.keys().hasOnly(['studentId', 'excluidoEm'])
+        && request.resource.data.studentId == studentId && request.resource.data.excluidoEm == request.time
+        && ctrlBumped();
+      allow update, delete: if false;
+    }
+    // O contador só sobe de 1 em 1 (nunca volta, nunca é apagado).
+    match /professor/{teacherUid}/controle/exclusoes {
+      allow create: if teacher() && request.auth.uid == teacherUid
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if teacher() && request.auth.uid == teacherUid
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.get('n', 0) + 1;
+      allow delete: if false;
+    }
+    // A cópia da conta só aceita versões do app que filtram alunos excluídos (Tiago, 08/12/2026) E que filtraram com a
+    // lista vigente (exclusoesN = contador atual): aparelho desatualizado ou sincronização montada antes de uma exclusão
+    // não devolvem à conta um aluno já excluído.
+    // A revisão recebe seu contador na criação. O contador não pode ser reetiquetado.
+    match /professor/{teacherUid}/revisoes/{revisionId} {
+      allow create: if teacher() && request.auth.uid == teacherUid
+        && request.resource.data.get('exclusoesN', -1) == ctrlN();
+      allow update: if teacher() && request.auth.uid == teacherUid
+        && request.resource.data == resource.data;
+      allow delete: if teacher() && request.auth.uid == teacherUid
+        && (!exists(/databases/$(database)/documents/professor/$(teacherUid)/agenda/atual)
+          || get(/databases/$(database)/documents/professor/$(teacherUid)/agenda/atual).data.get('revision', '') != revisionId);
+    }
+    match /professor/{teacherUid}/agenda/atual {
+      function revisionPath(id) { return /databases/$(database)/documents/professor/$(teacherUid)/revisoes/$(id); }
+      function validRevision() {
+        let id = request.resource.data.get('revision', '');
+        return id is string && id.matches('^[A-Za-z0-9_-]{1,128}$')
+          && exists(revisionPath(id))
+          && get(revisionPath(id)).data.get('exclusoesN', -1) == ctrlN()
+          && request.resource.data.get('partes', 0) is int
+          && request.resource.data.partes > 0
+          && get(revisionPath(id)).data.get('partes', 0) == request.resource.data.partes;
+      }
+      allow create, update: if teacher() && request.auth.uid == teacherUid
+        && request.resource.data.get('exclusoesN', -1) == ctrlN() && validRevision();
+      allow delete: if teacher() && request.auth.uid == teacherUid;
     }
     // Sons do treino do professor (etapa 3, Tiago 02/12/2026): alunos aprovados desse professor só LEEM os sons
     // (professor/{T}/audios e professor/{T}/audiopartes). Gravar continua só o professor (regra acima).
@@ -162,6 +302,16 @@ service cloud.firestore {
     function approvedStudentOf(teacherUid) {
       let p = get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
       return p.get('perfil', '') == 'aluno' && p.get('professorId', '') == teacherUid && p.get('ativo', false) == true;
+    }
+    // Sinal público mínimo da exclusão: nome = SHA-256 do login; só o campo "em" (data da exclusão mais recente desse
+    // login; atualizada a cada nova exclusão). Lido por quem já sabe o login (o aparelho do aluno, mesmo depois de o login
+    // ser apagado); ninguém lista. Só o professor grava; pode apagar quando terminar o prazo de guarda.
+    match /exclusoesPublicas/{hash} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if teacher() && hash.matches('^[a-f0-9]{64}$')
+        && request.resource.data.keys().hasOnly(['em']) && request.resource.data.em == request.time;
+      allow delete: if teacher();
     }
     // Push tokens are server-only (Admin SDK/IAM); clients never enumerate them.
     match /avisosAparelhos/{document=**} { allow read, write: if false; }

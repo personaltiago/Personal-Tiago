@@ -546,6 +546,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.360": {
+   "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 0af22ed21b301c8d7cc4e90532c133bc0dbddc133d888651acc3d6fcd8c4491b",
+   "aprovado": "sim: o Tiago aprovou a versão 1.12.360 / seq 466, tirar o PR #208 do rascunho, mesclar e assinar às 17:04 de 08/12/2026 ('Autorizo aprovar a versão 1.12.360, sequência 466, e retirar o PR #208 do rascunho. Pode preparar o merge e a assinatura oficial do pacote'); regras novas do Firebase NÃO autorizadas a publicar",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

@@ -33,8 +33,9 @@ async function main(){
    try{await fetch('http://'+host+':'+port+'/',{signal:AbortSignal.timeout(1000)});ready=true;break;}catch(_){await delay(150);}
   }
   if(!ready)throw Error('Emulador não iniciou no prazo.');
+  // Um arquivo por vez: todos usam o mesmo banco do emulador (o contador de exclusões e a cópia da conta são únicos).
   const files=fs.readdirSync(path.join(__dirname,'test')).filter(name=>name.endsWith('.test.cjs')).map(name=>path.join(__dirname,'test',name));
-  const test=spawn(process.execPath,['--test',...files],{stdio:'inherit',env:{...process.env,GCLOUD_PROJECT:project,FIRESTORE_EMULATOR_HOST:host+':'+port}});
+  const test=spawn(process.execPath,['--test','--test-concurrency=1',...files],{stdio:'inherit',env:{...process.env,GCLOUD_PROJECT:project,FIRESTORE_EMULATOR_HOST:host+':'+port}});
   const code=await new Promise((resolve,reject)=>{test.once('error',reject);test.once('exit',resolve);});
   process.exitCode=code??1;
  }finally{

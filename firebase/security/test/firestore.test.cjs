@@ -3,7 +3,7 @@ const {test,before,after}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
-const {doc,collection,query,where,getDoc,getDocs,setDoc,updateDoc,deleteDoc,serverTimestamp}=require('firebase/firestore');
+const {doc,collection,query,where,getDoc,getDocs,setDoc,updateDoc,deleteDoc,writeBatch,serverTimestamp}=require('firebase/firestore');
 const PROJECT='demo-agenda-personal-security',TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1';
 let env;
 const ctx=uid=>env.authenticatedContext(uid,{email:uid+'@example.invalid'}).firestore();
@@ -100,12 +100,20 @@ test('workout limit remains 650000 UTF-8 bytes, including non-ASCII text',async(
   await assertSucceeds(setDoc(ref,{...area('alice'),payload:exact}));
   await assertFails(setDoc(ref,{...area('alice'),payload:over}));
 });
-test('teacher own document remains usable; deleting a linked profile works without opening push tokens',async()=>{
+test('teacher own document remains usable; deleting a linked profile needs the exclusion marker, without opening push tokens',async()=>{
   const db=ctx(TEACHER);
   await assertSucceeds(updateDoc(doc(db,'usuarios',TEACHER),{nome:'Professor teste'}));
   await assertFails(deleteDoc(doc(db,'usuarios',TEACHER)));
   await assertFails(getDoc(doc(db,'avisosAparelhos',TEACHER,'aparelhos','private-token')));
   await assertFails(setDoc(doc(db,'avisosAparelhos',TEACHER,'aparelhos','new'),{token:'fixture'}));
+  // Desde 08/12/2026 apagar o cadastro exige o marcador exclusoes/{uid} e a trava no mesmo lote (ver exclusao-aluno.test.cjs).
+  await assertFails(deleteDoc(doc(db,'usuarios','new-photo')));
+  const g='3'.repeat(32),b=writeBatch(db);
+  b.set(doc(db,'exclusoes','new-photo'),{uid:'new-photo',professorId:TEACHER,studentId:'st-new-photo',etapa:'iniciada',iniciadaEm:serverTimestamp(),geracao:g,historicoIds:['st-new-photo']});
+  let n=0;await env.withSecurityRulesDisabled(async c=>{const s=await getDoc(doc(c.firestore(),'professor',TEACHER,'controle','exclusoes'));n=s.exists()?s.data().n:0;});
+  if(n)b.update(doc(db,'professor',TEACHER,'controle','exclusoes'),{n:n+1});else b.set(doc(db,'professor',TEACHER,'controle','exclusoes'),{n:1});
+  b.update(doc(db,'usuarios','new-photo'),{excluindo:true,ativo:false,exclusaoGeracao:g});
+  await assertSucceeds(b.commit());
   await assertSucceeds(deleteDoc(doc(db,'usuarios','new-photo')));
 });
 test('unknown collections and arbitrary nested paths stay denied',async()=>{
