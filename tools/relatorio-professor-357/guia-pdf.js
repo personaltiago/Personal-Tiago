@@ -1,4 +1,4 @@
-// Guia do professor no PDF da avaliação (1.12.350). Usa o motor ApRelatorioProfessor (acima, no mesmo bloco).
+// Guia do professor no PDF da avaliação (1.12.357). Usa o motor ApRelatorioProfessor (acima, no mesmo bloco).
 // Chamado por avaliacoes.html em separateIndividualReportPages: devolve páginas extras logo depois da síntese.
 // Duas versões (Tiago, 08/12/2026 07:08): "versão do aluno" (padrão, a que ele manda ao aluno) leva só as falas "Para falar com o
 // aluno", numa página "Entendendo sua avaliação"; "versão do professor" leva o guia completo e o arquivo termina em _PROFESSOR.

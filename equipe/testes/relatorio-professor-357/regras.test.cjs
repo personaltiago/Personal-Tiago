@@ -1,12 +1,12 @@
 'use strict';
-// Testes do motor de interpretação do relatório do professor (tools/relatorio-professor-350/relatorio-professor.js).
+// Testes do motor de interpretação do relatório do professor (tools/relatorio-professor-357/relatorio-professor.js).
 // TODOS os casos são FICTÍCIOS (o repositório é público: nunca usar dados de aluno real aqui).
-// Uso (da raiz): node --test equipe/testes/relatorio-professor-350/regras.test.cjs
+// Uso (da raiz): node --test equipe/testes/relatorio-professor-357/regras.test.cjs
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const ARQ = path.join(__dirname, '../../../tools/relatorio-professor-350/relatorio-professor.js');
+const ARQ = path.join(__dirname, '../../../tools/relatorio-professor-357/relatorio-professor.js');
 const R = require(ARQ);
 
 // Composição como o app calcula (Jackson-Pollock 7 e 3 dobras + Siri), só para montar casos realistas.

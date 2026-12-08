@@ -1,18 +1,18 @@
 'use strict';
-// Teste no Chrome do 1.12.350 (guia do professor no PDF da avaliação), com o 1.12.349 como comparação.
+// Teste no Chrome do 1.12.357 (guia do professor no PDF da avaliação), com o 1.12.349 como comparação.
 // Abre avaliacoes.html dos dois pacotes, salva a MESMA avaliação FICTÍCIA (duas, para ter evolução), gera o PDF de verdade pelo botão
 // "Baixar PDF" e confere: a versão do aluno (padrão) tem só a página "Entendendo sua avaliação", sem nada que é só do professor, e o
 // nome de sempre; a versão do professor tem o guia completo e o arquivo termina em _PROFESSOR; nenhuma página com conteúdo fora da
 // folha; os dados embutidos para reimportar o PDF (%AGENDA_PERSONAL_DATA) são idênticos nos dois pacotes e nas duas versões;
 // texto do método com 25,0; "Copiar roteiro" copia a fala. Sem rede, sem Firebase, sem aparelho.
-// Uso (da raiz): node equipe/testes/navegador/guia-professor-350/guia-professor-chrome.cjs [pasta-das-capturas]
+// Uso (da raiz): node equipe/testes/navegador/guia-professor-357/guia-professor-chrome.cjs [pasta-das-capturas]
 const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/pwc/node_modules/playwright-core');
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const RAIZ = path.resolve(__dirname, '../../../..');
-const SHOTS = process.argv[2] || '/tmp/t350';
+const SHOTS = process.argv[2] || '/tmp/t357';
 const PACOTES = {
   '349': 'AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json',
-  '350': 'AgendaPersonal-1.12.350-Guia-Do-Professor-Para-Revisar.agenda.json'
+  '350': 'AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar.agenda.json'
 };
 const acharPacote = nome => [path.join(RAIZ, nome), path.join(RAIZ, 'equipe/pacotes-antigos', nome)].find(f => fs.existsSync(f));
 // Aluno FICTÍCIO (homem muito musculoso), primeira e segunda avaliação
@@ -92,10 +92,10 @@ const textoPaginas = pg => pg.evaluate(() => [...document.querySelectorAll('#rep
   await b.close();
   const a = res['349'], c = res['350'];
   console.log('349 páginas (relatório):', a.paginas.join(', '), '| PDF', paginasPdf(a.pdf), 'páginas');
-  console.log('350 versão do aluno:', c.paginas.join(', '), '| PDF', paginasPdf(c.pdf), 'páginas |', c.pdf.nome);
-  console.log('350 versão do professor:', c.paginasProfessor.join(', '), '| PDF', paginasPdf(c.pdfProfessor), 'páginas |', c.pdfProfessor.nome);
+  console.log('357 versão do aluno:', c.paginas.join(', '), '| PDF', paginasPdf(c.pdf), 'páginas |', c.pdf.nome);
+  console.log('357 versão do professor:', c.paginasProfessor.join(', '), '| PDF', paginasPdf(c.pdfProfessor), 'páginas |', c.pdfProfessor.nome);
   assert.deepEqual(a.erros, [], 'erros no 349: ' + a.erros.join(' | '));
-  assert.deepEqual(c.erros, [], 'erros no 350: ' + c.erros.join(' | '));
+  assert.deepEqual(c.erros, [], 'erros no 357: ' + c.erros.join(' | '));
   assert.deepEqual(c.paginas, ['composition', 'aluno', ...a.paginas.slice(1)], 'versão do aluno: síntese, Entendendo sua avaliação e as páginas de sempre');
   assert.deepEqual(c.paginasProfessor.slice(0, 4), ['composition', 'guia', 'roteiro', 'explicados']);
   assert.deepEqual(c.paginasProfessor.slice(4), a.paginas.slice(1));
