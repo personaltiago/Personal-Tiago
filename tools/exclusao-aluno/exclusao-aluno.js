@@ -246,8 +246,12 @@
     return left;
   }
   // Cópias da conta: professor/{T}/revisoes/{rev}/partes. Lê cada revisão como JSON e procura dado OPERACIONAL do aluno.
-  async function revisionsWithResidue(db,teacherUid,studentId,uid,nowMs=Date.now()){
+  async function revisionsWithResidue(db,teacherUid,studentId,uid){
     const base='professor/'+teacherUid;const hits=[];
+    // Contador de exclusões ATUAL. As regras só aceitam o ponteiro com exclusoesN igual a ele, e ele só cresce: uma
+    // revisão cujo documento principal tem exclusoesN menor (ou não tem) NUNCA pode virar a atual. Por isso apagá-la não
+    // concorre com nenhuma sincronização, mesmo entre a leitura do ponteiro e a exclusão.
+    const ctrlN=Number((await db.get(base+'/controle/exclusoes')||{}).n)||0;
     // A ponte (1.12.360) grava o documento principal da revisão ANTES das partes: uma sincronização interrompida deixa
     // sempre um documento principal visível aqui. (Listar partes sem o principal exige credencial de administrador:
     // as partes órfãs de versões antigas ficam para o procedimento firebase/admin/limpar-revisoes-orfas.cjs.)
@@ -257,9 +261,10 @@
       for(let i=0;i<parts;i++){const p=await db.get(base+'/revisoes/'+rev+'/partes/'+i);if(!p||typeof p.dado!=='string'){broken=true;break;}text+=p.dado;}
       let record=null;if(!broken)try{record=JSON.parse(text)}catch(_){broken=true}
       if(!broken){const left=residue(record.snapshot,studentId,uid);if(left.length)hits.push({rev,parts,left});continue;}
-      // Incompleta: só é lixo se estiver parada há mais de 10 minutos (antes disso pode ser outro aparelho gravando).
-      const age=nowMs-(Date.parse(meta.updatedAt||'')||0);
-      hits.push(age>600000?{rev,parts,left:['incompleta']}:{rev,parts,left:['gravando-agora'],young:true});
+      // Incompleta. Gravada por quem já conhecia todas as exclusões (exclusoesN igual ao contador): a lista filtrou o
+      // aluno, não há dado dele e pode virar a atual, então fica. Senão, nunca vira a atual: é lixo e sai.
+      if(Number.isInteger(meta.exclusoesN)&&meta.exclusoesN>=ctrlN)continue;
+      hits.push({rev,parts,left:['incompleta']});
     }
     return hits;
   }
@@ -269,9 +274,28 @@
     let t='';for(let i=0;i<(Number(ptr.partes)||0);i++){const p=await db.get(base+'/revisoes/'+ptr.revision+'/partes/'+i);if(!p||typeof p.dado!=='string')return null;t+=p.dado;}
     try{const r=JSON.parse(t);return {revision:ptr.revision,snapshot:r.snapshot};}catch(_){return null;}
   }
-  // Agenda deste aparelho e a da conta conferem (mesmos alunos, aulas, fichas e pagamentos)?
-  function sameAgenda(local,remote){const ids=x=>stable(arr(x).map(i=>i&&i.id).filter(Boolean).sort());
-    return ['students','lessons','workoutPlans','payments'].every(k=>ids(local&&local[k])===ids(remote&&remote[k]));}
+  // Agenda deste aparelho e a da conta são IGUAIS em conteúdo (não só nos identificadores): cada registro de cada lista
+  // (alunos, aulas, fichas, pagamentos, despesas, execuções, reposições…), cada campo da agenda e as avaliações.
+  // local/remote = {agenda,assessments} no formato enviado pela sincronização (sem cronômetros, rascunhos e perfil deste
+  // aparelho). Devolve as diferenças encontradas (vazio = iguais).
+  const DEVICE_ONLY=['workoutRest','lessonTimers','workoutDrafts','trainerProfile'];
+  function agendaDiff(local,remote){
+    const out=[];const strip=a=>{const o=Object.assign({},a||{});for(const k of DEVICE_ONLY)delete o[k];return o;};
+    const cmp=(label,a,b)=>{
+      if(Array.isArray(a)&&Array.isArray(b)&&[...a,...b].every(x=>isObj(x)&&typeof x.id==='string')){
+        const ma=new Map(a.map(x=>[x.id,x])),mb=new Map(b.map(x=>[x.id,x]));
+        for(const id of new Set([...ma.keys(),...mb.keys()]))
+          if(!ma.has(id))out.push(label+' '+id+' só na conta');else if(!mb.has(id))out.push(label+' '+id+' só neste aparelho');
+          else if(stable(ma.get(id))!==stable(mb.get(id)))out.push(label+' '+id+' com conteúdo diferente');
+        if(!out.length&&stable(a.map(x=>x.id))!==stable(b.map(x=>x.id)))out.push(label+' em outra ordem');
+        return;}
+      if(stable(a)!==stable(b))out.push(label+' diferente');};
+    const la=strip(local&&local.agenda),ra=strip(remote&&remote.agenda);
+    for(const k of [...new Set([...Object.keys(la),...Object.keys(ra)])].sort())cmp(k,la[k],ra[k]);
+    cmp('avaliações',arr(local&&local.assessments&&local.assessments.clients),arr(remote&&remote.assessments&&remote.assessments.clients));
+    return out;
+  }
+  function sameAgenda(local,remote){return agendaDiff(local,remote).length===0;}
   async function deleteRevision(db,teacherUid,rev,parts){
     const base='professor/'+teacherUid+'/revisoes/'+rev;
     for(let i=0;i<Math.max(parts,0);i++)await db.delete(base+'/partes/'+i);
@@ -285,7 +309,7 @@
       // a ponte só lê a atual e, ao apagar a anterior depois, aceita que ela não exista mais.
       const ptr=await db.get('professor/'+teacherUid+'/agenda/atual')||{};
       const live=new Set([ptr.revision].filter(Boolean));
-      for(const h of hits){if(live.has(h.rev)||h.young)continue;
+      for(const h of hits){if(live.has(h.rev))continue;
         // Relê o ponteiro na hora: nunca apaga a revisão que acabou de virar a atual.
         const now=await db.get('professor/'+teacherUid+'/agenda/atual')||{};if(now.revision===h.rev)continue;
         await deleteRevision(db,teacherUid,h.rev,h.parts);}
@@ -471,5 +495,5 @@
   }
 
   return Object.freeze({CONFIRM_WORD,STEPS,LIST_CHILDREN,FIXED_CHILDREN,RUNNING,markerIds,confirmationOk,financialRecord,blockers,planLocal,residue,
-    preflight,othersView,stable,readCurrentSnapshot,sameAgenda,recordExcluded,tombstonesFromExcluded,excludedPath,sha256Hex,validStudentId,addTombstone,tombstonesFromMarkers,mergeTombstones,isBlocked,filterIncoming,newJob,runRemote,remoteLeftovers,purgeRevisions,studentCheck,restAdapter,encodeFields,decodeFields});
+    preflight,othersView,stable,readCurrentSnapshot,sameAgenda,agendaDiff,recordExcluded,tombstonesFromExcluded,excludedPath,sha256Hex,validStudentId,addTombstone,tombstonesFromMarkers,mergeTombstones,isBlocked,filterIncoming,newJob,runRemote,remoteLeftovers,purgeRevisions,studentCheck,restAdapter,encodeFields,decodeFields});
 });

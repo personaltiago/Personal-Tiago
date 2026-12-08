@@ -309,15 +309,26 @@ async function submitFeedback(db,uid,init){
 async function lerRevisao(db,rev,partes){let t='';for(let i=0;i<partes;i++){const d=await db.get('professor/'+TEACHER+'/revisoes/'+rev+'/partes/'+i);if(!d)return null;t+=d.dado}try{return JSON.parse(t)}catch(_){return null}}
 // Exclusão definitiva (Tiago, 08/12/2026): nenhum aluno excluído entra nem sai pela cópia da conta. A lista vem dos
 // marcadores exclusoes/{uid} (Firestore) e da lista local deste aparelho. Sem o motor, a sincronização não segue.
-const EXCLUSOES_LOCAL='agendaPersonalExclusoes_v1';
+const EXCLUSOES_LOCAL='agendaPersonalExclusoes_v1',REGRAS_NOVAS='agendaPersonalRegrasExclusao_v1';
+// Regras novas já publicadas? Sim se este aparelho já conseguiu ler a lista de exclusões alguma vez, ou se o servidor
+// deixa ler um marcador (inexistente) de exclusão: as regras atuais negam qualquer leitura em exclusoes/.
+async function regrasNovas(db){
+ try{if(global.localStorage?.getItem(REGRAS_NOVAS)==='1')return true}catch(_){}
+ try{await db.get('exclusoes/regras-exclusao-sonda');return true}catch(e){if(e instanceof ApiError&&e.status===403)return false;throw e}
+}
 // Lê o contador de exclusões ANTES da lista: se uma exclusão começar no meio, o contador gravado no ponteiro fica
 // velho e as regras recusam a cópia (a sincronização é refeita com a lista nova).
 async function excluidos(db){
  const D=global.APStudentDeletion;if(!D?.filterIncoming)throw new ApiError(503,'Atualize o aplicativo para sincronizar a agenda.');
  const ctrl=await db.get('professor/'+TEACHER+'/controle/exclusoes');const n=Number(ctrl?.n)||0;
  // Regras atuais (antes de publicar as novas): ler exclusoes é negado e nenhuma exclusão no servidor pode existir
- // (as regras atuais não deixam criar marcador). A sincronização segue sem esse filtro, em vez de parar.
- const marcadores=[];let next=null;for(let k=0;k<40;k++){let r;try{r=await db.listar('exclusoes',next)}catch(e){if(e instanceof ApiError&&e.status===403)break;throw e}for(const d of r.docs)marcadores.push({uid:d.id,studentId:d.studentId,etapa:d.etapa,historicoIds:Array.isArray(d.historicoIds)?d.historicoIds:[]});next=r.next;if(!next)break}
+ // (as regras atuais não deixam criar marcador). Nesse período a sincronização segue sem esse filtro, em vez de parar.
+ const marcadores=[];let next=null;for(let k=0;k<40;k++){let r;try{r=await db.listar('exclusoes',next)}catch(e){
+  // Só no período de migração (regras novas ainda não publicadas) a recusa vale como "nenhuma exclusão". Depois disso,
+  // falha ao ler os marcadores para a sincronização: nunca é tratada como lista vazia.
+  if(e instanceof ApiError&&e.status===403&&k===0&&!(await regrasNovas(db)))break;
+  if(e instanceof ApiError&&e.status===403)throw new ApiError(503,'Não foi possível conferir os alunos excluídos. A agenda não foi enviada; tente novamente.');throw e}
+  if(k===0)try{global.localStorage?.setItem(REGRAS_NOVAS,'1')}catch(_){}for(const d of r.docs)marcadores.push({uid:d.id,studentId:d.studentId,etapa:d.etapa,historicoIds:Array.isArray(d.historicoIds)?d.historicoIds:[]});next=r.next;if(!next)break}
  // Ids da agenda excluídos, com ou sem login (professor/{T}/excluidos).
  const ids=[];next=null;for(let k=0;k<40;k++){const r=await db.listar('professor/'+TEACHER+'/excluidos',next);for(const d of r.docs)ids.push({studentId:d.id});next=r.next;if(!next)break}
  let local=[];try{local=JSON.parse(global.localStorage?.getItem(EXCLUSOES_LOCAL)||'{}').tombstones||[]}catch(_){}
@@ -348,7 +359,7 @@ async function teacherAgenda(db,uid,init,url){
  const revision=uuid(),updatedAt=new Date().toISOString(),texto=JSON.stringify({revision,updatedAt,snapshot}),partes=Math.max(1,Math.ceil(texto.length/PARTE));
  // Documento principal ANTES das partes (08/12/2026): uma gravação interrompida fica visível na listagem das revisões
  // (o app não consegue listar partes sem o principal) e a exclusão definitiva consegue conferir e limpar.
- await db.gravar('professor/'+TEACHER+'/revisoes/'+revision,{updatedAt,partes});
+ await db.gravar('professor/'+TEACHER+'/revisoes/'+revision,{updatedAt,partes,exclusoesN});
  for(let i=0;i<partes;i++)await db.gravar('professor/'+TEACHER+'/revisoes/'+revision+'/partes/'+i,{dado:texto.slice(i*PARTE,(i+1)*PARTE)});
  let ok,erro=null;try{ok=await db.gravar('professor/'+TEACHER+'/agenda/atual',{revision,updatedAt,mutationId:body.mutationId,digest,partes,anterior:ptr?.revision||'',partesAnterior:ptr?.partes||0,exclusoesN},ptr?ptr.__updateTime:null)}catch(e){erro=e}
  if(erro||!ok){

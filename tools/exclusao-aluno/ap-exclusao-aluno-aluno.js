@@ -12,7 +12,7 @@
 // Como descobre: (1) lê o próprio marcador exclusoes/{uid} (permitido ao próprio aluno); (2) se o login já foi apagado
 // pelo administrador, o Firebase responde que a conta NÃO EXISTE ao renovar o acesso (conta só desativada não conta:
 // pode ser reativada); (3) se o Firebase já encerrou a sessão, usa o último login de aluno deste aparelho e a última vez
-// em que ele teve sessão válida, e lê o sinal público exclusoesPublicas/{sha256(login)} (sem login; só tem a data da
+// em que o CADASTRO dele estava aprovado e ativo (não a última sessão), e lê o sinal público exclusoesPublicas/{sha256(login)} (sem login; só tem a data da
 // exclusão mais recente). Só limpa se a exclusão for POSTERIOR a essa última sessão: um sinal de uma exclusão antiga
 // não apaga os dados de um cadastro novo do mesmo login.
 // Se um armazenamento existir e não puder ser aberto, a limpeza NÃO é marcada como feita (tenta de novo depois).
@@ -71,8 +71,15 @@ async function check(){
     // Login apagado pelo administrador: o próprio Firebase diz ao renovar o acesso. Conta desativada NÃO é exclusão.
     try{await user.getIdToken(true);}
     catch(e){const code=String(e?.code||'');if(code==='auth/user-not-found'&&!localStorage.getItem(MARK+uid))await cleanup(uid,'conta-apagada');return;}
-    localStorage.setItem(LAST,JSON.stringify({uid,visto:new Date().toISOString()}));// sessão válida agora
     const db=D.restAdapter({base:BASE,token:()=>user.getIdToken(false)});
+    // Referência da limpeza sem sessão: a última vez em que o CADASTRO estava aprovado e ativo neste professor (não a
+    // última sessão: renovar o login não quer dizer cadastro aprovado). Cadastro pendente, bloqueado, em exclusão ou
+    // apagado não avança a data; login nunca aprovado neste aparelho fica com a data zero (qualquer exclusão limpa).
+    let perfil=null,lido=false;try{perfil=await db.get('usuarios/'+uid);lido=true;}catch(_){}
+    const aprovado=lido&&!!perfil&&perfil.perfil==='aluno'&&perfil.professorId===TEACHER&&perfil.ativo===true&&perfil.excluindo!==true;
+    const l=last();
+    if(aprovado)localStorage.setItem(LAST,JSON.stringify({uid,visto:new Date().toISOString()}));
+    else if(lido&&(!l||l.uid!==uid))localStorage.setItem(LAST,JSON.stringify({uid,visto:new Date(0).toISOString()}));
     const r=await D.studentCheck({db,uid,storage:{
       cleanedAt:async u=>localStorage.getItem(MARK+u)||'',
       wipe:async u=>{await wipe(u);if(last()?.uid===u)localStorage.removeItem(LAST);},

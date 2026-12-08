@@ -321,19 +321,26 @@ test('conclusão presa à versão do marcador e sinal público sem dado pessoal'
   assert.deepEqual(Object.keys(db2.raw('exclusoesPublicas/'+h)),['em']);
 });
 
-test('revisões interrompidas: completas com o aluno saem; incompletas recentes esperam; incompletas paradas saem',async()=>{
+test('revisões interrompidas: com o aluno saem; incompleta de quem não conhecia a exclusão sai já; de quem conhecia fica',async()=>{
   const db=new FakeDb();seedStudent(db,'uid-1');seedRevisions(db,emptySnap(),emptySnap());
+  db.docs.set('professor/'+T+'/controle/exclusoes',{n:4});
   const dirty=JSON.stringify({revision:'o1',updatedAt:'x',snapshot:{agenda:{students:[{id:'s1'}]},assessments:{clients:[]}}});
   const agora=new Date().toISOString();
   db.docs.set('professor/'+T+'/revisoes/o1',{partes:2,updatedAt:agora});db.docs.set('professor/'+T+'/revisoes/o1/partes/0',{dado:dirty.slice(0,20)});db.docs.set('professor/'+T+'/revisoes/o1/partes/1',{dado:dirty.slice(20)});
-  db.docs.set('professor/'+T+'/revisoes/o2',{partes:3,updatedAt:agora});db.docs.set('professor/'+T+'/revisoes/o2/partes/0',{dado:'{"incompleta'});// outro aparelho gravando
-  let job=E.newJob({uid:'uid-1',studentId:'s1'});
-  await assert.rejects(E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:T}),/cópia da conta/);
-  assert.equal(db.raw('professor/'+T+'/revisoes/o1/partes/0'),null,'não referenciada, com o aluno: apagada');
-  assert.ok(db.raw('professor/'+T+'/revisoes/o2/partes/0'),'gravando agora: preservada');assert.equal(job.step,'copias');
-  db.docs.set('professor/'+T+'/revisoes/o2',{partes:3,updatedAt:'2020-01-01T00:00:00Z'});// ficou parada
-  job=await E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:T});
-  assert.equal(job.step,'feito');assert.equal(db.raw('professor/'+T+'/revisoes/o2'),null,'parada: apagada');
+  // o2: aparelho que leu a lista ANTES desta exclusão (contador 4) e parou no meio: nunca vira a atual → sai já, sem esperar.
+  db.docs.set('professor/'+T+'/revisoes/o2',{partes:3,updatedAt:agora,exclusoesN:4});db.docs.set('professor/'+T+'/revisoes/o2/partes/0',{dado:'{"incompleta'});
+  // o3: versão antiga (sem exclusoesN): as regras novas recusam o ponteiro dela → sai.
+  db.docs.set('professor/'+T+'/revisoes/o3',{partes:2,updatedAt:agora});db.docs.set('professor/'+T+'/revisoes/o3/partes/0',{dado:'{"x'});
+  // o4: gravada AGORA por quem já conhece esta exclusão (contador 5 depois do início): pode virar a atual → fica.
+  const set=db.batch.bind(db);let posto=false;
+  db.batch=async ops=>{const r=await set(ops);if(!posto&&ops.some(o=>o.path==='professor/'+T+'/controle/exclusoes')){posto=true;
+    db.docs.set('professor/'+T+'/revisoes/o4',{partes:2,updatedAt:agora,exclusoesN:5});db.docs.set('professor/'+T+'/revisoes/o4/partes/0',{dado:'{"gravando'});}return r;};
+  const job=await runUntilDone(db,E.newJob({uid:'uid-1',studentId:'s1'}));
+  assert.equal(job.step,'feito',job.lastError);
+  assert.equal(db.raw('professor/'+T+'/revisoes/o1/partes/0'),null,'com o aluno: apagada');
+  assert.equal(db.raw('professor/'+T+'/revisoes/o2'),null,'leu antes da exclusão: apagada sem esperar');
+  assert.equal(db.raw('professor/'+T+'/revisoes/o3'),null,'versão antiga: apagada');
+  assert.ok(db.raw('professor/'+T+'/revisoes/o4/partes/0'),'conhece a exclusão: preservada');
 });
 
 test('nunca apaga a revisão que virou a atual entre a leitura e a exclusão',async()=>{
@@ -358,4 +365,21 @@ test('verificação compara CONTEÚDO dos demais alunos (mesma quantidade com co
   mexe(x=>{x.lessons.find(l=>l.id==='l3').time='06:00'},'lessons');// aula compartilhada alterada
   mexe(x=>{x.exerciseCatalog[0].id='outro'},'exerciseCatalog');// recurso compartilhado
   mexe((x,y)=>{y.clients.find(c=>c.id==='c2').name='x'},'__avaliacoes');
+});
+
+test('agenda deste aparelho x conta: compara o CONTEÚDO de cada registro, não só os identificadores',()=>{
+  const base=()=>({agenda:{students:[{id:'s1',name:'Ana'}],lessons:[{id:'l1',studentId:'s1',time:'07:00'}],workoutPlans:[{id:'p1',name:'Ficha A',days:[{id:'d1',exercises:[{name:'Supino',load:'20'}]}]}],
+    payments:[{id:'pg',studentId:'s1',amount:150}],financeExpenses:[{id:'e1',amount:30}],workoutExecutions:[{id:'x1',load:20}],settings:{monthlyFee:150},lessonTimers:{a:1}},
+    assessments:{clients:[{id:'c1',weight:80}]}});
+  assert.deepEqual(E.agendaDiff(base(),base()),[]);
+  const muda=(fn)=>{const l=base(),r=base();fn(r);return E.agendaDiff(l,r);};
+  assert.deepEqual(muda(r=>{r.agenda.payments[0].amount=200}),['payments pg com conteúdo diferente'],'R$ 150 aqui, R$ 200 na conta');
+  assert.deepEqual(muda(r=>{r.agenda.lessons[0].time='08:00'}),['lessons l1 com conteúdo diferente']);
+  assert.deepEqual(muda(r=>{r.agenda.workoutPlans[0].days[0].exercises[0].load='25'}),['workoutPlans p1 com conteúdo diferente'],'carga dentro da ficha');
+  assert.deepEqual(muda(r=>{r.assessments.clients[0].weight=81}),['avaliações c1 com conteúdo diferente']);
+  assert.deepEqual(muda(r=>{r.agenda.financeExpenses[0].amount=31}),['financeExpenses e1 com conteúdo diferente'],'listas além das quatro principais');
+  assert.deepEqual(muda(r=>{r.agenda.settings.monthlyFee=160}),['settings diferente'],'campos que não são lista');
+  assert.deepEqual(muda(r=>{r.agenda.payments.push({id:'novo'})}),['payments novo só na conta']);
+  assert.deepEqual(muda(r=>{delete r.agenda.lessonTimers;r.agenda.workoutDrafts={x:1}}),[],'cronômetros e rascunhos deste aparelho não contam');
+  assert.equal(E.sameAgenda(base(),base()),true);assert.equal(E.sameAgenda(base(),{agenda:{},assessments:{clients:[]}}),false);
 });

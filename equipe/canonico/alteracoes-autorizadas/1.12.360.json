@@ -14,21 +14,21 @@
    "pagina": "index.html",
    "id": "ap-exclusao-aluno",
    "antes": null,
-   "depois": "ad4131bfbb6522a3ff541a464c4870d7317edefe8fca908c578cba72bfa0452c",
+   "depois": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
    "motivo": "Bloco novo: motor da exclusão definitiva (tools/exclusao-aluno/exclusao-aluno.js). Sem tela. Precisa vir antes da ponte, que o usa para filtrar alunos excluídos na cópia da conta."
   },
   {
    "pagina": "index.html",
    "id": "ap-servidor-firebase",
    "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
-   "depois": "99a5caaedf8a5e7ffbfa3788b5fc3791b4e966b3e143bb7955857e01de29ff14",
+   "depois": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
    "motivo": "Ponte (tools/servidor-firebase/ponte.js): lê o contador de exclusões antes da lista de excluídos, filtra excluídos (inclusive ids antigos do histórico) ao enviar e ao receber a cópia da conta, grava exclusoesN no ponteiro e apaga a revisão recusada. Sem o motor, a sincronização da agenda para com aviso. Mesmo texto nas duas páginas. Também filtra ids de professor/{T}/excluidos (alunos sem login) e grava o documento principal da revisão antes das partes. Ponteiro: depois de erro, relê o servidor antes de apagar a revisão nova (resposta perdida = sucesso); nunca apaga a revisão atual. Com as regras atuais, a lista de exclusões negada não interrompe a sincronização."
   },
   {
    "pagina": "index.html",
    "id": "ap-exclusao-aluno-aluno",
    "antes": null,
-   "depois": "7b87cf84dcb96f40e70b34f73876a69f1f76b4085551cf4af0f1f7bbcf15df3f",
+   "depois": "a5c31508d72acd8b7d80be0997e8e3aa4bd8323adeb978d41299b94780868fef",
    "motivo": "Bloco novo (aluno): o aparelho de um login excluído (marcador, ou login já apagado segundo o Firebase) apaga o localStorage desse login e os PDFs sem dono, uma vez por exclusão, e recarrega a página. Não roda para o professor. Sessão já encerrada: último login do aparelho + sinal público exclusoesPublicas; falha ao abrir um armazenamento não marca a limpeza. Sinal público com a data da exclusão mais recente: só limpa se a exclusão for posterior à última sessão válida; conta desativada não conta como excluída."
   },
   {
@@ -42,21 +42,21 @@
    "pagina": "professor.html",
    "id": "ap-exclusao-aluno",
    "antes": null,
-   "depois": "ad4131bfbb6522a3ff541a464c4870d7317edefe8fca908c578cba72bfa0452c",
+   "depois": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
    "motivo": "Bloco novo: motor da exclusão definitiva (tools/exclusao-aluno/exclusao-aluno.js). Sem tela. Precisa vir antes da ponte, que o usa para filtrar alunos excluídos na cópia da conta."
   },
   {
    "pagina": "professor.html",
    "id": "ap-servidor-firebase",
    "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
-   "depois": "99a5caaedf8a5e7ffbfa3788b5fc3791b4e966b3e143bb7955857e01de29ff14",
+   "depois": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
    "motivo": "Ponte (tools/servidor-firebase/ponte.js): lê o contador de exclusões antes da lista de excluídos, filtra excluídos (inclusive ids antigos do histórico) ao enviar e ao receber a cópia da conta, grava exclusoesN no ponteiro e apaga a revisão recusada. Sem o motor, a sincronização da agenda para com aviso. Mesmo texto nas duas páginas. Também filtra ids de professor/{T}/excluidos (alunos sem login) e grava o documento principal da revisão antes das partes. Ponteiro: depois de erro, relê o servidor antes de apagar a revisão nova (resposta perdida = sucesso); nunca apaga a revisão atual. Com as regras atuais, a lista de exclusões negada não interrompe a sincronização."
   },
   {
    "pagina": "professor.html",
    "id": "ap-exclusao-aluno-ui",
    "antes": null,
-   "depois": "5e8f6c3a6203e49b97bda4ac566420cd7140cfcee40f549259baadf2e95917af",
+   "depois": "4d1209c1510fb6c33b124f2a7b17e1fa12b132662c640e7e60b79f439f1ff475",
    "motivo": "Bloco novo (professor): janela Excluir aluno definitivamente (EXCLUIR), início no servidor antes de apagar (pendência mantida se a resposta se perder), adoção de exclusões iniciadas no servidor, exclusão local com documentos de treino conferidos, Firebase e cópia da conta, retomada e conferência; filtro contra backup antigo; aviso de 30 dias no cartão de atraso do Financeiro (só avisa, envolve renderFinance sem mudar o cartão). Substitui window.deleteStudent; Arquivar não muda. Verificação obrigatória antes de excluir (sincronização, identificação, financeiro e demais alunos); registro remoto do id de aluno sem login; uma exclusão por vez. Verificação compara o conteúdo de tudo o que não é do aluno e confirma no servidor que a agenda da conta é igual à deste aparelho."
   },
   {

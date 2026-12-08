@@ -123,7 +123,7 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
       await pg.evaluate(() => { window.__syncConflitos = 0; window.APTeacherSync = {status: () => ({busy: false, conflicts: window.__syncConflitos}), sync: async () => { if (window.__syncSemEnviar) return;
         const db = await new Promise(ok => { const r = indexedDB.open('tiago-lima-avaliacoes-v1', 1); r.onupgradeneeded = () => r.result.createObjectStore('records'); r.onsuccess = () => ok(r.result); });
         const av = await new Promise(ok => { const q = db.transaction('records').objectStore('records').get('workspace'); q.onsuccess = () => ok(q.result || {clients: []}); }); db.close();
-        await window.__empurrar(JSON.stringify({agenda: state, assessments: av})); }}; });
+        const M = window.APTeacherSyncModel; await window.__empurrar(JSON.stringify(M ? M.snapshot(JSON.parse(JSON.stringify(state)), av) : {agenda: state, assessments: av})); }}; });
     }
     return {ctx, pg};
   };
@@ -297,6 +297,36 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     await ctx.close();
   }
   {
+    // Renovar a sessão NÃO é cadastro aprovado: com o cadastro bloqueado/em exclusão, a data de referência não avança;
+    // quando a sessão acaba, uma exclusão posterior ao último cadastro aprovado limpa. Cadastro aprovado avança a data.
+    banco.clear(); const h = require('node:crypto').createHash('sha256').update('uid-renova').digest('hex');
+    banco.set('usuarios/uid-renova', {perfil: 'aluno', ativo: false, excluindo: true, professorId: T});
+    const {ctx, pg} = await nova('/aluno.html', 'aluno-renova');
+    const ultimo = () => pg.evaluate(() => JSON.parse(localStorage.getItem('agendaPersonalUltimoAluno_v1') || 'null'));
+    await pg.evaluate(async () => { localStorage.setItem('agendaPersonalUltimoAluno_v1', JSON.stringify({uid: 'uid-renova', visto: '2026-12-01T00:00:00.000Z'})); localStorage.setItem('agenda_student_area_v2_uid-renova', 'dados');
+      window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: {uid: 'uid-renova', getIdToken: async () => 'token-renovado'}})}];
+      await APStudentDeletionCheck(); }).catch(() => {});
+    let u = await ultimo();
+    conferir('sessão renovada com o cadastro em exclusão: a data de referência NÃO avança', u && u.visto === '2026-12-01T00:00:00.000Z', JSON.stringify(u));
+    banco.set('usuarios/uid-renova', {perfil: 'aluno', ativo: false, professorId: T});
+    await pg.evaluate(() => APStudentDeletionCheck()).catch(() => {}); u = await ultimo();
+    conferir('sessão renovada com o cadastro bloqueado (ativo falso): não avança', u && u.visto === '2026-12-01T00:00:00.000Z', JSON.stringify(u));
+    banco.set('exclusoesPublicas/' + h, {em: '2026-12-08T12:00:00Z'});
+    await pg.evaluate(async () => { window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: null})}]; await APStudentDeletionCheck(); }).catch(() => {});
+    await pg.waitForTimeout(800);
+    conferir('sessão encerrada depois: a exclusão é posterior ao último cadastro aprovado → limpa',
+      await pg.evaluate(() => localStorage.getItem('agenda_student_area_v2_uid-renova')) === null);
+    await ctx.close();
+    banco.set('usuarios/uid-renova', {perfil: 'aluno', ativo: true, professorId: T});
+    const b = await nova('/aluno.html', 'aluno-reaprovado');
+    await b.pg.evaluate(async () => { localStorage.setItem('agendaPersonalUltimoAluno_v1', JSON.stringify({uid: 'uid-renova', visto: '2026-12-01T00:00:00.000Z'}));
+      window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: {uid: 'uid-renova', getIdToken: async () => 'token'}})}];
+      await APStudentDeletionCheck(); }).catch(() => {});
+    u = await b.pg.evaluate(() => JSON.parse(localStorage.getItem('agendaPersonalUltimoAluno_v1') || 'null'));
+    conferir('cadastro aprovado e ativo: a data de referência avança', u && u.visto !== '2026-12-01T00:00:00.000Z', JSON.stringify(u));
+    await b.ctx.close();
+  }
+  {
     // Conta DESATIVADA (pode ser reativada) não é tratada como excluída.
     banco.clear();
     const {ctx, pg} = await nova('/aluno.html', 'aluno-desativado');
@@ -404,6 +434,24 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);
     st = await statusTxt(pg);
     conferir('verificação: conta no servidor diferente deste aparelho → recusa e nada é apagado', /ainda não estão iguais/.test(st) && !banco.get('usuarios/uid-ana').excluindo, st);
+    // Mesmos identificadores, conteúdo diferente (o exemplo da revisão: R$ 150 aqui, outro valor na conta), em pagamento,
+    // aula, ficha e avaliação: cada um sozinho já recusa.
+    const mudancas = [
+      ['pagamento', () => { state.payments.find(p => p.id === 'pb').amount = 200; save(); }],
+      ['aula', () => { state.lessons.find(l => l.id === 'lb').time = '09:00'; save(); }],
+      ['ficha', () => { state.workoutPlans.find(p => p.id === 'pb').name = 'Ficha B2'; save(); }],
+      ['avaliação', async () => { const db = await new Promise(ok => { const r = indexedDB.open('tiago-lima-avaliacoes-v1', 1); r.onsuccess = () => ok(r.result); });
+        await new Promise(ok => { const t = db.transaction('records', 'readwrite'); const st = t.objectStore('records'); const q = st.get('workspace');
+          q.onsuccess = () => { const w = q.result; w.clients.find(c => c.id === 'cb').weight = 81; st.put(w, 'workspace'); }; t.oncomplete = ok; }); db.close(); }]];
+    for (const [nome, fn] of mudancas) {
+      await pg.evaluate(() => { window.__syncSemEnviar = false; state.students = state.students.filter(x => x.id !== 's-novo'); save(); });
+      await pg.evaluate(() => window.APTeacherSync.sync());// conta igual ao aparelho
+      await pg.evaluate('(' + fn.toString() + ')()'); await pg.evaluate(() => { window.__syncSemEnviar = true; });
+      await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);
+      st = await statusTxt(pg); r = await leitura(pg);
+      conferir('verificação: ' + nome + ' com o mesmo id e conteúdo diferente da conta → recusa e nada é apagado',
+        /ainda não estão iguais/.test(st) && /conteúdo diferente/.test(st) && r.alunos.includes('s1') && !banco.get('usuarios/uid-ana').excluindo, st);
+    }
     await pg.evaluate(() => { window.__syncSemEnviar = false; });
     banco.set('usuarios/uid-ana', {...banco.get('usuarios/uid-ana'), professorId: 'outro-professor'});
     await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);

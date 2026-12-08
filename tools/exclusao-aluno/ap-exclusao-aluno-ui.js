@@ -220,18 +220,25 @@ async function run(sid){
 // financeiro de todos e dados dos demais alunos sem nenhuma perda. Qualquer falha: nada é apagado.
 async function verify(sid,uid){
   status('Verificando antes de excluir…');
-  const pf=D.preflight({state:JSON.parse(JSON.stringify(state)),assessments:await readAssessments(),studentId:sid});
+  const assessments=await readAssessments();
+  const pf=D.preflight({state:JSON.parse(JSON.stringify(state)),assessments,studentId:sid});
   if(!pf.ok)throw Error(pf.problems.join(' '));
   const tuid=teacherUid();
   if(tuid){
     const sync=window.APTeacherSync;
     try{if(sync?.sync)await sync.sync();}catch(e){throw Error('A agenda não sincronizou ('+(e?.message||'erro')+'). Sincronize antes de excluir. Nada foi apagado.');}
     const st=sync?.status?.();if(!st||st.busy||Number(st.conflicts)>0)throw Error('A sincronização da agenda está pendente ou com conflitos. Resolva antes de excluir. Nada foi apagado.');
-    // Confirma no servidor: a revisão atual da conta é a que este aparelho conhece e tem os mesmos alunos, aulas, fichas
-    // e pagamentos deste aparelho (nada local ficou sem enviar).
+    // Confirma no servidor: a revisão atual da conta é a que este aparelho conhece e o CONTEÚDO é igual ao deste aparelho,
+    // registro por registro (alunos, aulas, fichas, pagamentos, despesas, execuções… e as avaliações). Monta a cópia
+    // local com o mesmo modelo que a sincronização usa para enviar (sem cronômetros e rascunhos deste aparelho).
     let remote=null;try{remote=await D.readCurrentSnapshot(await rest(),tuid);}catch(_){remote=null;}
-    if(!remote||(st.revision&&st.revision!==remote.revision)||!D.sameAgenda(state,remote.snapshot&&remote.snapshot.agenda))
+    if(!remote||(st.revision&&st.revision!==remote.revision))
       throw Error('A agenda deste aparelho e a da conta ainda não estão iguais. Sincronize e tente de novo. Nada foi apagado.');
+    const M=window.APTeacherSyncModel;let local;
+    try{local=M&&M.snapshot?M.snapshot(JSON.parse(JSON.stringify(state)),JSON.parse(JSON.stringify(assessments))):{agenda:state,assessments};}
+    catch(e){throw Error('Não deu para conferir a agenda deste aparelho ('+(e?.message||'erro')+'). Nada foi apagado.');}
+    const diff=D.agendaDiff(local,remote.snapshot);
+    if(diff.length)throw Error('A agenda deste aparelho e a da conta ainda não estão iguais ('+diff.slice(0,3).join('; ')+(diff.length>3?'; …':'')+'). Sincronize e tente de novo. Nada foi apagado.');
     if(uid){let u;try{u=await (await rest()).get('usuarios/'+uid);}catch(e){throw Error((e?.status===403?'O login deste aluno não pertence a esta agenda.':'Não deu para conferir o login do aluno.')+' Nada foi apagado.');}
       if(u&&(u.perfil!=='aluno'||u.professorId!==tuid))throw Error('O login deste aluno não pertence a esta agenda. Nada foi apagado.');}
   }

@@ -6,14 +6,16 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 const TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1',ORIGEM='https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
 const BASE='https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
 const banco=new Map();let relogio=0;const chamadasServidorAntigo=[];
-let falharEvolucao=false,travarFirestore=false,perderRespostaPonteiro=false,negarPonteiro=false,negarListaExclusoes=false;
+let falharEvolucao=false,travarFirestore=false,perderRespostaPonteiro=false,negarPonteiro=false,negarListaExclusoes=false,negarSoLista=false;
 const docJson=(p,d)=>({name:'projects/x/databases/(default)/documents/'+p,fields:d.fields,updateTime:d.updateTime});
 async function falso(url,init={}){
  if(!url.startsWith(BASE)){chamadasServidorAntigo.push(url);return new Response('{"antigo":true}',{status:200})}
  const u=new URL(url),p=decodeURIComponent(u.pathname.split('/documents/')[1]),m=(init.method||'GET').toUpperCase();
  if(travarFirestore)return new Promise((_,rej)=>init.signal.addEventListener('abort',()=>rej(new Error('abortado'))));
  if(falharEvolucao&&m!=='GET'&&p.includes('/evolucao/atual'))return new Response('{"error":{"status":"UNAVAILABLE"}}',{status:503});
- if(negarListaExclusoes&&m==='GET'&&p==='exclusoes')return new Response('{"error":{"status":"PERMISSION_DENIED"}}',{status:403});
+ // Regras atuais (antes das novas): toda leitura em exclusoes/ é negada. negarSoLista: regras novas, mas a lista falha.
+ if(negarListaExclusoes&&m==='GET'&&(p==='exclusoes'||p.startsWith('exclusoes/')))return new Response('{"error":{"status":"PERMISSION_DENIED"}}',{status:403});
+ if(negarSoLista&&m==='GET'&&p==='exclusoes')return new Response('{"error":{"status":"PERMISSION_DENIED"}}',{status:403});
  if(negarPonteiro&&m==='PATCH'&&p.endsWith('/agenda/atual'))return new Response('{"error":{"status":"PERMISSION_DENIED"}}',{status:403});
  const segs=p.split('/');const ehColecao=segs.length%2===1;
  if(m==='GET'&&!ehColecao){const d=banco.get(p);return d?new Response(JSON.stringify(docJson(p,d)),{status:200}):new Response('{}',{status:404})}
@@ -27,7 +29,7 @@ async function falso(url,init={}){
  if(m==='DELETE'){banco.delete(p);return new Response('{}',{status:200})}
  return new Response('{}',{status:400});
 }
-const window={fetch:falso,location:{origin:'https://agenda-personal-bdb58.web.app'}};
+const guardado=new Map();const window={fetch:falso,location:{origin:'https://agenda-personal-bdb58.web.app'},localStorage:{getItem:k=>guardado.has(k)?guardado.get(k):null,setItem:(k,v)=>guardado.set(k,String(v)),removeItem:k=>guardado.delete(k)}};
 new Function('window','globalThis',fs.readFileSync(path.resolve(__dirname,'../../../tools/exclusao-aluno/exclusao-aluno.js'),'utf8'))(window,window);
 new Function('window','globalThis',fs.readFileSync(path.resolve(__dirname,'../../../tools/servidor-firebase/ponte.js'),'utf8'))(window,window);
 const token=uid=>'x.'+Buffer.from(JSON.stringify({user_id:uid,sub:uid})).toString('base64url')+'.assinatura-fake-0123456789';
@@ -305,8 +307,31 @@ test('ponteiro recusado pelas regras: a revisão nova (não usada) é apagada; a
  assert.ok(banco.has('professor/'+TEACHER+'/revisoes/'+atual+'/partes/0'),'a atual continua');
 });
 test('regras atuais (antes de publicar as novas): ler exclusoes é negado e a sincronização continua',async()=>{
+ guardado.delete('agendaPersonalRegrasExclusao_v1');// aparelho que nunca viu as regras novas
  negarListaExclusoes=true;const atual=banco.get('professor/'+TEACHER+'/agenda/atual').fields.revision.stringValue;
  const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:atual,mutationId:'mutacao-regras-atuais-01',snapshot:{agenda:{students:[{id:'st-c'}]},assessments:{clients:[]}}});
  const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');negarListaExclusoes=false;
  assert.equal(r.status,201,JSON.stringify(r.body));assert.equal(g.status,200);assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-c']);
+});
+
+test('regras novas publicadas: falha ao ler os marcadores NÃO vira "nenhuma exclusão" (nada é enviado)',async()=>{
+ const atual=()=>banco.get('professor/'+TEACHER+'/agenda/atual').fields.revision.stringValue;const antes=atual();
+ // 1) Aparelho que nunca leu a lista, mas o servidor já tem as regras novas (a sonda é permitida): recusa.
+ guardado.delete('agendaPersonalRegrasExclusao_v1');negarSoLista=true;
+ let r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:antes,mutationId:'mutacao-lista-falhou-01',snapshot:{agenda:{students:[{id:'st-d'}]},assessments:{clients:[]}}});
+ assert.equal(r.status,503,JSON.stringify(r.body));assert.equal(atual(),antes,'nada enviado');
+ const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');assert.equal(g.status,503,'a leitura também não segue sem a lista');
+ negarSoLista=false;
+ // 2) Aparelho que já leu a lista uma vez: mesmo que TODA leitura em exclusoes/ seja negada depois, recusa.
+ r=await chamar(TEACHER,'/api/teacher-agenda',undefined,'GET');assert.equal(r.status,200);
+ assert.equal(guardado.get('agendaPersonalRegrasExclusao_v1'),'1','marcou que as regras novas estão ativas');
+ negarListaExclusoes=true;
+ r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:antes,mutationId:'mutacao-lista-falhou-02',snapshot:{agenda:{students:[{id:'st-d'}]},assessments:{clients:[]}}});
+ negarListaExclusoes=false;assert.equal(r.status,503);assert.equal(atual(),antes,'nada enviado');
+});
+test('revisão nova leva o contador de exclusões no documento principal (o motor sabe se ela pode virar a atual)',async()=>{
+ const antes=banco.get('professor/'+TEACHER+'/agenda/atual').fields.revision.stringValue;
+ const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:antes,mutationId:'mutacao-contador-meta-01',snapshot:{agenda:{students:[{id:'st-e'}]},assessments:{clients:[]}}});
+ assert.equal(r.status,201);const meta=banco.get('professor/'+TEACHER+'/revisoes/'+r.body.revision).fields;
+ assert.equal(meta.exclusoesN.integerValue,banco.get('professor/'+TEACHER+'/agenda/atual').fields.exclusoesN.integerValue);
 });

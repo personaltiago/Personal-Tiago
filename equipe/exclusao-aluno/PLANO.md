@@ -21,8 +21,10 @@ comprovantes, aulas compartilhadas, recursos compartilhados e tudo o que é dos 
    pendência fica e é conferida no servidor depois.
 3. Este aparelho: a lista de documentos de treino é salva antes; depois agenda, avaliações e documentos (conferidos).
 4. Firebase: filhos, depois o cadastro, em lotes presos à versão do marcador (se ele mudar, o servidor recusa o lote).
-5. Conferência do Firebase e da cópia da conta (estrutural; revisões incompletas paradas há 10 min são apagadas, as
-   recentes esperam). Sinal público `exclusoesPublicas/{sha256(login)}`.
+5. Conferência do Firebase e da cópia da conta (estrutural). Cada revisão leva no documento principal o contador de
+   exclusões que o aparelho conhecia (`exclusoesN`). As regras só aceitam o ponteiro com o contador atual, que só cresce:
+   revisão com contador menor (ou sem ele) nunca pode virar a atual e é apagada na hora, sem concorrer com nenhuma
+   sincronização; revisão incompleta com o contador atual é de quem já conhecia a exclusão (sem dado do aluno) e fica. Sinal público `exclusoesPublicas/{sha256(login)}`.
 6. Conclusão do marcador, também presa à versão lida.
 Interrupção em qualquer ponto: continua depois, do passo salvo; outro aparelho ou um aparelho novo continua a mesma
 exclusão pela geração do servidor.
@@ -44,12 +46,24 @@ exclusão pela geração do servidor.
 - Privacidade: o nome é o SHA-256 do login (o login é um código aleatório que não aparece em lugar público); o conteúdo
   é só a data da exclusão mais recente desse login. Qualquer um pode ler um documento se já souber o login; ninguém lista.
 - Por geração: a data é atualizada a cada nova exclusão do mesmo login. O aparelho só limpa se essa data for posterior à
-  última vez em que ele viu uma sessão válida daquele login; um sinal antigo não apaga os dados de um cadastro novo.
-- Retenção (proposta, a confirmar): apagar o sinal 12 meses depois da exclusão. As regras deixam o professor apagar; o
-  app não apaga sozinho.
+  última vez em que o CADASTRO daquele login estava aprovado e ativo neste professor (lido em `usuarios/{uid}`). Renovar
+  a sessão não conta: cadastro pendente, bloqueado, em exclusão ou apagado não avança a data. Um sinal antigo não apaga
+  os dados de um cadastro novo aprovado depois dele.
+- Política de retenção (PROPOSTA, depende de aprovação do Tiago; nada foi implementado para apagar sozinho):
+  - Prazo: 12 meses depois da data `em`. Motivo: cobre o aparelho do aluno que fica meses sem abrir; depois disso o
+    ganho é pequeno e o documento só confirma que aquele login foi excluído.
+  - Conteúdo mínimo: só `em`; nunca nome, id da agenda, geração ou e-mail. O nome do documento é o SHA-256 do login.
+  - Como apagar: manualmente pelo professor (as regras permitem `delete` só ao professor), numa revisão periódica; uma
+    ferramenta administrativa para listar e apagar os vencidos só será feita com autorização específica.
+  - Efeito de apagar: um aparelho que voltar depois disso sem sessão não é limpo pelo sinal (continua limpo pelo
+    marcador, se ainda tiver sessão, ou pelo login inexistente).
 - Conta só **desativada** no Firebase não é tratada como excluída (pode ser reativada); só "conta inexistente" conta.
 
 ## Compatibilidade com as regras atuais (teste `compat-regras-atuais`)
+Migração x funcionamento definitivo: a ponte só aceita "leitura de exclusoes negada" como "nenhuma exclusão" enquanto
+as regras novas não estão publicadas. Ela sabe que estão quando o servidor deixa ler um marcador (inexistente) em
+`exclusoes/` ou quando este aparelho já leu a lista uma vez. Depois disso, falha ao ler os marcadores impede a
+sincronização (nada é enviado nem recebido) em vez de seguir sem o filtro.
 Contra a cópia das regras da main no 1.12.359 (as regras publicadas no console não foram conferidas daqui):
 sincronização da agenda funciona (antes desta rodada quebrava: a ponte lia `exclusoes`, que as regras atuais negam);
 exclusão de aluno com login é recusada pelo servidor sem apagar nada; aparelho do aluno não apaga nada; verificação do
@@ -78,7 +92,8 @@ ponteiro com base é recusada lá; a ponte do 1.12.359 (em uso) tem o mesmo resu
   diferentes, exclusão sucessiva do mesmo login, lote recusado quando o marcador muda, revisões interrompidas,
   aluno sem login, sinal público.
 - Unidade (motor, procedimentos administrativos) e ponte.
-- Chrome com as páginas reais do 1.12.360 (47 conferências).
+- Chrome com as páginas reais do 1.12.360 (58 conferências).
+- Contagens da última rodada: emulador e motor/ponte no CI (ver PR #208), motor 27, ponte 30, Chrome 58.
 - Os 5 testes obrigatórios do CLAUDE.md.
 
 ## Reversão

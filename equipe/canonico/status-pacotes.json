@@ -548,7 +548,7 @@
    "validado": "não"
   },
   "1.12.360": {
-   "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 1e6d51e018c7d5ca0c9772ba8387a6ff487e6a2cdaa8fd225b6ddb0efc0cbe53",
+   "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 0af22ed21b301c8d7cc4e90532c133bc0dbddc133d888651acc3d6fcd8c4491b",
    "aprovado": "não",
    "assinado": "não",
    "publicado": "não",

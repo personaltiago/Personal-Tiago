@@ -229,19 +229,34 @@ test('sinal público: criado na conclusão; o aparelho do aluno lê sem login',a
   assert.equal((await fetch(BASE+'/exclusoesPublicas/'+await E.sha256Hex('mr-nunca-excluido'))).status,404);
 });
 
-test('revisões interrompidas no servidor real: com o aluno saem; gravando agora esperam',async()=>{
+test('revisões interrompidas e concorrência no servidor real: a revisão apagada nunca pode virar a atual',async()=>{
   const uidA='mr-orfas',uidB='mr-orfas-b';await seed(uidA,uidB);const tdb=ctx(TEACHER);
   await writeRevisions(tdb,{agenda:{students:[],payments:[]},assessments:{clients:[]}});
+  const n0=await ctrlN(tdb),agora=new Date().toISOString();
   const dirty=JSON.stringify({revision:'o1',updatedAt:'x',snapshot:{agenda:{students:[{id:'s-'+uidA}]},assessments:{clients:[]}}});
-  const agora=new Date().toISOString();
-  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o1'),{partes:1,updatedAt:agora});await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o1','partes','0'),{dado:dirty});
-  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2'),{partes:2,updatedAt:agora});await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'),{dado:'{"incompleta'});
+  // o1: completa, com o aluno, gravada por um aparelho que leu a lista antes da exclusão e ainda vai tentar o ponteiro.
+  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o1'),{partes:1,updatedAt:agora,exclusoesN:n0});await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o1','partes','0'),{dado:dirty});
+  // o2: incompleta, do mesmo aparelho desatualizado: sai já, sem esperar 10 minutos.
+  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2'),{partes:2,updatedAt:agora,exclusoesN:n0});await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'),{dado:'{"incompleta'});
+  const db=rest(TEACHER);const del=db.delete;let tentou=0;
+  // Concorrência: no instante entre reler o ponteiro e apagar o1, o aparelho desatualizado tenta tornar o1 a atual.
+  db.delete=async p=>{if(p==='professor/'+TEACHER+'/revisoes/o1/partes/0'&&!tentou++){
+    const ptr=(await getDoc(doc(tdb,'professor',TEACHER,'agenda','atual'))).data();
+    await assertFails(setDoc(doc(tdb,'professor',TEACHER,'agenda','atual'),{revision:'o1',anterior:ptr.revision,partes:1,exclusoesN:n0}));}
+    return del(p);};
   let job=E.newJob({uid:uidA,studentId:'s-'+uidA});
-  await assert.rejects(E.runRemote({db:rest(TEACHER),job,saveJob:j=>{job=j},teacherUid:TEACHER}),/cópia da conta/);
-  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o1','partes','0'))).exists(),false,'com o aluno: apagada');
-  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'))).exists(),true,'gravando agora: preservada');
-  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2'),{partes:2,updatedAt:'2020-01-01T00:00:00Z'});// ficou parada
-  job=await E.runRemote({db:rest(TEACHER),job,saveJob:j=>{job=j},teacherUid:TEACHER});
-  assert.equal(job.step,'feito',job.lastError);await assertClean(uidA,uidB);
+  job=await E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:TEACHER});
+  assert.equal(tentou,1,'a concorrência foi simulada');assert.equal(job.step,'feito',job.lastError);await assertClean(uidA,uidB);
+  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o1'))).exists(),false);
   assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o2'))).exists(),false);
+  assert.notEqual((await getDoc(doc(tdb,'professor',TEACHER,'agenda','atual'))).data().revision,'o1');
+  // Quem já conhece a exclusão (contador atual) e está gravando: preservada, e o ponteiro dela é aceito.
+  const n1=await ctrlN(tdb);assert.equal(n1,n0+1);
+  const clean=JSON.stringify({revision:'o3',updatedAt:'x',snapshot:{agenda:{students:[],payments:[]},assessments:{clients:[]}}});
+  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o3'),{partes:1,updatedAt:agora,exclusoesN:n1});
+  assert.deepEqual((await E.purgeRevisions({db:rest(TEACHER),teacherUid:TEACHER,studentId:'s-'+uidA,uid:uidA})),[]);
+  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o3'))).exists(),true,'gravando agora: preservada');
+  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o3','partes','0'),{dado:clean});
+  const ptr=(await getDoc(doc(tdb,'professor',TEACHER,'agenda','atual'))).data();
+  await assertSucceeds(setDoc(doc(tdb,'professor',TEACHER,'agenda','atual'),{revision:'o3',anterior:ptr.revision,partes:1,exclusoesN:n1}));
 });
