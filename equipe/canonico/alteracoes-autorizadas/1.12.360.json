@@ -6,7 +6,7 @@
   "referencia": "pacote-1-12-359-descanso-som-do-fim-sem-atraso",
   "impressao": "2d38e70d627111d101528d73978304d62afe2ffc32c9e6fdffe9a79e6bdeaf39"
  },
- "pedido": "Tiago (08/12/2026 10:45): exclusão incompleta de dados (excluir o aluno não apaga os dados associados). 11:01: aprovou o desenvolvimento com 22 itens (Spark, sem exclusão automática, operações separadas, cascata, retomada, financeiro preservado, confirmação explícita, testes). 11:19: pediu prosseguir com a integração no app, PR em rascunho, com 15 correções da revisão independente. Áreas protegidas tocadas com pedido específico: Firebase (regras, em arquivo; não publicadas) e dados de alunos (exclusão só por ação do professor com a confirmação EXCLUIR). 12:04: revisão independente com 19 ajustes (pendência mantida na dúvida, adoção pelo marcador, lote preso à geração, histórico de ids, documentos de treino conferidos, limpeza do aluno, contador de exclusões na sincronização, aviso de 30 dias, reversão corrigida).",
+ "pedido": "Tiago (08/12/2026 10:45): exclusão incompleta de dados (excluir o aluno não apaga os dados associados). 11:01: aprovou o desenvolvimento com 22 itens (Spark, sem exclusão automática, operações separadas, cascata, retomada, financeiro preservado, confirmação explícita, testes). 11:19: pediu prosseguir com a integração no app, PR em rascunho, com 15 correções da revisão independente. Áreas protegidas tocadas com pedido específico: Firebase (regras, em arquivo; não publicadas) e dados de alunos (exclusão só por ação do professor com a confirmação EXCLUIR). 12:04: revisão independente com 19 ajustes (pendência mantida na dúvida, adoção pelo marcador, lote preso à geração, histórico de ids, documentos de treino conferidos, limpeza do aluno, contador de exclusões na sincronização, aviso de 30 dias, reversão corrigida). 12:50: terceira revisão (10 ajustes) e decisão do backup: sem cópia obrigatória dos dados do aluno; verificação obrigatória antes de excluir.",
  "aprovado_por": "Tiago: desenvolvimento e integração autorizados em 08/12/2026 11:01 e 11:19. Pacote AINDA NÃO aprovado para mesclar, assinar ou publicar.",
  "gerador": "tools/gerar-360.cjs (motor tools/exclusao-aluno/exclusao-aluno.js; tela tools/exclusao-aluno/ap-exclusao-aluno-ui.js; aluno tools/exclusao-aluno/ap-exclusao-aluno-aluno.js; ponte tools/servidor-firebase/ponte.js, a anterior em tools/exclusao-aluno/ponte-359.js)",
  "alteracoes": [
@@ -14,22 +14,22 @@
    "pagina": "index.html",
    "id": "ap-exclusao-aluno",
    "antes": null,
-   "depois": "4a064d7d82fb2078b6302522cdf39e9b526373369d57910dd1a4a8cb3263c46e",
+   "depois": "1bea137fc67297b003b9c7756be8d1811a4560e147ca1e4e0304a832eca7d488",
    "motivo": "Bloco novo: motor da exclusão definitiva (tools/exclusao-aluno/exclusao-aluno.js). Sem tela. Precisa vir antes da ponte, que o usa para filtrar alunos excluídos na cópia da conta."
   },
   {
    "pagina": "index.html",
    "id": "ap-servidor-firebase",
    "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
-   "depois": "fec23022bd8ca8927632ed64bf00063f49df7ecd903977aa88c89bac892d4ccd",
-   "motivo": "Ponte (tools/servidor-firebase/ponte.js): lê o contador de exclusões antes da lista de excluídos, filtra excluídos (inclusive ids antigos do histórico) ao enviar e ao receber a cópia da conta, grava exclusoesN no ponteiro e apaga a revisão recusada. Sem o motor, a sincronização da agenda para com aviso. Mesmo texto nas duas páginas."
+   "depois": "3d9e0df2d91c5a474f2ddd683c51eaacd3d20c3fe517bd1a287945c97b66b84a",
+   "motivo": "Ponte (tools/servidor-firebase/ponte.js): lê o contador de exclusões antes da lista de excluídos, filtra excluídos (inclusive ids antigos do histórico) ao enviar e ao receber a cópia da conta, grava exclusoesN no ponteiro e apaga a revisão recusada. Sem o motor, a sincronização da agenda para com aviso. Mesmo texto nas duas páginas. Também filtra ids de professor/{T}/excluidos (alunos sem login) e grava o documento principal da revisão antes das partes."
   },
   {
    "pagina": "index.html",
    "id": "ap-exclusao-aluno-aluno",
    "antes": null,
-   "depois": "70bceccacf8d4daf0b127b9a4efd4f112af8048b0f51c623bbd0553e5cdb4d72",
-   "motivo": "Bloco novo (aluno): o aparelho de um login excluído (marcador, ou login já apagado segundo o Firebase) apaga o localStorage desse login e os PDFs sem dono, uma vez por exclusão, e recarrega a página. Não roda para o professor."
+   "depois": "e87d83eea7837f82dd56b7e3f6402179bc9b4f121ec0018605fa5309be11b807",
+   "motivo": "Bloco novo (aluno): o aparelho de um login excluído (marcador, ou login já apagado segundo o Firebase) apaga o localStorage desse login e os PDFs sem dono, uma vez por exclusão, e recarrega a página. Não roda para o professor. Sessão já encerrada: último login do aparelho + sinal público exclusoesPublicas; falha ao abrir um armazenamento não marca a limpeza."
   },
   {
    "pagina": "index.html",
@@ -42,22 +42,22 @@
    "pagina": "professor.html",
    "id": "ap-exclusao-aluno",
    "antes": null,
-   "depois": "4a064d7d82fb2078b6302522cdf39e9b526373369d57910dd1a4a8cb3263c46e",
+   "depois": "1bea137fc67297b003b9c7756be8d1811a4560e147ca1e4e0304a832eca7d488",
    "motivo": "Bloco novo: motor da exclusão definitiva (tools/exclusao-aluno/exclusao-aluno.js). Sem tela. Precisa vir antes da ponte, que o usa para filtrar alunos excluídos na cópia da conta."
   },
   {
    "pagina": "professor.html",
    "id": "ap-servidor-firebase",
    "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
-   "depois": "fec23022bd8ca8927632ed64bf00063f49df7ecd903977aa88c89bac892d4ccd",
-   "motivo": "Ponte (tools/servidor-firebase/ponte.js): lê o contador de exclusões antes da lista de excluídos, filtra excluídos (inclusive ids antigos do histórico) ao enviar e ao receber a cópia da conta, grava exclusoesN no ponteiro e apaga a revisão recusada. Sem o motor, a sincronização da agenda para com aviso. Mesmo texto nas duas páginas."
+   "depois": "3d9e0df2d91c5a474f2ddd683c51eaacd3d20c3fe517bd1a287945c97b66b84a",
+   "motivo": "Ponte (tools/servidor-firebase/ponte.js): lê o contador de exclusões antes da lista de excluídos, filtra excluídos (inclusive ids antigos do histórico) ao enviar e ao receber a cópia da conta, grava exclusoesN no ponteiro e apaga a revisão recusada. Sem o motor, a sincronização da agenda para com aviso. Mesmo texto nas duas páginas. Também filtra ids de professor/{T}/excluidos (alunos sem login) e grava o documento principal da revisão antes das partes."
   },
   {
    "pagina": "professor.html",
    "id": "ap-exclusao-aluno-ui",
    "antes": null,
-   "depois": "6ab3d3513197a0f783279e3c063078b82503ccb585df555edd24bf03a949fd6b",
-   "motivo": "Bloco novo (professor): janela Excluir aluno definitivamente (EXCLUIR), início no servidor antes de apagar (pendência mantida se a resposta se perder), adoção de exclusões iniciadas no servidor, exclusão local com documentos de treino conferidos, Firebase e cópia da conta, retomada e conferência; filtro contra backup antigo; aviso de 30 dias no cartão de atraso do Financeiro (só avisa, envolve renderFinance sem mudar o cartão). Substitui window.deleteStudent; Arquivar não muda."
+   "depois": "c004d3521875289c6bc74db16441b3f352c53e387577f2627327194c6df80a1f",
+   "motivo": "Bloco novo (professor): janela Excluir aluno definitivamente (EXCLUIR), início no servidor antes de apagar (pendência mantida se a resposta se perder), adoção de exclusões iniciadas no servidor, exclusão local com documentos de treino conferidos, Firebase e cópia da conta, retomada e conferência; filtro contra backup antigo; aviso de 30 dias no cartão de atraso do Financeiro (só avisa, envolve renderFinance sem mudar o cartão). Substitui window.deleteStudent; Arquivar não muda. Verificação obrigatória antes de excluir (sincronização, identificação, financeiro e demais alunos); registro remoto do id de aluno sem login; uma exclusão por vez."
   },
   {
    "pagina": "professor.html",

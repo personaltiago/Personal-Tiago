@@ -63,7 +63,7 @@ function makePushSync(db,getSnapshot){let n=0;return async()=>{
 };}
 // Internet caindo: 'antes' = o pedido não chega; 'depois' = o servidor grava, mas a resposta se perde.
 function flaky(adapter,failAt,mode){let n=0;const wrap=f=>async(...a)=>{n++;if(n===failAt&&mode==='antes')throw Error('sem internet (simulado)');const r=await f(...a);if(n===failAt&&mode==='depois')throw Error('sem internet (simulado)');return r;};
-  const out={now:adapter.now};for(const k of ['get','list','set','update','delete','batch','guardedDelete'])out[k]=wrap(adapter[k]);out.count=()=>n;return out;}
+  const out={now:adapter.now};for(const k of ['get','list','set','update','delete','batch','guardedDelete','guardedUpdate'])out[k]=wrap(adapter[k]);out.count=()=>n;return out;}
 async function runUntilDone(db,job,pushSync){let stored=job;const saveJob=j=>{stored=j};
   for(let i=0;i<8&&!['feito','obsoleto'].includes(stored.step);i++){try{await E.runRemote({db,job:JSON.parse(JSON.stringify(stored)),saveJob,teacherUid:TEACHER,pushSync});}catch(e){if(!/sem internet/.test(e.message))throw e;}}
   return stored;}
