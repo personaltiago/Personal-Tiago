@@ -17,7 +17,7 @@ const conferir = (nome, cond, detalhe = '') => { if (cond) ok++; else falhas++; 
 
 // ---------------- Firestore falso (REST) com as travas das regras
 const banco = new Map(); let negarCommit = false, cairNa = 0, pedidos = 0, perderRespostaDoCommit = 0;
-const transacoes = new Map(); let nTx = 0; const versao = new Map(); let relogio = 0;
+const transacoes = new Map(); let nTx = 0; let latencia = 0; const versao = new Map(); let relogio = 0;
 const tocar = p => versao.set(p, 't' + (++relogio));
 const etapa = uid => (banco.get('exclusoes/' + uid) || {}).etapa || '';
 function aplicar(writes) {
@@ -44,6 +44,7 @@ function aplicar(writes) {
 async function firestore(route) {
   const req = route.request(), url = new URL(req.url()), metodo = req.method();
   pedidos++; if (cairNa && pedidos === cairNa) return route.abort('internetdisconnected');
+  if (latencia) await new Promise(r => setTimeout(r, latencia));
   const resp = (status, corpo) => route.fulfill({status, contentType: 'application/json', body: JSON.stringify(corpo)});
   const caminho = decodeURIComponent(url.pathname.replace(DOCS, '').replace(/^\//, ''));
   try {
@@ -61,7 +62,9 @@ async function firestore(route) {
       if (col === 'usuarios') { if (etapa(uid) !== 'iniciada') return resp(403, {}); if (caminho.split('/').length === 2) { const u = banco.get(caminho); if (u && u.exclusaoGeracao !== banco.get('exclusoes/' + uid).geracao) return resp(403, {}); } }
       banco.delete(caminho); return resp(200, {}); }
     const partes = caminho.split('/');
-    if (partes.length % 2 === 1) { const docs = [...banco.keys()].filter(k => k.startsWith(caminho + '/') && k.split('/').length === partes.length + 1).map(k => ({name: 'projects/x/databases/(default)/documents/' + k}));
+    if (partes.length % 2 === 1) { const ids = new Set(); const mostrar = url.searchParams.get('showMissing') === 'true';
+      for (const k of banco.keys()) if (k.startsWith(caminho + '/')) { const resto = k.slice(caminho.length + 1).split('/'); if (resto.length === 1) ids.add(resto[0]); else if (mostrar) ids.add(resto[0]); }
+      const docs = [...ids].map(id => { const k = caminho + '/' + id; if (banco.has(k) && !versao.has(k)) tocar(k); return banco.has(k) ? {name: 'projects/x/databases/(default)/documents/' + k, updateTime: versao.get(k) && new Date().toISOString()} : {name: 'projects/x/databases/(default)/documents/' + k}; });
       return resp(200, {documents: docs}); }
     const tx = url.searchParams.get('transaction'); if (tx && transacoes.has(tx)) transacoes.get(tx).set(caminho, JSON.stringify(banco.get(caminho) ?? null));
     const d = banco.get(caminho); if (d && !versao.has(caminho)) tocar(caminho);
@@ -114,6 +117,14 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
       window.APaccounts = Object.freeze({teacherUid: () => t, isTeacher: () => true, registrationSdk: async () => ({auth: {currentUser: {uid: t, getIdToken: async () => 'token-ficticio'}}})});
     }, T);
     await pg.goto(BASE + url); await pg.waitForTimeout(800);
+    if (professor) {
+      // Sincronização da conta: a mesma gravação da ponte (revisão + ponteiro) com o estado atual do aparelho.
+      await ctx.exposeFunction('__empurrar', snap => empurrar(JSON.parse(snap))).catch(() => {});
+      await pg.evaluate(() => { window.__syncConflitos = 0; window.APTeacherSync = {status: () => ({busy: false, conflicts: window.__syncConflitos}), sync: async () => {
+        const db = await new Promise(ok => { const r = indexedDB.open('tiago-lima-avaliacoes-v1', 1); r.onupgradeneeded = () => r.result.createObjectStore('records'); r.onsuccess = () => ok(r.result); });
+        const av = await new Promise(ok => { const q = db.transaction('records').objectStore('records').get('workspace'); q.onsuccess = () => ok(q.result || {clients: []}); }); db.close();
+        await window.__empurrar(JSON.stringify({agenda: state, assessments: av})); }}; });
+    }
     return {ctx, pg};
   };
   const preparar = pg => pg.evaluate(async () => {
@@ -147,10 +158,6 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     await preparar(pg);
     revisao('r1', {agenda: {students: [{id: 's1', firebaseUid: 'uid-ana'}], payments: []}, assessments: {clients: []}}); revisao('r2', {agenda: {students: [{id: 's1', firebaseUid: 'uid-ana'}], payments: []}, assessments: {clients: []}});
     banco.set('professor/' + T + '/agenda/atual', {revision: 'r2', anterior: 'r1', partes: 1, exclusoesV: 1});
-    await ctx.exposeFunction('__empurrar', snap => empurrar(JSON.parse(snap)));
-    await pg.evaluate(() => { window.APTeacherSync = {sync: async () => { const db = await new Promise(ok => { const r = indexedDB.open('tiago-lima-avaliacoes-v1', 1); r.onsuccess = () => ok(r.result); });
-      const av = await new Promise(ok => { const q = db.transaction('records').objectStore('records').get('workspace'); q.onsuccess = () => ok(q.result); }); db.close();
-      await window.__empurrar(JSON.stringify({agenda: state, assessments: av})); }}; });
     conferir('o botão "Excluir aluno" chama a exclusão nova', await pg.evaluate(() => deleteStudent === APStudentDeletionUI.open));
     await pg.evaluate(() => deleteStudent('s1')); await pg.waitForTimeout(200);
     conferir('janela aberta, botão desabilitado sem a palavra', await pg.evaluate(() => document.getElementById('studentDeleteDialog').classList.contains('open') && document.querySelector('#studentDeleteDialog [data-apx-go]').disabled));
@@ -195,7 +202,7 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
   {
     banco.clear(); semear('uid-ana'); revisao('r1', {agenda: {students: [], payments: []}, assessments: {clients: []}}); banco.set('professor/' + T + '/agenda/atual', {revision: 'r1', anterior: '', partes: 1, exclusoesV: 1});
     const {ctx, pg} = await nova('/prof.html', 'professor-queda', {professor: true});
-    await preparar(pg); pedidos = 0; cairNa = 6;
+    await preparar(pg); pedidos = 0; cairNa = 9;// depois do início (verificação 1, início 2–6), durante a exclusão dos filhos
     await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(1500);
     const st = await statusTxt(pg), r = await leitura(pg);
     conferir('queda: aparelho já limpo e exclusão pendente avisada', !r.alunos.includes('s1') && Object.keys(r.exclusoes.jobs || {}).includes('s1') && /continua sozinha/.test(st), st);
@@ -264,6 +271,36 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     conferir('login apagado: limpa localStorage e PDFs desse login, mantém os do outro login e recarrega', r.area === null && r.escopo === null && r.outro === 'pdf-do-outro' && JSON.stringify(r.pdfs) === '["pdf-do-outro"]' && r.recarregou, JSON.stringify(r));
     await ctx.close();
   }
+  {
+    // Sessão já encerrada pelo Firebase: usa o último login de aluno do aparelho e o sinal público (sem login).
+    banco.clear();
+    const enc = new TextEncoder().encode('uid-sem-sessao'); const h = require('node:crypto').createHash('sha256').update(enc).digest('hex');
+    banco.set('exclusoesPublicas/' + h, {em: '2026-12-08T12:00:00Z'});
+    const {ctx, pg} = await nova('/aluno.html', 'aluno-sem-sessao');
+    await pg.evaluate(async () => { localStorage.setItem('agendaPersonalUltimoAluno_v1', 'uid-sem-sessao'); localStorage.setItem('agenda_student_area_v2_uid-sem-sessao', '1');
+      window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: null})}];
+      window.__antesDaLimpeza = true; await APStudentDeletionCheck(); }).catch(() => {});
+    await pg.waitForTimeout(1500);
+    const r = await pg.evaluate(() => ({area: localStorage.getItem('agenda_student_area_v2_uid-sem-sessao'), marca: localStorage.getItem('agendaPersonalLimpeza_v1_uid-sem-sessao')}));
+    conferir('sessão encerrada: limpa pelo sinal público', r.area === null && !!r.marca, JSON.stringify(r));
+    await ctx.close();
+  }
+  {
+    // Banco dos PDFs existe mas não abre: a limpeza não é marcada como feita (tenta de novo depois).
+    banco.clear(); banco.set('exclusoes/uid-falha', {etapa: 'concluida', iniciadaEm: '2026-12-08T12:00:00.000Z', studentId: 's', uid: 'uid-falha'});
+    const {ctx, pg} = await nova('/aluno.html', 'aluno-banco-falha');
+    await pg.evaluate(async () => {
+      const db = await new Promise(ok => { const r = indexedDB.open('agenda_personal_relatorios_pdf_v1', 1); r.onupgradeneeded = () => r.result.createObjectStore('pdfs', {keyPath: 'id'}); r.onsuccess = () => ok(r.result); }); db.close();
+      const abrir = indexedDB.open.bind(indexedDB);
+      indexedDB.open = (nome, v) => { if (nome !== 'agenda_personal_relatorios_pdf_v1') return abrir(nome, v); const req = {}; setTimeout(() => { req.error = new Error('bloqueado'); req.onerror && req.onerror(); }, 10); return req; };
+      localStorage.setItem('agenda_student_area_v2_uid-falha', '1');
+      window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: {uid: 'uid-falha', getIdToken: async () => 't'}})}];
+      await APStudentDeletionCheck(); });
+    await pg.waitForTimeout(800);
+    const marca = await pg.evaluate(() => localStorage.getItem('agendaPersonalLimpeza_v1_uid-falha'));
+    conferir('banco de PDFs não abre: limpeza NÃO marcada como feita', marca === null, String(marca));
+    await ctx.close();
+  }
   // ---------------- H. O servidor grava o início, mas a resposta se perde: a pendência fica e termina depois
   {
     banco.clear(); semear('uid-ana'); revisao('r1', {agenda: {students: [], payments: []}, assessments: {clients: []}}); banco.set('professor/' + T + '/agenda/atual', {revision: 'r1', anterior: '', partes: 1});
@@ -325,6 +362,67 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(2500);
     const docs = await pg.evaluate(async () => { const db = await workoutDocumentDb(); const ids = await new Promise(ok => { const q = db.transaction('documents').objectStore('documents').getAllKeys(); q.onsuccess = () => ok(q.result); }); db.close(); return ids; });
     conferir('documento de treino do aluno apagado; o do outro aluno fica', JSON.stringify(docs) === '["doc-bruno"]', JSON.stringify(docs));
+    await ctx.close();
+  }
+  // ---------------- P. Verificação obrigatória antes de excluir
+  {
+    banco.clear(); semear('uid-ana'); revisao('r1', {agenda: {students: [], payments: []}, assessments: {clients: []}}); banco.set('professor/' + T + '/agenda/atual', {revision: 'r1', anterior: '', partes: 1});
+    const {ctx, pg} = await nova('/prof.html', 'professor-verificacao', {professor: true});
+    await preparar(pg);
+    await pg.evaluate(() => { state.students.find(s => s.id === 's2').firebaseUid = 'uid-ana'; save(); });
+    await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);
+    let st = await statusTxt(pg), r = await leitura(pg);
+    conferir('verificação: dois alunos no mesmo login → recusa e nada é apagado', /mesmo login/.test(st) && r.alunos.includes('s1') && !banco.get('usuarios/uid-ana').excluindo && Object.keys(r.exclusoes.jobs || {}).length === 0, st);
+    await pg.evaluate(() => { state.students.find(s => s.id === 's2').firebaseUid = 'uid-bruno'; save(); window.__syncConflitos = 1; });
+    await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);
+    st = await statusTxt(pg); r = await leitura(pg);
+    conferir('verificação: sincronização com conflito → recusa e nada é apagado', /conflitos/.test(st) && r.alunos.includes('s1') && !banco.get('usuarios/uid-ana').excluindo, st);
+    banco.set('usuarios/uid-ana', {...banco.get('usuarios/uid-ana'), professorId: 'outro-professor'}); await pg.evaluate(() => { window.__syncConflitos = 0; });
+    await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);
+    st = await statusTxt(pg);
+    conferir('verificação: login de outro professor → recusa e nada é apagado', /não pertence/.test(st) && !banco.get('usuarios/uid-ana').excluindo, st);
+    await ctx.close();
+  }
+  // ---------------- N. Aluno só da agenda, professor com conta: registro remoto; aparelho novo não traz de volta
+  {
+    banco.clear(); revisao('r1', {agenda: {students: [], payments: []}, assessments: {clients: []}}); banco.set('professor/' + T + '/agenda/atual', {revision: 'r1', anterior: '', partes: 1});
+    let {ctx, pg} = await nova('/prof.html', 'professor-so-agenda', {professor: true});
+    await pg.evaluate(() => { state.students.push({id: 'slocal', name: 'Só Na Agenda'}); state.workoutPlans.push({id: 'pl', studentId: 'slocal', name: 'F', days: []}); save(); });
+    await confirmar(pg, 'slocal'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(1500);
+    conferir('sem login: id excluído registrado no servidor', banco.has('professor/' + T + '/excluidos/slocal') && /concluída/.test(await statusTxt(pg)), await statusTxt(pg));
+    await ctx.close();
+    ({ctx, pg} = await nova('/prof.html', 'professor-so-agenda-novo', {professor: true}));// aparelho novo: nada guardado
+    await pg.evaluate(() => { state.students.push({id: 'slocal', name: 'Só Na Agenda'}); state.workoutPlans.push({id: 'pl', studentId: 'slocal', name: 'F', days: []}); save(); dispatchEvent(new Event('ap-backup-ready')); });
+    await pg.waitForTimeout(2000);
+    const r = await leitura(pg);
+    conferir('sem login, aparelho novo, backup antigo: não volta', !r.alunos.includes('slocal') && !r.fichas.includes('pl'), JSON.stringify(r));
+    await ctx.close();
+  }
+  // ---------------- O. Duas exclusões no mesmo aparelho: a segunda espera, a primeira termina
+  {
+    banco.clear(); semear('uid-ana'); semear('uid-bruno'); revisao('r1', {agenda: {students: [], payments: []}, assessments: {clients: []}}); banco.set('professor/' + T + '/agenda/atual', {revision: 'r1', anterior: '', partes: 1});
+    const {ctx, pg} = await nova('/prof.html', 'professor-duas', {professor: true});
+    await preparar(pg); latencia = 120;
+    await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(150);
+    await pg.evaluate(() => { deleteStudent('s2'); }); await pg.waitForTimeout(100);
+    const seg = await pg.evaluate(() => ({janela: document.getElementById('studentDeleteDialog').dataset.studentId, aviso: document.getElementById('toast')?.textContent || ''}));
+    conferir('segunda exclusão durante a primeira: avisa, não troca a janela e não começa', seg.janela === 's1' && /Outra exclusão está em andamento/.test(seg.aviso) && !banco.get('usuarios/uid-bruno').excluindo, JSON.stringify(seg));
+    await pg.waitForTimeout(6000); latencia = 0;
+    const r = await leitura(pg);
+    conferir('a primeira termina; o outro aluno intacto', !r.alunos.includes('s1') && r.alunos.includes('s2') && banco.get('exclusoes/uid-ana')?.etapa === 'concluida' && banco.has('usuarios/uid-bruno/sessoes/' + 'a'.repeat(64)));
+    await ctx.close();
+  }
+  // ---------------- M. Aviso de 30 dias some quando o pagamento é regularizado
+  {
+    const {ctx, pg} = await nova('/prof.html', 'professor-30-pago');
+    const r = await pg.evaluate(() => { const x = new Date(); x.setDate(x.getDate() - 40);
+      state.students.push({id: 'sf', name: 'Fernanda Fictícia', financeEnabled: true, dueDate: iso(x), monthlyValue: '150', paymentReminderDays: 3}); save();
+      financeView = 'all'; renderFinance(); const antes = !!document.querySelector('#financeList [data-student-id="sf"] .apx-30');
+      // Regularizado: o vencimento passa para o próximo mês (o que o Marcar pago faz depois da confirmação).
+      const y = new Date(); y.setDate(y.getDate() + 20); state.students.find(s => s.id === 'sf').dueDate = iso(y); save();
+      financeView = 'all'; renderFinance(); const depois = !!document.querySelector('#financeList [data-student-id="sf"] .apx-30');
+      return {antes, depois, status: financeStatus(state.students.find(s => s.id === 'sf')).kind}; });
+    conferir('aviso de 30 dias some depois de marcar pago', r.antes && !r.depois && r.status !== 'overdue', JSON.stringify(r));
     await ctx.close();
   }
   // ---------------- G. Carregam sem erro (aluno e professor, 1.12.360 e 1.12.359)

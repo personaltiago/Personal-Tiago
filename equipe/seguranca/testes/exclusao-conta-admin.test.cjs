@@ -32,3 +32,9 @@ test('espera de 30 dias depois de concluída (o aparelho do aluno ainda pode pre
   assert.equal(decide({uid,marker:{...recente,concluidaEm:'2026-11-01T00:00:00Z'},profileExists:false,authUser:{},agora}).ok,true);
   assert.equal(decide({uid,marker:{etapa:'concluida',professorId:TEACHER},profileExists:false,authUser:{},agora}).ok,false,'sem data');
 });
+test('partes órfãs antigas (procedimento administrativo): só sem principal e paradas há mais de 10 minutos',()=>{
+  const {candidatas}=require(path.resolve(__dirname,'../../../firebase/admin/limpar-revisoes-orfas.cjs'));
+  const agora=Date.parse('2026-12-08T12:00:00Z'),velha=agora-3600000,nova=agora-60000;
+  assert.deepEqual(candidatas([{id:'a',principal:false,partes:[{atualizadaEm:velha}]},{id:'b',principal:false,partes:[{atualizadaEm:nova}]},
+    {id:'c',principal:true,partes:[{atualizadaEm:velha}]},{id:'d',principal:false,partes:[]}],agora),['a']);
+});

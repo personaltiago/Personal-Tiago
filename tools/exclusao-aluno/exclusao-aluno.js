@@ -220,28 +220,18 @@
   // Cópias da conta: professor/{T}/revisoes/{rev}/partes. Lê cada revisão como JSON e procura dado OPERACIONAL do aluno.
   async function revisionsWithResidue(db,teacherUid,studentId,uid,nowMs=Date.now()){
     const base='professor/'+teacherUid;const hits=[];
-    // showMissing: inclui revisões cujo documento principal não chegou a ser gravado (sincronização interrompida
-    // depois de gravar as partes): a listagem normal não as mostra.
-    for(const rev of await db.list(base+'/revisoes',{showMissing:true})){
-      const meta=await db.get(base+'/revisoes/'+rev);
-      if(meta){
-        const parts=Number(meta.partes)||0;let text='';let broken=!parts;
-        for(let i=0;i<parts;i++){const p=await db.get(base+'/revisoes/'+rev+'/partes/'+i);if(!p||typeof p.dado!=='string'){broken=true;break;}text+=p.dado;}
-        let record=null;if(!broken)try{record=JSON.parse(text)}catch(_){broken=true}
-        const left=broken?['ilegivel']:residue(record.snapshot,studentId,uid);
-        if(left.length)hits.push({rev,parts,left});
-        continue;
-      }
-      // Partes órfãs. Completas e legíveis: conferidas como qualquer revisão. Incompletas: só são lixo se estiverem
-      // paradas há mais de 10 minutos (antes disso podem ser uma sincronização em andamento de outro aparelho).
-      const partes=(await db.listMeta(base+'/revisoes/'+rev+'/partes')).sort((a,b)=>Number(a.id)-Number(b.id));
-      if(!partes.length)continue;
-      let text='';for(const p of partes){const d=await db.get(base+'/revisoes/'+rev+'/partes/'+p.id);text+=d&&typeof d.dado==='string'?d.dado:'';}
-      let record=null;try{record=JSON.parse(text)}catch(_){record=null}
-      const newest=Math.max(...partes.map(p=>Date.parse(p.updateTime||'')||0));
-      if(record){const left=residue(record.snapshot,studentId,uid);if(left.length)hits.push({rev,parts:partes.length,left,orphan:true});}
-      else if(nowMs-newest>600000)hits.push({rev,parts:partes.length,left:['partes-orfas-incompletas'],orphan:true});
-      else hits.push({rev,parts:partes.length,left:['partes-orfas-recentes'],orphan:true,young:true});
+    // A ponte (1.12.360) grava o documento principal da revisão ANTES das partes: uma sincronização interrompida deixa
+    // sempre um documento principal visível aqui. (Listar partes sem o principal exige credencial de administrador:
+    // as partes órfãs de versões antigas ficam para o procedimento firebase/admin/limpar-revisoes-orfas.cjs.)
+    for(const rev of await db.list(base+'/revisoes')){
+      const meta=await db.get(base+'/revisoes/'+rev);if(!meta)continue;
+      const parts=Number(meta.partes)||0;let text='';let broken=!parts;
+      for(let i=0;i<parts;i++){const p=await db.get(base+'/revisoes/'+rev+'/partes/'+i);if(!p||typeof p.dado!=='string'){broken=true;break;}text+=p.dado;}
+      let record=null;if(!broken)try{record=JSON.parse(text)}catch(_){broken=true}
+      if(!broken){const left=residue(record.snapshot,studentId,uid);if(left.length)hits.push({rev,parts,left});continue;}
+      // Incompleta: só é lixo se estiver parada há mais de 10 minutos (antes disso pode ser outro aparelho gravando).
+      const age=nowMs-(Date.parse(meta.updatedAt||'')||0);
+      hits.push(age>600000?{rev,parts,left:['incompleta']}:{rev,parts,left:['gravando-agora'],young:true});
     }
     return hits;
   }
@@ -408,10 +398,10 @@
       catch(e){if(e.status===400||e.status===409||e.status===412)return false;throw e;}
       return true;
     }
-    async function listDocs(p,{showMissing=false}={}){const out=[];let token2='';
-      for(let n=0;n<100;n++){const q=showMissing?'?pageSize=300&showMissing=true':'?pageSize=300&mask.fieldPaths=uid';
+    async function listDocs(p){const out=[];let token2='';
+      for(let n=0;n<100;n++){const q='?pageSize=300&mask.fieldPaths=uid';
         const r=await call(base+'/'+enc(p)+q+(token2?'&pageToken='+encodeURIComponent(token2):''));if(r.status===404)break;
-        for(const d of arr(r.body&&r.body.documents))out.push({id:d.name.split('/').pop(),updateTime:d.updateTime||'',missing:!d.updateTime});
+        for(const d of arr(r.body&&r.body.documents))out.push({id:d.name.split('/').pop(),updateTime:d.updateTime||''});
         token2=r.body&&r.body.nextPageToken||'';if(!token2)break;}
       return out;}
     // Atualização presa à versão lida do documento: se ele mudar até a gravação, o servidor recusa.
@@ -428,8 +418,7 @@
     return {
       guardedDelete,
       async get(p){const r=await call(base+'/'+enc(p));return r.status===404?null:decodeFields(r.body&&r.body.fields);},
-      async list(p,opts={}){return (await listDocs(p,opts)).map(d=>d.id);},
-      listMeta:p=>listDocs(p,{}),
+      async list(p){return (await listDocs(p)).map(d=>d.id);},
       guardedUpdate,
       async delete(p){await call(base+'/'+enc(p),{method:'DELETE'});},
       set:(p,d)=>batch([{op:'set',path:p,data:d}]),

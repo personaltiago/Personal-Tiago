@@ -120,7 +120,7 @@ test('dois aparelhos e o aluno ao mesmo tempo: ninguém regrava nem começa outr
   const snap={agenda:agendaFor(uidA,uidB),assessments:assessmentsFor(uidA)};await writeRevisions(tdb,snap);
   const db=rest(TEACHER);let a=E.newJob({uid:uidA,studentId:'s-'+uidA});
   // Aparelho A faz só o início (a internet cai logo depois).
-  await assert.rejects(E.runRemote({db:flaky(db,5,'antes'),job:a,saveJob:j=>{a=j},teacherUid:TEACHER}));
+  await assert.rejects(E.runRemote({db:flaky(db,6,'antes'),job:a,saveJob:j=>{a=j},teacherUid:TEACHER}));
   assert.equal(a.step,'filhos');
   // Aluno logado tenta enviar treino; aparelho B (desatualizado) tenta regravar treino, evolução e a cópia da conta.
   await assertFails(setDoc(doc(ctx(uidA),'usuarios',uidA,'sessoes','c'.repeat(64)),{uid:uidA,professorId:TEACHER,recordKey:'k',receivedAt:'x',json:'{}'}));
@@ -164,7 +164,7 @@ test('aparelho perdeu o registro logo depois do início (resposta perdida): outr
   await writeRevisions(tdb,{agenda:{students:[],payments:[]},assessments:{clients:[]}});
   const job=E.newJob({uid:uidA,studentId:'s-'+uidA});
   // O lote do início chega ao servidor, mas a resposta se perde e o aparelho apaga tudo o que tinha.
-  await assert.rejects(E.runRemote({db:flaky(rest(TEACHER),4,'depois'),job,saveJob:()=>{},teacherUid:TEACHER}));
+  await assert.rejects(E.runRemote({db:flaky(rest(TEACHER),5,'depois'),job,saveJob:()=>{},teacherUid:TEACHER}));
   let lock;await env.withSecurityRulesDisabled(async c=>{lock=(await getDoc(doc(c.firestore(),'usuarios',uidA))).data();});
   assert.equal(lock.excluindo,true,'o servidor gravou a trava');
   const again=await runUntilDone(rest(TEACHER),E.newJob({uid:uidA,studentId:'s-'+uidA}),makePushSync(tdb,()=>({agenda:{students:[],payments:[]},assessments:{clients:[]}})));
@@ -229,17 +229,19 @@ test('sinal público: criado na conclusão; o aparelho do aluno lê sem login',a
   assert.equal((await fetch(BASE+'/exclusoesPublicas/'+await E.sha256Hex('mr-nunca-excluido'))).status,404);
 });
 
-test('partes órfãs no servidor real (showMissing): completas com o aluno saem; recentes incompletas esperam',async()=>{
+test('revisões interrompidas no servidor real: com o aluno saem; gravando agora esperam',async()=>{
   const uidA='mr-orfas',uidB='mr-orfas-b';await seed(uidA,uidB);const tdb=ctx(TEACHER);
   await writeRevisions(tdb,{agenda:{students:[],payments:[]},assessments:{clients:[]}});
   const dirty=JSON.stringify({revision:'o1',updatedAt:'x',snapshot:{agenda:{students:[{id:'s-'+uidA}]},assessments:{clients:[]}}});
-  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o1','partes','0'),{dado:dirty});
-  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'),{dado:'{"incompleta'});
+  const agora=new Date().toISOString();
+  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o1'),{partes:1,updatedAt:agora});await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o1','partes','0'),{dado:dirty});
+  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2'),{partes:2,updatedAt:agora});await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'),{dado:'{"incompleta'});
   let job=E.newJob({uid:uidA,studentId:'s-'+uidA});
   await assert.rejects(E.runRemote({db:rest(TEACHER),job,saveJob:j=>{job=j},teacherUid:TEACHER}),/cópia da conta/);
-  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o1','partes','0'))).exists(),false,'órfã com o aluno apagada');
-  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'))).exists(),true,'órfã recente preservada');
-  await sdk.deleteDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'));// a outra sincronização terminou
+  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o1','partes','0'))).exists(),false,'com o aluno: apagada');
+  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'))).exists(),true,'gravando agora: preservada');
+  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2'),{partes:2,updatedAt:'2020-01-01T00:00:00Z'});// ficou parada
   job=await E.runRemote({db:rest(TEACHER),job,saveJob:j=>{job=j},teacherUid:TEACHER});
   assert.equal(job.step,'feito',job.lastError);await assertClean(uidA,uidB);
+  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o2'))).exists(),false);
 });

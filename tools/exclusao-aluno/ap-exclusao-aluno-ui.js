@@ -106,6 +106,8 @@ function ensureDialog(){
 function status(text,kind=''){const el=document.getElementById(ID)?.querySelector('[data-apx-status]');if(el){el.textContent=text;el.className='apx-status'+(kind?' '+kind:'');}}
 
 function openDelete(sid){
+  // Uma exclusão por vez: a janela continua mostrando a que está em andamento.
+  if(busy){try{toast('Outra exclusão está em andamento neste aparelho. Aguarde ela terminar.')}catch(_){}return;}
   const s=state.students.find(x=>x.id===sid);if(!s)return;
   const d=ensureDialog();d.dataset.studentId=sid;
   d.querySelector('[data-apx-name]').textContent=s.name||'Aluno';

@@ -321,16 +321,17 @@ test('conclusão presa à versão do marcador e sinal público sem dado pessoal'
   assert.deepEqual(Object.keys(db2.raw('exclusoesPublicas/'+h)),['em']);
 });
 
-test('partes órfãs da cópia da conta: completas com o aluno saem; incompletas recentes esperam; antigas saem',async()=>{
+test('revisões interrompidas: completas com o aluno saem; incompletas recentes esperam; incompletas paradas saem',async()=>{
   const db=new FakeDb();seedStudent(db,'uid-1');seedRevisions(db,emptySnap(),emptySnap());
   const dirty=JSON.stringify({revision:'o1',updatedAt:'x',snapshot:{agenda:{students:[{id:'s1'}]},assessments:{clients:[]}}});
-  db.docs.set('professor/'+T+'/revisoes/o1/partes/0',{dado:dirty.slice(0,20)});db.docs.set('professor/'+T+'/revisoes/o1/partes/1',{dado:dirty.slice(20)});
-  db.docs.set('professor/'+T+'/revisoes/o2/partes/0',{dado:'{"incompleta'});// sincronização ainda gravando
+  const agora=new Date().toISOString();
+  db.docs.set('professor/'+T+'/revisoes/o1',{partes:2,updatedAt:agora});db.docs.set('professor/'+T+'/revisoes/o1/partes/0',{dado:dirty.slice(0,20)});db.docs.set('professor/'+T+'/revisoes/o1/partes/1',{dado:dirty.slice(20)});
+  db.docs.set('professor/'+T+'/revisoes/o2',{partes:3,updatedAt:agora});db.docs.set('professor/'+T+'/revisoes/o2/partes/0',{dado:'{"incompleta'});// outro aparelho gravando
   let job=E.newJob({uid:'uid-1',studentId:'s1'});
   await assert.rejects(E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:T}),/cópia da conta/);
-  assert.equal(db.raw('professor/'+T+'/revisoes/o1/partes/0'),null,'órfã completa com o aluno: apagada');
-  assert.ok(db.raw('professor/'+T+'/revisoes/o2/partes/0'),'órfã recente: preservada');assert.equal(job.step,'copias');
-  db.times={['professor/'+T+'/revisoes/o2/partes/0']:'2020-01-01T00:00:00Z'};
+  assert.equal(db.raw('professor/'+T+'/revisoes/o1/partes/0'),null,'não referenciada, com o aluno: apagada');
+  assert.ok(db.raw('professor/'+T+'/revisoes/o2/partes/0'),'gravando agora: preservada');assert.equal(job.step,'copias');
+  db.docs.set('professor/'+T+'/revisoes/o2',{partes:3,updatedAt:'2020-01-01T00:00:00Z'});// ficou parada
   job=await E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:T});
-  assert.equal(job.step,'feito');assert.equal(db.raw('professor/'+T+'/revisoes/o2/partes/0'),null,'órfã abandonada: apagada');
+  assert.equal(job.step,'feito');assert.equal(db.raw('professor/'+T+'/revisoes/o2'),null,'parada: apagada');
 });

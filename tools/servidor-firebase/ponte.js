@@ -344,8 +344,10 @@ async function teacherAgenda(db,uid,init,url){
  if(body.version===1&&snapshot.appearance)throw new ApiError(422,'Atualize o aplicativo para sincronizar o visual.');
  if(body.version===1&&ptr){const prev=await lerRevisao(db,ptr.revision,ptr.partes);if(prev?.snapshot?.appearance)snapshot.appearance=prev.snapshot.appearance}
  const revision=uuid(),updatedAt=new Date().toISOString(),texto=JSON.stringify({revision,updatedAt,snapshot}),partes=Math.max(1,Math.ceil(texto.length/PARTE));
- for(let i=0;i<partes;i++)await db.gravar('professor/'+TEACHER+'/revisoes/'+revision+'/partes/'+i,{dado:texto.slice(i*PARTE,(i+1)*PARTE)});
+ // Documento principal ANTES das partes (08/12/2026): uma gravação interrompida fica visível na listagem das revisões
+ // (o app não consegue listar partes sem o principal) e a exclusão definitiva consegue conferir e limpar.
  await db.gravar('professor/'+TEACHER+'/revisoes/'+revision,{updatedAt,partes});
+ for(let i=0;i<partes;i++)await db.gravar('professor/'+TEACHER+'/revisoes/'+revision+'/partes/'+i,{dado:texto.slice(i*PARTE,(i+1)*PARTE)});
  let ok;try{ok=await db.gravar('professor/'+TEACHER+'/agenda/atual',{revision,updatedAt,mutationId:body.mutationId,digest,partes,anterior:ptr?.revision||'',partesAnterior:ptr?.partes||0,exclusoesN},ptr?ptr.__updateTime:null)}
  // Recusado pelas regras: uma exclusão começou depois da leitura da lista (contador mudou). A revisão nova pode ter o
  // aluno: é apagada, e o aparelho sincroniza de novo com a lista nova.
