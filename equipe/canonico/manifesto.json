@@ -1252,7 +1252,7 @@
     "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-359.cjs a partir de 1.12.358/464 (referência assinada): o som personalizado do fim do descanso é decodificado quando o descanso começa, e não na hora de tocar (componente ap-workout-audio, as duas cópias); SHA-256 a23bdaf56208f201aadd544f47d24f845c1dab1f671d5e12fb2abb2ea4b86823",
     "aprovado": "sim: o Tiago autorizou a mudança às 09:01 ('Pode') e aprovou mesclar e assinar às 09:14 ('Ok pode mesclar me manda o arquivo')",
     "assinado": "sim: PR #205 mesclado (08/12/2026, aprovado pelo Tiago às 09:14); o fluxo Assinar atualizações (execução 48068842429) terminou com sucesso e criou o pré-lançamento conteudo-48068842429-1 (AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar-Assinado.agenda.json, 21565471 bytes, SHA-256 d28f65f13f30a8303ea962595e669a1875f38f8d6cdddd0fd3dfabf7d2e7ddb4)",
-    "publicado": "não",
+    "publicado": "sim: o Tiago rodou Publicar site do aluno #42 (execução no commit 5e2486d) em 08/12/2026 10:11, sucesso; o Claude conferiu em https://agenda-personal-bdb58.web.app/api/manifest: versão 1.12.359, sequência 465, SHA-256 d28f65f13f30a8303ea962595e669a1875f38f8d6cdddd0fd3dfabf7d2e7ddb4 (igual ao assinado), publishedAt 2026-12-08T14:11:52Z",
     "instalado": "não",
     "validado": "não"
    }
