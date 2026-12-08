@@ -1,0 +1,32 @@
+{
+ "versao": "1.12.359",
+ "sequencia": 465,
+ "titulo": "Descanso: som do fim sem atraso",
+ "base": {
+  "referencia": "pacote-1-12-358-avaliacao-letra-maior-no-guia-do-professor",
+  "impressao": "c63895ad646d0a82d9598ce17fee45d45aeacf669e46bffae3b2fc6990c1e498"
+ },
+ "pedido": "Tiago (08/12/2026 08:56): o despertador dos alunos (fim do descanso) toca uns 3 segundos depois do fim. Às 09:00: som personalizado; os alunos usam o site, não o APK; acontece com a tela normal e bloqueada. Às 09:01 autorizou mexer no carregamento do som do fim do descanso ('Pode'). Área protegida (descanso do treino): pedido específico e autorização do Tiago.",
+ "aprovado_por": "Tiago: autorização para a mudança em 08/12/2026 09:01 ('Pode'); pacote aprovado para mesclar e assinar às 09:14 ('Ok pode mesclar')",
+ "gerador": "tools/gerar-359.cjs (troca o bloco ap-workout-audio de index.html e professor.html pelo texto de tools/descanso-som-359/ap-workout-audio.js; o texto anterior está em ap-workout-audio-358.js)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-workout-audio",
+   "antes": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
+   "depois": "4340a5b595125c9a35aa773bc2c499b93e2892fa45a0d3cdfee44ba365b72c33",
+   "motivo": "O áudio personalizado era decodificado na hora de tocar, a cada toque (segundos no celular: o som do fim do descanso saía atrasado). Agora, quando o som de pausa do início do descanso toca, o som do fim já é decodificado e guardado (no máximo dois, pela revisão do som); no fim só toca. Prévia do professor e escolha de som continuam decodificando como antes. Não muda quando o fim é detectado, a duração, o som escolhido, o volume nem o som padrão."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-workout-audio",
+   "antes": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
+   "depois": "4340a5b595125c9a35aa773bc2c499b93e2892fa45a0d3cdfee44ba365b72c33",
+   "motivo": "Componente compartilhado: a cópia do professor recebe o mesmo texto da do aluno. No professor nada muda no uso (a preparação antecipada só age para o aluno)."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.358 volta a decodificar o som na hora de tocar (com o atraso); nada mais muda."
+ ]
+}
