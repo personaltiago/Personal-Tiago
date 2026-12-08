@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-359-descanso-som-do-fim-sem-atraso",
+  "id": "pacote-1-12-360-alunos-exclusao-definitiva",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar.agenda.json",
-  "sha256": "a23bdaf56208f201aadd544f47d24f845c1dab1f671d5e12fb2abb2ea4b86823",
-  "versao_efetiva": "1.12.359",
-  "sequencia_efetiva": 465,
-  "proxima_versao_livre": "1.12.360",
-  "proxima_sequencia_livre": 466,
-  "impressao": "2d38e70d627111d101528d73978304d62afe2ffc32c9e6fdffe9a79e6bdeaf39"
+  "arquivo": "AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json",
+  "sha256": "0af22ed21b301c8d7cc4e90532c133bc0dbddc133d888651acc3d6fcd8c4491b",
+  "versao_efetiva": "1.12.360",
+  "sequencia_efetiva": 466,
+  "proxima_versao_livre": "1.12.361",
+  "proxima_sequencia_livre": 467,
+  "impressao": "d36d9441394190e5b912528331afc1d288eb74ac307f89d95157ec40c2821154"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1269,7 +1269,7 @@
    "status": {
     "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 0af22ed21b301c8d7cc4e90532c133bc0dbddc133d888651acc3d6fcd8c4491b",
     "aprovado": "sim: o Tiago aprovou a versão 1.12.360 / seq 466, tirar o PR #208 do rascunho, mesclar e assinar às 17:04 de 08/12/2026 ('Autorizo aprovar a versão 1.12.360, sequência 466, e retirar o PR #208 do rascunho. Pode preparar o merge e a assinatura oficial do pacote'); regras novas do Firebase NÃO autorizadas a publicar",
-    "assinado": "não",
+    "assinado": "sim: PR #208 mesclado (08/12/2026, aprovado pelo Tiago às 17:04, 'Pode mesclar' às 17:15); o fluxo Assinar atualizações (execução 48163098720) terminou com sucesso e criou o pré-lançamento conteudo-48163098720-1 (AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar-Assinado.agenda.json, 21687538 bytes, SHA-256 911f07db606334aab58597c8766ee07375c44b0c84910859189b143b16e5bb80); sem a assinatura, conteúdo idêntico ao proposto 0af22ed2…",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1278,8 +1278,13 @@
  ],
  "blocos": {
   "index.html": {
+   "ap-exclusao-aluno": {
+    "hash": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-servidor-firebase": {
-    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+    "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
     "area": "geral",
     "vezes": 1
    },
@@ -1968,15 +1973,25 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-exclusao-aluno-aluno": {
+    "hash": "a5c31508d72acd8b7d80be0997e8e3aa4bd8323adeb978d41299b94780868fef",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "928908ee6fcd16ea65dfaaba4b97e816d6f49c368cebc05aac5654cdf1779250",
+    "hash": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f",
     "area": "geral",
     "vezes": 1
    }
   },
   "professor.html": {
+   "ap-exclusao-aluno": {
+    "hash": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-servidor-firebase": {
-    "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+    "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
     "area": "geral",
     "vezes": 1
    },
@@ -2785,8 +2800,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-exclusao-aluno-ui": {
+    "hash": "4d1209c1510fb6c33b124f2a7b17e1fa12b132662c640e7e60b79f439f1ff475",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670",
+    "hash": "a927949b08520e17fd9bf77bef3a826734bb167f1e4be86dc44b95547344be5e",
     "area": "geral",
     "vezes": 1
    }
@@ -3907,6 +3927,10 @@
    {
     "hash": "928908ee6fcd16ea65dfaaba4b97e816d6f49c368cebc05aac5654cdf1779250",
     "desde": "1.12.349"
+   },
+   {
+    "hash": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f",
+    "desde": "1.12.360"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4955,6 +4979,10 @@
    {
     "hash": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670",
     "desde": "1.12.346"
+   },
+   {
+    "hash": "a927949b08520e17fd9bf77bef3a826734bb167f1e4be86dc44b95547344be5e",
+    "desde": "1.12.360"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -5547,6 +5575,10 @@
    {
     "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
     "desde": "1.12.344"
+   },
+   {
+    "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+    "desde": "1.12.360"
    }
   ],
   "professor.html|ap-servidor-firebase": [
@@ -5565,6 +5597,10 @@
    {
     "hash": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
     "desde": "1.12.344"
+   },
+   {
+    "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+    "desde": "1.12.360"
    }
   ],
   "cadastro.html|ap-servidor-firebase": [
@@ -5659,6 +5695,30 @@
    {
     "hash": "a608fc19e18565f63b643d9fef101edbe62bd3d313b3cdf53f0a24bda425e68b",
     "desde": "1.12.358"
+   }
+  ],
+  "index.html|ap-exclusao-aluno": [
+   {
+    "hash": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
+    "desde": "1.12.360"
+   }
+  ],
+  "index.html|ap-exclusao-aluno-aluno": [
+   {
+    "hash": "a5c31508d72acd8b7d80be0997e8e3aa4bd8323adeb978d41299b94780868fef",
+    "desde": "1.12.360"
+   }
+  ],
+  "professor.html|ap-exclusao-aluno": [
+   {
+    "hash": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
+    "desde": "1.12.360"
+   }
+  ],
+  "professor.html|ap-exclusao-aluno-ui": [
+   {
+    "hash": "4d1209c1510fb6c33b124f2a7b17e1fa12b132662c640e7e60b79f439f1ff475",
+    "desde": "1.12.360"
    }
   ]
  },
