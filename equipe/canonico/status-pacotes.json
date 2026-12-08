@@ -526,7 +526,7 @@
   "1.12.357": {
    "proposto": "sim: PR #202 do Claude (08/12/2026), gerado por tools/gerar-357.cjs a partir de 1.12.349/455: PDF da avaliação em versão do aluno e versão do professor, texto do método com 25,0 e as 17 fotos de referência das medidas mais leves (vindas do 1.12.356, PR #200); SHA-256 791502a818334421e9f3a6adf8ebc7eac01e2a92787b207d269f4730fdd7ed79",
    "aprovado": "sim: o Tiago aprovou o guia em 08/12/2026 07:20 ('Pode top de Ms') e às 07:31 pediu para juntar as fotos leves neste pacote 1.12.357",
-   "assinado": "não",
+   "assinado": "sim: PR #202 mesclado pelo Tiago (08/12/2026 11:50 UTC); o fluxo Assinar atualizações (execução 48053636282) terminou com sucesso e criou o pré-lançamento conteudo-48053636282-1 (AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar-Assinado.agenda.json, 21562314 bytes, SHA-256 b41f3b322e8f3db5ee9f44540258411ee70f2e399e7c1558d1875da08e1b6dc8)",
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
