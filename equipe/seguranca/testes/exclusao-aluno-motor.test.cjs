@@ -219,3 +219,10 @@ test('aparelho do aluno: limpa uma vez quando descobre a exclusão; sem internet
   assert.equal((await E.studentCheck({db,uid:'uid-2',storage})).wiped,false);
   db.failAt=db.ops+1;assert.deepEqual(await E.studentCheck({db,uid:'uid-1',storage}),{wiped:false,offline:true});
 });
+
+test('REST: codifica e decodifica valores; horário do servidor vira transformação',()=>{
+  const {fields,transforms}=E.encodeFields({a:'x',b:true,c:3,d:1.5,e:null,f:[1,'y'],g:{h:'z'},t:E.restAdapter({base:'https://firestore.googleapis.com/v1/projects/p/databases/(default)/documents',token:'x'}).now()});
+  assert.deepEqual(transforms,[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]);assert.equal(fields.t,undefined);
+  assert.deepEqual(E.decodeFields(fields),{a:'x',b:true,c:3,d:1.5,e:null,f:[1,'y'],g:{h:'z'}});
+  assert.throws(()=>E.restAdapter({base:'https://exemplo.invalid/qualquer',token:'x'}),/inválido/);
+});

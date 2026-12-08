@@ -1,5 +1,5 @@
 'use strict';
-// O motor REAL (tools/exclusao-aluno/exclusao-aluno.js, com o mesmo adaptador do SDK que o app usa) contra as regras
+// O motor REAL (tools/exclusao-aluno/exclusao-aluno.js, com o mesmo adaptador REST que o app usa) contra as regras
 // REAIS no emulador. Processo completo com dados fictícios: pagamentos preservados, aula compartilhada, avaliação com
 // foto, internet caindo em cada operação (antes e depois de o servidor gravar), dois aparelhos e cadastro novo.
 const {test,before,after}=require('node:test');
@@ -11,6 +11,11 @@ const {doc,setDoc,getDoc,updateDoc,serverTimestamp}=sdk;
 const E=require(path.resolve(__dirname,'../../../tools/exclusao-aluno/exclusao-aluno.js'));
 const PROJECT='demo-agenda-personal-security',TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1';
 let env;
+// Token sem assinatura, aceito só pelo emulador (o mesmo formato que @firebase/rules-unit-testing gera).
+const b64=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
+function token(uid){const t=Math.floor(Date.now()/1000);return b64({alg:'none',typ:'JWT'})+'.'+b64({iss:'https://securetoken.google.com/'+PROJECT,aud:PROJECT,auth_time:t,user_id:uid,sub:uid,iat:t,exp:t+3600,email:uid+'@example.invalid',email_verified:true,firebase:{identities:{},sign_in_provider:'custom'}})+'.';}
+const BASE='http://127.0.0.1:8089/v1/projects/'+PROJECT+'/databases/(default)/documents';
+const rest=uid=>E.restAdapter({base:BASE,token:token(uid)});
 const ctx=uid=>env.authenticatedContext(uid,{email:uid+'@example.invalid'}).firestore();
 const profile=(uid,active=true)=>({nome:'Aluno fictício',email:uid+'@example.invalid',whatsapp:'(69) 99999-0000',nascimento:'2000-01-01',genero:'Masculino',perfil:'aluno',ativo:active,professorId:TEACHER,criadoEm:serverTimestamp()});
 
@@ -65,7 +70,7 @@ async function scenario(uidA,uidB,wrapDb){
   const original={agenda:agendaFor(uidA,uidB),assessments:assessmentsFor(uidA)};await writeRevisions(tdb,original);
   const local=E.planLocal({state:original.agenda,assessments:original.assessments,studentId:'s-'+uidA});
   const snap={agenda:local.state,assessments:local.assessments};
-  const db=wrapDb(E.sdkAdapter(sdk,tdb));
+  const db=wrapDb(rest(TEACHER));
   const job=await runUntilDone(db,E.newJob({uid:uidA,studentId:'s-'+uidA}),makePushSync(tdb,()=>snap));
   return {job,local,tdb,db};
 }
@@ -107,7 +112,7 @@ test('internet caindo em cada operação (antes e depois de gravar): sempre term
 test('dois aparelhos e o aluno ao mesmo tempo: ninguém regrava nem começa outra exclusão',async()=>{
   const uidA='mr-con',uidB='mr-con-b';await seed(uidA,uidB);const tdb=ctx(TEACHER);
   const snap={agenda:agendaFor(uidA,uidB),assessments:assessmentsFor(uidA)};await writeRevisions(tdb,snap);
-  const db=E.sdkAdapter(sdk,tdb);let a=E.newJob({uid:uidA,studentId:'s-'+uidA});
+  const db=rest(TEACHER);let a=E.newJob({uid:uidA,studentId:'s-'+uidA});
   // Aparelho A faz só o início (a internet cai logo depois).
   await assert.rejects(E.runRemote({db:flaky(db,4,'antes'),job:a,saveJob:j=>{a=j},teacherUid:TEACHER}));
   assert.equal(a.step,'filhos');
@@ -128,11 +133,11 @@ test('cadastro novo depois da exclusão: entra pendente; andamento antigo não o
   const {job,tdb}=await scenario('mr-volta','mr-volta-b',a=>a);assert.equal(job.step,'feito');
   // O aparelho do aluno descobre a exclusão lendo o próprio marcador (sessão de login ainda válida).
   let wiped=0,mark='';const storage={cleanedAt:async()=>mark,wipe:async()=>{wiped++},setCleanedAt:async(_,v)=>{mark=v}};
-  const sdb=E.sdkAdapter(sdk,ctx('mr-volta'));
+  const sdb=rest('mr-volta');
   assert.equal((await E.studentCheck({db:sdb,uid:'mr-volta',storage})).wiped,true);
   assert.equal((await E.studentCheck({db:sdb,uid:'mr-volta',storage})).wiped,false);assert.equal(wiped,1);
   await assertSucceeds(setDoc(doc(ctx('mr-volta'),'usuarios','mr-volta'),profile('mr-volta',false)));
-  const db=E.sdkAdapter(sdk,tdb);
+  const db=rest(TEACHER);
   const stale=await E.runRemote({db,job:{...job,step:'filhos'},saveJob:()=>{},teacherUid:TEACHER});
   assert.equal(stale.step,'feito','só conferiu: com o marcador concluído nada é apagado');
   let still;await env.withSecurityRulesDisabled(async c=>{still=(await getDoc(doc(c.firestore(),'usuarios','mr-volta'))).data();});

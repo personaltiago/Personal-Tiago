@@ -4,7 +4,7 @@
 // Quem usa fornece:
 //   - `state` (agenda) e `assessments` (records/workspace das avaliações);
 //   - `db`: get(path)->dados|null, list(colecao)->[ids], set, update, delete, batch([{op,path,data}]) atômico, now().
-//     `sdkAdapter` monta esse objeto a partir das funções do Firebase (o mesmo código roda no app e no emulador);
+//     `restAdapter` monta esse objeto pela API REST do Firestore com o token de login (app e emulador);
 //   - `saveJob(job)`: guarda o andamento FORA da chave da agenda (restaurar backup não pode apagá-lo).
 // Nada aqui mexe em descanso, cronômetros em andamento, alarmes, sons, notificações, exercícios ou áudios.
 (function(root,factory){
@@ -265,19 +265,66 @@
     return {wiped:true,etapa:m.etapa};
   }
 
-  // Adaptador sobre o SDK modular do Firebase (firebase/firestore). `sdk` = {doc,collection,getDoc,getDocs,setDoc,
-  // updateDoc,deleteDoc,writeBatch,serverTimestamp}; `firestore` = a instância do banco.
-  function sdkAdapter(sdk,firestore){
-    const ref=p=>sdk.doc(firestore,...p.split('/'));
+  // Adaptador pela API REST do Firestore com o token de login (o SDK embutido no app não tem lote nem exclusão).
+  // As regras de segurança valem igual. `base` = .../v1/projects/{projeto}/databases/(default)/documents.
+  // O mesmo código roda no app e no emulador dos testes.
+  const SERVER_TIME=Object.freeze({__apServerTime:true});
+  function encode(v){
+    if(v===null||v===undefined)return {nullValue:null};
+    if(typeof v==='boolean')return {booleanValue:v};
+    if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+    if(typeof v==='string')return {stringValue:v};
+    if(Array.isArray(v))return {arrayValue:{values:v.map(encode)}};
+    if(isObj(v))return {mapValue:{fields:encodeFields(v).fields}};
+    throw Error('Valor não suportado.');
+  }
+  function encodeFields(obj){const fields={},transforms=[];for(const [k,v] of Object.entries(obj||{})){if(v===SERVER_TIME)transforms.push({fieldPath:k,setToServerValue:'REQUEST_TIME'});else fields[k]=encode(v);}return {fields,transforms};}
+  function decode(v){
+    if(!v||typeof v!=='object')return null;
+    if('stringValue' in v)return v.stringValue;if('booleanValue' in v)return v.booleanValue;
+    if('integerValue' in v)return Number(v.integerValue);if('doubleValue' in v)return Number(v.doubleValue);
+    if('timestampValue' in v)return v.timestampValue;if('nullValue' in v)return null;
+    if('arrayValue' in v)return arr(v.arrayValue.values).map(decode);
+    if('mapValue' in v)return decodeFields(v.mapValue.fields);
+    return null;
+  }
+  function decodeFields(f){const o={};for(const [k,v] of Object.entries(f||{}))o[k]=decode(v);return o;}
+  function restAdapter({base,token,fetch:fetchFn=globalThis.fetch,timeoutMs=20000}){
+    if(!/\/v1\/projects\/[^/]+\/databases\/\(default\)\/documents$/.test(base||''))throw Error('Endereço do banco inválido.');
+    const name=p=>base.slice(base.indexOf('projects/'))+'/'+p;
+    const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+    async function call(url,init={}){
+      const tk=typeof token==='function'?await token():token;
+      const ctl=typeof AbortController==='function'?new AbortController():null;const t=ctl?setTimeout(()=>ctl.abort(),timeoutMs):0;
+      let r;try{r=await fetchFn(url,{...init,headers:{'Authorization':'Bearer '+tk,'Content-Type':'application/json'},...(ctl?{signal:ctl.signal}:{})});}
+      catch(_){throw Error('Sem conexão com o servidor. Confira a internet e tente de novo.');}finally{if(t)clearTimeout(t);}
+      let body=null;try{body=await r.json();}catch(_){}
+      if(r.status===404)return {status:404,body};
+      if(!r.ok){const e=Error(r.status===403?'Permissão negada pelo servidor.':'O servidor recusou a operação ('+r.status+').');e.status=r.status;e.detail=body&&body.error&&body.error.message||'';throw e;}
+      return {status:r.status,body};
+    }
     return {
-      async get(p){const s=await sdk.getDoc(ref(p));return s.exists()?s.data():null;},
-      async list(p){const s=await sdk.getDocs(sdk.collection(firestore,...p.split('/')));return s.docs.map(d=>d.id);},
-      set:(p,d)=>sdk.setDoc(ref(p),d),update:(p,d)=>sdk.updateDoc(ref(p),d),delete:p=>sdk.deleteDoc(ref(p)),
-      async batch(ops){const b=sdk.writeBatch(firestore);for(const o of ops){if(o.op==='set')b.set(ref(o.path),o.data);else if(o.op==='update')b.update(ref(o.path),o.data);else if(o.op==='delete')b.delete(ref(o.path));}await b.commit();},
-      now:()=>sdk.serverTimestamp(),
+      async get(p){const r=await call(base+'/'+enc(p));return r.status===404?null:decodeFields(r.body&&r.body.fields);},
+      async list(p){const ids=[];let token2='';for(let n=0;n<100;n++){const r=await call(base+'/'+enc(p)+'?pageSize=300&mask.fieldPaths=uid'+(token2?'&pageToken='+encodeURIComponent(token2):''));if(r.status===404)break;
+        for(const d of arr(r.body&&r.body.documents))ids.push(d.name.split('/').pop());token2=r.body&&r.body.nextPageToken||'';if(!token2)break;}return ids;},
+      async delete(p){await call(base+'/'+enc(p),{method:'DELETE'});},
+      async set(p,d){return this.batch([{op:'set',path:p,data:d}]);},
+      async update(p,d){return this.batch([{op:'update',path:p,data:d}]);},
+      async batch(ops){
+        const writes=ops.map(o=>{
+          if(o.op==='delete')return {delete:name(o.path)};
+          const {fields,transforms}=encodeFields(o.data);
+          const w={update:{name:name(o.path),fields}};
+          if(o.op==='update'){w.updateMask={fieldPaths:Object.keys(fields)};w.currentDocument={exists:true};}
+          if(transforms.length)w.updateTransforms=transforms;
+          return w;
+        });
+        await call(base.replace(/\/documents$/,'/documents:commit'),{method:'POST',body:JSON.stringify({writes})});
+      },
+      now:()=>SERVER_TIME,
     };
   }
 
   return Object.freeze({CONFIRM_WORD,STEPS,LIST_CHILDREN,FIXED_CHILDREN,RUNNING,confirmationOk,financialRecord,blockers,planLocal,residue,
-    addTombstone,tombstonesFromMarkers,mergeTombstones,isBlocked,filterIncoming,newJob,runRemote,remoteLeftovers,purgeRevisions,studentCheck,sdkAdapter});
+    addTombstone,tombstonesFromMarkers,mergeTombstones,isBlocked,filterIncoming,newJob,runRemote,remoteLeftovers,purgeRevisions,studentCheck,restAdapter,encodeFields,decodeFields});
 });

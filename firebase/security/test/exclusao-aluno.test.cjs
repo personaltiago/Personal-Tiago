@@ -163,3 +163,10 @@ test('cópia da conta: só aparelho com o código da exclusão troca o ponteiro'
   await assertSucceeds(setDoc(doc(p,'professor',TEACHER,'revisoes','r1'),{partes:1}));
   await assertFails(setDoc(doc(ctx('ex-g'),'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesV:1}));
 });
+
+test('professor confere que um cadastro não existe, mas não lê o de outro professor nem de outro aluno',async()=>{
+  await assertSucceeds(getDoc(doc(prof(),'usuarios','ex-nunca-existiu')));
+  await seed('ex-k',{professorId:'outro-professor'});
+  await assertFails(getDoc(doc(prof(),'usuarios','ex-k')));
+  await assertFails(getDoc(doc(ctx('ex-g'),'usuarios','ex-nunca-existiu')));
+});

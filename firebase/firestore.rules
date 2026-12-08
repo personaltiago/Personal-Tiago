@@ -50,8 +50,9 @@ service cloud.firestore {
 
     match /usuarios/{uid} {
       // A missing own document must remain readable for the first registration.
+      // O professor também pode saber que um cadastro NÃO existe (a exclusão confere isso); nunca lê o de outro professor.
       allow get: if signedIn() && (request.auth.uid == uid
-        || (teacher() && relatedStudent(resource.data)));
+        || (teacher() && (resource == null || relatedStudent(resource.data))));
       // Requires the existing teacher query: perfil == aluno AND professorId == teacher UID.
       allow list: if teacher() && relatedStudent(resource.data);
       // O aluno pode voltar a se cadastrar (pendente) depois de concluída; o professor nunca recria um excluído.
