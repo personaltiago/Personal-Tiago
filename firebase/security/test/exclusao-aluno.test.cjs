@@ -94,8 +94,9 @@ test('cascata: filhos primeiro, principal por último, conclusão só sem o prin
   const s=await assertSucceeds(getDocs(collection(p,'usuarios','ex-d','sessoes')));assert.equal(s.size,2);
   for(const c of CHILD)await assertSucceeds(deleteDoc(doc(p,'usuarios','ex-d',...c)));
   await assertSucceeds(deleteDoc(doc(p,'usuarios','ex-d')));
-  // Com o marcador ainda "iniciada" a conferência lista os filhos sem o principal.
+  // Com o marcador ainda "iniciada" a conferência lista e lê os filhos sem o principal.
   assert.equal((await assertSucceeds(getDocs(collection(p,'usuarios','ex-d','sessoes')))).size,0);
+  for(const c of [['treinos','atual'],['foto','atual'],['evolucao','atual']])await assertSucceeds(getDoc(doc(p,'usuarios','ex-d',...c)));
   await assertSucceeds(updateDoc(doc(p,'exclusoes','ex-d'),{etapa:'concluida',concluidaEm:serverTimestamp()}));
   for(const c of CHILD)assert.equal(await raw('usuarios','ex-d',...c),null);
   assert.equal(await raw('usuarios','ex-d'),null);

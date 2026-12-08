@@ -192,8 +192,10 @@
   async function purgeRevisions({db,teacherUid,studentId,uid,pushSync}){
     for(let attempt=0;attempt<3;attempt++){
       const hits=await revisionsWithResidue(db,teacherUid,studentId,uid);if(!hits.length)return [];
+      // Só a revisão ATUAL precisa de uma sincronização nova; a anterior (e qualquer solta) pode ser apagada já:
+      // a ponte só lê a atual e, ao apagar a anterior depois, aceita que ela não exista mais.
       const ptr=await db.get('professor/'+teacherUid+'/agenda/atual')||{};
-      const live=new Set([ptr.revision,ptr.anterior].filter(Boolean));
+      const live=new Set([ptr.revision].filter(Boolean));
       for(const h of hits)if(!live.has(h.rev))await deleteRevision(db,teacherUid,h.rev,h.parts);
       if(hits.some(h=>live.has(h.rev))){if(typeof pushSync!=='function')break;await pushSync();}
     }
@@ -201,7 +203,8 @@
   }
 
   // Executa do passo salvo em diante. Cada passo pode ser repetido (queda de internet, app fechado, dois aparelhos).
-  async function runRemote({db,job,saveJob,teacherUid,pushSync,log=()=>{}}){
+  // stopAfterStart: só faz o início (marcador + trava) e para; o app apaga os dados locais e depois continua.
+  async function runRemote({db,job,saveJob,teacherUid,pushSync,log=()=>{},stopAfterStart=false}){
     if(!job||!STEPS.includes(job.step)||!job.geracao)throw Error('Andamento da exclusão inválido.');
     if(job.step==='feito'||job.step==='obsoleto')return job;
     const save=async step=>{job.step=step;job.updatedAt=new Date().toISOString();job.lastError='';await saveJob(clone(job));};
@@ -222,6 +225,7 @@
           await db.batch(ops);
         }
         job.fresh=false;await save('filhos');log('inicio');
+        if(stopAfterStart)return job;
       }
       if(job.step==='filhos'){const m=await ownMarker(db,job);if(m.etapa==='iniciada'){const n=await deleteChildren(db,job.uid);log('filhos',n);}await save('principal');}
       if(job.step==='principal'){const m=await ownMarker(db,job);if(m.etapa==='iniciada'&&await db.get(P.user(job.uid)))await db.delete(P.user(job.uid));await save('verificar');log('principal');}

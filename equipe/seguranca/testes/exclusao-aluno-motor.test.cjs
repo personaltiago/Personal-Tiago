@@ -196,7 +196,8 @@ test('cópias da conta: revisão solta é apagada; atual/anterior limpam após s
     for(const k of [...db.docs.keys()])if(k.startsWith('professor/'+T+'/revisoes/'+ptr.anterior))db.docs.delete(k);
     db.docs.set('professor/'+T+'/agenda/atual',{revision:rev,anterior:ptr.revision,partes:1});};
   const job=await runUntilDone(db,E.newJob({uid:'uid-1',studentId:'s1'}),{pushSync});
-  assert.equal(job.step,'feito');assert.equal(pushes,2);assert.equal(db.raw('professor/'+T+'/revisoes/r0'),null);
+  assert.equal(job.step,'feito');assert.equal(pushes,1,'só a atual pede sincronização nova');assert.equal(db.raw('professor/'+T+'/revisoes/r0'),null);
+  assert.equal(db.raw('professor/'+T+'/revisoes/r2'),null,'a anterior suja é apagada direto');
 });
 
 test('backup antigo e sincronização não trazem o aluno excluído de volta; cadastro novo aprovado entra',()=>{
@@ -225,4 +226,10 @@ test('REST: codifica e decodifica valores; horário do servidor vira transforma�
   assert.deepEqual(transforms,[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]);assert.equal(fields.t,undefined);
   assert.deepEqual(E.decodeFields(fields),{a:'x',b:true,c:3,d:1.5,e:null,f:[1,'y'],g:{h:'z'}});
   assert.throws(()=>E.restAdapter({base:'https://exemplo.invalid/qualquer',token:'x'}),/inválido/);
+});
+
+test('início sozinho: com stopAfterStart só trava e marca; nada é apagado ainda',async()=>{
+  const db=new FakeDb();seedStudent(db,'uid-1');seedRevisions(db,emptySnap(),emptySnap());
+  const job=await E.runRemote({db,job:E.newJob({uid:'uid-1',studentId:'s1'}),saveJob:()=>{},teacherUid:T,stopAfterStart:true});
+  assert.equal(job.step,'filhos');assert.equal(db.raw('usuarios/uid-1').excluindo,true);assert.ok(db.raw('usuarios/uid-1/sessoes/s1'));
 });

@@ -84,7 +84,7 @@ service cloud.firestore {
           return get(/databases/$(database)/documents/usuarios/$(uid)).data;
         }
         function ownerTeacher() { return teacher() && relatedStudent(student()); }
-        allow read: if workoutId == 'atual' && signedIn()
+        allow read: if (workoutId == 'atual' && teacherDeleting(uid)) || workoutId == 'atual' && signedIn()
           && (ownerTeacher() || (request.auth.uid == uid && relatedStudent(student())
             && student().get('ativo', false) == true));
         allow create, update: if workoutId == 'atual' && ownerTeacher()
@@ -169,7 +169,7 @@ service cloud.firestore {
       }
 
       match /evolucao/{docId} {
-        allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent());
+        allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent() || teacherDeleting(uid));
         allow create, update: if docId == 'atual' && teacherOfStudent() && notDeleting(profileOf())
           && !excludedStudentId(uid, request.resource.data.get('studentId', ''))
           && request.resource.data.keys().hasOnly(['revision', 'updatedAt', 'studentId', 'bloqueio', 'json'])
