@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel",
+  "id": "pacote-1-12-357-avaliacao-guia-do-professor-no-pdf-e-fotos-mais-leves",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
-  "sha256": "3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
-  "versao_efetiva": "1.12.349",
-  "sequencia_efetiva": 455,
-  "proxima_versao_livre": "1.12.350",
-  "proxima_sequencia_livre": 456,
-  "impressao": "95b3239030a235951f98fc92c0f28c336c394b7d5b569939a174e30f1221a622"
+  "arquivo": "AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar.agenda.json",
+  "sha256": "791502a818334421e9f3a6adf8ebc7eac01e2a92787b207d269f4730fdd7ed79",
+  "versao_efetiva": "1.12.357",
+  "sequencia_efetiva": 463,
+  "proxima_versao_livre": "1.12.358",
+  "proxima_sequencia_livre": 464,
+  "impressao": "bba4a7536dcaa43ea26cb99f06acae945f1f11c78b86c814e96e97f29662e066"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -94,6 +94,7 @@
   "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1215,6 +1216,23 @@
    "status": {
     "proposto": "sim: PR #202 do Claude (08/12/2026), gerado por tools/gerar-357.cjs a partir de 1.12.349/455: PDF da avaliação em versão do aluno e versão do professor, texto do método com 25,0 e as 17 fotos de referência das medidas mais leves (vindas do 1.12.356, PR #200); SHA-256 791502a818334421e9f3a6adf8ebc7eac01e2a92787b207d269f4730fdd7ed79",
     "aprovado": "sim: o Tiago aprovou o guia em 08/12/2026 07:20 ('Pode top de Ms') e às 07:31 pediu para juntar as fotos leves neste pacote 1.12.357",
+    "assinado": "sim: PR #202 mesclado pelo Tiago (08/12/2026 11:50 UTC); o fluxo Assinar atualizações (execução 48053636282) terminou com sucesso e criou o pré-lançamento conteudo-48053636282-1 (AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar-Assinado.agenda.json, 21562314 bytes, SHA-256 b41f3b322e8f3db5ee9f44540258411ee70f2e399e7c1558d1875da08e1b6dc8)",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.358",
+   "sequencia": 464,
+   "arquivo": "AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar.agenda.json",
+   "sha256": "e47afd08b98dfecdf3d98619698804487504c8239301ef5f10cfaea570cf5fd7",
+   "origem": "main",
+   "titulo": "Avaliação: letra maior no guia do professor",
+   "status": {
+    "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-358.cjs a partir de 1.12.357/463 (referência assinada): letra cerca de 35% maior só nas páginas do professor do PDF da avaliação (guia, roteiro e indicadores explicados); SHA-256 e47afd08b98dfecdf3d98619698804487504c8239301ef5f10cfaea570cf5fd7",
+    "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",
@@ -2759,7 +2777,7 @@
     "vezes": 1
    },
    "pdf-page-layout-source": {
-    "hash": "72ec4d3862afac5255056c84329b31f284c42266de19ca75ccb934279fd9ecb6",
+    "hash": "b32926e31ad7af2cc86e816699b945189defbc002b05c923bf3d7f4aa08d648e",
     "area": "avaliacoes",
     "vezes": 1
    },
@@ -2864,12 +2882,17 @@
     "vezes": 1
    },
    "ap-fotos-medidas": {
-    "hash": "3a4502a7582e125c3acac16201eb70cc1610270338256c3fb22b4eca1c22863c",
+    "hash": "a104b792adf8d512ede66c416a9d803b8b905cea69c6dd47f6be3fd5bf31a127",
+    "area": "geral",
+    "vezes": 1
+   },
+   "ap-relatorio-professor": {
+    "hash": "22eadbd33c0524b67f7d9a60ce6eb4b78c1dd92231111341aacca5e84d4670a7",
     "area": "geral",
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "eea61afb86a827b071e0f59168ca092501d75aa3af9c8333f59a77b392a84d09",
+    "hash": "4cb416c57492a4c59124ac0ce9178586820275d00caf6f18104d135bf2c17511",
     "area": "geral",
     "vezes": 1
    }
@@ -4918,6 +4941,10 @@
    {
     "hash": "72ec4d3862afac5255056c84329b31f284c42266de19ca75ccb934279fd9ecb6",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "b32926e31ad7af2cc86e816699b945189defbc002b05c923bf3d7f4aa08d648e",
+    "desde": "1.12.357"
    }
   ],
   "avaliacoes.html|agenda-integration-style": [
@@ -5046,6 +5073,10 @@
    {
     "hash": "eea61afb86a827b071e0f59168ca092501d75aa3af9c8333f59a77b392a84d09",
     "desde": "1.12.320"
+   },
+   {
+    "hash": "4cb416c57492a4c59124ac0ce9178586820275d00caf6f18104d135bf2c17511",
+    "desde": "1.12.357"
    }
   ],
   "cadastro.html|ap-registration-photo-css": [
@@ -5376,6 +5407,10 @@
    {
     "hash": "3a4502a7582e125c3acac16201eb70cc1610270338256c3fb22b4eca1c22863c",
     "desde": "1.12.320"
+   },
+   {
+    "hash": "a104b792adf8d512ede66c416a9d803b8b905cea69c6dd47f6be3fd5bf31a127",
+    "desde": "1.12.357"
    }
   ],
   "professor.html|ap-treino-dupla-css": [
@@ -5566,6 +5601,12 @@
    {
     "hash": "c9adcc642ee1f6dfb48b019d81ca12512d22597ddab7fcd7452ec91686321b82",
     "desde": "1.12.349"
+   }
+  ],
+  "avaliacoes.html|ap-relatorio-professor": [
+   {
+    "hash": "22eadbd33c0524b67f7d9a60ce6eb4b78c1dd92231111341aacca5e84d4670a7",
+    "desde": "1.12.357"
    }
   ]
  },
@@ -7765,6 +7806,26 @@
    "depende_de": [
     "base-1.12.273",
     "pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor"
+   ]
+  },
+  {
+   "id": "pacote-1-12-358-avaliacao-letra-maior-no-guia-do-professor",
+   "titulo": "Avaliação: letra maior no guia do professor",
+   "tipo": "pacote-completo",
+   "versao": "1.12.358",
+   "sequencia": 464,
+   "arquivo": "AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "avaliacoes.html",
+     "id": "pdf-page-layout-source",
+     "area": "avaliacoes",
+     "antes": "b32926e31ad7af2cc86e816699b945189defbc002b05c923bf3d7f4aa08d648e",
+     "depois": "9a5b8c4f07264bf457d5ccee83706e5e5f3f84b10fb0ac95a6c971ae3ca3a210"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-357-avaliacao-guia-do-professor-no-pdf-e-fotos-mais-leves"
    ]
   }
  ],

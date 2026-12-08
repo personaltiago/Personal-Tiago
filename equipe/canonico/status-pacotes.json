@@ -530,6 +530,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.358": {
+   "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-358.cjs a partir de 1.12.357/463 (referência assinada): letra cerca de 35% maior só nas páginas do professor do PDF da avaliação (guia, roteiro e indicadores explicados); SHA-256 e47afd08b98dfecdf3d98619698804487504c8239301ef5f10cfaea570cf5fd7",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

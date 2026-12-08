@@ -1,0 +1,25 @@
+{
+ "versao": "1.12.358",
+ "sequencia": 464,
+ "titulo": "Avaliação: letra maior no guia do professor",
+ "base": {
+  "referencia": "pacote-1-12-357-avaliacao-guia-do-professor-no-pdf-e-fotos-mais-leves",
+  "impressao": "bba4a7536dcaa43ea26cb99f06acae945f1f11c78b86c814e96e97f29662e066"
+ },
+ "pedido": "Tiago (08/12/2026 08:05), depois de instalar o 1.12.357 e ver o PDF do professor: aumentar a letra das partes do professor para ele conseguir ler durante a conversa com o aluno, 'nem que aumente um pouco de página'.",
+ "aprovado_por": "Tiago: pedido explícito em 08/12/2026 08:05; o pacote em si ainda espera a aprovação dele para mesclar e assinar",
+ "gerador": "tools/gerar-358.cjs (troca só os estilos do guia no fim de pdf-page-layout-source por tools/relatorio-professor-358/guia-pdf.css)",
+ "alteracoes": [
+  {
+   "pagina": "avaliacoes.html",
+   "id": "pdf-page-layout-source",
+   "antes": "b32926e31ad7af2cc86e816699b945189defbc002b05c923bf3d7f4aa08d648e",
+   "depois": "9a5b8c4f07264bf457d5ccee83706e5e5f3f84b10fb0ac95a6c971ae3ca3a210",
+   "motivo": "Nos estilos do guia (classes apg-*), cada tamanho de letra passa a ser multiplicado por --apg-z, que vale 1,35 só nas páginas do professor (individual-guia, individual-roteiro, individual-explicados). A página do aluno (individual-aluno) e as demais regras não mudam. A paginação existente quebra as páginas que crescerem (no teste, PDF do professor de 10 para 12 páginas; o do aluno continua com 6)."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.357 volta a letra do guia do professor ao tamanho anterior; nada mais muda."
+ ]
+}
