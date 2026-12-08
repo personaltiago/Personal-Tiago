@@ -1,0 +1,46 @@
+{
+ "versao": "1.12.357",
+ "sequencia": 463,
+ "titulo": "Avaliação: guia do professor no PDF e fotos mais leves",
+ "base": {
+  "referencia": "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel",
+  "impressao": "95b3239030a235951f98fc92c0f28c336c394b7d5b569939a174e30f1221a622"
+ },
+ "pedido": "Tiago (07/12/2026 18:23 e 19:33; limites aprovados em 08/12/2026 06:32 e 06:47; integração aprovada às 06:49): o PDF da avaliação deve explicar os resultados, cruzar os indicadores e trazer em cada parte uma explicação para ele e uma fala pronta para o aluno; e o texto do método dizia 24,9 quando o cálculo usa 25,0. Em 08/12/2026 07:08: o PDF enviado ao aluno deve levar só as partes \"Para falar com o aluno\", sem o que é só do professor. Em 08/12/2026 07:31: juntar neste pacote, numerado 1.12.357, as fotos mais leves do 1.12.356 (PR #200, de outra sessão), para não haver dois pacotes em conflito. Motivo de juntar duas mudanças independentes: pedido do Tiago, e as duas partem da mesma referência e mexem em avaliacoes.html.",
+ "aprovado_por": "Tiago: guia aprovado em 08/12/2026 07:20 ('Pode top de Ms'); em 07:31 pediu para juntar as fotos leves (que ele já tinha aprovado na outra sessão em 07/12, 'Pode') neste pacote 1.12.357",
+ "gerador": "tools/gerar-357.cjs (avaliacoes.html: bloco novo ap-relatorio-professor, estilos no fim de pdf-page-layout-source, cinco trocas exatas fora dos blocos e as 17 fotos do bloco ap-fotos-medidas de tools/fotos-medidas-357/fotos.json)",
+ "alteracoes": [
+  {
+   "pagina": "avaliacoes.html",
+   "id": "ap-relatorio-professor",
+   "antes": null,
+   "depois": "22eadbd33c0524b67f7d9a60ce6eb4b78c1dd92231111341aacca5e84d4670a7",
+   "motivo": "Bloco novo: motor de regras (tools/relatorio-professor-350/relatorio-professor.js) e páginas do guia (guia-pdf.js). Versão do aluno (padrão): uma página \"Entendendo sua avaliação\" só com as falas para o aluno. Versão do professor: guia completo. Botões \"PDF: versão do aluno/professor\" e \"Copiar roteiro\". Sem rede; só guarda no aparelho a versão escolhida."
+  },
+  {
+   "pagina": "avaliacoes.html",
+   "id": "pdf-page-layout-source",
+   "antes": "72ec4d3862afac5255056c84329b31f284c42266de19ca75ccb934279fd9ecb6",
+   "depois": "b32926e31ad7af2cc86e816699b945189defbc002b05c923bf3d7f4aa08d648e",
+   "motivo": "Estilos das páginas do guia e da página do aluno (classes apg-* e individual-guia/roteiro/explicados/aluno) acrescentados no fim. Nenhuma regra existente muda."
+  },
+  {
+   "pagina": "avaliacoes.html",
+   "id": "#fora-dos-blocos",
+   "antes": "eea61afb86a827b071e0f59168ca092501d75aa3af9c8333f59a77b392a84d09",
+   "depois": "4cb416c57492a4c59124ac0ce9178586820275d00caf6f18104d135bf2c17511",
+   "motivo": "(1) apGuiaProfessorPaginas e window.apRefazerRelatorio antes de separateIndividualReportPages; (2) as páginas do guia entram depois da síntese (protegido por try/catch: se falhar, o PDF sai como antes); (3) método: 'peso correspondente a 24,9' passa a 'ao limite de 25,0' (o cálculo já usava 25,0); (4) rangeShort '18,5–24,9' passa a '18,5 a <25,0'; (5) o PDF da versão do professor termina em _PROFESSOR (a versão do aluno mantém o nome). Mais a posição do bloco novo antes de </body>."
+  },
+  {
+   "pagina": "avaliacoes.html",
+   "id": "ap-fotos-medidas",
+   "antes": "3a4502a7582e125c3acac16201eb70cc1610270338256c3fb22b4eca1c22863c",
+   "depois": "a104b792adf8d512ede66c416a9d803b8b905cea69c6dd47f6be3fd5bf31a127",
+   "motivo": "Só o conteúdo das 17 imagens do objeto assets (mesmos nomes, mesmas dimensões, agora data:image/webp, qualidade 78; PSNR acima de 40 dB contra as originais). Código, estilos e telas do bloco não mudam. Vem do 1.12.356 (PR #200, outra sessão)."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.349 tira o guia, volta o texto do método para 24,9 e devolve as fotos originais (mais pesadas)."
+ ]
+}

@@ -522,6 +522,14 @@
    "publicado": "sim: workflow Publicar site do aluno concluído com sucesso às 10:28 (07/12/2026), versão 1.12.349; confirmado pelo Tiago no site (13:38)",
    "instalado": "não",
    "validado": "parcial: o Tiago conferiu no site do aluno (PDF removido, Compartilhar visível no Resumo, cartão igual à referência); não testado em aparelho de aluno real"
+  },
+  "1.12.357": {
+   "proposto": "sim: PR #202 do Claude (08/12/2026), gerado por tools/gerar-357.cjs a partir de 1.12.349/455: PDF da avaliação em versão do aluno e versão do professor, texto do método com 25,0 e as 17 fotos de referência das medidas mais leves (vindas do 1.12.356, PR #200); SHA-256 791502a818334421e9f3a6adf8ebc7eac01e2a92787b207d269f4730fdd7ed79",
+   "aprovado": "sim: o Tiago aprovou o guia em 08/12/2026 07:20 ('Pode top de Ms') e às 07:31 pediu para juntar as fotos leves neste pacote 1.12.357",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

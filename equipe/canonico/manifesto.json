@@ -93,6 +93,7 @@
   "AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1201,6 +1202,23 @@
     "publicado": "sim: workflow Publicar site do aluno concluído com sucesso às 10:28 (07/12/2026), versão 1.12.349; confirmado pelo Tiago no site (13:38)",
     "instalado": "não",
     "validado": "parcial: o Tiago conferiu no site do aluno (PDF removido, Compartilhar visível no Resumo, cartão igual à referência); não testado em aparelho de aluno real"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.357",
+   "sequencia": 463,
+   "arquivo": "AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar.agenda.json",
+   "sha256": "791502a818334421e9f3a6adf8ebc7eac01e2a92787b207d269f4730fdd7ed79",
+   "origem": "main",
+   "titulo": "Avaliação: guia do professor no PDF e fotos mais leves",
+   "status": {
+    "proposto": "sim: PR #202 do Claude (08/12/2026), gerado por tools/gerar-357.cjs a partir de 1.12.349/455: PDF da avaliação em versão do aluno e versão do professor, texto do método com 25,0 e as 17 fotos de referência das medidas mais leves (vindas do 1.12.356, PR #200); SHA-256 791502a818334421e9f3a6adf8ebc7eac01e2a92787b207d269f4730fdd7ed79",
+    "aprovado": "sim: o Tiago aprovou o guia em 08/12/2026 07:20 ('Pode top de Ms') e às 07:31 pediu para juntar as fotos leves neste pacote 1.12.357",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -7705,6 +7723,48 @@
    "depende_de": [
     "pacote-1-12-343-resumo-da-evolucao-com-anel-e-frase-do-trofeu",
     "pacote-1-12-348-convite-para-escolher-o-pet"
+   ]
+  },
+  {
+   "id": "pacote-1-12-357-avaliacao-guia-do-professor-no-pdf-e-fotos-mais-leves",
+   "titulo": "Avaliação: guia do professor no PDF e fotos mais leves",
+   "tipo": "pacote-completo",
+   "versao": "1.12.357",
+   "sequencia": 463,
+   "arquivo": "AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "avaliacoes.html",
+     "id": "pdf-page-layout-source",
+     "area": "avaliacoes",
+     "antes": "72ec4d3862afac5255056c84329b31f284c42266de19ca75ccb934279fd9ecb6",
+     "depois": "b32926e31ad7af2cc86e816699b945189defbc002b05c923bf3d7f4aa08d648e"
+    },
+    {
+     "pagina": "avaliacoes.html",
+     "id": "ap-fotos-medidas",
+     "area": "geral",
+     "antes": "3a4502a7582e125c3acac16201eb70cc1610270338256c3fb22b4eca1c22863c",
+     "depois": "a104b792adf8d512ede66c416a9d803b8b905cea69c6dd47f6be3fd5bf31a127"
+    },
+    {
+     "pagina": "avaliacoes.html",
+     "id": "ap-relatorio-professor",
+     "area": "geral",
+     "antes": null,
+     "depois": "22eadbd33c0524b67f7d9a60ce6eb4b78c1dd92231111341aacca5e84d4670a7"
+    },
+    {
+     "pagina": "avaliacoes.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "eea61afb86a827b071e0f59168ca092501d75aa3af9c8333f59a77b392a84d09",
+     "depois": "4cb416c57492a4c59124ac0ce9178586820275d00caf6f18104d135bf2c17511"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-320-avaliacao-3-ou-7-dobras-arquivo-menor"
    ]
   }
  ],
