@@ -1214,7 +1214,7 @@
    "titulo": "Avaliação: guia do professor no PDF",
    "status": {
     "proposto": "sim: PR #202 do Claude (08/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (PDF da avaliação em versão do aluno e versão do professor, e texto do método com 25,0); SHA-256 23ef30769b9497e37a5d5869415f144c6127bc2f21e8a91d113d4a7d32802bcb",
-    "aprovado": "não",
+    "aprovado": "sim: o Tiago aprovou em 08/12/2026 07:20 ('Pode top de Ms'), depois de ver os PDFs de exemplo da versão do aluno e da versão do professor",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",

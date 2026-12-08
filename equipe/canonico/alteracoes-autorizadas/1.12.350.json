@@ -7,7 +7,7 @@
   "impressao": "95b3239030a235951f98fc92c0f28c336c394b7d5b569939a174e30f1221a622"
  },
  "pedido": "Tiago (07/12/2026 18:23 e 19:33; limites aprovados em 08/12/2026 06:32 e 06:47; integração aprovada às 06:49): o PDF da avaliação deve explicar os resultados, cruzar os indicadores e trazer em cada parte uma explicação para ele e uma fala pronta para o aluno; e o texto do método dizia 24,9 quando o cálculo usa 25,0. Em 08/12/2026 07:08: o PDF enviado ao aluno deve levar só as partes \"Para falar com o aluno\", sem o que é só do professor.",
- "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "aprovado_por": "Tiago, 08/12/2026 07:20 ('Pode top de Ms'), depois de ver os PDFs de exemplo das duas versões",
  "gerador": "tools/gerar-350.cjs (avaliacoes.html: bloco novo ap-relatorio-professor, estilos acrescentados no fim de pdf-page-layout-source e cinco trocas exatas fora dos blocos)",
  "alteracoes": [
   {
