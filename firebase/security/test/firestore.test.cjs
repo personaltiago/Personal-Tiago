@@ -109,7 +109,9 @@ test('teacher own document remains usable; deleting a linked profile needs the e
   // Desde 08/12/2026 apagar o cadastro exige o marcador exclusoes/{uid} e a trava no mesmo lote (ver exclusao-aluno.test.cjs).
   await assertFails(deleteDoc(doc(db,'usuarios','new-photo')));
   const g='3'.repeat(32),b=writeBatch(db);
-  b.set(doc(db,'exclusoes','new-photo'),{uid:'new-photo',professorId:TEACHER,studentId:'st-new-photo',etapa:'iniciada',iniciadaEm:serverTimestamp(),geracao:g});
+  b.set(doc(db,'exclusoes','new-photo'),{uid:'new-photo',professorId:TEACHER,studentId:'st-new-photo',etapa:'iniciada',iniciadaEm:serverTimestamp(),geracao:g,historicoIds:['st-new-photo']});
+  let n=0;await env.withSecurityRulesDisabled(async c=>{const s=await getDoc(doc(c.firestore(),'professor',TEACHER,'controle','exclusoes'));n=s.exists()?s.data().n:0;});
+  if(n)b.update(doc(db,'professor',TEACHER,'controle','exclusoes'),{n:n+1});else b.set(doc(db,'professor',TEACHER,'controle','exclusoes'),{n:1});
   b.update(doc(db,'usuarios','new-photo'),{excluindo:true,ativo:false,exclusaoGeracao:g});
   await assertSucceeds(b.commit());
   await assertSucceeds(deleteDoc(doc(db,'usuarios','new-photo')));

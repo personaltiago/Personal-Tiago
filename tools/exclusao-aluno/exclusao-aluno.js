@@ -119,7 +119,9 @@
   // Excluídos: {studentId, firebaseUid, running}. O id interno nunca volta; o login só fica bloqueado enquanto a
   // exclusão roda (depois, um cadastro novo aprovado pelo professor ganha outro id e entra normalmente).
   function addTombstone(list,t){const l=arr(list).filter(x=>x&&x.studentId!==t.studentId);l.push({studentId:t.studentId,firebaseUid:t.firebaseUid||'',deletedAt:t.deletedAt||'',running:t.running===true});return l;}
-  function tombstonesFromMarkers(markers){return arr(markers).filter(m=>m&&m.studentId).map(m=>({studentId:m.studentId,firebaseUid:m.uid||'',deletedAt:'',running:RUNNING.includes(m.etapa)}));}
+  // Um marcador guarda TODOS os ids da agenda já excluídos desse login (historicoIds), também entre gerações.
+  const markerIds=m=>{const ids=arr(m&&m.historicoIds).filter(x=>typeof x==='string'&&x);if(m&&typeof m.studentId==='string'&&m.studentId&&!ids.includes(m.studentId))ids.push(m.studentId);return ids;};
+  function tombstonesFromMarkers(markers){const out=[];for(const m of arr(markers)){if(!m)continue;for(const id of markerIds(m))out.push({studentId:id,firebaseUid:m.uid||'',deletedAt:'',running:RUNNING.includes(m.etapa)&&id===m.studentId});}return out;}
   function mergeTombstones(...lists){let out=[];for(const l of lists)for(const t of arr(l))out=addTombstone(out,{...t,running:t.running||out.some(x=>x.studentId===t.studentId&&x.running)});return out;}
   function isBlocked(list,student){
     if(!student)return false;const uid=student.firebaseUid||student.studentUid||'';
@@ -154,13 +156,22 @@
     if(!m||m.geracao!==job.geracao)throw new Obsolete(m&&m.etapa==='concluida'?'Esta exclusão já foi concluída antes (ou o aluno se cadastrou de novo). Nada foi apagado agora.':'Outra exclusão deste aluno está em andamento.');
     return m;
   }
-  async function deleteChildren(db,uid){
-    let n=0;
-    for(const c of LIST_CHILDREN)for(let round=0;round<20;round++){
-      const ids=await db.list(P.sub(uid,c));if(!ids.length)break;
-      for(const id of ids){await db.delete(P.sub(uid,c)+'/'+id);n++;}
+  // Toda exclusão vai numa transação que lê o marcador: se a geração ou a etapa mudarem entre a leitura e a gravação,
+  // o servidor recusa o lote inteiro (nada é apagado por uma operação que não é mais a vigente).
+  const mine=job=>m=>!!m&&m.geracao===job.geracao&&m.etapa==='iniciada';
+  async function guarded(db,job,paths){
+    for(let i=0;i<paths.length;i+=400){
+      const ok=await db.guardedDelete(paths.slice(i,i+400),P.marker(job.uid),mine(job));
+      if(!ok)throw new Obsolete('A exclusão mudou no servidor (outra geração ou já concluída). Nada mais foi apagado por esta operação.');
     }
-    for(const f of FIXED_CHILDREN){await db.delete(P.sub(uid,f));n++;}
+  }
+  async function deleteChildren(db,job){
+    const uid=job.uid;let n=0;
+    for(let round=0;round<20;round++){
+      const paths=[];for(const c of LIST_CHILDREN)for(const id of await db.list(P.sub(uid,c)))paths.push(P.sub(uid,c)+'/'+id);
+      if(round===0)for(const f of FIXED_CHILDREN)paths.push(P.sub(uid,f));
+      if(!paths.length)break;await guarded(db,job,paths);n+=paths.length;
+    }
     return n;
   }
   async function remoteLeftovers(db,uid){
@@ -211,24 +222,29 @@
     try{
       if(job.step==='inicio'){
         const m=await db.get(P.marker(job.uid));const u=await db.get(P.user(job.uid));
-        if(m&&m.geracao===job.geracao){/* lote já gravado antes de o app fechar */}
-        else if(m&&RUNNING.includes(m.etapa))throw new Obsolete('Outra exclusão deste aluno está em andamento.');
+        if(m&&m.geracao===job.geracao){/* lote já gravado antes de o app fechar (ou a resposta se perdeu) */}
+        // Exclusão já iniciada (este aparelho perdeu o registro, ou outro aparelho começou): continua a MESMA, com a
+        // geração do servidor. Enquanto ela roda, nenhum cadastro novo existe com esse login (as regras impedem).
+        else if(m&&m.etapa==='iniciada'){job.geracao=m.geracao;job.studentId=m.studentId;job.adopted=true;}
+        else if(m&&RUNNING.includes(m.etapa))throw new Obsolete('A conta de login deste aluno está sendo apagada pelo administrador.');
         else if(m&&!job.fresh)throw new Obsolete('Esta exclusão já foi concluída antes (ou o aluno se cadastrou de novo). Nada foi apagado agora.');
         else if(m&&!u){job.geracao=m.geracao;/* já concluída e sem cadastro novo: só confere */}
         else{
           // Marcador e trava no MESMO lote: não existe instante com marcador sem trava (nem o contrário).
-          const ops=[];
-          const markerData={uid:job.uid,professorId:teacherUid,studentId:job.studentId,etapa:'iniciada',iniciadaEm:db.now(),geracao:job.geracao};
-          if(m)ops.push({op:'update',path:P.marker(job.uid),data:{etapa:'iniciada',iniciadaEm:db.now(),studentId:job.studentId,geracao:job.geracao}});
+          const ops=[];const ctrlPath='professor/'+teacherUid+'/controle/exclusoes';const ctrl=await db.get(ctrlPath);
+          const markerData={uid:job.uid,professorId:teacherUid,studentId:job.studentId,etapa:'iniciada',iniciadaEm:db.now(),geracao:job.geracao,historicoIds:[job.studentId]};
+          if(m)ops.push({op:'update',path:P.marker(job.uid),data:{etapa:'iniciada',iniciadaEm:db.now(),studentId:job.studentId,geracao:job.geracao,historicoIds:[...markerIds(m),job.studentId]}});
           else ops.push({op:'set',path:P.marker(job.uid),data:markerData});
+          // Contador das exclusões: sobe no mesmo lote. A cópia da conta só é aceita com o contador vigente.
+          ops.push(ctrl?{op:'update',path:ctrlPath,data:{n:(Number(ctrl.n)||0)+1}}:{op:'set',path:ctrlPath,data:{n:1}});
           if(u)ops.push({op:'update',path:P.user(job.uid),data:{excluindo:true,ativo:false,exclusaoGeracao:job.geracao}});
           await db.batch(ops);
         }
         job.fresh=false;await save('filhos');log('inicio');
         if(stopAfterStart)return job;
       }
-      if(job.step==='filhos'){const m=await ownMarker(db,job);if(m.etapa==='iniciada'){const n=await deleteChildren(db,job.uid);log('filhos',n);}await save('principal');}
-      if(job.step==='principal'){const m=await ownMarker(db,job);if(m.etapa==='iniciada'&&await db.get(P.user(job.uid)))await db.delete(P.user(job.uid));await save('verificar');log('principal');}
+      if(job.step==='filhos'){const m=await ownMarker(db,job);if(m.etapa==='iniciada'){const n=await deleteChildren(db,job);log('filhos',n);}await save('principal');}
+      if(job.step==='principal'){const m=await ownMarker(db,job);if(m.etapa==='iniciada'&&await db.get(P.user(job.uid)))await guarded(db,job,[P.user(job.uid)]);await save('verificar');log('principal');}
       if(job.step==='verificar'){
         const m=await ownMarker(db,job);
         // Com o marcador "iniciada" as regras ainda deixam o professor listar os filhos: a conferência vem ANTES de concluir.
@@ -318,7 +334,19 @@
         });
         await call(base.replace(/\/documents$/,'/documents:commit'),{method:'POST',body:JSON.stringify({writes})});
       }
+    // Exclusões numa transação que lê o documento-guarda: se ele mudar até o commit, o servidor recusa tudo.
+    async function guardedDelete(paths,guardPath,check){
+      const root=base.replace(/\/documents$/,'/documents');
+      const t=await call(root+':beginTransaction',{method:'POST',body:JSON.stringify({options:{readWrite:{}}})});
+      const tx=t.body&&t.body.transaction;if(!tx)throw Error('O servidor não abriu a transação.');
+      const g=await call(base+'/'+enc(guardPath)+'?transaction='+encodeURIComponent(tx));
+      const guard=g.status===404?null:decodeFields(g.body&&g.body.fields);
+      if(!check(guard)){try{await call(root+':rollback',{method:'POST',body:JSON.stringify({transaction:tx})});}catch(_){}return false;}
+      await call(root+':commit',{method:'POST',body:JSON.stringify({writes:paths.map(p=>({delete:name(p)})),transaction:tx})});
+      return true;
+    }
     return {
+      guardedDelete,
       async get(p){const r=await call(base+'/'+enc(p));return r.status===404?null:decodeFields(r.body&&r.body.fields);},
       async list(p){const ids=[];let token2='';for(let n=0;n<100;n++){const r=await call(base+'/'+enc(p)+'?pageSize=300&mask.fieldPaths=uid'+(token2?'&pageToken='+encodeURIComponent(token2):''));if(r.status===404)break;
         for(const d of arr(r.body&&r.body.documents))ids.push(d.name.split('/').pop());token2=r.body&&r.body.nextPageToken||'';if(!token2)break;}return ids;},
@@ -330,6 +358,6 @@
     };
   }
 
-  return Object.freeze({CONFIRM_WORD,STEPS,LIST_CHILDREN,FIXED_CHILDREN,RUNNING,confirmationOk,financialRecord,blockers,planLocal,residue,
+  return Object.freeze({CONFIRM_WORD,STEPS,LIST_CHILDREN,FIXED_CHILDREN,RUNNING,markerIds,confirmationOk,financialRecord,blockers,planLocal,residue,
     addTombstone,tombstonesFromMarkers,mergeTombstones,isBlocked,filterIncoming,newJob,runRemote,remoteLeftovers,purgeRevisions,studentCheck,restAdapter,encodeFields,decodeFields});
 });

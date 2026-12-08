@@ -16,7 +16,10 @@ const sessao=uid=>({uid,professorId:TEACHER,recordKey:'k',receivedAt:'2026-12-08
 const feedback=uid=>({uid,professorId:TEACHER,sessao:'{}',criadoEm:'2026-12-08T10:00:00Z',respondido:false,resposta:''});
 const foto=uid=>({uid,professorId:TEACHER,photo:'',revision:'r'.repeat(16),updatedAt:'2026-12-08T10:00:00Z'});
 const evolucao=(sid='st')=>({revision:'r1',updatedAt:'2026-12-08T10:00:00Z',studentId:sid,bloqueio:'',json:'{}'});
-const marker=(uid,g=G1,sid='st-'+uid)=>({uid,professorId:TEACHER,studentId:sid,etapa:'iniciada',iniciadaEm:serverTimestamp(),geracao:g});
+const marker=(uid,g=G1,sid='st-'+uid)=>({uid,professorId:TEACHER,studentId:sid,etapa:'iniciada',iniciadaEm:serverTimestamp(),geracao:g,historicoIds:[sid]});
+// Contador das exclusões: lido sem regras e incluído no lote (as regras exigem que suba 1 junto com o marcador).
+async function ctrlN(){let n=0;await env.withSecurityRulesDisabled(async c=>{const s=await getDoc(doc(c.firestore(),'professor',TEACHER,'controle','exclusoes'));n=s.exists()?s.data().n:0;});return n;}
+async function bump(b,db,by=1){const n=await ctrlN();const r=doc(db,'professor',TEACHER,'controle','exclusoes');if(n===0)b.set(r,{n:by});else b.update(r,{n:n+by});}
 const lock=g=>({excluindo:true,ativo:false,exclusaoGeracao:g});
 const CHILD=[['treinos','atual'],['sessoes',H],['sessoes',H2],['feedback','f1'],['foto','atual'],['evolucao','atual']];
 
@@ -33,12 +36,14 @@ async function seed(uid,{parent=true,active=true,professorId=TEACHER}={}){
   });
 }
 async function raw(...p){let r;await env.withSecurityRulesDisabled(async c=>{const s=await getDoc(doc(c.firestore(),...p));r=s.exists()?s.data():null;});return r;}
-function startBatch(db,uid,g=G1,{withLock=true,withMarker=true,update=false}={}){
+async function startBatch(db,uid,g=G1,{withLock=true,withMarker=true,update=false,withCtrl=true,hist=null}={}){
   const b=writeBatch(db);
-  if(withMarker){if(update)b.update(doc(db,'exclusoes',uid),{etapa:'iniciada',iniciadaEm:serverTimestamp(),studentId:'st-novo-'+uid,geracao:g});else b.set(doc(db,'exclusoes',uid),marker(uid,g));}
+  if(withMarker){if(update)b.update(doc(db,'exclusoes',uid),{etapa:'iniciada',iniciadaEm:serverTimestamp(),studentId:'st-novo-'+uid,geracao:g,historicoIds:hist||['st-'+uid,'st-novo-'+uid]});else b.set(doc(db,'exclusoes',uid),marker(uid,g));}
   if(withLock)b.update(doc(db,'usuarios',uid),lock(g));
+  if(withCtrl)await bump(b,db);
   return b.commit();
 }
+async function orphanMarker(db,uid){const b=writeBatch(db);b.set(doc(db,'exclusoes',uid),marker(uid));await bump(b,db);return b.commit();}
 
 before(async()=>{
   assert.equal(process.env.GCLOUD_PROJECT||PROJECT,PROJECT);
@@ -60,10 +65,15 @@ test('início atômico: marcador sem trava, ou trava sem marcador, é recusado; 
   await assertFails(startBatch(p,'ex-b',G1,{withLock:false}));
   await assertFails(startBatch(p,'ex-b',G1,{withMarker:false}));
   await assertFails(setDoc(doc(ctx('ex-b'),'exclusoes','ex-b'),marker('ex-b')));
-  const b=writeBatch(p);b.set(doc(p,'exclusoes','ex-b'),marker('ex-b',G1));b.update(doc(p,'usuarios','ex-b'),lock(G2));
+  const b=writeBatch(p);b.set(doc(p,'exclusoes','ex-b'),marker('ex-b',G1));b.update(doc(p,'usuarios','ex-b'),lock(G2));await bump(b,p);
   await assertFails(b.commit());// gerações diferentes
-  const c=writeBatch(p);c.set(doc(p,'exclusoes','ex-b'),{...marker('ex-b'),nome:'x'});c.update(doc(p,'usuarios','ex-b'),lock(G1));
+  const c=writeBatch(p);c.set(doc(p,'exclusoes','ex-b'),{...marker('ex-b'),nome:'x'});c.update(doc(p,'usuarios','ex-b'),lock(G1));await bump(c,p);
   await assertFails(c.commit());// campo a mais
+  const h=writeBatch(p);h.set(doc(p,'exclusoes','ex-b'),{...marker('ex-b'),historicoIds:['outro']});h.update(doc(p,'usuarios','ex-b'),lock(G1));await bump(h,p);
+  await assertFails(h.commit());// histórico que não começa pelo próprio id
+  await assertFails(startBatch(p,'ex-b',G1,{withCtrl:false}));// sem subir o contador
+  const k=writeBatch(p);k.set(doc(p,'exclusoes','ex-b'),marker('ex-b'));k.update(doc(p,'usuarios','ex-b'),lock(G1));await bump(k,p,2);
+  await assertFails(k.commit());// contador pulando 2
   await assertFails(startBatch(p,'ex-alheio'));
   await assertSucceeds(startBatch(p,'ex-b'));
   await assertFails(deleteDoc(doc(p,'exclusoes','ex-b')));
@@ -107,7 +117,7 @@ test('cascata: filhos primeiro, principal por último, conclusão só sem o prin
 test('retomada: filhos que ficaram sem o principal ainda são listados e apagados',async()=>{
   await seed('ex-orfao',{parent:false});const p=prof();
   await assertFails(deleteDoc(doc(p,'usuarios','ex-orfao','sessoes',H)));
-  await assertSucceeds(setDoc(doc(p,'exclusoes','ex-orfao'),marker('ex-orfao')));
+  await assertSucceeds(orphanMarker(p,'ex-orfao'));
   assert.equal((await assertSucceeds(getDocs(collection(p,'usuarios','ex-orfao','sessoes')))).size,2);
   for(const c of CHILD)await assertSucceeds(deleteDoc(doc(p,'usuarios','ex-orfao',...c)));
   await assertSucceeds(updateDoc(doc(p,'exclusoes','ex-orfao'),{etapa:'concluida',concluidaEm:serverTimestamp()}));
@@ -138,11 +148,18 @@ test('ninguém recria no meio; depois só o aluno, como pendente; professor nunc
   await assertFails(setDoc(doc(p,'usuarios','ex-h','evolucao','atual'),evolucao('st-ex-h')));
   await assertSucceeds(setDoc(doc(p,'usuarios','ex-h','treinos','atual'),area('ex-h','st-novo')));
   await assertSucceeds(setDoc(doc(p,'usuarios','ex-h','evolucao','atual'),evolucao('st-novo')));
-  // Nova exclusão: nova geração, no mesmo lote da trava; a geração antiga não serve.
+  // Nova exclusão: nova geração, no mesmo lote da trava; a geração antiga não serve; o histórico só cresce.
   await assertFails(startBatch(p,'ex-h',G1,{update:true}));
+  await assertFails(startBatch(p,'ex-h',G2,{update:true,hist:['st-novo-ex-h']}));// apagaria o id antigo do histórico
   await assertSucceeds(startBatch(p,'ex-h',G2,{update:true}));
   for(const c of [['treinos','atual'],['evolucao','atual']])await assertSucceeds(deleteDoc(doc(p,'usuarios','ex-h',...c)));
   await assertSucceeds(deleteDoc(doc(p,'usuarios','ex-h')));
+  await assertSucceeds(updateDoc(doc(p,'exclusoes','ex-h'),{etapa:'concluida',concluidaEm:serverTimestamp()}));
+  // Voltou pela terceira vez e foi aprovado: os DOIS ids antigos continuam recusados.
+  await assertSucceeds(setDoc(doc(ctx('ex-h'),'usuarios','ex-h'),profile('ex-h',false)));
+  await assertSucceeds(updateDoc(doc(p,'usuarios','ex-h'),{ativo:true}));
+  for(const sid of ['st-ex-h','st-novo-ex-h'])await assertFails(setDoc(doc(p,'usuarios','ex-h','treinos','atual'),area('ex-h',sid)));
+  await assertSucceeds(setDoc(doc(p,'usuarios','ex-h','treinos','atual'),area('ex-h','st-terceiro')));
 });
 
 test('principal travado por outra geração não é apagado',async()=>{
@@ -156,13 +173,16 @@ test('conta sendo apagada pelo procedimento administrativo: ninguém se cadastra
   await assertFails(setDoc(doc(ctx('ex-j'),'usuarios','ex-j'),profile('ex-j',false)));
 });
 
-test('cópia da conta: só aparelho com o código da exclusão troca o ponteiro',async()=>{
-  const p=prof();const ptr={revision:'r1',updatedAt:'x',mutationId:'m',digest:'d',partes:1,anterior:'',partesAnterior:0};
-  await assertFails(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),ptr));
-  await assertSucceeds(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesV:1}));
+test('cópia da conta: só aceita o contador de exclusões vigente; contador só sobe de 1 em 1',async()=>{
+  const p=prof();const ptr={revision:'r1',updatedAt:'x',mutationId:'m',digest:'d',partes:1,anterior:'',partesAnterior:0};const n=await ctrlN();
+  await assertFails(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),ptr));// app antigo
+  await assertFails(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesN:n-1}));// montada antes da última exclusão
+  await assertSucceeds(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesN:n}));
+  const c=doc(p,'professor',TEACHER,'controle','exclusoes');
+  await assertFails(updateDoc(c,{n:n-1}));await assertFails(updateDoc(c,{n:n+2}));await assertFails(deleteDoc(c));
   await assertSucceeds(getDoc(doc(p,'professor',TEACHER,'agenda','atual')));
   await assertSucceeds(setDoc(doc(p,'professor',TEACHER,'revisoes','r1'),{partes:1}));
-  await assertFails(setDoc(doc(ctx('ex-g'),'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesV:1}));
+  await assertFails(setDoc(doc(ctx('ex-g'),'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesN:n}));
 });
 
 test('professor confere que um cadastro não existe, mas não lê o de outro professor nem de outro aluno',async()=>{

@@ -22,10 +22,17 @@ service cloud.firestore {
     function exclusionRunning(uid) { return markerStage(uid) in ['iniciada', 'apagando-conta']; }
     function teacherDeleting(uid) { return teacher() && markerStage(uid) == 'iniciada'; }
     function notDeleting(data) { return data.get('excluindo', false) != true; }
+    // Todos os ids da agenda já excluídos deste login (também de exclusões anteriores do mesmo login).
+    function markerIdList(m) { return m.get('historicoIds', [m.get('studentId', '')]); }
     // Id da agenda de um aluno já excluído: aparelho desatualizado não regrava treino nem evolução com ele.
     function excludedStudentId(uid, studentId) {
-      return exists(markerPath(uid)) && get(markerPath(uid)).data.get('studentId', '') == studentId;
+      return exists(markerPath(uid)) && studentId in markerIdList(get(markerPath(uid)).data);
     }
+    // Contador das exclusões do professor: sobe 1 no mesmo lote que inicia cada exclusão. A cópia da conta só é aceita
+    // com o contador vigente, então uma sincronização montada antes de uma exclusão é recusada e refeita.
+    function ctrlPath() { return /databases/$(database)/documents/professor/$(request.auth.uid)/controle/exclusoes; }
+    function ctrlN() { return exists(ctrlPath()) ? get(ctrlPath()).data.get('n', 0) : 0; }
+    function ctrlBumped() { return existsAfter(ctrlPath()) && getAfter(ctrlPath()).data.get('n', 0) == ctrlN() + 1; }
     function validPhoto(value) {
       return value is string && value.size() <= 120000
         && (value == '' || value.matches('^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]*={0,2}$'));
@@ -200,8 +207,9 @@ service cloud.firestore {
       allow get: if teacher() || (signedIn() && request.auth.uid == uid);
       allow list: if teacher();
       allow create: if teacher() && uid != request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'professorId', 'studentId', 'etapa', 'iniciadaEm', 'geracao'])
-        && request.resource.data.keys().hasAll(['uid', 'professorId', 'studentId', 'etapa', 'iniciadaEm', 'geracao'])
+        && request.resource.data.keys().hasOnly(['uid', 'professorId', 'studentId', 'etapa', 'iniciadaEm', 'geracao', 'historicoIds'])
+        && request.resource.data.keys().hasAll(['uid', 'professorId', 'studentId', 'etapa', 'iniciadaEm', 'geracao', 'historicoIds'])
+        && request.resource.data.historicoIds == [request.resource.data.studentId] && ctrlBumped()
         && request.resource.data.uid == uid && request.resource.data.professorId == request.auth.uid
         && validStudentId() && validGeneration()
         && request.resource.data.etapa == 'iniciada' && request.resource.data.iniciadaEm == request.time
@@ -215,7 +223,9 @@ service cloud.firestore {
             && !exists(userPath(uid)))
           // Aluno que se cadastrou de novo, foi aprovado e vai ser excluído outra vez (nova geração, no mesmo lote da trava).
           || (resource.data.etapa == 'concluida' && request.resource.data.etapa == 'iniciada'
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['etapa', 'iniciadaEm', 'studentId', 'geracao'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['etapa', 'iniciadaEm', 'studentId', 'geracao', 'historicoIds'])
+            && request.resource.data.historicoIds == markerIdList(resource.data).concat([request.resource.data.studentId])
+            && request.resource.data.historicoIds.size() <= 50 && ctrlBumped()
             && request.resource.data.iniciadaEm == request.time && validStudentId() && validGeneration()
             && request.resource.data.geracao != resource.data.get('geracao', '')
             && exists(userPath(uid)) && relatedStudent(get(userPath(uid)).data) && lockedAfter()));
@@ -226,13 +236,23 @@ service cloud.firestore {
     match /professor/{teacherUid}/{document=**} {
       allow read: if teacher() && request.auth.uid == teacherUid;
       allow write: if teacher() && request.auth.uid == teacherUid
-        && request.path != /databases/$(database)/documents/professor/$(teacherUid)/agenda/atual;
+        && request.path != /databases/$(database)/documents/professor/$(teacherUid)/agenda/atual
+        && request.path != /databases/$(database)/documents/professor/$(teacherUid)/controle/exclusoes;
     }
-    // A cópia da conta só aceita versões do app que filtram alunos excluídos (Tiago, 08/12/2026): um aparelho
-    // desatualizado não consegue devolver à conta um aluno já excluído.
+    // O contador só sobe de 1 em 1 (nunca volta, nunca é apagado).
+    match /professor/{teacherUid}/controle/exclusoes {
+      allow create: if teacher() && request.auth.uid == teacherUid
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if teacher() && request.auth.uid == teacherUid
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.get('n', 0) + 1;
+      allow delete: if false;
+    }
+    // A cópia da conta só aceita versões do app que filtram alunos excluídos (Tiago, 08/12/2026) E que filtraram com a
+    // lista vigente (exclusoesN = contador atual): aparelho desatualizado ou sincronização montada antes de uma exclusão
+    // não devolvem à conta um aluno já excluído.
     match /professor/{teacherUid}/agenda/atual {
       allow create, update: if teacher() && request.auth.uid == teacherUid
-        && request.resource.data.get('exclusoesV', 0) == 1;
+        && request.resource.data.get('exclusoesN', -1) == ctrlN();
       allow delete: if teacher() && request.auth.uid == teacherUid;
     }
     // Sons do treino do professor (etapa 3, Tiago 02/12/2026): alunos aprovados desse professor só LEEM os sons

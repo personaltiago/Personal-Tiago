@@ -237,7 +237,7 @@ test('AP-003: a ponte recusa no servidor o que o app deveria ter barrado (testes
 });
 
 // Exclusão definitiva (08/12/2026): a cópia da conta não recebe nem devolve aluno excluído. Dados FICTÍCIOS.
-test('exclusão: aparelho desatualizado envia aluno excluído; a ponte filtra e marca o ponteiro',async()=>{
+test('exclusão: aparelho desatualizado envia aluno excluído; a ponte filtra e grava o contador vigente no ponteiro',async()=>{
  const sv=v=>({stringValue:v});
  banco.set('exclusoes/uid-exc',{fields:{uid:sv('uid-exc'),studentId:sv('st-exc'),etapa:sv('concluida')},updateTime:'t0'});
  const ptr=banco.get('professor/'+TEACHER+'/agenda/atual');const base=ptr?.fields?.revision?.stringValue||null;
@@ -246,7 +246,7 @@ test('exclusão: aparelho desatualizado envia aluno excluído; a ponte filtra e 
   payments:[{id:'pg',studentId:'st-exc',paidAt:'2026-11-01',amount:100},{id:'ab',studentId:'st-exc',amount:100}]};
  const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:base,mutationId:'mutacao-exclusao-0001',snapshot:{agenda,assessments:{clients:[{id:'c',agendaStudentId:'st-exc'}]}}});
  assert.equal(r.status,201);
- const novo=banco.get('professor/'+TEACHER+'/agenda/atual').fields;assert.equal(novo.exclusoesV.integerValue,'1');
+ const novo=banco.get('professor/'+TEACHER+'/agenda/atual').fields;assert.equal(novo.exclusoesN.integerValue,'0','sem contador ainda: 0');
  const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');
  assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-ok']);
  assert.deepEqual(g.body.snapshot.agenda.lessons.map(l=>l.id),['lb']);
@@ -264,4 +264,14 @@ test('exclusão: revisão antiga que ainda tem o aluno é filtrada ao ser lida',
  banco.set('professor/'+TEACHER+'/agenda/atual',{fields:{revision:sv('velha'),partes:iv(1),mutationId:sv('x'),digest:sv('x')},updateTime:'t9'});
  const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');
  assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-ok']);
+});
+
+test('exclusão: o contador vigente vai no ponteiro; histórico de ids do marcador também filtra',async()=>{
+ const sv=v=>({stringValue:v}),iv=v=>({integerValue:String(v)});
+ banco.set('professor/'+TEACHER+'/controle/exclusoes',{fields:{n:iv(7)},updateTime:'t0'});
+ banco.set('exclusoes/uid-hist',{fields:{uid:sv('uid-hist'),studentId:sv('st-novo'),etapa:sv('concluida'),historicoIds:{arrayValue:{values:[sv('st-velho'),sv('st-novo')]}}},updateTime:'t0'});
+ banco.delete('professor/'+TEACHER+'/agenda/atual');// começa do zero (o teste anterior deixou uma revisão de formato antigo)
+ const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:null,mutationId:'mutacao-exclusao-0002',snapshot:{agenda:{students:[{id:'st-velho',firebaseUid:'uid-hist'},{id:'st-ok'}]},assessments:{clients:[]}}});
+ assert.equal(r.status,201);assert.equal(banco.get('professor/'+TEACHER+'/agenda/atual').fields.exclusoesN.integerValue,'7');
+ const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-ok']);
 });
