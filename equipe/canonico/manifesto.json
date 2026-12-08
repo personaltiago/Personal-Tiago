@@ -96,6 +96,7 @@
   "AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1252,6 +1253,23 @@
     "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-359.cjs a partir de 1.12.358/464 (referência assinada): o som personalizado do fim do descanso é decodificado quando o descanso começa, e não na hora de tocar (componente ap-workout-audio, as duas cópias); SHA-256 a23bdaf56208f201aadd544f47d24f845c1dab1f671d5e12fb2abb2ea4b86823",
     "aprovado": "sim: o Tiago autorizou a mudança às 09:01 ('Pode') e aprovou mesclar e assinar às 09:14 ('Ok pode mesclar me manda o arquivo')",
     "assinado": "sim: PR #205 mesclado (08/12/2026, aprovado pelo Tiago às 09:14); o fluxo Assinar atualizações (execução 48068842429) terminou com sucesso e criou o pré-lançamento conteudo-48068842429-1 (AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar-Assinado.agenda.json, 21565471 bytes, SHA-256 d28f65f13f30a8303ea962595e669a1875f38f8d6cdddd0fd3dfabf7d2e7ddb4)",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.360",
+   "sequencia": 466,
+   "arquivo": "AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json",
+   "sha256": "3acf15f9844f5776ad04f49e017e68153f80c719b42d5a61bd0b67ab17515a93",
+   "origem": "main",
+   "titulo": "Alunos: exclusão definitiva",
+   "status": {
+    "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 3acf15f9844f5776ad04f49e017e68153f80c719b42d5a61bd0b67ab17515a93",
+    "aprovado": "não",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -7894,6 +7912,77 @@
    ],
    "depende_de": [
     "base-1.12.273"
+   ]
+  },
+  {
+   "id": "pacote-1-12-360-alunos-exclusao-definitiva",
+   "titulo": "Alunos: exclusão definitiva",
+   "tipo": "pacote-completo",
+   "versao": "1.12.360",
+   "sequencia": 466,
+   "arquivo": "AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-exclusao-aluno",
+     "area": "geral",
+     "antes": null,
+     "depois": "93d72172fddb20790c8842f28215bba9052e7547fa328cd4f986003d39bbcedc"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+     "depois": "52dc286c20d5b69b5f1aac6cc073926787c84b00ed208a99c2e85fed7a2bfe91"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-exclusao-aluno-aluno",
+     "area": "geral",
+     "antes": null,
+     "depois": "07277b2a64a3d2c0c21dac45130b8db3c289522e7bd0fc0e7815e26bb06187e6"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "928908ee6fcd16ea65dfaaba4b97e816d6f49c368cebc05aac5654cdf1779250",
+     "depois": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-exclusao-aluno",
+     "area": "geral",
+     "antes": null,
+     "depois": "93d72172fddb20790c8842f28215bba9052e7547fa328cd4f986003d39bbcedc"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
+     "depois": "52dc286c20d5b69b5f1aac6cc073926787c84b00ed208a99c2e85fed7a2bfe91"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-exclusao-aluno-ui",
+     "area": "geral",
+     "antes": null,
+     "depois": "6f6928f944d7be215ceec613a1dfba95d880d44fa839d2de786e9cedaa36f58f"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "d508c338efcbe14fb2581cece171c5f206fda105a56339001c87d6f6dfcbf670",
+     "depois": "a927949b08520e17fd9bf77bef3a826734bb167f1e4be86dc44b95547344be5e"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-344-aviso-quando-a-evolucao-de-um-aluno-nao-chega-e-correcoes-de-velocidade",
+    "pacote-1-12-346-pesquisas-mais-leves",
+    "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel"
    ]
   }
  ],

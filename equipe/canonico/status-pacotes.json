@@ -546,6 +546,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.360": {
+   "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 3acf15f9844f5776ad04f49e017e68153f80c719b42d5a61bd0b67ab17515a93",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

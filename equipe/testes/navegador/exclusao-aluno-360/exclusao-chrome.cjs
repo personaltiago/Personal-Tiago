@@ -1,0 +1,240 @@
+'use strict';
+// Teste no Chrome do 1.12.360 (exclusão definitiva do aluno), com o 1.12.359 como comparação. Páginas REAIS do pacote,
+// servidor local, dados FICTÍCIOS. O Firestore é um falso em memória atrás da API REST (o app usa REST), com as mesmas
+// travas das regras: marcador + trava no mesmo lote, filhos só com exclusão iniciada, cadastro por último com a mesma
+// geração, conclusão só sem o cadastro. As regras reais são testadas no emulador (firebase/security/test).
+// Uso: node equipe/testes/navegador/exclusao-aluno-360/exclusao-chrome.cjs [pacote-360] [pasta-das-capturas]
+const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/pwc/node_modules/playwright-core');
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
+const RAIZ = path.resolve(__dirname, '../../../..');
+const E = require(path.join(RAIZ, 'tools/exclusao-aluno/exclusao-aluno.js'));
+const P359 = path.join(RAIZ, 'AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar.agenda.json');
+const P360 = path.resolve(process.argv[2] || path.join(RAIZ, 'AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json'));
+const SHOTS = process.argv[3] || '/tmp/t360';
+const T = 'R2EmnDVcvMWt7TjPxOP6DjW1VOn1', DOCS = '/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
+let ok = 0, falhas = 0;
+const conferir = (nome, cond, detalhe = '') => { if (cond) ok++; else falhas++; console.log((cond ? 'OK   ' : 'FALHA') + ' ' + nome + (detalhe ? ' — ' + detalhe : '')); };
+
+// ---------------- Firestore falso (REST) com as travas das regras
+const banco = new Map(); let negarCommit = false, cairNa = 0, pedidos = 0;
+const etapa = uid => (banco.get('exclusoes/' + uid) || {}).etapa || '';
+function aplicar(writes) {
+  const prox = new Map(banco);
+  for (const w of writes) {
+    if (w.delete) { prox.delete(w.delete.split('/documents/')[1]); continue; }
+    const p = w.update.name.split('/documents/')[1], dados = E.decodeFields(w.update.fields);
+    for (const t of w.updateTransforms || []) dados[t.fieldPath] = new Date().toISOString();
+    if (w.currentDocument?.exists && !prox.has(p)) throw 404;
+    prox.set(p, w.updateMask ? {...prox.get(p), ...dados} : dados);
+  }
+  for (const w of writes.filter(x => x.update)) {
+    const p = w.update.name.split('/documents/')[1], [col, uid] = p.split('/'), d = prox.get(p);
+    if (col === 'exclusoes' && d.etapa === 'iniciada' && prox.has('usuarios/' + uid)) { const u = prox.get('usuarios/' + uid); if (u.excluindo !== true || u.exclusaoGeracao !== d.geracao) throw 403; }
+    if (col === 'usuarios' && p.split('/').length === 2 && 'excluindo' in E.decodeFields(w.update.fields)) { const m = prox.get('exclusoes/' + uid); if (!m || m.etapa !== 'iniciada' || m.geracao !== d.exclusaoGeracao) throw 403; }
+    if (col === 'exclusoes' && d.etapa === 'concluida' && prox.has('usuarios/' + uid)) throw 403;
+  }
+  for (const [k, v] of prox) banco.set(k, v); for (const k of [...banco.keys()]) if (!prox.has(k)) banco.delete(k);
+}
+async function firestore(route) {
+  const req = route.request(), url = new URL(req.url()), metodo = req.method();
+  pedidos++; if (cairNa && pedidos === cairNa) return route.abort('internetdisconnected');
+  const resp = (status, corpo) => route.fulfill({status, contentType: 'application/json', body: JSON.stringify(corpo)});
+  const caminho = decodeURIComponent(url.pathname.replace(DOCS, '').replace(/^\//, ''));
+  try {
+    if (metodo === 'POST' && url.pathname.endsWith('/documents:commit')) { if (negarCommit) return resp(403, {error: {message: 'PERMISSION_DENIED'}}); aplicar(JSON.parse(req.postData()).writes); return resp(200, {}); }
+    if (metodo === 'DELETE') { const [col, uid] = caminho.split('/');
+      if (col === 'usuarios') { if (etapa(uid) !== 'iniciada') return resp(403, {}); if (caminho.split('/').length === 2) { const u = banco.get(caminho); if (u && u.exclusaoGeracao !== banco.get('exclusoes/' + uid).geracao) return resp(403, {}); } }
+      banco.delete(caminho); return resp(200, {}); }
+    const partes = caminho.split('/');
+    if (partes.length % 2 === 1) { const docs = [...banco.keys()].filter(k => k.startsWith(caminho + '/') && k.split('/').length === partes.length + 1).map(k => ({name: 'projects/x/databases/(default)/documents/' + k}));
+      return resp(200, {documents: docs}); }
+    const d = banco.get(caminho); return d ? resp(200, {name: caminho, fields: E.encodeFields(d).fields}) : resp(404, {});
+  } catch (e) { return resp(typeof e === 'number' ? e : 500, {error: {message: String(e)}}); }
+}
+function revisao(rev, snapshot) {
+  const dado = JSON.stringify({revision: rev, updatedAt: 'x', snapshot});
+  banco.set('professor/' + T + '/revisoes/' + rev, {partes: 1}); banco.set('professor/' + T + '/revisoes/' + rev + '/partes/0', {dado});
+}
+let nRev = 0;
+function empurrar(snapshot) {
+  const ptr = banco.get('professor/' + T + '/agenda/atual'); const rev = 'n' + (++nRev); revisao(rev, snapshot);
+  if (ptr?.anterior) for (const k of [...banco.keys()]) if (k.startsWith('professor/' + T + '/revisoes/' + ptr.anterior)) banco.delete(k);
+  banco.set('professor/' + T + '/agenda/atual', {revision: rev, anterior: ptr?.revision || '', partes: 1, exclusoesV: 1});
+}
+function semear(uid) {
+  banco.set('usuarios/' + uid, {perfil: 'aluno', ativo: true, professorId: T, nome: 'Fictícia'});
+  for (const p of ['treinos/atual', 'foto/atual', 'evolucao/atual', 'sessoes/' + 'a'.repeat(64), 'feedback/f1']) banco.set('usuarios/' + uid + '/' + p, {uid});
+}
+
+const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presencial', phone: '', location: '', notes: '', financeEnabled: false, startDate: '', dueDate: '', monthlyValue: '', paymentReminderDays: 3, photoDataUrl: '', workoutInactive: false, ...extra});
+
+(async () => {
+  const p359 = JSON.parse(fs.readFileSync(P359, 'utf8')), p360 = JSON.parse(fs.readFileSync(P360, 'utf8'));
+  const g = require(path.join(RAIZ, 'tools/gerar-360.cjs'));
+  fs.mkdirSync(SHOTS, {recursive: true});
+  // ---------------- 0. Só o que foi declarado mudou
+  conferir('versão e sequência', p360.version === '1.12.360' && p360.sequence === 466 && !('agendaSignature' in p360));
+  for (const f of Object.keys(p359.files).filter(f => !['index.html', 'professor.html'].includes(f))) conferir(f + ' idêntico ao 1.12.359', p360.files[f] === p359.files[f]);
+  const ler = f => fs.readFileSync(path.join(RAIZ, 'tools', f), 'utf8');
+  const motor = '<script id="ap-exclusao-aluno">' + ler('exclusao-aluno/exclusao-aluno.js') + '</script>';
+  const ponteN = '<script id="ap-servidor-firebase">' + ler('servidor-firebase/ponte.js') + '</script>', ponteV = '<script id="ap-servidor-firebase">' + ler('exclusao-aluno/ponte-359.js') + '</script>';
+  const volta = (html, extra) => html.replace(motor + ponteN, ponteV).replace('<script id="' + extra[0] + '">' + ler(extra[1]) + '</script>', '');
+  conferir('professor.html: sem os blocos novos e com a ponte antiga, é idêntico ao 1.12.359', volta(p360.files['professor.html'], ['ap-exclusao-aluno-ui', 'exclusao-aluno/ap-exclusao-aluno-ui.js']) === p359.files['professor.html']);
+  conferir('index.html: sem os blocos novos e com a ponte antiga, é idêntico ao 1.12.359', volta(p360.files['index.html'], ['ap-exclusao-aluno-aluno', 'exclusao-aluno/ap-exclusao-aluno-aluno.js']) === p359.files['index.html']);
+  conferir('gerador reproduz o pacote', JSON.stringify(g.gerar(P359)) === JSON.stringify(p360));
+
+  const paginas = {'/prof.html': p360.files['professor.html'], '/aluno.html': p360.files['index.html'], '/prof359.html': p359.files['professor.html']};
+  const servidor = http.createServer((req, res) => { const c = paginas[req.url.split('?')[0]]; if (c === undefined) { res.writeHead(404); return res.end(); } res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'}); res.end(c); });
+  await new Promise(r => servidor.listen(0, '127.0.0.1', r));
+  const BASE = 'http://127.0.0.1:' + servidor.address().port;
+  const navegador = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox']});
+  const erros = [];
+  const nova = async (url, rotulo, {professor = false} = {}) => {
+    const ctx = await navegador.newContext({viewport: {width: 412, height: 915}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Cuiaba', locale: 'pt-BR'});
+    await ctx.route('https://firestore.googleapis.com/**', firestore);
+    const pg = await ctx.newPage(); pg.on('pageerror', e => erros.push(rotulo + ': ' + e.message));
+    if (professor) await pg.addInitScript(t => {
+      window.APaccounts = Object.freeze({teacherUid: () => t, isTeacher: () => true, registrationSdk: async () => ({auth: {currentUser: {uid: t, getIdToken: async () => 'token-ficticio'}}})});
+    }, T);
+    await pg.goto(BASE + url); await pg.waitForTimeout(800);
+    return {ctx, pg};
+  };
+  const preparar = pg => pg.evaluate(async () => {
+    state.students.push({id: 's1', name: 'Ana Fictícia Souza', firebaseUid: 'uid-ana', studentType: 'presencial', financeEnabled: true},
+      {id: 's2', name: 'Bruno Fictício', firebaseUid: 'uid-bruno', studentType: 'presencial'});
+    state.lessons.push({id: 'la', studentId: 's1', date: '2026-12-10', time: '07:00', weekday: 4, duration: 60}, {id: 'lb', studentId: 's2', date: '2026-12-10', time: '08:00', weekday: 4, duration: 60});
+    state.workoutPlans.push({id: 'pa', studentId: 's1', name: 'Ficha A', days: []}, {id: 'pb', studentId: 's2', name: 'Ficha B', days: []});
+    state.payments.push({id: 'pago', studentId: 's1', paidAt: '2026-11-05T10:00:00Z', amount: 150, dueDate: '2026-11-05'}, {id: 'aberto', studentId: 's1', amount: 150, dueDate: '2026-12-05'}, {id: 'pb', studentId: 's2', paidAt: '2026-11-05T10:00:00Z', amount: 150, dueDate: '2026-11-05'});
+    save();
+    const db = await new Promise((ok, erro) => { const r = indexedDB.open('tiago-lima-avaliacoes-v1', 1); r.onupgradeneeded = () => r.result.createObjectStore('records'); r.onsuccess = () => ok(r.result); r.onerror = erro; });
+    await new Promise(ok => { const t = db.transaction('records', 'readwrite'); t.objectStore('records').put({clients: [{id: 'ca', name: 'Ana Fictícia Souza', agendaStudentId: 's1', photos: ['data:image/jpeg;base64,/9j/2Q==']}, {id: 'cb', name: 'Bruno Fictício', agendaStudentId: 's2'}]}, 'workspace'); t.oncomplete = ok; });
+    db.close();
+  });
+  const leitura = pg => pg.evaluate(async () => {
+    const db = await new Promise(ok => { const r = indexedDB.open('tiago-lima-avaliacoes-v1', 1); r.onsuccess = () => ok(r.result); });
+    const av = await new Promise(ok => { const q = db.transaction('records').objectStore('records').get('workspace'); q.onsuccess = () => ok(q.result); }); db.close();
+    const s = JSON.parse(localStorage.getItem('agendaPersonalTL_v1'));
+    return {alunos: s.students.map(x => x.id), aulas: s.lessons.map(l => l.id), fichas: s.workoutPlans.map(p => p.id), pagamentos: s.payments.map(p => [p.id, !!p.studentDeleted]),
+      avaliacoes: av.clients.map(c => c.id), exclusoes: JSON.parse(localStorage.getItem('agendaPersonalExclusoes_v1') || '{}')};
+  });
+  const confirmar = async (pg, sid, palavra = 'EXCLUIR') => {
+    await pg.evaluate(s => deleteStudent(s), sid); await pg.waitForTimeout(200);
+    await pg.fill('#studentDeleteDialog [data-apx-input]', palavra); await pg.waitForTimeout(80);
+  };
+  const statusTxt = pg => pg.evaluate(() => document.querySelector('#studentDeleteDialog [data-apx-status]').textContent);
+
+  // ---------------- A. Professor com conta: exclusão completa
+  {
+    banco.clear(); semear('uid-ana'); semear('uid-bruno');
+    const {ctx, pg} = await nova('/prof.html', 'professor', {professor: true});
+    await preparar(pg);
+    revisao('r1', {agenda: {students: [{id: 's1', firebaseUid: 'uid-ana'}], payments: []}, assessments: {clients: []}}); revisao('r2', {agenda: {students: [{id: 's1', firebaseUid: 'uid-ana'}], payments: []}, assessments: {clients: []}});
+    banco.set('professor/' + T + '/agenda/atual', {revision: 'r2', anterior: 'r1', partes: 1, exclusoesV: 1});
+    await ctx.exposeFunction('__empurrar', snap => empurrar(JSON.parse(snap)));
+    await pg.evaluate(() => { window.APTeacherSync = {sync: async () => { const db = await new Promise(ok => { const r = indexedDB.open('tiago-lima-avaliacoes-v1', 1); r.onsuccess = () => ok(r.result); });
+      const av = await new Promise(ok => { const q = db.transaction('records').objectStore('records').get('workspace'); q.onsuccess = () => ok(q.result); }); db.close();
+      await window.__empurrar(JSON.stringify({agenda: state, assessments: av})); }}; });
+    conferir('o botão "Excluir aluno" chama a exclusão nova', await pg.evaluate(() => deleteStudent === APStudentDeletionUI.open));
+    await pg.evaluate(() => deleteStudent('s1')); await pg.waitForTimeout(200);
+    conferir('janela aberta, botão desabilitado sem a palavra', await pg.evaluate(() => document.getElementById('studentDeleteDialog').classList.contains('open') && document.querySelector('#studentDeleteDialog [data-apx-go]').disabled));
+    await pg.screenshot({path: SHOTS + '/360-janela.png'});
+    await pg.fill('#studentDeleteDialog [data-apx-input]', 'excluir'); await pg.waitForTimeout(50);
+    conferir('"excluir" minúsculo não libera', await pg.evaluate(() => document.querySelector('#studentDeleteDialog [data-apx-go]').disabled));
+    await pg.fill('#studentDeleteDialog [data-apx-input]', 'EXCLUIR'); await pg.waitForTimeout(50);
+    await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(2500);
+    const st = await statusTxt(pg);
+    conferir('mensagem de concluída e conferida', /concluída e conferida/.test(st), st);
+    await pg.screenshot({path: SHOTS + '/360-concluida.png'});
+    const r = await leitura(pg);
+    conferir('aparelho: aluno, aula e ficha saem; o outro aluno fica', JSON.stringify([r.alunos.filter(x => /^s[12]$/.test(x)), r.aulas.filter(x => /^l[ab]$/.test(x)), r.fichas.filter(x => /^p[ab]$/.test(x))]) === JSON.stringify([['s2'], ['lb'], ['pb']]), JSON.stringify(r));
+    conferir('financeiro: pago fica marcado, em aberto sai, o do outro aluno fica', JSON.stringify(r.pagamentos.filter(p => ['pago', 'aberto', 'pb'].includes(p[0]))) === JSON.stringify([['pago', true], ['pb', false]]));
+    conferir('avaliação e foto do aluno saem; a do outro fica', JSON.stringify(r.avaliacoes) === '["cb"]');
+    conferir('servidor: nada do aluno sobra', ![...banco.keys()].some(k => k.startsWith('usuarios/uid-ana')));
+    conferir('servidor: marcador concluído', banco.get('exclusoes/uid-ana')?.etapa === 'concluida');
+    conferir('servidor: o outro aluno intacto', [...banco.keys()].filter(k => k.startsWith('usuarios/uid-bruno')).length === 6);
+    const rev = banco.get('professor/' + T + '/agenda/atual').revision, txt = banco.get('professor/' + T + '/revisoes/' + rev + '/partes/0').dado;
+    conferir('cópia da conta: sem dado operacional do aluno', E.residue(JSON.parse(txt).snapshot, 's1', 'uid-ana').length === 0);
+    conferir('nenhuma exclusão pendente; aluno na lista de excluídos', Object.keys(r.exclusoes.jobs || {}).length === 0 && r.exclusoes.tombstones.some(t => t.studentId === 's1'));
+
+    // Backup antigo restaurado com o aluno de volta: o app tira de novo.
+    await pg.evaluate(() => { state.students.push({id: 's1', name: 'Ana Fictícia Souza', firebaseUid: 'uid-ana'}); state.workoutPlans.push({id: 'pa', studentId: 's1', name: 'Ficha A', days: []}); save(); dispatchEvent(new Event('ap-backup-ready')); });
+    await pg.waitForTimeout(1500);
+    const r2 = await leitura(pg);
+    conferir('backup antigo: o aluno excluído não volta', !r2.alunos.includes('s1') && !r2.fichas.includes('pa'));
+    await ctx.close();
+  }
+  // ---------------- B. Regras ainda não publicadas: nada é apagado
+  {
+    banco.clear(); semear('uid-ana'); negarCommit = true;
+    const {ctx, pg} = await nova('/prof.html', 'professor-sem-regras', {professor: true});
+    await preparar(pg); await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(1200);
+    const st = await statusTxt(pg), r = await leitura(pg);
+    conferir('sem as regras novas: avisa e não apaga nada', /Nada foi apagado/.test(st) && r.alunos.includes('s1') && r.avaliacoes.includes('ca') && banco.has('usuarios/uid-ana/foto/atual'), st);
+    conferir('sem as regras novas: não fica pendência', Object.keys(r.exclusoes.jobs || {}).length === 0);
+    await pg.screenshot({path: SHOTS + '/360-sem-regras.png'});
+    negarCommit = false; await ctx.close();
+  }
+  // ---------------- C. Internet cai no meio: fica pendente e termina sozinha
+  {
+    banco.clear(); semear('uid-ana'); revisao('r1', {agenda: {students: [], payments: []}, assessments: {clients: []}}); banco.set('professor/' + T + '/agenda/atual', {revision: 'r1', anterior: '', partes: 1, exclusoesV: 1});
+    const {ctx, pg} = await nova('/prof.html', 'professor-queda', {professor: true});
+    await preparar(pg); pedidos = 0; cairNa = 6;
+    await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(1500);
+    const st = await statusTxt(pg), r = await leitura(pg);
+    conferir('queda: aparelho já limpo e exclusão pendente avisada', !r.alunos.includes('s1') && Object.keys(r.exclusoes.jobs || {}).includes('s1') && /continua sozinha/.test(st), st);
+    conferir('queda: o aluno já não acessa (cadastro travado)', banco.get('usuarios/uid-ana')?.excluindo === true || !banco.has('usuarios/uid-ana'));
+    cairNa = 0; await pg.evaluate(() => APStudentDeletionUI.resume()); await pg.waitForTimeout(1500);
+    const r2 = await leitura(pg);
+    conferir('queda: ao voltar a internet, termina e confere', Object.keys(r2.exclusoes.jobs || {}).length === 0 && banco.get('exclusoes/uid-ana')?.etapa === 'concluida' && ![...banco.keys()].some(k => k.startsWith('usuarios/uid-ana')));
+    await ctx.close();
+  }
+  // ---------------- D. Treino do aluno em andamento: não deixa excluir
+  {
+    banco.clear(); semear('uid-ana');
+    const {ctx, pg} = await nova('/prof.html', 'professor-descanso', {professor: true});
+    await preparar(pg);
+    await confirmar(pg, 's1');
+    // Descanso em andamento de uma ficha válida do aluno, criado no mesmo instante do toque (o app limpa descanso inválido).
+    await pg.evaluate(() => { const p = state.workoutPlans.find(x => x.id === 'pa'); p.days = [{id: 'd1', name: 'A', exercises: [{id: 'e1', name: 'Agachamento', rows: []}]}];
+      state.workoutRest = {id: 'r1', studentId: 's1', planId: 'pa', dayId: 'd1', exerciseId: 'e1', seconds: 60, endAt: Date.now() + 60000};
+      document.querySelector('#studentDeleteDialog [data-apx-go]').click(); });
+    await pg.waitForTimeout(600);
+    const st = await statusTxt(pg), r = await leitura(pg);
+    conferir('descanso em andamento: recusa e não apaga', /descanso em andamento/.test(st) && r.alunos.includes('s1') && !banco.get('usuarios/uid-ana').excluindo, st);
+    await ctx.close();
+  }
+  // ---------------- E. Sem conta de professor: aluno só desta agenda
+  {
+    const {ctx, pg} = await nova('/prof.html', 'professor-sem-conta');
+    await pg.evaluate(() => { state.students.push({id: 'sl', name: 'Local Fictício'}); state.payments.push({id: 'pl', studentId: 'sl', paidAt: '2026-11-01T00:00:00Z', amount: 10}); save(); });
+    await confirmar(pg, 'sl'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);
+    const r = await leitura(pg).catch(() => null);
+    const s = await pg.evaluate(() => ({alunos: state.students.map(x => x.id), pag: state.payments.filter(p => p.id === 'pl').map(p => p.studentDeleted)}));
+    conferir('sem conta: exclui neste aparelho e guarda o pagamento', !s.alunos.includes('sl') && s.pag[0] === true, JSON.stringify(s));
+    await pg.evaluate(() => { state.students.push({id: 'sc', name: 'Com Login', firebaseUid: 'uid-c'}); save(); });
+    await confirmar(pg, 'sc'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(500);
+    conferir('sem conta e aluno com login: pede a conta do professor e não apaga', /conta do professor/.test(await statusTxt(pg)) && (await pg.evaluate(() => state.students.some(x => x.id === 'sc'))));
+    await ctx.close();
+  }
+  // ---------------- F. Aparelho do aluno limpa o que guardou
+  {
+    banco.clear(); banco.set('exclusoes/uid-ana', {etapa: 'concluida', iniciadaEm: '2026-12-08T12:00:00.000Z', studentId: 's1', uid: 'uid-ana'});
+    const {ctx, pg} = await nova('/aluno.html', 'aluno');
+    await pg.evaluate(() => { localStorage.setItem('agenda_student_area_v2_uid-ana', '{"x":1}'); localStorage.setItem('agenda_student_v2_uid-ana:agenda_demo_x', '1'); localStorage.setItem('outra_chave', 'fica');
+      window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: {uid: 'uid-ana', getIdToken: async () => 'token-ficticio'}})}];
+      dispatchEvent(new Event('online')); });
+    await pg.waitForTimeout(1200);
+    const ls = await pg.evaluate(() => ({a: localStorage.getItem('agenda_student_area_v2_uid-ana'), b: localStorage.getItem('agenda_student_v2_uid-ana:agenda_demo_x'), c: localStorage.getItem('outra_chave'), m: !!localStorage.getItem('agendaPersonalLimpeza_v1_uid-ana')}));
+    conferir('aluno excluído: o aparelho apaga o que guardou desse login e mantém o resto', ls.a === null && ls.b === null && ls.c === 'fica' && ls.m, JSON.stringify(ls));
+    await ctx.close();
+  }
+  // ---------------- G. Carregam sem erro (aluno e professor, 1.12.360 e 1.12.359)
+  {
+    const {ctx, pg} = await nova('/prof359.html', 'professor-359'); await ctx.close();
+  }
+  const relevantes = erros.filter(e => !/Failed to fetch|NetworkError|ERR_|net::|internetdisconnected/i.test(e));
+  conferir('nenhum erro de script nas páginas', relevantes.length === 0, relevantes.slice(0, 5).join(' | '));
+  await navegador.close(); servidor.close();
+  console.log('\n' + ok + ' ok, ' + falhas + ' falha(s)');
+  process.exitCode = falhas ? 1 : 0;
+})().catch(e => { console.error(e); process.exitCode = 1; });

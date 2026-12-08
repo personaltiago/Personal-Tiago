@@ -307,14 +307,7 @@
       if(!r.ok){const e=Error(r.status===403?'Permissão negada pelo servidor.':'O servidor recusou a operação ('+r.status+').');e.status=r.status;e.detail=body&&body.error&&body.error.message||'';throw e;}
       return {status:r.status,body};
     }
-    return {
-      async get(p){const r=await call(base+'/'+enc(p));return r.status===404?null:decodeFields(r.body&&r.body.fields);},
-      async list(p){const ids=[];let token2='';for(let n=0;n<100;n++){const r=await call(base+'/'+enc(p)+'?pageSize=300&mask.fieldPaths=uid'+(token2?'&pageToken='+encodeURIComponent(token2):''));if(r.status===404)break;
-        for(const d of arr(r.body&&r.body.documents))ids.push(d.name.split('/').pop());token2=r.body&&r.body.nextPageToken||'';if(!token2)break;}return ids;},
-      async delete(p){await call(base+'/'+enc(p),{method:'DELETE'});},
-      async set(p,d){return this.batch([{op:'set',path:p,data:d}]);},
-      async update(p,d){return this.batch([{op:'update',path:p,data:d}]);},
-      async batch(ops){
+    async function batch(ops){
         const writes=ops.map(o=>{
           if(o.op==='delete')return {delete:name(o.path)};
           const {fields,transforms}=encodeFields(o.data);
@@ -324,7 +317,15 @@
           return w;
         });
         await call(base.replace(/\/documents$/,'/documents:commit'),{method:'POST',body:JSON.stringify({writes})});
-      },
+      }
+    return {
+      async get(p){const r=await call(base+'/'+enc(p));return r.status===404?null:decodeFields(r.body&&r.body.fields);},
+      async list(p){const ids=[];let token2='';for(let n=0;n<100;n++){const r=await call(base+'/'+enc(p)+'?pageSize=300&mask.fieldPaths=uid'+(token2?'&pageToken='+encodeURIComponent(token2):''));if(r.status===404)break;
+        for(const d of arr(r.body&&r.body.documents))ids.push(d.name.split('/').pop());token2=r.body&&r.body.nextPageToken||'';if(!token2)break;}return ids;},
+      async delete(p){await call(base+'/'+enc(p),{method:'DELETE'});},
+      set:(p,d)=>batch([{op:'set',path:p,data:d}]),
+      update:(p,d)=>batch([{op:'update',path:p,data:d}]),
+      batch,
       now:()=>SERVER_TIME,
     };
   }

@@ -95,8 +95,12 @@ test('processo completo: Firebase limpo, cópia da conta só com financeiro marc
   assert.deepEqual(local.state.lessons.map(l=>[l.id,l.studentIds]),[['lab',['s-mr-bruno']]]);
   assert.deepEqual(local.assessments.clients.map(c=>c.id),['cb']);
   const ptr=(await getDoc(doc(tdb,'professor',TEACHER,'agenda','atual'))).data();
-  for(const rev of [ptr.revision,ptr.anterior]){const t=(await getDoc(doc(tdb,'professor',TEACHER,'revisoes',rev,'partes','0'))).data().dado;
-    assert.deepEqual(E.residue(JSON.parse(t).snapshot,'s-mr-ana','mr-ana'),[]);assert.ok(t.includes('"studentDeleted":true'));}
+  // A atual é a limpa (com o pagamento marcado); a anterior suja foi apagada direto. Nenhuma revisão com dado do aluno.
+  const t=(await getDoc(doc(tdb,'professor',TEACHER,'revisoes',ptr.revision,'partes','0'))).data().dado;
+  assert.deepEqual(E.residue(JSON.parse(t).snapshot,'s-mr-ana','mr-ana'),[]);assert.ok(t.includes('"studentDeleted":true'));
+  for(const r of (await sdk.getDocs(sdk.collection(tdb,'professor',TEACHER,'revisoes'))).docs){
+    const d=(await getDoc(doc(tdb,'professor',TEACHER,'revisoes',r.id,'partes','0'))).data().dado;
+    assert.deepEqual(E.residue(JSON.parse(d).snapshot,'s-mr-ana','mr-ana'),[],'revisão '+r.id);}
 });
 
 test('internet caindo em cada operação (antes e depois de gravar): sempre termina limpo',async()=>{
