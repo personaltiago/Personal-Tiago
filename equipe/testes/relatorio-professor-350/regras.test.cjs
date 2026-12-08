@@ -113,6 +113,24 @@ test('faixas usam a gordura como aparece no texto (13,96% vira 14,0% e está den
   assert.match(r.indicadores.find(i => i.id === 'gordura').interpretacao, /14,0%, na faixa atlética/);
 });
 
+test('gordura muito baixa: pode ser erro ou pessoa muito magra; muito alta: acompanhar cintura e peso (R12)', () => {
+  const base = { idade: 30, peso: 70, altura: 175, objetivo: 'maintenance', somaDobras: 40, protocolo: 'jp7', data: '2026-12-01', perimetros: { waist: 80, hip: 95 } };
+  const caso = (sexo, gordura) => R.interpretar({ ...base, sexo, gordura, massaGorda: 70 * gordura / 100, massaLivre: 70 - 70 * gordura / 100 });
+  const baixo = caso('male', 2.9).alertas.find(a => a.id === 'R5b');
+  assert.equal(baixo.nivel, 'conferir');
+  assert.match(baixo.paraVoce, /erro de medida ou uma pessoa muito magra/);
+  assert.match(baixo.paraVoce, /se repetir, é característica da pessoa/);
+  assert.equal(caso('male', 3).alertas.find(a => a.id === 'R5b').nivel, 'info');
+  assert.equal(caso('female', 10.9).alertas.find(a => a.id === 'R5b').nivel, 'conferir');
+  const alto = caso('male', 24.1);
+  assert.ok(ids(alto).includes('R12'));
+  assert.match(alto.alertas.find(a => a.id === 'R12').paraVoce, /Não é erro seu/);
+  assert.match(alto.roteiro[3].paraAluno, /cintura e o peso/);
+  assert.ok(!ids(caso('male', 24)).includes('R12'));
+  assert.ok(ids(caso('female', 31.1)).includes('R12'));
+  assert.ok(!ids(caso('female', 31)).includes('R12'));
+});
+
 test('limites aprovados: lados 2 cm, dobras 4 mm, índice 25/27, margem 1 kg, massas 0,1 kg', () => {
   const base = { sexo: 'male', idade: 30, peso: 80, altura: 180, objetivo: 'performance', gordura: 15, massaGorda: 12, massaLivre: 68, somaDobras: 80, protocolo: 'jp7', data: '2026-12-01' };
   assert.ok(ids(R.interpretar({ ...base, perimetros: { armLeft: 40, armRight: 42 } })).includes('R6'));

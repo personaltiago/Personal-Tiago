@@ -3,7 +3,7 @@
 // uma explicação para ele ("Para você") e uma fala pronta para o aluno ("Para falar com o aluno").
 // Regras determinísticas, sem IA, sem rede e sem DOM: a mesma avaliação gera sempre o mesmo texto.
 // Limites aprovados pelo Tiago em 08/12/2026: índice de massa livre 25/27; diferença entre lados 2 cm; soma das dobras 4 mm;
-// margem de 1 kg do limite inferior do IMC. A regra "dobra isolada" (R7) foi retirada: marcaria o padrão feminino normal.
+// margem de 1 kg do limite inferior do IMC; gordura muito baixa = mais de 3 pontos abaixo da faixa atlética; muito alta = acima da faixa geral. A regra "dobra isolada" (R7) foi retirada: marcaria o padrão feminino normal.
 // Entrada (números já calculados pela avaliação): ver interpretar(). Saída: objeto com resumo, alertas, indicadores, lados,
 // evolução, roteiro e conclusão. Nada aqui grava, apaga ou envia dados.
 (function (raiz) {
@@ -128,7 +128,14 @@
         add('R5b', pouco ? 'info' : 'conferir', pouco ? 'Gordura um pouco abaixo da faixa atlética' : 'Gordura bem abaixo da faixa atlética',
           `A gordura estimada (${fmt(a.gordura)}%) está ${pouco ? 'um pouco ' : ''}abaixo da faixa atlética de referência (${faixas.athlete[0]}–${faixas.athlete[1]}%).`,
           pouco ? 'A estimativa por dobras tem margem de erro de alguns pontos percentuais. Uma diferença pequena assim não deve ser tratada como achado isolado.'
-            : 'A diferença é grande para a margem de erro do método. Confira as dobras e a equação (masculina ou feminina) antes de interpretar.');
+            : 'Pode ser erro de medida ou uma pessoa muito magra mesmo. Meça as dobras de novo e confira se a equação é masculina ou feminina. Se o resultado se repetir, é característica da pessoa.');
+      }
+      // R12: gordura acima da faixa geral: dobras menos precisas, acompanhar por cintura e peso (aprovado pelo Tiago em 08/12/2026)
+      if (g > faixas.general[1]) {
+        add('R12', 'info', 'Gordura muito alta: dobras menos precisas',
+          `A gordura estimada (${fmt(g)}%) está acima da faixa geral de referência (${faixas.general[0]}–${faixas.general[1]}%).`,
+          'Em pessoas com muita gordura, as dobras ficam difíceis de pinçar e o resultado é menos preciso. Não é erro seu. Para acompanhar a evolução, use principalmente a cintura e o peso.',
+          'Para acompanhar sua evolução, vamos olhar principalmente a cintura e o peso, que neste caso mostram melhor as mudanças.');
       }
     }
     // R6: diferença entre lados (sempre mostrada; "conferir" a partir de 2 cm)
@@ -264,7 +271,7 @@
     passo('Resultados que parecem contraditórios', imcAluno ? 'Leia antes os alertas desta avaliação: eles explicam por que alguns números parecem não combinar.' : 'Nenhum resultado contraditório foi identificado nesta avaliação.',
       imcAluno ? imcAluno.paraAluno : null);
     // objetivo: quando a regra R5 ou R11 tem algo a dizer, a fala vem delas (evita dizer "reduzir gordura" para quem já está na faixa atlética)
-    const objAluno = [alerta('R5'), alerta('R11')].filter(Boolean).map(x => x.paraAluno);
+    const objAluno = [alerta('R5'), alerta('R11'), alerta('R12')].filter(Boolean).map(x => x.paraAluno);
     passo('Relação com o objetivo', c.obj ? `Objetivo registrado: ${c.obj.rotulo}. Ligue os números ao que o aluno quer${objAluno.length ? ' e use os alertas de objetivo desta avaliação' : ''}.` : 'O objetivo não foi registrado; combine com o aluno antes de definir metas.',
       objAluno.length ? objAluno.join(' ') : (c.obj ? `Como seu objetivo é ${c.obj.rotulo.toLowerCase()}, os números mais importantes para você são: ${lista(c.obj.acompanhar)}.` : null));
     passo('O que vamos acompanhar', 'Feche dizendo o que será comparado e quando.', `Na próxima avaliação vamos comparar os mesmos pontos, com o mesmo método, para ver se os resultados caminham na direção do seu objetivo.`);
