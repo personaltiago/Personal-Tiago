@@ -242,7 +242,8 @@ service cloud.firestore {
       allow write: if teacher() && request.auth.uid == teacherUid
         && request.path != /databases/$(database)/documents/professor/$(teacherUid)/agenda/atual
         && request.path != /databases/$(database)/documents/professor/$(teacherUid)/controle/exclusoes
-        && !string(request.path).matches('^/databases/[^/]+/documents/professor/[^/]+/excluidos/.*');
+        && !string(request.path).matches('^/databases/[^/]+/documents/professor/[^/]+/excluidos/.*')
+        && !string(request.path).matches('^/databases/[^/]+/documents/professor/[^/]+/revisoes/[^/]+$');
     }
     // Ids da agenda excluídos (com ou sem login no app): criados no lote que sobe o contador; nunca mudam nem somem.
     // É o que impede um backup antigo, num aparelho novo, de trazer de volta até o aluno que só existia na agenda.
@@ -265,9 +266,29 @@ service cloud.firestore {
     // A cópia da conta só aceita versões do app que filtram alunos excluídos (Tiago, 08/12/2026) E que filtraram com a
     // lista vigente (exclusoesN = contador atual): aparelho desatualizado ou sincronização montada antes de uma exclusão
     // não devolvem à conta um aluno já excluído.
-    match /professor/{teacherUid}/agenda/atual {
-      allow create, update: if teacher() && request.auth.uid == teacherUid
+    // A revisão recebe seu contador na criação. O contador não pode ser reetiquetado.
+    match /professor/{teacherUid}/revisoes/{revisionId} {
+      allow create: if teacher() && request.auth.uid == teacherUid
         && request.resource.data.get('exclusoesN', -1) == ctrlN();
+      allow update: if teacher() && request.auth.uid == teacherUid
+        && request.resource.data == resource.data;
+      allow delete: if teacher() && request.auth.uid == teacherUid
+        && (!exists(/databases/$(database)/documents/professor/$(teacherUid)/agenda/atual)
+          || get(/databases/$(database)/documents/professor/$(teacherUid)/agenda/atual).data.get('revision', '') != revisionId);
+    }
+    match /professor/{teacherUid}/agenda/atual {
+      function revisionPath(id) { return /databases/$(database)/documents/professor/$(teacherUid)/revisoes/$(id); }
+      function validRevision() {
+        let id = request.resource.data.get('revision', '');
+        return id is string && id.matches('^[A-Za-z0-9_-]{1,128}$')
+          && exists(revisionPath(id))
+          && get(revisionPath(id)).data.get('exclusoesN', -1) == ctrlN()
+          && request.resource.data.get('partes', 0) is int
+          && request.resource.data.partes > 0
+          && get(revisionPath(id)).data.get('partes', 0) == request.resource.data.partes;
+      }
+      allow create, update: if teacher() && request.auth.uid == teacherUid
+        && request.resource.data.get('exclusoesN', -1) == ctrlN() && validRevision();
       allow delete: if teacher() && request.auth.uid == teacherUid;
     }
     // Sons do treino do professor (etapa 3, Tiago 02/12/2026): alunos aprovados desse professor só LEEM os sons

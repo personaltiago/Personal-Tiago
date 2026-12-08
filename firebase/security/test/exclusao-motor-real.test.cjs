@@ -49,7 +49,7 @@ async function writeRevisions(db,snapshot){
       for(const p of (await sdk.getDocs(sdk.collection(a,'professor',TEACHER,'revisoes',r.id,'partes'))).docs)await sdk.deleteDoc(p.ref);
       await sdk.deleteDoc(r.ref);}});
   const put=async(rev,snap)=>{const text=JSON.stringify({revision:rev,updatedAt:'x',snapshot:snap});
-    await setDoc(doc(db,'professor',TEACHER,'revisoes',rev,'partes','0'),{dado:text});await setDoc(doc(db,'professor',TEACHER,'revisoes',rev),{partes:1});};
+    await setDoc(doc(db,'professor',TEACHER,'revisoes',rev,'partes','0'),{dado:text});await setDoc(doc(db,'professor',TEACHER,'revisoes',rev),{partes:1,exclusoesN:await ctrlN(db)});};
   await put('r1',snapshot);await put('r2',snapshot);
   await setDoc(doc(db,'professor',TEACHER,'agenda','atual'),{revision:'r2',anterior:'r1',partes:1,exclusoesN:await ctrlN(db)});
 }
@@ -57,7 +57,7 @@ async function writeRevisions(db,snapshot){
 function makePushSync(db,getSnapshot){let n=0;return async()=>{
   const ptr=(await getDoc(doc(db,'professor',TEACHER,'agenda','atual'))).data();const rev='n'+(++n)+'-'+Date.now();
   const text=JSON.stringify({revision:rev,updatedAt:'x',snapshot:getSnapshot()});
-  await setDoc(doc(db,'professor',TEACHER,'revisoes',rev,'partes','0'),{dado:text});await setDoc(doc(db,'professor',TEACHER,'revisoes',rev),{partes:1});
+  await setDoc(doc(db,'professor',TEACHER,'revisoes',rev,'partes','0'),{dado:text});await setDoc(doc(db,'professor',TEACHER,'revisoes',rev),{partes:1,exclusoesN:await ctrlN(db)});
   await setDoc(doc(db,'professor',TEACHER,'agenda','atual'),{revision:rev,anterior:ptr.revision,partes:1,exclusoesN:await ctrlN(db)});
   if(ptr.anterior){await sdk.deleteDoc(doc(db,'professor',TEACHER,'revisoes',ptr.anterior,'partes','0'));await sdk.deleteDoc(doc(db,'professor',TEACHER,'revisoes',ptr.anterior));}
 };}
@@ -242,7 +242,9 @@ test('revisões interrompidas e concorrência no servidor real: a revisão apaga
   // Concorrência: no instante entre reler o ponteiro e apagar o1, o aparelho desatualizado tenta tornar o1 a atual.
   db.delete=async p=>{if(p==='professor/'+TEACHER+'/revisoes/o1/partes/0'&&!tentou++){
     const ptr=(await getDoc(doc(tdb,'professor',TEACHER,'agenda','atual'))).data();
-    await assertFails(setDoc(doc(tdb,'professor',TEACHER,'agenda','atual'),{revision:'o1',anterior:ptr.revision,partes:1,exclusoesN:n0}));}
+    await assertFails(setDoc(doc(tdb,'professor',TEACHER,'agenda','atual'),{revision:'o1',anterior:ptr.revision,partes:1,exclusoesN:n0}));
+    await assertFails(setDoc(doc(tdb,'professor',TEACHER,'agenda','atual'),{revision:'o1',anterior:ptr.revision,partes:1,exclusoesN:await ctrlN(tdb)}));
+    await assertFails(updateDoc(doc(tdb,'professor',TEACHER,'revisoes','o1'),{exclusoesN:await ctrlN(tdb)}));}
     return del(p);};
   let job=E.newJob({uid:uidA,studentId:'s-'+uidA});
   job=await E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:TEACHER});
@@ -250,6 +252,8 @@ test('revisões interrompidas e concorrência no servidor real: a revisão apaga
   assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o1'))).exists(),false);
   assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o2'))).exists(),false);
   assert.notEqual((await getDoc(doc(tdb,'professor',TEACHER,'agenda','atual'))).data().revision,'o1');
+  await assertFails(setDoc(doc(tdb,'professor',TEACHER,'agenda','atual'),{revision:'o1',anterior:'',partes:1,exclusoesN:await ctrlN(tdb)}));
+  await assertFails(setDoc(doc(tdb,'professor',TEACHER,'agenda','atual'),{revision:'nunca-existiu',anterior:'',partes:1,exclusoesN:await ctrlN(tdb)}));
   // Quem já conhece a exclusão (contador atual) e está gravando: preservada, e o ponteiro dela é aceito.
   const n1=await ctrlN(tdb);assert.equal(n1,n0+1);
   const clean=JSON.stringify({revision:'o3',updatedAt:'x',snapshot:{agenda:{students:[],payments:[]},assessments:{clients:[]}}});

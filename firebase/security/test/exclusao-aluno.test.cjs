@@ -177,11 +177,21 @@ test('cópia da conta: só aceita o contador de exclusões vigente; contador só
   const p=prof();const ptr={revision:'r1',updatedAt:'x',mutationId:'m',digest:'d',partes:1,anterior:'',partesAnterior:0};const n=await ctrlN();
   await assertFails(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),ptr));// app antigo
   await assertFails(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesN:n-1}));// montada antes da última exclusão
+  const rev=doc(p,'professor',TEACHER,'revisoes','r1');
+  await assertFails(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesN:n}));
+  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'professor',TEACHER,'revisoes','r1'),{partes:1,exclusoesN:n-1});});
+  await assertFails(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesN:n}));
+  await assertFails(updateDoc(rev,{exclusoesN:n}));
+  await assertSucceeds(deleteDoc(rev));
+  await assertFails(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesN:n}));
+  await assertSucceeds(setDoc(rev,{partes:1,exclusoesN:n}));
+  await assertFails(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),{...ptr,partes:2,exclusoesN:n}));
   await assertSucceeds(setDoc(doc(p,'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesN:n}));
+  await assertFails(deleteDoc(rev));
   const c=doc(p,'professor',TEACHER,'controle','exclusoes');
   await assertFails(updateDoc(c,{n:n-1}));await assertFails(updateDoc(c,{n:n+2}));await assertFails(deleteDoc(c));
   await assertSucceeds(getDoc(doc(p,'professor',TEACHER,'agenda','atual')));
-  await assertSucceeds(setDoc(doc(p,'professor',TEACHER,'revisoes','r1'),{partes:1}));
+  await assertSucceeds(getDoc(rev));
   await assertFails(setDoc(doc(ctx('ex-g'),'professor',TEACHER,'agenda','atual'),{...ptr,exclusoesN:n}));
 });
 
