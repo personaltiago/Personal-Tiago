@@ -7,7 +7,7 @@
   "impressao": "bba4a7536dcaa43ea26cb99f06acae945f1f11c78b86c814e96e97f29662e066"
  },
  "pedido": "Tiago (08/12/2026 08:05), depois de instalar o 1.12.357 e ver o PDF do professor: aumentar a letra das partes do professor para ele conseguir ler durante a conversa com o aluno, 'nem que aumente um pouco de página'. Às 08:26, vendo o exemplo: ainda sobra espaço, pode aumentar mais e desfazer as colunas. Às 08:39: aumentar também as tabelas (diferença entre lados e evolução).",
- "aprovado_por": "Tiago: pedido explícito em 08/12/2026 08:05 e 08:26; o pacote em si ainda espera a aprovação dele para mesclar e assinar",
+ "aprovado_por": "Tiago: pedido explícito em 08/12/2026 08:05 e 08:26; pacote aprovado em 08/12/2026 08:48 ('Top aprovado')",
  "gerador": "tools/gerar-358.cjs (troca os estilos do guia no fim de pdf-page-layout-source por tools/relatorio-professor-358/guia-pdf.css e o guia-pdf.js do bloco ap-relatorio-professor pelo de tools/relatorio-professor-358/)",
  "alteracoes": [
   {

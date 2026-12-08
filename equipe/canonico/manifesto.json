@@ -1232,7 +1232,7 @@
    "titulo": "Avaliação: letra maior no guia do professor",
    "status": {
     "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-358.cjs a partir de 1.12.357/463 (referência assinada): letra cerca de 60% maior e de tamanho fixo nas seções do professor do PDF da avaliação (guia, roteiro e indicadores explicados, inclusive nas folhas de continuação), resumo em uma coluna; SHA-256 d2ec0c40b0a4faa9580a0564ecf7e3872489b7e9232ca77f05cba23c79e068ec",
-    "aprovado": "não",
+    "aprovado": "sim: o Tiago aprovou em 08/12/2026 08:48 ('Top aprovado'), depois de ver o exemplo do PDF do professor com letra maior e tabelas maiores",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",
