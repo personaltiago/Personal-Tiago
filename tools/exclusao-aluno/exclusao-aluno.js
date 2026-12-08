@@ -116,6 +116,34 @@
     return left;
   }
 
+  // JSON com chaves ordenadas, para comparar conteúdo.
+  function stable(v){if(Array.isArray(v))return '['+v.map(stable).join(',')+']';if(isObj(v))return '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';return JSON.stringify(v===undefined?null:v);}
+  // Visão independente de "tudo o que não é deste aluno" (não reaproveita o planLocal, para conferir o planLocal).
+  function othersView(S,A,sid,student){
+    S=S||{};const out={};const uid=student&&(student.firebaseUid||student.studentUid)||'';const name=student&&typeof student.name==='string'?student.name.trim():'';
+    const PART=['studentId','studentIds','participants','partnerId'];
+    const onlyHis=new Set(arr(S.lessons).filter(l=>lessonOnlyOf(l,sid)).map(l=>l.id));
+    const hisPlans=new Set(arr(S.workoutPlans).filter(p=>p&&p.studentId===sid).map(p=>p.id));
+    const notHis=x=>!(x&&x.studentId===sid);
+    for(const k of Object.keys(S)){
+      const v=S[k];
+      if(k==='students')out[k]=arr(v).filter(x=>!x||x.id!==sid);
+      else if(k==='lessons')out[k]=arr(v).filter(l=>!onlyHis.has(l&&l.id)).map(l=>{if(!l||typeof l!=='object')return l;const o={};for(const [kk,vv] of Object.entries(l))if(!PART.includes(kk))o[kk]=vv;o.__participantes=[...lessonStudents(l)].filter(x=>x!==sid).sort();return o;});
+      else if(k==='occurrenceStatus'||k==='dismissedMakeups')out[k]=Object.fromEntries(Object.entries(isObj(v)?v:{}).filter(([kk])=>!onlyHis.has(String(kk).split('|')[0])));
+      else if(k==='lessonTimers')out[k]=Object.fromEntries(Object.entries(isObj(v)?v:{}).filter(([kk])=>!onlyHis.has(String(kk).split('|')[0])));
+      else if(k==='workoutDrafts')out[k]=Object.fromEntries(Object.entries(isObj(v)?v:{}).filter(([kk])=>!hisPlans.has(String(kk).split('|')[0])));
+      else if(k==='workoutExerciseNotes')out[k]=Object.fromEntries(Object.entries(isObj(v)?v:{}).filter(([kk])=>{try{return JSON.parse(kk)[0]!==sid}catch(_){return true}}));
+      else if(k==='studentFollowupPreferences')out[k]=Object.fromEntries(Object.entries(isObj(v)?v:{}).filter(([kk])=>kk!==sid));
+      else if(k==='registrationContactsHidden')out[k]=Object.fromEntries(Object.entries(isObj(v)?v:{}).filter(([kk])=>!(uid&&String(kk).endsWith(':'+uid))));
+      else if(['waitlist','workoutPlans','workoutExecutions','watchWorkoutResults'].includes(k))out[k]=Array.isArray(v)?v.filter(notHis):v;
+      else if(k==='workoutFeedbackRequests'||k==='workoutFeedbackDeleted')out[k]=Array.isArray(v)?v.filter(notHis):Object.fromEntries(Object.entries(isObj(v)?v:{}).filter(([kk,vv])=>kk!==sid&&notHis(vv)));
+      else if(k==='payments')out[k]=arr(v).filter(p=>notHis(p)||financialRecord(p)).map(p=>{if(notHis(p))return p;const o={...p};delete o.studentName;delete o.studentDeleted;delete o.studentDeletedAt;return o;});
+      else if(k==='history')out[k]=arr(v).filter(notHis).map(h=>name&&name.length>=3&&h&&typeof h.text==='string'?{...h,text:h.text.split(name).join('Aluno excluído')}:h);
+      else out[k]=v;// qualquer outra parte da agenda: idêntica
+    }
+    out.__avaliacoes=arr(A&&A.clients).filter(c=>!(c&&c.agendaStudentId===sid));
+    return out;
+  }
   // Verificação obrigatória antes de excluir (decisão do Tiago, 08/12/2026, no lugar de um backup com os dados do aluno):
   // aluno bem identificado, nada em andamento, financeiro de todos preservado, demais alunos sem nenhuma perda.
   function preflight({state,assessments,studentId,nowMs=Date.now()}){
@@ -129,9 +157,9 @@
     const fin=x=>arr(x&&x.payments).filter(financialRecord).map(p=>JSON.stringify([p.id,p.studentId,p.amount,p.paidAt||'',p.dueDate||'',!!p.receipt])).sort();
     if(JSON.stringify(fin(state))!==JSON.stringify(fin(r.state)))problems.push('A exclusão mexeria em pagamentos recebidos. Nada foi feito.');
     if(JSON.stringify(state.financeReceiptLedger||null)!==JSON.stringify(r.state.financeReceiptLedger||null))problems.push('A exclusão mexeria nos comprovantes. Nada foi feito.');
-    const counts=(S,A,id)=>JSON.stringify([arr(S.lessons).filter(l=>lessonStudents(l).has(id)).length,arr(S.workoutPlans).filter(p=>p&&p.studentId===id).length,
-      arr(S.workoutExecutions).filter(x=>x&&x.studentId===id).length,arr(S.payments).filter(p=>p&&p.studentId===id).length,arr(A&&A.clients).filter(c=>c&&c.agendaStudentId===id).length]);
-    for(const o of st)if(o&&o.id!==studentId&&counts(state,assessments,o.id)!==counts(r.state,r.assessments,o.id))problems.push('A exclusão mexeria nos dados de '+(o.name||'outro aluno')+'. Nada foi feito.');
+    // Conteúdo (não só quantidade): tudo o que não é deste aluno precisa ficar idêntico, registro por registro.
+    const a=othersView(state,assessments,studentId,s),b=othersView(r.state,r.assessments,studentId,s);
+    for(const k of new Set([...Object.keys(a),...Object.keys(b)]))if(stable(a[k])!==stable(b[k]))problems.push('A exclusão mexeria em dados que não são deste aluno ('+k+'). Nada foi feito.');
     if(arr(r.state.students).length!==st.length-1)problems.push('A exclusão não removeria exatamente um aluno. Nada foi feito.');
     return {ok:!problems.length,problems,removed:r.removed,keptPayments:r.keptPayments,warnings:r.warnings};
   }
@@ -235,6 +263,15 @@
     }
     return hits;
   }
+  // Lê a revisão atual da cópia da conta (para confirmar que a sincronização terminou antes de excluir).
+  async function readCurrentSnapshot(db,teacherUid){
+    const base='professor/'+teacherUid;const ptr=await db.get(base+'/agenda/atual');if(!ptr||!ptr.revision)return null;
+    let t='';for(let i=0;i<(Number(ptr.partes)||0);i++){const p=await db.get(base+'/revisoes/'+ptr.revision+'/partes/'+i);if(!p||typeof p.dado!=='string')return null;t+=p.dado;}
+    try{const r=JSON.parse(t);return {revision:ptr.revision,snapshot:r.snapshot};}catch(_){return null;}
+  }
+  // Agenda deste aparelho e a da conta conferem (mesmos alunos, aulas, fichas e pagamentos)?
+  function sameAgenda(local,remote){const ids=x=>stable(arr(x).map(i=>i&&i.id).filter(Boolean).sort());
+    return ['students','lessons','workoutPlans','payments'].every(k=>ids(local&&local[k])===ids(remote&&remote[k]));}
   async function deleteRevision(db,teacherUid,rev,parts){
     const base='professor/'+teacherUid+'/revisoes/'+rev;
     for(let i=0;i<Math.max(parts,0);i++)await db.delete(base+'/partes/'+i);
@@ -248,7 +285,10 @@
       // a ponte só lê a atual e, ao apagar a anterior depois, aceita que ela não exista mais.
       const ptr=await db.get('professor/'+teacherUid+'/agenda/atual')||{};
       const live=new Set([ptr.revision].filter(Boolean));
-      for(const h of hits)if(!live.has(h.rev)&&!h.young)await deleteRevision(db,teacherUid,h.rev,h.parts);
+      for(const h of hits){if(live.has(h.rev)||h.young)continue;
+        // Relê o ponteiro na hora: nunca apaga a revisão que acabou de virar a atual.
+        const now=await db.get('professor/'+teacherUid+'/agenda/atual')||{};if(now.revision===h.rev)continue;
+        await deleteRevision(db,teacherUid,h.rev,h.parts);}
       if(hits.some(h=>live.has(h.rev))){if(typeof pushSync!=='function')break;await pushSync();}
     }
     return (await revisionsWithResidue(db,teacherUid,studentId,uid)).map(h=>'professor/'+teacherUid+'/revisoes/'+h.rev+' ('+h.left.join(', ')+')');
@@ -305,8 +345,10 @@
       if(job.step==='concluir'){
         // Sinal público mínimo (sem dado pessoal): o aparelho do aluno descobre a exclusão mesmo depois que o login dele
         // for apagado. Documento com o SHA-256 do login como nome; só pode ser lido por quem já sabe o login.
+        // A data "em" é a desta exclusão (a cada nova exclusão do mesmo login ela é atualizada): o aparelho só limpa se a
+        // exclusão for posterior à última vez em que viu uma sessão válida, então um sinal antigo não apaga um cadastro novo.
         const pub='exclusoesPublicas/'+await sha256Hex(job.uid);
-        if((await ownMarker(db,job)).etapa==='iniciada'&&!await db.get(pub))await db.set(pub,{em:db.now()});
+        if((await ownMarker(db,job)).etapa==='iniciada'){if(await db.get(pub))await db.update(pub,{em:db.now()});else await db.set(pub,{em:db.now()});}
         // Conclusão presa à versão do marcador lida (mesma geração, ainda "iniciada").
         for(let attempt=0;attempt<3;attempt++){
           const m=await ownMarker(db,job);if(m.etapa==='concluida')break;
@@ -429,5 +471,5 @@
   }
 
   return Object.freeze({CONFIRM_WORD,STEPS,LIST_CHILDREN,FIXED_CHILDREN,RUNNING,markerIds,confirmationOk,financialRecord,blockers,planLocal,residue,
-    preflight,recordExcluded,tombstonesFromExcluded,excludedPath,sha256Hex,validStudentId,addTombstone,tombstonesFromMarkers,mergeTombstones,isBlocked,filterIncoming,newJob,runRemote,remoteLeftovers,purgeRevisions,studentCheck,restAdapter,encodeFields,decodeFields});
+    preflight,othersView,stable,readCurrentSnapshot,sameAgenda,recordExcluded,tombstonesFromExcluded,excludedPath,sha256Hex,validStudentId,addTombstone,tombstonesFromMarkers,mergeTombstones,isBlocked,filterIncoming,newJob,runRemote,remoteLeftovers,purgeRevisions,studentCheck,restAdapter,encodeFields,decodeFields});
 });

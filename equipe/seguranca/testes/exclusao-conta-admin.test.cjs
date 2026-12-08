@@ -33,8 +33,21 @@ test('espera de 30 dias depois de concluída (o aparelho do aluno ainda pode pre
   assert.equal(decide({uid,marker:{etapa:'concluida',professorId:TEACHER},profileExists:false,authUser:{},agora}).ok,false,'sem data');
 });
 test('partes órfãs antigas (procedimento administrativo): só sem principal e paradas há mais de 10 minutos',()=>{
-  const {candidatas}=require(path.resolve(__dirname,'../../../firebase/admin/limpar-revisoes-orfas.cjs'));
+  const {candidatas,podeApagar}=require(path.resolve(__dirname,'../../../firebase/admin/limpar-revisoes-orfas.cjs'));
   const agora=Date.parse('2026-12-08T12:00:00Z'),velha=agora-3600000,nova=agora-60000;
   assert.deepEqual(candidatas([{id:'a',principal:false,partes:[{atualizadaEm:velha}]},{id:'b',principal:false,partes:[{atualizadaEm:nova}]},
     {id:'c',principal:true,partes:[{atualizadaEm:velha}]},{id:'d',principal:false,partes:[]}],agora),['a']);
+});
+
+test('limpeza das revisões órfãs: ponteiro protegido e segunda conferência antes de apagar',()=>{
+  const {candidatas,podeApagar}=require(path.resolve(__dirname,'../../../firebase/admin/limpar-revisoes-orfas.cjs'));
+  const agora=Date.parse('2026-12-08T12:00:00Z'),velha=agora-3600000;
+  const r={id:'a',principal:false,partes:[{id:'0',atualizadaEm:velha}]};
+  assert.deepEqual(candidatas([r],agora,{revision:'a'}),[],'apontada pelo ponteiro: nunca');
+  assert.deepEqual(candidatas([r],agora,{anterior:'a'}),[],'anterior do ponteiro: nunca');
+  assert.equal(podeApagar(r,{...r},{},agora),true);
+  assert.equal(podeApagar(r,{...r,principal:true},{},agora),false,'o principal apareceu');
+  assert.equal(podeApagar(r,{...r,partes:[{id:'0',atualizadaEm:velha+1}]},{},agora),false,'uma parte mudou');
+  assert.equal(podeApagar(r,{...r,partes:[...r.partes,{id:'1',atualizadaEm:velha}]},{},agora),false,'parte nova');
+  assert.equal(podeApagar(r,{...r},{revision:'a'},agora),false,'virou a atual');
 });

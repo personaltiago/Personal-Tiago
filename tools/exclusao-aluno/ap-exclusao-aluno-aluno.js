@@ -10,9 +10,11 @@
 //   - IndexedDB agenda_cardio_sound_v1 (som do professor, igual para todos) → não é dado do aluno, fica;
 //   - memória da página → a página é recarregada depois da limpeza.
 // Como descobre: (1) lê o próprio marcador exclusoes/{uid} (permitido ao próprio aluno); (2) se o login já foi apagado
-// pelo administrador, o Firebase responde que a conta não existe ao renovar o acesso; (3) se o Firebase já encerrou a
-// sessão, usa o último login de aluno guardado neste aparelho e lê o sinal público exclusoesPublicas/{sha256(login)}
-// (sem login; só existe para logins excluídos e não tem dado pessoal).
+// pelo administrador, o Firebase responde que a conta NÃO EXISTE ao renovar o acesso (conta só desativada não conta:
+// pode ser reativada); (3) se o Firebase já encerrou a sessão, usa o último login de aluno deste aparelho e a última vez
+// em que ele teve sessão válida, e lê o sinal público exclusoesPublicas/{sha256(login)} (sem login; só tem a data da
+// exclusão mais recente). Só limpa se a exclusão for POSTERIOR a essa última sessão: um sinal de uma exclusão antiga
+// não apaga os dados de um cadastro novo do mesmo login.
 // Se um armazenamento existir e não puder ser aberto, a limpeza NÃO é marcada como feita (tenta de novo depois).
 // Sem internet não faz nada; aparelho que nunca mais abre o app continua com o que tinha.
 if(window.__AP_EXCLUSAO_ALUNO)return;window.__AP_EXCLUSAO_ALUNO=true;
@@ -48,29 +50,32 @@ async function wipe(uid){
 }
 async function cleanup(uid,at){
   await wipe(uid);localStorage.setItem(MARK+uid,at||new Date().toISOString());
-  if(localStorage.getItem(LAST)===uid)localStorage.removeItem(LAST);
+  if(last()?.uid===uid)localStorage.removeItem(LAST);
   try{location.reload()}catch(_){}
 }
 async function sha256Hex(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(text)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 // Sessão já encerrada: confere o último login de aluno deste aparelho pelo sinal público (sem login).
+function last(){try{const v=JSON.parse(localStorage.getItem(LAST)||'null');return v&&typeof v.uid==='string'&&typeof v.visto==='string'?v:null}catch(_){return null}}
 async function checkWithoutSession(){
-  const uid=localStorage.getItem(LAST);if(!uid||localStorage.getItem(MARK+uid))return;
-  const r=await fetch(BASE+'/exclusoesPublicas/'+await sha256Hex(uid));
-  if(r.status===200)await cleanup(uid,'sinal-publico');
+  const l=last();if(!l)return;
+  const r=await fetch(BASE+'/exclusoesPublicas/'+await sha256Hex(l.uid));if(r.status!==200)return;
+  const em=D.decodeFields((await r.json()).fields||{}).em;const t=Date.parse(em||'');
+  if(Number.isFinite(t)&&t>Date.parse(l.visto)&&!(localStorage.getItem(MARK+l.uid)>=em))await cleanup(l.uid,em);
 }
 async function check(){
   if(running||!navigator.onLine)return;running=true;
   try{
     const user=await currentUser();
     if(!user){await checkWithoutSession();return;}
-    if(user.uid===TEACHER)return;const uid=user.uid;localStorage.setItem(LAST,uid);
-    // Login apagado pelo administrador (ou desativado): o próprio Firebase diz ao renovar o acesso.
+    if(user.uid===TEACHER)return;const uid=user.uid;
+    // Login apagado pelo administrador: o próprio Firebase diz ao renovar o acesso. Conta desativada NÃO é exclusão.
     try{await user.getIdToken(true);}
-    catch(e){const code=String(e?.code||'');if(code==='auth/user-not-found'||code==='auth/user-disabled'){if(!localStorage.getItem(MARK+uid))await cleanup(uid,'conta-apagada');}return;}
+    catch(e){const code=String(e?.code||'');if(code==='auth/user-not-found'&&!localStorage.getItem(MARK+uid))await cleanup(uid,'conta-apagada');return;}
+    localStorage.setItem(LAST,JSON.stringify({uid,visto:new Date().toISOString()}));// sessão válida agora
     const db=D.restAdapter({base:BASE,token:()=>user.getIdToken(false)});
     const r=await D.studentCheck({db,uid,storage:{
       cleanedAt:async u=>localStorage.getItem(MARK+u)||'',
-      wipe:async u=>{await wipe(u);if(localStorage.getItem(LAST)===u)localStorage.removeItem(LAST);},
+      wipe:async u=>{await wipe(u);if(last()?.uid===u)localStorage.removeItem(LAST);},
       setCleanedAt:async(u,at)=>localStorage.setItem(MARK+u,at)}});
     if(r.wiped)try{location.reload()}catch(_){}
   }catch(_){}finally{running=false;}

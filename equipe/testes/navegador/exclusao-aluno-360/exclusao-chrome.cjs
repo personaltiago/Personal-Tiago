@@ -120,7 +120,7 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     if (professor) {
       // Sincronização da conta: a mesma gravação da ponte (revisão + ponteiro) com o estado atual do aparelho.
       await ctx.exposeFunction('__empurrar', snap => empurrar(JSON.parse(snap))).catch(() => {});
-      await pg.evaluate(() => { window.__syncConflitos = 0; window.APTeacherSync = {status: () => ({busy: false, conflicts: window.__syncConflitos}), sync: async () => {
+      await pg.evaluate(() => { window.__syncConflitos = 0; window.APTeacherSync = {status: () => ({busy: false, conflicts: window.__syncConflitos}), sync: async () => { if (window.__syncSemEnviar) return;
         const db = await new Promise(ok => { const r = indexedDB.open('tiago-lima-avaliacoes-v1', 1); r.onupgradeneeded = () => r.result.createObjectStore('records'); r.onsuccess = () => ok(r.result); });
         const av = await new Promise(ok => { const q = db.transaction('records').objectStore('records').get('workspace'); q.onsuccess = () => ok(q.result || {clients: []}); }); db.close();
         await window.__empurrar(JSON.stringify({agenda: state, assessments: av})); }}; });
@@ -277,12 +277,34 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     const enc = new TextEncoder().encode('uid-sem-sessao'); const h = require('node:crypto').createHash('sha256').update(enc).digest('hex');
     banco.set('exclusoesPublicas/' + h, {em: '2026-12-08T12:00:00Z'});
     const {ctx, pg} = await nova('/aluno.html', 'aluno-sem-sessao');
-    await pg.evaluate(async () => { localStorage.setItem('agendaPersonalUltimoAluno_v1', 'uid-sem-sessao'); localStorage.setItem('agenda_student_area_v2_uid-sem-sessao', '1');
+    await pg.evaluate(async () => { localStorage.setItem('agendaPersonalUltimoAluno_v1', JSON.stringify({uid: 'uid-sem-sessao', visto: '2026-12-01T00:00:00.000Z'})); localStorage.setItem('agenda_student_area_v2_uid-sem-sessao', '1');
       window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: null})}];
       window.__antesDaLimpeza = true; await APStudentDeletionCheck(); }).catch(() => {});
     await pg.waitForTimeout(1500);
     const r = await pg.evaluate(() => ({area: localStorage.getItem('agenda_student_area_v2_uid-sem-sessao'), marca: localStorage.getItem('agendaPersonalLimpeza_v1_uid-sem-sessao')}));
-    conferir('sessão encerrada: limpa pelo sinal público', r.area === null && !!r.marca, JSON.stringify(r));
+    conferir('sessão encerrada: limpa pelo sinal público (exclusão depois da última sessão)', r.area === null && !!r.marca, JSON.stringify(r));
+    await ctx.close();
+  }
+  {
+    // Sinal de uma exclusão ANTIGA e o mesmo login voltou (sessão válida depois dela): não apaga o cadastro novo.
+    banco.clear(); const h = require('node:crypto').createHash('sha256').update('uid-voltou').digest('hex');
+    banco.set('exclusoesPublicas/' + h, {em: '2026-11-01T12:00:00Z'});
+    const {ctx, pg} = await nova('/aluno.html', 'aluno-voltou');
+    await pg.evaluate(async () => { localStorage.setItem('agendaPersonalUltimoAluno_v1', JSON.stringify({uid: 'uid-voltou', visto: '2026-12-05T00:00:00.000Z'})); localStorage.setItem('agenda_student_area_v2_uid-voltou', 'cadastro-novo');
+      window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: null})}]; await APStudentDeletionCheck(); }).catch(() => {});
+    await pg.waitForTimeout(800);
+    conferir('sinal antigo não apaga os dados do cadastro novo', await pg.evaluate(() => localStorage.getItem('agenda_student_area_v2_uid-voltou')) === 'cadastro-novo');
+    await ctx.close();
+  }
+  {
+    // Conta DESATIVADA (pode ser reativada) não é tratada como excluída.
+    banco.clear();
+    const {ctx, pg} = await nova('/aluno.html', 'aluno-desativado');
+    await pg.evaluate(async () => { localStorage.setItem('agenda_student_area_v2_uid-off', 'fica');
+      window.APloadFirebase = async () => [{getApps: () => [{name: '[DEFAULT]'}]}, {getAuth: () => ({currentUser: {uid: 'uid-off', getIdToken: async force => { if (force) { const e = Error('x'); e.code = 'auth/user-disabled'; throw e; } return 't'; }}})}];
+      await APStudentDeletionCheck(); }).catch(() => {});
+    await pg.waitForTimeout(500);
+    conferir('conta desativada: nada é apagado', await pg.evaluate(() => localStorage.getItem('agenda_student_area_v2_uid-off')) === 'fica');
     await ctx.close();
   }
   {
@@ -377,7 +399,13 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);
     st = await statusTxt(pg); r = await leitura(pg);
     conferir('verificação: sincronização com conflito → recusa e nada é apagado', /conflitos/.test(st) && r.alunos.includes('s1') && !banco.get('usuarios/uid-ana').excluindo, st);
-    banco.set('usuarios/uid-ana', {...banco.get('usuarios/uid-ana'), professorId: 'outro-professor'}); await pg.evaluate(() => { window.__syncConflitos = 0; });
+    // Sincronização "ok" no aparelho, mas a conta no servidor não tem os mesmos alunos (algo local não foi enviado).
+    await pg.evaluate(() => { window.__syncConflitos = 0; window.__syncSemEnviar = true; state.students.push({id: 's-novo', name: 'Cadastrado agora'}); save(); });
+    await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);
+    st = await statusTxt(pg);
+    conferir('verificação: conta no servidor diferente deste aparelho → recusa e nada é apagado', /ainda não estão iguais/.test(st) && !banco.get('usuarios/uid-ana').excluindo, st);
+    await pg.evaluate(() => { window.__syncSemEnviar = false; });
+    banco.set('usuarios/uid-ana', {...banco.get('usuarios/uid-ana'), professorId: 'outro-professor'});
     await confirmar(pg, 's1'); await pg.click('#studentDeleteDialog [data-apx-go]'); await pg.waitForTimeout(800);
     st = await statusTxt(pg);
     conferir('verificação: login de outro professor → recusa e nada é apagado', /não pertence/.test(st) && !banco.get('usuarios/uid-ana').excluindo, st);
@@ -407,7 +435,8 @@ const aluno = (id, nome, extra = {}) => ({id, name: nome, studentType: 'presenci
     await pg.evaluate(() => { deleteStudent('s2'); }); await pg.waitForTimeout(100);
     const seg = await pg.evaluate(() => ({janela: document.getElementById('studentDeleteDialog').dataset.studentId, aviso: document.getElementById('toast')?.textContent || ''}));
     conferir('segunda exclusão durante a primeira: avisa, não troca a janela e não começa', seg.janela === 's1' && /Outra exclusão está em andamento/.test(seg.aviso) && !banco.get('usuarios/uid-bruno').excluindo, JSON.stringify(seg));
-    await pg.waitForTimeout(6000); latencia = 0;
+    for (let i = 0; i < 80 && banco.get('exclusoes/uid-ana')?.etapa !== 'concluida'; i++) await pg.waitForTimeout(250);
+    await pg.waitForTimeout(500); latencia = 0;
     const r = await leitura(pg);
     conferir('a primeira termina; o outro aluno intacto', !r.alunos.includes('s1') && r.alunos.includes('s2') && banco.get('exclusoes/uid-ana')?.etapa === 'concluida' && banco.has('usuarios/uid-bruno/sessoes/' + 'a'.repeat(64)));
     await ctx.close();

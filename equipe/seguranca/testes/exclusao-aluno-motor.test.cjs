@@ -335,3 +335,27 @@ test('revisões interrompidas: completas com o aluno saem; incompletas recentes 
   job=await E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:T});
   assert.equal(job.step,'feito');assert.equal(db.raw('professor/'+T+'/revisoes/o2'),null,'parada: apagada');
 });
+
+test('nunca apaga a revisão que virou a atual entre a leitura e a exclusão',async()=>{
+  const db=new FakeDb();seedStudent(db,'uid-1');
+  const dirty={agenda:{students:[{id:'s1',firebaseUid:'uid-1'}],payments:[]},assessments:{clients:[]}};
+  seedRevisions(db,emptySnap(),emptySnap());setRevision(db,'rx',dirty);// suja, ainda não é a atual
+  const get=db.get.bind(db);let leituras=0;
+  db.get=async p=>{if(p==='professor/'+T+'/agenda/atual'&&++leituras===2)db.docs.set(p,{revision:'rx',anterior:'r2',partes:1});return get(p);};
+  let job=E.newJob({uid:'uid-1',studentId:'s1'});
+  await assert.rejects(E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:T}),/cópia da conta/);
+  assert.ok(db.raw('professor/'+T+'/revisoes/rx/partes/0'),'a revisão que virou atual não foi apagada');
+});
+
+test('verificação compara CONTEÚDO dos demais alunos (mesma quantidade com conteúdo diferente é recusada)',()=>{
+  const st=baseState(),as=baseAssessments(),s1=st.students[0];
+  const r=E.planLocal({state:st,assessments:as,studentId:'s1'});
+  const a=E.othersView(st,as,'s1',s1),b=E.othersView(r.state,r.assessments,'s1',s1);
+  for(const k of Object.keys(a))assert.equal(E.stable(a[k]),E.stable(b[k]),'igual em '+k);
+  const mexe=(fn,k)=>{const x=JSON.parse(JSON.stringify(r.state)),y=JSON.parse(JSON.stringify(r.assessments));fn(x,y);const c=E.othersView(x,y,'s1',s1);assert.notEqual(E.stable(a[k]),E.stable(c[k]),'deveria acusar '+k);};
+  mexe(x=>{x.workoutPlans.find(p=>p.id==='p2').name='trocada'},'workoutPlans');
+  mexe(x=>{x.payments.find(p=>p.id==='a').amount=999},'payments');// pagamento recebido do excluído alterado
+  mexe(x=>{x.lessons.find(l=>l.id==='l3').time='06:00'},'lessons');// aula compartilhada alterada
+  mexe(x=>{x.exerciseCatalog[0].id='outro'},'exerciseCatalog');// recurso compartilhado
+  mexe((x,y)=>{y.clients.find(c=>c.id==='c2').name='x'},'__avaliacoes');
+});

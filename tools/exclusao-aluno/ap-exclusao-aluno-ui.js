@@ -226,7 +226,12 @@ async function verify(sid,uid){
   if(tuid){
     const sync=window.APTeacherSync;
     try{if(sync?.sync)await sync.sync();}catch(e){throw Error('A agenda não sincronizou ('+(e?.message||'erro')+'). Sincronize antes de excluir. Nada foi apagado.');}
-    const st=sync?.status?.();if(st&&(st.busy||Number(st.conflicts)>0))throw Error('A sincronização da agenda está pendente ou com conflitos. Resolva antes de excluir. Nada foi apagado.');
+    const st=sync?.status?.();if(!st||st.busy||Number(st.conflicts)>0)throw Error('A sincronização da agenda está pendente ou com conflitos. Resolva antes de excluir. Nada foi apagado.');
+    // Confirma no servidor: a revisão atual da conta é a que este aparelho conhece e tem os mesmos alunos, aulas, fichas
+    // e pagamentos deste aparelho (nada local ficou sem enviar).
+    let remote=null;try{remote=await D.readCurrentSnapshot(await rest(),tuid);}catch(_){remote=null;}
+    if(!remote||(st.revision&&st.revision!==remote.revision)||!D.sameAgenda(state,remote.snapshot&&remote.snapshot.agenda))
+      throw Error('A agenda deste aparelho e a da conta ainda não estão iguais. Sincronize e tente de novo. Nada foi apagado.');
     if(uid){let u;try{u=await (await rest()).get('usuarios/'+uid);}catch(e){throw Error((e?.status===403?'O login deste aluno não pertence a esta agenda.':'Não deu para conferir o login do aluno.')+' Nada foi apagado.');}
       if(u&&(u.perfil!=='aluno'||u.professorId!==tuid))throw Error('O login deste aluno não pertence a esta agenda. Nada foi apagado.');}
   }

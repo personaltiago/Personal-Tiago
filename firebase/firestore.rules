@@ -282,14 +282,15 @@ service cloud.firestore {
       let p = get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
       return p.get('perfil', '') == 'aluno' && p.get('professorId', '') == teacherUid && p.get('ativo', false) == true;
     }
-    // Sinal público mínimo da exclusão: nome = SHA-256 do login; só o campo "em". Lido por quem já sabe o login (o
-    // aparelho do aluno, mesmo depois de o login ser apagado); ninguém lista. Só o professor cria; nunca muda nem some.
+    // Sinal público mínimo da exclusão: nome = SHA-256 do login; só o campo "em" (data da exclusão mais recente desse
+    // login; atualizada a cada nova exclusão). Lido por quem já sabe o login (o aparelho do aluno, mesmo depois de o login
+    // ser apagado); ninguém lista. Só o professor grava; pode apagar quando terminar o prazo de guarda.
     match /exclusoesPublicas/{hash} {
       allow get: if true;
       allow list: if false;
-      allow create: if teacher() && hash.matches('^[a-f0-9]{64}$')
+      allow create, update: if teacher() && hash.matches('^[a-f0-9]{64}$')
         && request.resource.data.keys().hasOnly(['em']) && request.resource.data.em == request.time;
-      allow update, delete: if false;
+      allow delete: if teacher();
     }
     // Push tokens are server-only (Admin SDK/IAM); clients never enumerate them.
     match /avisosAparelhos/{document=**} { allow read, write: if false; }

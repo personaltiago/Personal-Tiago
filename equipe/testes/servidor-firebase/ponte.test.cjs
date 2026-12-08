@@ -6,19 +6,22 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 const TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1',ORIGEM='https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
 const BASE='https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
 const banco=new Map();let relogio=0;const chamadasServidorAntigo=[];
-let falharEvolucao=false,travarFirestore=false;
+let falharEvolucao=false,travarFirestore=false,perderRespostaPonteiro=false,negarPonteiro=false,negarListaExclusoes=false;
 const docJson=(p,d)=>({name:'projects/x/databases/(default)/documents/'+p,fields:d.fields,updateTime:d.updateTime});
 async function falso(url,init={}){
  if(!url.startsWith(BASE)){chamadasServidorAntigo.push(url);return new Response('{"antigo":true}',{status:200})}
  const u=new URL(url),p=decodeURIComponent(u.pathname.split('/documents/')[1]),m=(init.method||'GET').toUpperCase();
  if(travarFirestore)return new Promise((_,rej)=>init.signal.addEventListener('abort',()=>rej(new Error('abortado'))));
  if(falharEvolucao&&m!=='GET'&&p.includes('/evolucao/atual'))return new Response('{"error":{"status":"UNAVAILABLE"}}',{status:503});
+ if(negarListaExclusoes&&m==='GET'&&p==='exclusoes')return new Response('{"error":{"status":"PERMISSION_DENIED"}}',{status:403});
+ if(negarPonteiro&&m==='PATCH'&&p.endsWith('/agenda/atual'))return new Response('{"error":{"status":"PERMISSION_DENIED"}}',{status:403});
  const segs=p.split('/');const ehColecao=segs.length%2===1;
  if(m==='GET'&&!ehColecao){const d=banco.get(p);return d?new Response(JSON.stringify(docJson(p,d)),{status:200}):new Response('{}',{status:404})}
  if(m==='GET'&&ehColecao){const filhos=[...banco.keys()].filter(k=>k.startsWith(p+'/')&&k.split('/').length===segs.length+1).sort();const ini=Number(u.searchParams.get('pageToken')||0),n=Number(u.searchParams.get('pageSize')||50);
   const pag=filhos.slice(ini,ini+n);return new Response(JSON.stringify({documents:pag.map(k=>docJson(k,banco.get(k))),...(ini+n<filhos.length?{nextPageToken:String(ini+n)}:{})}),{status:200})}
  if(m==='POST'){const id=u.searchParams.get('documentId'),k=p+'/'+id;if(banco.has(k))return new Response(JSON.stringify({error:{status:'ALREADY_EXISTS'}}),{status:409});banco.set(k,{fields:JSON.parse(init.body).fields,updateTime:'t'+(++relogio)});return new Response(JSON.stringify(docJson(k,banco.get(k))),{status:200})}
  if(m==='PATCH'){const ex=u.searchParams.get('currentDocument.exists'),ut=u.searchParams.get('currentDocument.updateTime'),atual=banco.get(p);
+  if(perderRespostaPonteiro&&p.endsWith('/agenda/atual')){perderRespostaPonteiro=false;banco.set(p,{fields:JSON.parse(init.body).fields,updateTime:'t'+(++relogio)});throw new Error('conexão caiu depois de gravar');}
   if(ex==='false'&&atual||ut&&(!atual||atual.updateTime!==ut))return new Response(JSON.stringify({error:{status:'FAILED_PRECONDITION'}}),{status:400});
   banco.set(p,{fields:JSON.parse(init.body).fields,updateTime:'t'+(++relogio)});return new Response(JSON.stringify(docJson(p,banco.get(p))),{status:200})}
  if(m==='DELETE'){banco.delete(p);return new Response('{}',{status:200})}
@@ -283,4 +286,27 @@ test('exclusão: aluno que só existia na agenda (sem login) também é filtrado
  assert.equal(r.status,201);
  const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');
  assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-ok']);assert.deepEqual(g.body.snapshot.agenda.lessons,[]);
+});
+
+test('ponteiro gravado mas resposta perdida: a revisão NÃO é apagada e a sincronização conta como feita',async()=>{
+ banco.delete('professor/'+TEACHER+'/agenda/atual');perderRespostaPonteiro=true;
+ const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:null,mutationId:'mutacao-resposta-perdida-01',snapshot:{agenda:{students:[{id:'st-a'}]},assessments:{clients:[]}}});
+ assert.equal(r.status,201,JSON.stringify(r.body));
+ const ptr=banco.get('professor/'+TEACHER+'/agenda/atual').fields;const rev=ptr.revision.stringValue;
+ assert.ok(banco.has('professor/'+TEACHER+'/revisoes/'+rev+'/partes/0'),'revisão atual intacta');
+ const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');assert.equal(g.status,200);assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-a']);
+});
+test('ponteiro recusado pelas regras: a revisão nova (não usada) é apagada; a atual fica',async()=>{
+ const atual=banco.get('professor/'+TEACHER+'/agenda/atual').fields.revision.stringValue;negarPonteiro=true;
+ const antes=[...banco.keys()].filter(k=>k.includes('/revisoes/')).length;
+ const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:atual,mutationId:'mutacao-recusada-000001',snapshot:{agenda:{students:[{id:'st-b'}]},assessments:{clients:[]}}});
+ negarPonteiro=false;assert.equal(r.status,409);
+ assert.equal([...banco.keys()].filter(k=>k.includes('/revisoes/')).length,antes,'nenhuma revisão nova sobrou');
+ assert.ok(banco.has('professor/'+TEACHER+'/revisoes/'+atual+'/partes/0'),'a atual continua');
+});
+test('regras atuais (antes de publicar as novas): ler exclusoes é negado e a sincronização continua',async()=>{
+ negarListaExclusoes=true;const atual=banco.get('professor/'+TEACHER+'/agenda/atual').fields.revision.stringValue;
+ const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:atual,mutationId:'mutacao-regras-atuais-01',snapshot:{agenda:{students:[{id:'st-c'}]},assessments:{clients:[]}}});
+ const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');negarListaExclusoes=false;
+ assert.equal(r.status,201,JSON.stringify(r.body));assert.equal(g.status,200);assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-c']);
 });

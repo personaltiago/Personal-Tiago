@@ -213,7 +213,7 @@ test('ids excluídos sem login: só no lote que sobe o contador; nunca mudam, so
   await assertSucceeds(getDoc(ref));await assertFails(getDoc(doc(ctx('ex-g'),'professor',TEACHER,'excluidos','st-so-agenda')));
 });
 
-test('sinal público da exclusão: qualquer um lê um documento pelo nome; ninguém lista; só o professor cria',async()=>{
+test('sinal público da exclusão: qualquer um lê um documento pelo nome; ninguém lista; só o professor grava ou apaga',async()=>{
   const h='c'.repeat(64);const anon=env.unauthenticatedContext().firestore();
   await assertFails(setDoc(doc(ctx('ex-g'),'exclusoesPublicas',h),{em:serverTimestamp()}));
   await assertFails(setDoc(doc(prof(),'exclusoesPublicas','nao-e-hash'),{em:serverTimestamp()}));
@@ -222,5 +222,9 @@ test('sinal público da exclusão: qualquer um lê um documento pelo nome; ningu
   await assertSucceeds(getDoc(doc(anon,'exclusoesPublicas',h)));
   await assertSucceeds(getDoc(doc(anon,'exclusoesPublicas','d'.repeat(64))));// inexistente: só diz que não existe
   await assertFails(getDocs(collection(anon,'exclusoesPublicas')));
-  await assertFails(updateDoc(doc(prof(),'exclusoesPublicas',h),{em:serverTimestamp()}));await assertFails(deleteDoc(doc(prof(),'exclusoesPublicas',h)));
+  // Nova exclusão do mesmo login: o professor atualiza só a data. Ninguém mais grava; o professor pode apagar (prazo de guarda).
+  await assertSucceeds(updateDoc(doc(prof(),'exclusoesPublicas',h),{em:serverTimestamp()}));
+  await assertFails(updateDoc(doc(prof(),'exclusoesPublicas',h),{em:'2020-01-01'}));
+  await assertFails(updateDoc(doc(ctx('ex-g'),'exclusoesPublicas',h),{em:serverTimestamp()}));await assertFails(deleteDoc(doc(anon,'exclusoesPublicas',h)));
+  await assertSucceeds(deleteDoc(doc(prof(),'exclusoesPublicas',h)));
 });

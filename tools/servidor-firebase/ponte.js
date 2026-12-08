@@ -315,7 +315,9 @@ const EXCLUSOES_LOCAL='agendaPersonalExclusoes_v1';
 async function excluidos(db){
  const D=global.APStudentDeletion;if(!D?.filterIncoming)throw new ApiError(503,'Atualize o aplicativo para sincronizar a agenda.');
  const ctrl=await db.get('professor/'+TEACHER+'/controle/exclusoes');const n=Number(ctrl?.n)||0;
- const marcadores=[];let next=null;for(let k=0;k<40;k++){const r=await db.listar('exclusoes',next);for(const d of r.docs)marcadores.push({uid:d.id,studentId:d.studentId,etapa:d.etapa,historicoIds:Array.isArray(d.historicoIds)?d.historicoIds:[]});next=r.next;if(!next)break}
+ // Regras atuais (antes de publicar as novas): ler exclusoes é negado e nenhuma exclusão no servidor pode existir
+ // (as regras atuais não deixam criar marcador). A sincronização segue sem esse filtro, em vez de parar.
+ const marcadores=[];let next=null;for(let k=0;k<40;k++){let r;try{r=await db.listar('exclusoes',next)}catch(e){if(e instanceof ApiError&&e.status===403)break;throw e}for(const d of r.docs)marcadores.push({uid:d.id,studentId:d.studentId,etapa:d.etapa,historicoIds:Array.isArray(d.historicoIds)?d.historicoIds:[]});next=r.next;if(!next)break}
  // Ids da agenda excluídos, com ou sem login (professor/{T}/excluidos).
  const ids=[];next=null;for(let k=0;k<40;k++){const r=await db.listar('professor/'+TEACHER+'/excluidos',next);for(const d of r.docs)ids.push({studentId:d.id});next=r.next;if(!next)break}
  let local=[];try{local=JSON.parse(global.localStorage?.getItem(EXCLUSOES_LOCAL)||'{}').tombstones||[]}catch(_){}
@@ -348,19 +350,30 @@ async function teacherAgenda(db,uid,init,url){
  // (o app não consegue listar partes sem o principal) e a exclusão definitiva consegue conferir e limpar.
  await db.gravar('professor/'+TEACHER+'/revisoes/'+revision,{updatedAt,partes});
  for(let i=0;i<partes;i++)await db.gravar('professor/'+TEACHER+'/revisoes/'+revision+'/partes/'+i,{dado:texto.slice(i*PARTE,(i+1)*PARTE)});
- let ok;try{ok=await db.gravar('professor/'+TEACHER+'/agenda/atual',{revision,updatedAt,mutationId:body.mutationId,digest,partes,anterior:ptr?.revision||'',partesAnterior:ptr?.partes||0,exclusoesN},ptr?ptr.__updateTime:null)}
- // Recusado pelas regras: uma exclusão começou depois da leitura da lista (contador mudou). A revisão nova pode ter o
- // aluno: é apagada, e o aparelho sincroniza de novo com a lista nova.
- catch(e){await apagarRevisao(db,revision,partes).catch(()=>{});if(e instanceof ApiError&&e.status===403)throw new ApiError(409,'Um aluno foi excluído enquanto a agenda era enviada. Sincronize novamente.');throw e}
- if(!ok){await apagarRevisao(db,revision,partes);throw new ApiError(409,'Outra agenda foi enviada ao mesmo tempo. Sincronize novamente.')}
+ let ok,erro=null;try{ok=await db.gravar('professor/'+TEACHER+'/agenda/atual',{revision,updatedAt,mutationId:body.mutationId,digest,partes,anterior:ptr?.revision||'',partesAnterior:ptr?.partes||0,exclusoesN},ptr?ptr.__updateTime:null)}catch(e){erro=e}
+ if(erro||!ok){
+  // Antes de apagar a revisão nova, confere no servidor se o ponteiro não passou a apontar para ela (resposta perdida
+  // depois de gravar). Se passou, a gravação deu certo. Se não deu para conferir, nada é apagado.
+  let atual=null,conferido=false;try{atual=await db.get('professor/'+TEACHER+'/agenda/atual');conferido=true}catch(_){}
+  if(conferido&&atual?.revision===revision)ok=true;
+  else{
+   const recusado=!erro||(erro instanceof ApiError&&(erro.status===403||erro.status===409));
+   if(conferido&&recusado)await apagarSeNaoAtual(db,revision,partes).catch(()=>{});
+   if(erro instanceof ApiError&&erro.status===403)throw new ApiError(409,'Um aluno foi excluído enquanto a agenda era enviada. Sincronize novamente.');
+   if(erro)throw erro;
+   throw new ApiError(409,'Outra agenda foi enviada ao mesmo tempo. Sincronize novamente.');
+  }
+ }
  // Guarda a atual e a anterior; apaga a de antes da anterior.
- if(ptr?.anterior)apagarRevisao(db,ptr.anterior,ptr.partesAnterior).catch(()=>{});
+ if(ptr?.anterior)apagarSeNaoAtual(db,ptr.anterior,ptr.partesAnterior).catch(()=>{});
  // A agenda já foi gravada; a evolução é propagada à parte. Falha nela não é sucesso integral: informa a pendência.
  let evolucaoPendente=0;
  try{evolucaoPendente=(await publicarEvolucao(db,snapshot,revision,updatedAt))?.falhas?.length||0}catch(_){evolucaoPendente=1}
  if(evolucaoPendente)console.error("evolucao pendente de propagacao: "+evolucaoPendente+" aluno(s)");
  return resposta({saved:true,revision,updatedAt,...(evolucaoPendente?{evolucaoPendente}:{})},201);
 }
+// Nunca apaga a revisão que o ponteiro está usando (relido do servidor na hora).
+async function apagarSeNaoAtual(db,rev,partes){const atual=await db.get('professor/'+TEACHER+'/agenda/atual');if(!rev||atual?.revision===rev)return false;await apagarRevisao(db,rev,partes);return true}
 async function apagarRevisao(db,rev,partes){for(let i=0;i<partes;i++)await db.apagar('professor/'+TEACHER+'/revisoes/'+rev+'/partes/'+i);await db.apagar('professor/'+TEACHER+'/revisoes/'+rev)}
 // Evolução de cada aluno com conta: o mesmo cálculo que o servidor antigo fazia na hora da consulta.
 async function publicarEvolucao(db,snapshot,revision,updatedAt){
