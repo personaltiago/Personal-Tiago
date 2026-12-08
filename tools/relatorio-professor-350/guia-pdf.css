@@ -1,0 +1,21 @@
+.individual-guia .report-section,.individual-roteiro .report-section,.individual-explicados .report-section{margin-top:calc(14px * var(--pdf-density))}
+.individual-guia .report-section-title,.individual-roteiro .report-section-title,.individual-explicados .report-section-title{font-size:calc((calc(15.5px * var(--pdf-type))) * var(--ap-ts,1));margin:0 0 7px;display:flex;align-items:baseline;gap:10px}
+.apg-meta{margin:0 0 10px;color:#35283d;font-size:calc((calc(13px * var(--pdf-type))) * var(--ap-ts,1))}
+.apg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.apg-cell{background:#f5effa;border-radius:10px;padding:11px 14px;min-width:0}
+.apg-cell h3{margin:0 0 5px;font-size:calc((calc(12px * var(--pdf-type))) * var(--ap-ts,1));letter-spacing:.9px;text-transform:uppercase;color:#542176;font-weight:700}
+.apg-cell ul{margin:0;padding-left:16px}.apg-cell li{margin:2px 0;line-height:1.38;font-size:calc((calc(13px * var(--pdf-type))) * var(--ap-ts,1));color:#302437}
+.apg-cell p{margin:0;font-size:calc((calc(13px * var(--pdf-type))) * var(--ap-ts,1));color:#302437}
+.apg-tag{flex:none;font-size:calc((9.5px) * var(--ap-ts,1));letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:20px;font-weight:700;line-height:1.5}
+.apg-tag-conferir{background:#fdeadb;color:#8a3d00}.apg-tag-atencao{background:#fbe4eb;color:#8c1d3f}.apg-tag-info{background:#ece4f4;color:#542176}
+.apg-valor{margin-left:auto;font-weight:700;color:#542176;white-space:nowrap}
+.apg-texto{margin:0 0 6px;color:#302437;line-height:1.45}
+.apg-box{border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.42;color:#2a2030;font-size:calc((calc(13.3px * var(--pdf-type))) * var(--ap-ts,1))}
+.apg-box b{display:block;font-size:calc((9.5px) * var(--ap-ts,1));letter-spacing:1.1px;text-transform:uppercase;margin-bottom:2px}
+.apg-voce{background:#f5effa;border-left:3px solid #8b49bb}.apg-voce b{color:#542176}
+.apg-aluno{background:#eef5f1;border-left:3px solid #3f7d61}.apg-aluno b{color:#24583f}
+.apg-indicador p{margin:0 0 3px;line-height:1.4;color:#302437;font-size:calc((calc(13px * var(--pdf-type))) * var(--ap-ts,1))}
+.apg-indicador p b,.apg-cuidado b{color:#211728}
+.apg-cuidado{margin:5px 0 0;color:#4a3d52;font-size:calc((calc(12.3px * var(--pdf-type))) * var(--ap-ts,1));line-height:1.38}
+.apg-tabela th{text-align:left}.apg-marcar td{color:#8a3d00;font-weight:600}.apg-fora td{color:#7d7084}
+.apg-notas{min-height:190px;border:1px solid #d8c9e2;border-radius:10px;padding:10px 14px;white-space:pre-wrap;color:#302437;background:repeating-linear-gradient(#fff 0 31px,#e7dcef 31px 32px)}

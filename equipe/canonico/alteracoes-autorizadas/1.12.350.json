@@ -1,0 +1,39 @@
+{
+ "versao": "1.12.350",
+ "sequencia": 456,
+ "titulo": "Avaliação: guia do professor no PDF",
+ "base": {
+  "referencia": "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel",
+  "impressao": "95b3239030a235951f98fc92c0f28c336c394b7d5b569939a174e30f1221a622"
+ },
+ "pedido": "Tiago (07/12/2026 18:23 e 19:33; limites aprovados em 08/12/2026 06:32 e 06:47; integração aprovada às 06:49): o PDF da avaliação deve explicar os resultados, cruzar os indicadores e trazer em cada parte uma explicação para ele e uma fala pronta para o aluno; e o texto do método dizia 24,9 quando o cálculo usa 25,0.",
+ "aprovado_por": "PENDENTE: aprovação do pacote pronto, para assinar, ainda não foi dada.",
+ "gerador": "tools/gerar-350.cjs (avaliacoes.html: bloco novo ap-relatorio-professor, estilos acrescentados no fim de pdf-page-layout-source e quatro trocas exatas fora dos blocos)",
+ "alteracoes": [
+  {
+   "pagina": "avaliacoes.html",
+   "id": "ap-relatorio-professor",
+   "antes": null,
+   "depois": "aa8514dda74725e3ad129026813b0e93f7ae1d46795c2fc80b1bf5de75fc045f",
+   "motivo": "Bloco novo: motor de regras (tools/relatorio-professor-350/relatorio-professor.js) e páginas do guia com os botões 'Guia do professor: ligado/desligado' e 'Copiar roteiro' (guia-pdf.js). Sem rede; só guarda no aparelho a escolha ligado/desligado."
+  },
+  {
+   "pagina": "avaliacoes.html",
+   "id": "pdf-page-layout-source",
+   "antes": "72ec4d3862afac5255056c84329b31f284c42266de19ca75ccb934279fd9ecb6",
+   "depois": "6409f6c04b466c017c0fd13a6c85d2ac7466ec2840f326f035072abe0f88c690",
+   "motivo": "Estilos das páginas do guia (classes apg-* e individual-guia/roteiro/explicados) acrescentados no fim. Nenhuma regra existente muda."
+  },
+  {
+   "pagina": "avaliacoes.html",
+   "id": "#fora-dos-blocos",
+   "antes": "eea61afb86a827b071e0f59168ca092501d75aa3af9c8333f59a77b392a84d09",
+   "depois": "e92f960c74985039642ac427917c203ab59915e18302afdabb43f910ab60bccd",
+   "motivo": "(1) apGuiaProfessorPaginas e window.apRefazerRelatorio antes de separateIndividualReportPages; (2) as páginas do guia entram depois da síntese (protegido por try/catch: se falhar, o PDF sai como antes); (3) método: 'peso correspondente a 24,9' passa a 'ao limite de 25,0' (o cálculo já usava 25,0); (4) rangeShort '18,5–24,9' passa a '18,5 a <25,0'. Mais a posição do bloco novo antes de </body>."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.349 tira o guia e volta o texto do método para 24,9."
+ ]
+}
