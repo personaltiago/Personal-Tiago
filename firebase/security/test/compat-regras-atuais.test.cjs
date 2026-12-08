@@ -37,7 +37,7 @@ test('regras atuais: a sincronização da agenda do professor continua funcionan
   const g=await ponte(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');
   assert.equal(g.status,200,JSON.stringify(g.body));assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['s-ana','s-bia']);
   const r2=await ponte(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:g.body.revision,mutationId:'compat-mutacao-000002',snapshot:{...snap,agenda:{...snap.agenda,students:[snap.agenda.students[0]]}}});
-  assert.equal(r2.status,201,'segunda sincronização (ponteiro com exclusoesN) também passa');
+  assert.equal(r2.status,201,'segunda sincronização (ponteiro com exclusoesN) também passa: '+JSON.stringify(r2.body)+' base '+g.body.revision);
 });
 
 test('regras atuais: a exclusão de aluno com login é recusada pelo servidor e NADA é apagado',async()=>{
