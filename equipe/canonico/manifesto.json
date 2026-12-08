@@ -1250,7 +1250,7 @@
    "titulo": "Descanso: som do fim sem atraso",
    "status": {
     "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-359.cjs a partir de 1.12.358/464 (referência assinada): o som personalizado do fim do descanso é decodificado quando o descanso começa, e não na hora de tocar (componente ap-workout-audio, as duas cópias); SHA-256 a23bdaf56208f201aadd544f47d24f845c1dab1f671d5e12fb2abb2ea4b86823",
-    "aprovado": "não (o Tiago autorizou mexer no som do descanso às 09:01, 'Pode'; o pacote ainda espera a aprovação dele para mesclar e assinar)",
+    "aprovado": "sim: o Tiago autorizou a mudança às 09:01 ('Pode') e aprovou mesclar e assinar às 09:14 ('Ok pode mesclar me manda o arquivo')",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",
