@@ -6,7 +6,7 @@
   "referencia": "pacote-1-12-359-descanso-som-do-fim-sem-atraso",
   "impressao": "2d38e70d627111d101528d73978304d62afe2ffc32c9e6fdffe9a79e6bdeaf39"
  },
- "pedido": "Tiago (08/12/2026 10:45): exclusão incompleta de dados (excluir o aluno não apaga os dados associados). 11:01: aprovou o desenvolvimento com 22 itens (Spark, sem exclusão automática, operações separadas, cascata, retomada, financeiro preservado, confirmação explícita, testes). 11:19: pediu prosseguir com a integração no app, PR em rascunho, com 15 correções da revisão independente. Áreas protegidas tocadas com pedido específico: Firebase (regras, em arquivo; não publicadas) e dados de alunos (exclusão só por ação do professor com a confirmação EXCLUIR).",
+ "pedido": "Tiago (08/12/2026 10:45): exclusão incompleta de dados (excluir o aluno não apaga os dados associados). 11:01: aprovou o desenvolvimento com 22 itens (Spark, sem exclusão automática, operações separadas, cascata, retomada, financeiro preservado, confirmação explícita, testes). 11:19: pediu prosseguir com a integração no app, PR em rascunho, com 15 correções da revisão independente. Áreas protegidas tocadas com pedido específico: Firebase (regras, em arquivo; não publicadas) e dados de alunos (exclusão só por ação do professor com a confirmação EXCLUIR). 12:04: revisão independente com 19 ajustes (pendência mantida na dúvida, adoção pelo marcador, lote preso à geração, histórico de ids, documentos de treino conferidos, limpeza do aluno, contador de exclusões na sincronização, aviso de 30 dias, reversão corrigida).",
  "aprovado_por": "Tiago: desenvolvimento e integração autorizados em 08/12/2026 11:01 e 11:19. Pacote AINDA NÃO aprovado para mesclar, assinar ou publicar.",
  "gerador": "tools/gerar-360.cjs (motor tools/exclusao-aluno/exclusao-aluno.js; tela tools/exclusao-aluno/ap-exclusao-aluno-ui.js; aluno tools/exclusao-aluno/ap-exclusao-aluno-aluno.js; ponte tools/servidor-firebase/ponte.js, a anterior em tools/exclusao-aluno/ponte-359.js)",
  "alteracoes": [
@@ -14,22 +14,22 @@
    "pagina": "index.html",
    "id": "ap-exclusao-aluno",
    "antes": null,
-   "depois": "93d72172fddb20790c8842f28215bba9052e7547fa328cd4f986003d39bbcedc",
+   "depois": "4a064d7d82fb2078b6302522cdf39e9b526373369d57910dd1a4a8cb3263c46e",
    "motivo": "Bloco novo: motor da exclusão definitiva (tools/exclusao-aluno/exclusao-aluno.js). Sem tela. Precisa vir antes da ponte, que o usa para filtrar alunos excluídos na cópia da conta."
   },
   {
    "pagina": "index.html",
    "id": "ap-servidor-firebase",
    "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
-   "depois": "52dc286c20d5b69b5f1aac6cc073926787c84b00ed208a99c2e85fed7a2bfe91",
-   "motivo": "Ponte (tools/servidor-firebase/ponte.js): a cópia da conta do professor não recebe nem devolve aluno excluído (marcadores exclusoes/{uid} e lista local), e o ponteiro passa a levar exclusoesV:1 (as regras novas recusam aparelho desatualizado). Sem o motor, a sincronização da agenda para com aviso. Componente nas duas páginas, mesmo texto."
+   "depois": "fec23022bd8ca8927632ed64bf00063f49df7ecd903977aa88c89bac892d4ccd",
+   "motivo": "Ponte (tools/servidor-firebase/ponte.js): lê o contador de exclusões antes da lista de excluídos, filtra excluídos (inclusive ids antigos do histórico) ao enviar e ao receber a cópia da conta, grava exclusoesN no ponteiro e apaga a revisão recusada. Sem o motor, a sincronização da agenda para com aviso. Mesmo texto nas duas páginas."
   },
   {
    "pagina": "index.html",
    "id": "ap-exclusao-aluno-aluno",
    "antes": null,
-   "depois": "07277b2a64a3d2c0c21dac45130b8db3c289522e7bd0fc0e7815e26bb06187e6",
-   "motivo": "Bloco novo (aluno): ao voltar a ter internet, o aparelho de um login excluído apaga o que guardou desse login, uma vez por exclusão. Não roda para o professor."
+   "depois": "70bceccacf8d4daf0b127b9a4efd4f112af8048b0f51c623bbd0553e5cdb4d72",
+   "motivo": "Bloco novo (aluno): o aparelho de um login excluído (marcador, ou login já apagado segundo o Firebase) apaga o localStorage desse login e os PDFs sem dono, uma vez por exclusão, e recarrega a página. Não roda para o professor."
   },
   {
    "pagina": "index.html",
@@ -42,22 +42,22 @@
    "pagina": "professor.html",
    "id": "ap-exclusao-aluno",
    "antes": null,
-   "depois": "93d72172fddb20790c8842f28215bba9052e7547fa328cd4f986003d39bbcedc",
+   "depois": "4a064d7d82fb2078b6302522cdf39e9b526373369d57910dd1a4a8cb3263c46e",
    "motivo": "Bloco novo: motor da exclusão definitiva (tools/exclusao-aluno/exclusao-aluno.js). Sem tela. Precisa vir antes da ponte, que o usa para filtrar alunos excluídos na cópia da conta."
   },
   {
    "pagina": "professor.html",
    "id": "ap-servidor-firebase",
    "antes": "df921ee4af31baef6c802e33b9f419125b26e561e239557fb7f520afb7a7b6f6",
-   "depois": "52dc286c20d5b69b5f1aac6cc073926787c84b00ed208a99c2e85fed7a2bfe91",
-   "motivo": "Ponte (tools/servidor-firebase/ponte.js): a cópia da conta do professor não recebe nem devolve aluno excluído (marcadores exclusoes/{uid} e lista local), e o ponteiro passa a levar exclusoesV:1 (as regras novas recusam aparelho desatualizado). Sem o motor, a sincronização da agenda para com aviso. Componente nas duas páginas, mesmo texto."
+   "depois": "fec23022bd8ca8927632ed64bf00063f49df7ecd903977aa88c89bac892d4ccd",
+   "motivo": "Ponte (tools/servidor-firebase/ponte.js): lê o contador de exclusões antes da lista de excluídos, filtra excluídos (inclusive ids antigos do histórico) ao enviar e ao receber a cópia da conta, grava exclusoesN no ponteiro e apaga a revisão recusada. Sem o motor, a sincronização da agenda para com aviso. Mesmo texto nas duas páginas."
   },
   {
    "pagina": "professor.html",
    "id": "ap-exclusao-aluno-ui",
    "antes": null,
-   "depois": "6f6928f944d7be215ceec613a1dfba95d880d44fa839d2de786e9cedaa36f58f",
-   "motivo": "Bloco novo (professor): janela Excluir aluno definitivamente (confirmação EXCLUIR), trava no servidor antes de apagar, exclusão neste aparelho (agenda, avaliações, documentos de treino), no Firebase e na cópia da conta, retomada e conferência. Substitui window.deleteStudent; Arquivar não muda."
+   "depois": "6ab3d3513197a0f783279e3c063078b82503ccb585df555edd24bf03a949fd6b",
+   "motivo": "Bloco novo (professor): janela Excluir aluno definitivamente (EXCLUIR), início no servidor antes de apagar (pendência mantida se a resposta se perder), adoção de exclusões iniciadas no servidor, exclusão local com documentos de treino conferidos, Firebase e cópia da conta, retomada e conferência; filtro contra backup antigo; aviso de 30 dias no cartão de atraso do Financeiro (só avisa, envolve renderFinance sem mudar o cartão). Substitui window.deleteStudent; Arquivar não muda."
   },
   {
    "pagina": "professor.html",
@@ -69,6 +69,7 @@
  ],
  "remocoes": [],
  "reversoes": [
-  "Reinstalar o 1.12.359 volta ao Excluir aluno antigo (só este aparelho). Atenção: com as regras novas publicadas, o 1.12.359 não consegue mais trocar a cópia da conta (falta exclusoesV); publique as regras só depois de instalar o 1.12.360, e para reverter o app reverta também as regras."
+  "Reinstalar o 1.12.359 volta ao Excluir aluno antigo e tira o aviso de 30 dias. NÃO recupera nada que já tenha sido excluído: dados apagados só voltam de um backup feito antes (e o 1.12.360 filtra alunos excluídos ao restaurar; para restaurar de propósito seria preciso outra mudança).",
+  "Com as regras novas publicadas, o 1.12.359 não troca a cópia da conta (falta exclusoesN). Para voltar o app, volte também as regras anteriores; voltar as regras não desfaz exclusões já feitas."
  ]
 }
