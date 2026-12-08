@@ -100,12 +100,16 @@ test('workout limit remains 650000 UTF-8 bytes, including non-ASCII text',async(
   await assertSucceeds(setDoc(ref,{...area('alice'),payload:exact}));
   await assertFails(setDoc(ref,{...area('alice'),payload:over}));
 });
-test('teacher own document remains usable; deleting a linked profile works without opening push tokens',async()=>{
+test('teacher own document remains usable; deleting a linked profile needs the exclusion marker, without opening push tokens',async()=>{
   const db=ctx(TEACHER);
   await assertSucceeds(updateDoc(doc(db,'usuarios',TEACHER),{nome:'Professor teste'}));
   await assertFails(deleteDoc(doc(db,'usuarios',TEACHER)));
   await assertFails(getDoc(doc(db,'avisosAparelhos',TEACHER,'aparelhos','private-token')));
   await assertFails(setDoc(doc(db,'avisosAparelhos',TEACHER,'aparelhos','new'),{token:'fixture'}));
+  // Desde 08/12/2026 a exclusão do cadastro exige o marcador exclusoes/{uid} e a trava (ver exclusao-aluno.test.cjs).
+  await assertFails(deleteDoc(doc(db,'usuarios','new-photo')));
+  await assertSucceeds(setDoc(doc(db,'exclusoes','new-photo'),{uid:'new-photo',professorId:TEACHER,studentId:'st-new-photo',etapa:'iniciada',iniciadaEm:serverTimestamp()}));
+  await assertSucceeds(updateDoc(doc(db,'usuarios','new-photo'),{excluindo:true,ativo:false}));
   await assertSucceeds(deleteDoc(doc(db,'usuarios','new-photo')));
 });
 test('unknown collections and arbitrary nested paths stay denied',async()=>{
