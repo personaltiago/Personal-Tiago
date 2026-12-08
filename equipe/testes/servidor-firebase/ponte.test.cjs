@@ -25,6 +25,7 @@ async function falso(url,init={}){
  return new Response('{}',{status:400});
 }
 const window={fetch:falso,location:{origin:'https://agenda-personal-bdb58.web.app'}};
+new Function('window','globalThis',fs.readFileSync(path.resolve(__dirname,'../../../tools/exclusao-aluno/exclusao-aluno.js'),'utf8'))(window,window);
 new Function('window','globalThis',fs.readFileSync(path.resolve(__dirname,'../../../tools/servidor-firebase/ponte.js'),'utf8'))(window,window);
 const token=uid=>'x.'+Buffer.from(JSON.stringify({user_id:uid,sub:uid})).toString('base64url')+'.assinatura-fake-0123456789';
 const chamar=async(uid,rota,body,metodo='POST')=>{const r=await window.fetch(ORIGEM+rota,{method:metodo,headers:{Authorization:'Bearer '+token(uid),'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});return {status:r.status,body:await r.json()}};
@@ -233,4 +234,34 @@ test('AP-003: a ponte recusa no servidor o que o app deveria ter barrado (testes
  // nada disso pode ter gravado revisão nova
  const depois=[...banco.keys()].filter(k=>k.startsWith('professor/'+TEACHER+'/revisoes/')).length;
  assert.equal(depois,antes,'recusas não gravam nada no Firestore');
+});
+
+// Exclusão definitiva (08/12/2026): a cópia da conta não recebe nem devolve aluno excluído. Dados FICTÍCIOS.
+test('exclusão: aparelho desatualizado envia aluno excluído; a ponte filtra e marca o ponteiro',async()=>{
+ const sv=v=>({stringValue:v});
+ banco.set('exclusoes/uid-exc',{fields:{uid:sv('uid-exc'),studentId:sv('st-exc'),etapa:sv('concluida')},updateTime:'t0'});
+ const ptr=banco.get('professor/'+TEACHER+'/agenda/atual');const base=ptr?.fields?.revision?.stringValue||null;
+ const agenda={students:[{id:'st-exc',name:'Excluído Fictício',firebaseUid:'uid-exc'},{id:'st-ok',name:'Fica Fictício'}],
+  lessons:[{id:'la',studentId:'st-exc'},{id:'lb',studentId:'st-ok'}],workoutPlans:[{id:'p',studentId:'st-exc'}],
+  payments:[{id:'pg',studentId:'st-exc',paidAt:'2026-11-01',amount:100},{id:'ab',studentId:'st-exc',amount:100}]};
+ const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:base,mutationId:'mutacao-exclusao-0001',snapshot:{agenda,assessments:{clients:[{id:'c',agendaStudentId:'st-exc'}]}}});
+ assert.equal(r.status,201);
+ const novo=banco.get('professor/'+TEACHER+'/agenda/atual').fields;assert.equal(novo.exclusoesV.integerValue,'1');
+ const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');
+ assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-ok']);
+ assert.deepEqual(g.body.snapshot.agenda.lessons.map(l=>l.id),['lb']);
+ assert.deepEqual(g.body.snapshot.agenda.workoutPlans,[]);
+ assert.deepEqual(g.body.snapshot.agenda.payments.map(p=>[p.id,p.studentDeleted]),[['pg',true]]);
+ assert.deepEqual(g.body.snapshot.assessments.clients,[]);
+ // Nenhum documento de evolução foi criado para o login excluído.
+ assert.equal(banco.has('usuarios/uid-exc/evolucao/atual'),false);
+});
+test('exclusão: revisão antiga que ainda tem o aluno é filtrada ao ser lida',async()=>{
+ const sv=v=>({stringValue:v}),iv=v=>({integerValue:String(v)});
+ const texto=JSON.stringify({revision:'99999999-9999-4999-8999-999999999999',updatedAt:'2026-12-08T00:00:00Z',snapshot:{agenda:{students:[{id:'st-exc',firebaseUid:'uid-exc'},{id:'st-ok'}]},assessments:{clients:[]}}});
+ banco.set('professor/'+TEACHER+'/revisoes/velha/partes/0',{fields:{dado:sv(texto)},updateTime:'t0'});
+ banco.set('professor/'+TEACHER+'/revisoes/velha',{fields:{partes:iv(1)},updateTime:'t0'});
+ banco.set('professor/'+TEACHER+'/agenda/atual',{fields:{revision:sv('velha'),partes:iv(1),mutationId:sv('x'),digest:sv('x')},updateTime:'t9'});
+ const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');
+ assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-ok']);
 });

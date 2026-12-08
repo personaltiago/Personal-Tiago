@@ -3,7 +3,7 @@ const {test,before,after}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
-const {doc,collection,query,where,getDoc,getDocs,setDoc,updateDoc,deleteDoc,serverTimestamp}=require('firebase/firestore');
+const {doc,collection,query,where,getDoc,getDocs,setDoc,updateDoc,deleteDoc,writeBatch,serverTimestamp}=require('firebase/firestore');
 const PROJECT='demo-agenda-personal-security',TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1';
 let env;
 const ctx=uid=>env.authenticatedContext(uid,{email:uid+'@example.invalid'}).firestore();
@@ -106,10 +106,12 @@ test('teacher own document remains usable; deleting a linked profile needs the e
   await assertFails(deleteDoc(doc(db,'usuarios',TEACHER)));
   await assertFails(getDoc(doc(db,'avisosAparelhos',TEACHER,'aparelhos','private-token')));
   await assertFails(setDoc(doc(db,'avisosAparelhos',TEACHER,'aparelhos','new'),{token:'fixture'}));
-  // Desde 08/12/2026 a exclusão do cadastro exige o marcador exclusoes/{uid} e a trava (ver exclusao-aluno.test.cjs).
+  // Desde 08/12/2026 apagar o cadastro exige o marcador exclusoes/{uid} e a trava no mesmo lote (ver exclusao-aluno.test.cjs).
   await assertFails(deleteDoc(doc(db,'usuarios','new-photo')));
-  await assertSucceeds(setDoc(doc(db,'exclusoes','new-photo'),{uid:'new-photo',professorId:TEACHER,studentId:'st-new-photo',etapa:'iniciada',iniciadaEm:serverTimestamp()}));
-  await assertSucceeds(updateDoc(doc(db,'usuarios','new-photo'),{excluindo:true,ativo:false}));
+  const g='3'.repeat(32),b=writeBatch(db);
+  b.set(doc(db,'exclusoes','new-photo'),{uid:'new-photo',professorId:TEACHER,studentId:'st-new-photo',etapa:'iniciada',iniciadaEm:serverTimestamp(),geracao:g});
+  b.update(doc(db,'usuarios','new-photo'),{excluindo:true,ativo:false,exclusaoGeracao:g});
+  await assertSucceeds(b.commit());
   await assertSucceeds(deleteDoc(doc(db,'usuarios','new-photo')));
 });
 test('unknown collections and arbitrary nested paths stay denied',async()=>{

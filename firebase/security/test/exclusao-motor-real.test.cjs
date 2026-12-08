@@ -1,0 +1,146 @@
+'use strict';
+// O motor REAL (tools/exclusao-aluno/exclusao-aluno.js, com o mesmo adaptador do SDK que o app usa) contra as regras
+// REAIS no emulador. Processo completo com dados fictícios: pagamentos preservados, aula compartilhada, avaliação com
+// foto, internet caindo em cada operação (antes e depois de o servidor gravar), dois aparelhos e cadastro novo.
+const {test,before,after}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const {initializeTestEnvironment,assertFails,assertSucceeds}=require('@firebase/rules-unit-testing');
+const sdk=require('firebase/firestore');
+const {doc,setDoc,getDoc,updateDoc,serverTimestamp}=sdk;
+const E=require(path.resolve(__dirname,'../../../tools/exclusao-aluno/exclusao-aluno.js'));
+const PROJECT='demo-agenda-personal-security',TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1';
+let env;
+const ctx=uid=>env.authenticatedContext(uid,{email:uid+'@example.invalid'}).firestore();
+const profile=(uid,active=true)=>({nome:'Aluno fictício',email:uid+'@example.invalid',whatsapp:'(69) 99999-0000',nascimento:'2000-01-01',genero:'Masculino',perfil:'aluno',ativo:active,professorId:TEACHER,criadoEm:serverTimestamp()});
+
+function agendaFor(uidA,uidB){return {
+  students:[{id:'s-'+uidA,name:'Ana Fictícia '+uidA,firebaseUid:uidA},{id:'s-'+uidB,name:'Bruno Fictício',firebaseUid:uidB}],
+  lessons:[{id:'la',studentId:'s-'+uidA},{id:'lab',studentId:'s-'+uidA,studentIds:['s-'+uidA,'s-'+uidB]}],
+  workoutPlans:[{id:'pa',studentId:'s-'+uidA},{id:'pb',studentId:'s-'+uidB}],workoutExecutions:[{studentId:'s-'+uidA}],
+  payments:[{id:'pago',studentId:'s-'+uidA,paidAt:'2026-11-05',amount:150},{id:'aberto',studentId:'s-'+uidA,amount:150},{id:'pb',studentId:'s-'+uidB,paidAt:'2026-11-05'}],
+  history:[{text:'Ana Fictícia '+uidA+' · aula'}]};}
+const assessmentsFor=uidA=>({clients:[{id:'ca',agendaStudentId:'s-'+uidA,photos:['data:image/jpeg;base64,/9j/2Q==']},{id:'cb',agendaStudentId:'s-outro'}]});
+
+async function seed(uidA,uidB){
+  await env.withSecurityRulesDisabled(async c=>{
+    const db=c.firestore();
+    for(const uid of [uidA,uidB]){
+      await setDoc(doc(db,'usuarios',uid),profile(uid));
+      await setDoc(doc(db,'usuarios',uid,'treinos','atual'),{version:2,professorId:TEACHER,studentId:'s-'+uid,studentUid:uid,payload:'{}',updatedAt:serverTimestamp()});
+      for(const h of ['a','b'])await setDoc(doc(db,'usuarios',uid,'sessoes',h.repeat(64)),{uid,professorId:TEACHER,recordKey:'k',receivedAt:'x',json:'{}'});
+      await setDoc(doc(db,'usuarios',uid,'feedback','f1'),{uid,professorId:TEACHER,sessao:'{}',criadoEm:'x',respondido:false,resposta:''});
+      await setDoc(doc(db,'usuarios',uid,'foto','atual'),{uid,professorId:TEACHER,photo:'',revision:'r'.repeat(16),updatedAt:'x'});
+      await setDoc(doc(db,'usuarios',uid,'evolucao','atual'),{revision:'r',updatedAt:'x',studentId:'s-'+uid,bloqueio:'',json:'[]'});
+    }
+  });
+}
+// A cópia da conta (professor/{T}) é uma só: cada cenário apaga as revisões do anterior e grava as suas.
+async function writeRevisions(db,snapshot){
+  await env.withSecurityRulesDisabled(async c=>{const a=c.firestore();
+    for(const r of (await sdk.getDocs(sdk.collection(a,'professor',TEACHER,'revisoes'))).docs){
+      for(const p of (await sdk.getDocs(sdk.collection(a,'professor',TEACHER,'revisoes',r.id,'partes'))).docs)await sdk.deleteDoc(p.ref);
+      await sdk.deleteDoc(r.ref);}});
+  const put=async(rev,snap)=>{const text=JSON.stringify({revision:rev,updatedAt:'x',snapshot:snap});
+    await setDoc(doc(db,'professor',TEACHER,'revisoes',rev,'partes','0'),{dado:text});await setDoc(doc(db,'professor',TEACHER,'revisoes',rev),{partes:1});};
+  await put('r1',snapshot);await put('r2',snapshot);
+  await setDoc(doc(db,'professor',TEACHER,'agenda','atual'),{revision:'r2',anterior:'r1',partes:1,exclusoesV:1});
+}
+// Igual à ponte: grava a revisão nova, troca o ponteiro e apaga a de antes da anterior.
+function makePushSync(db,getSnapshot){let n=0;return async()=>{
+  const ptr=(await getDoc(doc(db,'professor',TEACHER,'agenda','atual'))).data();const rev='n'+(++n)+'-'+Date.now();
+  const text=JSON.stringify({revision:rev,updatedAt:'x',snapshot:getSnapshot()});
+  await setDoc(doc(db,'professor',TEACHER,'revisoes',rev,'partes','0'),{dado:text});await setDoc(doc(db,'professor',TEACHER,'revisoes',rev),{partes:1});
+  await setDoc(doc(db,'professor',TEACHER,'agenda','atual'),{revision:rev,anterior:ptr.revision,partes:1,exclusoesV:1});
+  if(ptr.anterior){await sdk.deleteDoc(doc(db,'professor',TEACHER,'revisoes',ptr.anterior,'partes','0'));await sdk.deleteDoc(doc(db,'professor',TEACHER,'revisoes',ptr.anterior));}
+};}
+// Internet caindo: 'antes' = o pedido não chega; 'depois' = o servidor grava, mas a resposta se perde.
+function flaky(adapter,failAt,mode){let n=0;const wrap=f=>async(...a)=>{n++;if(n===failAt&&mode==='antes')throw Error('sem internet (simulado)');const r=await f(...a);if(n===failAt&&mode==='depois')throw Error('sem internet (simulado)');return r;};
+  const out={now:adapter.now};for(const k of ['get','list','set','update','delete','batch'])out[k]=wrap(adapter[k]);out.count=()=>n;return out;}
+async function runUntilDone(db,job,pushSync){let stored=job;const saveJob=j=>{stored=j};
+  for(let i=0;i<8&&!['feito','obsoleto'].includes(stored.step);i++){try{await E.runRemote({db,job:JSON.parse(JSON.stringify(stored)),saveJob,teacherUid:TEACHER,pushSync});}catch(e){if(!/sem internet/.test(e.message))throw e;}}
+  return stored;}
+async function scenario(uidA,uidB,wrapDb){
+  await seed(uidA,uidB);const tdb=ctx(TEACHER);
+  const original={agenda:agendaFor(uidA,uidB),assessments:assessmentsFor(uidA)};await writeRevisions(tdb,original);
+  const local=E.planLocal({state:original.agenda,assessments:original.assessments,studentId:'s-'+uidA});
+  const snap={agenda:local.state,assessments:local.assessments};
+  const db=wrapDb(E.sdkAdapter(sdk,tdb));
+  const job=await runUntilDone(db,E.newJob({uid:uidA,studentId:'s-'+uidA}),makePushSync(tdb,()=>snap));
+  return {job,local,tdb,db};
+}
+async function assertClean(uidA,uidB){
+  for(const p of [[],['treinos','atual'],['sessoes','a'.repeat(64)],['sessoes','b'.repeat(64)],['feedback','f1'],['foto','atual'],['evolucao','atual']]){
+    let r;await env.withSecurityRulesDisabled(async c=>{r=(await getDoc(doc(c.firestore(),'usuarios',uidA,...p))).exists();});assert.equal(r,false,'sobrou usuarios/'+uidA+'/'+p.join('/'));
+  }
+  let m,b;await env.withSecurityRulesDisabled(async c=>{m=(await getDoc(doc(c.firestore(),'exclusoes',uidA))).data();b=(await getDoc(doc(c.firestore(),'usuarios',uidB,'sessoes','a'.repeat(64)))).exists();});
+  assert.equal(m.etapa,'concluida');assert.equal(b,true,'o outro aluno não pode perder nada');
+}
+
+before(async()=>{
+  env=await initializeTestEnvironment({projectId:PROJECT,firestore:{rules:fs.readFileSync(path.resolve(__dirname,'../../firestore.rules'),'utf8'),host:'127.0.0.1',port:8089}});
+  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'usuarios',TEACHER),{perfil:'professor',ativo:true});});
+});
+after(async()=>{await env?.cleanup();});
+
+test('processo completo: Firebase limpo, cópia da conta só com financeiro marcado, aula compartilhada e outro aluno intactos',async()=>{
+  const {job,local,tdb}=await scenario('mr-ana','mr-bruno',a=>a);
+  assert.equal(job.step,'feito',job.lastError);await assertClean('mr-ana','mr-bruno');
+  assert.deepEqual(local.state.payments.map(p=>[p.id,!!p.studentDeleted]),[['pago',true],['pb',false]]);
+  assert.deepEqual(local.state.lessons.map(l=>[l.id,l.studentIds]),[['lab',['s-mr-bruno']]]);
+  assert.deepEqual(local.assessments.clients.map(c=>c.id),['cb']);
+  const ptr=(await getDoc(doc(tdb,'professor',TEACHER,'agenda','atual'))).data();
+  for(const rev of [ptr.revision,ptr.anterior]){const t=(await getDoc(doc(tdb,'professor',TEACHER,'revisoes',rev,'partes','0'))).data().dado;
+    assert.deepEqual(E.residue(JSON.parse(t).snapshot,'s-mr-ana','mr-ana'),[]);assert.ok(t.includes('"studentDeleted":true'));}
+});
+
+test('internet caindo em cada operação (antes e depois de gravar): sempre termina limpo',async()=>{
+  let f;const probe=await scenario('mr-probe','mr-probe-b',a=>(f=flaky(a,Infinity,'antes')));
+  assert.equal(probe.job.step,'feito');const N=f.count();assert.ok(N>15,'operações: '+N);
+  for(const mode of ['antes','depois'])for(let k=1;k<=N;k++){
+    const a='mr-'+mode+'-'+k,b=a+'-b';
+    const {job}=await scenario(a,b,x=>flaky(x,k,mode));
+    assert.equal(job.step,'feito','falha '+mode+' na operação '+k+': '+job.lastError);await assertClean(a,b);
+  }
+});
+
+test('dois aparelhos e o aluno ao mesmo tempo: ninguém regrava nem começa outra exclusão',async()=>{
+  const uidA='mr-con',uidB='mr-con-b';await seed(uidA,uidB);const tdb=ctx(TEACHER);
+  const snap={agenda:agendaFor(uidA,uidB),assessments:assessmentsFor(uidA)};await writeRevisions(tdb,snap);
+  const db=E.sdkAdapter(sdk,tdb);let a=E.newJob({uid:uidA,studentId:'s-'+uidA});
+  // Aparelho A faz só o início (a internet cai logo depois).
+  await assert.rejects(E.runRemote({db:flaky(db,4,'antes'),job:a,saveJob:j=>{a=j},teacherUid:TEACHER}));
+  assert.equal(a.step,'filhos');
+  // Aluno logado tenta enviar treino; aparelho B (desatualizado) tenta regravar treino, evolução e a cópia da conta.
+  await assertFails(setDoc(doc(ctx(uidA),'usuarios',uidA,'sessoes','c'.repeat(64)),{uid:uidA,professorId:TEACHER,recordKey:'k',receivedAt:'x',json:'{}'}));
+  await assertFails(getDoc(doc(ctx(uidA),'usuarios',uidA,'treinos','atual')));
+  await assertFails(setDoc(doc(tdb,'usuarios',uidA,'treinos','atual'),{version:2,professorId:TEACHER,studentId:'s-'+uidA,studentUid:uidA,payload:'{}',updatedAt:serverTimestamp()}));
+  await assertFails(setDoc(doc(tdb,'usuarios',uidA,'evolucao','atual'),{revision:'r',updatedAt:'x',studentId:'s-'+uidA,bloqueio:'',json:'[]'}));
+  await assertFails(setDoc(doc(tdb,'professor',TEACHER,'agenda','atual'),{revision:'velha',anterior:'',partes:1}));
+  // Aparelho B com o código novo tenta excluir o mesmo aluno: fica obsoleto, sem apagar nada.
+  const b=await E.runRemote({db,job:E.newJob({uid:uidA,studentId:'s-'+uidA}),saveJob:()=>{},teacherUid:TEACHER});
+  assert.equal(b.step,'obsoleto');
+  const clean={agenda:E.planLocal({state:snap.agenda,assessments:snap.assessments,studentId:'s-'+uidA}).state,assessments:{clients:[]}};
+  a=await runUntilDone(db,a,makePushSync(tdb,()=>clean));assert.equal(a.step,'feito',a.lastError);await assertClean(uidA,uidB);
+});
+
+test('cadastro novo depois da exclusão: entra pendente; andamento antigo não o apaga; o aparelho do aluno limpa',async()=>{
+  const {job,tdb}=await scenario('mr-volta','mr-volta-b',a=>a);assert.equal(job.step,'feito');
+  // O aparelho do aluno descobre a exclusão lendo o próprio marcador (sessão de login ainda válida).
+  let wiped=0,mark='';const storage={cleanedAt:async()=>mark,wipe:async()=>{wiped++},setCleanedAt:async(_,v)=>{mark=v}};
+  const sdb=E.sdkAdapter(sdk,ctx('mr-volta'));
+  assert.equal((await E.studentCheck({db:sdb,uid:'mr-volta',storage})).wiped,true);
+  assert.equal((await E.studentCheck({db:sdb,uid:'mr-volta',storage})).wiped,false);assert.equal(wiped,1);
+  await assertSucceeds(setDoc(doc(ctx('mr-volta'),'usuarios','mr-volta'),profile('mr-volta',false)));
+  const db=E.sdkAdapter(sdk,tdb);
+  const stale=await E.runRemote({db,job:{...job,step:'filhos'},saveJob:()=>{},teacherUid:TEACHER});
+  assert.equal(stale.step,'feito','só conferiu: com o marcador concluído nada é apagado');
+  let still;await env.withSecurityRulesDisabled(async c=>{still=(await getDoc(doc(c.firestore(),'usuarios','mr-volta'))).data();});
+  assert.equal(still.ativo,false,'cadastro novo intacto e pendente');
+  // Professor aprova e, depois, decide excluir de novo: nova exclusão, nova geração.
+  await assertSucceeds(updateDoc(doc(tdb,'usuarios','mr-volta'),{ativo:true}));
+  const again=await runUntilDone(db,E.newJob({uid:'mr-volta',studentId:'s-novo'}),makePushSync(tdb,()=>({agenda:{students:[],payments:[]},assessments:{clients:[]}})));
+  assert.equal(again.step,'feito',again.lastError);
+  const old=await E.runRemote({db,job:{...job,step:'filhos'},saveJob:()=>{},teacherUid:TEACHER});
+  assert.equal(old.step,'obsoleto');
+});

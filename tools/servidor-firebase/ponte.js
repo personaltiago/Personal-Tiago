@@ -307,17 +307,32 @@ async function submitFeedback(db,uid,init){
 }
 // Agenda do professor: ponteiro em professor/{T}/agenda/atual; cada revisão em partes de até 250 mil caracteres.
 async function lerRevisao(db,rev,partes){let t='';for(let i=0;i<partes;i++){const d=await db.get('professor/'+TEACHER+'/revisoes/'+rev+'/partes/'+i);if(!d)return null;t+=d.dado}try{return JSON.parse(t)}catch(_){return null}}
+// Exclusão definitiva (Tiago, 08/12/2026): nenhum aluno excluído entra nem sai pela cópia da conta. A lista vem dos
+// marcadores exclusoes/{uid} (Firestore) e da lista local deste aparelho. Sem o motor, a sincronização não segue.
+const EXCLUSOES_LOCAL='agendaPersonalExclusoes_v1';
+async function excluidos(db){
+ const D=global.APStudentDeletion;if(!D?.filterIncoming)throw new ApiError(503,'Atualize o aplicativo para sincronizar a agenda.');
+ const marcadores=[];let next=null;for(let n=0;n<40;n++){const r=await db.listar('exclusoes',next);for(const d of r.docs)marcadores.push({uid:d.id,studentId:d.studentId,etapa:d.etapa});next=r.next;if(!next)break}
+ let local=[];try{local=JSON.parse(global.localStorage?.getItem(EXCLUSOES_LOCAL)||'{}').tombstones||[]}catch(_){}
+ return D.mergeTombstones(local,D.tombstonesFromMarkers(marcadores));
+}
+function semExcluidos(snapshot,lista){
+ if(!lista.length||!snapshot?.agenda)return snapshot;
+ const r=global.APStudentDeletion.filterIncoming({state:snapshot.agenda,assessments:snapshot.assessments||{clients:[]},tombstones:lista});
+ if(!r.dropped.length)return snapshot;
+ return {...snapshot,agenda:r.state,...(snapshot.assessments?{assessments:r.assessments}:{})};
+}
 async function teacherAgenda(db,uid,init,url){
  soProfessor(uid,'Somente a conta do professor pode sincronizar a agenda.');
- const ptr=await db.get('professor/'+TEACHER+'/agenda/atual');
+ const ptr=await db.get('professor/'+TEACHER+'/agenda/atual');const lista=await excluidos(db);
  if((init?.method||'GET').toUpperCase()==='GET'){
   if(!ptr)return resposta({available:false});const record=await lerRevisao(db,ptr.revision,ptr.partes);if(!record)throw new ApiError(503,'Não foi possível recuperar a agenda da conta. Tente novamente.');
-  const outgoing={...record.snapshot};if(new URL(url).searchParams.get('format')!=='2')delete outgoing.appearance;
+  const outgoing={...semExcluidos(record.snapshot,lista)};if(new URL(url).searchParams.get('format')!=='2')delete outgoing.appearance;
   return resposta({available:true,revision:record.revision,snapshot:outgoing,updatedAt:record.updatedAt});
  }
  const body=await corpo(init,TEACHER_AGENDA_MAX+4096);
  if(!body||Object.keys(body).some(k=>!['version','baseRevision','mutationId','snapshot'].includes(k))||![1,2].includes(body.version)||body.baseRevision!==null&&!/^[a-f0-9-]{36}$/.test(body.baseRevision||'')||!/^[A-Za-z0-9_-]{16,100}$/.test(body.mutationId||''))throw new ApiError(422,'Solicitação de sincronização inválida.');
- const snapshot=validateTeacherSnapshot(body.snapshot),digest=await sha256(JSON.stringify(snapshot));
+ const snapshot=semExcluidos(validateTeacherSnapshot(body.snapshot),lista),digest=await sha256(JSON.stringify(snapshot));
  if(ptr?.mutationId===body.mutationId){if(ptr.digest!==digest)throw new ApiError(409,'O identificador de envio já foi usado para outros dados.');return resposta({saved:true,revision:ptr.revision,updatedAt:ptr.updatedAt,alreadySaved:true})}
  // Primeira sincronização no Firestore: aceita a revisão que o aparelho conhecia do servidor antigo.
  if(ptr&&ptr.revision!==body.baseRevision)throw new ApiError(409,'Outro aparelho enviou mudanças. Consulte a agenda antes de reenviar.');
@@ -326,7 +341,7 @@ async function teacherAgenda(db,uid,init,url){
  const revision=uuid(),updatedAt=new Date().toISOString(),texto=JSON.stringify({revision,updatedAt,snapshot}),partes=Math.max(1,Math.ceil(texto.length/PARTE));
  for(let i=0;i<partes;i++)await db.gravar('professor/'+TEACHER+'/revisoes/'+revision+'/partes/'+i,{dado:texto.slice(i*PARTE,(i+1)*PARTE)});
  await db.gravar('professor/'+TEACHER+'/revisoes/'+revision,{updatedAt,partes});
- const ok=await db.gravar('professor/'+TEACHER+'/agenda/atual',{revision,updatedAt,mutationId:body.mutationId,digest,partes,anterior:ptr?.revision||'',partesAnterior:ptr?.partes||0},ptr?ptr.__updateTime:null);
+ const ok=await db.gravar('professor/'+TEACHER+'/agenda/atual',{revision,updatedAt,mutationId:body.mutationId,digest,partes,anterior:ptr?.revision||'',partesAnterior:ptr?.partes||0,exclusoesV:1},ptr?ptr.__updateTime:null);
  if(!ok){await apagarRevisao(db,revision,partes);throw new ApiError(409,'Outra agenda foi enviada ao mesmo tempo. Sincronize novamente.')}
  // Guarda a atual e a anterior; apaga a de antes da anterior.
  if(ptr?.anterior)apagarRevisao(db,ptr.anterior,ptr.partesAnterior).catch(()=>{});
