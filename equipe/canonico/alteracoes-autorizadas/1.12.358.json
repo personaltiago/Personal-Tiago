@@ -1,0 +1,32 @@
+{
+ "versao": "1.12.358",
+ "sequencia": 464,
+ "titulo": "Avaliação: letra maior no guia do professor",
+ "base": {
+  "referencia": "pacote-1-12-357-avaliacao-guia-do-professor-no-pdf-e-fotos-mais-leves",
+  "impressao": "bba4a7536dcaa43ea26cb99f06acae945f1f11c78b86c814e96e97f29662e066"
+ },
+ "pedido": "Tiago (08/12/2026 08:05), depois de instalar o 1.12.357 e ver o PDF do professor: aumentar a letra das partes do professor para ele conseguir ler durante a conversa com o aluno, 'nem que aumente um pouco de página'. Às 08:26, vendo o exemplo: ainda sobra espaço, pode aumentar mais e desfazer as colunas. Às 08:39: aumentar também as tabelas (diferença entre lados e evolução).",
+ "aprovado_por": "Tiago: pedido explícito em 08/12/2026 08:05 e 08:26; pacote aprovado em 08/12/2026 08:48 ('Top aprovado')",
+ "gerador": "tools/gerar-358.cjs (troca os estilos do guia no fim de pdf-page-layout-source por tools/relatorio-professor-358/guia-pdf.css e o guia-pdf.js do bloco ap-relatorio-professor pelo de tools/relatorio-professor-358/)",
+ "alteracoes": [
+  {
+   "pagina": "avaliacoes.html",
+   "id": "pdf-page-layout-source",
+   "antes": "b32926e31ad7af2cc86e816699b945189defbc002b05c923bf3d7f4aa08d648e",
+   "depois": "c7cf15ff99c74f4d6c55ad7a17f0e414b9e7c7f1941fc48c917b8192ddfca556",
+   "motivo": "Estilos do guia (classes apg-*): nas seções marcadas apg-prof, letra ×1,6 e tamanho fixo (--apg-t 1,1 no lugar do --pdf-type que a paginação ajusta por folha); .apg-texto ganha tamanho próprio; seletores das páginas individual-guia/roteiro/explicados passam a .apg-prof, para valer também nas folhas de continuação. Página do aluno (individual-aluno) e demais regras iguais. Tabelas do guia (apg-tabela) também com letra maior (pedido das 08:39)."
+  },
+  {
+   "pagina": "avaliacoes.html",
+   "id": "ap-relatorio-professor",
+   "antes": "22eadbd33c0524b67f7d9a60ce6eb4b78c1dd92231111341aacca5e84d4670a7",
+   "depois": "a608fc19e18565f63b643d9fef101edbe62bd3d313b3cdf53f0a24bda425e68b",
+   "motivo": "Só guia-pdf.js (o motor de regras não muda): na versão do professor, o resumo vira quatro seções em sequência (antes uma grade de duas colunas) e as seções do professor, menos as anotações, recebem a classe apg-prof. A versão do aluno não muda."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.357 volta o guia do professor ao tamanho e ao resumo em duas colunas; nada mais muda."
+ ]
+}
