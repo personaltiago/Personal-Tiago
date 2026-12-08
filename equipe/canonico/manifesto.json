@@ -1209,11 +1209,11 @@
    "versao": "1.12.350",
    "sequencia": 456,
    "arquivo": "AgendaPersonal-1.12.350-Guia-Do-Professor-Para-Revisar.agenda.json",
-   "sha256": "2b8391cc938476831246e6ec00491b013b55f078b18414552f870aa0fd3e4e59",
+   "sha256": "23ef30769b9497e37a5d5869415f144c6127bc2f21e8a91d113d4a7d32802bcb",
    "origem": "main",
    "titulo": "Avaliação: guia do professor no PDF",
    "status": {
-    "proposto": "sim: PR #202 do Claude (08/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (guia do professor no PDF da avaliação e texto do método com 25,0); SHA-256 2b8391cc938476831246e6ec00491b013b55f078b18414552f870aa0fd3e4e59",
+    "proposto": "sim: PR #202 do Claude (08/12/2026), gerado por tools/gerar-350.cjs a partir de 1.12.349/455 (PDF da avaliação em versão do aluno e versão do professor, e texto do método com 25,0); SHA-256 23ef30769b9497e37a5d5869415f144c6127bc2f21e8a91d113d4a7d32802bcb",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -7738,21 +7738,21 @@
      "id": "pdf-page-layout-source",
      "area": "avaliacoes",
      "antes": "72ec4d3862afac5255056c84329b31f284c42266de19ca75ccb934279fd9ecb6",
-     "depois": "6409f6c04b466c017c0fd13a6c85d2ac7466ec2840f326f035072abe0f88c690"
+     "depois": "b32926e31ad7af2cc86e816699b945189defbc002b05c923bf3d7f4aa08d648e"
     },
     {
      "pagina": "avaliacoes.html",
      "id": "ap-relatorio-professor",
      "area": "geral",
      "antes": null,
-     "depois": "aa8514dda74725e3ad129026813b0e93f7ae1d46795c2fc80b1bf5de75fc045f"
+     "depois": "1e775dc86347e6e8b25826cf5f343b18a0f116fe473a38e5e56eadcc1f0ea59e"
     },
     {
      "pagina": "avaliacoes.html",
      "id": "#fora-dos-blocos",
      "area": "geral",
      "antes": "eea61afb86a827b071e0f59168ca092501d75aa3af9c8333f59a77b392a84d09",
-     "depois": "e92f960c74985039642ac427917c203ab59915e18302afdabb43f910ab60bccd"
+     "depois": "b7190a17d7fa5c2511f2b1985ee382cc505a5f0b868200e1272a1774ab19f2e8"
     }
    ],
    "depende_de": [

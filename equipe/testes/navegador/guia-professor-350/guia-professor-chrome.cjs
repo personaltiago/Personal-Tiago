@@ -1,9 +1,10 @@
 'use strict';
 // Teste no Chrome do 1.12.350 (guia do professor no PDF da avaliação), com o 1.12.349 como comparação.
 // Abre avaliacoes.html dos dois pacotes, salva a MESMA avaliação FICTÍCIA (duas, para ter evolução), gera o PDF de verdade pelo botão
-// "Baixar PDF" e confere: páginas do guia presentes e sem conteúdo fora da folha; o PDF sem o guia tem as mesmas páginas do 1.12.349;
-// os dados embutidos para reimportar o PDF (%AGENDA_PERSONAL_DATA) são idênticos nos dois pacotes; texto do método com 25,0;
-// "Copiar roteiro" copia a fala; a barra não aparece na comparação de duas avaliações. Sem rede, sem Firebase, sem aparelho.
+// "Baixar PDF" e confere: a versão do aluno (padrão) tem só a página "Entendendo sua avaliação", sem nada que é só do professor, e o
+// nome de sempre; a versão do professor tem o guia completo e o arquivo termina em _PROFESSOR; nenhuma página com conteúdo fora da
+// folha; os dados embutidos para reimportar o PDF (%AGENDA_PERSONAL_DATA) são idênticos nos dois pacotes e nas duas versões;
+// texto do método com 25,0; "Copiar roteiro" copia a fala. Sem rede, sem Firebase, sem aparelho.
 // Uso (da raiz): node equipe/testes/navegador/guia-professor-350/guia-professor-chrome.cjs [pasta-das-capturas]
 const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/pwc/node_modules/playwright-core');
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
@@ -40,7 +41,7 @@ async function salvar(pg, av, primeira) {
 }
 async function baixarPdf(pg) {
   const [download] = await Promise.all([pg.waitForEvent('download', {timeout: 120000}), pg.click('#print-report')]);
-  return fs.readFileSync(await download.path());
+  const bytes = fs.readFileSync(await download.path()); bytes.nome = download.suggestedFilename(); return bytes;
 }
 const paginasPdf = bytes => (bytes.toString('latin1').match(/\/Type \/Page\b/g) || []).length;
 const dadosPdf = bytes => (bytes.toString('latin1').match(/%AGENDA_PERSONAL_DATA:([A-Za-z0-9+/=]+)/) || [])[1];
@@ -71,17 +72,18 @@ const textoPaginas = pg => pg.evaluate(() => [...document.querySelectorAll('#rep
     r.pdf = await baixarPdf(pg);
     await pg.screenshot({path: path.join(SHOTS, v + '-relatorio.png'), fullPage: false});
     if (v === '350') {
-      r.texto = await pg.evaluate(() => document.getElementById('report-content').innerText);
+      const texto = () => pg.evaluate(() => document.getElementById('report-content').innerText);
+      r.textoAluno = await texto();
       r.barra = await pg.evaluate(() => ({alt: document.getElementById('apg-alternar')?.textContent, altHidden: document.getElementById('apg-alternar')?.hidden, cop: !document.getElementById('apg-copiar')?.hidden}));
       await pg.click('#apg-copiar'); await pg.waitForTimeout(300);
       r.copiado = await pg.evaluate(() => navigator.clipboard.readText().catch(() => window.ApGuiaProfessor.roteiro()));
-      // frames do preview para capturas das páginas do guia
       const quadro = await pg.$('#report-preview-pages iframe');
-      if (quadro) await quadro.screenshot({path: path.join(SHOTS, '350-preview.png')});
+      if (quadro) await quadro.screenshot({path: path.join(SHOTS, '350-preview-aluno.png')});
       await pg.click('#apg-alternar'); await pg.waitForTimeout(2500);
-      r.paginasSemGuia = await textoPaginas(pg);
-      r.barraSemGuia = await pg.evaluate(() => ({alt: document.getElementById('apg-alternar')?.textContent, cop: !document.getElementById('apg-copiar')?.hidden}));
-      r.pdfSemGuia = await baixarPdf(pg);
+      r.paginasProfessor = await textoPaginas(pg);
+      r.textoProfessor = await texto();
+      r.barraProfessor = await pg.evaluate(() => document.getElementById('apg-alternar')?.textContent);
+      r.pdfProfessor = await baixarPdf(pg);
       await pg.click('#apg-alternar'); await pg.waitForTimeout(2500);
       r.paginasDeNovo = await textoPaginas(pg);
     }
@@ -90,24 +92,30 @@ const textoPaginas = pg => pg.evaluate(() => [...document.querySelectorAll('#rep
   await b.close();
   const a = res['349'], c = res['350'];
   console.log('349 páginas (relatório):', a.paginas.join(', '), '| PDF', paginasPdf(a.pdf), 'páginas');
-  console.log('350 páginas (relatório):', c.paginas.join(', '), '| PDF', paginasPdf(c.pdf), 'páginas');
-  console.log('350 sem guia:', c.paginasSemGuia.join(', '), '| PDF', paginasPdf(c.pdfSemGuia), 'páginas');
+  console.log('350 versão do aluno:', c.paginas.join(', '), '| PDF', paginasPdf(c.pdf), 'páginas |', c.pdf.nome);
+  console.log('350 versão do professor:', c.paginasProfessor.join(', '), '| PDF', paginasPdf(c.pdfProfessor), 'páginas |', c.pdfProfessor.nome);
   assert.deepEqual(a.erros, [], 'erros no 349: ' + a.erros.join(' | '));
   assert.deepEqual(c.erros, [], 'erros no 350: ' + c.erros.join(' | '));
-  assert.deepEqual(c.paginas.slice(0, 4), ['composition', 'guia', 'roteiro', 'explicados']);
-  assert.deepEqual(c.paginasSemGuia, a.paginas, 'sem o guia, as páginas são as do 1.12.349');
-  assert.deepEqual(c.paginasDeNovo, c.paginas, 'religar devolve o guia');
-  assert.equal(paginasPdf(c.pdfSemGuia), paginasPdf(a.pdf), 'PDF sem o guia tem as mesmas páginas do 1.12.349');
-  assert.ok(paginasPdf(c.pdf) >= paginasPdf(a.pdf) + 3, 'PDF com o guia tem pelo menos 3 páginas a mais');
-  assert.ok(dadosPdf(a.pdf) && dadosPdf(a.pdf) === dadosPdf(c.pdf) && dadosPdf(c.pdf) === dadosPdf(c.pdfSemGuia), 'dados de reimportação idênticos');
+  assert.deepEqual(c.paginas, ['composition', 'aluno', ...a.paginas.slice(1)], 'versão do aluno: síntese, Entendendo sua avaliação e as páginas de sempre');
+  assert.deepEqual(c.paginasProfessor.slice(0, 4), ['composition', 'guia', 'roteiro', 'explicados']);
+  assert.deepEqual(c.paginasProfessor.slice(4), a.paginas.slice(1));
+  assert.deepEqual(c.paginasDeNovo, c.paginas, 'voltar à versão do aluno');
+  assert.equal(paginasPdf(c.pdf), paginasPdf(a.pdf) + 1, 'versão do aluno: uma página a mais que o 1.12.349');
+  assert.ok(paginasPdf(c.pdfProfessor) >= paginasPdf(a.pdf) + 3);
+  assert.equal(c.pdf.nome, a.pdf.nome, 'versão do aluno com o nome de sempre');
+  assert.equal(c.pdfProfessor.nome, a.pdf.nome.replace(/\.pdf$/, '_PROFESSOR.pdf'));
+  assert.ok(dadosPdf(a.pdf) && dadosPdf(a.pdf) === dadosPdf(c.pdf) && dadosPdf(c.pdf) === dadosPdf(c.pdfProfessor), 'dados de reimportação idênticos');
+  for (const t of ['Entendendo sua avaliação.', 'Seu resultado', 'Comparando com a avaliação de 02/11/2026', 'Seu objetivo', 'Próximos passos', 'correspondente ao limite de 25,0'])
+    assert.ok(c.textoAluno.includes(t), 'falta na versão do aluno: ' + t);
+  for (const t of ['Para você', 'PARA VOCÊ', 'Para falar com o aluno', 'PARA FALAR', 'Como ler esta avaliação', 'O que conferir', 'Anotações do professor', 'Índice de massa livre', 'erro de medida'])
+    assert.ok(!c.textoAluno.includes(t), 'a versão do aluno não pode ter: ' + t);
   for (const t of ['Como ler esta avaliação.', 'Para você', 'Para falar com o aluno', 'Como explicar ao aluno.', 'Anotações do professor', 'O que cada número quer dizer.',
-    'não foi adotada como meta individual', 'Índice de massa livre muito alto', 'Evolução desde a avaliação anterior', 'Diferença entre lados', 'correspondente ao limite de 25,0']) assert.ok(c.texto.includes(t), 'falta no relatório: ' + t);
-  assert.ok(!c.texto.includes('correspondente a 24,9'));
-  assert.ok(!/undefined|NaN|\[object/.test(c.texto));
-  assert.equal(c.barra.alt, 'Guia do professor: ligado'); assert.equal(c.barra.altHidden, false); assert.equal(c.barra.cop, true);
-  assert.equal(c.barraSemGuia.alt, 'Guia do professor: desligado'); assert.equal(c.barraSemGuia.cop, false);
+    'não foi adotada como meta individual', 'Índice de massa livre muito alto', 'Evolução desde a avaliação anterior', 'Diferença entre lados']) assert.ok(c.textoProfessor.includes(t), 'falta na versão do professor: ' + t);
+  assert.ok(!c.textoAluno.includes('correspondente a 24,9'));
+  assert.ok(!/undefined|NaN|\[object/.test(c.textoAluno + c.textoProfessor));
+  assert.equal(c.barra.alt, 'PDF: versão do aluno'); assert.equal(c.barra.altHidden, false); assert.equal(c.barra.cop, true);
+  assert.equal(c.barraProfessor, 'PDF: versão do professor');
   assert.match(c.copiado, /^Roteiro da conversa · Aluno Ficticio Teste · 14\/12\/2026/);
-  assert.match(c.copiado, /Comparando com a avaliação de 02\/11\/2026/);
-  fs.writeFileSync(path.join(SHOTS, '350-com-guia.pdf'), c.pdf); fs.writeFileSync(path.join(SHOTS, '350-sem-guia.pdf'), c.pdfSemGuia); fs.writeFileSync(path.join(SHOTS, '349.pdf'), a.pdf);
-  console.log('OK: guia do professor no PDF (' + paginasPdf(c.pdf) + ' páginas), sem guia igual ao 1.12.349 (' + paginasPdf(a.pdf) + '), reimportação idêntica, Copiar roteiro e alternar conferidos. Capturas e PDFs em ' + SHOTS);
+  fs.writeFileSync(path.join(SHOTS, '350-aluno.pdf'), c.pdf); fs.writeFileSync(path.join(SHOTS, '350-professor.pdf'), c.pdfProfessor); fs.writeFileSync(path.join(SHOTS, '349.pdf'), a.pdf);
+  console.log('OK: versão do aluno (' + paginasPdf(c.pdf) + ' páginas, só as falas, nome de sempre) e do professor (' + paginasPdf(c.pdfProfessor) + ' páginas, _PROFESSOR), reimportação idêntica. PDFs em ' + SHOTS);
 })().catch(e => { console.error(e); process.exit(1); });

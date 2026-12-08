@@ -1,13 +1,17 @@
 // Guia do professor no PDF da avaliação (1.12.350). Usa o motor ApRelatorioProfessor (acima, no mesmo bloco).
 // Chamado por avaliacoes.html em separateIndividualReportPages: devolve páginas extras logo depois da síntese.
-// Botões na barra do relatório: ligar/desligar o guia (para mandar o PDF ao aluno sem ele) e copiar o roteiro da conversa.
-// Nada aqui grava dados de alunos, usa rede ou mexe em descanso, alarmes ou notificações. Preferência local: só liga/desliga.
+// Duas versões (Tiago, 08/12/2026 07:08): "versão do aluno" (padrão, a que ele manda ao aluno) leva só as falas "Para falar com o
+// aluno", numa página "Entendendo sua avaliação"; "versão do professor" leva o guia completo e o arquivo termina em _PROFESSOR.
+// Nada aqui grava dados de alunos, usa rede ou mexe em descanso, alarmes ou notificações. Preferência local: só a versão escolhida.
 (function () {
   'use strict';
-  const CHAVE = 'ap-guia-professor';
+  const CHAVE = 'ap-guia-versao';
   let ultimoRoteiro = '', ultimaPagina = null;
-  const ligado = () => { try { return localStorage.getItem(CHAVE) !== 'desligado'; } catch (_) { return true; } };
-  const guardar = valor => { try { localStorage.setItem(CHAVE, valor ? 'ligado' : 'desligado'); } catch (_) {} };
+  // padrão: versão do aluno (se esquecer de trocar, o aluno nunca recebe as explicações que são só do professor)
+  const versao = () => { try { return localStorage.getItem(CHAVE) === 'professor' ? 'professor' : 'aluno'; } catch (_) { return 'aluno'; } };
+  const guardar = valor => { try { localStorage.setItem(CHAVE, valor); } catch (_) {} };
+  const ligado = () => true;
+  const TITULO_ALUNO = ['Seu resultado', 'Por que olhamos vários números', 'Números que parecem não combinar', 'Seu objetivo', 'Próximos passos'];
   const NIVEL = { conferir: 'Conferir', atencao: 'Atenção', info: 'Para saber' };
 
   function entrada(dados, sexo, data, skinfoldResult, protocolOf) {
@@ -42,10 +46,19 @@
     const ant = anterior ? entrada(anterior, d.equation, anterior.date, skinfoldResult, protocolOf) : null;
     const rel = window.ApRelatorioProfessor.interpretar(atual, ant);
     const add = (pagina, html) => { pagina.insertAdjacentHTML('beforeend', html); return pagina; };
+    const rs = rel.resumo;
+    ultimoRoteiro = [`Roteiro da conversa · ${d.clientName || 'aluno'} · ${rs.data}`, ...rel.roteiro.filter(p => p.paraAluno).map((p, i) => `${i + 1}. ${p.titulo}: ${p.paraAluno}`)].join('\n\n');
+
+    // versão do aluno: só as falas "Para falar com o aluno", sem nada do que é só para o professor
+    if (versao() === 'aluno') {
+      const pa = create('aluno', 'ENTENDENDO SUA AVALIAÇÃO', 'Entendendo sua avaliação.', 'O que os seus resultados mostram e o que vamos acompanhar.');
+      rel.roteiro.forEach((passo, i) => { if (passo.paraAluno) add(pa, secao('apg-fala', esc(TITULO_ALUNO[i] || passo.titulo), `<p class="apg-fala-texto">${esc(passo.paraAluno)}</p>`)); });
+      ultimaPagina = pa;
+      return [pa];
+    }
 
     // 1. Resumo e pontos de atenção
     const p1 = create('guia', 'GUIA DO PROFESSOR', 'Como ler esta avaliação.', 'Explicações para você e falas prontas para a conversa com o aluno, montadas com os números desta avaliação.');
-    const rs = rel.resumo;
     add(p1, secao('apg-resumo', 'Resumo', `<p class="apg-meta">Objetivo: <strong>${esc(rs.objetivo)}</strong> · Protocolo: ${esc(rs.protocolo)} · ${esc(rs.data)}</p><div class="apg-grid">`
       + `<div class="apg-cell"><h3>O que a avaliação mostra</h3>${listaHtml(esc, rs.oQueMostra)}</div>`
       + `<div class="apg-cell"><h3>O que conferir</h3>${listaHtml(esc, rs.conferir)}</div>`
@@ -77,7 +90,6 @@
     add(p3, secao('apg-notas-secao', 'Anotações do professor',
       `<p class="apg-texto">Suas decisões e combinados com o aluno. Este espaço não é preenchido pelo app.</p><div class="apg-notas">${d.notes ? esc(String(d.notes)) : ''}</div>`));
 
-    ultimoRoteiro = [`Roteiro da conversa · ${d.clientName || 'aluno'} · ${rs.data}`, ...rel.roteiro.filter(p => p.paraAluno).map((p, i) => `${i + 1}. ${p.titulo}: ${p.paraAluno}`)].join('\n\n');
     ultimaPagina = p1;
     return [p1, p2, p3];
   }
@@ -89,20 +101,21 @@
     let alternar = document.getElementById('apg-alternar'), copiar = document.getElementById('apg-copiar');
     if (!alternar) {
       alternar = document.createElement('button'); alternar.type = 'button'; alternar.id = 'apg-alternar'; alternar.className = 'secondary-button';
-      alternar.addEventListener('click', () => { guardar(!ligado()); if (!ligado()) ultimoRoteiro = ''; atualizarBarra(); if (typeof window.apRefazerRelatorio === 'function') window.apRefazerRelatorio(); });
+      alternar.addEventListener('click', () => { guardar(versao() === 'aluno' ? 'professor' : 'aluno'); atualizarBarra(); if (typeof window.apRefazerRelatorio === 'function') window.apRefazerRelatorio(); });
       copiar = document.createElement('button'); copiar.type = 'button'; copiar.id = 'apg-copiar'; copiar.className = 'secondary-button';
       copiar.addEventListener('click', copiarRoteiro);
       acoes.prepend(alternar, copiar);
     }
-    const on = ligado();
+    const professor = versao() === 'professor';
     // só no relatório individual (a comparação de duas avaliações não tem guia); o roteiro só vale enquanto a página dele estiver aberta
     const conteudo = document.getElementById('report-content');
     alternar.hidden = !(conteudo && conteudo.querySelector('[data-individual-page]'));
-    alternar.textContent = on ? 'Guia do professor: ligado' : 'Guia do professor: desligado';
-    alternar.setAttribute('aria-pressed', String(on));
-    alternar.title = on ? 'Desligue antes de enviar o PDF ao aluno' : 'Ligue para ver as explicações e as falas prontas';
+    alternar.textContent = professor ? 'PDF: versão do professor' : 'PDF: versão do aluno';
+    alternar.setAttribute('aria-pressed', String(professor));
+    alternar.classList.toggle('apg-versao-professor', professor);
+    alternar.title = professor ? 'Guia completo, só para você. Toque para voltar à versão do aluno antes de enviar.' : 'Pronto para enviar ao aluno: leva só as falas para ele. Toque para ver o guia completo.';
     copiar.textContent = 'Copiar roteiro';
-    copiar.hidden = alternar.hidden || !on || !ultimoRoteiro || !(ultimaPagina && ultimaPagina.isConnected);
+    copiar.hidden = alternar.hidden || !ultimoRoteiro || !(ultimaPagina && ultimaPagina.isConnected);
   }
 
   async function copiarRoteiro() {
@@ -119,7 +132,9 @@
     setTimeout(() => { botao.textContent = 'Copiar roteiro'; }, 2200);
   }
 
-  window.ApGuiaProfessor = { paginas, ligado, roteiro: () => ultimoRoteiro };
+  // nome do arquivo: a versão do professor termina em _PROFESSOR, para não ser enviada por engano
+  const sufixoArquivo = () => versao() === 'professor' ? '_PROFESSOR' : '';
+  window.ApGuiaProfessor = { paginas, ligado, versao, sufixoArquivo, roteiro: () => ultimoRoteiro };
   function iniciar() {
     atualizarBarra();
     const conteudo = document.getElementById('report-content');
