@@ -1,66 +1,66 @@
-# Exclusão definitiva do aluno: plano, mapa dos dados e estado (08/12/2026)
+# Exclusão definitiva do aluno: estado, mapa dos dados e pendências (08/12/2026)
 
-Pedido e aprovação do Tiago: 08/12/2026, 11:01 (22 itens). Esta entrega é a **1ª parte**: regras do Firestore, motor
-isolado e procedimento administrativo, todos testados. **Nada entra no app ainda** (nenhum pacote gerado, nenhuma tela
-alterada), **nada foi publicado no Firebase** e nenhum dado real foi tocado.
+Pedido do Tiago: 08/12/2026 10:45 (exclusão incompleta), aprovação com 22 itens às 11:01, integração no app com 15
+correções da revisão independente às 11:19. PR #208 em **rascunho**. Nada mesclado, assinado ou publicado; regras **não**
+publicadas no Firebase; nenhum dado real tocado.
 
-## Decisões que seguem os 22 itens
-- Arquivar, bloqueio financeiro (devedores) e excluir definitivamente continuam operações separadas. Nada apaga sozinho:
-  o aviso de 30 dias de atraso só leva o professor ao botão "Excluir definitivamente" (itens 2–4).
-- Plano Spark: tudo roda no app do professor, com o login dele. Sem Cloud Functions, sem agendador (item 1).
-- Confirmação: digitar **EXCLUIR** (`confirmationOk`), como no modelo de tela enviado (item 16).
+## O que existe agora
+- **Pacote 1.12.360 / 466** (`tools/gerar-360.cjs`, a partir do 1.12.359 assinado), só proposto.
+  - `professor.html`: "Excluir aluno" (cartão do aluno e cartão de quem está em atraso no Financeiro) abre a janela
+    "Excluir aluno definitivamente". Precisa digitar EXCLUIR. Arquivar não muda.
+  - `index.html`: limpeza do aparelho do aluno excluído; motor e ponte nas duas páginas.
+- **Regras** `firebase/firestore.rules` (só no repositório).
+- **Procedimento administrativo** `firebase/admin/apagar-conta-aluno.cjs` (login no Authentication, Cloud Shell, Spark).
 
-## Mapa dos armazenamentos (conferido no 1.12.359, `main` 5e2486d)
-| Onde | O que tem do aluno | Tratamento |
-|---|---|---|
-| App do professor, `state` (localStorage `DB_KEY`) | cadastro, aulas, status/reposições, cronômetros encerrados, fila de espera, fichas, rascunhos, execuções, anotações, pedidos de feedback, resultados do relógio, preferências de acompanhamento, marcas da Lista de alunos, histórico, pagamentos | `planLocal` apaga tudo o que é só do aluno. Aula com outro aluno (dupla) fica, sem ele. |
-| App do professor, avaliações (IndexedDB `records/workspace`) | perfis de avaliação com medidas e fotos, ligados por `agendaStudentId` | apagados. Perfil com o mesmo nome e **sem** ligação não é apagado: vira aviso. |
-| Documentos de treino (`trainingDocuments`) | arquivos de ficha | o motor devolve os ids; a integração chama `deleteWorkoutSourceDocument` (como hoje). |
-| Diário local da sincronização (IndexedDB `sync/journal`) | antes/depois de uma sincronização em andamento | é temporário (apagado ao confirmar). A exclusão exige não haver sincronização pendente. |
-| Firestore `usuarios/{uid}` + `treinos`, `sessoes`, `feedback`, `foto`, `evolucao` | cadastro, foto de cadastro e de perfil, treino atual, histórico, feedbacks, evolução | cascata `runRemote`, filhos primeiro, principal por último. |
-| Firestore `professor/{T}/revisoes/{rev}` | cópia da conta (atual e anterior) | `purgeRevisions`: revisões soltas são apagadas; atual/anterior somem com duas sincronizações. Conferido pelo texto. |
-| Firebase Authentication | login (e-mail) | `firebase/admin/apagar-conta-aluno.cjs`, à mão no Cloud Shell, só depois da exclusão concluída. |
-| Aparelho do aluno (cache do site/app) | treinos, feedbacks, foto | `studentCheck` limpa ao reconectar e abrir o app, lendo `exclusoes/{uid}`. |
-| R2 do ChatGPT Sites (legado) | dados antigos de treinos, feedbacks e fotos (antes de 02/12) | **sem acesso daqui** (o Worker e o bucket não estão em nenhum repositório). Ver Pendências. |
-| Recursos compartilhados | exercícios, catálogo, favoritos, áudios do professor | **não são tocados** (item 7). |
-| Financeiro | pagamentos pagos, comprovantes, `financeReceiptLedger` | ficam, marcados `studentDeleted` com o nome do pagador (item 6). Cobranças em aberto saem. |
+## Ordem da exclusão (e por quê)
+1. **Início atômico:** marcador `exclusoes/{uid}` + trava do cadastro (`excluindo`, `ativo:false`, `exclusaoGeracao`) no
+   mesmo lote; as regras exigem os dois juntos (`getAfter`). A partir daí o aluno não lê nem grava nada, mesmo logado.
+   Se falhar (sem internet, regras não publicadas), **nada é apagado** e não fica pendência.
+2. Este aparelho: agenda, avaliações e fotos, documentos de treino. Pagamentos pagos e comprovantes ficam, marcados.
+3. Firebase: filhos (`sessoes`, `feedback`, `treinos`, `foto`, `evolucao`), depois o cadastro (só com a mesma geração).
+4. **Conferência antes de concluir:** com o marcador ainda "iniciada" (as regras deixam listar e ler), confere que nada
+   sobrou; depois a cópia da conta, lida como JSON (estrutural, não por texto): pagamento marcado é legítimo, qualquer
+   dado operacional do aluno reprova. A revisão anterior suja é apagada; a atual pede uma sincronização nova.
+5. Só então o marcador vira "concluída" e o app diz "Exclusão concluída e conferida".
+Queda de internet ou app fechado em qualquer ponto: o andamento fica salvo fora da agenda e continua sozinho.
 
-## Firestore (`firebase/firestore.rules`)
-- `exclusoes/{uid}`: marcador com só uid, professor, id interno da agenda, etapa e horários. Professor cria; o próprio
-  aluno lê o seu (para limpar o aparelho); nunca é apagado.
-- Com etapa `iniciada`: o professor marca `usuarios/{uid}` com `excluindo: true, ativo: false` (o aluno perde todo o
-  acesso na hora, mesmo logado: item 14); nenhuma gravação nova do aluno nem da sincronização do professor passa (item 9);
-  só o professor apaga os filhos, inclusive órfãos (item 10); o principal só sai travado; ninguém recria o cadastro.
-- `concluida` só quando `usuarios/{uid}` já não existe. Depois, o aluno pode se cadastrar de novo, sempre como pendente
-  (item 15).
-- **Mudança de comportamento:** apagar `usuarios/{uid}` direto (sem marcador) passa a ser negado. O app não faz isso hoje
-  (`deleteDoc` não aparece em nenhuma página); o teste antigo foi ajustado.
+## Contra recriação e aparelhos desatualizados
+- Geração da exclusão: andamento antigo nunca apaga um cadastro novo do mesmo login (vira "obsoleto").
+- Regras: o professor nunca recria um aluno excluído; treino e evolução com o id antigo da agenda são recusados; o
+  ponteiro da cópia da conta exige `exclusoesV:1` (app antigo não devolve o aluno à conta).
+- Ponte: filtra excluídos ao enviar e ao receber a cópia da conta. App: filtra ao abrir, ao restaurar backup e a cada 2 min.
+- Cadastro novo do mesmo login entra pendente e precisa da aprovação do professor.
 
-## Retomada e verificação (itens 10 e 17)
-`runRemote` salva o passo (`marcador → trava → filhos → principal → concluir → verificar → copias → feito`) fora da chave
-da agenda. Fechou o app ou caiu a internet: recomeça do passo salvo; cada passo pode ser repetido. "Excluído" só aparece
-com o passo `feito`, depois de conferir que nada sobrou no Firebase nem nas cópias da conta.
+## Mapa dos armazenamentos
+| Onde | Tratamento |
+|---|---|
+| Agenda do professor (`agendaPersonalTL_v1`, espelho nativo) | apagado pelo motor (aulas compartilhadas ficam sem o aluno) |
+| Avaliações (IndexedDB `tiago-lima-avaliacoes-v1/records/workspace` e cópia antiga) | perfis ligados ao aluno apagados; mesmo nome sem ligação: só aviso |
+| Documentos de treino (`agendaPersonalWorkoutDocs_v1`) | apagados pelo app |
+| Diário local da sincronização | temporário; não é cópia longa |
+| Firestore `usuarios/{uid}` e filhos | cascata com conferência |
+| Cópia da conta `professor/{T}/revisoes` | conferida e limpa |
+| Authentication | procedimento administrativo, depois de concluída |
+| Aparelho do aluno (localStorage do login) | limpo ao voltar a ter internet, uma vez por exclusão |
+| Financeiro (pagos, comprovantes, `financeReceiptLedger`, comprovantes Pix) | preservado |
+| Exercícios, catálogo, áudios | não são tocados |
+| **R2 do ChatGPT Sites (legado)** | **não tocado.** Sem acesso daqui; apagar ou desligar só com autorização específica e prova da migração integral |
+| **Backups exportados (arquivos)** | continuam onde o Tiago guardou; restaurar um deles não traz o aluno de volta |
 
-## Contra recriação (item 11)
-Lista local de excluídos (`addTombstone`), guardada fora da agenda, mais o marcador remoto. `filterIncoming` deve rodar
-em toda entrada de dados (restaurar backup, cópia da conta, importação). O mesmo login só volta depois de o professor
-aprovar um cadastro novo (`markReapproved`); o id antigo nunca volta.
+## Testes
+- Emulador oficial no CI (`Verificar segurança`): 38/38. Inclui o **motor real com o adaptador REST real contra as regras
+  reais**: processo completo, internet caindo em cada operação (antes e depois de o servidor gravar), dois aparelhos e o
+  aluno ao mesmo tempo, cadastro novo depois da exclusão.
+- Motor (unitário): 25/25, com sabotagens conferidas. Ponte: 23/23. Procedimento administrativo: lógica e projeto.
+- Chrome, páginas reais do 1.12.360: 29/29 (`equipe/testes/navegador/exclusao-aluno-360/exclusao-chrome.cjs`).
+- Os 5 testes obrigatórios do CLAUDE.md: aprovados.
 
-## Testes desta parte
-- `node --test equipe/seguranca/testes/exclusao-aluno-motor.test.cjs`: 12 testes, motor e procedimento administrativo,
-  com queda de internet em **cada** operação, concorrência, restauração de backup, isolamento, sobra no Firebase.
-  Sabotagens conferidas (tirar a trava, os filhos fixos, a verificação, o filtro de backup, manter cobrança em aberto,
-  apagar pagamento pago, limpar o aparelho toda vez): todas reprovam.
-- `npm test --prefix firebase/security`: emulador oficial com as regras novas (`exclusao-aluno.test.cjs`, 8 testes) e as
-  antigas. Roda no CI `verificar-seguranca.yml` (aqui o download do emulador é bloqueado pela rede).
-
-## Pendências (próximas partes)
-1. **Integração no app** (pacote completo novo a partir da referência): tela "Excluir definitivamente" (separada de
-   Arquivar), uso do motor no professor.html, avaliacoes.html e no site do aluno, filtro em restaurar/sincronizar, aviso
-   de 30 dias nos devedores. Teste no Chrome. Exige o "publica" do Tiago.
-2. **Publicar as regras** no Firebase de produção: só com autorização específica (item 22).
-3. **R2 legado:** sem acesso. Opções: pedir ao ChatGPT, no projeto do Sites, para apagar as chaves do aluno; ou apagar o
-   bucket inteiro na etapa 4 (desligar o servidor do ChatGPT), que já está planejada.
-4. **Prazo de guarda do financeiro** (item 6): proposta de 5 anos (prazo fiscal usual no Brasil). Não sou contador nem
-   advogado: confirmar com o contador. A limpeza depois do prazo também seria manual.
-5. Aparelho do aluno que nunca mais abre o app não é limpo (não há como apagar à distância).
+## Pendências
+1. Tiago: aprovar o 1.12.360 → mesclar → assinar → **instalar no aparelho dele** → só depois publicar as regras (com as
+   regras antes do app novo, a sincronização da agenda do app antigo para, por causa do `exclusoesV`).
+2. Aviso de 30 dias de atraso: não existe no 1.12.359 (o cartão de atraso já tem "Excluir aluno", que agora abre a
+   exclusão definitiva). Fica para um pedido próprio, na área do Financeiro.
+3. Prazo de guarda do financeiro: proposta de 5 anos, **pendente de validação com o contador**.
+4. Política de backups (onde ficam, por quanto tempo, quem acessa): decisão do Tiago.
+5. R2 legado: nada feito.
+6. Não testado em celular (Android/Xiaomi, iPhone) nem com o Firebase real.
