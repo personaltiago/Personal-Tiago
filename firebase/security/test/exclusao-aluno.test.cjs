@@ -202,3 +202,25 @@ test('toque do marcador (lote de exclusão preso à versão): só durante a excl
   const b=writeBatch(p);b.update(doc(p,'exclusoes','ex-t'),{tocadoEm:serverTimestamp()});b.delete(doc(p,'usuarios','ex-t','sessoes',H));b.delete(doc(p,'usuarios','ex-t','feedback','f1'));
   await assertSucceeds(b.commit());
 });
+
+test('ids excluídos sem login: só no lote que sobe o contador; nunca mudam, somem nem são escritos por fora',async()=>{
+  const p=prof();const ref=doc(p,'professor',TEACHER,'excluidos','st-so-agenda');
+  await assertFails(setDoc(ref,{studentId:'st-so-agenda',excluidoEm:serverTimestamp()}));// sem subir o contador
+  const b=writeBatch(p);b.set(ref,{studentId:'st-so-agenda',excluidoEm:serverTimestamp()});await bump(b,p);await assertSucceeds(b.commit());
+  await assertFails(updateDoc(ref,{excluidoEm:serverTimestamp()}));await assertFails(deleteDoc(ref));
+  const c=writeBatch(p);c.set(doc(p,'professor',TEACHER,'excluidos','outro-id'),{studentId:'diferente',excluidoEm:serverTimestamp()});await bump(c,p);
+  await assertFails(c.commit());// studentId diferente do nome do documento
+  await assertSucceeds(getDoc(ref));await assertFails(getDoc(doc(ctx('ex-g'),'professor',TEACHER,'excluidos','st-so-agenda')));
+});
+
+test('sinal público da exclusão: qualquer um lê um documento pelo nome; ninguém lista; só o professor cria',async()=>{
+  const h='c'.repeat(64);const anon=env.unauthenticatedContext().firestore();
+  await assertFails(setDoc(doc(ctx('ex-g'),'exclusoesPublicas',h),{em:serverTimestamp()}));
+  await assertFails(setDoc(doc(prof(),'exclusoesPublicas','nao-e-hash'),{em:serverTimestamp()}));
+  await assertFails(setDoc(doc(prof(),'exclusoesPublicas',h),{em:serverTimestamp(),uid:'vazaria'}));
+  await assertSucceeds(setDoc(doc(prof(),'exclusoesPublicas',h),{em:serverTimestamp()}));
+  await assertSucceeds(getDoc(doc(anon,'exclusoesPublicas',h)));
+  await assertSucceeds(getDoc(doc(anon,'exclusoesPublicas','d'.repeat(64))));// inexistente: só diz que não existe
+  await assertFails(getDocs(collection(anon,'exclusoesPublicas')));
+  await assertFails(updateDoc(doc(prof(),'exclusoesPublicas',h),{em:serverTimestamp()}));await assertFails(deleteDoc(doc(prof(),'exclusoesPublicas',h)));
+});

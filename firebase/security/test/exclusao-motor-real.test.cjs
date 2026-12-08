@@ -203,3 +203,43 @@ test('lote de exclusão preso à versão do marcador: se o marcador muda entre a
   const again=await runUntilDone(rest(TEACHER),E.newJob({uid:uidA,studentId:'s-'+uidA}),makePushSync(tdb,()=>({agenda:{students:[],payments:[]},assessments:{clients:[]}})));
   assert.equal(again.step,'feito',again.lastError);await assertClean(uidA,uidB);
 });
+
+test('aluno só da agenda (sem login): registro remoto; backup antigo em aparelho novo bloqueado pelo servidor',async()=>{
+  const db=rest(TEACHER);assert.equal(await E.recordExcluded({db,teacherUid:TEACHER,studentId:'s-so-agenda-real'}),true);
+  const ids=(await db.list('professor/'+TEACHER+'/excluidos')).map(studentId=>({studentId}));
+  assert.ok(ids.some(x=>x.studentId==='s-so-agenda-real'));
+  const r=E.filterIncoming({state:{students:[{id:'s-so-agenda-real',name:'Sem login'}],workoutPlans:[{id:'p',studentId:'s-so-agenda-real'}]},assessments:{clients:[]},tombstones:E.tombstonesFromExcluded(ids)});
+  assert.deepEqual(r.state.students,[]);assert.deepEqual(r.state.workoutPlans,[]);
+});
+
+test('exclusões simultâneas de dois alunos diferentes: as duas terminam, sem perda do terceiro aluno',async()=>{
+  const tdb=ctx(TEACHER);await seed('mr-sim-1','mr-sim-terceiro');await seed('mr-sim-2','mr-sim-terceiro');
+  await writeRevisions(tdb,{agenda:{students:[],payments:[]},assessments:{clients:[]}});
+  const push=makePushSync(tdb,()=>({agenda:{students:[],payments:[]},assessments:{clients:[]}}));
+  const go=async uid=>{let j=E.newJob({uid,studentId:'s-'+uid});for(let i=0;i<6&&!['feito','obsoleto'].includes(j.step);i++){try{j=await E.runRemote({db:rest(TEACHER),job:j,saveJob:x=>{j=x},teacherUid:TEACHER,pushSync:push});}catch(e){}}return j;};
+  const [a,b]=await Promise.all([go('mr-sim-1'),go('mr-sim-2')]);
+  assert.equal(a.step,'feito',a.lastError);assert.equal(b.step,'feito',b.lastError);
+  await assertClean('mr-sim-1','mr-sim-terceiro');await assertClean('mr-sim-2','mr-sim-terceiro');
+});
+
+test('sinal público: criado na conclusão; o aparelho do aluno lê sem login',async()=>{
+  const {job}=await scenario('mr-pub','mr-pub-b',a=>a);assert.equal(job.step,'feito');
+  const h=await E.sha256Hex('mr-pub');const r=await fetch(BASE+'/exclusoesPublicas/'+h);
+  assert.equal(r.status,200);const body=await r.json();assert.deepEqual(Object.keys(body.fields),['em']);
+  assert.equal((await fetch(BASE+'/exclusoesPublicas/'+await E.sha256Hex('mr-nunca-excluido'))).status,404);
+});
+
+test('partes órfãs no servidor real (showMissing): completas com o aluno saem; recentes incompletas esperam',async()=>{
+  const uidA='mr-orfas',uidB='mr-orfas-b';await seed(uidA,uidB);const tdb=ctx(TEACHER);
+  await writeRevisions(tdb,{agenda:{students:[],payments:[]},assessments:{clients:[]}});
+  const dirty=JSON.stringify({revision:'o1',updatedAt:'x',snapshot:{agenda:{students:[{id:'s-'+uidA}]},assessments:{clients:[]}}});
+  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o1','partes','0'),{dado:dirty});
+  await setDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'),{dado:'{"incompleta'});
+  let job=E.newJob({uid:uidA,studentId:'s-'+uidA});
+  await assert.rejects(E.runRemote({db:rest(TEACHER),job,saveJob:j=>{job=j},teacherUid:TEACHER}),/cópia da conta/);
+  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o1','partes','0'))).exists(),false,'órfã com o aluno apagada');
+  assert.equal((await getDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'))).exists(),true,'órfã recente preservada');
+  await sdk.deleteDoc(doc(tdb,'professor',TEACHER,'revisoes','o2','partes','0'));// a outra sincronização terminou
+  job=await E.runRemote({db:rest(TEACHER),job,saveJob:j=>{job=j},teacherUid:TEACHER});
+  assert.equal(job.step,'feito',job.lastError);await assertClean(uidA,uidB);
+});

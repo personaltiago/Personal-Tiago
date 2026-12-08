@@ -316,8 +316,10 @@ async function excluidos(db){
  const D=global.APStudentDeletion;if(!D?.filterIncoming)throw new ApiError(503,'Atualize o aplicativo para sincronizar a agenda.');
  const ctrl=await db.get('professor/'+TEACHER+'/controle/exclusoes');const n=Number(ctrl?.n)||0;
  const marcadores=[];let next=null;for(let k=0;k<40;k++){const r=await db.listar('exclusoes',next);for(const d of r.docs)marcadores.push({uid:d.id,studentId:d.studentId,etapa:d.etapa,historicoIds:Array.isArray(d.historicoIds)?d.historicoIds:[]});next=r.next;if(!next)break}
+ // Ids da agenda excluídos, com ou sem login (professor/{T}/excluidos).
+ const ids=[];next=null;for(let k=0;k<40;k++){const r=await db.listar('professor/'+TEACHER+'/excluidos',next);for(const d of r.docs)ids.push({studentId:d.id});next=r.next;if(!next)break}
  let local=[];try{local=JSON.parse(global.localStorage?.getItem(EXCLUSOES_LOCAL)||'{}').tombstones||[]}catch(_){}
- return {lista:D.mergeTombstones(local,D.tombstonesFromMarkers(marcadores)),n};
+ return {lista:D.mergeTombstones(local,D.tombstonesFromMarkers(marcadores),D.tombstonesFromExcluded(ids)),n};
 }
 function semExcluidos(snapshot,lista){
  if(!lista.length||!snapshot?.agenda)return snapshot;

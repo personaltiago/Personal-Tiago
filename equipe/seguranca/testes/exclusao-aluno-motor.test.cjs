@@ -14,7 +14,10 @@ class FakeDb{
   raw(p){return this.docs.has(p)?JSON.parse(JSON.stringify(this.docs.get(p))):null;}
   stage(uid){return (this.docs.get('exclusoes/'+uid)||{}).etapa||'';}
   async get(p){this.tick();return this.raw(p);}
-  async list(col){this.tick();const out=[];for(const k of this.docs.keys())if(k.startsWith(col+'/')&&!k.slice(col.length+1).includes('/'))out.push(k.slice(col.length+1));return out;}
+  async list(col,opts={}){this.tick();const out=new Set();for(const k of this.docs.keys()){if(!k.startsWith(col+'/'))continue;const rest=k.slice(col.length+1);
+    if(!rest.includes('/'))out.add(rest);else if(opts.showMissing)out.add(rest.split('/')[0]);}return [...out];}
+  async listMeta(col){const ids=await this.list(col);return ids.map(id=>({id,updateTime:(this.times&&this.times[col+'/'+id])||new Date().toISOString()}));}
+  async guardedUpdate(path,data,check){this.tick();if(!check(this.raw(path)))return false;const o=this.ops;const f=this.failAt;this.failAt=Infinity;try{await this.update(path,data);}finally{this.ops=o;this.failAt=f;}return true;}
   async set(p,d){return this.batch([{op:'set',path:p,data:d}]);}
   async update(p,d){return this.batch([{op:'update',path:p,data:d}]);}
   async delete(p){this.tick();const parts=p.split('/');
@@ -273,4 +276,61 @@ test('início sozinho: com stopAfterStart só trava e marca; nada é apagado ain
   const db=new FakeDb();seedStudent(db,'uid-1');seedRevisions(db,emptySnap(),emptySnap());
   const job=await E.runRemote({db,job:E.newJob({uid:'uid-1',studentId:'s1'}),saveJob:()=>{},teacherUid:T,stopAfterStart:true});
   assert.equal(job.step,'filhos');assert.equal(db.raw('usuarios/uid-1').excluindo,true);assert.ok(db.raw('usuarios/uid-1/sessoes/s1'));
+});
+
+test('verificação obrigatória: identifica o aluno, preserva financeiro e demais alunos; acusa vínculo duplicado',()=>{
+  const ok=E.preflight({state:baseState(),assessments:baseAssessments(),studentId:'s1'});
+  assert.equal(ok.ok,true,ok.problems.join(' '));assert.equal(ok.keptPayments,2);
+  const dup=baseState();dup.students[1].firebaseUid='uid-1';
+  assert.match(E.preflight({state:dup,assessments:baseAssessments(),studentId:'s1'}).problems.join(' '),/mesmo login/);
+  const rest=baseState();rest.workoutRest={studentId:'s1',endAt:Date.now()+60000};
+  assert.equal(E.preflight({state:rest,assessments:baseAssessments(),studentId:'s1'}).ok,false);
+  assert.match(E.preflight({state:baseState(),assessments:baseAssessments(),studentId:'nao-existe'}).problems[0],/não encontrado/);
+});
+
+test('aluno sem login: registro remoto do id excluído, com o contador, e backup antigo em aparelho novo bloqueado',async()=>{
+  const db=new FakeDb();
+  assert.equal(await E.recordExcluded({db,teacherUid:T,studentId:'s-local'}),true);
+  assert.deepEqual(db.raw('professor/'+T+'/excluidos/s-local').studentId,'s-local');assert.equal(db.raw('professor/'+T+'/controle/exclusoes').n,1);
+  assert.equal(await E.recordExcluded({db,teacherUid:T,studentId:'s-local'}),true,'repetir não duplica');assert.equal(db.raw('professor/'+T+'/controle/exclusoes').n,1);
+  const t=E.tombstonesFromExcluded((await db.list('professor/'+T+'/excluidos')).map(studentId=>({studentId})));
+  const r=E.filterIncoming({state:{students:[{id:'s-local',name:'Só na agenda'}],lessons:[{id:'l',studentId:'s-local'}]},assessments:{clients:[]},tombstones:t});
+  assert.deepEqual(r.state.students,[]);assert.deepEqual(r.state.lessons,[]);
+  await assert.rejects(E.recordExcluded({db,teacherUid:T,studentId:'id com espaço'}),/inválida/);
+});
+
+test('início: contador mudou ao mesmo tempo (outra exclusão) → relê e tenta de novo',async()=>{
+  const db=new FakeDb();seedStudent(db,'uid-1');seedRevisions(db,emptySnap(),emptySnap());
+  const batch=db.batch.bind(db);let first=true;
+  db.batch=async ops=>{if(first){first=false;db.docs.set('professor/'+T+'/controle/exclusoes',{n:5});const e=Error('negado');e.status=403;throw e;}return batch(ops);};
+  const job=await runUntilDone(db,E.newJob({uid:'uid-1',studentId:'s1'}));
+  assert.equal(job.step,'feito');assert.equal(db.raw('professor/'+T+'/controle/exclusoes').n,6);
+  assert.ok(db.raw('professor/'+T+'/excluidos/s1'),'id registrado no mesmo lote');
+});
+
+test('conclusão presa à versão do marcador e sinal público sem dado pessoal',async()=>{
+  const db=new FakeDb();seedStudent(db,'uid-1');seedRevisions(db,emptySnap(),emptySnap());
+  let job=E.newJob({uid:'uid-1',studentId:'s1'});
+  const gu=db.guardedUpdate.bind(db);let mexeu=false;
+  db.guardedUpdate=async(p,d,c)=>{if(!mexeu){mexeu=true;db.docs.set('exclusoes/uid-1',{...db.raw('exclusoes/uid-1'),geracao:'f'.repeat(32)});}return gu(p,d,c);};
+  const r=await E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:T});
+  assert.equal(r.step,'obsoleto');assert.equal(db.raw('exclusoes/uid-1').etapa,'iniciada','não concluiu a de outra geração');
+  const db2=new FakeDb();seedStudent(db2,'uid-1');seedRevisions(db2,emptySnap(),emptySnap());
+  await runUntilDone(db2,E.newJob({uid:'uid-1',studentId:'s1'}));
+  const h=await E.sha256Hex('uid-1');assert.deepEqual(Object.keys(db2.raw('exclusoes/uid-1')).includes('etapa'),true);
+  assert.deepEqual(Object.keys(db2.raw('exclusoesPublicas/'+h)),['em']);
+});
+
+test('partes órfãs da cópia da conta: completas com o aluno saem; incompletas recentes esperam; antigas saem',async()=>{
+  const db=new FakeDb();seedStudent(db,'uid-1');seedRevisions(db,emptySnap(),emptySnap());
+  const dirty=JSON.stringify({revision:'o1',updatedAt:'x',snapshot:{agenda:{students:[{id:'s1'}]},assessments:{clients:[]}}});
+  db.docs.set('professor/'+T+'/revisoes/o1/partes/0',{dado:dirty.slice(0,20)});db.docs.set('professor/'+T+'/revisoes/o1/partes/1',{dado:dirty.slice(20)});
+  db.docs.set('professor/'+T+'/revisoes/o2/partes/0',{dado:'{"incompleta'});// sincronização ainda gravando
+  let job=E.newJob({uid:'uid-1',studentId:'s1'});
+  await assert.rejects(E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:T}),/cópia da conta/);
+  assert.equal(db.raw('professor/'+T+'/revisoes/o1/partes/0'),null,'órfã completa com o aluno: apagada');
+  assert.ok(db.raw('professor/'+T+'/revisoes/o2/partes/0'),'órfã recente: preservada');assert.equal(job.step,'copias');
+  db.times={['professor/'+T+'/revisoes/o2/partes/0']:'2020-01-01T00:00:00Z'};
+  job=await E.runRemote({db,job,saveJob:j=>{job=j},teacherUid:T});
+  assert.equal(job.step,'feito');assert.equal(db.raw('professor/'+T+'/revisoes/o2/partes/0'),null,'órfã abandonada: apagada');
 });

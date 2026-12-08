@@ -116,6 +116,25 @@
     return left;
   }
 
+  // Verificação obrigatória antes de excluir (decisão do Tiago, 08/12/2026, no lugar de um backup com os dados do aluno):
+  // aluno bem identificado, nada em andamento, financeiro de todos preservado, demais alunos sem nenhuma perda.
+  function preflight({state,assessments,studentId,nowMs=Date.now()}){
+    const problems=[];const st=arr(state&&state.students);const s=st.find(x=>x&&x.id===studentId);
+    if(!s)return {ok:false,problems:['Aluno não encontrado nesta agenda.']};
+    if(!validStudentId(studentId))problems.push('Identificação interna do aluno inválida.');
+    const uid=s.firebaseUid||'';
+    if(uid){const same=st.filter(x=>x&&x.id!==studentId&&(x.firebaseUid||'')===uid);if(same.length)problems.push('Outro aluno da agenda ('+same.map(x=>x.name||x.id).join(', ')+') está ligado ao mesmo login. Corrija o vínculo antes de excluir.');}
+    problems.push(...blockers(state,studentId,nowMs));
+    let r;try{r=planLocal({state,assessments,studentId,force:true,nowMs});}catch(e){problems.push(String(e&&e.message||e));return {ok:false,problems};}
+    const fin=x=>arr(x&&x.payments).filter(financialRecord).map(p=>JSON.stringify([p.id,p.studentId,p.amount,p.paidAt||'',p.dueDate||'',!!p.receipt])).sort();
+    if(JSON.stringify(fin(state))!==JSON.stringify(fin(r.state)))problems.push('A exclusão mexeria em pagamentos recebidos. Nada foi feito.');
+    if(JSON.stringify(state.financeReceiptLedger||null)!==JSON.stringify(r.state.financeReceiptLedger||null))problems.push('A exclusão mexeria nos comprovantes. Nada foi feito.');
+    const counts=(S,A,id)=>JSON.stringify([arr(S.lessons).filter(l=>lessonStudents(l).has(id)).length,arr(S.workoutPlans).filter(p=>p&&p.studentId===id).length,
+      arr(S.workoutExecutions).filter(x=>x&&x.studentId===id).length,arr(S.payments).filter(p=>p&&p.studentId===id).length,arr(A&&A.clients).filter(c=>c&&c.agendaStudentId===id).length]);
+    for(const o of st)if(o&&o.id!==studentId&&counts(state,assessments,o.id)!==counts(r.state,r.assessments,o.id))problems.push('A exclusão mexeria nos dados de '+(o.name||'outro aluno')+'. Nada foi feito.');
+    if(arr(r.state.students).length!==st.length-1)problems.push('A exclusão não removeria exatamente um aluno. Nada foi feito.');
+    return {ok:!problems.length,problems,removed:r.removed,keptPayments:r.keptPayments,warnings:r.warnings};
+  }
   // Excluídos: {studentId, firebaseUid, running}. O id interno nunca volta; o login só fica bloqueado enquanto a
   // exclusão roda (depois, um cadastro novo aprovado pelo professor ganha outro id e entra normalmente).
   function addTombstone(list,t){const l=arr(list).filter(x=>x&&x.studentId!==t.studentId);l.push({studentId:t.studentId,firebaseUid:t.firebaseUid||'',deletedAt:t.deletedAt||'',running:t.running===true});return l;}
@@ -145,9 +164,26 @@
   }
 
   // ---- Firebase ----
+  // Registro remoto de TODO id da agenda excluído (com ou sem login no app): é o que impede um backup antigo, num
+  // aparelho novo, de trazer de volta até quem só existia na agenda.
+  const excludedPath=(teacherUid,studentId)=>'professor/'+teacherUid+'/excluidos/'+studentId;
+  const validStudentId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{1,200}$/.test(id);
+  async function sha256Hex(text){const c=globalThis.crypto;const b=await c.subtle.digest('SHA-256',new TextEncoder().encode(String(text)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+  // Aluno sem login no app: grava só o registro do id excluído (com o contador, no mesmo lote).
+  async function recordExcluded({db,teacherUid,studentId}){
+    if(!validStudentId(studentId))throw Error('Identificação do aluno inválida para o registro remoto.');
+    const path=excludedPath(teacherUid,studentId),ctrlPath='professor/'+teacherUid+'/controle/exclusoes';
+    for(let attempt=0;;attempt++){
+      if(await db.get(path))return true;
+      const ctrl=await db.get(ctrlPath);
+      try{await db.batch([{op:'set',path,data:{studentId,excluidoEm:db.now()}},ctrl?{op:'update',path:ctrlPath,data:{n:(Number(ctrl.n)||0)+1}}:{op:'set',path:ctrlPath,data:{n:1}}]);return true;}
+      catch(e){if(e&&e.status===403&&attempt<2)continue;throw e;}
+    }
+  }
+  function tombstonesFromExcluded(list){return arr(list).filter(x=>x&&validStudentId(x.studentId)).map(x=>({studentId:x.studentId,firebaseUid:'',deletedAt:'',running:false}));}
   const P={marker:uid=>'exclusoes/'+uid,user:uid=>'usuarios/'+uid,sub:(uid,c)=>'usuarios/'+uid+'/'+c};
   function newJob({uid,studentId,now=new Date().toISOString()}){
-    if(!uid||!studentId)throw Error('Exclusão sem identificação do aluno.');
+    if(!uid||!validStudentId(studentId))throw Error('Exclusão sem identificação válida do aluno.');
     return {version:2,uid,studentId,geracao:randomId(),fresh:true,step:'inicio',startedAt:now,updatedAt:now,attempts:0,lastError:'',leftovers:[]};
   }
   class Obsolete extends Error{}
@@ -182,15 +218,30 @@
     return left;
   }
   // Cópias da conta: professor/{T}/revisoes/{rev}/partes. Lê cada revisão como JSON e procura dado OPERACIONAL do aluno.
-  async function revisionsWithResidue(db,teacherUid,studentId,uid){
+  async function revisionsWithResidue(db,teacherUid,studentId,uid,nowMs=Date.now()){
     const base='professor/'+teacherUid;const hits=[];
-    for(const rev of await db.list(base+'/revisoes')){
-      const meta=await db.get(base+'/revisoes/'+rev);const parts=Number(meta&&meta.partes)||0;let text='';let broken=!parts;
-      for(let i=0;i<parts;i++){const p=await db.get(base+'/revisoes/'+rev+'/partes/'+i);if(!p||typeof p.dado!=='string'){broken=true;break;}text+=p.dado;}
-      let record=null;if(!broken)try{record=JSON.parse(text)}catch(_){broken=true}
-      // Revisão ilegível: não dá para provar que está limpa.
-      const left=broken?['ilegivel']:residue(record.snapshot,studentId,uid);
-      if(left.length)hits.push({rev,parts,left});
+    // showMissing: inclui revisões cujo documento principal não chegou a ser gravado (sincronização interrompida
+    // depois de gravar as partes): a listagem normal não as mostra.
+    for(const rev of await db.list(base+'/revisoes',{showMissing:true})){
+      const meta=await db.get(base+'/revisoes/'+rev);
+      if(meta){
+        const parts=Number(meta.partes)||0;let text='';let broken=!parts;
+        for(let i=0;i<parts;i++){const p=await db.get(base+'/revisoes/'+rev+'/partes/'+i);if(!p||typeof p.dado!=='string'){broken=true;break;}text+=p.dado;}
+        let record=null;if(!broken)try{record=JSON.parse(text)}catch(_){broken=true}
+        const left=broken?['ilegivel']:residue(record.snapshot,studentId,uid);
+        if(left.length)hits.push({rev,parts,left});
+        continue;
+      }
+      // Partes órfãs. Completas e legíveis: conferidas como qualquer revisão. Incompletas: só são lixo se estiverem
+      // paradas há mais de 10 minutos (antes disso podem ser uma sincronização em andamento de outro aparelho).
+      const partes=(await db.listMeta(base+'/revisoes/'+rev+'/partes')).sort((a,b)=>Number(a.id)-Number(b.id));
+      if(!partes.length)continue;
+      let text='';for(const p of partes){const d=await db.get(base+'/revisoes/'+rev+'/partes/'+p.id);text+=d&&typeof d.dado==='string'?d.dado:'';}
+      let record=null;try{record=JSON.parse(text)}catch(_){record=null}
+      const newest=Math.max(...partes.map(p=>Date.parse(p.updateTime||'')||0));
+      if(record){const left=residue(record.snapshot,studentId,uid);if(left.length)hits.push({rev,parts:partes.length,left,orphan:true});}
+      else if(nowMs-newest>600000)hits.push({rev,parts:partes.length,left:['partes-orfas-incompletas'],orphan:true});
+      else hits.push({rev,parts:partes.length,left:['partes-orfas-recentes'],orphan:true,young:true});
     }
     return hits;
   }
@@ -207,7 +258,7 @@
       // a ponte só lê a atual e, ao apagar a anterior depois, aceita que ela não exista mais.
       const ptr=await db.get('professor/'+teacherUid+'/agenda/atual')||{};
       const live=new Set([ptr.revision].filter(Boolean));
-      for(const h of hits)if(!live.has(h.rev))await deleteRevision(db,teacherUid,h.rev,h.parts);
+      for(const h of hits)if(!live.has(h.rev)&&!h.young)await deleteRevision(db,teacherUid,h.rev,h.parts);
       if(hits.some(h=>live.has(h.rev))){if(typeof pushSync!=='function')break;await pushSync();}
     }
     return (await revisionsWithResidue(db,teacherUid,studentId,uid)).map(h=>'professor/'+teacherUid+'/revisoes/'+h.rev+' ('+h.left.join(', ')+')');
@@ -221,24 +272,27 @@
     const save=async step=>{job.step=step;job.updatedAt=new Date().toISOString();job.lastError='';await saveJob(clone(job));};
     try{
       if(job.step==='inicio'){
-        const m=await db.get(P.marker(job.uid));const u=await db.get(P.user(job.uid));
-        if(m&&m.geracao===job.geracao){/* lote já gravado antes de o app fechar (ou a resposta se perdeu) */}
-        // Exclusão já iniciada (este aparelho perdeu o registro, ou outro aparelho começou): continua a MESMA, com a
-        // geração do servidor. Enquanto ela roda, nenhum cadastro novo existe com esse login (as regras impedem).
-        else if(m&&m.etapa==='iniciada'){job.geracao=m.geracao;job.studentId=m.studentId;job.adopted=true;}
-        else if(m&&RUNNING.includes(m.etapa))throw new Obsolete('A conta de login deste aluno está sendo apagada pelo administrador.');
-        else if(m&&!job.fresh)throw new Obsolete('Esta exclusão já foi concluída antes (ou o aluno se cadastrou de novo). Nada foi apagado agora.');
-        else if(m&&!u){job.geracao=m.geracao;/* já concluída e sem cadastro novo: só confere */}
-        else{
-          // Marcador e trava no MESMO lote: não existe instante com marcador sem trava (nem o contrário).
+        // Até 3 tentativas: se outra exclusão (de outro aluno) subir o contador ao mesmo tempo, o servidor recusa este
+        // lote; relê tudo e tenta de novo.
+        for(let attempt=0;;attempt++){
+          const m=await db.get(P.marker(job.uid));const u=await db.get(P.user(job.uid));
+          if(m&&m.geracao===job.geracao){/* lote já gravado antes de o app fechar (ou a resposta se perdeu) */break;}
+          // Exclusão já iniciada (este aparelho perdeu o registro, ou outro aparelho começou): continua a MESMA, com a
+          // geração do servidor. Enquanto ela roda, as regras não deixam existir cadastro novo com esse login.
+          if(m&&m.etapa==='iniciada'){job.geracao=m.geracao;job.studentId=m.studentId;job.adopted=true;break;}
+          if(m&&RUNNING.includes(m.etapa))throw new Obsolete('A conta de login deste aluno está sendo apagada pelo administrador.');
+          if(m&&!job.fresh)throw new Obsolete('Esta exclusão já foi concluída antes (ou o aluno se cadastrou de novo). Nada foi apagado agora.');
+          if(m&&!u){job.geracao=m.geracao;/* já concluída e sem cadastro novo: só confere */break;}
+          // Marcador, trava, contador e registro do id excluído no MESMO lote: não existe instante com um sem o outro.
           const ops=[];const ctrlPath='professor/'+teacherUid+'/controle/exclusoes';const ctrl=await db.get(ctrlPath);
           const markerData={uid:job.uid,professorId:teacherUid,studentId:job.studentId,etapa:'iniciada',iniciadaEm:db.now(),geracao:job.geracao,historicoIds:[job.studentId]};
           if(m)ops.push({op:'update',path:P.marker(job.uid),data:{etapa:'iniciada',iniciadaEm:db.now(),studentId:job.studentId,geracao:job.geracao,historicoIds:[...markerIds(m),job.studentId]}});
           else ops.push({op:'set',path:P.marker(job.uid),data:markerData});
-          // Contador das exclusões: sobe no mesmo lote. A cópia da conta só é aceita com o contador vigente.
           ops.push(ctrl?{op:'update',path:ctrlPath,data:{n:(Number(ctrl.n)||0)+1}}:{op:'set',path:ctrlPath,data:{n:1}});
+          if(!await db.get(excludedPath(teacherUid,job.studentId)))ops.push({op:'set',path:excludedPath(teacherUid,job.studentId),data:{studentId:job.studentId,excluidoEm:db.now()}});
           if(u)ops.push({op:'update',path:P.user(job.uid),data:{excluindo:true,ativo:false,exclusaoGeracao:job.geracao}});
-          await db.batch(ops);
+          try{await db.batch(ops);break;}
+          catch(e){if(e&&e.status===403&&attempt<2){const c2=await db.get(ctrlPath);if((c2&&c2.n)!==(ctrl&&ctrl.n))continue;}throw e;}
         }
         job.fresh=false;await save('filhos');log('inicio');
         if(stopAfterStart)return job;
@@ -259,8 +313,16 @@
         await save('concluir');log('copias');
       }
       if(job.step==='concluir'){
-        const m=await ownMarker(db,job);
-        if(m.etapa==='iniciada')await db.update(P.marker(job.uid),{etapa:'concluida',concluidaEm:db.now()});
+        // Sinal público mínimo (sem dado pessoal): o aparelho do aluno descobre a exclusão mesmo depois que o login dele
+        // for apagado. Documento com o SHA-256 do login como nome; só pode ser lido por quem já sabe o login.
+        const pub='exclusoesPublicas/'+await sha256Hex(job.uid);
+        if((await ownMarker(db,job)).etapa==='iniciada'&&!await db.get(pub))await db.set(pub,{em:db.now()});
+        // Conclusão presa à versão do marcador lida (mesma geração, ainda "iniciada").
+        for(let attempt=0;attempt<3;attempt++){
+          const m=await ownMarker(db,job);if(m.etapa==='concluida')break;
+          if(await db.guardedUpdate(P.marker(job.uid),{etapa:'concluida',concluidaEm:db.now()},mine(job)))break;
+          if(attempt===2)throw Error('O marcador mudou enquanto a exclusão era concluída. Tente de novo.');
+        }
         job.leftovers=[];await save('feito');log('concluir');
       }
       return job;
@@ -346,11 +408,29 @@
       catch(e){if(e.status===400||e.status===409||e.status===412)return false;throw e;}
       return true;
     }
+    async function listDocs(p,{showMissing=false}={}){const out=[];let token2='';
+      for(let n=0;n<100;n++){const q=showMissing?'?pageSize=300&showMissing=true':'?pageSize=300&mask.fieldPaths=uid';
+        const r=await call(base+'/'+enc(p)+q+(token2?'&pageToken='+encodeURIComponent(token2):''));if(r.status===404)break;
+        for(const d of arr(r.body&&r.body.documents))out.push({id:d.name.split('/').pop(),updateTime:d.updateTime||'',missing:!d.updateTime});
+        token2=r.body&&r.body.nextPageToken||'';if(!token2)break;}
+      return out;}
+    // Atualização presa à versão lida do documento: se ele mudar até a gravação, o servidor recusa.
+    async function guardedUpdate(path,data,check){
+      const g=await call(base+'/'+enc(path));const doc=g.status===404?null:decodeFields(g.body&&g.body.fields);
+      if(!check(doc)||!g.body||!g.body.updateTime)return false;
+      const {fields,transforms}=encodeFields(data);
+      const w={update:{name:name(path),fields},updateMask:{fieldPaths:Object.keys(fields)},currentDocument:{updateTime:g.body.updateTime}};
+      if(transforms.length)w.updateTransforms=transforms;
+      try{await call(base.replace(/\/documents$/,'/documents:commit'),{method:'POST',body:JSON.stringify({writes:[w]})});}
+      catch(e){if(e.status===400||e.status===409||e.status===412)return false;throw e;}
+      return true;
+    }
     return {
       guardedDelete,
       async get(p){const r=await call(base+'/'+enc(p));return r.status===404?null:decodeFields(r.body&&r.body.fields);},
-      async list(p){const ids=[];let token2='';for(let n=0;n<100;n++){const r=await call(base+'/'+enc(p)+'?pageSize=300&mask.fieldPaths=uid'+(token2?'&pageToken='+encodeURIComponent(token2):''));if(r.status===404)break;
-        for(const d of arr(r.body&&r.body.documents))ids.push(d.name.split('/').pop());token2=r.body&&r.body.nextPageToken||'';if(!token2)break;}return ids;},
+      async list(p,opts={}){return (await listDocs(p,opts)).map(d=>d.id);},
+      listMeta:p=>listDocs(p,{}),
+      guardedUpdate,
       async delete(p){await call(base+'/'+enc(p),{method:'DELETE'});},
       set:(p,d)=>batch([{op:'set',path:p,data:d}]),
       update:(p,d)=>batch([{op:'update',path:p,data:d}]),
@@ -360,5 +440,5 @@
   }
 
   return Object.freeze({CONFIRM_WORD,STEPS,LIST_CHILDREN,FIXED_CHILDREN,RUNNING,markerIds,confirmationOk,financialRecord,blockers,planLocal,residue,
-    addTombstone,tombstonesFromMarkers,mergeTombstones,isBlocked,filterIncoming,newJob,runRemote,remoteLeftovers,purgeRevisions,studentCheck,restAdapter,encodeFields,decodeFields});
+    preflight,recordExcluded,tombstonesFromExcluded,excludedPath,sha256Hex,validStudentId,addTombstone,tombstonesFromMarkers,mergeTombstones,isBlocked,filterIncoming,newJob,runRemote,remoteLeftovers,purgeRevisions,studentCheck,restAdapter,encodeFields,decodeFields});
 });

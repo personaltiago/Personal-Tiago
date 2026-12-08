@@ -275,3 +275,12 @@ test('exclusão: o contador vigente vai no ponteiro; histórico de ids do marcad
  assert.equal(r.status,201);assert.equal(banco.get('professor/'+TEACHER+'/agenda/atual').fields.exclusoesN.integerValue,'7');
  const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-ok']);
 });
+test('exclusão: aluno que só existia na agenda (sem login) também é filtrado, pelo registro professor/{T}/excluidos',async()=>{
+ const sv=v=>({stringValue:v});
+ banco.set('professor/'+TEACHER+'/excluidos/st-so-agenda',{fields:{studentId:sv('st-so-agenda')},updateTime:'t0'});
+ banco.delete('professor/'+TEACHER+'/agenda/atual');
+ const r=await chamar(TEACHER,'/api/teacher-agenda',{version:2,baseRevision:null,mutationId:'mutacao-exclusao-0003',snapshot:{agenda:{students:[{id:'st-so-agenda',name:'Sem login'},{id:'st-ok'}],lessons:[{id:'l1',studentId:'st-so-agenda'}]},assessments:{clients:[]}}});
+ assert.equal(r.status,201);
+ const g=await chamar(TEACHER,'/api/teacher-agenda?format=2',undefined,'GET');
+ assert.deepEqual(g.body.snapshot.agenda.students.map(s=>s.id),['st-ok']);assert.deepEqual(g.body.snapshot.agenda.lessons,[]);
+});

@@ -63,7 +63,9 @@ async function enforce(){
   if(busy)return;
   const v=load();let list=v.tombstones;
   if(navigator.onLine&&teacherUid()&&Date.now()-markersAt>300000){
-    try{const db=await rest();const ids=await db.list('exclusoes');const out=[];for(const uid of ids){const m=await db.get('exclusoes/'+uid);if(m)out.push({...m,uid});}rawMarkers=out;remoteMarkers=D.tombstonesFromMarkers(out);markersAt=Date.now();}catch(_){}
+    try{const db=await rest();const ids=await db.list('exclusoes');const out=[];for(const uid of ids){const m=await db.get('exclusoes/'+uid);if(m)out.push({...m,uid});}
+      const sem=(await db.list('professor/'+teacherUid()+'/excluidos')).map(studentId=>({studentId}));
+      rawMarkers=out;remoteMarkers=D.mergeTombstones(D.tombstonesFromMarkers(out),D.tombstonesFromExcluded(sem));markersAt=Date.now();}catch(_){}
   }
   list=D.mergeTombstones(list,remoteMarkers);if(!list.length)return;
   let docs=[];
@@ -158,12 +160,20 @@ async function process(sid,interactive){
     if(entry.job.step==='obsoleto'){v=load();delete v.jobs[sid];store(v);throw Error(entry.job.lastError+' Nada foi apagado agora.');}
     persist();
   }
-  // 2) Este aparelho (agenda, avaliações, documentos de treino).
+  // 1b) Aluno sem login no app: registro remoto do id excluído antes de apagar (aparelho novo + backup antigo).
+  if(!entry.job&&tuid&&!entry.recorded){
+    say('Registrando a exclusão no servidor…');
+    try{await D.recordExcluded({db:await rest(),teacherUid:tuid,studentId:sid});}
+    catch(e){const err=Error((e?.status?'Nada foi apagado. ':'Não deu para confirmar com o servidor. Nada foi apagado neste aparelho. ')+(e?.status===403?'O servidor ainda não aceita a exclusão (regras não publicadas).':''));err.status=e?.status||0;throw err;}
+    entry.recorded=true;persist();
+  }
+  // 2) Este aparelho (agenda, avaliações, documentos de treino). A lista dos documentos é salva ANTES de apagar o cadastro.
   if(!entry.local){
     say('Apagando neste aparelho…');
-    const r=await applyLocal((st,as)=>D.planLocal({state:st,assessments:as,studentId:sid,firebaseUid:entry.uid,force:true}));
+    const r=await applyLocal((st,as)=>{const x=D.planLocal({state:st,assessments:as,studentId:sid,firebaseUid:entry.uid,force:true});
+      entry.pendingDocs=[...new Set([...(entry.pendingDocs||[]),...x.trainingDocuments])];persist();return x;});
     if(r===false)throw Error('Há uma restauração de backup em andamento. Tente de novo depois.');
-    entry.local=true;entry.warnings=r&&r.warnings||[];entry.pendingDocs=r&&r.trainingDocuments||[];persist();
+    entry.local=true;entry.warnings=r&&r.warnings||[];persist();
     v=load();v.tombstones=D.addTombstone(v.tombstones,{studentId:sid,firebaseUid:entry.uid,deletedAt:entry.startedAt,running:true});store(v);
     try{closeDialog('studentDialog');closeDialog('studentProfileDialog');}catch(_){}
     try{editingStudentId='';}catch(_){}
@@ -172,7 +182,7 @@ async function process(sid,interactive){
   if(entry.pendingDocs&&entry.pendingDocs.length){entry.pendingDocs=await deleteDocs(entry.pendingDocs);persist();
     if(entry.pendingDocs.length)throw Error('Não foi possível apagar '+entry.pendingDocs.length+' documento(s) de treino neste aparelho.');}
   // 3–5) Servidor, conferência, cópia da conta. Sem conta de professor, só existia este aparelho.
-  if(!tuid){if(entry.job)throw Error('Entre na conta do professor para terminar a exclusão.');await finish(sid,entry);say('Aluno excluído deste aparelho.','done');if(interactive)done();return;}
+  if(!tuid){if(entry.job)throw Error('Entre na conta do professor para terminar a exclusão.');await finish(sid,entry);say('Aluno excluído deste aparelho. Sem a conta de professor, a proteção contra backup antigo vale só neste aparelho.','done');if(interactive)done();return;}
   await continueJob(sid,entry,{interactive});
   const w=(entry.warnings||[])[0];
   say('Exclusão concluída e conferida.'+(entry.uid?' A conta de login é apagada depois, pelo procedimento do administrador.':'')+(w?' '+w:''),'done');
@@ -180,7 +190,7 @@ async function process(sid,interactive){
 }
 function done(){const d=document.getElementById(ID);if(!d)return;d.classList.add('apx-done');d.querySelector('[data-apx-cancel]').textContent='FECHAR';}
 async function run(sid){
-  if(busy)return;busy=true;const d=document.getElementById(ID);const go=d?.querySelector('[data-apx-go]');if(go)go.disabled=true;
+  if(busy){status('Outra exclusão está em andamento neste aparelho. Aguarde ela terminar.','error');return;}busy=true;const d=document.getElementById(ID);const go=d?.querySelector('[data-apx-go]');if(go)go.disabled=true;
   let created=false;
   try{
     const v=load();
@@ -190,6 +200,7 @@ async function run(sid){
       const b=D.blockers(state,sid);if(b.length)throw Error(b[0]);
       if(uid&&!teacherUid())throw Error('Entre na conta do professor: este aluno tem cadastro no aplicativo.');
       if(teacherUid()&&!navigator.onLine)throw Error('Sem internet. Nada foi apagado. Conecte-se e tente de novo.');
+      await verify(sid,uid);
       v.jobs[sid]={uid,startedAt:new Date().toISOString(),job:uid?D.newJob({uid,studentId:sid}):null,local:false};store(v);created=true;
     }
     await process(sid,true);
@@ -201,6 +212,23 @@ async function run(sid){
     const pending=!!load().jobs[sid];
     status((e?.message||'Não foi possível excluir agora.')+(pending?' A exclusão continua sozinha quando houver internet.':''),'error');
   }finally{busy=false;try{renderAll()}catch(_){}}
+}
+// Verificação obrigatória antes de excluir (no lugar de um backup com os dados do aluno, decisão do Tiago 08/12/2026):
+// agenda sincronizada e sem conflitos, aluno bem identificado (login deste professor, sem outro aluno no mesmo login),
+// financeiro de todos e dados dos demais alunos sem nenhuma perda. Qualquer falha: nada é apagado.
+async function verify(sid,uid){
+  status('Verificando antes de excluir…');
+  const pf=D.preflight({state:JSON.parse(JSON.stringify(state)),assessments:await readAssessments(),studentId:sid});
+  if(!pf.ok)throw Error(pf.problems.join(' '));
+  const tuid=teacherUid();
+  if(tuid){
+    const sync=window.APTeacherSync;
+    try{if(sync?.sync)await sync.sync();}catch(e){throw Error('A agenda não sincronizou ('+(e?.message||'erro')+'). Sincronize antes de excluir. Nada foi apagado.');}
+    const st=sync?.status?.();if(st&&(st.busy||Number(st.conflicts)>0))throw Error('A sincronização da agenda está pendente ou com conflitos. Resolva antes de excluir. Nada foi apagado.');
+    if(uid){let u;try{u=await (await rest()).get('usuarios/'+uid);}catch(e){throw Error((e?.status===403?'O login deste aluno não pertence a esta agenda.':'Não deu para conferir o login do aluno.')+' Nada foi apagado.');}
+      if(u&&(u.perfil!=='aluno'||u.professorId!==tuid))throw Error('O login deste aluno não pertence a esta agenda. Nada foi apagado.');}
+  }
+  status('Verificação concluída: financeiro e demais alunos preservados.');
 }
 // Retoma exclusões que ficaram pela metade (internet caiu, app fechado, outro aparelho travou antes).
 async function resume(){

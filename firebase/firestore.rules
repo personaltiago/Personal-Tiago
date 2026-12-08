@@ -241,7 +241,18 @@ service cloud.firestore {
       allow read: if teacher() && request.auth.uid == teacherUid;
       allow write: if teacher() && request.auth.uid == teacherUid
         && request.path != /databases/$(database)/documents/professor/$(teacherUid)/agenda/atual
-        && request.path != /databases/$(database)/documents/professor/$(teacherUid)/controle/exclusoes;
+        && request.path != /databases/$(database)/documents/professor/$(teacherUid)/controle/exclusoes
+        && !string(request.path).matches('^/databases/[^/]+/documents/professor/[^/]+/excluidos/.*');
+    }
+    // Ids da agenda excluídos (com ou sem login no app): criados no lote que sobe o contador; nunca mudam nem somem.
+    // É o que impede um backup antigo, num aparelho novo, de trazer de volta até o aluno que só existia na agenda.
+    match /professor/{teacherUid}/excluidos/{studentId} {
+      allow create: if teacher() && request.auth.uid == teacherUid
+        && studentId.matches('^[A-Za-z0-9_-]{1,200}$')
+        && request.resource.data.keys().hasOnly(['studentId', 'excluidoEm'])
+        && request.resource.data.studentId == studentId && request.resource.data.excluidoEm == request.time
+        && ctrlBumped();
+      allow update, delete: if false;
     }
     // O contador só sobe de 1 em 1 (nunca volta, nunca é apagado).
     match /professor/{teacherUid}/controle/exclusoes {
@@ -270,6 +281,15 @@ service cloud.firestore {
     function approvedStudentOf(teacherUid) {
       let p = get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
       return p.get('perfil', '') == 'aluno' && p.get('professorId', '') == teacherUid && p.get('ativo', false) == true;
+    }
+    // Sinal público mínimo da exclusão: nome = SHA-256 do login; só o campo "em". Lido por quem já sabe o login (o
+    // aparelho do aluno, mesmo depois de o login ser apagado); ninguém lista. Só o professor cria; nunca muda nem some.
+    match /exclusoesPublicas/{hash} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if teacher() && hash.matches('^[a-f0-9]{64}$')
+        && request.resource.data.keys().hasOnly(['em']) && request.resource.data.em == request.time;
+      allow update, delete: if false;
     }
     // Push tokens are server-only (Admin SDK/IAM); clients never enumerate them.
     match /avisosAparelhos/{document=**} { allow read, write: if false; }
