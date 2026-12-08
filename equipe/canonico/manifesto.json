@@ -11,15 +11,15 @@
   "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-358-avaliacao-letra-maior-no-guia-do-professor",
+  "id": "pacote-1-12-359-descanso-som-do-fim-sem-atraso",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar.agenda.json",
-  "sha256": "d2ec0c40b0a4faa9580a0564ecf7e3872489b7e9232ca77f05cba23c79e068ec",
-  "versao_efetiva": "1.12.358",
-  "sequencia_efetiva": 464,
-  "proxima_versao_livre": "1.12.359",
-  "proxima_sequencia_livre": 465,
-  "impressao": "c63895ad646d0a82d9598ce17fee45d45aeacf669e46bffae3b2fc6990c1e498"
+  "arquivo": "AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar.agenda.json",
+  "sha256": "a23bdaf56208f201aadd544f47d24f845c1dab1f671d5e12fb2abb2ea4b86823",
+  "versao_efetiva": "1.12.359",
+  "sequencia_efetiva": 465,
+  "proxima_versao_livre": "1.12.360",
+  "proxima_sequencia_livre": 466,
+  "impressao": "2d38e70d627111d101528d73978304d62afe2ffc32c9e6fdffe9a79e6bdeaf39"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1251,7 +1251,7 @@
    "status": {
     "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-359.cjs a partir de 1.12.358/464 (referência assinada): o som personalizado do fim do descanso é decodificado quando o descanso começa, e não na hora de tocar (componente ap-workout-audio, as duas cópias); SHA-256 a23bdaf56208f201aadd544f47d24f845c1dab1f671d5e12fb2abb2ea4b86823",
     "aprovado": "sim: o Tiago autorizou a mudança às 09:01 ('Pode') e aprovou mesclar e assinar às 09:14 ('Ok pode mesclar me manda o arquivo')",
-    "assinado": "não",
+    "assinado": "sim: PR #205 mesclado (08/12/2026, aprovado pelo Tiago às 09:14); o fluxo Assinar atualizações (execução 48068842429) terminou com sucesso e criou o pré-lançamento conteudo-48068842429-1 (AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar-Assinado.agenda.json, 21565471 bytes, SHA-256 d28f65f13f30a8303ea962595e669a1875f38f8d6cdddd0fd3dfabf7d2e7ddb4)",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1456,7 +1456,7 @@
     "vezes": 1
    },
    "ap-workout-audio": {
-    "hash": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
+    "hash": "4340a5b595125c9a35aa773bc2c499b93e2892fa45a0d3cdfee44ba365b72c33",
     "area": "sons",
     "vezes": 1
    },
@@ -2158,7 +2158,7 @@
     "vezes": 1
    },
    "ap-workout-audio": {
-    "hash": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
+    "hash": "4340a5b595125c9a35aa773bc2c499b93e2892fa45a0d3cdfee44ba365b72c33",
     "area": "sons",
     "vezes": 1
    },
@@ -3231,6 +3231,10 @@
    {
     "hash": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "4340a5b595125c9a35aa773bc2c499b93e2892fa45a0d3cdfee44ba365b72c33",
+    "desde": "1.12.359"
    }
   ],
   "index.html|ap-student-model": [
@@ -4119,6 +4123,10 @@
    {
     "hash": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "4340a5b595125c9a35aa773bc2c499b93e2892fa45a0d3cdfee44ba365b72c33",
+    "desde": "1.12.359"
    }
   ],
   "professor.html|trainer-profile-crop-css": [
@@ -8133,7 +8141,7 @@
      "area": "sons",
      "antes": "593ba7355d216b0a35c7cff05d84acf618d56f8baa3a6ab73c6b8c06b94cdb78",
      "depois": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     },
     {
      "pagina": "professor.html",
@@ -8141,10 +8149,10 @@
      "area": "sons",
      "antes": "593ba7355d216b0a35c7cff05d84acf618d56f8baa3a6ab73c6b8c06b94cdb78",
      "depois": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-feedback-somente-no-topo",
