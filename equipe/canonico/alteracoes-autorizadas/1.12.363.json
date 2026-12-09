@@ -1,0 +1,39 @@
+{
+ "versao": "1.12.363",
+ "sequencia": 469,
+ "titulo": "Pagamento pendente automático",
+ "base": {
+  "referencia": "pacote-1-12-362-avaliacao-mesmo-arredondamento-no-guia-do-professor",
+  "impressao": "7acc46f0152e16b958b7a0ab71fbe5fe8de6cd02ef5cce993066dae7535b7ece"
+ },
+ "pedido": "Tiago (09/12/2026 06:41–06:49): a aluna com vencimento em 08/12 continuou em Presencial em 09/12 e 'Pagamento pendente' mostrava 0. Arquivado é só para pausa (férias), à mão. Mensalidade vencida (presencial ou online), já no dia seguinte ao vencimento, deve ir automaticamente para Pagamento pendente; a aula fica em pausa (não desperta) e o horário fica disponível; ao entrar no app deve aparecer um aviso para ele entrar em contato.",
+ "aprovado_por": "Tiago: 'Pode' em 09/12/2026 07:02, depois da proposta com os riscos (área de alarmes, horário liberado pode ser ocupado). Pedido específico para alterar o despertador das aulas do aluno vencido. O pacote ainda NÃO foi aprovado para merge, assinatura ou publicação.",
+ "gerador": "tools/gerar-363.cjs (8 trocas exatas em professor.html fora dos blocos, cada uma conferida como única, e o bloco novo ap-pagamento-pendente-css + ap-pagamento-pendente de tools/pagamento-pendente-363/)",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "a927949b08520e17fd9bf77bef3a826734bb167f1e4be86dc44b95547344be5e",
+   "depois": "341c8328e60944260a4f44ea287572e0f7131895300d93fa415315bfdf6b3cc5",
+   "motivo": "Funções novas paymentPaused (aluno não arquivado com financeStatus 'overdue': dia seguinte ao vencimento ou atraso marcado), paymentPauseFrom, lessonOwnerPaused e paymentPauseStatuses. archivedLessonHidden passa a esconder também as ocorrências do aluno vencido a partir do dia da pausa (realizada continua); assim Hoje, Semana, Painel e horários livres não mostram a aula. candidateConflict ignora aula do aluno vencido. syncNativeAlarms envia ao Android occurrenceStatus com 'cancelada' nas ocorrências depois do vencimento (até 62 dias à frente), só no envio: o estado salvo não muda; o AlarmScheduler já ignora ocorrência 'cancelada'. renderStudents: Pagamento pendente = arquivados por atraso (como antes) + vencidos; Presencial/Online e os contadores das abas excluem os vencidos; texto da lista vazia atualizado. Nada é gravado nem apagado; o aluno não é arquivado."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-pagamento-pendente-css",
+   "antes": null,
+   "depois": "4ada8c1130b7ea14956e23b748ad5824035099aad06ef80f9418e536117d4648",
+   "motivo": "Estilo do aviso 'Mensalidade vencida' (mesmo padrão visual da janela do arquivamento automático)."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-pagamento-pendente",
+   "antes": null,
+   "depois": "cd9804e41348e78ef6723876c23a211b86c44f22cd9e08a6bca202d6dd8eec4b",
+   "motivo": "Aviso ao abrir o app (uma vez por dia, guardado em localStorage agendaPagamentoPendenteAviso_v1): lista os vencidos não arquivados com Cobrar (openChargeWhatsFor), Ver no Financeiro e Entendi. Não aparece no contexto do aluno, com a tela oculta, durante restauração de backup nem com backup restaurado ainda não reunido. Não grava dados do aluno."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.362: o vencido volta a ficar em Presencial/Online com as aulas e o despertador normais, e o aviso some. Nenhum dado de aluno, aula ou pagamento é alterado por esta versão; não há nada a desfazer nos dados."
+ ]
+}

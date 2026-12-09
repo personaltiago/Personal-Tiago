@@ -570,6 +570,14 @@
    "publicado": "não",
    "instalado": "sim: o Tiago instalou o 1.12.362 e mandou, em 09/12/2026 06:08 (Cuiabá), o PDF da versão do professor gerado nele.",
    "validado": "sim: Tiago no aparelho, 09/12/2026 06:08 a 06:09 (Cuiabá): no PDF da versão do professor de uma avaliação real (13 páginas), o peso de duas casas aparece como 42,7 kg no guia (resumo, frase do IMC e indicadores explicados) e em 'Leitura dos indicadores', e a frase 'está 0,5 kg acima do limite inferior (42,2 kg)' fecha; os demais números iguais ao PDF do 1.12.361. Publicado para os alunos: não."
+  },
+  "1.12.363": {
+   "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-363.cjs a partir de 1.12.362/468 (referência assinada): mensalidade vencida (dia seguinte ao vencimento ou atraso marcado) leva o aluno para Pagamento pendente sem arquivar, pausa as aulas (agenda, horário livre, despertador) e mostra um aviso diário ao abrir o app; pedido do Tiago 09/12/2026 06:41–06:49, 'Pode' às 07:02; SHA-256 edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

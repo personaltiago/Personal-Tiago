@@ -99,6 +99,7 @@
   "AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1309,6 +1310,23 @@
     "publicado": "não",
     "instalado": "sim: o Tiago instalou o 1.12.362 e mandou, em 09/12/2026 06:08 (Cuiabá), o PDF da versão do professor gerado nele.",
     "validado": "sim: Tiago no aparelho, 09/12/2026 06:08 a 06:09 (Cuiabá): no PDF da versão do professor de uma avaliação real (13 páginas), o peso de duas casas aparece como 42,7 kg no guia (resumo, frase do IMC e indicadores explicados) e em 'Leitura dos indicadores', e a frase 'está 0,5 kg acima do limite inferior (42,2 kg)' fecha; os demais números iguais ao PDF do 1.12.361. Publicado para os alunos: não."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.363",
+   "sequencia": 469,
+   "arquivo": "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
+   "sha256": "edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
+   "origem": "main",
+   "titulo": "Pagamento pendente automático",
+   "status": {
+    "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-363.cjs a partir de 1.12.362/468 (referência assinada): mensalidade vencida (dia seguinte ao vencimento ou atraso marcado) leva o aluno para Pagamento pendente sem arquivar, pausa as aulas (agenda, horário livre, despertador) e mostra um aviso diário ao abrir o app; pedido do Tiago 09/12/2026 06:41–06:49, 'Pode' às 07:02; SHA-256 edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -8127,6 +8145,40 @@
    ],
    "depende_de": [
     "pacote-1-12-358-avaliacao-letra-maior-no-guia-do-professor"
+   ]
+  },
+  {
+   "id": "pacote-1-12-363-pagamento-pendente-automatico",
+   "titulo": "Pagamento pendente automático",
+   "tipo": "pacote-completo",
+   "versao": "1.12.363",
+   "sequencia": 469,
+   "arquivo": "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-pagamento-pendente-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "4ada8c1130b7ea14956e23b748ad5824035099aad06ef80f9418e536117d4648"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-pagamento-pendente",
+     "area": "geral",
+     "antes": null,
+     "depois": "cd9804e41348e78ef6723876c23a211b86c44f22cd9e08a6bca202d6dd8eec4b"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "a927949b08520e17fd9bf77bef3a826734bb167f1e4be86dc44b95547344be5e",
+     "depois": "341c8328e60944260a4f44ea287572e0f7131895300d93fa415315bfdf6b3cc5"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-360-alunos-exclusao-definitiva"
    ]
   }
  ],
