@@ -562,6 +562,14 @@
    "publicado": "não",
    "instalado": "sim: Tiago confirmou na conversa em 09/12/2026 00:02 (Cuiabá) que instalou o 1.12.361.",
    "validado": "sim: Tiago no aparelho, 09/12/2026 00:02 a 00:06 (Cuiabá): o botão Compartilhar do relatório sumiu e o app funciona normalmente; baixou o PDF da versão do professor de uma avaliação real (13 páginas, abre com formatação, gráficos, tabelas e guia completos) e o enviou a partir do celular; 'Fechou ficou validado'. Publicado para os alunos: não."
+  },
+  "1.12.362": {
+   "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-362.cjs a partir de 1.12.361/467 (referência assinada): o guia do professor (bloco ap-relatorio-professor) passa a arredondar os números como o resto do relatório (Intl pt-BR); antes, 42,65 kg aparecia como 42,6 no guia e 42,7 nos indicadores; SHA-256 b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

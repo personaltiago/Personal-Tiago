@@ -98,6 +98,7 @@
   "AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1291,6 +1292,23 @@
     "publicado": "não",
     "instalado": "sim: Tiago confirmou na conversa em 09/12/2026 00:02 (Cuiabá) que instalou o 1.12.361.",
     "validado": "sim: Tiago no aparelho, 09/12/2026 00:02 a 00:06 (Cuiabá): o botão Compartilhar do relatório sumiu e o app funciona normalmente; baixou o PDF da versão do professor de uma avaliação real (13 páginas, abre com formatação, gráficos, tabelas e guia completos) e o enviou a partir do celular; 'Fechou ficou validado'. Publicado para os alunos: não."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.362",
+   "sequencia": 468,
+   "arquivo": "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
+   "sha256": "b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
+   "origem": "main",
+   "titulo": "Avaliação: mesmo arredondamento no guia do professor",
+   "status": {
+    "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-362.cjs a partir de 1.12.361/467 (referência assinada): o guia do professor (bloco ap-relatorio-professor) passa a arredondar os números como o resto do relatório (Intl pt-BR); antes, 42,65 kg aparecia como 42,6 no guia e 42,7 nos indicadores; SHA-256 b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -8085,6 +8103,26 @@
    ],
    "depende_de": [
     "pacote-1-12-357-avaliacao-guia-do-professor-no-pdf-e-fotos-mais-leves"
+   ]
+  },
+  {
+   "id": "pacote-1-12-362-avaliacao-mesmo-arredondamento-no-guia-do-professor",
+   "titulo": "Avaliação: mesmo arredondamento no guia do professor",
+   "tipo": "pacote-completo",
+   "versao": "1.12.362",
+   "sequencia": 468,
+   "arquivo": "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "avaliacoes.html",
+     "id": "ap-relatorio-professor",
+     "area": "geral",
+     "antes": "a608fc19e18565f63b643d9fef101edbe62bd3d313b3cdf53f0a24bda425e68b",
+     "depois": "74655eae475262b4d182807e1e472a4e95975098584cc8e1591104149bd1cf63"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-358-avaliacao-letra-maior-no-guia-do-professor"
    ]
   }
  ],
