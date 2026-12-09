@@ -7,6 +7,7 @@
 // Uso: node site-aluno/montar.cjs <pacote.agenda.json> [pasta-de-saida]
 const fs = require('node:fs'), path = require('node:path');
 const { aplicarMargemSuperior } = require('./ajuste-tela.cjs');
+const { aplicarAvisoDescanso, serviceWorker: SW_DESCANSO } = require('./descanso-push.cjs');
 
 // O servidor dos dados do aluno (registros do professor, treinos enviados, feedback, fotos e áudios) continua sendo o do site de
 // distribuição. No site do Firebase, os endereços relativos /api/… do aluno são levados para lá. O servidor precisa aceitar a origem
@@ -253,7 +254,7 @@ function montar(pacotePath, saida) {
   const pacote = JSON.parse(fs.readFileSync(pacotePath, 'utf8'));
   if (!pacote.agendaSignature) console.warn('aviso: pacote sem assinatura — use só para prévia, nunca para publicar.');
   const originalHtml = pacote.files['index.html'];
-  const html = aplicarMargemSuperior(originalHtml);
+  const html = aplicarAvisoDescanso(aplicarMargemSuperior(originalHtml));
   // O último </body> é o do documento (há outro dentro de um texto de script).
   const fim = html.lastIndexOf('</body></html>');
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
@@ -273,6 +274,8 @@ function montar(pacotePath, saida) {
     fs.writeFileSync(path.join(saida, nome), pacote.files[nome]);
   }
   copiarIcones(saida);
+  // Aviso do fim do descanso (descanso-push.cjs): service worker só de notificações, na raiz para valer no site todo.
+  fs.writeFileSync(path.join(saida, 'sw-descanso.js'), SW_DESCANSO);
   // Qual pacote está no ar: o aviso de versão nova (ap-site-aluno-atualiza) e o sincronizar-site-aluno.yml leem este arquivo.
   const sha256 = require('node:crypto').createHash('sha256').update(fs.readFileSync(pacotePath)).digest('hex');
   fs.writeFileSync(path.join(saida, 'versao.json'), JSON.stringify({version: pacote.version, sequence: pacote.sequence, sha256, indice}) + '\n');

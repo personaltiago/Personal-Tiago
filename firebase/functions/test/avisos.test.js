@@ -104,7 +104,7 @@ test('as três funções: gatilho no Firestore (região do banco) e duas chamada
       assert.deepEqual(f[nome].__endpoint.region, ['southamerica-east1'], nome);
       assert.equal(f[nome].__endpoint.maxInstances, 2, nome);
     }
-    assert.deepEqual(Object.keys(f).sort(), ['avisoNovoCadastro', 'registrarAparelho', 'testarAviso']);
+    assert.deepEqual(Object.keys(f).sort(), ['avisoNovoCadastro', 'descansoAluno', 'descansoAlunoFim', 'registrarAparelho', 'testarAviso']);
   } finally { if (!existia) fs.unlinkSync(regiao); }
 });
 

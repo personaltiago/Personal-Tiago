@@ -42,6 +42,8 @@ jobs:
       - run: node tools/verificar-segredos.cjs
       - run: node --test equipe/testes/servidor-firebase/ponte.test.cjs
       - run: node --test equipe/testes/site-aluno/distribuicao.test.cjs
+      - run: node site-aluno/testar-ajuste-tela.cjs
+      - run: node site-aluno/testar-descanso-push.cjs
       - run: npm ci --ignore-scripts --prefix firebase/security
       - run: npm audit --audit-level=moderate --prefix firebase/security
       - name: Firestore emulado, sem projeto real
