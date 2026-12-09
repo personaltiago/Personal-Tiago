@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.362",
-  "sequencia": 468,
-  "arquivo": "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
-  "sha256": "b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
+  "versao": "1.12.363",
+  "sequencia": 469,
+  "arquivo": "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
+  "sha256": "edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.362 (seq 468), instalado e validado pelo Tiago no aparelho em 09/12/2026 06:08 (Cuiabá): o guia do professor mostra o peso com o mesmo arredondamento do relatório. Antes: 1.12.361 (validado em 09/12/2026 00:06). Não publicado para os alunos."
+  "motivo": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos."
  },
  "referencia": {
-  "id": "pacote-1-12-362-avaliacao-mesmo-arredondamento-no-guia-do-professor",
+  "id": "pacote-1-12-363-pagamento-pendente-automatico",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
-  "sha256": "b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
-  "versao_efetiva": "1.12.362",
-  "sequencia_efetiva": 468,
-  "proxima_versao_livre": "1.12.363",
-  "proxima_sequencia_livre": 469,
-  "impressao": "7acc46f0152e16b958b7a0ab71fbe5fe8de6cd02ef5cce993066dae7535b7ece"
+  "arquivo": "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
+  "sha256": "edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
+  "versao_efetiva": "1.12.363",
+  "sequencia_efetiva": 469,
+  "proxima_versao_livre": "1.12.364",
+  "proxima_sequencia_livre": 470,
+  "impressao": "bce4aed0f832b21affc274a9e7678eef22dad0324f7a3b9064d94524e9f07141"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1322,11 +1322,11 @@
    "titulo": "Pagamento pendente automático",
    "status": {
     "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-363.cjs a partir de 1.12.362/468 (referência assinada): mensalidade vencida (dia seguinte ao vencimento ou atraso marcado) leva o aluno para Pagamento pendente sem arquivar, pausa as aulas (agenda, horário livre, despertador) e mostra um aviso diário ao abrir o app; pedido do Tiago 09/12/2026 06:41–06:49, 'Pode' às 07:02; SHA-256 edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago autorizou o merge do PR #214 (commit 49ca486) e a assinatura automática do 1.12.363 / seq 469 em 09/12/2026 07:14 (Cuiabá).",
+    "assinado": "sim: PR #214 mesclado (merge 272b28a, 09/12/2026); o fluxo Assinar atualizações (execução 48289486993) aprovou a conferência antes de assinar e criou o pré-lançamento conteudo-48289486993-1 (AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar-Assinado.agenda.json, 21692617 bytes, SHA-256 5ff560e1ea3b7166b0da654f726107722c0935e60d5fa91ca39fcdea6fb9d6e2); sem a assinatura, conteúdo idêntico ao proposto edd896bd…",
     "publicado": "não",
-    "instalado": "não",
-    "validado": "não"
+    "instalado": "sim: o Tiago instalou o 1.12.363 e mandou capturas do aparelho em 09/12/2026 07:18 (Cuiabá).",
+    "validado": "sim (parcial): Tiago no aparelho, 09/12/2026 07:18–07:21 (Cuiabá): a aluna real com vencimento em 08/12 saiu de Presencial (0 alunos), aparece em Pagamento pendente (1 aluno) e o aviso 'Mensalidade vencida' abriu ao entrar no app ('Deu certinho'). Ainda não conferido no aparelho: a volta da aluna, das aulas e do despertador depois de marcar Pago; a tela de bloqueio no app da aluna (bloco do 1.12.332, não alterado). Publicado para os alunos: não."
    }
   }
  ],
@@ -2764,6 +2764,16 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-pagamento-pendente-css": {
+    "hash": "4ada8c1130b7ea14956e23b748ad5824035099aad06ef80f9418e536117d4648",
+    "area": "geral",
+    "vezes": 1
+   },
+   "ap-pagamento-pendente": {
+    "hash": "cd9804e41348e78ef6723876c23a211b86c44f22cd9e08a6bca202d6dd8eec4b",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-workout-load-update": {
     "hash": "5a17fc1568a76e90826ce1104715f96f0b385dac358fbac24cd2db43b889946a",
     "area": "geral",
@@ -2860,7 +2870,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "a927949b08520e17fd9bf77bef3a826734bb167f1e4be86dc44b95547344be5e",
+    "hash": "341c8328e60944260a4f44ea287572e0f7131895300d93fa415315bfdf6b3cc5",
     "area": "geral",
     "vezes": 1
    }
@@ -5037,6 +5047,10 @@
    {
     "hash": "a927949b08520e17fd9bf77bef3a826734bb167f1e4be86dc44b95547344be5e",
     "desde": "1.12.360"
+   },
+   {
+    "hash": "341c8328e60944260a4f44ea287572e0f7131895300d93fa415315bfdf6b3cc5",
+    "desde": "1.12.363"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -5781,6 +5795,18 @@
    {
     "hash": "4d1209c1510fb6c33b124f2a7b17e1fa12b132662c640e7e60b79f439f1ff475",
     "desde": "1.12.360"
+   }
+  ],
+  "professor.html|ap-pagamento-pendente-css": [
+   {
+    "hash": "4ada8c1130b7ea14956e23b748ad5824035099aad06ef80f9418e536117d4648",
+    "desde": "1.12.363"
+   }
+  ],
+  "professor.html|ap-pagamento-pendente": [
+   {
+    "hash": "cd9804e41348e78ef6723876c23a211b86c44f22cd9e08a6bca202d6dd8eec4b",
+    "desde": "1.12.363"
    }
   ]
  },
