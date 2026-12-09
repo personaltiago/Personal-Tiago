@@ -273,6 +273,9 @@ function montar(pacotePath, saida) {
     fs.writeFileSync(path.join(saida, nome), pacote.files[nome]);
   }
   copiarIcones(saida);
+  // Página de teste isolada (Tiago, 09/12/2026): compara, com a tela bloqueada, o alarme por áudio comum (silêncio + alarme)
+  // e o jeito atual (relógio da página + Web Audio). Não carrega o app, não usa dados de aluno. Apagar depois do teste.
+  fs.copyFileSync(path.join(__dirname, 'teste-descanso.html'), path.join(saida, 'teste-descanso.html'));
   // Qual pacote está no ar: o aviso de versão nova (ap-site-aluno-atualiza) e o sincronizar-site-aluno.yml leem este arquivo.
   const sha256 = require('node:crypto').createHash('sha256').update(fs.readFileSync(pacotePath)).digest('hex');
   fs.writeFileSync(path.join(saida, 'versao.json'), JSON.stringify({version: pacote.version, sequence: pacote.sequence, sha256, indice}) + '\n');
