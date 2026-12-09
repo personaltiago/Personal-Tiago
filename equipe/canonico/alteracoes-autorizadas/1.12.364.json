@@ -1,0 +1,42 @@
+{
+ "versao": "1.12.364",
+ "sequencia": 470,
+ "titulo": "Descanso: som do fim volta a tocar com a tela bloqueada",
+ "base": {
+  "referencia": "pacote-1-12-363-pagamento-pendente-automatico",
+  "impressao": "bce4aed0f832b21affc274a9e7678eef22dad0324f7a3b9064d94524e9f07141"
+ },
+ "pedido": "Tiago (09/12/2026 08:17–08:35): no app do aluno pelo site, com a tela bloqueada, o aviso do fim do descanso não dispara; só toca ao desbloquear. Antes tocava, com atraso. O celular de teste recebeu o 1.12.359 às 08:07 de hoje. 'Publica então faz voltar para 58' (08:35).",
+ "aprovado_por": "Tiago, 09/12/2026 08:35, pedido específico sobre o som do descanso (área protegida), com publicação no site do aluno.",
+ "gerador": "tools/gerar-364.cjs (troca o bloco ap-workout-audio das duas páginas pelo texto do 1.12.358, tools/descanso-som-359/ap-workout-audio-358.js)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-workout-audio",
+   "antes": "4340a5b595125c9a35aa773bc2c499b93e2892fa45a0d3cdfee44ba365b72c33",
+   "depois": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
+   "motivo": "Reversão do 1.12.359 (pré-decodificação do som do fim ao iniciar o descanso), suspeita de impedir o som com a tela bloqueada no site do aluno. Volta exatamente ao texto do 1.12.358."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-workout-audio",
+   "antes": "4340a5b595125c9a35aa773bc2c499b93e2892fa45a0d3cdfee44ba365b72c33",
+   "depois": "ce2d5c247d7fe0e554d9444b947d7c09a60dfe75d9ad159e0346bde7ac413395",
+   "motivo": "Componente compartilhado: a cópia do professor recebe o mesmo texto que a do aluno."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-workout-audio",
+   "motivo": "Volta ao conteúdo do 1.12.358 (o mesmo hash existe na cadeia desde o 1.12.273 e continua com 'Testar e enviar sons do treino', que o 1.12.358 já tinha). Perde-se só a pré-decodificação do 1.12.359: o som personalizado volta a ter cerca de 3 s de atraso."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-workout-audio",
+   "motivo": "Volta ao conteúdo do 1.12.358 (o mesmo hash existe na cadeia desde o 1.12.273 e continua com 'Testar e enviar sons do treino', que o 1.12.358 já tinha). Perde-se só a pré-decodificação do 1.12.359: o som personalizado volta a ter cerca de 3 s de atraso."
+  }
+ ],
+ "como_reverter": "Reinstalar o 1.12.363 (ou publicar o 1.12.359 no site) devolve a pré-decodificação. Nenhum dado é alterado."
+}
