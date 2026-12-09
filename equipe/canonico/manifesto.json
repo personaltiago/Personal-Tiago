@@ -97,6 +97,7 @@
   "AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1270,6 +1271,23 @@
     "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 0af22ed21b301c8d7cc4e90532c133bc0dbddc133d888651acc3d6fcd8c4491b",
     "aprovado": "sim: o Tiago aprovou a versão 1.12.360 / seq 466, tirar o PR #208 do rascunho, mesclar e assinar às 17:04 de 08/12/2026 ('Autorizo aprovar a versão 1.12.360, sequência 466, e retirar o PR #208 do rascunho. Pode preparar o merge e a assinatura oficial do pacote'); regras novas do Firebase NÃO autorizadas a publicar",
     "assinado": "sim: PR #208 mesclado (08/12/2026, aprovado pelo Tiago às 17:04, 'Pode mesclar' às 17:15); o fluxo Assinar atualizações (execução 48163098720) terminou com sucesso e criou o pré-lançamento conteudo-48163098720-1 (AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar-Assinado.agenda.json, 21687538 bytes, SHA-256 911f07db606334aab58597c8766ee07375c44b0c84910859189b143b16e5bb80); sem a assinatura, conteúdo idêntico ao proposto 0af22ed2…",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.361",
+   "sequencia": 467,
+   "arquivo": "AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json",
+   "sha256": "3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
+   "origem": "main",
+   "titulo": "Avaliação: sem o Compartilhar do relatório",
+   "status": {
+    "proposto": "sim: PR do Claude (08/12/2026, rascunho), gerado por tools/gerar-361.cjs a partir de 1.12.360/466 (referência assinada): remove o 'Compartilhar' da barra do relatório da avaliação (enviava um HTML sem a folha de estilos) e o código exclusivo dele; PDF e demais compartilhamentos iguais; SHA-256 3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
+    "aprovado": "não",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -8043,6 +8061,26 @@
     "pacote-1-12-344-aviso-quando-a-evolucao-de-um-aluno-nao-chega-e-correcoes-de-velocidade",
     "pacote-1-12-346-pesquisas-mais-leves",
     "pacote-1-12-349-evolucao-sem-pdf-para-o-aluno-e-compartilhar-sempre-visivel"
+   ]
+  },
+  {
+   "id": "pacote-1-12-361-avaliacao-sem-o-compartilhar-do-relatorio",
+   "titulo": "Avaliação: sem o Compartilhar do relatório",
+   "tipo": "pacote-completo",
+   "versao": "1.12.361",
+   "sequencia": 467,
+   "arquivo": "AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "avaliacoes.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "4cb416c57492a4c59124ac0ce9178586820275d00caf6f18104d135bf2c17511",
+     "depois": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-357-avaliacao-guia-do-professor-no-pdf-e-fotos-mais-leves"
    ]
   }
  ],
