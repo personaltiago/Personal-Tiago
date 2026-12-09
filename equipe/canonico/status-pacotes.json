@@ -554,6 +554,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.361": {
+   "proposto": "sim: PR do Claude (08/12/2026, rascunho), gerado por tools/gerar-361.cjs a partir de 1.12.360/466 (referência assinada): remove o 'Compartilhar' da barra do relatório da avaliação (enviava um HTML sem a folha de estilos) e o código exclusivo dele; PDF e demais compartilhamentos iguais; SHA-256 3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
+   "aprovado": "não",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [

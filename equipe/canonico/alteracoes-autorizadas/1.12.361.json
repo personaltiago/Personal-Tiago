@@ -1,0 +1,25 @@
+{
+ "versao": "1.12.361",
+ "sequencia": 467,
+ "titulo": "Avaliação: sem o Compartilhar do relatório",
+ "base": {
+  "referencia": "pacote-1-12-360-alunos-exclusao-definitiva",
+  "impressao": "d36d9441394190e5b912528331afc1d288eb74ac307f89d95157ec40c2821154"
+ },
+ "pedido": "Tiago (08/12/2026 23:33): remover definitivamente o compartilhamento direto do relatório PDF da avaliação física e manter só o download ('Baixar PDF'); o professor baixa e envia pelo WhatsApp. Remover o código exclusivo da funcionalidade (não só esconder), sem mexer na geração do PDF nem nos outros compartilhamentos (imagens de evolução e de feedback, treinos, WhatsApp).",
+ "aprovado_por": "Tiago: pedido explícito em 08/12/2026 23:33 com o projeto técnico ('Preparar o Pull Request para revisão'). O pacote ainda NÃO foi aprovado para merge, assinatura ou publicação.",
+ "gerador": "tools/gerar-361.cjs (tira de avaliacoes.html, fora dos blocos ap-*, o botão #share-report, o manipulador dele, currentReportHtmlFile, comparisonShareText e o ramo de arquivo de nativeShare; cada trecho conferido por SHA-256)",
+ "alteracoes": [
+  {
+   "pagina": "avaliacoes.html",
+   "id": "#fora-dos-blocos",
+   "antes": "4cb416c57492a4c59124ac0ce9178586820275d00caf6f18104d135bf2c17511",
+   "depois": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
+   "motivo": "Defeito comprovado: o 'Compartilhar' da barra do relatório não enviava o PDF; enviava um HTML (currentReportHtmlFile) cuja folha de estilos saía como o texto literal 'pdfExportCssText()', e o relatório chegava desformatado. Removidos: o botão #share-report, o manipulador dele, currentReportHtmlFile e comparisonShareText (usadas só por ele) e o ramo de arquivo de nativeShare (shareBase64File/canShare com arquivo), que só esse botão usava. nativeShare fica com o mesmo comportamento para a única chamada restante (o 'Compartilhar' de cada avaliação no histórico, que envia só texto). A cópia de <style id=\"ap-protocolos-dobras-css\"> que existia DENTRO do texto do HTML compartilhado sai junto; o bloco real ap-protocolos-dobras-css e a cópia usada na exportação do PDF não mudam. Nenhum bloco ap-* alterado (28 = 28, hashes iguais); index.html, professor.html e cadastro.html idênticos. O que se perde para o usuário: enviar o relatório como arquivo HTML (desformatado) e o texto-resumo da comparação de duas avaliações pelo botão da barra. Continuam: 'Baixar PDF' e o 'Compartilhar' de cada avaliação no histórico (texto-resumo)."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.360 devolve o botão 'Compartilhar' do relatório com o comportamento anterior; nada mais muda, nenhum dado é afetado."
+ ]
+}
