@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste do descanso</title>
+<link rel="manifest" href="/teste-descanso.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teste descanso">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<style>
+/* VOICE: ferramenta de teste, clara e direta
+   IDEA: cartão de bancada de testes
+   PICTURE: os dois botões grandes de teste
+   COLOUR and TYPE: fundo claro/escuro, rosa do app como destaque, Inter
+   LAYOUT: uma coluna estreita, para celular */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f9,#141014);--ink:light-dark(#1b1418,#f3edf1);--muted:light-dark(#6b5e66,#b3a6ae);--card:light-dark(#ffffff,#1f181d);--line:light-dark(#eadfe5,#3a2f36);--acc:#e83e8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:32px;line-height:1.1;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.seg{display:flex;gap:8px;margin:18px 0}
+.seg button{flex:1;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Inter,system-ui,sans-serif}
+.seg button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.test{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}
+.test h2{font-size:19px;margin:0 0 6px}
+.go{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--acc);color:#fff;font:700 17px Inter,system-ui,sans-serif;margin-top:8px}
+.go.sec{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.go:focus-visible,.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.st{font-size:15px;margin-top:10px;font-variant-numeric:tabular-nums}
+ol{padding-left:20px;margin:0}li{margin:0 0 6px}
+</style>
+<h1>Teste do fim do descanso com a tela bloqueada</h1>
+<p>Compara dois jeitos de tocar o alarme. Teste das duas formas: no <b>Safari</b> e pelo ícone na <b>tela de início</b> (Safari → Compartilhar → Adicionar à Tela de Início). Celular fora do silencioso e volume alto.</p>
+<p class="muted" id="modo"></p>
+
+<div class="seg" role="group" aria-label="Tempo do descanso">
+<button type="button" data-s="30" aria-pressed="true">30 s</button>
+<button type="button" data-s="60" aria-pressed="false">60 s</button>
+<button type="button" data-s="90" aria-pressed="false">90 s</button>
+</div>
+
+<section class="test">
+<h2>Teste 1: jeito novo</h2>
+<p class="muted">Toca um único áudio: silêncio pelo tempo do descanso e, no fim, o alarme. Não depende do app estar acordado.</p>
+<button type="button" class="go" id="b1">Iniciar teste 1</button>
+<div class="st" id="s1" aria-live="polite"></div>
+</section>
+
+<section class="test">
+<h2>Teste 2: jeito atual do app</h2>
+<p class="muted">Espera o tempo com o relógio da página e toca o alarme pelo mesmo tipo de áudio do app (Web Audio).</p>
+<button type="button" class="go sec" id="b2">Iniciar teste 2</button>
+<div class="st" id="s2" aria-live="polite"></div>
+</section>
+
+<section class="test">
+<h2>Como testar</h2>
+<ol>
+<li>Escolha 30 s.</li>
+<li>Toque em <b>Iniciar teste 1</b> e bloqueie a tela logo em seguida.</li>
+<li>Espere sem mexer. Anote se o alarme tocou com a tela bloqueada.</li>
+<li>Repita com o <b>Teste 2</b>.</li>
+<li>Se der, repita os dois com uma música tocando no Spotify, para ver se a música para.</li>
+</ol>
+</section>
+<p class="muted">Esta página não usa nem envia dados de aluno.</p>
+
+<script>
+{
+let secs=30,a1=null,url1=null,ctx=null,t2=null,tick=null;
+const $=id=>document.getElementById(id);
+$('modo').textContent=(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'Aberta pela tela de início.':'Aberta no Safari (navegador).';
+for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{secs=+b.dataset.s;for(const x of document.querySelectorAll('.seg button'))x.setAttribute('aria-pressed',String(x===b))});
+
+function alarmSamples(rate){
+  const out=new Float32Array(Math.round(rate*2.4));
+  for(let k=0;k<4;k++){const st=Math.round(k*0.6*rate),len=Math.round(0.35*rate);for(let i=0;i<len&&st+i<out.length;i++){const env=Math.min(1,i/200,(len-i)/200);out[st+i]=0.9*env*Math.sin(2*Math.PI*(k%2?1320:880)*i/rate)}}
+  return out;
+}
+function wav(seconds){
+  const rate=8000,alarm=alarmSamples(rate),sil=Math.round(seconds*rate),n=sil+alarm.length;
+  const buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<alarm.length;i++)v.setInt16(44+(sil+i)*2,Math.round(alarm[i]*32767),true);
+  return new Blob([buf],{type:'audio/wav'});
+}
+function clock(el,start,label){clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,Math.ceil((start+secs*1000-Date.now())/1000));el.textContent=left>0?label+': faltam '+left+' s':label+': tempo acabou.'},500)}
+
+$('b1').addEventListener('click',async()=>{
+  try{
+    if(a1){a1.pause();a1=null}if(url1)URL.revokeObjectURL(url1);
+    url1=URL.createObjectURL(wav(secs));a1=new Audio(url1);a1.preload='auto';
+    const start=Date.now();await a1.play();
+    $('s1').textContent='Tocando. Bloqueie a tela agora.';clock($('s1'),start,'Teste 1');
+    a1.onended=()=>{clearInterval(tick);const late=((Date.now()-start)/1000-secs-2.4).toFixed(1);$('s1').textContent='Alarme tocou. Fim do áudio '+late+' s depois do esperado.'};
+  }catch(e){$('s1').textContent='O celular não deixou tocar: '+(e&&e.message||e)}
+});
+
+$('b2').addEventListener('click',async()=>{
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;ctx=ctx||new C();await ctx.resume();
+    clearTimeout(t2);const start=Date.now(),end=start+secs*1000;
+    $('s2').textContent='Contando. Bloqueie a tela agora.';clock($('s2'),start,'Teste 2');
+    const check=()=>{if(Date.now()>=end){const late=((Date.now()-end)/1000).toFixed(1);ctx.resume().then(()=>{const r=ctx.sampleRate,s=alarmSamples(r),b=ctx.createBuffer(1,s.length,r);b.copyToChannel(s,0);const src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start()});clearInterval(tick);$('s2').textContent='Alarme disparado '+late+' s depois do fim.'}else t2=setTimeout(check,500)};
+    t2=setTimeout(check,500);
+  }catch(e){$('s2').textContent='O celular não deixou tocar: '+(e&&e.message||e)}
+});
+}
+</script>
+</main>
+</body>
+</html>
