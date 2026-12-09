@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teste do descanso</title>
+<link rel="manifest" href="/teste-descanso.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teste descanso">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <style>
 /* VOICE: ferramenta de teste, clara e direta
    IDEA: cartão de bancada de testes
@@ -35,7 +39,8 @@ p{margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
 ol{padding-left:20px;margin:0}li{margin:0 0 6px}
 </style>
 <h1>Teste do fim do descanso com a tela bloqueada</h1>
-<p>Compara dois jeitos de tocar o alarme. Abra no <b>Safari</b>, com o celular fora do silencioso e o volume alto.</p>
+<p>Compara dois jeitos de tocar o alarme. Teste das duas formas: no <b>Safari</b> e pelo ícone na <b>tela de início</b> (Safari → Compartilhar → Adicionar à Tela de Início). Celular fora do silencioso e volume alto.</p>
+<p class="muted" id="modo"></p>
 
 <div class="seg" role="group" aria-label="Tempo do descanso">
 <button type="button" data-s="30" aria-pressed="true">30 s</button>
@@ -73,6 +78,7 @@ ol{padding-left:20px;margin:0}li{margin:0 0 6px}
 {
 let secs=30,a1=null,url1=null,ctx=null,t2=null,tick=null;
 const $=id=>document.getElementById(id);
+$('modo').textContent=(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'Aberta pela tela de início.':'Aberta no Safari (navegador).';
 for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{secs=+b.dataset.s;for(const x of document.querySelectorAll('.seg button'))x.setAttribute('aria-pressed',String(x===b))});
 
 function alarmSamples(rate){
