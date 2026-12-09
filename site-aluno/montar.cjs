@@ -7,6 +7,7 @@
 // Uso: node site-aluno/montar.cjs <pacote.agenda.json> [pasta-de-saida]
 const fs = require('node:fs'), path = require('node:path');
 const { aplicarMargemSuperior } = require('./ajuste-tela.cjs');
+const { aplicarAlarmeDescanso } = require('./descanso-alarme.cjs');
 
 // O servidor dos dados do aluno (registros do professor, treinos enviados, feedback, fotos e áudios) continua sendo o do site de
 // distribuição. No site do Firebase, os endereços relativos /api/… do aluno são levados para lá. O servidor precisa aceitar a origem
@@ -253,7 +254,8 @@ function montar(pacotePath, saida) {
   const pacote = JSON.parse(fs.readFileSync(pacotePath, 'utf8'));
   if (!pacote.agendaSignature) console.warn('aviso: pacote sem assinatura — use só para prévia, nunca para publicar.');
   const originalHtml = pacote.files['index.html'];
-  const html = aplicarMargemSuperior(originalHtml);
+  // Alarme do fim do descanso com a tela bloqueada (descanso-alarme.cjs): só nesta cópia servida.
+  const html = aplicarAlarmeDescanso(aplicarMargemSuperior(originalHtml));
   // O último </body> é o do documento (há outro dentro de um texto de script).
   const fim = html.lastIndexOf('</body></html>');
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
