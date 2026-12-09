@@ -6,6 +6,7 @@
 // O pacote não é alterado: o site injeta um bloco próprio (ap-site-aluno-entrada) só na cópia servida.
 // Uso: node site-aluno/montar.cjs <pacote.agenda.json> [pasta-de-saida]
 const fs = require('node:fs'), path = require('node:path');
+const { aplicarMargemSuperior } = require('./ajuste-tela.cjs');
 
 // O servidor dos dados do aluno (registros do professor, treinos enviados, feedback, fotos e áudios) continua sendo o do site de
 // distribuição. No site do Firebase, os endereços relativos /api/… do aluno são levados para lá. O servidor precisa aceitar a origem
@@ -251,7 +252,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function montar(pacotePath, saida) {
   const pacote = JSON.parse(fs.readFileSync(pacotePath, 'utf8'));
   if (!pacote.agendaSignature) console.warn('aviso: pacote sem assinatura — use só para prévia, nunca para publicar.');
-  const html = pacote.files['index.html'];
+  const originalHtml = pacote.files['index.html'];
+  const html = aplicarMargemSuperior(originalHtml);
   // O último </body> é o do documento (há outro dentro de um texto de script).
   const fim = html.lastIndexOf('</body></html>');
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
