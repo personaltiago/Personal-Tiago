@@ -1,0 +1,25 @@
+{
+ "versao": "1.12.362",
+ "sequencia": 468,
+ "titulo": "Avaliação: mesmo arredondamento no guia do professor",
+ "base": {
+  "referencia": "pacote-1-12-361-avaliacao-sem-o-compartilhar-do-relatorio",
+  "impressao": "55d4f49e4796630d60a50c9cc9e361e8b306dffca8c3827a5ee7369be2efb75a"
+ },
+ "pedido": "Tiago (09/12/2026 00:17 e 00:18): depois de ver no PDF de uma avaliação real o peso como 42,6 kg no guia do professor e 42,7 kg em 'Leitura dos indicadores', e o texto '42,6 kg está 0,5 kg acima de 42,2 kg', pediu a correção ('Pode corrigir então').",
+ "aprovado_por": "Tiago: pedido explícito em 09/12/2026 00:18. O pacote ainda NÃO foi aprovado para merge, assinatura ou publicação.",
+ "gerador": "tools/gerar-362.cjs (troca o bloco ap-relatorio-professor, motor do 1.12.357 + guia-pdf.js do 1.12.358, pelos arquivos de tools/relatorio-professor-362/)",
+ "alteracoes": [
+  {
+   "pagina": "avaliacoes.html",
+   "id": "ap-relatorio-professor",
+   "antes": "a608fc19e18565f63b643d9fef101edbe62bd3d313b3cdf53f0a24bda425e68b",
+   "depois": "74655eae475262b4d182807e1e472a4e95975098584cc8e1591104149bd1cf63",
+   "motivo": "Só a formatação de números do guia: fmt (motor) e br (guia-pdf.js) passam de toFixed para Intl.NumberFormat pt-BR, o mesmo do fmt do relatório (avaliacoes.html), mantendo o tratamento de zero negativo. Com 42,65 kg, toFixed(1) dava 42,6 (42,65 é 42,6499… em ponto flutuante) e o relatório 42,7. Regras, limites, textos e cálculos iguais; teste equipe/testes/relatorio-professor-362 (13/13; o caso novo reprova no motor antigo)."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o 1.12.361 volta o guia ao arredondamento antigo; nada mais muda, nenhum dado é afetado."
+ ]
+}
