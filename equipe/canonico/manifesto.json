@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.340",
-  "sequencia": 446,
-  "arquivo": "AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json",
-  "sha256": "0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
+  "versao": "1.12.361",
+  "sequencia": 467,
+  "arquivo": "AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json",
+  "sha256": "3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.340 (seq 446), instalado e publicado pelo Tiago em 03/12/2026 08:05, conforme dossiê de transição fornecido nesta conversa. Validação funcional no aparelho ainda pendente."
+  "motivo": "1.12.361 (seq 467), instalado pelo Tiago e confirmado na conversa em 09/12/2026 00:02 (Cuiabá) e validado no aparelho às 00:06 (relatório sem o Compartilhar; PDF baixado, aberto e enviado). Antes: 1.12.340 (03/12/2026) e 1.12.360 (confirmado em 08/12/2026 23:29). Não publicado para os alunos."
  },
  "referencia": {
-  "id": "pacote-1-12-360-alunos-exclusao-definitiva",
+  "id": "pacote-1-12-361-avaliacao-sem-o-compartilhar-do-relatorio",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json",
-  "sha256": "0af22ed21b301c8d7cc4e90532c133bc0dbddc133d888651acc3d6fcd8c4491b",
-  "versao_efetiva": "1.12.360",
-  "sequencia_efetiva": 466,
-  "proxima_versao_livre": "1.12.361",
-  "proxima_sequencia_livre": 467,
-  "impressao": "d36d9441394190e5b912528331afc1d288eb74ac307f89d95157ec40c2821154"
+  "arquivo": "AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json",
+  "sha256": "3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
+  "versao_efetiva": "1.12.361",
+  "sequencia_efetiva": 467,
+  "proxima_versao_livre": "1.12.362",
+  "proxima_sequencia_livre": 468,
+  "impressao": "55d4f49e4796630d60a50c9cc9e361e8b306dffca8c3827a5ee7369be2efb75a"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1272,7 +1272,7 @@
     "aprovado": "sim: o Tiago aprovou a versão 1.12.360 / seq 466, tirar o PR #208 do rascunho, mesclar e assinar às 17:04 de 08/12/2026 ('Autorizo aprovar a versão 1.12.360, sequência 466, e retirar o PR #208 do rascunho. Pode preparar o merge e a assinatura oficial do pacote'); regras novas do Firebase NÃO autorizadas a publicar",
     "assinado": "sim: PR #208 mesclado (08/12/2026, aprovado pelo Tiago às 17:04, 'Pode mesclar' às 17:15); o fluxo Assinar atualizações (execução 48163098720) terminou com sucesso e criou o pré-lançamento conteudo-48163098720-1 (AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar-Assinado.agenda.json, 21687538 bytes, SHA-256 911f07db606334aab58597c8766ee07375c44b0c84910859189b143b16e5bb80); sem a assinatura, conteúdo idêntico ao proposto 0af22ed2…",
     "publicado": "não",
-    "instalado": "não",
+    "instalado": "sim: Tiago confirmou na conversa em 08/12/2026 23:29 (Cuiabá) que o 1.12.360 está instalado no aparelho dele.",
     "validado": "não"
    }
   },
@@ -1286,11 +1286,11 @@
    "titulo": "Avaliação: sem o Compartilhar do relatório",
    "status": {
     "proposto": "sim: PR do Claude (08/12/2026, rascunho), gerado por tools/gerar-361.cjs a partir de 1.12.360/466 (referência assinada): remove o 'Compartilhar' da barra do relatório da avaliação (enviava um HTML sem a folha de estilos) e o código exclusivo dele; PDF e demais compartilhamentos iguais; SHA-256 3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago autorizou o merge do PR #210 (commit 948408c) e a assinatura automática do 1.12.361 / seq 467 em 08/12/2026 23:54 (Cuiabá).",
+    "assinado": "sim: PR #210 mesclado (merge 53c2e3e, 09/12/2026 03:54 UTC); o fluxo Assinar atualizações (execução 48224474205) aprovou a conferência antes de assinar (verificador e 264 verificações do mecanismo real) e criou o pré-lançamento conteudo-48224474205-1 (AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar-Assinado.agenda.json, 21684285 bytes, SHA-256 66a27b21c2a0316535a5cfe8ed49cb82275591e85c831d5b6f401c2744ec9e47); sem a assinatura, conteúdo idêntico ao proposto 3b60cfbd…",
     "publicado": "não",
-    "instalado": "não",
-    "validado": "não"
+    "instalado": "sim: Tiago confirmou na conversa em 09/12/2026 00:02 (Cuiabá) que instalou o 1.12.361.",
+    "validado": "sim: Tiago no aparelho, 09/12/2026 00:02 a 00:06 (Cuiabá): o botão Compartilhar do relatório sumiu e o app funciona normalmente; baixou o PDF da versão do professor de uma avaliação real (13 páginas, abre com formatação, gráficos, tabelas e guia completos) e o enviou a partir do celular; 'Fechou ficou validado'. Publicado para os alunos: não."
    }
   }
  ],
@@ -2966,7 +2966,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "4cb416c57492a4c59124ac0ce9178586820275d00caf6f18104d135bf2c17511",
+    "hash": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
     "area": "geral",
     "vezes": 1
    }
@@ -5171,6 +5171,10 @@
    {
     "hash": "4cb416c57492a4c59124ac0ce9178586820275d00caf6f18104d135bf2c17511",
     "desde": "1.12.357"
+   },
+   {
+    "hash": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
+    "desde": "1.12.361"
    }
   ],
   "cadastro.html|ap-registration-photo-css": [
