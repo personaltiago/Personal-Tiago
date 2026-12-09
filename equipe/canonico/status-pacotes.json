@@ -1,7 +1,7 @@
 {
  "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
- "canonico": "1.12.361",
- "motivo_canonico": "1.12.361 (seq 467), instalado pelo Tiago e confirmado na conversa em 09/12/2026 00:02 (Cuiabá) e validado no aparelho às 00:06 (relatório sem o Compartilhar; PDF baixado, aberto e enviado). Antes: 1.12.340 (03/12/2026) e 1.12.360 (confirmado em 08/12/2026 23:29). Não publicado para os alunos.",
+ "canonico": "1.12.362",
+ "motivo_canonico": "1.12.362 (seq 468), instalado e validado pelo Tiago no aparelho em 09/12/2026 06:08 (Cuiabá): o guia do professor mostra o peso com o mesmo arredondamento do relatório. Antes: 1.12.361 (validado em 09/12/2026 00:06). Não publicado para os alunos.",
  "pacotes": {
   "1.12.273": {
    "proposto": "sim",
@@ -565,11 +565,11 @@
   },
   "1.12.362": {
    "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-362.cjs a partir de 1.12.361/467 (referência assinada): o guia do professor (bloco ap-relatorio-professor) passa a arredondar os números como o resto do relatório (Intl pt-BR); antes, 42,65 kg aparecia como 42,6 no guia e 42,7 nos indicadores; SHA-256 b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
-   "aprovado": "não",
-   "assinado": "não",
+   "aprovado": "sim: o Tiago autorizou o merge do PR #212 (commit 8844f39) e a assinatura automática do 1.12.362 / seq 468 em 09/12/2026 05:50 (Cuiabá).",
+   "assinado": "sim: PR #212 mesclado (merge a33a975, 09/12/2026 09:51 UTC); o fluxo Assinar atualizações (execução 48275027091) aprovou a conferência antes de assinar (verificador e 264 verificações do mecanismo real) e criou o pré-lançamento conteudo-48275027091-1 (AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar-Assinado.agenda.json, 21684684 bytes, SHA-256 a1e897504dba46fc547267a58e42b30286fbc57c17d8b3f5a45ec10235eeb2fd); sem a assinatura, conteúdo idêntico ao proposto b7ec0316…",
    "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
+   "instalado": "sim: o Tiago instalou o 1.12.362 e mandou, em 09/12/2026 06:08 (Cuiabá), o PDF da versão do professor gerado nele.",
+   "validado": "sim: Tiago no aparelho, 09/12/2026 06:08 a 06:09 (Cuiabá): no PDF da versão do professor de uma avaliação real (13 páginas), o peso de duas casas aparece como 42,7 kg no guia (resumo, frase do IMC e indicadores explicados) e em 'Leitura dos indicadores', e a frase 'está 0,5 kg acima do limite inferior (42,2 kg)' fecha; os demais números iguais ao PDF do 1.12.361. Publicado para os alunos: não."
   }
  },
  "pendencias": [

@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.361",
-  "sequencia": 467,
-  "arquivo": "AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json",
-  "sha256": "3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
+  "versao": "1.12.362",
+  "sequencia": 468,
+  "arquivo": "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
+  "sha256": "b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.361 (seq 467), instalado pelo Tiago e confirmado na conversa em 09/12/2026 00:02 (Cuiabá) e validado no aparelho às 00:06 (relatório sem o Compartilhar; PDF baixado, aberto e enviado). Antes: 1.12.340 (03/12/2026) e 1.12.360 (confirmado em 08/12/2026 23:29). Não publicado para os alunos."
+  "motivo": "1.12.362 (seq 468), instalado e validado pelo Tiago no aparelho em 09/12/2026 06:08 (Cuiabá): o guia do professor mostra o peso com o mesmo arredondamento do relatório. Antes: 1.12.361 (validado em 09/12/2026 00:06). Não publicado para os alunos."
  },
  "referencia": {
-  "id": "pacote-1-12-361-avaliacao-sem-o-compartilhar-do-relatorio",
+  "id": "pacote-1-12-362-avaliacao-mesmo-arredondamento-no-guia-do-professor",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json",
-  "sha256": "3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
-  "versao_efetiva": "1.12.361",
-  "sequencia_efetiva": 467,
-  "proxima_versao_livre": "1.12.362",
-  "proxima_sequencia_livre": 468,
-  "impressao": "55d4f49e4796630d60a50c9cc9e361e8b306dffca8c3827a5ee7369be2efb75a"
+  "arquivo": "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
+  "sha256": "b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
+  "versao_efetiva": "1.12.362",
+  "sequencia_efetiva": 468,
+  "proxima_versao_livre": "1.12.363",
+  "proxima_sequencia_livre": 469,
+  "impressao": "7acc46f0152e16b958b7a0ab71fbe5fe8de6cd02ef5cce993066dae7535b7ece"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1304,11 +1304,11 @@
    "titulo": "Avaliação: mesmo arredondamento no guia do professor",
    "status": {
     "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-362.cjs a partir de 1.12.361/467 (referência assinada): o guia do professor (bloco ap-relatorio-professor) passa a arredondar os números como o resto do relatório (Intl pt-BR); antes, 42,65 kg aparecia como 42,6 no guia e 42,7 nos indicadores; SHA-256 b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago autorizou o merge do PR #212 (commit 8844f39) e a assinatura automática do 1.12.362 / seq 468 em 09/12/2026 05:50 (Cuiabá).",
+    "assinado": "sim: PR #212 mesclado (merge a33a975, 09/12/2026 09:51 UTC); o fluxo Assinar atualizações (execução 48275027091) aprovou a conferência antes de assinar (verificador e 264 verificações do mecanismo real) e criou o pré-lançamento conteudo-48275027091-1 (AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar-Assinado.agenda.json, 21684684 bytes, SHA-256 a1e897504dba46fc547267a58e42b30286fbc57c17d8b3f5a45ec10235eeb2fd); sem a assinatura, conteúdo idêntico ao proposto b7ec0316…",
     "publicado": "não",
-    "instalado": "não",
-    "validado": "não"
+    "instalado": "sim: o Tiago instalou o 1.12.362 e mandou, em 09/12/2026 06:08 (Cuiabá), o PDF da versão do professor gerado nele.",
+    "validado": "sim: Tiago no aparelho, 09/12/2026 06:08 a 06:09 (Cuiabá): no PDF da versão do professor de uma avaliação real (13 páginas), o peso de duas casas aparece como 42,7 kg no guia (resumo, frase do IMC e indicadores explicados) e em 'Leitura dos indicadores', e a frase 'está 0,5 kg acima do limite inferior (42,2 kg)' fecha; os demais números iguais ao PDF do 1.12.361. Publicado para os alunos: não."
    }
   }
  ],
@@ -2979,7 +2979,7 @@
     "vezes": 1
    },
    "ap-relatorio-professor": {
-    "hash": "a608fc19e18565f63b643d9fef101edbe62bd3d313b3cdf53f0a24bda425e68b",
+    "hash": "74655eae475262b4d182807e1e472a4e95975098584cc8e1591104149bd1cf63",
     "area": "geral",
     "vezes": 1
    },
@@ -5735,6 +5735,10 @@
    {
     "hash": "a608fc19e18565f63b643d9fef101edbe62bd3d313b3cdf53f0a24bda425e68b",
     "desde": "1.12.358"
+   },
+   {
+    "hash": "74655eae475262b4d182807e1e472a4e95975098584cc8e1591104149bd1cf63",
+    "desde": "1.12.362"
    }
   ],
   "index.html|ap-exclusao-aluno": [
