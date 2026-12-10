@@ -1,4 +1,0 @@
-<resources>
-    <string name="app_name">Agenda Personal</string>
-    <string name="rest_countdown_format" formatted="false">Descanso do treino · %s</string>
-</resources>
