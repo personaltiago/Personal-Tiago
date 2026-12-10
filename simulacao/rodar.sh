@@ -31,8 +31,7 @@ executar_grupo() {
   local log="$OUT/instrumentacao-$nome.txt"
   if ! adb shell am force-stop "$PKG" > "$OUT/permissoes-$nome.txt" 2>&1 ||
      ! adb shell pm "$notificacao" "$PKG" android.permission.POST_NOTIFICATIONS >> "$OUT/permissoes-$nome.txt" 2>&1 ||
-     ! adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM "$exato" >> "$OUT/permissoes-$nome.txt" 2>&1 ||
-     ! adb shell appops set "$PKG" USE_EXACT_ALARM "$exato" >> "$OUT/permissoes-$nome.txt" 2>&1; then
+     ! adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM "$exato" >> "$OUT/permissoes-$nome.txt" 2>&1; then
     echo "$nome: falha ao configurar permissões" >> "$OUT/instrumentacao.txt"
     return 1
   fi

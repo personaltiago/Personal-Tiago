@@ -7,3 +7,5 @@ Critérios e tolerâncias originais inalterados. Nenhum arquivo funcional do app
 Testes: três novos casos sintéticos no avaliador; CI de três repetições e regressão pendentes de execução no novo commit. Nenhum teste físico realizado.
 [A] Autorização para preparar e testar em PR, sem merge. [H] A correção deve evitar a morte do processo por revogação; verificar no emulador.
 Reversão: fechar PR sem merge ou reverter o commit em branch. Área de risco: infraestrutura de simulação do descanso, sem alterações funcionais.
+
+[V] Primeira tentativa do #232 (execução 48565670482): configuração falhou antes de rodar os cenários. O artefato rep-1 16414872345 mostrou `Unknown operation string: USE_EXACT_ALARM` no Android 14. Esse comando já existia no teste anterior, mas seu erro era ignorado. Correção: configurar apenas SCHEDULE_EXACT_ALARM, conservar a verificação efetiva de permissões pelo Java. Teste adicional com ADB fictício cobre a ordem das permissões, contagem incorreta, crash, coleta e configuração malsucedida; CI real pendente. Nenhuma tolerância alterada.
