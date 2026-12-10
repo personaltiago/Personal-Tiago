@@ -19,11 +19,11 @@ Mesmo assim, a ponte Android precisa tratar corretamente um novo prazo explícit
 
 Incluídos testes Robolectric para redução, aumento, repetição idempotente, existência de um único alarme agendado e rejeição de entregas com prazo antigo.
 
-O ambiente local não tem `gradle` nem `gradlew`; a execução local do teste não foi possível. No CI, o conjunto Robolectric passou, assim como a simulação integrada no Android 14 para troca do descanso, a verificação de segurança e a regressão de conteúdo. A compilação geral do APK de teste inicialmente parou porque o hash do `AlarmScheduler.java` ainda não estava atualizado em `release.json`; esse hash foi atualizado sem mudar versão e os checks serão repetidos.
+O ambiente local não tem `gradle` nem `gradlew`; a execução local do teste não foi possível. No CI, o conjunto Robolectric passou, assim como a simulação integrada no Android 14 para troca do descanso, a verificação de segurança e a regressão de conteúdo. A compilação geral do APK de teste permanece bloqueada antes da compilação Android: `playwright install --with-deps chromium` falha no runner Ubuntu 26 porque vários pacotes de fontes são indisponíveis. Esse bloqueio é ambiental; a compilação específica do app e da simulação Android 14 passou.
 
 ## Validação ainda necessária antes do merge
 
-As regras do projeto exigem a simulação do descanso e um teste no Xiaomi com a tela bloqueada para mudanças em `AlarmScheduler`. Este PR não declara validação física nem que o som foi ouvido. Não mesclar até a revisão e a validação exigidas pelo responsável.
+O teste integrado Android 14 que cobre a troca do descanso passou. As regras do projeto também exigem a simulação completa `simular-descanso.yml` e um teste no Xiaomi com a tela bloqueada para mudanças em `AlarmScheduler`; esses dois itens ainda não foram validados neste PR. Não há alegação de teste físico nem de que o som foi ouvido. Não mesclar até a revisão e as validações exigidas pelo responsável.
 
 ## Reversão
 
