@@ -15,3 +15,5 @@ Os resultados antigos que ficavam em `simulacao/resultado/` (13/11/2026) continu
 Limites: o emulador não tem som (`-noaudio`): "toque" = o app registrou que iniciou a reprodução, não que o som foi ouvido.
 Encerramento do processo (cenários 14 e 22) não foi simulado: pelo código do Android, iniciar e encerrar uma instrumentação força a
 parada do pacote, o que cancela os alarmes (é diferente de um encerramento comum do processo). Não verificado em execução; fica como não validado.
+
+Permissões são configuradas pelo ADB antes de cada grupo de instrumentação (10 cenários normais, 1 sem alarmes exatos, 1 sem notificações). O Java confirma as permissões reais; divergência torna o cenário incompleto. Ver relatório da retomada.

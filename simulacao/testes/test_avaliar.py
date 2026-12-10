@@ -257,10 +257,23 @@ class Avaliador(unittest.TestCase):
             r['s05-exatos-negados']['eventos'] = [e for e in r['s05-exatos-negados']['eventos'] if e['tipo'] == 'iniciar'] + [disparo(fim - 3000)]
         codigo, dados, _ = rodar(tres(m))
         self.assertEqual(self.classe(dados, 's05-exatos-negados'), 'reprovado')
+        self.assertEqual(codigo, 1)
 
     def test_nao_exato_nunca_aprova(self):
         _, dados, _ = rodar(tres())
         self.assertEqual(self.classe(dados, 's05-exatos-negados'), 'informativo')
+
+    def test_informativo_ausente_nao_aprova_execucao(self):
+        codigo, _, _ = rodar(tres(lambda i, r: r.pop('s07-notificacoes-negadas')))
+        self.assertEqual(codigo, 2)
+
+    def test_instrumentacao_sem_estado_nao_aprova(self):
+        codigo, _, _ = rodar(tres(lambda i, r: i.pop('instrumentacao')))
+        self.assertEqual(codigo, 3)
+
+    def test_completo_string_nao_e_booleano(self):
+        codigo, _, _ = rodar(tres(lambda i, r: r['s01-tela-ligada'].update(completo='false')))
+        self.assertEqual(codigo, 2)
 
 
 if __name__ == '__main__':

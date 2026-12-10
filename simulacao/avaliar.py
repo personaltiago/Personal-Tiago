@@ -121,7 +121,7 @@ def avaliar_cenario(cid, rel, commit, crit):
         return 'inconclusivo', ['relatório ilegível: ' + rel['_ilegivel']], {}
     if rel.get('commit') != commit:
         return 'inconclusivo', ['relatório de outro commit (%s, esperado %s)' % (rel.get('commit'), commit)], {}
-    if not rel.get('completo'):
+    if rel.get('completo') is not True:
         return 'inconclusivo', ['relatório incompleto' + (': ' + rel['erro'] if rel.get('erro') else '')], {}
     if cid == 's24-som-configurado':
         obs = {k: (marca(rel, k) or {}).get('detalhe') for k in ('canalDoDescanso', 'somDoCanal', 'somEmbutido')}
@@ -221,7 +221,7 @@ def avaliar_repeticao(pasta, commit, crit):
     if infra.get('coleta') != 'ok':
         problemas.append('coleta dos resultados (armazenamento): ' + str(infra.get('coleta')))
     instr = str(infra.get('instrumentacao', ''))
-    if instr and instr != 'ok':
+    if instr != 'ok':
         problemas.append('instrumentação interrompida: ' + instr)
     resultados = {}
     for cid in TODOS:
@@ -274,12 +274,11 @@ def main():
     if len(reps) < crit['repeticoes_minimas']:
         infra_por_rep['repeticoes'] = ['só %d de %d repetições com resultado' % (len(reps), crit['repeticoes_minimas'])]
     final = agregar(por_rep, crit['repeticoes_minimas'])
-    criticos = [final[c]['classe'] for c in CRITICOS]
-    if infra_por_rep and 'reprovado' not in criticos:
-        veredito, codigo = 'falha de infraestrutura', 3
-    elif 'reprovado' in criticos:
+    if 'reprovado' in [f['classe'] for f in final.values()]:
         veredito, codigo = 'reprovado', 1
-    elif any(c != 'aprovado' for c in criticos):
+    elif infra_por_rep:
+        veredito, codigo = 'falha de infraestrutura', 3
+    elif any(c not in ('aprovado', 'informativo') for c in [f['classe'] for f in final.values()]):
         veredito, codigo = 'inconclusivo', 2
     else:
         veredito, codigo = 'críticos aprovados', 0
