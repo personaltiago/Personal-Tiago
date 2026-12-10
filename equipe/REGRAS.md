@@ -163,7 +163,7 @@ Objetivo: o teste falha se sumir algo aprovado.
    5. **Funcional:** teste de presença (seção 5.2), simulação do descanso e validação no aparelho pelo Tiago.
    6. **Aprovação expressa do Tiago** [A].
 4. Todo PR que troca o ZIP precisa trazer, ao lado, a **diferença em texto** (patch ou lista de blocos alterados). Sem isso, a revisão é impossível.
-5. Os ZIPs antigos (`AgendaPersonal_AndroidStudio.zip`, `AgendaPersonal_v1_4_AndroidStudio.zip`, `AgendaPersonal-TESTE/`) **não são apagados** sem decisão do Tiago.
+5. Os ZIPs antigos `AgendaPersonal_AndroidStudio.zip` e `AgendaPersonal_v1_4_AndroidStudio.zip` saíram da raiz em 10/12/2026 por decisão do Tiago (nenhum código, teste ou workflow os usava); continuam recuperáveis no histórico do git. Nenhum outro ZIP é apagado sem decisão do Tiago.
 
 ---
 
