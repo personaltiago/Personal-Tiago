@@ -1,6 +1,6 @@
 # Reagendamento do descanso Android
 
-**Escopo:** correção isolada em `AlarmScheduler.startWorkoutRest` e atualização do hash correspondente em `release.json`, exigida pelo verificador do projeto; sem alteração de versão, pacote assinado, Firebase ou publicação.
+**Escopo:** correção isolada em `AlarmScheduler.startWorkoutRest` e atualização dos hashes do código e do teste em `release.json`, exigida pelo verificador do projeto; sem alteração de versão, pacote assinado, Firebase ou publicação.
 
 ## Investigação
 
