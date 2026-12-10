@@ -37,7 +37,6 @@ pare e pergunte ao Tiago antes de seguir. Detalhes e motivos: `equipe/REGRAS.md`
 ## 3. Testes obrigatórios antes de entregar
 Rode da raiz e anexe o resultado ao PR:
 ```
-python3 -I tools/montar-zip-android.py   # monta o ZIP do projeto Android a partir de app-fonte/ (não fica no git)
 node equipe/testes/regressao/verificar-pacote.cjs --modo pr <arquivo.agenda.json>
 node equipe/testes/regressao/testar-verificador.cjs
 python3 -I equipe/testes/regressao/mecanismo-real.py --candidato <arquivo.agenda.json>

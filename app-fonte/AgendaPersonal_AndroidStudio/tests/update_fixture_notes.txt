@@ -1,1 +1,0 @@
-Pacote de teste das telas incluídas no projeto. Usado apenas pelas verificações locais de compatibilidade; não constitui uma atualização publicada.

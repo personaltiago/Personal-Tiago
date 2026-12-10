@@ -153,7 +153,7 @@ Objetivo: o teste falha se sumir algo aprovado.
 
 ## 7. Preservação do ZIP atual
 
-1. Desde 10/12/2026 (PR "Projeto Android em pasta", aprovado pelo Tiago), a fonte oficial do APK é a pasta `app-fonte/`. O ZIP `AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip` **não fica mais no git**: cada workflow que o usa o monta antes, com `python3 -I tools/montar-zip-android.py` (mesmo nome, mesmos arquivos e bytes, só com o que está versionado em `app-fonte/`). Para testes locais, rode esse comando antes. Motivo: cada envio do ZIP somava ~6 MiB ao histórico (103 envios = ~600 MiB).
+1. `AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip` continua sendo a **fonte oficial** do APK. (Em 10/12/2026 o PR #227 trocou a fonte por `app-fonte/` antes das provas abaixo e foi revertido por conformidade; a arquitetura nova está na branch `claude/arquitetura-app-fonte` aguardando as provas.) O `android-apk.yml` compila a partir dele [V] [A].
 2. O nome do arquivo não muda [A].
 3. O código descompactado (`app-fonte/`) entra **numa branch e por PR**, primeiro só como **cópia para revisão**. Ele **só substitui o ZIP** como fonte oficial quando **todas** as provas abaixo passarem, registradas num relatório:
    1. **Arquivos:** a lista de arquivos de `app-fonte/` é idêntica à do ZIP (mesmos caminhos, nenhum a mais ou a menos).
@@ -162,7 +162,7 @@ Objetivo: o teste falha se sumir algo aprovado.
    4. **Testes:** `tests/run_all.py` e `tools/check_release.cjs` passam nos dois.
    5. **Funcional:** teste de presença (seção 5.2), simulação do descanso e validação no aparelho pelo Tiago.
    6. **Aprovação expressa do Tiago** [A].
-4. Mudança no projeto Android é feita nos arquivos de `app-fonte/` (a diferença em texto aparece no próprio PR). **Não envie ZIP na raiz:** os workflows recusam. Quem receber um projeto novo em ZIP: `python3 -I tools/montar-zip-android.py --importar <zip>`, `git add app-fonte` e confira com `git diff --cached --stat`.
+4. Todo PR que troca o ZIP precisa trazer, ao lado, a **diferença em texto** (patch ou lista de blocos alterados). Sem isso, a revisão é impossível.
 5. Os ZIPs antigos `AgendaPersonal_AndroidStudio.zip` e `AgendaPersonal_v1_4_AndroidStudio.zip` saíram da raiz em 10/12/2026 por decisão do Tiago (nenhum código, teste ou workflow os usava); continuam recuperáveis no histórico do git. Nenhum outro ZIP é apagado sem decisão do Tiago.
 
 ---
