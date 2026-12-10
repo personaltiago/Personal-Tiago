@@ -71,3 +71,12 @@ test('links simbólicos não são seguidos',async t=>{
  assert.equal(r.skipped,1);
  assert.ok(!r.problems.some(p=>p.file==='link.java'));
 });
+
+test('variáveis comuns de código não são confundidas com literais',async t=>{
+ const {root,write}=fixture(t);
+ write('Native.java','final int token=++generation;\nfinal String token=pageToken;\ntoken = requested;\n');
+ write('site.js','const token=++ticket;\n');
+ const r=await scan(root);
+ assert.equal(r.problems.length,0);
+ assert.equal(r.review.length,0);
+});

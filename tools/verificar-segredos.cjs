@@ -65,6 +65,9 @@ async function scan(root){
     for(const re of [literal,xmlLiteral]){
      re.lastIndex=0;
      for(const m of value.matchAll(re)){
+      // Em código, token = pageToken ou token = ++contador não são valores literais.
+      // Valores sem aspas só são candidatos em formatos de configuração.
+      if(m[3]&&!ENV.test(file)&&!/\.(?:env|properties|ya?ml|toml|ini|cfg|conf|tfvars)$/i.test(file)&&!/(?:^|\/)\.(?:npmrc|pypirc|netrc|gitconfig)$/.test(file))continue;
       if(candidato(m[1]||m[2]||m[3]||'')){mark(candidates,'literal de credencial a revisar',lineAt(m.index));break}
      }
     }
