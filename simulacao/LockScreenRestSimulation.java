@@ -231,12 +231,17 @@ public class LockScreenRestSimulation {
         }
 
         void preparar() throws Exception {
-            sh("pm " + (notificacoes ? "grant " : "revoke ") + PKG + " android.permission.POST_NOTIFICATIONS");
-            sh("appops set " + PKG + " SCHEDULE_EXACT_ALARM " + alarmeExato);
-            sh("appops set " + PKG + " USE_EXACT_ALARM " + alarmeExato);
+            // Permissões são configuradas pelo ADB ANTES de iniciar a instrumentação.
+            // Revogar alarmes exatos ou notificações aqui pode matar o próprio processo de teste.
+            boolean exatoReal = podeAlarmeExato();
+            boolean notifReal = Build.VERSION.SDK_INT < 33 ||
+                    app.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            relatorio.put("podeAlarmeExato", exatoReal).put("notificacoesConcedidas", notifReal);
+            if (exatoReal != "allow".equals(alarmeExato) || notifReal != notificacoes) {
+                throw new IllegalStateException("Permissões do emulador diferentes das solicitadas; cenário não executado");
+            }
             call("AlarmScheduler", "cancelWorkoutRest", app);
             call("AlarmStore", "recordDelivery", app, "(simulação: preparação de " + id + ")");
-            relatorio.put("podeAlarmeExato", podeAlarmeExato());
             desbloquear();
         }
 

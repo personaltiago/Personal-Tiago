@@ -23,17 +23,40 @@ adb shell rm -rf "/sdcard/Android/data/$PKG/files/simulacao" >/dev/null 2>&1   #
 adb logcat -c
 
 instr="nao-executada"
-if [ $falhou -eq 0 ]; then
-  timeout 40m adb shell am instrument -w -r -e commit "$COMMIT" -e repeticao "$REPETICAO" \
-    "$PKG.test/androidx.test.runner.AndroidJUnitRunner" > "$OUT/instrumentacao.txt" 2>&1
+# O Android encerra o processo-alvo quando uma permissão é revogada.
+# Configure cada perfil antes da instrumentação, em sessões separadas.
+classe="$PKG.LockScreenRestSimulation"
+executar_grupo() {
+  local nome="$1" exato="$2" notificacao="$3" esperado="$4" metodos="$5" rc resultado
+  local log="$OUT/instrumentacao-$nome.txt"
+  if ! adb shell am force-stop "$PKG" > "$OUT/permissoes-$nome.txt" 2>&1 ||
+     ! adb shell pm "$notificacao" "$PKG" android.permission.POST_NOTIFICATIONS >> "$OUT/permissoes-$nome.txt" 2>&1 ||
+     ! adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM "$exato" >> "$OUT/permissoes-$nome.txt" 2>&1; then
+    echo "$nome: falha ao configurar permissões" >> "$OUT/instrumentacao.txt"
+    return 1
+  fi
+  timeout 12m adb shell am instrument -w -r -e commit "$COMMIT" -e repeticao "$REPETICAO" \
+    -e class "$metodos" "$PKG.test/androidx.test.runner.AndroidJUnitRunner" > "$log" 2>&1
   rc=$?
-  if [ $rc -eq 124 ]; then instr="tempo esgotado (40 min)"
-  elif grep -q "INSTRUMENTATION_RESULT: shortMsg=" "$OUT/instrumentacao.txt"; then
-    instr="$(grep -m1 'INSTRUMENTATION_RESULT: shortMsg=' "$OUT/instrumentacao.txt" | cut -d= -f2-)"
-  elif grep -qE "^OK \([0-9]+ tests?\)" "$OUT/instrumentacao.txt"; then instr="ok"
-  elif grep -q "^FAILURES!!!" "$OUT/instrumentacao.txt"; then instr="testes com erro (FAILURES)"
-  else instr="saída inesperada (código $rc)"; fi
-  [ "$instr" = ok ] || falhou=1
+  if [ "$rc" -ne 0 ]; then resultado="código $rc"
+  elif grep -qE 'INSTRUMENTATION_RESULT: shortMsg=|^FAILURES!!!' "$log"; then resultado="instrumentação interrompida ou com falha"
+  elif grep -qE "^OK \\($esperado tests?\\)[[:space:]]*$" "$log"; then resultado="ok"
+  else resultado="saída inesperada ou número incorreto de testes"; fi
+  printf '%s: %s\n' "$nome" "$resultado" >> "$OUT/instrumentacao.txt"
+  cat "$log" >> "$OUT/instrumentacao.txt"
+  [ "$resultado" = ok ]
+}
+
+if [ $falhou -eq 0 ]; then
+  instr="ok"
+  : > "$OUT/instrumentacao.txt"
+  normais=""
+  for metodo in s01_telaLigada s02_telaBloqueada s03_segundoPlano s08_cancelamentoAntesDoFim s09_alteracaoDoTempoParaAntes s10_outroDescansoDepois s11_doisDescansosSucessivos s12_retornoAoAppDepoisDoFim s13_bloqueioEDesbloqueioRepetidos s24_somConfigurado; do
+    normais="$normais${normais:+,}$classe#$metodo"
+  done
+  executar_grupo normais allow grant 10 "$normais" || { instr="falha em um ou mais grupos; consultar instrumentacao.txt"; falhou=1; }
+  executar_grupo exatos-negados deny grant 1 "$classe#s05_alarmesExatosNegados" || { instr="falha em um ou mais grupos; consultar instrumentacao.txt"; falhou=1; }
+  executar_grupo notificacoes-negadas allow revoke 1 "$classe#s07_notificacoesNegadas" || { instr="falha em um ou mais grupos; consultar instrumentacao.txt"; falhou=1; }
 fi
 
 coleta="ok"

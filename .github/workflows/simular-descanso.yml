@@ -30,7 +30,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Falhas controladas em resultados fabricados (o avaliador tem de pegar todas)
-        run: python3 -I simulacao/testes/test_avaliar.py
+        run: |
+          python3 -I simulacao/testes/test_avaliar.py
+          python3 -I simulacao/testes/test_rodar.py
 
   simular:
     name: simular (repetição ${{ matrix.repeticao }})
