@@ -64,16 +64,22 @@ def main():
         return sorted(l for l in txt.splitlines() if l.startswith(prefixo))
     ident_a = campo(badging[o.a], 'package:'); ident_b = campo(badging[o.b], 'package:')
     compara('Pacote, versionCode, versionName', ident_a, ident_b, ident_a[0][:150] if ident_a else '')
-    for pref, rot in (('sdkVersion', 'minSdk'), ('targetSdkVersion', 'targetSdk'), ('uses-permission', 'Permissões'),
+    if not (ident_a and ident_b):
+        problemas.append('identidade do pacote vazia no badging')
+    for pref, rot in (('minSdkVersion', 'minSdk'), ('targetSdkVersion', 'targetSdk'), ('uses-permission', 'Permissões'),
                       ('uses-feature', 'Recursos exigidos (uses-feature)'), ('application:', 'Aplicativo (rótulo/ícone)'),
                       ('native-code', 'Arquiteturas nativas')):
         va, vb = campo(badging[o.a], pref), campo(badging[o.b], pref)
         compara(rot, va, vb, str(len(va)) + ' linha(s)')
+        if rot in ('minSdk', 'targetSdk', 'Permissões') and not (va and vb):
+            problemas.append(rot + ' vazio no badging (comparação sem conteúdo não pode aprovar)')
     compara('Badging completo (aapt2)', badging[o.a], badging[o.b])
     mani = {k: rodar(aapt2, 'dump', 'xmltree', k, '--file', 'AndroidManifest.xml') for k in (o.a, o.b)}
     for tag, rot in (('E: activity', 'Activities'), ('E: service', 'Services'), ('E: receiver', 'Receivers'), ('E: provider', 'Providers')):
         na, nb = mani[o.a].count(tag + ' '), mani[o.b].count(tag + ' ')
         compara(rot, na, nb, str(na) + ' no A, ' + str(nb) + ' no B')
+    if not mani[o.a].strip() or not mani[o.b].strip():
+        problemas.append('AndroidManifest vazio (aapt2 não leu o manifesto)')
     compara('AndroidManifest.xml completo (exported, permissões, serviços em segundo plano, armazenamento, atualização)',
             mani[o.a], mani[o.b], str(len(mani[o.a].splitlines())) + ' linhas')
 
