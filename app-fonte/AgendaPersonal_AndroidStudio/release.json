@@ -170,6 +170,7 @@
     "wear/src/main/res/values/wear.xml": "45338c42f837db6ffce19084b05bdedbb4be3b686ab154cfd283c046009538f1",
     "wear/src/test/java/com/tiagolima/agendapersonal/watch/WatchContractTest.java": "6fe44985c585540101b65653a07721350128380a0795419c1795d29969b28041",
     "wear/src/test/java/com/tiagolima/agendapersonal/watch/WorkoutClockTest.java": "14cc9bff0b3d1f3c457aed061cc37b0537c6403d99a14f286df147229e0bb410",
-    "web/native-release.agenda.json": "f77e308742481d573e0ed02aa0b47c38ddfcbea77f7a4daad38101278661809f"
+    "web/native-release.agenda.json": "f77e308742481d573e0ed02aa0b47c38ddfcbea77f7a4daad38101278661809f",
+    "app/src/test/java/com/tiagolima/agendapersonal/WorkoutRestRescheduleTest.java": "6ef8f80976b3be71af4ce8498ee8457115ddcfc3b37500fe6657151601a1bf6c"
   }
 }
