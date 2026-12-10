@@ -163,7 +163,7 @@ Objetivo: o teste falha se sumir algo aprovado.
    5. **Funcional:** teste de presença (seção 5.2), simulação do descanso e validação no aparelho pelo Tiago.
    6. **Aprovação expressa do Tiago** [A].
 4. Mudança no projeto Android é feita nos arquivos de `app-fonte/` (a diferença em texto aparece no próprio PR). **Não envie ZIP na raiz:** os workflows recusam. Quem receber um projeto novo em ZIP: `python3 -I tools/montar-zip-android.py --importar <zip>`, `git add app-fonte` e confira com `git diff --cached --stat`.
-5. Os ZIPs antigos (`AgendaPersonal_AndroidStudio.zip`, `AgendaPersonal_v1_4_AndroidStudio.zip`, `AgendaPersonal-TESTE/`) **não são apagados** sem decisão do Tiago.
+5. Os ZIPs antigos `AgendaPersonal_AndroidStudio.zip` e `AgendaPersonal_v1_4_AndroidStudio.zip` saíram da raiz em 10/12/2026 por decisão do Tiago (nenhum código, teste ou workflow os usava); continuam recuperáveis no histórico do git. Nenhum outro ZIP é apagado sem decisão do Tiago.
 
 ---
 

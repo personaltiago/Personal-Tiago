@@ -18,6 +18,40 @@ RAIZ = Path(__file__).resolve().parents[1]
 PASTA = RAIZ / 'app-fonte'
 ZIP = RAIZ / 'AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip'
 DATA = (1980, 1, 1, 0, 0, 0)  # data fixa: o mesmo conteúdo gera sempre o mesmo ZIP
+PROJETO = 'AgendaPersonal_AndroidStudio'  # única pasta de topo aceita (é a do ZIP original)
+# Arquivos sem os quais build, assinatura ou testes quebram: a montagem falha se faltar algum.
+OBRIGATORIOS = ['settings.gradle', 'build.gradle', 'gradle.properties', 'app/build.gradle', 'app/src/main/AndroidManifest.xml',
+                'app/src/main/java/com/tiagolima/agendapersonal/UpdateAreaPatch.java', 'release.json',
+                'web/native-release.agenda.json', 'tools/sign_update.cjs', 'tools/SignAgendaUpdate.java']
+# Nunca entram no ZIP: chaves e segredos, caches e saídas de compilação, temporários, planilhas/bancos/backups (dados de alunos).
+import re
+PROIBIDO = re.compile(r'(?i)(\.(jks|keystore|p12|pfx|pem|key|pyc|pyo|class|apk|aab|tmp|temp|swp|log|db|sqlite|csv|xlsx?|bak|orig|rej)$'
+                      r'|(^|/)(\.env[^/]*|local\.properties|google-services\.json|\.ds_store|thumbs\.db|desktop\.ini)$'
+                      r'|(^|/)(__pycache__|\.gradle|build|\.idea|\.vscode|node_modules|\.cxx|captures)/'
+                      r'|~$|(^|/)[^/]*backup[^/]*$)')
+
+
+def validar_nomes(rels):
+    """Recusa caminho inválido, duplicado (inclusive só por maiúsculas), fora de PROJETO/, proibido, ou falta de obrigatório."""
+    erros, vistos = [], {}
+    for rel in rels:
+        partes = rel.split('/')
+        if rel.startswith('/') or '\\' in rel or any(p in ('', '.', '..') for p in partes) or any(ord(c) < 32 for c in rel):
+            erros.append('caminho inválido: ' + repr(rel))
+        elif partes[0] != PROJETO or len(partes) < 2:
+            erros.append('fora de ' + PROJETO + '/: ' + rel)
+        if PROIBIDO.search(rel):
+            erros.append('arquivo proibido no projeto (segredo, cache, saída de compilação, temporário ou dados): ' + rel)
+        chave = rel.casefold()
+        if chave in vistos:
+            erros.append('caminho duplicado (difere só em maiúsculas): ' + vistos[chave] + ' / ' + rel)
+        vistos[chave] = rel
+    presentes = set(rels)
+    erros += ['arquivo obrigatório ausente: ' + PROJETO + '/' + o for o in OBRIGATORIOS if PROJETO + '/' + o not in presentes]
+    for e in erros[:50]:
+        print('ERRO ' + e, file=sys.stderr)
+    if erros:
+        raise SystemExit(str(len(erros)) + ' problema(s) em app-fonte/; nada foi montado.')
 
 
 def conteudo_pasta():
@@ -27,6 +61,7 @@ def conteudo_pasta():
     nomes = [n for n in saida.decode('utf-8').split('\0') if n]
     if not nomes:
         raise SystemExit('Nenhum arquivo de app-fonte/ está no git. Depois de --importar, rode: git add app-fonte')
+    validar_nomes([str(Path(n).relative_to(PASTA.name).as_posix()) for n in nomes])
     arquivos, pastas = {}, set()
     for nome in nomes:
         caminho = RAIZ / nome
@@ -72,7 +107,9 @@ def montar():
                 info.external_attr = ((stat.S_IFDIR | 0o755) << 16) | 0x10
                 z.writestr(info, b'')
     os.replace(temp, ZIP)
-    print('Montado ' + ZIP.name + ': ' + str(len(arquivos)) + ' arquivos, ' + str(len(pastas)) + ' pastas.')
+    import hashlib
+    print('Montado ' + ZIP.name + ': ' + str(len(arquivos)) + ' arquivos, ' + str(len(pastas)) + ' pastas, SHA-256 ' +
+          hashlib.sha256(ZIP.read_bytes()).hexdigest())
 
 
 def conferir(zip_path):
