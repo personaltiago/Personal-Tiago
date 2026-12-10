@@ -67,3 +67,10 @@ Divergências apontadas e o que foi feito:
 | Ressalva: o #228 reescrevia a linha histórica do #226 ("PR em rascunho") | Baixa | Desfeito: registros antigos ficam como foram escritos |
 
 Não verificado por ninguém: resultado funcional da simulação do descanso; aparelho físico; os 807 MiB e as projeções (o auditor não tinha o histórico completo; a medição do executor está no ESTADO).
+
+## 7. Falha intermitente registrada (não ocultada)
+CI `regressao` do commit `eb8a705` (PR #228), execução 48556275199:
+- Tentativa 1: o passo "Playwright para os testes oficiais" (instala o Chromium) falhou em 4 s (normal: 19–25 s) e o passo seguinte, que precisa dele, também. Os demais passos (manifesto, teste do teste, verificador, mecanismo real, funcionalidades) passaram.
+- Tentativa 2: tudo aprovado. A reexecução foi disparada pelo executor ao checar se a API permitia reexecutar (o comando já reexecuta): registrada aqui como reexecução manual, não automática.
+- Evidência independente: no mesmo commit, localmente, `testes-oficiais-android.py` deu 18 de 18. O mesmo passo passou nas 6 execuções anteriores de hoje, inclusive no commit anterior deste PR, e este PR não muda workflow nem teste oficial.
+- Classificação: falha de infraestrutura (instalação do navegador no runner), não defeito do app nem desta mudança. O log não pôde ser lido por esta sessão para confirmar a causa exata.
