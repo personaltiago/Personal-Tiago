@@ -1,6 +1,6 @@
 # Reagendamento do descanso Android
 
-**Escopo:** correção isolada em `AlarmScheduler.startWorkoutRest`; sem alteração de versão, pacote assinado, APK, Firebase ou publicação.
+**Escopo:** correção isolada em `AlarmScheduler.startWorkoutRest` e atualização do hash correspondente em `release.json`, exigida pelo verificador do projeto; sem alteração de versão, pacote assinado, Firebase ou publicação.
 
 ## Investigação
 
@@ -19,7 +19,7 @@ Mesmo assim, a ponte Android precisa tratar corretamente um novo prazo explícit
 
 Incluídos testes Robolectric para redução, aumento, repetição idempotente, existência de um único alarme agendado e rejeição de entregas com prazo antigo.
 
-O ambiente local não tem `gradle` nem `gradlew`; a execução local do teste não foi possível. O workflow deste PR executa o conjunto Robolectric em CI, sem segredos ou permissões de escrita.
+O ambiente local não tem `gradle` nem `gradlew`; a execução local do teste não foi possível. No CI, o conjunto Robolectric passou, assim como a simulação integrada no Android 14 para troca do descanso, a verificação de segurança e a regressão de conteúdo. A compilação geral do APK de teste inicialmente parou porque o hash do `AlarmScheduler.java` ainda não estava atualizado em `release.json`; esse hash foi atualizado sem mudar versão e os checks serão repetidos.
 
 ## Validação ainda necessária antes do merge
 
