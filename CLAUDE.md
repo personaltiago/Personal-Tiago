@@ -45,9 +45,9 @@ python3 -I equipe/testes/testes-oficiais-android.py <pacote-completo.agenda.json
 python3 -I equipe/testes/verificar_funcionalidades.py
 ```
 E o teste no Chrome da funcionalidade (equipe/testes/navegador/…) quando ela for visível. O CI (`verificar-regressao.yml`) roda tudo
-isso em todo PR, mais `node equipe/canonico/conferir-raiz.cjs` (arquivo da raiz fora do manifesto reprova). **Todos** os fluxos que
-assinam conteúdo (`assinar-atualizacoes-agenda.yml`, `assinar-ficha-recolhivel.yml`, `assinar-descanso-aluno.yml`) rodam
-`equipe/testes/regressao/conferir-antes-de-assinar.sh` (verificador + mecanismo real) antes de ler a chave e não assinam se reprovar.
+isso em todo PR, mais `node equipe/canonico/conferir-raiz.cjs` (arquivo da raiz fora do manifesto reprova). O fluxo que
+assina conteúdo (`assinar-atualizacoes-agenda.yml`; os antigos de descanso e ficha estão em `equipe/workflows-desativados/`) roda
+`equipe/testes/regressao/conferir-antes-de-assinar.sh` (verificador + mecanismo real) antes de ler a chave e não assina se reprovar.
 Teste em Xiaomi ou iPhone/Safari só conta quando feito no aparelho: nunca declare validação em aparelho sem ter testado nele.
 
 ## 4. Depois de cada alteração

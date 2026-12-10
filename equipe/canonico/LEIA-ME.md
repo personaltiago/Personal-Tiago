@@ -38,8 +38,8 @@ atualização", sem aviso (provado no teste com o código real, seção E de `Re
 | Fluxo | Dispara | Antes de assinar |
 |---|---|---|
 | `assinar-atualizacoes-agenda.yml` | push na `main` com `*.agenda.json` na raiz; botão | `conferir-antes-de-assinar.sh` (verificador + mecanismo real) |
-| `assinar-ficha-recolhivel.yml` | mudança no próprio arquivo do fluxo; botão | idem. O conteúdo embutido (Ficha recolhível antiga) é **reprovado** (conflito): o fluxo não assina mais. Retirar o fluxo é decisão do Tiago. |
-| `assinar-descanso-aluno.yml` | mudança no próprio arquivo do fluxo; botão | idem. O conteúdo embutido (Descanso automático) já está na referência: passa como idempotente. Conteúdo e comportamento do descanso não mudaram. |
+| `assinar-ficha-recolhivel.yml` | **desativado em 10/12/2026** (em `equipe/workflows-desativados/`) | O conteúdo embutido, de 11/11, conflita com a referência atual e é reprovado pela trava. Reativar só com o Tiago (ver o LEIA-ME daquela pasta). |
+| `assinar-descanso-aluno.yml` | **desativado em 10/12/2026** (em `equipe/workflows-desativados/`) | O conteúdo embutido, de 11/11, conflita com a referência atual e é reprovado pela trava. Reativar só com o Tiago (ver o LEIA-ME daquela pasta). |
 | `android-apk.yml` | só pelo botão | **não coberto**: assina o APK (não é pacote de conteúdo); o conteúdo embutido no APK é o 1.12.269 do ZIP. Um APK novo não troca a atualização ativa no aparelho [H, pelo código; sem teste em aparelho]. Gerar APK continua só com aprovação do Tiago. |
 
 ## Como tornar o teste obrigatório na `main` (só o Tiago, pelo site)
