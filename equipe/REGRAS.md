@@ -153,7 +153,7 @@ Objetivo: o teste falha se sumir algo aprovado.
 
 ## 7. Preservação do ZIP atual
 
-1. `AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip` continua sendo a **fonte oficial** do APK. O `android-apk.yml` compila a partir dele [V] [A].
+1. `AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip` continua sendo a **fonte oficial** do APK. (Em 10/12/2026 o PR #227 trocou a fonte por `app-fonte/` antes das provas abaixo e foi revertido por conformidade; a arquitetura nova está na branch `claude/arquitetura-app-fonte` aguardando as provas.) O `android-apk.yml` compila a partir dele [V] [A].
 2. O nome do arquivo não muda [A].
 3. O código descompactado (`app-fonte/`) entra **numa branch e por PR**, primeiro só como **cópia para revisão**. Ele **só substitui o ZIP** como fonte oficial quando **todas** as provas abaixo passarem, registradas num relatório:
    1. **Arquivos:** a lista de arquivos de `app-fonte/` é idêntica à do ZIP (mesmos caminhos, nenhum a mais ou a menos).
