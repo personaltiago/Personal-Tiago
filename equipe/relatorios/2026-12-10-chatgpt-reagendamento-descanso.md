@@ -1,6 +1,6 @@
 # Reagendamento do descanso Android
 
-**Escopo:** correção isolada em `AlarmScheduler.startWorkoutRest` e atualização dos hashes do código e do teste em `release.json`, exigida pelo verificador do projeto; sem alteração de versão, pacote assinado, Firebase ou publicação.
+**Escopo:** correção isolada em `AlarmScheduler.startWorkoutRest`, exceção explícita no teste de componentes protegidos e atualização dos hashes do código e dos testes em `release.json`; versões mantidas, sem pacote assinado, Firebase ou publicação.
 
 ## Investigação
 
@@ -19,7 +19,7 @@ Mesmo assim, a ponte Android precisa tratar corretamente um novo prazo explícit
 
 Incluídos testes Robolectric para redução, aumento, repetição idempotente, existência de um único alarme agendado e rejeição de entregas com prazo antigo.
 
-O ambiente local não tem `gradle` nem `gradlew`; a execução local do teste não foi possível. No CI, o conjunto Robolectric passou, assim como a simulação integrada no Android 14 para troca do descanso, a verificação de segurança e a regressão de conteúdo. A compilação geral do APK de teste permanece bloqueada antes da compilação Android: `playwright install --with-deps chromium` falha no runner Ubuntu 26 porque vários pacotes de fontes são indisponíveis. Esse bloqueio é ambiental; a compilação específica do app e da simulação Android 14 passou.
+O ambiente local não tem `gradle` nem `gradlew`; a execução local Robolectric não foi possível. O teste local `verify_avisos_relogio.py` passou com 71 verificações e confirmou a exceção de hash para `AlarmScheduler.java`. No CI, passaram o conjunto Robolectric, a simulação integrada no Android 14 para troca do descanso, a verificação de segurança e a regressão de conteúdo. A compilação geral do APK de teste permanece bloqueada antes da compilação Android: `playwright install --with-deps chromium` falha no runner Ubuntu 26 porque vários pacotes de fontes são indisponíveis. A compilação específica do app e da simulação Android 14 passou.
 
 ## Validação ainda necessária antes do merge
 
