@@ -12,10 +12,10 @@ Ambiente local: Linux, Node v22.23.5, Python 3.13.18. CI: GitHub Actions `ubuntu
 | R3 | Projeto Android descompactado | `app-fonte/AgendaPersonal_AndroidStudio/` (166 arquivos) | SHA-256 por arquivo: ZIP em `1c38e503` x pasta em `ddaa9007` | 166/166 idênticos; 66/66 pastas | `equipe/relatorios/2026-12-10-app-fonte-integridade.md`; conferência repetida em 10/12 09:15 |
 | R4 | ZIP montado com o mesmo nome | `tools/montar-zip-android.py`, `.gitignore` | `--conferir` contra o ZIP original; clone limpo | Igual (232 entradas) | Clone novo do GitHub de `ddaa9007`, 10/12 08:42 |
 | R5 | Montagem determinística | `tools/montar-zip-android.py` | 4 montagens em 2 clones limpos | SHA-256 `2a047d12…867c` nas 4; mesma ordem de entradas | `f47574c`, 10/12 08:20 |
-| R6 | Script recusa entrada indevida | `tools/montar-zip-android.py` | 10 casos negativos (chave .jks, local.properties, __pycache__, build/, backup, .csv, fora do projeto, maiúsculas duplicadas, falta de obrigatório, ZIP reenviado) + arquivo não versionado | 10/10 recusados; arquivo não versionado fica fora do ZIP | Execução local 10/12 08:19 |
+| R6 | Script recusa entrada indevida, sem recusa indevida | `tools/montar-zip-android.py` | 13 casos negativos e 2 positivos (inclui `res/xml/backup_rules.xml` legítimo, que a versão de `ddaa9007` recusaria; corrigido no #228) (chave .jks, local.properties, __pycache__, build/, backup, .csv, fora do projeto, maiúsculas duplicadas, falta de obrigatório, ZIP reenviado) + arquivo não versionado | 10/10 recusados; arquivo não versionado fica fora do ZIP | Execução local 10/12 08:19 |
 | R7 | Bytes preservados (fim de linha) | `.gitattributes` (`app-fonte/** -text`) | Contagem de CRLF no original | 13 arquivos com CRLF, preservados (bytes iguais) | Relatório de integridade |
 | R8 | APK A (ZIP original) ≡ APK B (app-fonte) | `equipe/testes/comparar-apks.py` | Mesmo job, chave de teste, versionCode 1999, sem cache, `--rerun-tasks`; release e debug | Debug idêntico byte a byte; release: 525/525 entradas idênticas, só o bloco de assinatura difere; `verify_apk` aprovado | Execução 48545087088 (head `6545097`), comentário no PR #227 |
-| R9 | Comparador não aprova falsamente | `equipe/testes/comparar-apks.py` | 9 APKs fabricados (DEX, entrada a mais, sem DEX, versão, permissão, minSdk, serviço, certificado, só assinatura) + badging vazio | 8 diferenças reprovadas, só-assinatura aprovado; badging vazio reprovado (após correção, ver §3) | Execução local 10/12 09:20 |
+| R9 | Comparador não aprova falsamente (corrigido no #228: minSdk, campos vazios, A = B) | `equipe/testes/comparar-apks.py` | 9 APKs fabricados (DEX, entrada a mais, sem DEX, versão, permissão, minSdk, serviço, certificado, só assinatura) + badging vazio | 8 diferenças reprovadas, só-assinatura aprovado; badging vazio reprovado (após correção, ver §3) | Execução local 10/12 09:20 |
 | R10 | 8 workflows: só o passo de montagem | `.github/workflows/{android-apk, assinar-atualizacoes-agenda, assinar-descanso-aluno, assinar-ficha-recolhivel, compilar-apk-teste, emulador-aviso-relogio, simular-descanso, verificar-regressao}.yml` | `git diff 1c38e503 ddaa9007` | Só o passo, mais o gatilho de 2 (ZIP → `app-fonte/**`) | Diff; tabela da auditoria no ESTADO |
 | R11 | Merge não publica nada | idem | Gatilhos de push na main; execuções depois de `ddaa9007` | Nenhuma release, `android-apk` e `publicar-site-aluno` não rodaram; Pages rodou (rotina) | API: última release ainda `conteudo-48306262784-1` (09/12) e APK `android-1.215-…` |
 | R12 | Checks no commit final | — | CI do PR #227 em `7ee9e41` | regressao, compilar, emulador, segurança, avisos: aprovados | Execuções 48546073316/323/337/389 |
@@ -42,3 +42,28 @@ Ambiente local: Linux, Node v22.23.5, Python 3.13.18. CI: GitHub Actions `ubuntu
 - Artefato `APKs-A-e-B-TESTE-nao-instalar`: 136 MiB, expira em 17/12/2026 (7 dias). Os demais artefatos dos workflows já existentes não mudaram.
 - Permanente: um passo de ~1 s de montagem por execução dos 8 workflows; nenhum workflow novo ficou (o temporário de comparação saiu antes do merge).
 - Política de retenção do repositório: não consultável por esta sessão (API bloqueada).
+
+## 5. Links externos que deixaram de abrir (#226)
+`https://personaltiago.github.io/Personal-Tiago/agenda-personal-cadastro-capa-v1.jpg` (404 conferido pela auditoria), `…/agenda-personal-cadastro-capa-v1.png`, `…/AgendaPersonal_AndroidStudio.zip`, `…/AgendaPersonal_v1_4_AndroidStudio.zip`, `…/assinar-atualizacoes-agenda.yml`, e os equivalentes em `raw.githubusercontent.com/personaltiago/Personal-Tiago/main/…`. Prévias antigas de link (og:image) que usavam a capa v1 podem perder a imagem. Nenhum uso atual conhecido.
+
+## 6. Auditoria final independente (agente separado, sem acesso ao trabalho do executor; só leitura)
+Conferido por ela, por conta própria: só os 6 arquivos saíram no #226 e nada os usa; 166/166 arquivos idênticos e 66 pastas; montagem determinística (2a047d12…867c) e arquivo não versionado fora do ZIP; nos 8 workflows só o passo de montagem; nenhum arquivo funcional mudou; sem reescrita de histórico, regra da main ativa e sem exceção; `verificar-segredos` 0 achados; testes do CLAUDE.md §3 aprovados em `ddaa9007`; nenhuma publicação.
+
+Divergências apontadas e o que foi feito:
+
+| Item | Gravidade | Situação |
+|---|---|---|
+| A1. O merge disparou `assinar-descanso-aluno` e `assinar-ficha-recolhivel`, que carregam a chave oficial. Nada foi assinado (a trava reprovou), mas a ordem §8.1 e o CLAUDE.md §5 pediam parar e apresentar estratégia antes; o executor só avisou e mesclou | Média (processo) | **Erro de processo do executor**, registrado. Sem efeito. Pendência: desativar os dois workflows (decisão do Tiago) |
+| A2. REGRAS §7.3.5 exige simulação do descanso e aparelho ANTES de `app-fonte/` substituir o ZIP; a ordem pôs o aparelho depois do merge. O conflito deveria ter sido levado ao Tiago antes do merge (CLAUDE.md: parar e perguntar) | Média (processo) | **Erro de processo do executor**, registrado. O #227 está mesclado com essas duas provas pendentes; manter ou reverter é decisão do Tiago |
+| A3. Simulação do descanso depois do merge sem resultado conferido (`rodar.sh` nunca reprova; push do resultado barrado e o passo fica verde) | Média | Pendência independente (área do descanso: pedido específico) |
+| B1. Comparador: linha minSdk vazia; não reprovava badging/manifesto vazios; não recusava A = B | Baixa | Corrigido no #228 e testado com APKs fabricados |
+| B2. Script lê do disco: alteração não commitada entra no ZIP; texto dizia "exatamente o versionado" | Baixa | Texto corrigido e aviso com a lista de alterados (no CI não muda nada: checkout limpo) |
+| B3. `PROIBIDO` só olha nomes; `verificar-segredos.cjs` não lê .java/.gradle/.xml/.py | Baixa | Pendência independente (ferramenta de outra área); a auditoria fez busca própria em `app-fonte`: sem segredos |
+| B4. Padrões `backup` e `build/` amplos demais (recusariam `res/xml/backup_rules.xml`) | Baixa | `backup` restrito a arquivos de dados; `build/` mantido (saída de compilação nunca é fonte) |
+| B5. `--importar` apaga a pasta antes de trocar | Baixa | Mantido: recuperável pelo git; registrado |
+| B6. ZIP montado é outro arquivo (ordem/compressão), mesmo conteúdo | Baixa | Texto da REGRAS §7.1 corrigido |
+| B7. PR #228 descrito como "só documentação" mas muda `comparar-apks.py` | Baixa | Descrição do PR corrigida |
+| B8. Comentário do `.gitignore` citava `projeto-android/` | Cosmético | Corrigido |
+| Ressalva: o #228 reescrevia a linha histórica do #226 ("PR em rascunho") | Baixa | Desfeito: registros antigos ficam como foram escritos |
+
+Não verificado por ninguém: resultado funcional da simulação do descanso; aparelho físico; os 807 MiB e as projeções (o auditor não tinha o histórico completo; a medição do executor está no ESTADO).

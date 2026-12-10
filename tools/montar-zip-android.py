@@ -28,7 +28,7 @@ import re
 PROIBIDO = re.compile(r'(?i)(\.(jks|keystore|p12|pfx|pem|key|pyc|pyo|class|apk|aab|tmp|temp|swp|log|db|sqlite|csv|xlsx?|bak|orig|rej)$'
                       r'|(^|/)(\.env[^/]*|local\.properties|google-services\.json|\.ds_store|thumbs\.db|desktop\.ini)$'
                       r'|(^|/)(__pycache__|\.gradle|build|\.idea|\.vscode|node_modules|\.cxx|captures)/'
-                      r'|~$|(^|/)[^/]*backup[^/]*$)')
+                      r'|~$|(^|/)[^/]*backup[^/]*\.(json|zip|csv|xlsx?|db|sqlite|txt|agenda)$)')
 
 
 def validar_nomes(rels):
@@ -55,13 +55,18 @@ def validar_nomes(rels):
 
 
 def conteudo_pasta():
-    """{nome no ZIP: bytes} dos arquivos de app-fonte/ SALVOS NO GIT e {nomes de pastas}. Arquivo que só existe no disco (gerado
-    por teste, cache, rascunho) não entra no ZIP: o ZIP é sempre exatamente o que está versionado."""
+    """{nome no ZIP: bytes} dos arquivos de app-fonte/ RASTREADOS PELO GIT (git ls-files) e {nomes de pastas}. Arquivo que só
+    existe no disco (gerado por teste, cache, rascunho) não entra. O conteúdo é lido do disco: no CI (checkout limpo) é exatamente o
+    do commit; numa cópia local com alterações ainda não commitadas, essas alterações entram, e a montagem avisa quais são."""
     saida = subprocess.run(['git', 'ls-files', '-z', '--', PASTA.name], cwd=RAIZ, capture_output=True, check=True).stdout
     nomes = [n for n in saida.decode('utf-8').split('\0') if n]
     if not nomes:
         raise SystemExit('Nenhum arquivo de app-fonte/ está no git. Depois de --importar, rode: git add app-fonte')
     validar_nomes([str(Path(n).relative_to(PASTA.name).as_posix()) for n in nomes])
+    alterados = subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', PASTA.name], cwd=RAIZ, capture_output=True, text=True).stdout.split()
+    if alterados:
+        print('AVISO: ' + str(len(alterados)) + ' arquivo(s) de app-fonte/ com alteração ainda não commitada entram neste ZIP: ' +
+              ', '.join(alterados[:5]) + (' ...' if len(alterados) > 5 else ''), file=sys.stderr)
     arquivos, pastas = {}, set()
     for nome in nomes:
         caminho = RAIZ / nome

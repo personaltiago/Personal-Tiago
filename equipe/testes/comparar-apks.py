@@ -49,6 +49,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('a'); p.add_argument('b'); p.add_argument('--sdk', required=True); p.add_argument('--relatorio')
     o = p.parse_args()
+    if Path(o.a).resolve() == Path(o.b).resolve():
+        raise SystemExit('A e B são o mesmo arquivo: a comparação não prova nada.')
     aapt2, apksigner = ferramenta(o.sdk, 'aapt2'), ferramenta(o.sdk, 'apksigner')
     linhas, problemas = [], []
 
