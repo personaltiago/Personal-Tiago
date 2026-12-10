@@ -115,7 +115,7 @@
     "tests/verify_app_symbol.cjs": "e72137bfe9a3b7f31bdd51e232014595b9c44cdc211cae1eaadd292e000c8039",
     "tests/verify_availability.cjs": "cce45f59cf1c799239405a349235a9e789cdb40549eeb529115e0403f3bd6da7",
     "tests/verify_avisos_cadastro.py": "ad40ab2060d3f208397bdfddc100eba168e873f8521ac23c0ce3f19e60f2ce5d",
-    "tests/verify_avisos_relogio.py": "ee42b1e4a880b7bbd3e10fc0500a634bfffac0133681665498ab4d70d6d74ebc",
+    "tests/verify_avisos_relogio.py": "4412cf1c4833269d17d30be77c09e0826b869db7aeb7c0a3ac2a28765061f9c2",
     "tests/verify_drag_reorder.cjs": "323ffd536e3d4ebe8db0cb3688c44663ae98923c5d2694208b5b8aead25cf878",
     "tests/verify_finance.cjs": "2bad62d0c729317932153eaecd4fe9253c712626ff264e1c953b64786b051aef",
     "tests/verify_history_limit.cjs": "9f033562d7ba001331480a9eae34e8756bb9b29e5b452acecb47005f3a717bb5",
