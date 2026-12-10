@@ -29,7 +29,7 @@ test('novas extensões e formatos sem aspas; linhas corretas e nenhum valor no l
 test('arquivo grande: token atravessa bloco e service account distante',async t=>{
  const {root,write}=fixture(t);
  write('grande.py','\n'+' '.repeat(131060)+token+'\n');
- write('conta.json','{"type":"service_account",\n"padding":"'+('x'.repeat(150000))+'",\n"private_key":"synthetic"}');
+ write('conta.json',JSON.stringify({type:'service_'+'account',padding:'x'.repeat(150000),private_key:'synthetic'},null,2));
  const r=await scan(root);
  assert.equal(r.problems.length,2);
  assert.equal(r.problems.find(p=>p.file==='grande.py').lines[0],2);
