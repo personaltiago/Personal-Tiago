@@ -153,7 +153,7 @@ Objetivo: o teste falha se sumir algo aprovado.
 
 ## 7. Preservação do ZIP atual
 
-1. Desde 10/12/2026 (PR "Projeto Android em pasta", aprovado pelo Tiago), a fonte oficial do APK é a pasta `app-fonte/`. O ZIP `AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip` **não fica mais no git**: cada workflow que o usa o monta antes, com `python3 -I tools/montar-zip-android.py` (mesmo nome, mesmos arquivos e bytes, só com o que está versionado em `app-fonte/`). Para testes locais, rode esse comando antes. Motivo: cada envio do ZIP somava ~6 MiB ao histórico (103 envios = ~600 MiB).
+1. Desde 10/12/2026 (PR "Projeto Android em pasta", aprovado pelo Tiago), a fonte oficial do APK é a pasta `app-fonte/`. O ZIP `AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip` **não fica mais no git**: cada workflow que o usa o monta antes, com `python3 -I tools/montar-zip-android.py` (mesmo nome; o CONTEÚDO é idêntico, arquivo por arquivo e byte a byte; o arquivo ZIP em si não é o mesmo: ordem das entradas e compressão mudam, então o SHA-256 do ZIP muda; nenhum código depende dele). Para testes locais, rode esse comando antes. Motivo: cada envio do ZIP somava ~6 MiB ao histórico (103 envios = ~600 MiB).
 2. O nome do arquivo não muda [A].
 3. O código descompactado (`app-fonte/`) entra **numa branch e por PR**, primeiro só como **cópia para revisão**. Ele **só substitui o ZIP** como fonte oficial quando **todas** as provas abaixo passarem, registradas num relatório:
    1. **Arquivos:** a lista de arquivos de `app-fonte/` é idêntica à do ZIP (mesmos caminhos, nenhum a mais ou a menos).
