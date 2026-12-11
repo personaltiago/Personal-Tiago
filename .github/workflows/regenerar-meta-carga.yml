@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: rm -f AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json
       - run: node tools/gerar-meta-carga-1.12.366.cjs
       - run: |
           git config user.name "github-actions[bot]"
