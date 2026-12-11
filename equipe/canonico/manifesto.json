@@ -1358,8 +1358,8 @@
    "titulo": "Tipo de série conforme a prescrição",
    "status": {
     "proposto": "sim: PR #240, branch personaltiago-patch-2; classificação do tipo de série pela prescrição; SHA-256 200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
-    "aprovado": "não confirmado",
-    "assinado": "não",
+    "aprovado": "sim: Silvana autorizou explicitamente nesta conversa o merge, a assinatura e a publicação da versão 1.12.365 em 11/12/2026.",
+    "assinado": "sim: PR #240 mesclado (merge 4826075); fluxo Assinar atualizações do Agenda Personal (execução 48853485714) criou o pré-lançamento conteudo-48853485714-1 (AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar-Assinado.agenda.json, 21690823 bytes, SHA-256 7cd545d92a3bddaba6c6a2985ddaca057e58136327ce42a0a6f0b65b7c65a981); sem a assinatura, conteúdo idêntico ao proposto 200217c9….",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
