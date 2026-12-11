@@ -122,11 +122,11 @@ const initialize = function initialize(win) {
       if (mudou) win.exSave(dados);
     } catch (_) {}
   }
-  function armar(id, fim) {
+  function armar(id, fim, audio) {
     limpar();
     const t0 = Date.now(), sil = (fim - t0) / 1000;
     let url;
-    try { url = win.URL.createObjectURL(new win.Blob([wav(sil, som.pcm)], {type: 'audio/wav'})); } catch (_) { return; }
+    try { url = win.URL.createObjectURL(new win.Blob([wav(sil, audio.pcm)], {type: 'audio/wav'})); } catch (_) { return; }
     const a = elemento(), meu = {id, fim, url, sil, ok: false};
     armado = meu;
     try {
@@ -142,7 +142,7 @@ const initialize = function initialize(win) {
       meu.ok = true; marcar(fim);
     }, () => { if (armado === meu) limpar(); });
   }
-  function chegouAoAlarme() { try { return !!el && (el.ended || el.currentTime >= armado.sil - 0.25); } catch (_) { return false; } }
+  function chegouAoAlarme() { try { return !!el && (el.ended || el.currentTime > armado.sil); } catch (_) { return false; } }
   // Confere se o descanso armado ainda é o mesmo; arma um descanso novo.
   function conferir(antes) {
     if (!aluno()) { if (armado) limpar(); return; }
@@ -157,12 +157,16 @@ const initialize = function initialize(win) {
     }
     if (!antes) return;
     // O som padrão pode ser preparado no próprio toque, mesmo no primeiro descanso.
-    if (!som) preparar();
-    if (!som || som.chave !== escolha().chave) return;
+    const e = escolha();
+    if (som?.chave !== e.chave) preparar();
+    // O primeiro toque precisa armar o <audio> no gesto do aluno. Se o som
+    // personalizado ainda estiver carregando, usa o sinal padrão neste descanso.
+    const audio = som?.chave === e.chave ? som : (e.vol > 0 ? {chave: e.chave, pcm: sinalPadrao(e.vol)} : null);
+    if (!audio) return;
     for (const [id, s] of Object.entries(ativos)) {
       const fim = Number(s?.restUntil) || 0;
       if (fim === (Number(antes[id]) || 0) || (armado && armado.fim === fim)) continue;
-      if (fim - agora > MIN_S * 1000 && fim - agora <= MAX_DESCANSO_S * 1000) { armar(id, fim); break; }
+      if (fim - agora > MIN_S * 1000 && fim - agora <= MAX_DESCANSO_S * 1000) { armar(id, fim, audio); break; }
     }
   }
 
