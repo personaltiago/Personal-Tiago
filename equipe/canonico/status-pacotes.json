@@ -586,6 +586,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.365": {
+   "proposto": "sim: PR #240, branch personaltiago-patch-2; classificação do tipo de série pela prescrição; SHA-256 200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
+   "aprovado": "não confirmado",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [
