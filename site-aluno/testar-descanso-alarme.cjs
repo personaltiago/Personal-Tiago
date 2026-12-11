@@ -69,6 +69,17 @@ function descanso(j, seg) { const d = j.win.exStore(); d.active.t1 = {...(d.acti
     assert.equal(j.audios.length, 1); assert.equal(j.audios[0].paused, false);
     assert.equal(j.dados.active.t1.workoutAudioCue.end, true, 'som antigo do fim não toca de novo');
   });
+  await caso('primeiro descanso com som padrão e gravação sem retorno explícito', async () => {
+    const j = janela();
+    const salvar = j.win.exSave;
+    j.win.exSave = dados => { salvar(dados); };
+    initialize(j.win);
+    const fim = descanso(j, 30);
+    assert.equal(j.audios.length, 1);
+    assert.equal(j.audios[0].paused, false, 'play chamado durante o início do descanso');
+    await espera();
+    assert.equal(j.win.APRestAlarm.armado().fim, fim);
+  });
   await caso('WAV com silêncio pelo tempo do descanso e o alarme no fim', async () => {
     const j = janela({volume: 50}); await iniciar(j);
     descanso(j, 30); await espera(5);
