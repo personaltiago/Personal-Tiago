@@ -2,7 +2,7 @@
   "versao": "1.12.367",
   "sequencia": 473,
   "titulo": "Meta por série sem cartão Técnica",
-  "base": {"referencia": "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao", "impressao": "3b4ed7daef8723be05dc6b0fd35312b339ef2b78a320f656aa530e86cfda2de"},
+  "base": {"referencia": "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao", "impressao": "3b4ed7daef8723be05dc6b0fd35312b3393ef2b78a320f656aa530e86cfda2de"},
   "pedido": "Silvana (11/12/2026): remover completamente a palavra/cartão Técnica e calcular a meta por série somando 5 kg à carga registrada; 51 kg vira 56 kg; em cargas crescentes, cada série recebe +5 kg.",
   "aprovado_por": "pendente: aguardando aprovação explícita da Silvana para mesclar, assinar e publicar.",
   "gerador": "tools/gerar-meta-carga-1.12.367.cjs; alteração restrita ao controle de visibilidade do cartão Técnica; a meta por série já está no renderizador da versão 1.12.366.",
