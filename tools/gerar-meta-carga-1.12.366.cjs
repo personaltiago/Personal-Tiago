@@ -26,12 +26,15 @@ function gerar(basePath) {
   const cssNew = '.ex-weight{display:flex;flex-direction:column;position:relative;align-items:stretch;margin:0 4px;background:#fff;border-radius:8px;';
   assert.equal(html.split(cssOld).length, 2, 'CSS de carga não encontrado exatamente uma vez');
   let next = html.replace(cssOld, cssNew);
-  const goalCss = '.ex-load-goal{display:block;width:100%;padding:0 3px 3px;text-align:center;color:#8b3f78;font-size:calc(10px * var(--ex-scale));font-weight:800;line-height:1.1;white-space:nowrap}.ex-load-goal[hidden]{display:none}';
+  const goalCss = '.ex-weight::after{content:"Meta: " attr(data-meta);display:block;width:100%;padding:0 3px 3px;box-sizing:border-box;text-align:center;color:#8b3f78;font-size:calc(10px * var(--ex-scale));font-weight:800;line-height:1.1;white-space:nowrap}';
   const cssAnchor = '.ex-weight span{position:absolute;';
   assert.equal(next.split(cssAnchor).length, 2, 'âncora CSS do campo de carga não encontrada');
   next = next.replace(cssAnchor, goalCss + cssAnchor);
   const oldRe = /exSetRowsMarkup=function\(e,o,n\)\{[\s\S]*?\},exPairWeightMarkup=function/;
-  const replacement = 'exLoadGoalText=function(e){const t=Number(String(e??"").replace(",","."));if(!Number.isFinite(t)||t<=0)return"20 kg";const o=t+5;return(Number.isInteger(o)?String(o):String(Math.round(10*o)/10))+" kg"},exSetRowsMarkup=function(e,o,n){const r=exercisesFor(exActiveId)[e],a=exChecks(o,e,r.sets),s=exLoads(o,exActiveId,e,r.sets),i=n&&"student"===t()?.role;return r.rows.map((t,o)=>\'<div class="ex-load-row"><div class="ex-num">\'+(o+1)+\'</div><div class="ex-reps">\'+htmlSafe(t.reps)+"<small>Meta: "+htmlSafe(t.reps)+\'</small></div><label class="ex-weight"><input type="number" step="0.5" min="0" max="1000" inputmode="decimal" aria-label="Carga de \'+htmlSafe(r.name)+" na série "+(o+1)+\'" value="\'+(s[o]??"")+\'" \'+(!i||a[o]?"disabled":"")+\' onchange="saveExerciseLoad(\'+e+","+o+",this.value)"><span>kg</span><small class="ex-load-goal">Meta: \'+exLoadGoalText(s[o]) +\' </small></label><button class="ex-check\'+(a[o]?" checked":"")+\'" type="button" onclick="toggleExerciseSet(\'+e+","+o+\')" aria-label="\'+(a[o]?"Desmarcar":"Concluir")+" série "+(o+1)+\'" \'+(i?"":"disabled")+">\'+(a[o]?exSvg("check"):"")+\'</button></div>\').join("")},';
+  const baseRows = oldRe.exec(base.files['index.html']);
+  assert(baseRows, 'renderizador base das séries não encontrado');
+  const originalRows = baseRows[0].replace(/,exPairWeightMarkup=function$/, '');
+  const replacement = 'exLoadGoalText=function(e){const t=Number(String(e??"").replace(",","."));if(!Number.isFinite(t)||t<=0)return"20 kg";const o=t+5;return(Number.isInteger(o)?String(o):String(Math.round(10*o)/10))+" kg"},' + originalRows + ',exSetRowsMarkupBase=exSetRowsMarkup,exSetRowsMarkup=function(e,o,n){let t=0;return exSetRowsMarkupBase(e,o,n).replace(/<label class="ex-weight">/g,()=>\'<label class="ex-weight" data-meta="\'+exLoadGoalText(exLoads(o,exActiveId,e,exercisesFor(exActiveId)[e].sets)[t++])+\'">\')},';
   assert.equal((next.match(/exSetRowsMarkup=function\(e,o,n\)\{/g) || []).length, 1, 'renderizador das séries não encontrado exatamente uma vez');
   assert(oldRe.test(next), 'fim do renderizador das séries não encontrado');
   next = next.replace(oldRe, replacement + 'exPairWeightMarkup=function');
