@@ -11,15 +11,15 @@
   "motivo": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos."
  },
  "referencia": {
-  "id": "pacote-1-12-364-descanso-som-do-fim-volta-a-tocar-com-a-tela-bloqueada",
+  "id": "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.364-Descanso-Som-Volta-Para-Revisar.agenda.json",
-  "sha256": "4392692bee66214e720724ddbdde528c6ad3a9fe64c243b6ae540aefe55da7de",
-  "versao_efetiva": "1.12.364",
-  "sequencia_efetiva": 470,
-  "proxima_versao_livre": "1.12.365",
-  "proxima_sequencia_livre": 471,
-  "impressao": "c09fe89dff79beeb0e269bbaad549e46ee103eb7dc43a43fa48e1618a73d8d1c"
+  "arquivo": "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
+  "sha256": "200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
+  "versao_efetiva": "1.12.365",
+  "sequencia_efetiva": 471,
+  "proxima_versao_livre": "1.12.366",
+  "proxima_sequencia_livre": 472,
+  "impressao": "3b4ed7daef8723be05dc6b0fd35312b3393ef2b78a320f656aa530e86cfda2de"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1574,7 +1574,7 @@
     "vezes": 1
    },
    "ap-student-model": {
-    "hash": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
+    "hash": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
     "area": "alunos",
     "vezes": 1
    },
@@ -2069,7 +2069,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f",
+    "hash": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919",
     "area": "geral",
     "vezes": 1
    }
@@ -3387,6 +3387,10 @@
    {
     "hash": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
     "desde": "1.12.324"
+   },
+   {
+    "hash": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+    "desde": "1.12.365"
    }
   ],
   "index.html|ap-student-areas-css": [
@@ -4031,6 +4035,10 @@
    {
     "hash": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f",
     "desde": "1.12.360"
+   },
+   {
+    "hash": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919",
+    "desde": "1.12.365"
    }
   ],
   "professor.html|ap-native-store": [
@@ -8606,3 +8614,4 @@
   }
  ]
 }
+
