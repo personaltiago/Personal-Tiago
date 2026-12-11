@@ -594,6 +594,14 @@
    "publicado": "não",
    "instalado": "não",
    "validado": "não"
+  },
+  "1.12.366": {
+   "proposto": "sim: PR #242, correção do layout da meta de carga dentro do campo branco, gerado por tools/gerar-meta-carga-1.12.366.cjs a partir do 1.12.365/471; SHA-256 ca923577762e9f0189d06950b2368fdcb91fff21ec3a552fefe02a3ddd157648",
+   "aprovado": "pendente: Silvana ainda não autorizou o merge, a assinatura ou a publicação; o PR #242 permanece em rascunho.",
+   "assinado": "não",
+   "publicado": "não",
+   "instalado": "não",
+   "validado": "não"
   }
  },
  "pendencias": [
