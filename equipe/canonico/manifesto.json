@@ -101,6 +101,7 @@
   "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.364-Descanso-Som-Volta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1342,6 +1343,23 @@
     "proposto": "sim: Claude, 09/12/2026, tools/gerar-364.cjs a partir de 1.12.363/469: ap-workout-audio volta ao texto do 1.12.358 nas duas páginas (desfaz o 1.12.359), por o som do fim do descanso não tocar com a tela bloqueada no site do aluno; pedido do Tiago 08:35; SHA-256 4392692bee66214e720724ddbdde528c6ad3a9fe64c243b6ae540aefe55da7de",
     "aprovado": "sim: o Tiago autorizou o merge do PR #217, a assinatura e a publicação no site do aluno em 09/12/2026 08:52 (Cuiabá).",
     "assinado": "sim: PR #217 mesclado (merge 49f6391); o fluxo Assinar atualizações (execução 48306262784) aprovou a conferência e criou o pré-lançamento conteudo-48306262784-1 (AgendaPersonal-1.12.364-Descanso-Som-Volta-Para-Revisar-Assinado.agenda.json, 21690013 bytes, SHA-256 379cb23fec15d804682f19685005bf2d45d02b7fcc0a025d9ee7363ba3fb2fd1); sem a assinatura, idêntico ao proposto 4392692b…",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.365",
+   "sequencia": 471,
+   "arquivo": "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
+   "sha256": "200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
+   "origem": "main",
+   "titulo": "Tipo de série conforme a prescrição",
+   "status": {
+    "proposto": "sim: PR #240, branch personaltiago-patch-2; classificação do tipo de série pela prescrição; SHA-256 200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
+    "aprovado": "não confirmado",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -8250,6 +8268,34 @@
    ],
    "depende_de": [
     "pacote-1-12-359-descanso-som-do-fim-sem-atraso"
+   ]
+  },
+  {
+   "id": "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao",
+   "titulo": "Tipo de série conforme a prescrição",
+   "tipo": "pacote-completo",
+   "versao": "1.12.365",
+   "sequencia": 471,
+   "arquivo": "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-model",
+     "area": "alunos",
+     "antes": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
+     "depois": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f",
+     "depois": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-324-treinos-por-dia-da-semana",
+    "pacote-1-12-360-alunos-exclusao-definitiva"
    ]
   }
  ],
