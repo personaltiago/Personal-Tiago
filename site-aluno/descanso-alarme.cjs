@@ -155,7 +155,10 @@ const initialize = function initialize(win) {
         if (!armado.ok || !chegouAoAlarme() || el?.ended) limpar();
       }
     }
-    if (!antes || !som) return;
+    if (!antes) return;
+    // O som padrão pode ser preparado no próprio toque, mesmo no primeiro descanso.
+    if (!som) preparar();
+    if (!som || som.chave !== escolha().chave) return;
     for (const [id, s] of Object.entries(ativos)) {
       const fim = Number(s?.restUntil) || 0;
       if (fim === (Number(antes[id]) || 0) || (armado && armado.fim === fim)) continue;
@@ -168,7 +171,7 @@ const initialize = function initialize(win) {
     let antes = null;
     if (aluno()) { antes = {}; for (const [id, s] of Object.entries(store().active || {})) antes[id] = Number(s?.restUntil) || 0; }
     const r = anterior.apply(this, arguments);
-    if (r === true && antes) { try { conferir(antes); } catch (_) {} }
+    if (r !== false && antes) { try { conferir(antes); } catch (_) {} }
     return r;
   };
   doc.addEventListener('visibilitychange', () => { if (!doc.hidden) { conferir(null); preparar(); } });
@@ -176,6 +179,7 @@ const initialize = function initialize(win) {
   win.addEventListener('ap-account-changed', () => { limpar(); som = null; setTimeout(preparar, 1500); });
   try { A.subscribe(() => { setTimeout(preparar, 0); }); } catch (_) {}
   win.setInterval(() => { if (!doc.hidden) conferir(null); }, 1000);
+  preparar();
   setTimeout(preparar, 2000);
   win.APRestAlarm = Object.freeze({armado: () => armado && {...armado}, pronto: () => !!som, preparar, _wav: wav});
 };
