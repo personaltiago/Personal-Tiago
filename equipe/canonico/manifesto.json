@@ -11,15 +11,15 @@
   "motivo": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos."
  },
  "referencia": {
-  "id": "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao",
+  "id": "pacote-1-12-367-meta-por-serie-sem-cartao-tecnica",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
-  "sha256": "200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
-  "versao_efetiva": "1.12.365",
-  "sequencia_efetiva": 471,
-  "proxima_versao_livre": "1.12.366",
-  "proxima_sequencia_livre": 472,
-  "impressao": "3b4ed7daef8723be05dc6b0fd35312b3393ef2b78a320f656aa530e86cfda2de"
+  "arquivo": "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
+  "sha256": "5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
+  "versao_efetiva": "1.12.367",
+  "sequencia_efetiva": 473,
+  "proxima_versao_livre": "1.12.368",
+  "proxima_sequencia_livre": 474,
+  "impressao": "6e87eb822a608a8905705c26c6c34fa21fb94af422e2b22bd214365ccea3e129"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1395,7 +1395,7 @@
    "status": {
     "proposto": "sim: PR novo, remoção do cartão Técnica e meta por série (+5 kg por carga registrada); SHA-256 5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
     "aprovado": "sim: Silvana autorizou explicitamente nesta conversa a publicação da versão 1.12.367 em 11/12/2026.",
-    "assinado": "não",
+    "assinado": "sim: execução 48886520029 do workflow de assinatura (sucesso); release conteudo-48886520029-1",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1510,7 +1510,7 @@
     "vezes": 1
    },
    "exercise-execution-css": {
-    "hash": "b036bcff27aa6a5162a076f90b6fd2901df0184e12ba5d6ae610eeac8eecd895",
+    "hash": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
     "area": "geral",
     "vezes": 1
    },
@@ -1795,7 +1795,7 @@
     "vezes": 1
    },
    "ap-student-ui": {
-    "hash": "c1cf70f4580573a4dacd4829020f6779c787e6b229c344fb49aa9b55d6d63408",
+    "hash": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131",
     "area": "alunos",
     "vezes": 1
    },
@@ -2105,7 +2105,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919",
+    "hash": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38",
     "area": "geral",
     "vezes": 1
    }
@@ -3291,6 +3291,10 @@
    {
     "hash": "b036bcff27aa6a5162a076f90b6fd2901df0184e12ba5d6ae610eeac8eecd895",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
+    "desde": "1.12.366"
    }
   ],
   "index.html|flow-v2-css": [
@@ -3667,6 +3671,10 @@
    {
     "hash": "c1cf70f4580573a4dacd4829020f6779c787e6b229c344fb49aa9b55d6d63408",
     "desde": "1.12.328"
+   },
+   {
+    "hash": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131",
+    "desde": "1.12.366"
    }
   ],
   "index.html|ap-student-workout-audio": [
@@ -4075,6 +4083,10 @@
    {
     "hash": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919",
     "desde": "1.12.365"
+   },
+   {
+    "hash": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38",
+    "desde": "1.12.367"
    }
   ],
   "professor.html|ap-native-store": [
