@@ -102,6 +102,8 @@
   "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.364-Descanso-Som-Volta-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1360,6 +1362,40 @@
     "proposto": "sim: PR #240, branch personaltiago-patch-2; classificação do tipo de série pela prescrição; SHA-256 200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
     "aprovado": "sim: Silvana autorizou explicitamente nesta conversa o merge, a assinatura e a publicação da versão 1.12.365 em 11/12/2026.",
     "assinado": "sim: PR #240 mesclado (merge 4826075); fluxo Assinar atualizações do Agenda Personal (execução 48853485714) criou o pré-lançamento conteudo-48853485714-1 (AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar-Assinado.agenda.json, 21690823 bytes, SHA-256 7cd545d92a3bddaba6c6a2985ddaca057e58136327ce42a0a6f0b65b7c65a981); sem a assinatura, conteúdo idêntico ao proposto 200217c9….",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.366",
+   "sequencia": 472,
+   "arquivo": "AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json",
+   "sha256": "ca923577762e9f0189d06950b2368fdcb91fff21ec3a552fefe02a3ddd157648",
+   "origem": "main",
+   "titulo": "Mostrar meta de carga abaixo do peso",
+   "status": {
+    "proposto": "sim: PR #242, correção do layout da meta de carga dentro do campo branco, gerado por tools/gerar-meta-carga-1.12.366.cjs a partir do 1.12.365/471; SHA-256 ca923577762e9f0189d06950b2368fdcb91fff21ec3a552fefe02a3ddd157648",
+    "aprovado": "pendente: Silvana ainda não autorizou o merge, a assinatura ou a publicação; o PR #242 permanece em rascunho.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.367",
+   "sequencia": 473,
+   "arquivo": "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
+   "sha256": "5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
+   "origem": "main",
+   "titulo": "Meta por série sem cartão Técnica",
+   "status": {
+    "proposto": "sim: PR novo, remoção do cartão Técnica e meta por série (+5 kg por carga registrada); SHA-256 5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
+    "aprovado": "pendente: aguardando aprovação explícita da Silvana",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -8304,6 +8340,54 @@
    "depende_de": [
     "pacote-1-12-324-treinos-por-dia-da-semana",
     "pacote-1-12-360-alunos-exclusao-definitiva"
+   ]
+  },
+  {
+   "id": "pacote-1-12-366-mostrar-meta-de-carga-abaixo-do-peso",
+   "titulo": "Mostrar meta de carga abaixo do peso",
+   "tipo": "pacote-completo",
+   "versao": "1.12.366",
+   "sequencia": 472,
+   "arquivo": "AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "exercise-execution-css",
+     "area": "geral",
+     "antes": "b036bcff27aa6a5162a076f90b6fd2901df0184e12ba5d6ae610eeac8eecd895",
+     "depois": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-ui",
+     "area": "alunos",
+     "antes": "c1cf70f4580573a4dacd4829020f6779c787e6b229c344fb49aa9b55d6d63408",
+     "depois": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-328-meus-treinos-do-aluno-so-por-dia-da-semana"
+   ]
+  },
+  {
+   "id": "pacote-1-12-367-meta-por-serie-sem-cartao-tecnica",
+   "titulo": "Meta por série sem cartão Técnica",
+   "tipo": "pacote-completo",
+   "versao": "1.12.367",
+   "sequencia": 473,
+   "arquivo": "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919",
+     "depois": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao"
    ]
   }
  ],
