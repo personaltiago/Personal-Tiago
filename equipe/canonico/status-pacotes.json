@@ -605,7 +605,7 @@
   },
   "1.12.367": {
    "proposto": "sim: PR novo, remoção do cartão Técnica e meta por série (+5 kg por carga registrada); SHA-256 5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
-   "aprovado": "pendente: aguardando aprovação explícita da Silvana",
+   "aprovado": "sim: Silvana autorizou explicitamente nesta conversa a publicação da versão 1.12.367 em 11/12/2026.",
    "assinado": "não",
    "publicado": "não",
    "instalado": "não",
