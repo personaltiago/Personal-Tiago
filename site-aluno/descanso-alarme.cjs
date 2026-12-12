@@ -122,11 +122,11 @@ const initialize = function initialize(win) {
       if (mudou) win.exSave(dados);
     } catch (_) {}
   }
-  function armar(id, fim) {
+  function armar(id, fim, audio) {
     limpar();
     const t0 = Date.now(), sil = (fim - t0) / 1000;
     let url;
-    try { url = win.URL.createObjectURL(new win.Blob([wav(sil, som.pcm)], {type: 'audio/wav'})); } catch (_) { return; }
+    try { url = win.URL.createObjectURL(new win.Blob([wav(sil, audio.pcm)], {type: 'audio/wav'})); } catch (_) { return; }
     const a = elemento(), meu = {id, fim, url, sil, ok: false};
     armado = meu;
     try {
@@ -142,7 +142,7 @@ const initialize = function initialize(win) {
       meu.ok = true; marcar(fim);
     }, () => { if (armado === meu) limpar(); });
   }
-  function chegouAoAlarme() { try { return !!el && (el.ended || el.currentTime >= armado.sil - 0.25); } catch (_) { return false; } }
+  function chegouAoAlarme() { try { return !!el && (el.ended || el.currentTime > armado.sil); } catch (_) { return false; } }
   // Confere se o descanso armado ainda é o mesmo; arma um descanso novo.
   function conferir(antes) {
     if (!aluno()) { if (armado) limpar(); return; }
@@ -155,11 +155,18 @@ const initialize = function initialize(win) {
         if (!armado.ok || !chegouAoAlarme() || el?.ended) limpar();
       }
     }
-    if (!antes || !som) return;
+    if (!antes) return;
+    // O som padrão pode ser preparado no próprio toque, mesmo no primeiro descanso.
+    const e = escolha();
+    if (som?.chave !== e.chave) preparar();
+    // O primeiro toque precisa armar o <audio> no gesto do aluno. Se o som
+    // personalizado ainda estiver carregando, usa o sinal padrão neste descanso.
+    const audio = som?.chave === e.chave ? som : (e.vol > 0 ? {chave: e.chave, pcm: sinalPadrao(e.vol)} : null);
+    if (!audio) return;
     for (const [id, s] of Object.entries(ativos)) {
       const fim = Number(s?.restUntil) || 0;
       if (fim === (Number(antes[id]) || 0) || (armado && armado.fim === fim)) continue;
-      if (fim - agora > MIN_S * 1000 && fim - agora <= MAX_DESCANSO_S * 1000) { armar(id, fim); break; }
+      if (fim - agora > MIN_S * 1000 && fim - agora <= MAX_DESCANSO_S * 1000) { armar(id, fim, audio); break; }
     }
   }
 
@@ -168,7 +175,7 @@ const initialize = function initialize(win) {
     let antes = null;
     if (aluno()) { antes = {}; for (const [id, s] of Object.entries(store().active || {})) antes[id] = Number(s?.restUntil) || 0; }
     const r = anterior.apply(this, arguments);
-    if (r === true && antes) { try { conferir(antes); } catch (_) {} }
+    if (r !== false && antes) { try { conferir(antes); } catch (_) {} }
     return r;
   };
   doc.addEventListener('visibilitychange', () => { if (!doc.hidden) { conferir(null); preparar(); } });
@@ -176,6 +183,7 @@ const initialize = function initialize(win) {
   win.addEventListener('ap-account-changed', () => { limpar(); som = null; setTimeout(preparar, 1500); });
   try { A.subscribe(() => { setTimeout(preparar, 0); }); } catch (_) {}
   win.setInterval(() => { if (!doc.hidden) conferir(null); }, 1000);
+  preparar();
   setTimeout(preparar, 2000);
   win.APRestAlarm = Object.freeze({armado: () => armado && {...armado}, pronto: () => !!som, preparar, _wav: wav});
 };

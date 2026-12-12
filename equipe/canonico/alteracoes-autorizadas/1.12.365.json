@@ -1,0 +1,32 @@
+{
+ "versao": "1.12.365",
+ "sequencia": 471,
+ "titulo": "Classificação do tipo de série pela prescrição",
+ "base": {
+  "referencia": "pacote-1-12-364-descanso-som-do-fim-volta-a-tocar-com-a-tela-bloqueada",
+  "impressao": "c09fe89dff79beeb0e269bbaad549e46ee103eb7dc43a43fa48e1618a73d8d1c"
+ },
+ "pedido": "Silvana/Tiago (11/12/2026): classificar o tipo de série exclusivamente pela prescrição. Prescrição 50/50/50 continua como séries com o mesmo peso mesmo que o aluno execute 50/50/55. Só a prescrição crescente, como 50/100/120/130, deve ser classificada como séries com peso crescente.",
+ "aprovado_por": "sim: Silvana autorizou explicitamente nesta conversa o merge, a assinatura e a publicação da versão 1.12.365 em 11/12/2026.",
+ "gerador": "Pacote 1.12.365 enviado na branch personaltiago-patch-2; alteração restrita ao modelo da área do aluno e à saída derivada do tipo de série.",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-student-model",
+   "antes": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
+   "depois": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+   "motivo": "Adiciona a classificação derivada da prescrição: pesos iguais retornam 'Séries com o mesmo peso'; pesos não decrescentes e com alguma diferença retornam 'Séries com peso crescente'; execução registrada pelo aluno não participa do cálculo."
+  },
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f",
+   "depois": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919",
+   "motivo": "A alteração do bloco ap-student-model também muda a marcação fora dos blocos protegidos na página serializada; nenhum outro bloco ou página foi alterado."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": [
+  "Reinstalar o pacote assinado anterior 1.12.364 remove a classificação nova e preserva os dados; nenhum dado de aluno é alterado."
+ ]
+}
