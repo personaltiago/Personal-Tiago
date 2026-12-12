@@ -11,15 +11,15 @@
   "motivo": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos."
  },
  "referencia": {
-  "id": "pacote-1-12-367-meta-por-serie-sem-cartao-tecnica",
+  "id": "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
-  "sha256": "5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
-  "versao_efetiva": "1.12.367",
-  "sequencia_efetiva": 473,
-  "proxima_versao_livre": "1.12.368",
-  "proxima_sequencia_livre": 474,
-  "impressao": "6e87eb822a608a8905705c26c6c34fa21fb94af422e2b22bd214365ccea3e129"
+  "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
+  "sha256": "50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
+  "versao_efetiva": "1.12.368",
+  "sequencia_efetiva": 474,
+  "proxima_versao_livre": "1.12.369",
+  "proxima_sequencia_livre": 475,
+  "impressao": "e2eede0224285d4515c3ea3a42dd1674d2462a2df58cf6402a77ea6d40c9ab80"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1413,7 +1413,7 @@
    "status": {
     "proposto": "sim: correção de inicialização sobre 1.12.367; SHA-256 50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
     "aprovado": "sim: publicação da atualização dos alunos autorizada pelo usuário nesta conversa, incluindo a correção da regressão relatada.",
-    "assinado": "não",
+    "assinado": "sim: execução 48904067599 do workflow de assinatura (sucesso); release conteudo-48904067599-1",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -1813,7 +1813,7 @@
     "vezes": 1
    },
    "ap-student-ui": {
-    "hash": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131",
+    "hash": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
     "area": "alunos",
     "vezes": 1
    },
@@ -3693,6 +3693,10 @@
    {
     "hash": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131",
     "desde": "1.12.366"
+   },
+   {
+    "hash": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
+    "desde": "1.12.368"
    }
   ],
   "index.html|ap-student-workout-audio": [
