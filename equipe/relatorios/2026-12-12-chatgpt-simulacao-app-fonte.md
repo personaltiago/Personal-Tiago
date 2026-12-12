@@ -1,0 +1,9 @@
+# Continuidade da simulação — ChatGPT — 12/12/2026
+
+Base main `71ee6f7b959bfbbdb7131342ab80c7d92ae6784e`; origem PR #231 e #232, commit `d56f20f793d2fae07b1e323ab5c69d8d4c5478d5`. Pedido: retomar a ordem original, sem alteração funcional ou publicação.
+
+[V] Execução 48563366161: três instrumentações interrompidas; causa identificada na revogação da permissão de alarme exato. #232 isolou perfis de permissões. Na execução 48566618042 as três instrumentações passaram, mas o avaliador reprovou em s09 (redução do prazo, atraso ~10 s) e s10 (novo descanso, aviso ~10 s antecipado), nas três repetições. Alarmes inexatos foram medidos (~15 s de atraso), não aprovados; tolerância permanece indefinida. Notificações negadas e som configurado informativos. Sem confirmação acústica ou aparelho físico. #236 é proposta funcional independente, não incluída aqui.
+
+A main avançou para copiar treinos e referência registrada 1.12.368/474. O inventário ainda aponta canônico instalado 1.12.363/469. Nenhum pacote, fonte funcional, Firebase, assinatura ou regra de proteção é modificado. Os seis arquivos de teste de #232 são portados byte a byte (incluindo critérios definidos antes das execuções). O workflow usa `app-fonte/` e monta o ZIP no runner, somente leitura, sem chave oficial ou push; os resultados antigos permanecem preservados e não são usados pelo avaliador. Novo CI sobre a estrutura vigente é obrigatório; não presumir que passou. Se o defeito nativo persistir, registrar, sem alterar a lógica do app neste PR. Não prova funcionamento do site/PWA no iPhone/Android.
+
+Limitações: teste físico, som ouvido e encerramento comum do processo não validados; alarme inexato sem tolerância autorizada. Reversão: fechar PR sem merge ou reverter este PR por novo PR. [A] Preparação e testes autorizados; merge só pelo Tiago. Sem nova versão ou sequência.
