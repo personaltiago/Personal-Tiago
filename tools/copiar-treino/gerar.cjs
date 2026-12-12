@@ -12,11 +12,11 @@ const page='professor.html', bases=[ref,m.canonico].map(b=>{
 });
 const js=read('painel-copiar.js').replace('/* MOTOR */',()=>read('copiar-ficha.cjs'));
 assert(!/<\/script/i.test(js));
-const changes=['ap-workout-export','ap-workout-export-css'].map((id,i)=>{
+const changes=['ap-workout-export-model','ap-workout-export-css'].map((id,i)=>{
  const html=bases[0].files[page], b=L.blocos(html).get(id);
  assert.equal(b.vezes,1);
  assert.equal(L.blocos(bases[1].files[page]).get(id).hash,b.hash);
- const content=html.slice(b.inicio,b.fim)+'\n'+(i?read('painel.css'):';'+js);
+ const content=html.slice(b.inicio,b.fim)+'\n'+(i?read('painel.css'):";if(typeof document!=='undefined'){"+js+"\n}");
  return {page,id,before:b.hash,after:L.sha256(content),content};
 });
 const patch={format:'agenda-patch/2',appId:bases[0].appId,bridgeVersion:3,dataSchema:4,id:'professor-copiar-treino',area:'professor',module:'exercicios',version:'1.0.0',title:'Copiar treino entre alunos',notes:'Treinos → Copiar treino. Escolha a ficha e o destinatário. A nova ficha fica oculta para revisão, sem cargas, observações ou histórico da origem.',changes};

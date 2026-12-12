@@ -77,7 +77,7 @@
   }catch(e){return toast(e.message);}
   draft={sid,from:orig,pid:picked,source:JSON.stringify(source),copy};
   titulo.textContent='Confirmar cópia do treino';body.replaceChildren();
-  const p=document.createElement('p');p.textContent='Criar uma ficha nova para '+aluno(sid).name+'? As cargas e os dados do aluno de origem ficam de fora. A ficha ficará oculta até você revisar.';
+  const p=document.createElement('p');p.textContent='Criar uma ficha nova para '+aluno(sid).name+'? A ficha começa sem cargas, orientações gerais, observações ou histórico da origem. A ficha ficará oculta até você revisar.';
   body.append(p);
   if(copy.personalizados||copy.tecnicasRevisar){
    const note=document.createElement('p');note.className='note';note.textContent='Revise os nomes dos exercícios personalizados e as técnicas antes de liberar a ficha. Nenhum texto pessoal foi transferido.';body.append(note);

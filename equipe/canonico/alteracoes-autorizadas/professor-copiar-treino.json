@@ -8,9 +8,9 @@
   "alteracoes": [
     {
       "pagina": "professor.html",
-      "id": "ap-workout-export",
-      "antes": "540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461",
-      "depois": "3f5ddfbd4bfdc0b1e6ddac93c3b92761c6aeac11bda52139e1fe9ae39ca46241",
+      "id": "ap-workout-export-model",
+      "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+      "depois": "e4b29b8f7b960fbd1b9ee34598c85f08f535bc3f73f032e4779382283b3d74c4",
       "motivo": "Adicionar a cópia local de fichas sem cargas ao módulo de exercícios, mantendo a exportação existente."
     },
     {
