@@ -614,7 +614,7 @@
     "1.12.368": {
       "proposto": "sim: correção de inicialização sobre 1.12.367; SHA-256 50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
       "aprovado": "sim: publicação da atualização dos alunos autorizada pelo usuário nesta conversa, incluindo a correção da regressão relatada.",
-      "assinado": "não",
+      "assinado": "sim: execução 48904067599 do workflow de assinatura (sucesso); release conteudo-48904067599-1",
       "publicado": "não",
       "instalado": "não",
       "validado": "não"
