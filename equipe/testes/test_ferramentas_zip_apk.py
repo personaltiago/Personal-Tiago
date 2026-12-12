@@ -114,6 +114,8 @@ class Comparador(unittest.TestCase):
                     (BADGING.replace("targetSdkVersion:'34'","targetSdkVersion:'35'"),BADGING),
                     (BADGING.replace("fixture.permission","outra.permission"),BADGING),
                     (BADGING.replace("minSdkVersion:'23'\n",""),)*2,
+                    (BADGING.replace("targetSdkVersion:'34'", "targetSdkVersion:''"),)*2,
+                    (BADGING.replace("versionName='1'", "versionName=''"),)*2,
                     ('','')]:
             with self.subTest(a=a,b=b):self.assertEqual(self.run_comp(bad_a=a,bad_b=b),1)
         self.assertEqual(self.run_comp(man_b=MANIFEST+' E: service fixture\n'),1)

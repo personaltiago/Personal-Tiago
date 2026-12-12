@@ -9,7 +9,7 @@ recursos, resources.arsc, assets: HTML, CSS, JS, imagens, áudios, fontes, confi
 Só aceita diferença nos arquivos de assinatura de META-INF (e na ordem/compressão das entradas, que não entra na comparação).
 Sai com código 1 se houver qualquer outra diferença.
 """
-import argparse, hashlib, os, subprocess, sys, zipfile
+import argparse, hashlib, os, re, subprocess, sys, zipfile
 from pathlib import Path
 
 ASSINATURA = ('META-INF/MANIFEST.MF',)  # e META-INF/*.SF|.RSA|.DSA|.EC
@@ -67,11 +67,15 @@ def main():
     def campo(txt, prefixo):
         if prefixo == 'minSdkVersion':
             return sorted(l.split(':', 1)[1] for l in txt.splitlines() if l.startswith(('minSdkVersion:', 'sdkVersion:')))
+        if prefixo == 'targetSdkVersion':
+            return sorted(l.split(':', 1)[1] for l in txt.splitlines() if l.startswith('targetSdkVersion:'))
         return sorted(l for l in txt.splitlines() if l.startswith(prefixo))
     ident_a = campo(badging[o.a], 'package:'); ident_b = campo(badging[o.b], 'package:')
     compara('Pacote, versionCode, versionName', ident_a, ident_b, ident_a[0][:150] if ident_a else '')
-    if not (ident_a and ident_b):
-        problemas.append('identidade do pacote vazia no badging')
+    def identidade_valida(linhas):
+        return len(linhas) == 1 and all(re.search(r"(?:^|\s)" + campo + r"='[^']+'", linhas[0]) for campo in ('name', 'versionCode', 'versionName'))
+    if not identidade_valida(ident_a) or not identidade_valida(ident_b):
+        problemas.append('identidade do pacote ausente, vazia ou ambígua no badging')
     for pref, rot in (('minSdkVersion', 'minSdk'), ('targetSdkVersion', 'targetSdk'), ('uses-permission', 'Permissões'),
                       ('uses-feature', 'Recursos exigidos (uses-feature)'), ('application:', 'Aplicativo (rótulo/ícone)'),
                       ('native-code', 'Arquiteturas nativas')):
