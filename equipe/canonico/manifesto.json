@@ -107,6 +107,7 @@
   "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
+  "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
   "AgendaPersonal-Pets-Raposinha.agenda.json",
@@ -8446,6 +8447,34 @@
   }
  ],
  "correcoes": [
+  {
+   "id": "correcao-professor-copiar-treino",
+   "arquivo": "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
+   "sha256": "df4ca7f252cf8deb532d226e3f4e76f2d042c7883a9db44ffed63b15584f96f3",
+   "titulo": "Copiar treino entre alunos",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export",
+     "area": "professor",
+     "antes": "540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461",
+     "depois": "3f5ddfbd4bfdc0b1e6ddac93c3b92761c6aeac11bda52139e1fe9ae39ca46241",
+     "situacao_no_canonico": "aplicavel"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-css",
+     "area": "professor",
+     "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+     "depois": "7659cd8fb59e18fc07e8a881d0e31282f0578e9aeddf1402048a58cb247fc506",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",
    "arquivo": "AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json",
