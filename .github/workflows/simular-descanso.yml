@@ -1,36 +1,58 @@
 name: Simular descanso na tela bloqueada
 
-# Roda sozinho quando a pasta simulacao/ muda (ou pelo botão Run workflow).
-# Compila o ZIP atual em modo de teste, liga um Android de mentira, inicia um descanso,
-# bloqueia a tela e guarda prints e relatório em simulacao/resultado/. Não publica APK.
+# Teste do descanso em emulador Android 14, 3 repetições independentes, avaliado com critérios definidos antes
+# (simulacao/criterios.json). Não publica nada, não grava na main (só artefatos) e REPROVA quando há falha.
+# Roda em PR que mexe na simulação ou no projeto Android, e pelo botão. Só lê o repositório (contents: read).
+# Áudio: o emulador roda com -noaudio (não há saída de som no runner). O teste comprova agendamento, disparo e o pedido de
+# reprodução registrado pelo app; NÃO comprova som ouvido (só em aparelho físico) e não vale para o site no iPhone.
 on:
-  push:
-    branches: [main]
+  pull_request:
     paths:
-      - 'simulacao/*.java'
-      - 'simulacao/*.sh'
-      - 'simulacao/rodar-agora.txt'
+      - 'simulacao/**'
       - '.github/workflows/simular-descanso.yml'
+      - 'app-fonte/**'
+      - 'tools/montar-zip-android.py'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: agenda-simulacao
+  group: simular-descanso-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  simular:
+  avaliador:
+    name: testes do avaliador
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Montar o ZIP do projeto Android a partir de app-fonte/
-        run: python3 -I tools/montar-zip-android.py
-      - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          persist-credentials: false
+      - name: Falhas controladas em resultados fabricados (o avaliador tem de pegar todas)
+        run: |
+          python3 -I simulacao/testes/test_avaliar.py
+          python3 -I simulacao/testes/test_rodar.py
+
+  simular:
+    name: simular (repetição ${{ matrix.repeticao }})
+    needs: avaliador
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false            # cada repetição vale por si; nenhuma é repetida automaticamente
+      matrix:
+        repeticao: [1, 2, 3]
+    env:
+      OUT: ${{ github.workspace }}/resultado/rep-${{ matrix.repeticao }}
+      COMMIT: ${{ github.sha }}
+      REPETICAO: ${{ matrix.repeticao }}
+      EMULADOR: "api 34, google_apis, x86_64, -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -38,10 +60,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Montar o ZIP atual a partir de app-fonte/ (sem assinatura)
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT"
+          python3 -I tools/montar-zip-android.py 2>&1 | tee "$OUT/montagem-zip.txt"
+        shell: bash
       - name: Extrair o projeto e acrescentar a simulação (só nesta máquina)
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p "$OUT"
           T="$RUNNER_TEMP/agenda"; mkdir -p "$T"
           unzip -q AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip -d "$T"
           P="$(dirname "$(find "$T" -name settings.gradle | head -1)")"
@@ -58,28 +87,26 @@ jobs:
               androidTestImplementation 'junit:junit:4.13.2'
           }
           GRADLE
-      - name: Compilar o app e a simulação
+      - name: Compilar o app e a simulação (falha de compilação reprova)
         shell: bash
         run: |
           set -o pipefail
-          mkdir -p simulacao/resultado
           cd "$PROJECT_DIR"
-          if gradle :app:assembleDebug :app:assembleDebugAndroidTest --console=plain 2>&1 | tee "$GITHUB_WORKSPACE/simulacao/resultado/compilacao.txt"; then
+          if gradle :app:assembleDebug :app:assembleDebugAndroidTest --console=plain > "$OUT/compilacao.txt" 2>&1; then
             echo "APP_APK=$PROJECT_DIR/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
             echo "TEST_APK=$PROJECT_DIR/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk" >> "$GITHUB_ENV"
-            echo "COMPILOU=sim" >> "$GITHUB_ENV"
+            tail -5 "$OUT/compilacao.txt"
           else
-            echo "COMPILOU=nao" >> "$GITHUB_ENV"
-            tail -150 "$GITHUB_WORKSPACE/simulacao/resultado/compilacao.txt" > "$GITHUB_WORKSPACE/simulacao/resultado/ERRO-compilacao.txt"
+            tail -150 "$OUT/compilacao.txt"
+            printf '{"commit": "%s", "repeticao": "%s", "compilacao": "falhou"}\n' "$COMMIT" "$REPETICAO" > "$OUT/infra.json"
+            exit 1
           fi
-      - name: Ativar emulador
-        if: env.COMPILOU == 'sim'
+      - name: Ativar KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Rodar a simulação no Android 14
-        if: env.COMPILOU == 'sim'
+      - name: Rodar os cenários no Android 14 (falha de instalação, instrumentação ou coleta reprova)
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -88,15 +115,44 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash simulacao/rodar.sh
-      - name: Guardar o resultado no repositório
+      - name: Guardar as evidências como artefato (também quando falha)
         if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulacao-rep-${{ matrix.repeticao }}
+          path: resultado/
+          retention-days: 14
+          if-no-files-found: error
+
+  avaliar:
+    name: avaliar as 3 repetições
+    needs: [avaliador, simular]
+    if: always() && needs.avaliador.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: simulacao-rep-*
+          path: resultado-baixado
+          merge-multiple: true
+      - name: Avaliar com simulacao/criterios.json
         shell: bash
         run: |
-          cd "$GITHUB_WORKSPACE"
-          rm -f simulacao/resultado/compilacao.txt
-          date -u +"%Y-%m-%dT%H:%M:%SZ execução $GITHUB_RUN_ID" > simulacao/resultado/quando.txt
-          git config user.name "simulacao-agenda"
-          git config user.email "simulacao-agenda@users.noreply.github.com"
-          git add -A simulacao/resultado
-          git commit -m "Resultado da simulação do descanso ($GITHUB_RUN_ID)" || exit 0
-          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          mkdir -p resultado-baixado
+          set +e
+          python3 -I simulacao/avaliar.py --resultados resultado-baixado --commit "$GITHUB_SHA" --saida avaliacao
+          codigo=$?
+          set -e
+          { echo "Execução $GITHUB_RUN_ID, commit testado $GITHUB_SHA"; echo; cat avaliacao/avaliacao.md; } >> "$GITHUB_STEP_SUMMARY"
+          du -sh resultado-baixado avaliacao || true
+          exit $codigo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulacao-avaliacao
+          path: avaliacao/
+          retention-days: 30
