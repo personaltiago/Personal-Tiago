@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**10/12/2026 (ChatGPT, proposta documental):** revisão dos PRs antigos #94/#64/#56/#29, sem fechar ou mesclar. Relatório `equipe/relatorios/2026-12-10-chatgpt-auditoria-prs-antigos.md`; distingue alteração direta do ZIP, dependência do workflow e documentação. Sem mudança funcional, versão, assinatura ou publicação.
+
 **11/12/2026 (ChatGPT) — Copiar treino no professor.** Correção independente professor-copiar-treino 1.0.0 para revisão sobre a referência 1.12.368. Cria nova ficha oculta sem cargas ou histórico. Aguardando validação do PR e autorização de mesclagem e assinatura. Ver equipe/relatorios/2026-12-11-chatgpt-copiar-treino.md.
 
 **11/12/2026 (ChatGPT): correção da inicialização do aluno, 1.12.368/474.** O erro de APstudentUI.activate relatado após a publicação foi reproduzido: exLoadGoalText sem declaração interrompe ap-student-ui. Só esse bloco muda, declarando dois auxiliares locais; layout e demais páginas preservados. Base assinada 1.12.367; SHA-256 novo 50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b. Teste de navegador com controle negativo, ativação fictícia e metas por série, além da regressão no CI. Publicação já autorizada nesta conversa; status só atualizado após evidência. Não testado em iPhone físico. Instalação pelo site após assinatura; reversão por nova versão, sem limpar dados. Relatório: equipe/relatorios/2026-12-11-chatgpt-inicializacao-aluno.md.
