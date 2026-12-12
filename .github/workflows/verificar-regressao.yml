@@ -88,6 +88,17 @@ jobs:
       - name: Funcionalidades exigidas no ZIP oficial
         if: success() || failure()
         run: python3 -I equipe/testes/verificar_funcionalidades.py
+      - name: Inicialização real da área do aluno e metas por série
+        if: success() || failure()
+        run: node equipe/testes/navegador/inicializacao-aluno-368.cjs
+      - name: Copiar treino no painel do professor
+        run: |
+          grep -Fxq "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json" pacotes.txt || exit 0
+          node --test tools/copiar-treino/testar-copia.cjs
+          node tools/copiar-treino/gerar.cjs "$RUNNER_TEMP/copia"
+          for width in 360 390; do
+            WIDTH="$width" node tools/copiar-treino/testar-painel.cjs "$RUNNER_TEMP/copia"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
