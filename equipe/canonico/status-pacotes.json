@@ -1,595 +1,627 @@
 {
- "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
- "canonico": "1.12.363",
- "motivo_canonico": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos.",
- "pacotes": {
-  "1.12.273": {
-   "proposto": "sim",
-   "aprovado": "não confirmado",
-   "assinado": "sim: execução 43878193013 do workflow de assinatura (commit 0c84a3d, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.274": {
-   "proposto": "sim",
-   "aprovado": "não confirmado",
-   "assinado": "sim: execução 43889346602 do workflow de assinatura (commit 0e6d2b0, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.276": {
-   "proposto": "sim",
-   "aprovado": "não confirmado",
-   "assinado": "sim: execução 43973147490 do workflow de assinatura (commit 4b4cca2, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.278": {
-   "proposto": "sim",
-   "aprovado": "não confirmado",
-   "assinado": "sim: execução 44302669368 do workflow de assinatura (commit 8c3ab3e, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.281": {
-   "proposto": "sim",
-   "aprovado": "sim: o Tiago aprovou os Links dos alunos (registro do projeto, 18/11)",
-   "assinado": "sim: execução 44364022013 do workflow de assinatura (commit f13b535, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.282": {
-   "proposto": "sim",
-   "aprovado": "não confirmado",
-   "assinado": "sim: execução 44439322147 do workflow de assinatura (commit 5aa5329, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.283": {
-   "proposto": "sim",
-   "aprovado": "não confirmado",
-   "assinado": "sim: execução 44451268909 do workflow de assinatura (commit a52b794, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.285": {
-   "proposto": "sim",
-   "aprovado": "não confirmado",
-   "assinado": "sim: execução 44509174519 do workflow de assinatura (commit b4b6072, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.286": {
-   "proposto": "sim",
-   "aprovado": "não confirmado",
-   "assinado": "sim: execução 44524800329 do workflow de assinatura (commit c3e8d57, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.288": {
-   "proposto": "sim",
-   "aprovado": "não confirmado",
-   "assinado": "sim: execução 44560172256 do workflow de assinatura (commit 176f8d7, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.294": {
-   "proposto": "sim",
-   "aprovado": "sim, em parte: o Tiago subiu o arquivo na main (20/11 05:03) e instalou; pediu mudança no botão do topo (gerou o 1.12.295)",
-   "assinado": "sim: execução 44707518866 do workflow de assinatura (commit f7ea686, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "sim: relato do Tiago com fotos do aparelho, 20/11 11:38 (escolha do ícone em Meu perfil funcionou)",
-   "validado": "em parte: só a escolha do ícone foi vista no aparelho; nada em iPhone"
-  },
-  "1.12.295": {
-   "proposto": "sim",
-   "aprovado": "sim, para assinatura: o Tiago subiu o arquivo na main (20/11 12:00); ainda não instalado",
-   "assinado": "sim: execução 44769018803 do workflow de assinatura (commit 7a41338, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.291": {
-   "proposto": "sim: entregue sem assinatura e nunca subido na main",
-   "aprovado": "não (substituído pelo 1.12.294, que o contém)",
-   "assinado": "não",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.292": {
-   "proposto": "sim: entregue sem assinatura e nunca subido na main",
-   "aprovado": "não (substituído pelo 1.12.294, que o contém)",
-   "assinado": "não",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json": {
-   "proposto": "sim: correção por área subida na main em 20/11/2026 12:34 (commit 3ab3556); não foi gerada pelo Claude (origem a confirmar com o Tiago)",
-   "aprovado": "sim, para assinatura: o Tiago subiu o arquivo na main",
-   "assinado": "sim: execução 44774714035 do workflow de assinatura (commit 3ab3556, sucesso), artefato 14648119398",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json": {
-   "proposto": "sim: correção por área subida na main em 20/11/2026 (commit b7aa787); não foi gerada pelo Claude (origem a confirmar com o Tiago)",
-   "aprovado": "sim, para assinatura: o Tiago subiu o arquivo na main",
-   "assinado": "sim: execução 44794359438 do workflow de assinatura (commit b7aa787, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado (foto do Tiago mostra 1.12.297 instalada, compatível com 294 + 295 + 2 complementos; sem registro de instalação confirmado)",
-   "validado": "não confirmado"
-  },
-  "1.12.298": {
-   "proposto": "sim: pacote completo subido na main em 20/11/2026 (commit 9a86cc9); não foi gerado pelo Claude",
-   "aprovado": "sim, para assinatura: o Tiago subiu o arquivo na main",
-   "assinado": "sim: execução 44797870274 do workflow de assinatura (commit 9a86cc9, sucesso)",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.299": {
-   "proposto": "sim: gerado pelo Claude em 20/11/2026 (tools/gerar-financeiro-imc-1.12.299.cjs, PR #28 em rascunho)",
-   "aprovado": "sim: abordagem aprovada pelo Tiago às 18:55 de 20/11; ele subiu o arquivo na main (commit 0f06f40, byte a byte igual ao gerado)",
-   "assinado": "sim: execução 44839477648 do workflow de assinatura (commit 0f06f40, sucesso), artefato 14678944741",
-   "publicado": "não confirmado",
-   "instalado": "não confirmado",
-   "validado": "não confirmado"
-  },
-  "1.12.300": {
-   "proposto": "sim: gerado pelo Claude em 20/11/2026 (tools/gerar-duplicados-1.12.300.cjs, PR #28 em rascunho); inclui o 1.12.299",
-   "aprovado": "sim: o Tiago subiu o arquivo na main (commit 39c35e1, byte a byte igual ao gerado)",
-   "assinado": "sim: execução 44849098710 do workflow de assinatura (commit 39c35e1, \"Assinado e conferido\"), artefato 14684233109",
-   "publicado": "sim: o Tiago publicou pelo app (\"Publicar para Android e iPhone\"); a tela confirmou \"Versão 1.12.300 confirmada para professor e alunos no Android, iPhone e navegador\" (prints de 21/11/2026 11:25-11:26)",
-   "instalado": "sim: no aparelho do Tiago (Xiaomi), \"Versão instalada: 1.12.300\" (print 21/11/2026 11:27) e confirmação dele (\"Sim\", 21/11/2026 13:03)",
-   "validado": "sim, por relato do Tiago (21/11/2026 15:38: \"os testes no Android e no iPhone… foi feito, deu certo\"), sem prints e sem o detalhe de cada função testada (mensalidade substituída, IMC por idade, quadro de pagamentos repetidos, app web no iPhone)"
-  },
-  "1.12.301": {
-   "proposto": "sim: gerado pelo Claude em 21/11/2026 (tools/gerar-publicar-erro-1.12.301.cjs, PR #36)",
-   "aprovado": "sim: o Tiago subiu o arquivo na main (commit ee472a7, byte a byte igual ao gerado) e aprovou juntar o PR #36 (21/11 18:20)",
-   "assinado": "sim: execução 44942130415 do workflow de assinatura (commit ee472a7, \"Assinado e conferido\"; conferência antes de assinar aprovada, com aviso de bloco alterado sem autorização versionada naquele momento), artefato 14721852272",
-   "publicado": "não confirmado",
-   "instalado": "sim: no aparelho do Tiago, por confirmação dele (\"Cara eu já instalei\", 21/11/2026 18:37), sem print",
-   "validado": "não confirmado"
-  },
-  "1.12.302": {
-   "proposto": "sim: gerado pelo Claude em 22/11/2026 (tools/gerar-nome-feedbacks-1.12.302.cjs), pedido do Tiago às 11:31 e aprovado às 11:36",
-   "aprovado": "sim: o Tiago pediu para juntar o PR #40 (\"pode juntar\", 22/11/2026 12:04); merge 2d00cb4 feito pelo Claude",
-   "assinado": "sim: execução 45041744787 do workflow de assinatura (conferência antes de assinar aprovada, \"Assinado e conferido\"), artefato 14761878109; pré-lançamento conteudo-45041744787-1 com o arquivo assinado (SHA-256 7cc16b50bed36d72bad5d89a9db8167e71cd8f8b9704147831f44b65f45e78c6)",
-   "publicado": "não confirmado",
-   "instalado": "não separadamente: o Tiago instalou o 1.12.304, que inclui este pacote (22/11/2026 15:30)",
-   "validado": "não confirmado"
-  },
-  "1.12.303": {
-   "proposto": "sim: gerado pelo Claude em 22/11/2026 (tools/gerar-cartoes-separados-1.12.303.cjs), pedido do Tiago às 12:20",
-   "aprovado": "sim: o Tiago pediu para juntar (\"pode juntar as duas atualizações numa só\", 22/11/2026 12:45); merge 20e9af1 feito pelo Claude",
-   "assinado": "sim: execução 45045674146 do workflow de assinatura (conferência antes de assinar aprovada, \"Assinado e conferido\"), artefato 14763437112; pré-lançamento conteudo-45045674146-1 (arquivo assinado SHA-256 11d169aa296889c4bc01e489564c00a286b4bfb7d9d76a009cf3361f2a2fd19b)",
-   "publicado": "não",
-   "instalado": "não separadamente: o Tiago instalou o 1.12.304, que inclui este pacote (22/11/2026 15:30)",
-   "validado": "não"
-  },
-  "1.12.304": {
-   "proposto": "sim: gerado pelo Claude em 22/11/2026 (tools/gerar-icones-perfil-aluno-1.12.304.cjs), pedido do Tiago às 12:41 (foto do Perfil do aluno)",
-   "aprovado": "sim: o Tiago pediu às 12:45 para juntar as duas atualizações; merge bf178b8 (PR #42) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45046266345 (conferência antes de assinar aprovada, \"Assinado e conferido\"), artefato 14762824563; pré-lançamento conteudo-45046266345-1 (arquivo assinado SHA-256 30384d8f21ebaaff8cba050c26a66b669638de803d57bdab9a19cba2570a3f51)",
-   "publicado": "sim: o Tiago publicou para os alunos manualmente (\"Já foi publicado… eu publiquei manualmente\", 22/11/2026 15:47), sem print",
-   "instalado": "sim: \"Deu certo\" (Tiago, 22/11/2026 15:30), sem print",
-   "validado": "parcial: o Tiago disse que deu certo; sem print das telas novas"
-  },
-  "1.12.305": {
-   "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-arquivado-fora-da-agenda-1.12.305.cjs), pedido do Tiago às 07:06 (foto da aluna arquivada na Semana) e decisão dele às 07:13 (despertador das aulas para, cobrança continua)",
-   "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~07:30, pela pergunta no app); merge 301cb37 (PR #45) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45166321377 (conferência antes de assinar aprovada, \"Assinar e verificar com a chave oficial\" ok), artefato 14813604551; pré-lançamento conteudo-45166321377-1 (arquivo assinado SHA-256 398902bc3ea0e5955cd6c754352def4a829be8dcc9f05d96f4d960d4d6c6b1e9; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "não separadamente: o Tiago instalou o 1.12.309, que inclui este pacote (24/11/2026)",
-   "validado": "não"
-  },
-  "1.12.306": {
-   "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-arquivar-sem-pagamento-1.12.306.cjs), pedido do Tiago às 07:13 (arquivar sozinho quem não paga, cobrança continua) e escolha dele às ~07:30 (automático, 5 dias)",
-   "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~09:20, pela pergunta no app); merge 9b0e795 (PR #46) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45173739915 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14816934064; pré-lançamento conteudo-45173739915-1 (arquivo assinado SHA-256 6babccbaeae6f37e1bdf7e86d1de3b269988536bdae30ba444065e757cc3ad56; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "não separadamente: o Tiago instalou o 1.12.309, que inclui este pacote (24/11/2026)",
-   "validado": "não"
-  },
-  "1.12.307": {
-   "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-carga-da-ficha-1.12.307.cjs), pedido do Tiago às 17:41 (\"Não tá atualizando os pesos\") e escolhas dele às ~17:50 (\"Atualizar a ficha\"; treinos registrados pelos dois)",
-   "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~18:40, pela pergunta no app); merge 313332f (PR #47) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45281622887 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14869582346; pré-lançamento conteudo-45281622887-1 (arquivo assinado SHA-256 06e394599ab06527b2a06237c0a84351fedf012075a727ad8a32ca6913965932; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "não separadamente: o Tiago instalou o 1.12.309, que inclui este pacote (24/11/2026)",
-   "validado": "não"
-  },
-  "1.12.308": {
-   "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-feedback-cor-do-tema-1.12.308.cjs), pedido do Tiago às 18:47 (cartão de feedback \"saiu Verde\" e a janela de feedbacks \"só ele tá verde\"; conferir com todas as cores)",
-   "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~21:33, pela pergunta no app); merge 1b15a8f (PR #48) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45305916001 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14880817003; pré-lançamento conteudo-45305916001-1 (arquivo assinado SHA-256 239664e10348ff4718af6c0af162b6ec37c82231e0cabcd6a074babf355d6f2b; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "não separadamente: o Tiago instalou o 1.12.309, que inclui este pacote (24/11/2026)",
-   "validado": "não"
-  },
-  "1.12.309": {
-   "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-simbolo-feedback-1.12.309.cjs), pedido do Tiago às 21:36 (\"eles têm que ter o próprio ícone deles\") e escolha dele às ~21:45 (\"Símbolo próprio (Recomendado)\", com o símbolo indo ao Firebase na área do aluno)",
-   "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~23:00, pela pergunta no app); merge 4ba6655 (PR #49) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45316649873 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14885845460; pré-lançamento conteudo-45316649873-1 (arquivo assinado SHA-256 dcebb4705516e9e591495d78f76262a5ea690c80424d6f319aeafe3cf096272c; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "sim: no aparelho do Tiago (Xiaomi): print do Mais às 23:51 de 23/11/2026 com \"Nome e símbolo dos cartões de feedback.\" (texto que só existe no 1.12.309) e confirmação dele na pergunta do app (\"Sim, instalei\", madrugada de 24/11/2026)",
-   "validado": "não"
-  },
-  "1.12.310": {
-   "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-sons-e-alertas-1.12.310.cjs), pedido do Tiago às 23:53 de 23/11 (\"não parece que essas duas opções são a mesma coisa\") e escolha dele na pergunta do app (\"Só Sons e alertas (Recomendado)\")",
-   "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (24/11/2026, ~07:00, pela pergunta no app); merge 4e63530 (PR #50) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45380753080 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14914356152; pré-lançamento conteudo-45380753080-1 (arquivo assinado SHA-256 5779084a0d9d76e766e1f0f70acbca0d628498304b3ba22977ee55b9a42f4e4c; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.311": {
-   "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-aviso-cadastro-1.12.311.cjs), pedido do Tiago às 10:05 (aviso de cadastro \"na tela bloqueada\" para agilizar) e escolha dele na pergunta do app (\"Push com Firebase (Recomendado)\"); fase 3 de 3 (funções do Firebase no PR #51 e APK 1.211 no PR #52)",
-   "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (24/11/2026, 11:25, no chat); merge c5f6941 (PR #53) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45425545030 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14936418032; pré-lançamento conteudo-45425545030-1 (arquivo assinado SHA-256 a3dd3a08fff07233347b8c7a4da5315d0c812ad2a2bf614d0ed8cb23cb59a9b4; sem a assinatura, idêntico ao proposto). Não instalar: usa a ponte do push, que o APK 1.211 local não tem; substituído pelo 1.12.312",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.312": {
-   "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-aviso-local-1.12.312.cjs), pedido do Tiago às 10:05 e mudança de plano dele às 11:32 (\"era só o próprio aplicativo notificar\"; escolheu \"Sim, do meu jeito (Recomendado)\"); precisa do APK 1.211 local (PR #52)",
-   "aprovado": "sim: o Tiago escolheu \"Pode juntar e gerar o app (Recomendado)\" (24/11/2026, ~11:40, pergunta no app); merge 0c4f19b (PR #54) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45467647035 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14954039302; pré-lançamento conteudo-45467647035-1 (arquivo assinado SHA-256 1a64a5ef774f1b4b53e38f45cee7f01a4d5656b6629fa5325abd4fbe3a4cd4ad; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.313": {
-   "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-aviso-relogio-1.12.313.cjs), pedido do Tiago às 15:17 e 15:54 (Smartwatch \"para vários modelos\"; os alunos sem o cartão) e escolha dele na pergunta do app (\"Avisos em qualquer relógio (Recomendado)\"); precisa do APK 1.212 (PR #57)",
-   "aprovado": "sim: o Tiago escolheu \"Pode juntar e gerar (Recomendado)\" (24/11/2026, pergunta no app, junto com o #55 e o #57); merge ce732ba (PR #58) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45497636418 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14968419737; pré-lançamento conteudo-45497636418-1 (arquivo assinado SHA-256 9ddd17ffe0fae1b8d51bd7282a5040b7458c74a8d6d5869a76f46c5bf191f3b6; sem a assinatura, idêntico ao proposto). Precisa do APK 1.212 (release android-1.212-conteudo-1.12.269-45496896284)",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.314": {
-   "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-treino-texto-1.12.314.cjs), pedido do Tiago às 18:49 (colar a prescrição em texto; \"Orientações + colar texto\" e \"Também montar os exercícios\"; regra do card de cardio) e ajuste das 20:46 (poder tirar o \"Como fazer\" e botão \"Orientações\" para o aluno ler); parte da referência 1.12.313/419, que ainda depende do registro do PR #59",
-   "aprovado": "sim: o Tiago respondeu \"Ok pode fazer\" (24/11/2026 21:11) à pergunta \"Pode juntar o #59 e o #60 e assinar?\"; merge 99b1761 (PR #60) feito pelo Claude depois do CI verde, após o #59 (79aa842)",
-   "assinado": "sim: execução 45525434192 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14981153914; pré-lançamento conteudo-45525434192-1 (arquivo assinado SHA-256 cf67cf77bcd708bad30ea9e4d962d815807dc9318729eff2e29f4d2d719bc958; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "sim: no aparelho do Tiago (Xiaomi): prints do Tiago do Perfil do aluno no Xiaomi (24/11/2026 21:39–21:40), com os botões \"Importar treino por texto\" no cartão Aluno e ficha e na ficha vazia, que só existem no 1.12.314",
-   "validado": "não"
-  },
-  "1.12.315": {
-   "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-criar-treino-manual-1.12.315.cjs), pedido do Tiago às 21:40 com print da ficha vazia circulada (tirar o quadro e pôr Criar treino manual entre os botões do Aluno e ficha); parte da referência 1.12.314/420, que depende do registro do PR #61",
-   "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (24/11/2026 21:54) à pergunta \"Pode juntar o #61 e o #62 e assinar o 1.12.315?\"; merge a47c38a (PR #62) feito pelo Claude depois do CI verde, após o #61 (642e4da)",
-   "assinado": "sim: execução 45529654324 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14984605220; pré-lançamento conteudo-45529654324-1 (arquivo assinado SHA-256 7eae501d3f3f29d30dd810c02ae8bef62256edd47dc2b2d3f8b6f190667b0d6c; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.316": {
-   "proposto": "sim: gerado pelo Claude em 25/11/2026 (tools/gerar-smartwatch-no-treino-1.12.316.cjs), pedido do Tiago às 18:59 e 21:06 (chave \"quero / não quero smartwatch\" em Mais > Smartwatch, ícone do relógio de volta ao treino e o que for realista mandar ao relógio); parte da referência 1.12.315/421, que depende do registro do PR #63",
-   "aprovado": "sim: o Tiago respondeu \"Pode juntar então\" (25/11/2026 21:55) à pergunta \"Pode juntar o #63 e o #66 e assinar o 1.12.316?\"; merges 417ca8d (PR #63) e dfb8204 (PR #66) feitos pelo Claude depois do CI verde",
-   "assinado": "sim: execução 45739327113 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok); pré-lançamento conteudo-45739327113-1 (arquivo assinado SHA-256 6c4bcb07b93b5ec69623ad2e47e0e4d77af3b8536dc93ccafb6c59a151f6716a; sem a assinatura, idêntico ao proposto)",
-   "publicado": "não",
-   "instalado": "sim: no aparelho do Tiago (Xiaomi): prints de Mais > Smartwatch com a chave \"Usar smartwatch\" (25/11/2026 22:07, só existe no 1.12.316) e a mensagem dele \"A parte de aparecer o íconezinho lá no [treino] deu certo\" (22:08)",
-   "validado": "não"
-  },
-  "1.12.317": {
-   "proposto": "sim: gerado pelo Claude em 26/11/2026 (tools/gerar-cronometro-livre-1.12.317.cjs), pedido do Tiago às 18:07 e 18:10 (cronômetro livre ao lado do tempo da aula; \"Última\" no lugar da meta nas séries por tempo; só no professor); parte da referência 1.12.316/422, que depende do registro do PR #67",
-   "aprovado": "não",
-   "assinado": "não",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.319": {
-   "proposto": "sim: o Tiago subiu o arquivo pronto no chat (28/11/2026, ~07:52), \"Dobras 3 e 7\" (Jackson–Pollock de 3 ou 7 dobras na avaliação); não foi gerado pelo Claude nesta sessão. Diz preservar as fotos do 1.12.318, pacote do qual não há arquivo, gerador nem registro nesta árvore — ver nota abaixo. O Claude conferiu o conteúdo (fórmulas batem com Jackson–Pollock/Siri publicadas, pontos de coleta corretos por sexo, trava de comparação entre protocolos diferentes) e achou um problema: avaliacoes.html triplicou de tamanho (3,27 → 10,15 MB) porque 8 das 22 fotos do guia estavam em PNG (deveriam ser JPEG/WebP)",
-   "aprovado": "não (substituído pelo 1.12.320, que o contém com as mesmas fotos recodificadas)",
-   "assinado": "não",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.320": {
-   "proposto": "sim: o Tiago subiu o arquivo pronto no chat (28/11/2026, ~08:00) com equipe/canonico/alteracoes-autorizadas/1.12.320.json, corrigindo o 1.12.319 (limite de 25 MB para upload no site); não foi gerado pelo Claude nesta sessão. O Claude conferiu: index.html, professor.html e cadastro.html idênticos byte a byte ao 1.12.319; em avaliacoes.html, o código é idêntico ao 1.12.319 tirando os blobs de imagem, e as 8 fotos recodificadas de PNG para WebP batem pixel a pixel com o original (mesma dimensão, diferença máxima de pixel = 0, portanto sem perda). Pacote final 23,13 MB. Mesma ressalva do 1.12.319 sobre a falta de registro do 1.12.318",
-   "aprovado": "sim: o Tiago escolheu \"Mesclar e assinar já\" (28/11/2026, ~08:14, pergunta no app), ciente de que faltava o teste no Chrome; merge a5cbe9d (PR #70) feito pelo Claude depois do CI verde",
-   "assinado": "sim: execução 46143991725 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok); pré-lançamento conteudo-46143991725-1 (arquivo assinado SHA-256 8ed6d70fc0d537e70f973c5ecfdf683429e855025b431281637bfd3b2fb06a0f; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.322": {
-   "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs), em resposta a bug urgente reportado pelo Tiago (prints + \"Urgente\", 30/11/2026): a tela \"Alunos para aprovar\" não carregava (\"permissões do Firebase\"). Causa raiz: a consulta Firestore de professor.html só filtrava professorId, sem perfil==\"aluno\"; a regra de list publicada em 28/11 (PR #72) exige os dois filtros na própria consulta. Corrige só essa consulta, no código do app; não mexe em firebase/firestore.rules. Parte da referência 1.12.320/426 (PR #71 já mesclado na main).",
-   "aprovado": "sim: Tiago autorizou (\"Sim arrumar logo\", 30/11/2026) depois de perguntado se eu devia mesclar os registros #69/#71 e seguir com a assinatura do 1.12.322",
-   "assinado": "sim: execução 46435322036 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok, automático no push à main); pré-lançamento conteudo-46435322036-1 (arquivo assinado SHA-256 76db8ee8f4f3a89a9974bee67ef02c9cd23c7a5b8843f83076011edfef664908; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
-   "publicado": "não: o Tiago tentou publicar pelo app (\"Publicar para Android e iPhone\"), o upload terminou (22,1/22,1 MB) mas a confirmação falhou (\"Publicação não confirmada... Não foi possível concluir agora. Tente novamente.\", print 30/11/2026 10:19); causa ainda não encontrada (ver equipe/ESTADO.md)",
-   "instalado": "sim: no aparelho do Tiago, por importação local (não pela publicação, que falhou); confirmação dele (\"deu certo voltou consegui aprovar a Luna agora\", 30/11/2026 ~10:24), validando a própria tela corrigida",
-   "validado": "em parte: só a tela \"Alunos para aprovar\" (a que estava quebrada) foi confirmada funcionando no aparelho real; o resto do 1.12.322 (idêntico ao 1.12.320 fora dessa consulta) segue sem validação própria em aparelho"
-  },
-  "1.12.323": {
-   "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-pagamento-pendente-1.12.323.cjs, SHA-256 do pacote 6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d), a pedido do Tiago (chat): tela de bloqueio com Pix e WhatsApp, na cor que o aluno escolheu, quando a mensalidade vence e o aluno é arquivado por inadimplência; seção nova \"Pagamento pendente\" em Alunos para ver e desbloquear. Desbloqueio sempre manual (reaproveita o botão Reativar aluno que já existia). Parte da referência 1.12.322/428. Autorização em equipe/canonico/alteracoes-autorizadas/1.12.323.json.",
-   "aprovado": "sim: Tiago aprovou o visual num ensaio HTML (com seletor de cor e de situação do aluno) antes da implementação final (\"O resto ficou bom\", 30/11/2026), confirmou o visual do código real no PR #87 (\"Perfeito isso mesmo\", 30/11/2026, depois de eu corrigir um bug na própria prévia — evento ap-student-ready não disparado — não no código do pacote), e autorizou mesclar e assinar (\"Sim\", 30/11/2026).",
-   "assinado": "sim: PR #87 mesclado (commit 022d2cec6e566d4837f0326568bc3d8612abf887); execução 46458252057 (\"Conferir regressão antes de assinar\" e assinatura automática ok, disparada pelo push de .agenda.json à main); pré-lançamento conteudo-46458252057-1 (arquivo assinado SHA-256 acffd9da4c1fff1421262a39abd64123546429e44d0e831a8c10e4813bf74917; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "sim: o Tiago publicou pelo app (\"Publicar para Android e iPhone\") e o servidor confirmou (print 30/11/2026 13:43: \"Versão 1.12.323 confirmada para professor e alunos no Android, iPhone e navegador\"), depois que o Worker corrigido (PR #90, redirect:'manual') foi publicado no Sites",
-   "instalado": "sim: no aparelho do Tiago, recebido pela publicação do servidor; print do Tiago (30/11/2026 19:08, Atualizar aplicativo: \"Versão instalada: 1.12.323\")",
-   "validado": "não"
-  },
-  "1.12.324": {
-   "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-fichas-por-dia-1.12.324.cjs a partir de 1.12.323/429; SHA-256 5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8",
-   "aprovado": "sim: Tiago aprovou no chat (\"Tá tudo aprovado pode ir mesclar\", 30/11/2026 23:39) depois de ver as prévias do app do aluno (quarta e sábado).",
-   "assinado": "sim: PR #95 mesclado (commit d1e650418734fe2a2855389f373ea87eeb216363); execução 46570099283 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46570099283-1 (arquivo assinado SHA-256 b4db5e665850575788a17e8732c433570661e21b7695789d17c6e8d246eda6ba; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.325": {
-   "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-treino-dupla-1.12.325.cjs a partir de 1.12.324/430; SHA-256 e85b0a70898e7b5dc9ea181dfd0a60329278bd02c6d08f8af11548903d9143d3",
-   "aprovado": "sim: Tiago aprovou no chat (\"Pode mesclar\", 01/12/2026 00:35) depois de ver as prévias do treino do professor (sem dupla, dois intervalos, Aluno 2 terminando primeiro).",
-   "assinado": "sim: PR #97 mesclado (commit 9f4fcb97969a27e0a947c2d4dd3f978af2a8e5b2); execução 46576838068 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46576838068-1 (arquivo assinado SHA-256 f7920dc271f857b78ba1e43189923a76e0512ba586ec62d1bc2bdde8d0a9166d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.326": {
-   "proposto": "sim: PR em rascunho do Claude (01/12/2026, issue #99), gerado por tools/gerar-descanso-aluno-fora-do-app-1.12.326.cjs a partir de 1.12.325/431; SHA-256 5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32",
-   "aprovado": "sim: Tiago autorizou mesclar e assinar no chat (\"S\", 01/12/2026 06:33), depois da análise da issue #99.",
-   "assinado": "sim: PR #100 mesclado (commit 130d6b46f91666fc7cbefe0691324bb3aa7683cc); execução 46627894782 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46627894782-1 (arquivo assinado SHA-256 ff28c3f9074ece434957f11f096038bb23d2b7775b203daba0654d73b1ac61a9; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.327": {
-   "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-dupla-com-nomes-1.12.327.cjs a partir de 1.12.326/432; SHA-256 8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65",
-   "aprovado": "sim: Tiago aprovou no chat (\"Beleza pode colocar\", 01/12/2026 06:57) depois de ver as prévias (janela dos nomes, intervalos nomeados, faixa arrastada).",
-   "assinado": "sim: PR #102 mesclado (commit e2017894e340b874b7f1ac44e07beca877603bc7); execução 46631740737 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46631740737-1 (arquivo assinado SHA-256 0b70042af7b39106a9b4e15d5368dbc96151499db76c56932f4785d95f6ffa29; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "não",
-   "instalado": "sim: no aparelho do Tiago; ele confirmou no chat (01/12/2026 07:17: \"Funcionou perfeitamente tanto nome quanto o disparo do tempo depois quando acabou o descanso\").",
-   "validado": "parcial: Tiago validou no aparelho dele a dupla com nomes e o aviso de fim de descanso (07:17). Falta confirmar o descanso do aluno fora do app (1.12.326) no celular de um aluno Android."
-  },
-  "1.12.328": {
-   "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-aluno-so-dias-1.12.328.cjs a partir de 1.12.327/433; SHA-256 1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c",
-   "aprovado": "sim: Tiago aprovou no chat (\"Sim pode\", 01/12/2026 13:34) depois de ver a prévia de Meus treinos.",
-   "assinado": "sim: PR #105 mesclado (commit 243cf818291d4202593de4997eb2dc6ba9286798); execução 46704833420; pré-lançamento conteudo-46704833420-1 (assinado SHA-256 4b449e83aefd4e44989e4fd62532c90bc9268e2d9c9f934ae5c6bdc2ce0d37d4; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.329": {
-   "proposto": "sim: PR #107 do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
-   "aprovado": "sim: Tiago aprovou no chat (\"Se você falou que tá certo tá certo ... agora me devolvo para instalar\", 01/12/2026 17:34), depois de decidir que as fotos não vão para o app (17:27).",
-   "assinado": "sim: PR #107 mesclado (commit c1898a51793e4c26e3086921e8f1022fc79999cc); execução 46750394009 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46750394009-1 (arquivo assinado SHA-256 94de075617f21bb7ded4d587fb97762304ce4d04e23ebc41dea5555780304cfa; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.330": {
-   "proposto": "sim: PR #114 do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
-   "aprovado": "sim: Tiago aprovou no chat (\"pode prosseguir você já fez pode prosseguir em paz alterações\", 02/12/2026 06:59), depois de ajustar o lugar do WhatsApp e o ícone do grupo (06:49).",
-   "assinado": "sim: PR #114 mesclado (commit bf400b835fecbef1cdfb104b934566a749d4270d); execução 46866445836 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46866445836-1 (arquivo assinado SHA-256 2a063be1b45b1f814b4c7fe58317d20be61b70019c84fee4bcbda0deb7678a0d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.331": {
-   "proposto": "sim: PR #116 do Claude (02/12/2026), gerado por tools/gerar-evolucao-sem-fotos-1.12.331.cjs a partir de 1.12.330/436; SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
-   "aprovado": "sim: Tiago pediu no chat (\"Só essa aba fotos some\", 02/12/2026 07:44), depois de ver o site do aluno ainda com a aba Fotos.",
-   "assinado": "sim: PR #116 mesclado (commit 5d256fd60ff72a482dbf8f5d878462c6175489cc); execução 46874437318 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46874437318-1 (arquivo assinado SHA-256 56c3e2304cea6f0dac4b5ac69efd401491e34ba6f5304ae09b1c03526eeaf677; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.332": {
-   "proposto": "sim: PR #120 do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
-   "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 08:59), depois de ver a tela de mensalidade pendente nas 8 cores de tema.",
-   "assinado": "sim: PR #120 mesclado (commit fb019eb926e9dd0f93d55fe19b331af96cc27858); execução 46887146024 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46887146024-1 (arquivo assinado SHA-256 45973acb9d6e1086dc236e757ac11cecfe94eb1bee9aa7ae72c081364069fb5d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "não",
-   "instalado": "sim: Tiago confirmou no chat (\"Já estalei\", 02/12/2026 09:13) que importou o arquivo assinado conteudo-46887146024-1 no app dele.",
-   "validado": "não"
-  },
-  "1.12.333": {
-   "proposto": "sim: PR #124 do Claude (02/12/2026), gerado por tools/gerar-evolucao-primeira-carga-1.12.333.cjs a partir de 1.12.332/438; SHA-256 fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
-   "aprovado": "sim: Tiago aprovou no chat (\"aprova a 333\", 02/12/2026 09:44).",
-   "assinado": "sim: PR #124 mesclado (commit 6a3032255c9fe34817f4fd90385214baa9193cd9); execução 46894856094 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46894856094-1 (arquivo assinado SHA-256 13bd6077b90fd2125514b9e405a1e7c498612cdc7d8e462f05b376a1625a49ca; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "sim (site do aluno): execução 46896760113 do Publicar site do aluno (02/12/2026 ~09:55, Tiago: \"Eu quero instalar, pode fazer o app\"), já com o site instalável (PR #126), agenda-personal-bdb58.web.app.",
-   "instalado": "sim: Tiago confirmou no chat (\"eu já instalei 33\", 02/12/2026 14:42) que instalou o 1.12.333 assinado (conteudo-46894856094-1) no app dele.",
-   "validado": "não"
-  },
-  "1.12.334": {
-   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-servidor-firebase-1.12.334.cjs a partir de 1.12.333/439; SHA-256 8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075",
-   "aprovado": "sim: Tiago aprovou no chat (\"Aprovo\", 02/12/2026 14:50), depois de publicar as regras do Firestore (14:46).",
-   "assinado": "sim: PR #136 mesclado (commit ddca60f1538ef3086bfde7db422215fabf9ab1c1); execução 46950215824 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46950215824-1 (arquivo assinado SHA-256 3a9c87d622c25bbbe4f26bd4f32494d082258db7d2e1857c0ef88252219e27b6; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "sim (app): Tiago publicou pela Central de atualizações (02/12/2026 15:23). Site do aluno: pela sincronização automática.",
-   "instalado": "sim: Tiago confirmou no chat (\"Eu já instalei\", 02/12/2026 15:24) e publicou o 1.12.334 pelo app (print 15:23: \"Versão 1.12.334 confirmada para professor e alunos\").",
-   "validado": "não"
-  },
-  "1.12.335": {
-   "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-media-1.12.335.cjs a partir de 1.12.334/440; SHA-256 a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa",
-   "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 15:58), depois de ver as capturas do resumo (sobe e cai).",
-   "assinado": "sim: PR #139 mesclado (commit 6c5991b7f240eda0fc7449cbab5910b4b6d2ce30); execução 46958770729 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46958770729-1 (arquivo assinado SHA-256 86736c18ce383f254a38f90899ec9d78ea250b50a6c3a12ec48f3fdf1cf0e5cc; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "sim: Tiago publicou pelo app; site do aluno pela sincronização (execução de 02/12/2026 20:20Z).",
-   "instalado": "sim: Tiago confirmou no chat (\"Já foi instalado já foi conferido tá tudo certo\", 02/12/2026 16:21).",
-   "validado": "não"
-  },
-  "1.12.336": {
-   "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-publicar-pelo-github-1.12.336.cjs a partir de 1.12.335/441; SHA-256 bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b",
-   "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 18:11), depois de ver as capturas da Central (chave e publicação concluída).",
-   "assinado": "sim: PR #146 mesclado; execução 46982868009 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46982868009-1 (arquivo assinado SHA-256 feffcc860e81f4c7df2e5dd8dacf8797d6e07a4023fcdffd246929109c998e1a; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "sim: pelo botão Publicar do app (GitHub → publicar-site-aluno.yml), 02/12/2026 19:04; primeira publicação sem o servidor do ChatGPT.",
-   "instalado": "sim: Tiago instalou e publicou pelo botão novo da Central (print \"Publicação concluída · Versão 1.12.336\", 02/12/2026 19:04).",
-   "validado": "sim (botão Publicar): publicação concluída no aparelho do Tiago com a chave de publicação."
-  },
-  "1.12.337": {
-   "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sem-imagem-fundo-1.12.337.cjs a partir de 1.12.336/442; SHA-256 4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38",
-   "aprovado": "sim: Tiago aprovou no chat (\"Beleza está coberta… vai lá atualiza no site direto para o aluno\", 02/12/2026 19:30), depois de ver a captura e o teste pelo caminho Perfil → Configurações.",
-   "assinado": "sim: PR #149 mesclado; execução 46995810958 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46995810958-1 (arquivo assinado SHA-256 0bdc6fae4bca9418f7bc3ee3ebe7187d86718902c165f115b0574d140f34840d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "sim (site do aluno): publicar-site-aluno.yml a pedido do Tiago (19:30), concluído 02/12/2026 19:45.",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.338": {
-   "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-foto-perfil-firebase-1.12.338.cjs a partir de 1.12.337/443; SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
-   "aprovado": "sim: Tiago aprovou no chat (\"Pode fazer\", 02/12/2026 20:16), depois de publicar as regras do Firestore (20:15).",
-   "assinado": "sim: PR #152 mesclado; execução 47002687011 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47002687011-1 (arquivo assinado SHA-256 48e6e0e3c710fc7bc574d23dada3885c4047c23400c71e8e97e404766f7d56c3; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "sim: pelo botão Publicar do app (Tiago, confirmado 02/12/2026 21:41).",
-   "instalado": "sim: Tiago confirmou no chat (\"Já foi publicado\", 02/12/2026 21:41).",
-   "validado": "não"
-  },
-  "1.12.339": {
-   "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sons-firebase-1.12.339.cjs a partir de 1.12.338/444; SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
-   "aprovado": "sim: Tiago aprovou no chat (\"pode fazer tá aprovado\", 02/12/2026 21:41), depois de publicar as regras do Firestore (21:39).",
-   "assinado": "sim: PR #154 mesclado; execução 47014146386 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47014146386-1 (arquivo assinado SHA-256 007720c180587193e9b58d785c12822335b781902ca0df8fb558289b18878442; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "sim: pelo botão Publicar do app (Tiago, 02/12/2026 22:15).",
-   "instalado": "sim: Tiago confirmou no chat (\"já instalei já publiquei\", 02/12/2026 22:15).",
-   "validado": "não"
-  },
-  "1.12.340": {
-   "proposto": "sim: PR do Claude (03/12/2026), gerado por tools/gerar-biblioteca-sons-1.12.340.cjs a partir de 1.12.339/445; SHA-256 0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
-   "aprovado": "sim: Tiago aprovou no chat (\"Tá aprovado\", 02/12/2026 23:58), depois de ver a captura da lista.",
-   "assinado": "sim: PR #157 mesclado; execução 47032213919 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47032213919-1 (arquivo assinado SHA-256 f5cc58d0ca74e632d09ba4119aab9e10dde07c1b791fa4dd9c36326e94fdd0bd; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
-   "publicado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
-   "instalado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
-   "validado": "não"
-  },
-  "1.12.342": {
-   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
-   "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 18:40 (Finalmente está perfeito, bora lá) e autorizou merge e assinatura, sem publicar",
-   "assinado": "sim: PR #174 mesclado na main (7b9ede9); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47711706372-1 (arquivo ...-Assinado.agenda.json), que não é o latest",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.343": {
-   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-343.cjs a partir de 1.12.342/448 (anel Evolução geral e frase do troféu na Resumo); SHA-256 9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
-   "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 19:03 ('Beleza pode publicar me devolve aqui')",
-   "assinado": "sim: PR #176 mesclado na main (ff2cbb2); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47713891664-1 (arquivo ...-Assinado.agenda.json)",
-   "publicado": "sim: fluxo Publicar site do aluno (execução 47714644185, 06/12/2026 ~19:15, versão 1.12.343) terminou com sucesso no Firebase Hosting; a versão Android 'latest' do GitHub não mudou",
-   "instalado": "sim: o Tiago confirmou no chat (06/12/2026 19:13, 'já instalei') a instalação do instalador assinado 1.12.343 no aparelho dele",
-   "validado": "não"
-  },
-  "1.12.344": {
-   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-344.cjs a partir de 1.12.343/449 (aviso visual AP-002 e correções AP-004/005/006 da ponte); SHA-256 fa92000810ec1c4d0ed43a5adcef4877a9ec60889600d6014b988328a148198b",
-   "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:01 ('Pôde')",
-   "assinado": "sim: PR #180 mesclado na main; o fluxo Assinar atualizações (execução 47719804653) terminou com sucesso e criou o pré-lançamento conteudo-47719804653-1 (arquivo AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar-Assinado.agenda.json)",
-   "publicado": "sim: fluxo Publicar site do aluno (execução 47721431300, 06/12/2026 ~20:18, versão 1.12.344) terminou com sucesso no Firebase Hosting; as duas tentativas anteriores (47720376379 e 47721228082) falharam porque o status assinado ainda não estava na main; o instalador Android latest não foi tocado",
-   "instalado": "sim: o Tiago informou no chat (06/12/2026 20:16, 'eu instalei') e a tela do app mostrava Versão 1.12.344",
-   "validado": "não"
-  },
-  "1.12.345": {
-   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-345.cjs a partir de 1.12.344/450 (renderAll leve: só redesenha a tela aberta); SHA-256 97c83f9c55f58b759c207ef19ba090f35900b06a7711f29c8ea3d16e38b97ac2",
-   "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:36 ('Pode')",
-   "assinado": "sim: PR #183 mesclado na main; o fluxo Assinar atualizações (execução 47723822129) terminou com sucesso e criou o pré-lançamento conteudo-47723822129-1",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.346": {
-   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-346.cjs a partir de 1.12.345/451 (debounce das pesquisas); SHA-256 a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f",
-   "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 21:16 ('pode assinar')",
-   "assinado": "sim: PR #185 mesclado na main; o fluxo Assinar atualizações (execução 47728248211) terminou com sucesso e criou o pré-lançamento conteudo-47728248211-1",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.347": {
-   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-347.cjs a partir de 1.12.346/452 (Painel e Reposições só quando abertos); SHA-256 feaac4d8b0ce9cbf4b0e02e6270ad5112bc3230a67d3e196b694ed49d3134188",
-   "aprovado": "sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema)",
-   "assinado": "sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar-Assinado.agenda.json); assinado junto com o 1.12.348, que o contém (PR #189 trouxe os dois commits; o PR #188 ficou redundante)",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.348": {
-   "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
-   "aprovado": "sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema)",
-   "assinado": "sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar-Assinado.agenda.json)",
-   "publicado": "sim: fluxo Publicar site do aluno (execução 47830430952, 07/12/2026, versão 1.12.348) terminou com sucesso no Firebase Hosting, depois do ajuste do PR #191 (escolher o arquivo assinado pela versão); a tentativa anterior (47828827897) falhou por haver dois assinados no mesmo pré-lançamento",
-   "instalado": "sim: o Tiago informou no chat (07/12/2026 09:21, 'Eu instalei'); falta confirmar a versão que o app mostra",
-   "validado": "não"
-  },
-  "1.12.349": {
-   "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF e Compartilhar visível no Resumo); SHA-256 3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
-   "aprovado": "sim: o Tiago aprovou em 07/12/2026 10:16 ('Beleza pode assinar e me devolver aqui'), depois de ver a imagem de Compartilhar e a explicação do que mudou",
-   "assinado": "sim: PR #194 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47840372157-1 (arquivo AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar-Assinado.agenda.json)",
-   "publicado": "sim: workflow Publicar site do aluno concluído com sucesso às 10:28 (07/12/2026), versão 1.12.349; confirmado pelo Tiago no site (13:38)",
-   "instalado": "não",
-   "validado": "parcial: o Tiago conferiu no site do aluno (PDF removido, Compartilhar visível no Resumo, cartão igual à referência); não testado em aparelho de aluno real"
-  },
-  "1.12.357": {
-   "proposto": "sim: PR #202 do Claude (08/12/2026), gerado por tools/gerar-357.cjs a partir de 1.12.349/455: PDF da avaliação em versão do aluno e versão do professor, texto do método com 25,0 e as 17 fotos de referência das medidas mais leves (vindas do 1.12.356, PR #200); SHA-256 791502a818334421e9f3a6adf8ebc7eac01e2a92787b207d269f4730fdd7ed79",
-   "aprovado": "sim: o Tiago aprovou o guia em 08/12/2026 07:20 ('Pode top de Ms') e às 07:31 pediu para juntar as fotos leves neste pacote 1.12.357",
-   "assinado": "sim: PR #202 mesclado pelo Tiago (08/12/2026 11:50 UTC); o fluxo Assinar atualizações (execução 48053636282) terminou com sucesso e criou o pré-lançamento conteudo-48053636282-1 (AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar-Assinado.agenda.json, 21562314 bytes, SHA-256 b41f3b322e8f3db5ee9f44540258411ee70f2e399e7c1558d1875da08e1b6dc8)",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.358": {
-   "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-358.cjs a partir de 1.12.357/463 (referência assinada): letra cerca de 60% maior e de tamanho fixo nas seções do professor do PDF da avaliação (guia, roteiro e indicadores explicados, inclusive nas folhas de continuação), resumo em uma coluna; SHA-256 d2ec0c40b0a4faa9580a0564ecf7e3872489b7e9232ca77f05cba23c79e068ec",
-   "aprovado": "sim: o Tiago aprovou em 08/12/2026 08:48 ('Top aprovado'), depois de ver o exemplo do PDF do professor com letra maior e tabelas maiores",
-   "assinado": "sim: PR #204 mesclado (08/12/2026, aprovado pelo Tiago às 08:48); o fluxo Assinar atualizações (execução 48064196652) terminou com sucesso e criou o pré-lançamento conteudo-48064196652-1 (AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar-Assinado.agenda.json, 21563290 bytes, SHA-256 8700bfd97f5d60bf9fe264414e5328f84b183fc1974c90ae9c4e0dcc7ecdf527)",
-   "publicado": "sim (temporário): site do aluno republicado com o 1.12.358 em 09/12/2026 08:29 (execução 48301930085), a pedido do Tiago, para testar o som do fim do descanso com a tela bloqueada.",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.359": {
-   "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-359.cjs a partir de 1.12.358/464 (referência assinada): o som personalizado do fim do descanso é decodificado quando o descanso começa, e não na hora de tocar (componente ap-workout-audio, as duas cópias); SHA-256 a23bdaf56208f201aadd544f47d24f845c1dab1f671d5e12fb2abb2ea4b86823",
-   "aprovado": "sim: o Tiago autorizou a mudança às 09:01 ('Pode') e aprovou mesclar e assinar às 09:14 ('Ok pode mesclar me manda o arquivo')",
-   "assinado": "sim: PR #205 mesclado (08/12/2026, aprovado pelo Tiago às 09:14); o fluxo Assinar atualizações (execução 48068842429) terminou com sucesso e criou o pré-lançamento conteudo-48068842429-1 (AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar-Assinado.agenda.json, 21565471 bytes, SHA-256 d28f65f13f30a8303ea962595e669a1875f38f8d6cdddd0fd3dfabf7d2e7ddb4)",
-   "publicado": "sim: fluxo Publicar site do aluno (execução 48078489004, 08/12/2026 10:11 Cuiabá, pelo botão Publicar do app; não registrado na hora). Em 09/12/2026 08:29 o site voltou ao 1.12.358 (execução 48301930085), para teste do som do descanso com a tela bloqueada.",
-   "instalado": "não",
-   "validado": "não"
-  },
-  "1.12.360": {
-   "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 0af22ed21b301c8d7cc4e90532c133bc0dbddc133d888651acc3d6fcd8c4491b",
-   "aprovado": "sim: o Tiago aprovou a versão 1.12.360 / seq 466, tirar o PR #208 do rascunho, mesclar e assinar às 17:04 de 08/12/2026 ('Autorizo aprovar a versão 1.12.360, sequência 466, e retirar o PR #208 do rascunho. Pode preparar o merge e a assinatura oficial do pacote'); regras novas do Firebase NÃO autorizadas a publicar",
-   "assinado": "sim: PR #208 mesclado (08/12/2026, aprovado pelo Tiago às 17:04, 'Pode mesclar' às 17:15); o fluxo Assinar atualizações (execução 48163098720) terminou com sucesso e criou o pré-lançamento conteudo-48163098720-1 (AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar-Assinado.agenda.json, 21687538 bytes, SHA-256 911f07db606334aab58597c8766ee07375c44b0c84910859189b143b16e5bb80); sem a assinatura, conteúdo idêntico ao proposto 0af22ed2…",
-   "publicado": "não",
-   "instalado": "sim: Tiago confirmou na conversa em 08/12/2026 23:29 (Cuiabá) que o 1.12.360 está instalado no aparelho dele.",
-   "validado": "não"
-  },
-  "1.12.361": {
-   "proposto": "sim: PR do Claude (08/12/2026, rascunho), gerado por tools/gerar-361.cjs a partir de 1.12.360/466 (referência assinada): remove o 'Compartilhar' da barra do relatório da avaliação (enviava um HTML sem a folha de estilos) e o código exclusivo dele; PDF e demais compartilhamentos iguais; SHA-256 3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
-   "aprovado": "sim: o Tiago autorizou o merge do PR #210 (commit 948408c) e a assinatura automática do 1.12.361 / seq 467 em 08/12/2026 23:54 (Cuiabá).",
-   "assinado": "sim: PR #210 mesclado (merge 53c2e3e, 09/12/2026 03:54 UTC); o fluxo Assinar atualizações (execução 48224474205) aprovou a conferência antes de assinar (verificador e 264 verificações do mecanismo real) e criou o pré-lançamento conteudo-48224474205-1 (AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar-Assinado.agenda.json, 21684285 bytes, SHA-256 66a27b21c2a0316535a5cfe8ed49cb82275591e85c831d5b6f401c2744ec9e47); sem a assinatura, conteúdo idêntico ao proposto 3b60cfbd…",
-   "publicado": "não",
-   "instalado": "sim: Tiago confirmou na conversa em 09/12/2026 00:02 (Cuiabá) que instalou o 1.12.361.",
-   "validado": "sim: Tiago no aparelho, 09/12/2026 00:02 a 00:06 (Cuiabá): o botão Compartilhar do relatório sumiu e o app funciona normalmente; baixou o PDF da versão do professor de uma avaliação real (13 páginas, abre com formatação, gráficos, tabelas e guia completos) e o enviou a partir do celular; 'Fechou ficou validado'. Publicado para os alunos: não."
-  },
-  "1.12.362": {
-   "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-362.cjs a partir de 1.12.361/467 (referência assinada): o guia do professor (bloco ap-relatorio-professor) passa a arredondar os números como o resto do relatório (Intl pt-BR); antes, 42,65 kg aparecia como 42,6 no guia e 42,7 nos indicadores; SHA-256 b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
-   "aprovado": "sim: o Tiago autorizou o merge do PR #212 (commit 8844f39) e a assinatura automática do 1.12.362 / seq 468 em 09/12/2026 05:50 (Cuiabá).",
-   "assinado": "sim: PR #212 mesclado (merge a33a975, 09/12/2026 09:51 UTC); o fluxo Assinar atualizações (execução 48275027091) aprovou a conferência antes de assinar (verificador e 264 verificações do mecanismo real) e criou o pré-lançamento conteudo-48275027091-1 (AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar-Assinado.agenda.json, 21684684 bytes, SHA-256 a1e897504dba46fc547267a58e42b30286fbc57c17d8b3f5a45ec10235eeb2fd); sem a assinatura, conteúdo idêntico ao proposto b7ec0316…",
-   "publicado": "não",
-   "instalado": "sim: o Tiago instalou o 1.12.362 e mandou, em 09/12/2026 06:08 (Cuiabá), o PDF da versão do professor gerado nele.",
-   "validado": "sim: Tiago no aparelho, 09/12/2026 06:08 a 06:09 (Cuiabá): no PDF da versão do professor de uma avaliação real (13 páginas), o peso de duas casas aparece como 42,7 kg no guia (resumo, frase do IMC e indicadores explicados) e em 'Leitura dos indicadores', e a frase 'está 0,5 kg acima do limite inferior (42,2 kg)' fecha; os demais números iguais ao PDF do 1.12.361. Publicado para os alunos: não."
-  },
-  "1.12.363": {
-   "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-363.cjs a partir de 1.12.362/468 (referência assinada): mensalidade vencida (dia seguinte ao vencimento ou atraso marcado) leva o aluno para Pagamento pendente sem arquivar, pausa as aulas (agenda, horário livre, despertador) e mostra um aviso diário ao abrir o app; pedido do Tiago 09/12/2026 06:41–06:49, 'Pode' às 07:02; SHA-256 edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
-   "aprovado": "sim: o Tiago autorizou o merge do PR #214 (commit 49ca486) e a assinatura automática do 1.12.363 / seq 469 em 09/12/2026 07:14 (Cuiabá).",
-   "assinado": "sim: PR #214 mesclado (merge 272b28a, 09/12/2026); o fluxo Assinar atualizações (execução 48289486993) aprovou a conferência antes de assinar e criou o pré-lançamento conteudo-48289486993-1 (AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar-Assinado.agenda.json, 21692617 bytes, SHA-256 5ff560e1ea3b7166b0da654f726107722c0935e60d5fa91ca39fcdea6fb9d6e2); sem a assinatura, conteúdo idêntico ao proposto edd896bd…",
-   "publicado": "não",
-   "instalado": "sim: o Tiago instalou o 1.12.363 e mandou capturas do aparelho em 09/12/2026 07:18 (Cuiabá).",
-   "validado": "sim (parcial): Tiago no aparelho, 09/12/2026 07:18–07:21 (Cuiabá): a aluna real com vencimento em 08/12 saiu de Presencial (0 alunos), aparece em Pagamento pendente (1 aluno) e o aviso 'Mensalidade vencida' abriu ao entrar no app ('Deu certinho'). Ainda não conferido no aparelho: a volta da aluna, das aulas e do despertador depois de marcar Pago; a tela de bloqueio no app da aluna (bloco do 1.12.332, não alterado). Publicado para os alunos: não."
-  },
-  "1.12.364": {
-   "proposto": "sim: Claude, 09/12/2026, tools/gerar-364.cjs a partir de 1.12.363/469: ap-workout-audio volta ao texto do 1.12.358 nas duas páginas (desfaz o 1.12.359), por o som do fim do descanso não tocar com a tela bloqueada no site do aluno; pedido do Tiago 08:35; SHA-256 4392692bee66214e720724ddbdde528c6ad3a9fe64c243b6ae540aefe55da7de",
-   "aprovado": "sim: o Tiago autorizou o merge do PR #217, a assinatura e a publicação no site do aluno em 09/12/2026 08:52 (Cuiabá).",
-   "assinado": "sim: PR #217 mesclado (merge 49f6391); o fluxo Assinar atualizações (execução 48306262784) aprovou a conferência e criou o pré-lançamento conteudo-48306262784-1 (AgendaPersonal-1.12.364-Descanso-Som-Volta-Para-Revisar-Assinado.agenda.json, 21690013 bytes, SHA-256 379cb23fec15d804682f19685005bf2d45d02b7fcc0a025d9ee7363ba3fb2fd1); sem a assinatura, idêntico ao proposto 4392692b…",
-   "publicado": "não",
-   "instalado": "não",
-   "validado": "não"
-  }
- },
- "pendencias": [
-  "1.12.318 (fotos de referência dos pontos de dobra) é citado como base do 1.12.319/1.12.320 (autorização do 1.12.320, item 'ap-fotos-medidas'), mas não existe nesta árvore: sem arquivo .agenda.json, sem gerador em tools/ e sem entrada nesta lista antes de 28/11/2026. O Tiago confirmou (28/11, ~08:13) que era trabalho dele mesmo fora deste repositório, que foi crescendo, e que nunca subiu aqui porque ele não publicou essa atualização intermediária; não é um pacote perdido nem um erro de outra sessão.",
-  "O 1.12.320 foi assinado (execução 46143991725) sem o teste no Chrome da tela de protocolo 3/7 dobras, que não existe em equipe/testes/navegador/ — decisão explícita do Tiago (\"Mesclar e assinar já\", 28/11 ~08:14), depois de eu apontar essa lacuna. Vale escrever esse teste antes de publicar/instalar, já que os outros testes automáticos cobrem regressão e integridade do pacote, não o comportamento visual da tela nova."
- ]
+  "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
+  "canonico": "1.12.363",
+  "motivo_canonico": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos.",
+  "pacotes": {
+    "1.12.273": {
+      "proposto": "sim",
+      "aprovado": "não confirmado",
+      "assinado": "sim: execução 43878193013 do workflow de assinatura (commit 0c84a3d, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.274": {
+      "proposto": "sim",
+      "aprovado": "não confirmado",
+      "assinado": "sim: execução 43889346602 do workflow de assinatura (commit 0e6d2b0, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.276": {
+      "proposto": "sim",
+      "aprovado": "não confirmado",
+      "assinado": "sim: execução 43973147490 do workflow de assinatura (commit 4b4cca2, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.278": {
+      "proposto": "sim",
+      "aprovado": "não confirmado",
+      "assinado": "sim: execução 44302669368 do workflow de assinatura (commit 8c3ab3e, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.281": {
+      "proposto": "sim",
+      "aprovado": "sim: o Tiago aprovou os Links dos alunos (registro do projeto, 18/11)",
+      "assinado": "sim: execução 44364022013 do workflow de assinatura (commit f13b535, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.282": {
+      "proposto": "sim",
+      "aprovado": "não confirmado",
+      "assinado": "sim: execução 44439322147 do workflow de assinatura (commit 5aa5329, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.283": {
+      "proposto": "sim",
+      "aprovado": "não confirmado",
+      "assinado": "sim: execução 44451268909 do workflow de assinatura (commit a52b794, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.285": {
+      "proposto": "sim",
+      "aprovado": "não confirmado",
+      "assinado": "sim: execução 44509174519 do workflow de assinatura (commit b4b6072, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.286": {
+      "proposto": "sim",
+      "aprovado": "não confirmado",
+      "assinado": "sim: execução 44524800329 do workflow de assinatura (commit c3e8d57, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.288": {
+      "proposto": "sim",
+      "aprovado": "não confirmado",
+      "assinado": "sim: execução 44560172256 do workflow de assinatura (commit 176f8d7, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.294": {
+      "proposto": "sim",
+      "aprovado": "sim, em parte: o Tiago subiu o arquivo na main (20/11 05:03) e instalou; pediu mudança no botão do topo (gerou o 1.12.295)",
+      "assinado": "sim: execução 44707518866 do workflow de assinatura (commit f7ea686, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "sim: relato do Tiago com fotos do aparelho, 20/11 11:38 (escolha do ícone em Meu perfil funcionou)",
+      "validado": "em parte: só a escolha do ícone foi vista no aparelho; nada em iPhone"
+    },
+    "1.12.295": {
+      "proposto": "sim",
+      "aprovado": "sim, para assinatura: o Tiago subiu o arquivo na main (20/11 12:00); ainda não instalado",
+      "assinado": "sim: execução 44769018803 do workflow de assinatura (commit 7a41338, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.291": {
+      "proposto": "sim: entregue sem assinatura e nunca subido na main",
+      "aprovado": "não (substituído pelo 1.12.294, que o contém)",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.292": {
+      "proposto": "sim: entregue sem assinatura e nunca subido na main",
+      "aprovado": "não (substituído pelo 1.12.294, que o contém)",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json": {
+      "proposto": "sim: correção por área subida na main em 20/11/2026 12:34 (commit 3ab3556); não foi gerada pelo Claude (origem a confirmar com o Tiago)",
+      "aprovado": "sim, para assinatura: o Tiago subiu o arquivo na main",
+      "assinado": "sim: execução 44774714035 do workflow de assinatura (commit 3ab3556, sucesso), artefato 14648119398",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json": {
+      "proposto": "sim: correção por área subida na main em 20/11/2026 (commit b7aa787); não foi gerada pelo Claude (origem a confirmar com o Tiago)",
+      "aprovado": "sim, para assinatura: o Tiago subiu o arquivo na main",
+      "assinado": "sim: execução 44794359438 do workflow de assinatura (commit b7aa787, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado (foto do Tiago mostra 1.12.297 instalada, compatível com 294 + 295 + 2 complementos; sem registro de instalação confirmado)",
+      "validado": "não confirmado"
+    },
+    "1.12.298": {
+      "proposto": "sim: pacote completo subido na main em 20/11/2026 (commit 9a86cc9); não foi gerado pelo Claude",
+      "aprovado": "sim, para assinatura: o Tiago subiu o arquivo na main",
+      "assinado": "sim: execução 44797870274 do workflow de assinatura (commit 9a86cc9, sucesso)",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.299": {
+      "proposto": "sim: gerado pelo Claude em 20/11/2026 (tools/gerar-financeiro-imc-1.12.299.cjs, PR #28 em rascunho)",
+      "aprovado": "sim: abordagem aprovada pelo Tiago às 18:55 de 20/11; ele subiu o arquivo na main (commit 0f06f40, byte a byte igual ao gerado)",
+      "assinado": "sim: execução 44839477648 do workflow de assinatura (commit 0f06f40, sucesso), artefato 14678944741",
+      "publicado": "não confirmado",
+      "instalado": "não confirmado",
+      "validado": "não confirmado"
+    },
+    "1.12.300": {
+      "proposto": "sim: gerado pelo Claude em 20/11/2026 (tools/gerar-duplicados-1.12.300.cjs, PR #28 em rascunho); inclui o 1.12.299",
+      "aprovado": "sim: o Tiago subiu o arquivo na main (commit 39c35e1, byte a byte igual ao gerado)",
+      "assinado": "sim: execução 44849098710 do workflow de assinatura (commit 39c35e1, \"Assinado e conferido\"), artefato 14684233109",
+      "publicado": "sim: o Tiago publicou pelo app (\"Publicar para Android e iPhone\"); a tela confirmou \"Versão 1.12.300 confirmada para professor e alunos no Android, iPhone e navegador\" (prints de 21/11/2026 11:25-11:26)",
+      "instalado": "sim: no aparelho do Tiago (Xiaomi), \"Versão instalada: 1.12.300\" (print 21/11/2026 11:27) e confirmação dele (\"Sim\", 21/11/2026 13:03)",
+      "validado": "sim, por relato do Tiago (21/11/2026 15:38: \"os testes no Android e no iPhone… foi feito, deu certo\"), sem prints e sem o detalhe de cada função testada (mensalidade substituída, IMC por idade, quadro de pagamentos repetidos, app web no iPhone)"
+    },
+    "1.12.301": {
+      "proposto": "sim: gerado pelo Claude em 21/11/2026 (tools/gerar-publicar-erro-1.12.301.cjs, PR #36)",
+      "aprovado": "sim: o Tiago subiu o arquivo na main (commit ee472a7, byte a byte igual ao gerado) e aprovou juntar o PR #36 (21/11 18:20)",
+      "assinado": "sim: execução 44942130415 do workflow de assinatura (commit ee472a7, \"Assinado e conferido\"; conferência antes de assinar aprovada, com aviso de bloco alterado sem autorização versionada naquele momento), artefato 14721852272",
+      "publicado": "não confirmado",
+      "instalado": "sim: no aparelho do Tiago, por confirmação dele (\"Cara eu já instalei\", 21/11/2026 18:37), sem print",
+      "validado": "não confirmado"
+    },
+    "1.12.302": {
+      "proposto": "sim: gerado pelo Claude em 22/11/2026 (tools/gerar-nome-feedbacks-1.12.302.cjs), pedido do Tiago às 11:31 e aprovado às 11:36",
+      "aprovado": "sim: o Tiago pediu para juntar o PR #40 (\"pode juntar\", 22/11/2026 12:04); merge 2d00cb4 feito pelo Claude",
+      "assinado": "sim: execução 45041744787 do workflow de assinatura (conferência antes de assinar aprovada, \"Assinado e conferido\"), artefato 14761878109; pré-lançamento conteudo-45041744787-1 com o arquivo assinado (SHA-256 7cc16b50bed36d72bad5d89a9db8167e71cd8f8b9704147831f44b65f45e78c6)",
+      "publicado": "não confirmado",
+      "instalado": "não separadamente: o Tiago instalou o 1.12.304, que inclui este pacote (22/11/2026 15:30)",
+      "validado": "não confirmado"
+    },
+    "1.12.303": {
+      "proposto": "sim: gerado pelo Claude em 22/11/2026 (tools/gerar-cartoes-separados-1.12.303.cjs), pedido do Tiago às 12:20",
+      "aprovado": "sim: o Tiago pediu para juntar (\"pode juntar as duas atualizações numa só\", 22/11/2026 12:45); merge 20e9af1 feito pelo Claude",
+      "assinado": "sim: execução 45045674146 do workflow de assinatura (conferência antes de assinar aprovada, \"Assinado e conferido\"), artefato 14763437112; pré-lançamento conteudo-45045674146-1 (arquivo assinado SHA-256 11d169aa296889c4bc01e489564c00a286b4bfb7d9d76a009cf3361f2a2fd19b)",
+      "publicado": "não",
+      "instalado": "não separadamente: o Tiago instalou o 1.12.304, que inclui este pacote (22/11/2026 15:30)",
+      "validado": "não"
+    },
+    "1.12.304": {
+      "proposto": "sim: gerado pelo Claude em 22/11/2026 (tools/gerar-icones-perfil-aluno-1.12.304.cjs), pedido do Tiago às 12:41 (foto do Perfil do aluno)",
+      "aprovado": "sim: o Tiago pediu às 12:45 para juntar as duas atualizações; merge bf178b8 (PR #42) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45046266345 (conferência antes de assinar aprovada, \"Assinado e conferido\"), artefato 14762824563; pré-lançamento conteudo-45046266345-1 (arquivo assinado SHA-256 30384d8f21ebaaff8cba050c26a66b669638de803d57bdab9a19cba2570a3f51)",
+      "publicado": "sim: o Tiago publicou para os alunos manualmente (\"Já foi publicado… eu publiquei manualmente\", 22/11/2026 15:47), sem print",
+      "instalado": "sim: \"Deu certo\" (Tiago, 22/11/2026 15:30), sem print",
+      "validado": "parcial: o Tiago disse que deu certo; sem print das telas novas"
+    },
+    "1.12.305": {
+      "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-arquivado-fora-da-agenda-1.12.305.cjs), pedido do Tiago às 07:06 (foto da aluna arquivada na Semana) e decisão dele às 07:13 (despertador das aulas para, cobrança continua)",
+      "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~07:30, pela pergunta no app); merge 301cb37 (PR #45) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45166321377 (conferência antes de assinar aprovada, \"Assinar e verificar com a chave oficial\" ok), artefato 14813604551; pré-lançamento conteudo-45166321377-1 (arquivo assinado SHA-256 398902bc3ea0e5955cd6c754352def4a829be8dcc9f05d96f4d960d4d6c6b1e9; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "não separadamente: o Tiago instalou o 1.12.309, que inclui este pacote (24/11/2026)",
+      "validado": "não"
+    },
+    "1.12.306": {
+      "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-arquivar-sem-pagamento-1.12.306.cjs), pedido do Tiago às 07:13 (arquivar sozinho quem não paga, cobrança continua) e escolha dele às ~07:30 (automático, 5 dias)",
+      "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~09:20, pela pergunta no app); merge 9b0e795 (PR #46) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45173739915 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14816934064; pré-lançamento conteudo-45173739915-1 (arquivo assinado SHA-256 6babccbaeae6f37e1bdf7e86d1de3b269988536bdae30ba444065e757cc3ad56; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "não separadamente: o Tiago instalou o 1.12.309, que inclui este pacote (24/11/2026)",
+      "validado": "não"
+    },
+    "1.12.307": {
+      "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-carga-da-ficha-1.12.307.cjs), pedido do Tiago às 17:41 (\"Não tá atualizando os pesos\") e escolhas dele às ~17:50 (\"Atualizar a ficha\"; treinos registrados pelos dois)",
+      "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~18:40, pela pergunta no app); merge 313332f (PR #47) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45281622887 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14869582346; pré-lançamento conteudo-45281622887-1 (arquivo assinado SHA-256 06e394599ab06527b2a06237c0a84351fedf012075a727ad8a32ca6913965932; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "não separadamente: o Tiago instalou o 1.12.309, que inclui este pacote (24/11/2026)",
+      "validado": "não"
+    },
+    "1.12.308": {
+      "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-feedback-cor-do-tema-1.12.308.cjs), pedido do Tiago às 18:47 (cartão de feedback \"saiu Verde\" e a janela de feedbacks \"só ele tá verde\"; conferir com todas as cores)",
+      "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~21:33, pela pergunta no app); merge 1b15a8f (PR #48) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45305916001 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14880817003; pré-lançamento conteudo-45305916001-1 (arquivo assinado SHA-256 239664e10348ff4718af6c0af162b6ec37c82231e0cabcd6a074babf355d6f2b; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "não separadamente: o Tiago instalou o 1.12.309, que inclui este pacote (24/11/2026)",
+      "validado": "não"
+    },
+    "1.12.309": {
+      "proposto": "sim: gerado pelo Claude em 23/11/2026 (tools/gerar-simbolo-feedback-1.12.309.cjs), pedido do Tiago às 21:36 (\"eles têm que ter o próprio ícone deles\") e escolha dele às ~21:45 (\"Símbolo próprio (Recomendado)\", com o símbolo indo ao Firebase na área do aluno)",
+      "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (23/11/2026, ~23:00, pela pergunta no app); merge 4ba6655 (PR #49) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45316649873 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14885845460; pré-lançamento conteudo-45316649873-1 (arquivo assinado SHA-256 dcebb4705516e9e591495d78f76262a5ea690c80424d6f319aeafe3cf096272c; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "sim: no aparelho do Tiago (Xiaomi): print do Mais às 23:51 de 23/11/2026 com \"Nome e símbolo dos cartões de feedback.\" (texto que só existe no 1.12.309) e confirmação dele na pergunta do app (\"Sim, instalei\", madrugada de 24/11/2026)",
+      "validado": "não"
+    },
+    "1.12.310": {
+      "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-sons-e-alertas-1.12.310.cjs), pedido do Tiago às 23:53 de 23/11 (\"não parece que essas duas opções são a mesma coisa\") e escolha dele na pergunta do app (\"Só Sons e alertas (Recomendado)\")",
+      "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (24/11/2026, ~07:00, pela pergunta no app); merge 4e63530 (PR #50) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45380753080 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14914356152; pré-lançamento conteudo-45380753080-1 (arquivo assinado SHA-256 5779084a0d9d76e766e1f0f70acbca0d628498304b3ba22977ee55b9a42f4e4c; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.311": {
+      "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-aviso-cadastro-1.12.311.cjs), pedido do Tiago às 10:05 (aviso de cadastro \"na tela bloqueada\" para agilizar) e escolha dele na pergunta do app (\"Push com Firebase (Recomendado)\"); fase 3 de 3 (funções do Firebase no PR #51 e APK 1.211 no PR #52)",
+      "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (24/11/2026, 11:25, no chat); merge c5f6941 (PR #53) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45425545030 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14936418032; pré-lançamento conteudo-45425545030-1 (arquivo assinado SHA-256 a3dd3a08fff07233347b8c7a4da5315d0c812ad2a2bf614d0ed8cb23cb59a9b4; sem a assinatura, idêntico ao proposto). Não instalar: usa a ponte do push, que o APK 1.211 local não tem; substituído pelo 1.12.312",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.312": {
+      "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-aviso-local-1.12.312.cjs), pedido do Tiago às 10:05 e mudança de plano dele às 11:32 (\"era só o próprio aplicativo notificar\"; escolheu \"Sim, do meu jeito (Recomendado)\"); precisa do APK 1.211 local (PR #52)",
+      "aprovado": "sim: o Tiago escolheu \"Pode juntar e gerar o app (Recomendado)\" (24/11/2026, ~11:40, pergunta no app); merge 0c4f19b (PR #54) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45467647035 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14954039302; pré-lançamento conteudo-45467647035-1 (arquivo assinado SHA-256 1a64a5ef774f1b4b53e38f45cee7f01a4d5656b6629fa5325abd4fbe3a4cd4ad; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.313": {
+      "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-aviso-relogio-1.12.313.cjs), pedido do Tiago às 15:17 e 15:54 (Smartwatch \"para vários modelos\"; os alunos sem o cartão) e escolha dele na pergunta do app (\"Avisos em qualquer relógio (Recomendado)\"); precisa do APK 1.212 (PR #57)",
+      "aprovado": "sim: o Tiago escolheu \"Pode juntar e gerar (Recomendado)\" (24/11/2026, pergunta no app, junto com o #55 e o #57); merge ce732ba (PR #58) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45497636418 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14968419737; pré-lançamento conteudo-45497636418-1 (arquivo assinado SHA-256 9ddd17ffe0fae1b8d51bd7282a5040b7458c74a8d6d5869a76f46c5bf191f3b6; sem a assinatura, idêntico ao proposto). Precisa do APK 1.212 (release android-1.212-conteudo-1.12.269-45496896284)",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.314": {
+      "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-treino-texto-1.12.314.cjs), pedido do Tiago às 18:49 (colar a prescrição em texto; \"Orientações + colar texto\" e \"Também montar os exercícios\"; regra do card de cardio) e ajuste das 20:46 (poder tirar o \"Como fazer\" e botão \"Orientações\" para o aluno ler); parte da referência 1.12.313/419, que ainda depende do registro do PR #59",
+      "aprovado": "sim: o Tiago respondeu \"Ok pode fazer\" (24/11/2026 21:11) à pergunta \"Pode juntar o #59 e o #60 e assinar?\"; merge 99b1761 (PR #60) feito pelo Claude depois do CI verde, após o #59 (79aa842)",
+      "assinado": "sim: execução 45525434192 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14981153914; pré-lançamento conteudo-45525434192-1 (arquivo assinado SHA-256 cf67cf77bcd708bad30ea9e4d962d815807dc9318729eff2e29f4d2d719bc958; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "sim: no aparelho do Tiago (Xiaomi): prints do Tiago do Perfil do aluno no Xiaomi (24/11/2026 21:39–21:40), com os botões \"Importar treino por texto\" no cartão Aluno e ficha e na ficha vazia, que só existem no 1.12.314",
+      "validado": "não"
+    },
+    "1.12.315": {
+      "proposto": "sim: gerado pelo Claude em 24/11/2026 (tools/gerar-criar-treino-manual-1.12.315.cjs), pedido do Tiago às 21:40 com print da ficha vazia circulada (tirar o quadro e pôr Criar treino manual entre os botões do Aluno e ficha); parte da referência 1.12.314/420, que depende do registro do PR #61",
+      "aprovado": "sim: o Tiago respondeu \"Pode juntar\" (24/11/2026 21:54) à pergunta \"Pode juntar o #61 e o #62 e assinar o 1.12.315?\"; merge a47c38a (PR #62) feito pelo Claude depois do CI verde, após o #61 (642e4da)",
+      "assinado": "sim: execução 45529654324 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok), artefato 14984605220; pré-lançamento conteudo-45529654324-1 (arquivo assinado SHA-256 7eae501d3f3f29d30dd810c02ae8bef62256edd47dc2b2d3f8b6f190667b0d6c; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.316": {
+      "proposto": "sim: gerado pelo Claude em 25/11/2026 (tools/gerar-smartwatch-no-treino-1.12.316.cjs), pedido do Tiago às 18:59 e 21:06 (chave \"quero / não quero smartwatch\" em Mais > Smartwatch, ícone do relógio de volta ao treino e o que for realista mandar ao relógio); parte da referência 1.12.315/421, que depende do registro do PR #63",
+      "aprovado": "sim: o Tiago respondeu \"Pode juntar então\" (25/11/2026 21:55) à pergunta \"Pode juntar o #63 e o #66 e assinar o 1.12.316?\"; merges 417ca8d (PR #63) e dfb8204 (PR #66) feitos pelo Claude depois do CI verde",
+      "assinado": "sim: execução 45739327113 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok); pré-lançamento conteudo-45739327113-1 (arquivo assinado SHA-256 6c4bcb07b93b5ec69623ad2e47e0e4d77af3b8536dc93ccafb6c59a151f6716a; sem a assinatura, idêntico ao proposto)",
+      "publicado": "não",
+      "instalado": "sim: no aparelho do Tiago (Xiaomi): prints de Mais > Smartwatch com a chave \"Usar smartwatch\" (25/11/2026 22:07, só existe no 1.12.316) e a mensagem dele \"A parte de aparecer o íconezinho lá no [treino] deu certo\" (22:08)",
+      "validado": "não"
+    },
+    "1.12.317": {
+      "proposto": "sim: gerado pelo Claude em 26/11/2026 (tools/gerar-cronometro-livre-1.12.317.cjs), pedido do Tiago às 18:07 e 18:10 (cronômetro livre ao lado do tempo da aula; \"Última\" no lugar da meta nas séries por tempo; só no professor); parte da referência 1.12.316/422, que depende do registro do PR #67",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.319": {
+      "proposto": "sim: o Tiago subiu o arquivo pronto no chat (28/11/2026, ~07:52), \"Dobras 3 e 7\" (Jackson–Pollock de 3 ou 7 dobras na avaliação); não foi gerado pelo Claude nesta sessão. Diz preservar as fotos do 1.12.318, pacote do qual não há arquivo, gerador nem registro nesta árvore — ver nota abaixo. O Claude conferiu o conteúdo (fórmulas batem com Jackson–Pollock/Siri publicadas, pontos de coleta corretos por sexo, trava de comparação entre protocolos diferentes) e achou um problema: avaliacoes.html triplicou de tamanho (3,27 → 10,15 MB) porque 8 das 22 fotos do guia estavam em PNG (deveriam ser JPEG/WebP)",
+      "aprovado": "não (substituído pelo 1.12.320, que o contém com as mesmas fotos recodificadas)",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.320": {
+      "proposto": "sim: o Tiago subiu o arquivo pronto no chat (28/11/2026, ~08:00) com equipe/canonico/alteracoes-autorizadas/1.12.320.json, corrigindo o 1.12.319 (limite de 25 MB para upload no site); não foi gerado pelo Claude nesta sessão. O Claude conferiu: index.html, professor.html e cadastro.html idênticos byte a byte ao 1.12.319; em avaliacoes.html, o código é idêntico ao 1.12.319 tirando os blobs de imagem, e as 8 fotos recodificadas de PNG para WebP batem pixel a pixel com o original (mesma dimensão, diferença máxima de pixel = 0, portanto sem perda). Pacote final 23,13 MB. Mesma ressalva do 1.12.319 sobre a falta de registro do 1.12.318",
+      "aprovado": "sim: o Tiago escolheu \"Mesclar e assinar já\" (28/11/2026, ~08:14, pergunta no app), ciente de que faltava o teste no Chrome; merge a5cbe9d (PR #70) feito pelo Claude depois do CI verde",
+      "assinado": "sim: execução 46143991725 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok); pré-lançamento conteudo-46143991725-1 (arquivo assinado SHA-256 8ed6d70fc0d537e70f973c5ecfdf683429e855025b431281637bfd3b2fb06a0f; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.322": {
+      "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-corrigir-lista-aprovacao-1.12.322.cjs), em resposta a bug urgente reportado pelo Tiago (prints + \"Urgente\", 30/11/2026): a tela \"Alunos para aprovar\" não carregava (\"permissões do Firebase\"). Causa raiz: a consulta Firestore de professor.html só filtrava professorId, sem perfil==\"aluno\"; a regra de list publicada em 28/11 (PR #72) exige os dois filtros na própria consulta. Corrige só essa consulta, no código do app; não mexe em firebase/firestore.rules. Parte da referência 1.12.320/426 (PR #71 já mesclado na main).",
+      "aprovado": "sim: Tiago autorizou (\"Sim arrumar logo\", 30/11/2026) depois de perguntado se eu devia mesclar os registros #69/#71 e seguir com a assinatura do 1.12.322",
+      "assinado": "sim: execução 46435322036 (\"Conferir regressão antes de assinar\" e \"Assinar e verificar com a chave oficial\" ok, automático no push à main); pré-lançamento conteudo-46435322036-1 (arquivo assinado SHA-256 76db8ee8f4f3a89a9974bee67ef02c9cd23c7a5b8843f83076011edfef664908; sem a assinatura, idêntico ao proposto, conferido pelo Claude)",
+      "publicado": "não: o Tiago tentou publicar pelo app (\"Publicar para Android e iPhone\"), o upload terminou (22,1/22,1 MB) mas a confirmação falhou (\"Publicação não confirmada... Não foi possível concluir agora. Tente novamente.\", print 30/11/2026 10:19); causa ainda não encontrada (ver equipe/ESTADO.md)",
+      "instalado": "sim: no aparelho do Tiago, por importação local (não pela publicação, que falhou); confirmação dele (\"deu certo voltou consegui aprovar a Luna agora\", 30/11/2026 ~10:24), validando a própria tela corrigida",
+      "validado": "em parte: só a tela \"Alunos para aprovar\" (a que estava quebrada) foi confirmada funcionando no aparelho real; o resto do 1.12.322 (idêntico ao 1.12.320 fora dessa consulta) segue sem validação própria em aparelho"
+    },
+    "1.12.323": {
+      "proposto": "sim: gerado pelo Claude em 30/11/2026 (tools/gerar-pagamento-pendente-1.12.323.cjs, SHA-256 do pacote 6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d), a pedido do Tiago (chat): tela de bloqueio com Pix e WhatsApp, na cor que o aluno escolheu, quando a mensalidade vence e o aluno é arquivado por inadimplência; seção nova \"Pagamento pendente\" em Alunos para ver e desbloquear. Desbloqueio sempre manual (reaproveita o botão Reativar aluno que já existia). Parte da referência 1.12.322/428. Autorização em equipe/canonico/alteracoes-autorizadas/1.12.323.json.",
+      "aprovado": "sim: Tiago aprovou o visual num ensaio HTML (com seletor de cor e de situação do aluno) antes da implementação final (\"O resto ficou bom\", 30/11/2026), confirmou o visual do código real no PR #87 (\"Perfeito isso mesmo\", 30/11/2026, depois de eu corrigir um bug na própria prévia — evento ap-student-ready não disparado — não no código do pacote), e autorizou mesclar e assinar (\"Sim\", 30/11/2026).",
+      "assinado": "sim: PR #87 mesclado (commit 022d2cec6e566d4837f0326568bc3d8612abf887); execução 46458252057 (\"Conferir regressão antes de assinar\" e assinatura automática ok, disparada pelo push de .agenda.json à main); pré-lançamento conteudo-46458252057-1 (arquivo assinado SHA-256 acffd9da4c1fff1421262a39abd64123546429e44d0e831a8c10e4813bf74917; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "sim: o Tiago publicou pelo app (\"Publicar para Android e iPhone\") e o servidor confirmou (print 30/11/2026 13:43: \"Versão 1.12.323 confirmada para professor e alunos no Android, iPhone e navegador\"), depois que o Worker corrigido (PR #90, redirect:'manual') foi publicado no Sites",
+      "instalado": "sim: no aparelho do Tiago, recebido pela publicação do servidor; print do Tiago (30/11/2026 19:08, Atualizar aplicativo: \"Versão instalada: 1.12.323\")",
+      "validado": "não"
+    },
+    "1.12.324": {
+      "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-fichas-por-dia-1.12.324.cjs a partir de 1.12.323/429; SHA-256 5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8",
+      "aprovado": "sim: Tiago aprovou no chat (\"Tá tudo aprovado pode ir mesclar\", 30/11/2026 23:39) depois de ver as prévias do app do aluno (quarta e sábado).",
+      "assinado": "sim: PR #95 mesclado (commit d1e650418734fe2a2855389f373ea87eeb216363); execução 46570099283 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46570099283-1 (arquivo assinado SHA-256 b4db5e665850575788a17e8732c433570661e21b7695789d17c6e8d246eda6ba; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.325": {
+      "proposto": "sim: PR do Claude (30/11/2026), gerado por tools/gerar-treino-dupla-1.12.325.cjs a partir de 1.12.324/430; SHA-256 e85b0a70898e7b5dc9ea181dfd0a60329278bd02c6d08f8af11548903d9143d3",
+      "aprovado": "sim: Tiago aprovou no chat (\"Pode mesclar\", 01/12/2026 00:35) depois de ver as prévias do treino do professor (sem dupla, dois intervalos, Aluno 2 terminando primeiro).",
+      "assinado": "sim: PR #97 mesclado (commit 9f4fcb97969a27e0a947c2d4dd3f978af2a8e5b2); execução 46576838068 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46576838068-1 (arquivo assinado SHA-256 f7920dc271f857b78ba1e43189923a76e0512ba586ec62d1bc2bdde8d0a9166d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.326": {
+      "proposto": "sim: PR em rascunho do Claude (01/12/2026, issue #99), gerado por tools/gerar-descanso-aluno-fora-do-app-1.12.326.cjs a partir de 1.12.325/431; SHA-256 5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32",
+      "aprovado": "sim: Tiago autorizou mesclar e assinar no chat (\"S\", 01/12/2026 06:33), depois da análise da issue #99.",
+      "assinado": "sim: PR #100 mesclado (commit 130d6b46f91666fc7cbefe0691324bb3aa7683cc); execução 46627894782 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46627894782-1 (arquivo assinado SHA-256 ff28c3f9074ece434957f11f096038bb23d2b7775b203daba0654d73b1ac61a9; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.327": {
+      "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-dupla-com-nomes-1.12.327.cjs a partir de 1.12.326/432; SHA-256 8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65",
+      "aprovado": "sim: Tiago aprovou no chat (\"Beleza pode colocar\", 01/12/2026 06:57) depois de ver as prévias (janela dos nomes, intervalos nomeados, faixa arrastada).",
+      "assinado": "sim: PR #102 mesclado (commit e2017894e340b874b7f1ac44e07beca877603bc7); execução 46631740737 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46631740737-1 (arquivo assinado SHA-256 0b70042af7b39106a9b4e15d5368dbc96151499db76c56932f4785d95f6ffa29; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "não",
+      "instalado": "sim: no aparelho do Tiago; ele confirmou no chat (01/12/2026 07:17: \"Funcionou perfeitamente tanto nome quanto o disparo do tempo depois quando acabou o descanso\").",
+      "validado": "parcial: Tiago validou no aparelho dele a dupla com nomes e o aviso de fim de descanso (07:17). Falta confirmar o descanso do aluno fora do app (1.12.326) no celular de um aluno Android."
+    },
+    "1.12.328": {
+      "proposto": "sim: PR do Claude (01/12/2026), gerado por tools/gerar-aluno-so-dias-1.12.328.cjs a partir de 1.12.327/433; SHA-256 1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c",
+      "aprovado": "sim: Tiago aprovou no chat (\"Sim pode\", 01/12/2026 13:34) depois de ver a prévia de Meus treinos.",
+      "assinado": "sim: PR #105 mesclado (commit 243cf818291d4202593de4997eb2dc6ba9286798); execução 46704833420; pré-lançamento conteudo-46704833420-1 (assinado SHA-256 4b449e83aefd4e44989e4fd62532c90bc9268e2d9c9f934ae5c6bdc2ce0d37d4; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.329": {
+      "proposto": "sim: PR #107 do Claude (01/12/2026), gerado por tools/gerar-avaliacao-automatica-1.12.329.cjs a partir de 1.12.328/434; SHA-256 55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344",
+      "aprovado": "sim: Tiago aprovou no chat (\"Se você falou que tá certo tá certo ... agora me devolvo para instalar\", 01/12/2026 17:34), depois de decidir que as fotos não vão para o app (17:27).",
+      "assinado": "sim: PR #107 mesclado (commit c1898a51793e4c26e3086921e8f1022fc79999cc); execução 46750394009 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46750394009-1 (arquivo assinado SHA-256 94de075617f21bb7ded4d587fb97762304ce4d04e23ebc41dea5555780304cfa; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.330": {
+      "proposto": "sim: PR #114 do Claude (02/12/2026), gerado por tools/gerar-contato-professor-1.12.330.cjs a partir de 1.12.329/435; SHA-256 f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3",
+      "aprovado": "sim: Tiago aprovou no chat (\"pode prosseguir você já fez pode prosseguir em paz alterações\", 02/12/2026 06:59), depois de ajustar o lugar do WhatsApp e o ícone do grupo (06:49).",
+      "assinado": "sim: PR #114 mesclado (commit bf400b835fecbef1cdfb104b934566a749d4270d); execução 46866445836 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46866445836-1 (arquivo assinado SHA-256 2a063be1b45b1f814b4c7fe58317d20be61b70019c84fee4bcbda0deb7678a0d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.331": {
+      "proposto": "sim: PR #116 do Claude (02/12/2026), gerado por tools/gerar-evolucao-sem-fotos-1.12.331.cjs a partir de 1.12.330/436; SHA-256 3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e",
+      "aprovado": "sim: Tiago pediu no chat (\"Só essa aba fotos some\", 02/12/2026 07:44), depois de ver o site do aluno ainda com a aba Fotos.",
+      "assinado": "sim: PR #116 mesclado (commit 5d256fd60ff72a482dbf8f5d878462c6175489cc); execução 46874437318 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46874437318-1 (arquivo assinado SHA-256 56c3e2304cea6f0dac4b5ac69efd401491e34ba6f5304ae09b1c03526eeaf677; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.332": {
+      "proposto": "sim: PR #120 do Claude (02/12/2026), gerado por tools/gerar-bloqueio-atraso-1.12.332.cjs a partir de 1.12.331/437; SHA-256 5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6",
+      "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 08:59), depois de ver a tela de mensalidade pendente nas 8 cores de tema.",
+      "assinado": "sim: PR #120 mesclado (commit fb019eb926e9dd0f93d55fe19b331af96cc27858); execução 46887146024 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46887146024-1 (arquivo assinado SHA-256 45973acb9d6e1086dc236e757ac11cecfe94eb1bee9aa7ae72c081364069fb5d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "não",
+      "instalado": "sim: Tiago confirmou no chat (\"Já estalei\", 02/12/2026 09:13) que importou o arquivo assinado conteudo-46887146024-1 no app dele.",
+      "validado": "não"
+    },
+    "1.12.333": {
+      "proposto": "sim: PR #124 do Claude (02/12/2026), gerado por tools/gerar-evolucao-primeira-carga-1.12.333.cjs a partir de 1.12.332/438; SHA-256 fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119",
+      "aprovado": "sim: Tiago aprovou no chat (\"aprova a 333\", 02/12/2026 09:44).",
+      "assinado": "sim: PR #124 mesclado (commit 6a3032255c9fe34817f4fd90385214baa9193cd9); execução 46894856094 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46894856094-1 (arquivo assinado SHA-256 13bd6077b90fd2125514b9e405a1e7c498612cdc7d8e462f05b376a1625a49ca; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "sim (site do aluno): execução 46896760113 do Publicar site do aluno (02/12/2026 ~09:55, Tiago: \"Eu quero instalar, pode fazer o app\"), já com o site instalável (PR #126), agenda-personal-bdb58.web.app.",
+      "instalado": "sim: Tiago confirmou no chat (\"eu já instalei 33\", 02/12/2026 14:42) que instalou o 1.12.333 assinado (conteudo-46894856094-1) no app dele.",
+      "validado": "não"
+    },
+    "1.12.334": {
+      "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-servidor-firebase-1.12.334.cjs a partir de 1.12.333/439; SHA-256 8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075",
+      "aprovado": "sim: Tiago aprovou no chat (\"Aprovo\", 02/12/2026 14:50), depois de publicar as regras do Firestore (14:46).",
+      "assinado": "sim: PR #136 mesclado (commit ddca60f1538ef3086bfde7db422215fabf9ab1c1); execução 46950215824 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46950215824-1 (arquivo assinado SHA-256 3a9c87d622c25bbbe4f26bd4f32494d082258db7d2e1857c0ef88252219e27b6; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "sim (app): Tiago publicou pela Central de atualizações (02/12/2026 15:23). Site do aluno: pela sincronização automática.",
+      "instalado": "sim: Tiago confirmou no chat (\"Eu já instalei\", 02/12/2026 15:24) e publicou o 1.12.334 pelo app (print 15:23: \"Versão 1.12.334 confirmada para professor e alunos\").",
+      "validado": "não"
+    },
+    "1.12.335": {
+      "proposto": "sim: PR em rascunho do Claude (02/12/2026), gerado por tools/gerar-evolucao-media-1.12.335.cjs a partir de 1.12.334/440; SHA-256 a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa",
+      "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 15:58), depois de ver as capturas do resumo (sobe e cai).",
+      "assinado": "sim: PR #139 mesclado (commit 6c5991b7f240eda0fc7449cbab5910b4b6d2ce30); execução 46958770729 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46958770729-1 (arquivo assinado SHA-256 86736c18ce383f254a38f90899ec9d78ea250b50a6c3a12ec48f3fdf1cf0e5cc; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "sim: Tiago publicou pelo app; site do aluno pela sincronização (execução de 02/12/2026 20:20Z).",
+      "instalado": "sim: Tiago confirmou no chat (\"Já foi instalado já foi conferido tá tudo certo\", 02/12/2026 16:21).",
+      "validado": "não"
+    },
+    "1.12.336": {
+      "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-publicar-pelo-github-1.12.336.cjs a partir de 1.12.335/441; SHA-256 bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b",
+      "aprovado": "sim: Tiago aprovou no chat (\"Aprovado\", 02/12/2026 18:11), depois de ver as capturas da Central (chave e publicação concluída).",
+      "assinado": "sim: PR #146 mesclado; execução 46982868009 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46982868009-1 (arquivo assinado SHA-256 feffcc860e81f4c7df2e5dd8dacf8797d6e07a4023fcdffd246929109c998e1a; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "sim: pelo botão Publicar do app (GitHub → publicar-site-aluno.yml), 02/12/2026 19:04; primeira publicação sem o servidor do ChatGPT.",
+      "instalado": "sim: Tiago instalou e publicou pelo botão novo da Central (print \"Publicação concluída · Versão 1.12.336\", 02/12/2026 19:04).",
+      "validado": "sim (botão Publicar): publicação concluída no aparelho do Tiago com a chave de publicação."
+    },
+    "1.12.337": {
+      "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sem-imagem-fundo-1.12.337.cjs a partir de 1.12.336/442; SHA-256 4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38",
+      "aprovado": "sim: Tiago aprovou no chat (\"Beleza está coberta… vai lá atualiza no site direto para o aluno\", 02/12/2026 19:30), depois de ver a captura e o teste pelo caminho Perfil → Configurações.",
+      "assinado": "sim: PR #149 mesclado; execução 46995810958 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-46995810958-1 (arquivo assinado SHA-256 0bdc6fae4bca9418f7bc3ee3ebe7187d86718902c165f115b0574d140f34840d; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "sim (site do aluno): publicar-site-aluno.yml a pedido do Tiago (19:30), concluído 02/12/2026 19:45.",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.338": {
+      "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-foto-perfil-firebase-1.12.338.cjs a partir de 1.12.337/443; SHA-256 237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99",
+      "aprovado": "sim: Tiago aprovou no chat (\"Pode fazer\", 02/12/2026 20:16), depois de publicar as regras do Firestore (20:15).",
+      "assinado": "sim: PR #152 mesclado; execução 47002687011 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47002687011-1 (arquivo assinado SHA-256 48e6e0e3c710fc7bc574d23dada3885c4047c23400c71e8e97e404766f7d56c3; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "sim: pelo botão Publicar do app (Tiago, confirmado 02/12/2026 21:41).",
+      "instalado": "sim: Tiago confirmou no chat (\"Já foi publicado\", 02/12/2026 21:41).",
+      "validado": "não"
+    },
+    "1.12.339": {
+      "proposto": "sim: PR do Claude (02/12/2026), gerado por tools/gerar-sons-firebase-1.12.339.cjs a partir de 1.12.338/444; SHA-256 e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da",
+      "aprovado": "sim: Tiago aprovou no chat (\"pode fazer tá aprovado\", 02/12/2026 21:41), depois de publicar as regras do Firestore (21:39).",
+      "assinado": "sim: PR #154 mesclado; execução 47014146386 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47014146386-1 (arquivo assinado SHA-256 007720c180587193e9b58d785c12822335b781902ca0df8fb558289b18878442; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "sim: pelo botão Publicar do app (Tiago, 02/12/2026 22:15).",
+      "instalado": "sim: Tiago confirmou no chat (\"já instalei já publiquei\", 02/12/2026 22:15).",
+      "validado": "não"
+    },
+    "1.12.340": {
+      "proposto": "sim: PR do Claude (03/12/2026), gerado por tools/gerar-biblioteca-sons-1.12.340.cjs a partir de 1.12.339/445; SHA-256 0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1",
+      "aprovado": "sim: Tiago aprovou no chat (\"Tá aprovado\", 02/12/2026 23:58), depois de ver a captura da lista.",
+      "assinado": "sim: PR #157 mesclado; execução 47032213919 (conferência antes de assinar e assinatura ok); pré-lançamento conteudo-47032213919-1 (arquivo assinado SHA-256 f5cc58d0ca74e632d09ba4119aab9e10dde07c1b791fa4dd9c36326e94fdd0bd; sem a assinatura, idêntico ao proposto, conferido pelo Claude).",
+      "publicado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
+      "instalado": "sim: Tiago, 03/12/2026 08:05, conforme dossiê de transição.",
+      "validado": "não"
+    },
+    "1.12.342": {
+      "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-342.cjs a partir de 1.12.340/446 (devedores sem arquivar sozinho + Evolução física do rascunho #163 corrigida); SHA-256 8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7",
+      "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 18:40 (Finalmente está perfeito, bora lá) e autorizou merge e assinatura, sem publicar",
+      "assinado": "sim: PR #174 mesclado na main (7b9ede9); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47711706372-1 (arquivo ...-Assinado.agenda.json), que não é o latest",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.343": {
+      "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-343.cjs a partir de 1.12.342/448 (anel Evolução geral e frase do troféu na Resumo); SHA-256 9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d",
+      "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 19:03 ('Beleza pode publicar me devolve aqui')",
+      "assinado": "sim: PR #176 mesclado na main (ff2cbb2); o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47713891664-1 (arquivo ...-Assinado.agenda.json)",
+      "publicado": "sim: fluxo Publicar site do aluno (execução 47714644185, 06/12/2026 ~19:15, versão 1.12.343) terminou com sucesso no Firebase Hosting; a versão Android 'latest' do GitHub não mudou",
+      "instalado": "sim: o Tiago confirmou no chat (06/12/2026 19:13, 'já instalei') a instalação do instalador assinado 1.12.343 no aparelho dele",
+      "validado": "não"
+    },
+    "1.12.344": {
+      "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-344.cjs a partir de 1.12.343/449 (aviso visual AP-002 e correções AP-004/005/006 da ponte); SHA-256 fa92000810ec1c4d0ed43a5adcef4877a9ec60889600d6014b988328a148198b",
+      "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:01 ('Pôde')",
+      "assinado": "sim: PR #180 mesclado na main; o fluxo Assinar atualizações (execução 47719804653) terminou com sucesso e criou o pré-lançamento conteudo-47719804653-1 (arquivo AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar-Assinado.agenda.json)",
+      "publicado": "sim: fluxo Publicar site do aluno (execução 47721431300, 06/12/2026 ~20:18, versão 1.12.344) terminou com sucesso no Firebase Hosting; as duas tentativas anteriores (47720376379 e 47721228082) falharam porque o status assinado ainda não estava na main; o instalador Android latest não foi tocado",
+      "instalado": "sim: o Tiago informou no chat (06/12/2026 20:16, 'eu instalei') e a tela do app mostrava Versão 1.12.344",
+      "validado": "não"
+    },
+    "1.12.345": {
+      "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-345.cjs a partir de 1.12.344/450 (renderAll leve: só redesenha a tela aberta); SHA-256 97c83f9c55f58b759c207ef19ba090f35900b06a7711f29c8ea3d16e38b97ac2",
+      "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 20:36 ('Pode')",
+      "assinado": "sim: PR #183 mesclado na main; o fluxo Assinar atualizações (execução 47723822129) terminou com sucesso e criou o pré-lançamento conteudo-47723822129-1",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.346": {
+      "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-346.cjs a partir de 1.12.345/451 (debounce das pesquisas); SHA-256 a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f",
+      "aprovado": "sim: o Tiago aprovou o pacote pronto em 06/12/2026 21:16 ('pode assinar')",
+      "assinado": "sim: PR #185 mesclado na main; o fluxo Assinar atualizações (execução 47728248211) terminou com sucesso e criou o pré-lançamento conteudo-47728248211-1",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.347": {
+      "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-347.cjs a partir de 1.12.346/452 (Painel e Reposições só quando abertos); SHA-256 feaac4d8b0ce9cbf4b0e02e6270ad5112bc3230a67d3e196b694ed49d3134188",
+      "aprovado": "sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema)",
+      "assinado": "sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar-Assinado.agenda.json); assinado junto com o 1.12.348, que o contém (PR #189 trouxe os dois commits; o PR #188 ficou redundante)",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.348": {
+      "proposto": "sim: PR do Claude (06/12/2026), gerado por tools/gerar-348.cjs a partir de 1.12.347/453 (cartão de convite do pet para aluno novo); SHA-256 77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3",
+      "aprovado": "sim: o Tiago aprovou em 06/12/2026 22:11 ('Pode', depois de ver o cartão e a regra de cor do tema)",
+      "assinado": "sim: PR #189 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47734905023-1 (arquivo AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar-Assinado.agenda.json)",
+      "publicado": "sim: fluxo Publicar site do aluno (execução 47830430952, 07/12/2026, versão 1.12.348) terminou com sucesso no Firebase Hosting, depois do ajuste do PR #191 (escolher o arquivo assinado pela versão); a tentativa anterior (47828827897) falhou por haver dois assinados no mesmo pré-lançamento",
+      "instalado": "sim: o Tiago informou no chat (07/12/2026 09:21, 'Eu instalei'); falta confirmar a versão que o app mostra",
+      "validado": "não"
+    },
+    "1.12.349": {
+      "proposto": "sim: PR do Claude (07/12/2026), gerado por tools/gerar-349.cjs a partir de 1.12.348/454 (aluno sem importar PDF e Compartilhar visível no Resumo); SHA-256 3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004",
+      "aprovado": "sim: o Tiago aprovou em 07/12/2026 10:16 ('Beleza pode assinar e me devolver aqui'), depois de ver a imagem de Compartilhar e a explicação do que mudou",
+      "assinado": "sim: PR #194 mesclado na main; o fluxo Assinar atualizações terminou com sucesso e criou o pré-lançamento conteudo-47840372157-1 (arquivo AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar-Assinado.agenda.json)",
+      "publicado": "sim: workflow Publicar site do aluno concluído com sucesso às 10:28 (07/12/2026), versão 1.12.349; confirmado pelo Tiago no site (13:38)",
+      "instalado": "não",
+      "validado": "parcial: o Tiago conferiu no site do aluno (PDF removido, Compartilhar visível no Resumo, cartão igual à referência); não testado em aparelho de aluno real"
+    },
+    "1.12.357": {
+      "proposto": "sim: PR #202 do Claude (08/12/2026), gerado por tools/gerar-357.cjs a partir de 1.12.349/455: PDF da avaliação em versão do aluno e versão do professor, texto do método com 25,0 e as 17 fotos de referência das medidas mais leves (vindas do 1.12.356, PR #200); SHA-256 791502a818334421e9f3a6adf8ebc7eac01e2a92787b207d269f4730fdd7ed79",
+      "aprovado": "sim: o Tiago aprovou o guia em 08/12/2026 07:20 ('Pode top de Ms') e às 07:31 pediu para juntar as fotos leves neste pacote 1.12.357",
+      "assinado": "sim: PR #202 mesclado pelo Tiago (08/12/2026 11:50 UTC); o fluxo Assinar atualizações (execução 48053636282) terminou com sucesso e criou o pré-lançamento conteudo-48053636282-1 (AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar-Assinado.agenda.json, 21562314 bytes, SHA-256 b41f3b322e8f3db5ee9f44540258411ee70f2e399e7c1558d1875da08e1b6dc8)",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.358": {
+      "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-358.cjs a partir de 1.12.357/463 (referência assinada): letra cerca de 60% maior e de tamanho fixo nas seções do professor do PDF da avaliação (guia, roteiro e indicadores explicados, inclusive nas folhas de continuação), resumo em uma coluna; SHA-256 d2ec0c40b0a4faa9580a0564ecf7e3872489b7e9232ca77f05cba23c79e068ec",
+      "aprovado": "sim: o Tiago aprovou em 08/12/2026 08:48 ('Top aprovado'), depois de ver o exemplo do PDF do professor com letra maior e tabelas maiores",
+      "assinado": "sim: PR #204 mesclado (08/12/2026, aprovado pelo Tiago às 08:48); o fluxo Assinar atualizações (execução 48064196652) terminou com sucesso e criou o pré-lançamento conteudo-48064196652-1 (AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar-Assinado.agenda.json, 21563290 bytes, SHA-256 8700bfd97f5d60bf9fe264414e5328f84b183fc1974c90ae9c4e0dcc7ecdf527)",
+      "publicado": "sim (temporário): site do aluno republicado com o 1.12.358 em 09/12/2026 08:29 (execução 48301930085), a pedido do Tiago, para testar o som do fim do descanso com a tela bloqueada.",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.359": {
+      "proposto": "sim: PR do Claude (08/12/2026), gerado por tools/gerar-359.cjs a partir de 1.12.358/464 (referência assinada): o som personalizado do fim do descanso é decodificado quando o descanso começa, e não na hora de tocar (componente ap-workout-audio, as duas cópias); SHA-256 a23bdaf56208f201aadd544f47d24f845c1dab1f671d5e12fb2abb2ea4b86823",
+      "aprovado": "sim: o Tiago autorizou a mudança às 09:01 ('Pode') e aprovou mesclar e assinar às 09:14 ('Ok pode mesclar me manda o arquivo')",
+      "assinado": "sim: PR #205 mesclado (08/12/2026, aprovado pelo Tiago às 09:14); o fluxo Assinar atualizações (execução 48068842429) terminou com sucesso e criou o pré-lançamento conteudo-48068842429-1 (AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar-Assinado.agenda.json, 21565471 bytes, SHA-256 d28f65f13f30a8303ea962595e669a1875f38f8d6cdddd0fd3dfabf7d2e7ddb4)",
+      "publicado": "sim: fluxo Publicar site do aluno (execução 48078489004, 08/12/2026 10:11 Cuiabá, pelo botão Publicar do app; não registrado na hora). Em 09/12/2026 08:29 o site voltou ao 1.12.358 (execução 48301930085), para teste do som do descanso com a tela bloqueada.",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.360": {
+      "proposto": "sim: PR #208 do Claude (08/12/2026, rascunho), gerado por tools/gerar-360.cjs a partir de 1.12.359/465 (referência assinada): exclusão definitiva do aluno (motor ap-exclusao-aluno, tela ap-exclusao-aluno-ui, limpeza no aparelho do aluno ap-exclusao-aluno-aluno, ponte filtrando excluídos); depende das regras novas do Firestore (não publicadas); SHA-256 0af22ed21b301c8d7cc4e90532c133bc0dbddc133d888651acc3d6fcd8c4491b",
+      "aprovado": "sim: o Tiago aprovou a versão 1.12.360 / seq 466, tirar o PR #208 do rascunho, mesclar e assinar às 17:04 de 08/12/2026 ('Autorizo aprovar a versão 1.12.360, sequência 466, e retirar o PR #208 do rascunho. Pode preparar o merge e a assinatura oficial do pacote'); regras novas do Firebase NÃO autorizadas a publicar",
+      "assinado": "sim: PR #208 mesclado (08/12/2026, aprovado pelo Tiago às 17:04, 'Pode mesclar' às 17:15); o fluxo Assinar atualizações (execução 48163098720) terminou com sucesso e criou o pré-lançamento conteudo-48163098720-1 (AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar-Assinado.agenda.json, 21687538 bytes, SHA-256 911f07db606334aab58597c8766ee07375c44b0c84910859189b143b16e5bb80); sem a assinatura, conteúdo idêntico ao proposto 0af22ed2…",
+      "publicado": "não",
+      "instalado": "sim: Tiago confirmou na conversa em 08/12/2026 23:29 (Cuiabá) que o 1.12.360 está instalado no aparelho dele.",
+      "validado": "não"
+    },
+    "1.12.361": {
+      "proposto": "sim: PR do Claude (08/12/2026, rascunho), gerado por tools/gerar-361.cjs a partir de 1.12.360/466 (referência assinada): remove o 'Compartilhar' da barra do relatório da avaliação (enviava um HTML sem a folha de estilos) e o código exclusivo dele; PDF e demais compartilhamentos iguais; SHA-256 3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd",
+      "aprovado": "sim: o Tiago autorizou o merge do PR #210 (commit 948408c) e a assinatura automática do 1.12.361 / seq 467 em 08/12/2026 23:54 (Cuiabá).",
+      "assinado": "sim: PR #210 mesclado (merge 53c2e3e, 09/12/2026 03:54 UTC); o fluxo Assinar atualizações (execução 48224474205) aprovou a conferência antes de assinar (verificador e 264 verificações do mecanismo real) e criou o pré-lançamento conteudo-48224474205-1 (AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar-Assinado.agenda.json, 21684285 bytes, SHA-256 66a27b21c2a0316535a5cfe8ed49cb82275591e85c831d5b6f401c2744ec9e47); sem a assinatura, conteúdo idêntico ao proposto 3b60cfbd…",
+      "publicado": "não",
+      "instalado": "sim: Tiago confirmou na conversa em 09/12/2026 00:02 (Cuiabá) que instalou o 1.12.361.",
+      "validado": "sim: Tiago no aparelho, 09/12/2026 00:02 a 00:06 (Cuiabá): o botão Compartilhar do relatório sumiu e o app funciona normalmente; baixou o PDF da versão do professor de uma avaliação real (13 páginas, abre com formatação, gráficos, tabelas e guia completos) e o enviou a partir do celular; 'Fechou ficou validado'. Publicado para os alunos: não."
+    },
+    "1.12.362": {
+      "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-362.cjs a partir de 1.12.361/467 (referência assinada): o guia do professor (bloco ap-relatorio-professor) passa a arredondar os números como o resto do relatório (Intl pt-BR); antes, 42,65 kg aparecia como 42,6 no guia e 42,7 nos indicadores; SHA-256 b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837",
+      "aprovado": "sim: o Tiago autorizou o merge do PR #212 (commit 8844f39) e a assinatura automática do 1.12.362 / seq 468 em 09/12/2026 05:50 (Cuiabá).",
+      "assinado": "sim: PR #212 mesclado (merge a33a975, 09/12/2026 09:51 UTC); o fluxo Assinar atualizações (execução 48275027091) aprovou a conferência antes de assinar (verificador e 264 verificações do mecanismo real) e criou o pré-lançamento conteudo-48275027091-1 (AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar-Assinado.agenda.json, 21684684 bytes, SHA-256 a1e897504dba46fc547267a58e42b30286fbc57c17d8b3f5a45ec10235eeb2fd); sem a assinatura, conteúdo idêntico ao proposto b7ec0316…",
+      "publicado": "não",
+      "instalado": "sim: o Tiago instalou o 1.12.362 e mandou, em 09/12/2026 06:08 (Cuiabá), o PDF da versão do professor gerado nele.",
+      "validado": "sim: Tiago no aparelho, 09/12/2026 06:08 a 06:09 (Cuiabá): no PDF da versão do professor de uma avaliação real (13 páginas), o peso de duas casas aparece como 42,7 kg no guia (resumo, frase do IMC e indicadores explicados) e em 'Leitura dos indicadores', e a frase 'está 0,5 kg acima do limite inferior (42,2 kg)' fecha; os demais números iguais ao PDF do 1.12.361. Publicado para os alunos: não."
+    },
+    "1.12.363": {
+      "proposto": "sim: PR do Claude (09/12/2026, rascunho), gerado por tools/gerar-363.cjs a partir de 1.12.362/468 (referência assinada): mensalidade vencida (dia seguinte ao vencimento ou atraso marcado) leva o aluno para Pagamento pendente sem arquivar, pausa as aulas (agenda, horário livre, despertador) e mostra um aviso diário ao abrir o app; pedido do Tiago 09/12/2026 06:41–06:49, 'Pode' às 07:02; SHA-256 edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
+      "aprovado": "sim: o Tiago autorizou o merge do PR #214 (commit 49ca486) e a assinatura automática do 1.12.363 / seq 469 em 09/12/2026 07:14 (Cuiabá).",
+      "assinado": "sim: PR #214 mesclado (merge 272b28a, 09/12/2026); o fluxo Assinar atualizações (execução 48289486993) aprovou a conferência antes de assinar e criou o pré-lançamento conteudo-48289486993-1 (AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar-Assinado.agenda.json, 21692617 bytes, SHA-256 5ff560e1ea3b7166b0da654f726107722c0935e60d5fa91ca39fcdea6fb9d6e2); sem a assinatura, conteúdo idêntico ao proposto edd896bd…",
+      "publicado": "não",
+      "instalado": "sim: o Tiago instalou o 1.12.363 e mandou capturas do aparelho em 09/12/2026 07:18 (Cuiabá).",
+      "validado": "sim (parcial): Tiago no aparelho, 09/12/2026 07:18–07:21 (Cuiabá): a aluna real com vencimento em 08/12 saiu de Presencial (0 alunos), aparece em Pagamento pendente (1 aluno) e o aviso 'Mensalidade vencida' abriu ao entrar no app ('Deu certinho'). Ainda não conferido no aparelho: a volta da aluna, das aulas e do despertador depois de marcar Pago; a tela de bloqueio no app da aluna (bloco do 1.12.332, não alterado). Publicado para os alunos: não."
+    },
+    "1.12.364": {
+      "proposto": "sim: Claude, 09/12/2026, tools/gerar-364.cjs a partir de 1.12.363/469: ap-workout-audio volta ao texto do 1.12.358 nas duas páginas (desfaz o 1.12.359), por o som do fim do descanso não tocar com a tela bloqueada no site do aluno; pedido do Tiago 08:35; SHA-256 4392692bee66214e720724ddbdde528c6ad3a9fe64c243b6ae540aefe55da7de",
+      "aprovado": "sim: o Tiago autorizou o merge do PR #217, a assinatura e a publicação no site do aluno em 09/12/2026 08:52 (Cuiabá).",
+      "assinado": "sim: PR #217 mesclado (merge 49f6391); o fluxo Assinar atualizações (execução 48306262784) aprovou a conferência e criou o pré-lançamento conteudo-48306262784-1 (AgendaPersonal-1.12.364-Descanso-Som-Volta-Para-Revisar-Assinado.agenda.json, 21690013 bytes, SHA-256 379cb23fec15d804682f19685005bf2d45d02b7fcc0a025d9ee7363ba3fb2fd1); sem a assinatura, idêntico ao proposto 4392692b…",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.365": {
+      "proposto": "sim: PR #240, branch personaltiago-patch-2; classificação do tipo de série pela prescrição; SHA-256 200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
+      "aprovado": "sim: Silvana autorizou explicitamente nesta conversa o merge, a assinatura e a publicação da versão 1.12.365 em 11/12/2026.",
+      "assinado": "sim: PR #240 mesclado (merge 4826075); fluxo Assinar atualizações do Agenda Personal (execução 48853485714) criou o pré-lançamento conteudo-48853485714-1 (AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar-Assinado.agenda.json, 21690823 bytes, SHA-256 7cd545d92a3bddaba6c6a2985ddaca057e58136327ce42a0a6f0b65b7c65a981); sem a assinatura, conteúdo idêntico ao proposto 200217c9….",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.366": {
+      "proposto": "sim: PR #242, correção do layout da meta de carga dentro do campo branco, gerado por tools/gerar-meta-carga-1.12.366.cjs a partir do 1.12.365/471; SHA-256 ca923577762e9f0189d06950b2368fdcb91fff21ec3a552fefe02a3ddd157648",
+      "aprovado": "pendente: Silvana ainda não autorizou o merge, a assinatura ou a publicação; o PR #242 permanece em rascunho.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.367": {
+      "proposto": "sim: PR novo, remoção do cartão Técnica e meta por série (+5 kg por carga registrada); SHA-256 5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
+      "aprovado": "sim: Silvana autorizou explicitamente nesta conversa a publicação da versão 1.12.367 em 11/12/2026.",
+      "assinado": "sim: execução 48886520029 do workflow de assinatura (sucesso); release conteudo-48886520029-1",
+      "publicado": "sim: workflow Publicar site do aluno, execução 48888165020; /versao.json confirmado em 11/12/2026 com 1.12.367/473. Regressão de inicialização relatada pelo usuário e reproduzida no navegador.",
+      "instalado": "não",
+      "validado": "não"
+    },
+    "1.12.368": {
+      "proposto": "sim: correção de inicialização sobre 1.12.367; SHA-256 50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
+      "aprovado": "sim: publicação da atualização dos alunos autorizada pelo usuário nesta conversa, incluindo a correção da regressão relatada.",
+      "assinado": "sim: execução 48904067599 do workflow de assinatura (sucesso); release conteudo-48904067599-1",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
+    }
+  },
+  "pendencias": [
+    "1.12.318 (fotos de referência dos pontos de dobra) é citado como base do 1.12.319/1.12.320 (autorização do 1.12.320, item 'ap-fotos-medidas'), mas não existe nesta árvore: sem arquivo .agenda.json, sem gerador em tools/ e sem entrada nesta lista antes de 28/11/2026. O Tiago confirmou (28/11, ~08:13) que era trabalho dele mesmo fora deste repositório, que foi crescendo, e que nunca subiu aqui porque ele não publicou essa atualização intermediária; não é um pacote perdido nem um erro de outra sessão.",
+    "O 1.12.320 foi assinado (execução 46143991725) sem o teste no Chrome da tela de protocolo 3/7 dobras, que não existe em equipe/testes/navegador/ — decisão explícita do Tiago (\"Mesclar e assinar já\", 28/11 ~08:14), depois de eu apontar essa lacuna. Vale escrever esse teste antes de publicar/instalar, já que os outros testes automáticos cobrem regressão e integridade do pacote, não o comportamento visual da tela nova."
+  ]
 }
