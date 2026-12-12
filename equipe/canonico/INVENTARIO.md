@@ -173,6 +173,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 
 | Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.363 | 1.12.364 | 1.12.365 | 1.12.366 | 1.12.367 | 1.12.368 |
 |---|---|---|---|---|---|---|---|---|---|
+| `correcao-professor-copiar-treino` | Copiar-Treino-Para-Revisar | professor/exercicios | professor:ap-workout-export-model, professor:ap-workout-export-css | aplicável | aplicável | aplicável | aplicável | aplicável | aplicável |
 | `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída | evoluída | evoluída | evoluída | evoluída |
 | `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | presente | presente | presente | presente | presente | presente |
 | `correcao-professor-catalogo-exercicios-duplicatas` | 03-Corrigir-Duplicatas-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-corrections | evoluída | evoluída | evoluída | evoluída | evoluída | evoluída |
