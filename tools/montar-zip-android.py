@@ -28,11 +28,12 @@ import re
 PROIBIDO = re.compile(r'(?i)(\.(jks|keystore|p12|pfx|pem|key|pyc|pyo|class|apk|aab|tmp|temp|swp|log|db|sqlite|csv|xlsx?|bak|orig|rej)$'
                       r'|(^|/)(\.env[^/]*|local\.properties|google-services\.json|\.ds_store|thumbs\.db|desktop\.ini)$'
                       r'|(^|/)(__pycache__|\.gradle|build|\.idea|\.vscode|node_modules|\.cxx|captures)/'
-                      r'|~$|(^|/)[^/]*backup[^/]*$)')
+                      r'|~$|(^|/)[^/]*backup[^/]*\.(json|zip|csv|xlsx?|db|sqlite|txt|agenda)$)')
 
 
 def validar_nomes(rels):
     """Recusa caminho inválido, duplicado (inclusive só por maiúsculas), fora de PROJETO/, proibido, ou falta de obrigatório."""
+    rels = list(rels)
     erros, vistos = [], {}
     for rel in rels:
         partes = rel.split('/')
@@ -55,17 +56,22 @@ def validar_nomes(rels):
 
 
 def conteudo_pasta():
-    """{nome no ZIP: bytes} dos arquivos de app-fonte/ SALVOS NO GIT e {nomes de pastas}. Arquivo que só existe no disco (gerado
-    por teste, cache, rascunho) não entra no ZIP: o ZIP é sempre exatamente o que está versionado."""
+    """{nome no ZIP: bytes} dos arquivos de app-fonte/ RASTREADOS PELO GIT (git ls-files) e {nomes de pastas}. Arquivo que só
+    existe no disco (gerado por teste, cache, rascunho) não entra. O conteúdo é lido do disco: no CI (checkout limpo) é exatamente o
+    do commit; numa cópia local com alterações ainda não commitadas, essas alterações entram, e a montagem avisa quais são."""
     saida = subprocess.run(['git', 'ls-files', '-z', '--', PASTA.name], cwd=RAIZ, capture_output=True, check=True).stdout
     nomes = [n for n in saida.decode('utf-8').split('\0') if n]
     if not nomes:
         raise SystemExit('Nenhum arquivo de app-fonte/ está no git. Depois de --importar, rode: git add app-fonte')
     validar_nomes([str(Path(n).relative_to(PASTA.name).as_posix()) for n in nomes])
+    alterados = subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', PASTA.name], cwd=RAIZ, capture_output=True, text=True).stdout.split()
+    if alterados:
+        print('AVISO: ' + str(len(alterados)) + ' arquivo(s) de app-fonte/ com alteração ainda não commitada entram neste ZIP: ' +
+              ', '.join(alterados[:5]) + (' ...' if len(alterados) > 5 else ''), file=sys.stderr)
     arquivos, pastas = {}, set()
     for nome in nomes:
         caminho = RAIZ / nome
-        if caminho.is_symlink():
+        if caminho.is_symlink() or any(p.is_symlink() for p in caminho.parents if p != RAIZ and RAIZ in p.parents):
             raise SystemExit('Link simbólico não é aceito em app-fonte/: ' + nome)
         if not caminho.is_file():
             raise SystemExit('Arquivo do git ausente no disco (apagado sem git rm?): ' + nome)
@@ -76,9 +82,37 @@ def conteudo_pasta():
     return arquivos, pastas
 
 
+def validar_entradas_zip(z):
+    """Valida antes de ler/extrair; não permite nomes ambíguos ou links."""
+    nomes, arquivos, diretorios = {}, [], set()
+    for item in z.infolist():
+        nome = item.filename.rstrip('/') if item.is_dir() else item.filename
+        partes = nome.split('/')
+        if (not nome or partes[0] != PROJETO or '\\' in nome or
+                any(p in ('', '.', '..') or ':' in p for p in partes) or
+                any(ord(c) < 32 for c in nome) or
+                stat.S_ISLNK(item.external_attr >> 16)):
+            raise SystemExit('Caminho inválido no ZIP: ' + repr(item.filename))
+        chave = nome.casefold()
+        if chave in nomes:
+            raise SystemExit('Entrada duplicada no ZIP: ' + repr(item.filename))
+        nomes[chave] = nome
+        if item.is_dir():
+            diretorios.add(chave)
+        else:
+            arquivos.append(nome)
+    validar_nomes(arquivos)
+    files = {n.casefold() for n in arquivos}
+    for nome in nomes.values():
+        for pai in Path(nome).parents:
+            if pai.as_posix().casefold() in files:
+                raise SystemExit('Arquivo usado como pasta no ZIP: ' + repr(nome))
+
+
 def conteudo_zip(zip_path):
     arquivos, pastas = {}, set()
     with zipfile.ZipFile(zip_path) as z:
+        validar_entradas_zip(z)
         for item in z.infolist():
             if item.is_dir():
                 pastas.add(item.filename)
@@ -130,6 +164,7 @@ def importar(zip_path):
     novo = Path(tempfile.mkdtemp(prefix='app-fonte-', dir=RAIZ))
     try:
         with zipfile.ZipFile(zip_path) as z:
+            validar_entradas_zip(z)
             for item in z.infolist():
                 destino = (novo / item.filename).resolve()
                 if not destino.is_relative_to(novo.resolve()) or stat.S_ISLNK(item.external_attr >> 16):
@@ -137,8 +172,22 @@ def importar(zip_path):
             z.extractall(novo)
         if len(list(novo.rglob('settings.gradle'))) != 1:
             raise SystemExit('O ZIP precisa conter um único projeto Android (um settings.gradle).')
-        shutil.rmtree(PASTA, ignore_errors=True)
-        novo.rename(PASTA)
+        # Só troca a pasta após validar e extrair. Mantém a anterior até a troca concluir.
+        anterior = Path(tempfile.mkdtemp(prefix='app-fonte-anterior-', dir=RAIZ))
+        anterior.rmdir()
+        tinha = PASTA.exists() or PASTA.is_symlink()
+        if tinha:
+            if PASTA.is_symlink():
+                raise SystemExit('app-fonte/ não pode ser link simbólico.')
+            PASTA.rename(anterior)
+        try:
+            novo.rename(PASTA)
+        except BaseException:
+            if tinha:
+                anterior.rename(PASTA)
+            raise
+        if tinha:
+            shutil.rmtree(anterior)
     finally:
         shutil.rmtree(novo, ignore_errors=True)
     print('app-fonte/ agora tem o conteúdo de ' + zip_path.name + '. Agora: git add app-fonte e confira com: git diff --cached --stat app-fonte')
