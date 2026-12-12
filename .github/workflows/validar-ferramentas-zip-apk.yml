@@ -1,0 +1,110 @@
+name: Validar ferramentas ZIP e equivalência dos APKs (sem publicar)
+
+# Reutiliza a prova de 10/12/2026 (#227) para validar as correções de ferramentas. Não usa chave oficial nem escreve no repo.
+# Workflow de prova histórica: retirar ou tornar manual antes de eventual merge; não compara futuras mudanças funcionais ao ZIP antigo.
+# Compila, no MESMO job e do mesmo jeito que o android-apk.yml (prepare_assets, check_release --assets, assembleRelease), o APK A
+# a partir do ZIP original da main (commit d3870a3) e o APK B a partir do ZIP montado de app-fonte/, com uma chave de TESTE
+# descartável (nunca a oficial) e o mesmo versionCode; também as variantes de depuração. Compara tudo com comparar-apks.py.
+# Sem build cache e com --rerun-tasks: o B é compilado de verdade, não reaproveitado do A. Não publica nada.
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/validar-ferramentas-zip-apk.yml'
+      - 'equipe/testes/comparar-apks.py'
+      - 'equipe/testes/test_ferramentas_zip_apk.py'
+      - 'tools/montar-zip-android.py'
+
+permissions:
+  contents: read
+
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+      - name: Testes positivos e negativos em fixtures
+        run: python3 -I equipe/testes/test_ferramentas_zip_apk.py
+      - name: ZIP A (original da main) e ZIP B (montado de app-fonte/)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin d3870a37a1895e3c146209fa10201a2ef4018a77
+          git show FETCH_HEAD:AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip > "$RUNNER_TEMP/A.zip"
+          echo "9156fbe7d2f2032e202e0e113239cbba29fff5051810dad1a993b2e2704b2c75  $RUNNER_TEMP/A.zip" | sha256sum -c
+          python3 -I tools/montar-zip-android.py
+          mv AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip "$RUNNER_TEMP/B.zip"
+          sha256sum "$RUNNER_TEMP/B.zip"
+          python3 -I tools/montar-zip-android.py --conferir "$RUNNER_TEMP/A.zip"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/teste.jks" -storepass teste-descartavel -keypass teste-descartavel \
+            -alias teste -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Agenda Personal TESTE nao instalar" >/dev/null 2>&1
+      - name: Compilar A e B (release com chave de teste e debug), do jeito do android-apk.yml
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/teste.jks
+          ANDROID_KEYSTORE_PASSWORD: teste-descartavel
+          ANDROID_KEY_ALIAS: teste
+          ANDROID_KEY_PASSWORD: teste-descartavel
+          ANDROID_VERSION_CODE: '1999'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/apks"
+          for X in A B; do
+            D="$RUNNER_TEMP/proj-$X"; mkdir -p "$D"; unzip -q "$RUNNER_TEMP/$X.zip" -d "$D"
+            P="$(dirname "$(find "$D" -name settings.gradle | head -1)")"; cd "$P"
+            node tools/prepare_assets.cjs
+            node tools/check_release.cjs --assets
+            s=$(date +%s)
+            gradle --no-build-cache --rerun-tasks --no-daemon :app:assembleRelease :app:assembleDebug
+            echo "Compilação $X: $(( $(date +%s) - s ))s"
+            python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from verify_apk import verify
+          verify(Path('app/build/outputs/apk/release/app-release.apk'), Path(os.environ['ANDROID_HOME']),
+                 json.loads(Path('release.json').read_text()), int(os.environ['ANDROID_VERSION_CODE']), Path('app/src/main/assets'))
+          print('verify_apk: aprovado')
+          PY
+            cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/apks/$X-release-TESTE-nao-instalar.apk"
+            cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/apks/$X-debug-TESTE-nao-instalar.apk"
+            cd "$GITHUB_WORKSPACE"
+          done
+          sha256sum "$RUNNER_TEMP"/apks/*.apk
+      - name: Comparar A x B
+        id: comparar
+        shell: bash
+        run: |
+          set +e
+          A="$RUNNER_TEMP/apks"; r=0
+          python3 -I equipe/testes/comparar-apks.py "$A/A-release-TESTE-nao-instalar.apk" "$A/B-release-TESTE-nao-instalar.apk" --sdk "$ANDROID_HOME" --relatorio "$RUNNER_TEMP/release.md" || r=1
+          python3 -I equipe/testes/comparar-apks.py "$A/A-debug-TESTE-nao-instalar.apk" "$A/B-debug-TESTE-nao-instalar.apk" --sdk "$ANDROID_HOME" --relatorio "$RUNNER_TEMP/debug.md" || r=1
+          { echo "Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (commit ${GITHUB_SHA::7}, PR head ${{ github.event.pull_request.head.sha }})"; echo; echo "### Variante release (a do APK oficial), chave de teste"; cat "$RUNNER_TEMP/release.md"; echo; echo "### Variante debug"; cat "$RUNNER_TEMP/debug.md"; } > "$RUNNER_TEMP/comentario.md"
+          cat "$RUNNER_TEMP/comentario.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "resultado=$r" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparacao-APK-relatorios
+          path: |
+            ${{ runner.temp }}/release.md
+            ${{ runner.temp }}/debug.md
+            ${{ runner.temp }}/comentario.md
+          retention-days: 7
+      - name: Falhar se não forem equivalentes
+        shell: bash
+        run: test "${{ steps.comparar.outputs.resultado }}" = "0"
