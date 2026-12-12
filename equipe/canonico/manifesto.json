@@ -104,6 +104,7 @@
   "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1396,6 +1397,23 @@
     "proposto": "sim: PR novo, remoção do cartão Técnica e meta por série (+5 kg por carga registrada); SHA-256 5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
     "aprovado": "sim: Silvana autorizou explicitamente nesta conversa a publicação da versão 1.12.367 em 11/12/2026.",
     "assinado": "sim: execução 48886520029 do workflow de assinatura (sucesso); release conteudo-48886520029-1",
+    "publicado": "sim: workflow Publicar site do aluno, execução 48888165020; /versao.json confirmado em 11/12/2026 com 1.12.367/473. Regressão de inicialização relatada pelo usuário e reproduzida no navegador.",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.368",
+   "sequencia": 474,
+   "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
+   "sha256": "50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
+   "origem": "main",
+   "titulo": "Corrigir inicialização da área do aluno",
+   "status": {
+    "proposto": "sim: correção de inicialização sobre 1.12.367; SHA-256 50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
+    "aprovado": "sim: publicação da atualização dos alunos autorizada pelo usuário nesta conversa, incluindo a correção da regressão relatada.",
+    "assinado": "não",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
@@ -8400,6 +8418,26 @@
    ],
    "depende_de": [
     "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao"
+   ]
+  },
+  {
+   "id": "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
+   "titulo": "Corrigir inicialização da área do aluno",
+   "tipo": "pacote-completo",
+   "versao": "1.12.368",
+   "sequencia": 474,
+   "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-ui",
+     "area": "alunos",
+     "antes": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131",
+     "depois": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-366-mostrar-meta-de-carga-abaixo-do-peso"
    ]
   }
  ],
