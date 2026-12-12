@@ -469,9 +469,15 @@ final class AlarmScheduler {
         if (trigger <= now || trigger > now + 3_600_500L || agenda == null
                 || !hasStudent(registeredWorkoutStudents(agenda), studentId)) throw new IllegalArgumentException("Intervalo inválido");
         JSONObject running = AlarmStore.plan(context, WORKOUT_REST_KEY);
-        if (running != null && running.optLong("triggerAtMillis") > now) return;
+        String restId = rest.optString("id");
+        // A repeated request for the same rest and deadline is a harmless retry.
+        // A changed deadline is an intentional update: schedule() reuses the
+        // same PendingIntent, replacing its alarm, while pending() rejects any
+        // delivery carrying the superseded deadline.
+        if (running != null && running.optLong("triggerAtMillis") == trigger
+                && running.optString("classDate").equals(restId)) return;
         JSONObject plan = new JSONObject().put("kind", WORKOUT_REST_KEY).put("alarmKey", WORKOUT_REST_KEY)
-                .put("classDate", rest.optString("id")).put("triggerAtMillis", trigger).put("studentId", studentId)
+                .put("classDate", restId).put("triggerAtMillis", trigger).put("studentId", studentId)
                 .put("student", rest.optString("student", "Aluno")).put("exercise", rest.optString("exercise", "Exercício"))
                 .put("accent", rest.optString("accent", "#9CC72C"));
         scheduleWorkoutRest(context, plan);

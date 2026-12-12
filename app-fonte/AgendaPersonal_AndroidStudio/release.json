@@ -19,7 +19,7 @@
     "app/src/main/assets/update-catalog.js": "8720215396e92c064cab3cb892758f9468e8f20aa48d40722102b07e4c3a7c05",
     "app/src/main/java/com/tiagolima/agendapersonal/AlarmReceiver.java": "26453f7abf75c016b85ac3db1fe48b41e1cb045b8a45cf6064cb45e885838e9c",
     "app/src/main/java/com/tiagolima/agendapersonal/AlarmRingtonePicker.java": "30ff0d6e68eedb76638852568c0e674ab8b61e6969bda0161e236675770952a3",
-    "app/src/main/java/com/tiagolima/agendapersonal/AlarmScheduler.java": "b79fef31f46c3ec5854d25dae35a7b1568d26defc78345da1521991878bf7cae",
+    "app/src/main/java/com/tiagolima/agendapersonal/AlarmScheduler.java": "5ca1108ceb606f1aaa39c88baf2d71c3b5f20055376a50e1ea7b6ae99aa2a9bb",
     "app/src/main/java/com/tiagolima/agendapersonal/AlarmStatus.java": "deaa0e96101663756e892ed7f21d4290f573c3c05de263eb0d235e9f6d9f2adc",
     "app/src/main/java/com/tiagolima/agendapersonal/AlarmStore.java": "fe466b466abc27e0ead4f9c8a22f2420b2062b11690a2d1ffcea294a5ab7ed44",
     "app/src/main/java/com/tiagolima/agendapersonal/AlarmTimes.java": "698f12b1b7f26288c85a478bb2bb28d1bba8199591c7e4cbf26da469c3cb54d2",
@@ -115,7 +115,7 @@
     "tests/verify_app_symbol.cjs": "e72137bfe9a3b7f31bdd51e232014595b9c44cdc211cae1eaadd292e000c8039",
     "tests/verify_availability.cjs": "cce45f59cf1c799239405a349235a9e789cdb40549eeb529115e0403f3bd6da7",
     "tests/verify_avisos_cadastro.py": "ad40ab2060d3f208397bdfddc100eba168e873f8521ac23c0ce3f19e60f2ce5d",
-    "tests/verify_avisos_relogio.py": "ee42b1e4a880b7bbd3e10fc0500a634bfffac0133681665498ab4d70d6d74ebc",
+    "tests/verify_avisos_relogio.py": "4412cf1c4833269d17d30be77c09e0826b869db7aeb7c0a3ac2a28765061f9c2",
     "tests/verify_drag_reorder.cjs": "323ffd536e3d4ebe8db0cb3688c44663ae98923c5d2694208b5b8aead25cf878",
     "tests/verify_finance.cjs": "2bad62d0c729317932153eaecd4fe9253c712626ff264e1c953b64786b051aef",
     "tests/verify_history_limit.cjs": "9f033562d7ba001331480a9eae34e8756bb9b29e5b452acecb47005f3a717bb5",
@@ -170,6 +170,7 @@
     "wear/src/main/res/values/wear.xml": "45338c42f837db6ffce19084b05bdedbb4be3b686ab154cfd283c046009538f1",
     "wear/src/test/java/com/tiagolima/agendapersonal/watch/WatchContractTest.java": "6fe44985c585540101b65653a07721350128380a0795419c1795d29969b28041",
     "wear/src/test/java/com/tiagolima/agendapersonal/watch/WorkoutClockTest.java": "14cc9bff0b3d1f3c457aed061cc37b0537c6403d99a14f286df147229e0bb410",
-    "web/native-release.agenda.json": "f77e308742481d573e0ed02aa0b47c38ddfcbea77f7a4daad38101278661809f"
+    "web/native-release.agenda.json": "f77e308742481d573e0ed02aa0b47c38ddfcbea77f7a4daad38101278661809f",
+    "app/src/test/java/com/tiagolima/agendapersonal/WorkoutRestRescheduleTest.java": "6ef8f80976b3be71af4ce8498ee8457115ddcfc3b37500fe6657151601a1bf6c"
   }
 }

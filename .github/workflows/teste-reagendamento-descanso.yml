@@ -1,0 +1,47 @@
+name: Testar reagendamento do descanso Android
+
+on:
+  pull_request:
+    paths:
+      - 'app-fonte/AgendaPersonal_AndroidStudio/app/src/main/java/com/tiagolima/agendapersonal/AlarmScheduler.java'
+      - 'app-fonte/AgendaPersonal_AndroidStudio/app/src/test/java/com/tiagolima/agendapersonal/WorkoutRestRescheduleTest.java'
+      - '.github/workflows/teste-reagendamento-descanso.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reagendamento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Instalar os componentes necessários do SDK Android
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager_path="$(find -L "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          test -n "$sdkmanager_path"
+          set +o pipefail
+          yes | "$sdkmanager_path" --licenses >/dev/null
+          set -o pipefail
+          "$sdkmanager_path" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Preparar as telas consolidadas do aplicativo
+        working-directory: app-fonte/AgendaPersonal_AndroidStudio
+        run: node tools/prepare_assets.cjs
+      - name: Testar aumento, redução, idempotência e invalidação do alarme antigo
+        working-directory: app-fonte/AgendaPersonal_AndroidStudio
+        run: gradle :app:testDebugUnitTest --tests com.tiagolima.agendapersonal.WorkoutRestRescheduleTest
