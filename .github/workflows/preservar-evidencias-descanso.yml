@@ -1,0 +1,64 @@
+name: Preservar evidências da simulação do descanso
+
+# Copia os artefatos de execuções da simulação (controle negativo e positivo do PR #253) para um artefato único com retenção de 90 dias
+# e imprime no log o SHA-256 de cada arquivo e o conteúdo dos relatórios por cenário (s*.json) e de infraestrutura (infra.json), para
+# que fiquem verificáveis mesmo depois de os artefatos originais (14/30 dias) expirarem. Só lê; não altera o repositório.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/preservar-evidencias-descanso.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  preservar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rotulo: controle-negativo
+            execucao: '49352401178'
+          # controle-positivo (execução 49358302496) entra quando ela terminar e tiver os artefatos
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.execucao }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: evidencias/${{ matrix.rotulo }}
+      - name: SHA-256 e conteúdo dos relatórios
+        env:
+          ROTULO: ${{ matrix.rotulo }}
+          EXECUCAO: ${{ matrix.execucao }}
+        run: |
+          set -euo pipefail
+          cd evidencias
+          echo "== execução $EXECUCAO ($ROTULO): artefatos"
+          ls -1 "$ROTULO"
+          find "$ROTULO" -type f -print0 | sort -z | xargs -0 sha256sum | tee "$ROTULO.sha256"
+          python3 -I - "$ROTULO" "$EXECUCAO" <<'PY'
+          import json, pathlib, sys
+          raiz = pathlib.Path(sys.argv[1])
+          saida = {'execucao': sys.argv[2], 'rotulo': sys.argv[1], 'artefatos': {}}
+          for art in sorted(p for p in raiz.iterdir() if p.is_dir()):
+              itens = {}
+              for f in sorted(art.rglob('*')):
+                  if f.is_file() and (f.suffix == '.json' or f.name.startswith('instrumentacao-') or f.name == 'avaliacao.md'):
+                      txt = f.read_text(encoding='utf-8', errors='replace')
+                      itens[str(f.relative_to(art))] = json.loads(txt) if f.suffix == '.json' else txt[-4000:]
+              saida['artefatos'][art.name] = itens
+          print('EVIDENCIA-JSON-INICIO')
+          print(json.dumps(saida, ensure_ascii=False, sort_keys=True))
+          print('EVIDENCIA-JSON-FIM')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-descanso-253-${{ matrix.rotulo }}
+          path: evidencias/
+          retention-days: 90
+          if-no-files-found: error
