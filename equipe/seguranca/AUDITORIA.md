@@ -38,3 +38,5 @@ O manifesto Android examinado já declara `allowBackup=false` e `usesCleartextTr
 Consulte [TESTES.md](TESTES.md), [MATRIZ-DE-PERMISSOES.md](MATRIZ-DE-PERMISSOES.md), [OPERACAO.md](OPERACAO.md), [LGPD.md](LGPD.md) e [CHECKLIST.md](CHECKLIST.md). Não é possível dar uma nota defensável à segurança dos dados em produção sem concluir as pendências de acesso/configuração.
 
 Fontes primárias: [regras por campo](https://firebase.google.com/docs/firestore/security/rules-fields), [emulador Firestore](https://firebase.google.com/docs/firestore/security/test-rules-emulator), [política de senhas](https://firebase.google.com/docs/auth/web/password-auth), [App Check web](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider), [rate limiting Workers](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/), [direitos dos titulares — ANPD](https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares).
+
+# Teste descartável da estratégia de fumaça (documentação)
