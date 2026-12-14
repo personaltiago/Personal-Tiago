@@ -258,3 +258,5 @@ public final class WorkoutRestAlarmService extends Service {
 
     @Override public IBinder onBind(Intent intent) { return null; }
 }
+
+// teste descartável da revisão da fumaça
