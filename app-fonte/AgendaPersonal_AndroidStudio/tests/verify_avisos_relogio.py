@@ -19,9 +19,11 @@ SOURCE = PROJECT / 'app/src/main/java/com/tiagolima/agendapersonal'
 
 # Descanso, alarmes, cronômetro, relógio Wear OS e aviso de cadastro: iguais ao Android 1.211. Mudar qualquer um deles exige pedido
 # específico do Tiago (área protegida); se isso acontecer, atualize esta lista no mesmo pedido.
+# Exceção autorizada pelo Tiago em 14/12/2026 (Tarefa 02, reagendamento do descanso nativo do professor): AlarmScheduler.java mudou só em
+# startWorkoutRest (+ três auxiliares privados); os demais componentes continuam fixos pelos hashes abaixo.
 PROTEGIDOS = {
     'AlarmReceiver.java': '26453f7abf75c016b85ac3db1fe48b41e1cb045b8a45cf6064cb45e885838e9c',
-    'AlarmScheduler.java': 'b79fef31f46c3ec5854d25dae35a7b1568d26defc78345da1521991878bf7cae',
+    'AlarmScheduler.java': 'e93d2d6461ae5f13fd74f674b46046ede4fcef988216546b995428ccca76bc33',
     'AlarmStore.java': 'fe466b466abc27e0ead4f9c8a22f2420b2062b11690a2d1ffcea294a5ab7ed44',
     'AlarmStatus.java': 'deaa0e96101663756e892ed7f21d4290f573c3c05de263eb0d235e9f6d9f2adc',
     'AudioSettings.java': '49d53fd687e5ee1977734acbe1de6a6c277e5ae8defce1965e88314cc5a2a1e4',
