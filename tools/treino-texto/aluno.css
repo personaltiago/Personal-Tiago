@@ -25,3 +25,5 @@ dialog.ap-orient header button{width:40px;height:40px;border:0;background:transp
 .ap-orient-corpo ul{margin:0;padding-left:20px}
 .ap-orient-ok{margin:0 16px calc(14px + env(safe-area-inset-bottom));min-height:46px;border:0;border-radius:12px;background:var(--ori-ac);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 dialog.ap-orient header button:focus-visible,.ap-orient-ok:focus-visible{outline:2px solid var(--ori-ac);outline-offset:2px}
+
+/* descartável */
