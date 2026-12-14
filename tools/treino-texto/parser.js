@@ -72,26 +72,28 @@ const separador = c => c.length > 0 && c.every(x => /^:?-{2,}:?$/.test(x) || x =
 const TIPOS_SECAO = [
   ['estrutura', /^estrutura semanal/],
   ['classificacao', /^classificacao (das|de) orientacoes/],
-  ['orientacoes', /^orientacoes gerais/],
+  ['orientacoes', /^orientacoes(?: gerais| para o aluno| do treino)?$/],
   ['treinos', /^treinos? por dias?/],
   ['cardio', /^cardio/],
   ['resumo', /^(resumo tecnico|resumo do volume)/],
   ['progressao', /^progressao/],
+  ['volume', /^volume semanal/],
+  ['observacoesProfessor', /^observacoes do professor/],
+  ['descanso', /^descanso(?: semanal)?/],
   ['auditoria', /^auditoria/]
 ];
 
 function cabecalhoSecao(linha) {
   const m = linha.match(/^\s*(#{1,6})\s+(.*\S)\s*$/);
-  let texto;
-  if (m) texto = m[2];
-  else {
-    const n = linha.match(/^\s*(\d{1,2})\s*[.)]\s+(\S.{0,90})$/);
-    if (!n || /\|/.test(linha)) return null;
-    texto = n[2];
-  }
-  const k = chave(texto.replace(/^\d+\s*[.)]?\s*/, ''));
-  for (const [tipo, re] of TIPOS_SECAO) if (re.test(k)) return { tipo, titulo: limpa(texto.replace(/^\d+\s*[.)]?\s*/, '')) };
-  return m ? { tipo: 'outro', titulo: limpa(texto) } : null;
+  const n = !m && linha.match(/^\s*(\d{1,2})\s*[.)]\s+(\S.{0,90})$/);
+  const texto = m ? m[2] : n ? n[2] : limpa(linha);
+  if ((!m && !n && (/:|\||\t/.test(texto) || texto.length > 90)) || !texto) return null;
+  const titulo = limpa(texto.replace(/^\d+\s*[.)]?\s*/, ''));
+  const k = chave(titulo);
+  for (const [tipo, re] of TIPOS_SECAO) if (re.test(k)) return { tipo, titulo };
+  if (m || n) return { tipo: 'outro', titulo };
+  if (/^(como fazer|observacoes por exercicio)$/.test(k)) return { tipo: 'outro', titulo };
+  return null;
 }
 
 function cabecalhoDia(linha) {
@@ -106,7 +108,7 @@ function listarItens(linhas) {
   const itens = [];
   let aberto = false;
   for (const l of linhas) {
-    const m = l.match(/^\s*(?:[*•·▪●◦-]|\d{1,2}[.)])\s+(\S.*)$/);
+    const m = l.match(/^\s*(?:[*•·▪●◦-]|\d{1,2}\s*[.)-])\s+(\S.*)$/);
     if (m) { itens.push(limpa(m[1])); aberto = true; continue; }
     if (!l.trim()) { aberto = false; continue; }
     if (aberto && itens.length) itens[itens.length - 1] = limpa(itens[itens.length - 1] + ' ' + l); // linha quebrada do mesmo item
@@ -126,26 +128,59 @@ function paragrafos(linhas) {
   return saida;
 }
 
-const ROTULOS_PERFIL = [
-  ['objetivo', /Objetivo\s*:/i],
-  ['nivel', /N[ií]vel(?:\s+operacional)?\s*:/i],
-  ['frequencia', /Frequ[eê]ncia\s*:/i],
-  ['duracao', /Dura[cç][aã]o(?:\s+dispon[ií]vel)?\s*:/i],
-  ['cardio', /Cardio(?:\s+informado)?\s*:/i]
-];
+const PERFIL_ALIASES = {
+  nome: ['nome', 'nome completo', 'aluno', 'aluna', 'aluno a'], idade: ['idade'], sexo: ['sexo'],
+  peso: ['peso'], altura: ['altura'], imc: ['imc'], profissao: ['profissao'], nivel: ['nivel', 'nivel final', 'nivel operacional'],
+  objetivo: ['objetivo', 'meta'], frequencia: ['frequencia'], horario: ['horario'], local: ['local', 'local de treino'],
+  prioridadeMuscular: ['prioridade muscular', 'prioridade'], periodoInicial: ['periodo inicial', 'duracao', 'duracao inicial'],
+  mobilidade: ['mobilidade'], alongamento: ['alongamento'], cardio: ['cardio', 'cardio informado'], metodo: ['metodo'], intensidade: ['intensidade']
+};
 function lerPerfil(texto) {
-  const achados = [];
-  for (const [campo, re] of ROTULOS_PERFIL) {
-    const m = re.exec(texto);
-    if (m) achados.push({ campo, inicio: m.index, fim: m.index + m[0].length });
+  const perfil = { nome: '', idade: '', sexo: '', peso: '', altura: '', imc: '', profissao: '', nivel: '', objetivo: '', frequencia: '', horario: '', local: '', prioridadeMuscular: '', periodoInicial: '', mobilidade: '', alongamento: '', cardio: '', metodo: '', intensidade: '', campos: {} };
+  const porRotulo = new Map();
+  for (const [campo, aliases] of Object.entries(PERFIL_ALIASES)) for (const alias of aliases) porRotulo.set(chave(alias), campo);
+  for (const linha of String(texto || '').split('\n')) {
+    const pos = linha.indexOf(':');
+    if (pos < 1) continue;
+    const rotulo = limpa(linha.slice(0, pos).replace(/^\s*[-•*]+\s*/, ''));
+    const valor = limpa(linha.slice(pos + 1));
+    if (!rotulo || !valor) continue;
+    perfil.campos[chave(rotulo)] = { rotulo, valor };
+    const campo = porRotulo.get(chave(rotulo));
+    if (campo) perfil[campo] = valor;
   }
-  achados.sort((a, b) => a.inicio - b.inicio);
-  const perfil = { objetivo: '', nivel: '', frequencia: '', duracao: '', cardio: '' };
-  achados.forEach((a, i) => {
-    const fim = i + 1 < achados.length ? achados[i + 1].inicio : texto.length;
-    perfil[a.campo] = limpa(texto.slice(a.fim, fim)).replace(/[.;\s]+$/, '');
-  });
   return perfil;
+}
+
+function linhasDeBloco(bloco) {
+  if (!bloco) return [];
+  const linhas = bloco.linhas.map(l => limpa(l)).filter(Boolean);
+  return linhas.length ? linhas : (bloco.titulo ? [bloco.titulo] : []);
+}
+
+function textoDeBloco(bloco) {
+  if (!bloco) return '';
+  return paragrafos(bloco.linhas).join('\n').trim();
+}
+
+function lerNotasDia(linhas) {
+  const campos = [];
+  let atual = null;
+  const rotulos = /^(aquecimento|dica(?: do dia)?|cardio|intensidade|observacao|observacoes)\s*:\s*(.*)$/i;
+  for (const linha of linhas) {
+    const l = limpa(linha);
+    if (!l) { atual = null; continue; }
+    const m = l.match(rotulos);
+    if (m) {
+      atual = { rotulo: m[1].toLowerCase().startsWith('dica') ? 'Dica do dia' : m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase(), texto: limpa(m[2]) };
+      campos.push(atual);
+      continue;
+    }
+    const item = l.match(/^(?:[*•·▪●◦-]|\d{1,2}\s*[.)-])\s+(.*)$/);
+    if (item) { atual = { rotulo: 'Orientação do treino', texto: limpa(item[1]) }; campos.push(atual); continue; }
+    if (atual) atual.texto = limpa(atual.texto + ' ' + l);
+  }
+  return campos.filter(x => x.texto);
 }
 
 function pareceNome(texto) {
@@ -223,6 +258,12 @@ function lerDia(bloco, avisos) {
     if (alvo) { alvo.usado = true; alvo.ex.comoFazer = alvo.ex.comoFazer ? alvo.ex.comoFazer + ' ' + corpo : corpo; }
     else avisos.push({ nivel: 'aviso', texto: rotulo + ': a instrução "' + limpa(item.slice(0, d)) + '" não corresponde a nenhum exercício da tabela.' });
   }
+  const notasDia = lerNotasDia(L.slice(fim));
+  const notaCardio = notasDia.filter(x => /^(Cardio|Intensidade)$/.test(x.rotulo)).map(x => x.rotulo + ': ' + x.texto).join('\n');
+  const cardioDaTabela = dia.exercicios.find(e => e.cardio);
+  if (cardioDaTabela && notaCardio) cardioDaTabela.comoFazer = cardioDaTabela.comoFazer ? cardioDaTabela.comoFazer + '\n' + notaCardio : notaCardio;
+  dia.instrucoes = notasDia;
+  dia.notes = notasDia.filter(x => !/^(Cardio|Intensidade)$/.test(x.rotulo)).map(x => '• ' + x.rotulo + ': ' + x.texto).join('\n');
   // Cardio escrito na tabela fica sempre depois da musculação.
   const musculacao = dia.exercicios.filter(e => !e.cardio), cardio = dia.exercicios.filter(e => e.cardio);
   dia.exercicios = [...musculacao, ...cardio];
@@ -235,13 +276,15 @@ const NEGA_CARDIO = /(sem cardio|n[aã]o (?:haver[aá]|h[aá]|ter[aá]|ser[aá] 
 function lerCardio(blocos, perfil, avisos) {
   const sec = blocos.find(b => b.tipo === 'cardio');
   const fonte = sec ? paragrafos(sec.linhas).filter(Boolean) : [];
-  const principal = fonte.find(p => /modalidade|esteira|bicicleta|bike|caminhada|corrida|el[ií]ptico|transport|cardio/i.test(semAcento(p)) && /\d/.test(p));
+  const principal = fonte.find(p => /modalidade|esteira|bicicleta|bike|caminhada|corrida|el[ií]ptico|transport|cardio/i.test(semAcento(p)) && /\d/.test(p))
+    || (perfil.cardio && /\d/.test(perfil.cardio) ? perfil.cardio : '');
   if (!principal) {
     if (sec && fonte.length && !fonte.some(p => NEGA_CARDIO.test(semAcento(p)))) avisos.push({ nivel: 'aviso', texto: 'Há uma seção de cardio, mas não encontrei o tempo. Nenhum card de cardio foi criado.' });
     return null;
   }
   if (NEGA_CARDIO.test(semAcento(principal))) return null;
-  const mod = principal.match(/Modalidade(?:\s+escolhida)?\s*:\s*([^,.;]+?)\s*(?=,|\.|;|\s+por\s+\d|$)/i);
+  const mod = principal.match(/Modalidade(?:\s+escolhida)?\s*:\s*([^,.;]+?)\s*(?=,|\.|;|\s+por\s+\d|$)/i)
+    || principal.match(/^\s*(?:cardio\s*:\s*)?([^,.;]+?)\s*(?=,|\.|;|\s+\d|$)/i);
   const tempoTxt = principal.match(/(\d+(?:[.,]\d+)?\s*(?:-|–|—|a|à|até)\s*\d+(?:[.,]\d+)?\s*(?:min(?:utos?)?|h(?:oras?)?)|\d+(?:[.,]\d+)?\s*(?:min(?:utos?)?|h(?:oras?)?))/i);
   if (!tempoTxt) {
     avisos.push({ nivel: 'aviso', texto: 'O cardio do texto não tem tempo em minutos. Nenhum card de cardio foi criado.' });
@@ -286,10 +329,10 @@ function analisar(texto) {
   const primeiraSecao = blocos.findIndex(b => b.tipo !== 'pre' && b.tipo !== 'outro');
   const cabecalho = blocos.slice(0, primeiraSecao < 0 ? blocos.length : primeiraSecao);
   const nomeBloco = cabecalho.find(b => b.tipo === 'outro' && pareceNome(b.titulo));
-  const textoCabecalho = cabecalho.map(b => (b.tipo === 'outro' ? b.titulo + '\n' : '') + b.linhas.join('\n')).join('\n').replace(/\n+/g, ' ');
+  const textoCabecalho = cabecalho.map(b => (b.tipo === 'outro' ? b.titulo + '\n' : '') + b.linhas.join('\n')).join('\n').replace(/\n+/g, '\n');
   const nomeLinha = textoCabecalho.match(/(?:Aluno\(a\)|Aluna|Aluno|Nome)\s*:\s*([^.:]{3,80}?)(?=\s{2,}|\s+(?:Objetivo|N[ií]vel|Frequ|Dura)|$)/i);
-  const nome = nomeBloco ? limpa(nomeBloco.titulo) : nomeLinha ? limpa(nomeLinha[1]) : '';
   const perfil = lerPerfil(textoCabecalho);
+  const nome = perfil.nome || (nomeBloco ? limpa(nomeBloco.titulo) : nomeLinha ? limpa(nomeLinha[1]) : '');
 
   const diasBlocos = blocos.filter(b => b.tipo === 'dia');
   const dias = [];
@@ -302,7 +345,7 @@ function analisar(texto) {
   if (!dias.length) avisos.push({ nivel: 'erro', texto: 'Não encontrei os treinos por dia (títulos como "DIA A — …" com a tabela de exercícios).' });
 
   const bOrient = blocos.find(b => b.tipo === 'orientacoes');
-  const orientacoes = bOrient ? listarItens(bOrient.linhas) : [];
+  const orientacoes = bOrient ? (listarItens(bOrient.linhas).length ? listarItens(bOrient.linhas) : paragrafos(bOrient.linhas)) : [];
   const bClass = blocos.find(b => b.tipo === 'classificacao');
   const decl = bClass ? (bClass.linhas.join(' ').match(/(?:Quantidade definida|Total)\s*:\s*(\d+)/i) || bClass.linhas.join(' ').match(/(\d+)\s+orienta[cç][oõ]es/i)) : null;
   const declaradas = decl ? Number(decl[1]) : null;
@@ -321,10 +364,23 @@ function analisar(texto) {
   for (const d of dias) for (const ex of d.exercicios) if (!ex.cardio && CARDIO_NOME.test(semAcento(ex.nome)) && !ex.series)
     avisos.push({ nivel: 'aviso', texto: 'Dia ' + d.letra + ' · ' + ex.nome + ': parece cardio, mas sem tempo em minutos. Foi tratado como exercício comum.' });
 
-  const nomeIgnorado = { estrutura: 'Estrutura semanal (só conferida)', classificacao: 'Classificação das orientações', resumo: 'Resumo técnico do volume', progressao: 'Progressão e revisão', auditoria: 'Auditoria final' };
-  const ignorados = blocos.filter(b => nomeIgnorado[b.tipo]).map(b => nomeIgnorado[b.tipo]);
+  const guardarProfessor = new Set(['estrutura', 'classificacao', 'resumo', 'progressao', 'volume', 'observacoesProfessor', 'descanso', 'auditoria']);
+  const contextoProfessor = {};
+  for (const bloco of blocos) {
+    if (guardarProfessor.has(bloco.tipo)) {
+      const valor = textoDeBloco(bloco) || linhasDeBloco(bloco).join('\n');
+      if (valor) {
+        if (!contextoProfessor[bloco.tipo]) contextoProfessor[bloco.tipo] = [];
+        contextoProfessor[bloco.tipo].push({ titulo: bloco.titulo || '', texto: valor });
+      }
+    } else if (bloco.tipo === 'outro' && bloco.titulo && bloco.linhas.some(l => limpa(l))) {
+      if (!contextoProfessor.secoesAdicionais) contextoProfessor.secoesAdicionais = [];
+      contextoProfessor.secoesAdicionais.push({ titulo: bloco.titulo, texto: paragrafos(bloco.linhas).join('\n') });
+    }
+  }
+  const ignorados = [];
   const ok = dias.some(d => d.exercicios.length > 0) && !avisos.some(a => a.nivel === 'erro' && /Não encontrei os treinos/.test(a.texto));
-  return { ok, nome, perfil, dias, orientacoes, orientacoesDeclaradas: declaradas, cardio, ignorados, avisos };
+  return { ok, nome, perfil, dias, orientacoes, orientacoesDeclaradas: declaradas, cardio, contextoProfessor, ignorados, avisos };
 }
 
 // Nome curto do objetivo para o nome da ficha: "emagrecimento, preservando…" -> "Emagrecimento".
