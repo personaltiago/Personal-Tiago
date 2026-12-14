@@ -27,3 +27,5 @@ if(require.main===module)scan(path.resolve(__dirname,'..')).then(result=>{
  process.exitCode=result.problems.length?1:0;
 }).catch(()=>{console.error('Falha ao verificar arquivos.');process.exitCode=1;});
 module.exports={findings};
+
+// teste descartável da estratégia de fumaça (scanner)
