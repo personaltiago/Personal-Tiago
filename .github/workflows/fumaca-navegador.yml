@@ -1,0 +1,47 @@
+name: Fumaça de navegador (professor e aluno)
+
+# Abre as páginas reais do professor e do aluno (referência assinada + correções por área da raiz) em Chromium, com dados fictícios e sem
+# rede, e reprova em erro de JavaScript na inicialização, função indefinida, ativação do aluno, ficha, módulos principais, meta de
+# carga, cópia de treino, importação por texto e rolagem horizontal. Os controles negativos injetam defeitos numa cópia e exigem que
+# o teste os detecte. Não assina, não publica e não escreve no repositório. Independente de verificar-regressao.yml.
+on:
+  pull_request:
+    paths:
+      - '*.agenda.json'
+      - 'equipe/testes/navegador/fumaca/**'
+      - 'equipe/testes/texto-prescricao/**'
+      - 'equipe/canonico/**'
+      - 'tools/copiar-treino/**'
+      - 'tools/treino-texto/**'
+      - '.github/workflows/fumaca-navegador.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fumaca-navegador-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fumaca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright e Chromium
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Montar as páginas (referência + correções por área da raiz)
+        run: node equipe/testes/navegador/fumaca/montar-paginas.cjs "$RUNNER_TEMP/paginas"
+      - name: Controles negativos (cada defeito injetado precisa ser detectado)
+        run: node equipe/testes/navegador/fumaca/fumaca.cjs "$RUNNER_TEMP/paginas" --controle
+      - name: Fumaça nas páginas íntegras (360 e 390 px)
+        run: node equipe/testes/navegador/fumaca/fumaca.cjs "$RUNNER_TEMP/paginas"
