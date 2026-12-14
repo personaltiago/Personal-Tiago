@@ -47,6 +47,12 @@ android {
             signingConfig signingConfigs.release
             minifyEnabled false
         }
+        // Só o APK de TESTE (depuração, chave do GitHub): pacote próprio, instala AO LADO do app oficial, com dados separados,
+        // sem substituir nem apagar nada. O APK oficial (release) continua com.tiagolima.agendapersonal.
+        debug {
+            applicationIdSuffix '.teste'
+            versionNameSuffix '-teste'
+        }
     }
 }
 

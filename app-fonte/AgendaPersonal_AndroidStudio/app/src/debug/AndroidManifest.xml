@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Só no APK de TESTE (depuração): nome diferente na tela inicial para não confundir com o app oficial. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:label="Agenda TESTE descanso"
+        tools:replace="android:label" />
+</manifest>

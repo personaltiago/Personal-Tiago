@@ -14,7 +14,7 @@
     "package.json": "6ea048797021a5bb158730af0cc9a21a15f7e8238d536ec9b9d2102b0f48dbac",
     "settings.gradle": "ad1836ffb30123ea8c9f4fd0aa6326f29c2d5c825d0cf7e317c6b84caf9b1306",
     ".github/workflows/build-apk.yml": "3dd2817f828d455c8a9f1594311e9ff299b24136ff08750a44a145e922e57a84",
-    "app/build.gradle": "f3851812f6b160aa21ba761b9a82c80139279bfca87cfc875b75ffba73b593a0",
+    "app/build.gradle": "334082346b95dfeaf2f0377edf5b498bf8668c0ad6bd5990c91bca660fb5af95",
     "app/src/main/AndroidManifest.xml": "82bb90ee3f4ce93afc6a03d399b2375c56a1fccb69cb330d4c85754e9df29bc7",
     "app/src/main/assets/update-catalog.js": "8720215396e92c064cab3cb892758f9468e8f20aa48d40722102b07e4c3a7c05",
     "app/src/main/java/com/tiagolima/agendapersonal/AlarmReceiver.java": "26453f7abf75c016b85ac3db1fe48b41e1cb045b8a45cf6064cb45e885838e9c",
@@ -171,6 +171,7 @@
     "wear/src/test/java/com/tiagolima/agendapersonal/watch/WatchContractTest.java": "6fe44985c585540101b65653a07721350128380a0795419c1795d29969b28041",
     "wear/src/test/java/com/tiagolima/agendapersonal/watch/WorkoutClockTest.java": "14cc9bff0b3d1f3c457aed061cc37b0537c6403d99a14f286df147229e0bb410",
     "web/native-release.agenda.json": "f77e308742481d573e0ed02aa0b47c38ddfcbea77f7a4daad38101278661809f",
-    "app/src/test/java/com/tiagolima/agendapersonal/WorkoutRestRescheduleTest.java": "580ea31e5fa02ffec4851c42baf5237bf885cd7dccfb9d9cc7357cf874c83169"
+    "app/src/test/java/com/tiagolima/agendapersonal/WorkoutRestRescheduleTest.java": "580ea31e5fa02ffec4851c42baf5237bf885cd7dccfb9d9cc7357cf874c83169",
+    "app/src/debug/AndroidManifest.xml": "10160bde962d19ec63cf31157fc76d1d07aec369eaa300e45c65c25edfba0a36"
   }
 }
