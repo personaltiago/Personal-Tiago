@@ -17,7 +17,7 @@ const RAIZ = path.resolve(__dirname, '../../../..');
 const TEXTO = fs.readFileSync(path.join(RAIZ, 'equipe/testes/texto-prescricao/exemplo-ficticio.md'), 'utf8');
 const PAGINAS = ['index.html', 'professor.html', 'cadastro.html', 'avaliacoes.html'];
 const LARGURAS = [360, 390];
-const TELAS = ['today', 'week', 'availability', 'followup', 'finance', 'dashboard', 'students', 'workouts', 'settings', 'waitlist', 'history', 'makeup', 'more', 'notices', 'feedback-settings', 'text-size'];
+const TELAS = ['tela-que-nao-existe', 'today', 'week', 'availability', 'followup', 'finance', 'dashboard', 'students', 'workouts', 'settings', 'waitlist', 'history', 'makeup', 'more', 'notices', 'feedback-settings', 'text-size'];
 // Funções que o app chama em fluxos principais; "undefined" aqui é a falha que já aconteceu (exLoadGoalText, 1.12.367).
 const FUNCOES_PROFESSOR = ['showScreen', 'save', 'renderWorkouts', 'openWorkoutStudent', 'occurrenceKey', 'workoutRestDuration'];
 const FUNCOES_ALUNO = ['workoutsForProfile', 'openExerciseHub', 'beginExerciseWorkout', 'exGetSession', 'exSetRowsMarkup', 'route'];
