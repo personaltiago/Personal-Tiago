@@ -231,9 +231,17 @@ public class LockScreenRestSimulation {
         }
 
         void preparar() throws Exception {
-            sh("pm " + (notificacoes ? "grant " : "revoke ") + PKG + " android.permission.POST_NOTIFICATIONS");
-            sh("appops set " + PKG + " SCHEDULE_EXACT_ALARM " + alarmeExato);
-            sh("appops set " + PKG + " USE_EXACT_ALARM " + alarmeExato);
+            // As permissões são preparadas FORA do processo do app (simulacao/rodar.sh), antes de cada cenário: revogar
+            // SCHEDULE_EXACT_ALARM ou POST_NOTIFICATIONS mata o processo do app, e a instrumentação roda nele.
+            // Aqui só se confere que o ambiente é o que o cenário exige; se não for, o cenário fica incompleto (não aprova).
+            boolean exatoEsperado = "allow".equals(alarmeExato);
+            boolean notifAtual = app.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            relatorio.put("ambienteExatoAtual", podeAlarmeExato()).put("ambienteNotificacaoAtual", notifAtual);
+            if (podeAlarmeExato() != exatoEsperado || notifAtual != notificacoes) {
+                throw new IllegalStateException("ambiente não preparado para " + id + ": exato=" + podeAlarmeExato()
+                        + " (esperado " + exatoEsperado + "), notificações=" + notifAtual + " (esperado " + notificacoes + ")");
+            }
             call("AlarmScheduler", "cancelWorkoutRest", app);
             call("AlarmStore", "recordDelivery", app, "(simulação: preparação de " + id + ")");
             relatorio.put("podeAlarmeExato", podeAlarmeExato());

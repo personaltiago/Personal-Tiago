@@ -25,9 +25,12 @@ jobs:
     name: testes do avaliador
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      COMMIT_TESTADO: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}   # o commit exato analisado, não o merge de teste
           persist-credentials: false
       - name: Falhas controladas em resultados fabricados (o avaliador tem de pegar todas)
         run: python3 -I simulacao/testes/test_avaliar.py
@@ -43,12 +46,13 @@ jobs:
         repeticao: [1, 2, 3]
     env:
       OUT: ${{ github.workspace }}/resultado/rep-${{ matrix.repeticao }}
-      COMMIT: ${{ github.sha }}
+      COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
       REPETICAO: ${{ matrix.repeticao }}
       EMULADOR: "api 34, google_apis, x86_64, -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none"
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}   # o commit exato analisado, não o merge de teste
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
@@ -124,6 +128,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}   # o commit exato analisado, não o merge de teste
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
@@ -135,10 +140,10 @@ jobs:
         run: |
           mkdir -p resultado-baixado
           set +e
-          python3 -I simulacao/avaliar.py --resultados resultado-baixado --commit "$GITHUB_SHA" --saida avaliacao
+          python3 -I simulacao/avaliar.py --resultados resultado-baixado --commit "$COMMIT_TESTADO" --saida avaliacao
           codigo=$?
           set -e
-          { echo "Execução $GITHUB_RUN_ID, commit testado $GITHUB_SHA"; echo; cat avaliacao/avaliacao.md; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "Execução $GITHUB_RUN_ID, commit testado $COMMIT_TESTADO"; echo; cat avaliacao/avaliacao.md; } >> "$GITHUB_STEP_SUMMARY"
           du -sh resultado-baixado avaliacao || true
           exit $codigo
       - uses: actions/upload-artifact@v4

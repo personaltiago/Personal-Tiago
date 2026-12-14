@@ -22,18 +22,34 @@ adb shell settings put secure lock_screen_allow_private_notifications 1
 adb shell rm -rf "/sdcard/Android/data/$PKG/files/simulacao" >/dev/null 2>&1   # nunca reaproveitar resultado antigo
 adb logcat -c
 
-instr="nao-executada"
+# Um cenário por chamada de instrumentação. As permissões (alarme exato, notificações) são preparadas AQUI, fora do processo do
+# app, porque revogá-las mata o processo do app e a instrumentação roda dentro dele (foi o que derrubou as 3 repetições de 10/12).
+# Formato: método:alarme-exato(allow|deny):notificações(grant|revoke)
+CENARIOS="s01_telaLigada:allow:grant s02_telaBloqueada:allow:grant s03_segundoPlano:allow:grant
+s05_alarmesExatosNegados:deny:grant s07_notificacoesNegadas:allow:revoke s08_cancelamentoAntesDoFim:allow:grant
+s09_alteracaoDoTempoParaAntes:allow:grant s10_outroDescansoDepois:allow:grant s11_doisDescansosSucessivos:allow:grant
+s12_retornoAoAppDepoisDoFim:allow:grant s13_bloqueioEDesbloqueioRepetidos:allow:grant s24_somConfigurado:allow:grant"
+instr="nao-executada"; problemas=""
 if [ $falhou -eq 0 ]; then
-  timeout 40m adb shell am instrument -w -r -e commit "$COMMIT" -e repeticao "$REPETICAO" \
-    "$PKG.test/androidx.test.runner.AndroidJUnitRunner" > "$OUT/instrumentacao.txt" 2>&1
-  rc=$?
-  if [ $rc -eq 124 ]; then instr="tempo esgotado (40 min)"
-  elif grep -q "INSTRUMENTATION_RESULT: shortMsg=" "$OUT/instrumentacao.txt"; then
-    instr="$(grep -m1 'INSTRUMENTATION_RESULT: shortMsg=' "$OUT/instrumentacao.txt" | cut -d= -f2-)"
-  elif grep -qE "^OK \([0-9]+ tests?\)" "$OUT/instrumentacao.txt"; then instr="ok"
-  elif grep -q "^FAILURES!!!" "$OUT/instrumentacao.txt"; then instr="testes com erro (FAILURES)"
-  else instr="saída inesperada (código $rc)"; fi
-  [ "$instr" = ok ] || falhou=1
+  for item in $CENARIOS; do
+    metodo="${item%%:*}"; resto="${item#*:}"; alarme="${resto%%:*}"; notif="${resto#*:}"
+    adb shell pm "$notif" "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+    adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM "$alarme" >/dev/null 2>&1
+    adb shell appops set "$PKG" USE_EXACT_ALARM "$alarme" >/dev/null 2>&1
+    sleep 3   # o sistema pode reiniciar o processo do app ao mudar a permissão; deixa assentar antes de instrumentar
+    timeout 12m adb shell am instrument -w -r -e class "$PKG.LockScreenRestSimulation#$metodo" \
+      -e commit "$COMMIT" -e repeticao "$REPETICAO" \
+      "$PKG.test/androidx.test.runner.AndroidJUnitRunner" > "$OUT/instrumentacao-$metodo.txt" 2>&1
+    rc=$?
+    if [ $rc -eq 124 ]; then r="tempo esgotado (12 min)"
+    elif grep -q "INSTRUMENTATION_RESULT: shortMsg=" "$OUT/instrumentacao-$metodo.txt"; then
+      r="$(grep -m1 'INSTRUMENTATION_RESULT: shortMsg=' "$OUT/instrumentacao-$metodo.txt" | cut -d= -f2-)"
+    elif grep -qE "^OK \([0-9]+ tests?\)" "$OUT/instrumentacao-$metodo.txt"; then r="ok"
+    elif grep -q "FAILURES!!!" "$OUT/instrumentacao-$metodo.txt"; then r="testes com erro (FAILURES)"
+    else r="saída inesperada (código $rc)"; fi
+    [ "$r" = ok ] || { problemas="$problemas $metodo: $r;"; falhou=1; }
+  done
+  if [ -z "$problemas" ]; then instr="ok"; else instr="falhas:$problemas"; fi
 fi
 
 coleta="ok"
