@@ -14,3 +14,18 @@
 #apTextoDialog .ap-texto-previa p{margin:6px 0 0;font-size:14px;line-height:1.45;opacity:.85}
 #apTextoDialog .ap-texto-vinculo{display:grid;gap:6px;font-size:14px}
 #apTextoDialog .ap-texto-cardio-linha{font-weight:600}
+#apTextoDialog .workout-import-section>summary.workout-import-section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;cursor:pointer}
+#apTextoDialog .workout-import-section>summary.workout-import-section-head::-webkit-details-marker{display:none}
+#apTextoDialog .workout-import-section-head span{font-size:12px;opacity:.72;text-align:right}
+#apTextoDialog .workout-import-profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px 16px}
+#apTextoDialog .workout-import-profile p{margin:0;line-height:1.4}
+#apTextoDialog .workout-import-private{padding:10px 0;border-top:1px solid var(--line,rgba(128,128,128,.25))}
+#apTextoDialog .workout-import-private:first-child{border-top:0}
+#apTextoDialog .workout-import-private p{margin:5px 0 0;white-space:pre-wrap;line-height:1.45}
+.workout-import-private-card{margin:12px 0;padding:12px 14px;border:1px solid var(--line,rgba(128,128,128,.3));border-radius:12px;background:var(--card,rgba(128,128,128,.06))}
+.workout-import-private-card>summary{cursor:pointer;font-weight:650;min-height:24px}
+.workout-import-private-card section{padding-top:10px;margin-top:10px;border-top:1px solid var(--line,rgba(128,128,128,.25))}
+.workout-import-private-card p{margin:5px 0 0;white-space:pre-wrap;line-height:1.45}
+.workout-import-section-body{min-width:0}
+.workout-import-profile{margin-top:8px}
+.workout-import-private-card{max-width:100%;overflow-wrap:anywhere}
