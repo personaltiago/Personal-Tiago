@@ -470,5 +470,27 @@ class Avaliador(unittest.TestCase):
         self.assertEqual(self.classe(dados, 's27-reagenda-notificacoes-negadas'), 'reprovado')
 
 
+    # ---------- endurecimento herdado do PR #232 (nenhuma melhoria exclusiva dele se perde) ----------
+    def test_informativo_ausente_nao_aprova_execucao(self):
+        codigo, _, _ = rodar(tres(lambda i, r: r.pop('s07-notificacoes-negadas')))
+        self.assertEqual(codigo, 2)
+
+    def test_informativo_reprovado_reprova_o_veredito(self):
+        def m(i, r):
+            x = r['s26-reagenda-exatos-negados']; fim = x['descansos'][0]['fim']
+            x['eventos'] += [disparo(fim + 500)]
+        codigo, dados, _ = rodar(tres(m))
+        self.assertEqual(codigo, 1)
+        self.assertEqual(dados['veredito'], 'reprovado')
+
+    def test_instrumentacao_sem_estado_nao_aprova(self):
+        codigo, _, _ = rodar(tres(lambda i, r: i.pop('instrumentacao')))
+        self.assertEqual(codigo, 3)
+
+    def test_completo_string_nao_e_booleano(self):
+        codigo, _, _ = rodar(tres(lambda i, r: r['s01-tela-ligada'].update(completo='false')))
+        self.assertEqual(codigo, 2)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

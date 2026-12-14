@@ -41,7 +41,7 @@ if [ $falhou -eq 0 ]; then
     adb shell pm "$notif" "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
     adb shell appops set "$PKG" SCHEDULE_EXACT_ALARM "$alarme" >/dev/null 2>&1
     adb shell appops set "$PKG" USE_EXACT_ALARM "$alarme" >/dev/null 2>&1
-    sleep 3   # o sistema pode reiniciar o processo do app ao mudar a permissão; deixa assentar antes de instrumentar
+    sleep "${PAUSA_S:-3}"   # o sistema pode reiniciar o processo do app ao mudar a permissão; deixa assentar antes de instrumentar
     timeout 12m adb shell am instrument -w -r -e class "$PKG.LockScreenRestSimulation#$metodo" \
       -e commit "$COMMIT" -e repeticao "$REPETICAO" \
       "$PKG.test/androidx.test.runner.AndroidJUnitRunner" > "$OUT/instrumentacao-$metodo.txt" 2>&1
