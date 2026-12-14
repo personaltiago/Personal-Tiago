@@ -26,6 +26,6 @@
 .workout-import-private-card>summary{cursor:pointer;font-weight:650;min-height:24px}
 .workout-import-private-card section{padding-top:10px;margin-top:10px;border-top:1px solid var(--line,rgba(128,128,128,.25))}
 .workout-import-private-card p{margin:5px 0 0;white-space:pre-wrap;line-height:1.45}
-.workout-import-section-body{min-width:0}
-.workout-import-profile{margin-top:8px}
+#apTextoDialog .workout-import-section-body{min-width:0}
+#apTextoDialog .workout-import-profile{margin-top:8px}
 .workout-import-private-card{max-width:100%;overflow-wrap:anywhere}

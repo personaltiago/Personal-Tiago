@@ -82,7 +82,7 @@ function telaRevisao(){
  let h='<div class="workout-import-summary"><div><strong>'+a.dias.length+'</strong><span>treinos</span></div><div><strong>'+total+'</strong><span>exercícios</span></div><div><strong>'+vinculados+'</strong><span>vinculados à galeria</span></div><div><strong>'+a.orientacoes.length+'</strong><span>orientações gerais</span></div></div>';
  const camposPerfil=Object.values(a.perfil.campos||{});
  if(camposPerfil.length)h+='<details class="workout-import-section" open><summary class="workout-import-section-head"><strong>Dados do aluno reconhecidos</strong><span>'+camposPerfil.length+' campos</span></summary><div class="workout-import-section-body"><p class="note">Idade, sexo, peso, altura, objetivo e nível serão preenchidos nos campos próprios da ficha. Os demais dados ficam como contexto da prescrição.</p><div class="workout-import-profile">'+camposPerfil.map(x=>'<p><strong>'+esc(x.rotulo)+':</strong> '+esc(x.valor)+'</p>').join('')+'</div></div></details>';
- h+='<section class="workout-import-section"><header><strong>1. Destino</strong><span>'+esc(aluno?.name||'')+'</span></header><div class="workout-import-section-body"><p class="note">Será criada uma ficha nova para '+esc(aluno?.name||'o aluno')+'. Nada do aluno é alterado.'+(fichasAtivas?' Ele já tem '+fichasAtivas+(fichasAtivas===1?' ficha ativa':' fichas ativas')+': a nova fica ao lado; arquive a antiga se o aluno deve ver só a nova.':'')+'</p>'
+ h+='<section class="workout-import-section"><header><strong>1. Destino</strong><span>'+esc(aluno?.name||'')+'</span></header><div class="workout-import-section-body"><p class="note">Será criada uma ficha nova para '+esc(aluno?.name||'o aluno')+'. A nova ficha começa oculta. Revise antes de liberar ao aluno.'+(fichasAtivas?' Ele já tem '+fichasAtivas+(fichasAtivas===1?' ficha ativa':' fichas ativas')+': a nova fica ao lado; arquive a antiga se o aluno deve ver só a nova.':'')+'</p>'
   +(nome?'<article class="workout-import-item warn"><div class="title"><strong>Nome diferente</strong><span>CONFIRMAR</span></div><p>'+esc(nome)+'</p><label class="workout-import-check"><input type="checkbox" data-ap-texto="nome"'+(E.confirmouNome?' checked':'')+'><span>Confirmo que o texto é deste aluno.</span></label></article>':'')+'</div></section>';
  // Avisos de leitura
  const av=a.avisos.filter(x=>x.nivel!=='info');
@@ -115,7 +115,7 @@ function telaRevisao(){
  // Orientações
  h+='<section class="workout-import-section"><header><strong>5. Orientações gerais</strong><span id="apTextoContagem"></span></header><div class="workout-import-section-body"><p class="note">O aluno lê no botão “Orientações”, na tela dos treinos. Uma por linha; apague as que não quiser.</p><label class="field full"><span>Orientações gerais</span><textarea id="apTextoOrient" rows="9" data-ap-texto="orient">'+esc(E.orient)+'</textarea></label></div></section>';
  const rotulosInternos={estrutura:'Estrutura semanal',classificacao:'Classificação das orientações',resumo:'Resumo técnico',progressao:'Progressão',volume:'Volume semanal',observacoesProfessor:'Observações do professor',descanso:'Descanso',auditoria:'Auditoria',secoesAdicionais:'Outras seções'};
- const internos=Object.entries(a.contextoProfessor||{}).flatMap(([tipo,itens])=>(Array.isArray(itens)?itens:[]).map(item=>({rotulo:rotulosInternos[tipo]||item.titulo||tipo,texto:item.texto||''}))).filter(x=>x.texto);
+ const internos=Object.entries(a.contextoProfessor||{}).filter(([tipo])=>!['progressao','volume'].includes(tipo)).flatMap(([tipo,itens])=>(Array.isArray(itens)?itens:[]).map(item=>({rotulo:rotulosInternos[tipo]||item.titulo||tipo,texto:item.texto||''}))).filter(x=>x.texto);
  h+='<details class="workout-import-section"><summary class="workout-import-section-head"><strong>Informações internas do professor</strong><span>'+internos.length+' seções · somente neste aparelho</span></summary><div class="workout-import-section-body">'+(internos.length?internos.map(x=>'<article class="workout-import-private"><strong>'+esc(x.rotulo)+'</strong><p>'+esc(x.texto)+'</p></article>').join(''):'<p class="note">Nenhuma seção profissional adicional foi encontrada.</p>')+'<p class="note">Estas seções não são enviadas à ficha do aluno nem sincronizadas com outros aparelhos.</p></div></details>';
  h+='<p class="note">O texto original não é guardado. Perfil, orientações gerais, progressão, volume semanal e instruções de cada dia vão para a ficha; observações profissionais ficam somente neste aparelho.</p>';
  document.getElementById('apTextoTitulo').textContent='Revisar treino por texto';
@@ -208,23 +208,31 @@ function criar(){
   });
   const meta=Parser.objetivoCurto(a.perfil.objetivo);
   const numero=v=>{const m=String(v||'').replace(',','.').match(/\d+(?:\.\d+)?/);return m?m[0]:''};
-  const ctx={version:1,profile:a.perfil,sections:a.contextoProfessor||{}};
-  const camposFicha=Object.values(a.perfil.campos||{}).filter(x=>!['nome','idade','sexo','peso','altura','objetivo','nivel'].includes(String(x.rotulo||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()));
+  const ctx={version:1,studentId:aluno.id,profile:a.perfil,sections:a.contextoProfessor||{}};
+  const camposFicha=Object.values(a.perfil.campos||{}).filter(x=>['imc','profissao','frequencia','horario','local','prioridadeMuscular','periodoInicial','mobilidade','alongamento','cardio','metodo','intensidade'].includes(x.campo));
   const notasFicha=[E.orient.trim()];
   if(camposFicha.length)notasFicha.push('Dados complementares da ficha:\n'+camposFicha.map(x=>x.rotulo+': '+x.valor).join('\n'));
   for(const tipo of ['progressao','volume'])for(const secao of ctx.sections[tipo]||[])if(secao?.texto)notasFicha.push((tipo==='progressao'?'Progressão da ficha:\n':'Volume semanal:\n')+secao.texto);
-  const plano={id:novoId(),studentId:aluno.id,name:meta?'Treino por texto · '+meta:'Treino por texto',goal:a.perfil.objetivo||'',level:Parser.nivelCurto(a.perfil.nivel),startDate:iso(new Date()),endDate:'',autoArchive:false,visibility:'always',age:numero(a.perfil.idade),sex:a.perfil.sexo||'',weight:numero(a.perfil.peso),height:numero(a.perfil.altura),currentLevel:a.perfil.nivel||'',organization:'sequence',notes:notasFicha.filter(Boolean).join('\n\n'),archived:false,sourceDocumentId:'',sourceFileName:'',sourceKind:'text',createdAt:agora,updatedAt:agora,days:dias};
+  const complemento=notasFicha.slice(1).join('\n\n');
+  if(complemento){
+   for(const dia of dias){
+    const texto=[dia.notes,complemento].filter(Boolean).join('\n\n');
+    if(texto.length>MAX_ORIENT)throw Error('As instruções e os dados complementares ultrapassam o limite por dia. Revise a ficha.');
+    dia.notes=texto;
+   }
+  }
+  const plano={id:novoId(),studentId:aluno.id,name:meta?'Treino por texto · '+meta:'Treino por texto',goal:a.perfil.objetivo||'',level:Parser.nivelCurto(a.perfil.nivel),startDate:iso(new Date()),endDate:'',autoArchive:false,visibility:'hidden',age:numero(a.perfil.idade),sex:a.perfil.sexo||'',weight:numero(a.perfil.peso),height:numero(a.perfil.altura),currentLevel:a.perfil.nivel||'',organization:'week',notes:E.orient.trim(),archived:false,sourceDocumentId:'',sourceFileName:'',sourceKind:'text',createdAt:agora,updatedAt:agora,days:dias};
   const total=dias.reduce((n,d)=>n+d.exercises.length,0);
   if(!commitWorkoutChange({workoutPlans:[...state.workoutPlans,plano]},'Treino importado de texto · '+aluno.name+' · '+plano.name)){E.salvando=false;rodape();return}
-  guardarContextoProfessor(plano.id,ctx);
+  const salvo=guardarContextoProfessor(plano.id,ctx);
   fechar();showScreen('workouts');openWorkoutStudent(aluno.id);selectWorkoutPlan(plano.id);
   setTimeout(renderContextoFicha,0);
-  toast('Ficha criada: '+dias.length+' treinos e '+total+' exercícios.',5200);
+  toast(salvo?'Ficha oculta criada com '+dias.length+' treinos e '+total+' exercícios.':'Ficha criada, mas os dados privados não foram salvos. Guarde o texto original.',8000);
  }catch(erro){console.error(erro);if(E){E.salvando=false;rodape()}toast(erro?.message||'Não foi possível criar a ficha.',6500)}
 }
 
 function guardarContextoProfessor(planId,ctx){
- try{const chave='ap_treino_texto_contexto_professor_v1',dados=JSON.parse(localStorage.getItem(chave)||'{}');dados[String(planId)]=ctx;localStorage.setItem(chave,JSON.stringify(dados))}catch(erro){console.warn('Contexto profissional não salvo neste aparelho.',erro)}
+ try{const chave='ap_treino_texto_contexto_professor_v1',dados=JSON.parse(localStorage.getItem(chave)||'{}');dados[String(planId)]=ctx;localStorage.setItem(chave,JSON.stringify(dados));return true}catch(_){return false}
 }
 function lerContextoProfessor(planId){
  try{const dados=JSON.parse(localStorage.getItem('ap_treino_texto_contexto_professor_v1')||'{}');return dados[String(planId)]||null}catch(_){return null}
@@ -233,9 +241,11 @@ function renderContextoFicha(){
  const host=document.getElementById('workoutStudentContent'),plan=typeof currentWorkoutPlan==='function'?currentWorkoutPlan():null,ctx=plan?lerContextoProfessor(plan.id):null;
  if(!host)return;
  const antigo=document.getElementById('apTextoContextoFicha');if(antigo&&antigo.dataset.planId===String(plan?.id||''))return;if(antigo)antigo.remove();
- if(!ctx)return;
+ if(!ctx||ctx.studentId!==plan.studentId||plan.studentId!==workoutStudentId)return;
  const secoes=ctx.sections||{},rotulos={estrutura:'Estrutura semanal',classificacao:'Classificação das orientações',resumo:'Resumo técnico',progressao:'Progressão',volume:'Volume semanal',observacoesProfessor:'Observações do professor',descanso:'Descanso',auditoria:'Auditoria',secoesAdicionais:'Outras seções'};
  const detalhes=[];
+ const perfil=Object.values(ctx.profile?.campos||{});
+ if(perfil.length)detalhes.push(['Perfil importado',perfil.map(x=>x.rotulo+': '+x.valor).join('\n')]);
  for(const [tipo,itens] of Object.entries(secoes))for(const item of Array.isArray(itens)?itens:[])if(item?.texto)detalhes.push([rotulos[tipo]||item.titulo||tipo,item.texto]);
  if(!detalhes.length)return;
  const box=document.createElement('details');box.id='apTextoContextoFicha';box.dataset.planId=String(plan.id);box.className='workout-import-private-card';
@@ -246,8 +256,6 @@ function renderContextoFicha(){
 function instalarContextoFicha(){
  const host=document.getElementById('workoutStudentContent');if(!host)return;
  new MutationObserver(()=>renderContextoFicha()).observe(host,{childList:true,subtree:true});
- const render=renderWorkoutStudent;renderWorkoutStudent=function(...args){const r=render.apply(this,args);queueMicrotask(renderContextoFicha);return r};
- const select=selectWorkoutPlan;selectWorkoutPlan=function(...args){const r=select.apply(this,args);queueMicrotask(renderContextoFicha);return r};
 }
 instalarContextoFicha();
 

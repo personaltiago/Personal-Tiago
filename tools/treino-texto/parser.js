@@ -84,14 +84,17 @@ const TIPOS_SECAO = [
 ];
 
 function cabecalhoSecao(linha) {
+  const reservado = limpa(linha).match(/^(?:#+\s*|\d+[.)-]\s*)?observa(?:ç|c)(?:ões|oes|ão|ao)\s+(?:do|da)\s+professor[a]?\s*(?::\s*(.*))?$/i);
+  if (reservado) return { tipo:'observacoesProfessor', titulo:'Observações do professor', inicio:reservado[1] || '' };
   const m = linha.match(/^\s*(#{1,6})\s+(.*\S)\s*$/);
   const n = !m && linha.match(/^\s*(\d{1,2})\s*[.)]\s+(\S.{0,90})$/);
-  const texto = m ? m[2] : n ? n[2] : limpa(linha);
+  const texto = (m ? m[2] : n ? n[2] : limpa(linha)).replace(/:$/, '');
   if ((!m && !n && (/:|\||\t/.test(texto) || texto.length > 90)) || !texto) return null;
   const titulo = limpa(texto.replace(/^\d+\s*[.)]?\s*/, ''));
+  if (!m && !n && /^\d+\s*[-–—]/.test(texto)) return null;
   const k = chave(titulo);
   for (const [tipo, re] of TIPOS_SECAO) if (re.test(k)) return { tipo, titulo };
-  if (m || n) return { tipo: 'outro', titulo };
+  if (m) return { tipo: 'outro', titulo };
   if (/^(como fazer|observacoes por exercicio)$/.test(k)) return { tipo: 'outro', titulo };
   return null;
 }
@@ -147,7 +150,7 @@ function lerPerfil(texto) {
     if (!rotulo || !valor) continue;
     perfil.campos[chave(rotulo)] = { rotulo, valor };
     const campo = porRotulo.get(chave(rotulo));
-    if (campo) perfil[campo] = valor;
+    if (campo) { perfil[campo] = valor; perfil.campos[chave(rotulo)].campo = campo; }
   }
   return perfil;
 }
@@ -176,8 +179,7 @@ function lerNotasDia(linhas) {
       campos.push(atual);
       continue;
     }
-    const item = l.match(/^(?:[*•·▪●◦-]|\d{1,2}\s*[.)-])\s+(.*)$/);
-    if (item) { atual = { rotulo: 'Orientação do treino', texto: limpa(item[1]) }; campos.push(atual); continue; }
+    if (/como fazer|observacoes por exercicio/i.test(semAcento(l))) break;
     if (atual) atual.texto = limpa(atual.texto + ' ' + l);
   }
   return campos.filter(x => x.texto);
@@ -263,7 +265,7 @@ function lerDia(bloco, avisos) {
   const cardioDaTabela = dia.exercicios.find(e => e.cardio);
   if (cardioDaTabela && notaCardio) cardioDaTabela.comoFazer = cardioDaTabela.comoFazer ? cardioDaTabela.comoFazer + '\n' + notaCardio : notaCardio;
   dia.instrucoes = notasDia;
-  dia.notes = notasDia.filter(x => !/^(Cardio|Intensidade)$/.test(x.rotulo)).map(x => '• ' + x.rotulo + ': ' + x.texto).join('\n');
+  dia.notes = notasDia.map(x => '• ' + x.rotulo + ': ' + x.texto).join('\n');
   // Cardio escrito na tabela fica sempre depois da musculação.
   const musculacao = dia.exercicios.filter(e => !e.cardio), cardio = dia.exercicios.filter(e => e.cardio);
   dia.exercicios = [...musculacao, ...cardio];
@@ -316,11 +318,15 @@ function analisar(texto) {
   blocos.push(atual);
   for (const l of linhas) {
     const dia = cabecalhoDia(l);
+    if (atual.tipo === 'observacoesProfessor' && !dia) {
+      atual.linhas.push(l);
+      continue;
+    }
     if (dia) { atual = { tipo: 'dia', ...dia, linhas: [] }; blocos.push(atual); continue; }
     const sec = cabecalhoSecao(l);
     if (sec) {
       if (sec.tipo === 'outro' && atual.tipo === 'dia' && /como fazer|observa/i.test(semAcento(sec.titulo))) { atual.linhas.push('', sec.titulo); continue; }
-      atual = { ...sec, linhas: [] };
+      atual = { ...sec, linhas: sec.inicio ? [sec.inicio] : [] };
       blocos.push(atual);
       continue;
     }
@@ -368,7 +374,7 @@ function analisar(texto) {
   const contextoProfessor = {};
   for (const bloco of blocos) {
     if (guardarProfessor.has(bloco.tipo)) {
-      const valor = textoDeBloco(bloco) || linhasDeBloco(bloco).join('\n');
+      const valor = bloco.linhas.join('\n').trim();
       if (valor) {
         if (!contextoProfessor[bloco.tipo]) contextoProfessor[bloco.tipo] = [];
         contextoProfessor[bloco.tipo].push({ titulo: bloco.titulo || '', texto: valor });
