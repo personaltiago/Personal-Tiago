@@ -45,6 +45,7 @@ jobs:
             git diff --name-status -z --no-renames "origin/${BASE_REF}...HEAD" > "$RUNNER_TEMP/alteracoes.z" || : > "$RUNNER_TEMP/alteracoes.z"
           fi
           node equipe/testes/navegador/fumaca/relevancia.cjs "$RUNNER_TEMP/alteracoes.z"
+          echo "rodar=talvez" >> "$GITHUB_OUTPUT"   # experimento: decisão inválida
       - name: Playwright e Chromium
         id: preparo
         if: steps.gate.outputs.rodar != 'false'
