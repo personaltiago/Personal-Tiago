@@ -173,6 +173,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 
 | Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.363 | 1.12.364 | 1.12.365 | 1.12.366 | 1.12.367 | 1.12.368 |
 |---|---|---|---|---|---|---|---|---|---|
+| `correcao-treino-texto-ficha-completa` | Importacao-Ficha-Treino-Completa-Para-Revisar | professor/exercicios | professor:ap-treino-texto-css, professor:ap-treino-texto | aplicável | aplicável | aplicável | aplicável | aplicável | aplicável |
 | `correcao-professor-copiar-treino` | Copiar-Treino-Para-Revisar | professor/exercicios | professor:ap-workout-export-model, professor:ap-workout-export-css | aplicável | aplicável | aplicável | aplicável | aplicável | aplicável |
 | `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída | evoluída | evoluída | evoluída | evoluída |
 | `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | presente | presente | presente | presente | presente | presente |
@@ -224,10 +225,10 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 | avaliacoes | 8 | 0 | 0 | 0 |
 | cadastro | 5 | 0 | 0 | 0 |
 | evolucao | 15 | 0 | 0 | 0 |
-| geral | 222 | 0 | 0 | 0 |
+| geral | 220 | 0 | 0 | 0 |
 | pagamentos | 14 | 0 | 0 | 0 |
 | pets | 25 | 0 | 0 | 0 |
-| professor | 20 | 0 | 0 | 0 |
+| professor | 22 | 0 | 0 | 0 |
 | relogio | 7 | 0 | 0 | 0 |
 | sons | 10 | index.html:ap-workout-audio, professor.html:ap-workout-audio | 0 | 0 |
 
@@ -240,10 +241,10 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 | avaliacoes | 8 | 0 | 0 | 0 |
 | cadastro | 5 | 0 | 0 | 0 |
 | evolucao | 15 | 0 | 0 | 0 |
-| geral | 221 | index.html:#fora-dos-blocos | 0 | 0 |
+| geral | 219 | index.html:#fora-dos-blocos | 0 | 0 |
 | pagamentos | 14 | 0 | 0 | 0 |
 | pets | 25 | 0 | 0 | 0 |
-| professor | 20 | 0 | 0 | 0 |
+| professor | 22 | 0 | 0 | 0 |
 | relogio | 7 | 0 | 0 | 0 |
 | sons | 10 | index.html:ap-workout-audio, professor.html:ap-workout-audio | 0 | 0 |
 
@@ -256,10 +257,10 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 | avaliacoes | 8 | 0 | 0 | 0 |
 | cadastro | 5 | 0 | 0 | 0 |
 | evolucao | 15 | 0 | 0 | 0 |
-| geral | 220 | index.html:exercise-execution-css, index.html:#fora-dos-blocos | 0 | 0 |
+| geral | 218 | index.html:exercise-execution-css, index.html:#fora-dos-blocos | 0 | 0 |
 | pagamentos | 14 | 0 | 0 | 0 |
 | pets | 25 | 0 | 0 | 0 |
-| professor | 20 | 0 | 0 | 0 |
+| professor | 22 | 0 | 0 | 0 |
 | relogio | 7 | 0 | 0 | 0 |
 | sons | 10 | index.html:ap-workout-audio, professor.html:ap-workout-audio | 0 | 0 |
 
@@ -272,10 +273,10 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 | avaliacoes | 8 | 0 | 0 | 0 |
 | cadastro | 5 | 0 | 0 | 0 |
 | evolucao | 15 | 0 | 0 | 0 |
-| geral | 220 | index.html:exercise-execution-css, index.html:#fora-dos-blocos | 0 | 0 |
+| geral | 218 | index.html:exercise-execution-css, index.html:#fora-dos-blocos | 0 | 0 |
 | pagamentos | 14 | 0 | 0 | 0 |
 | pets | 25 | 0 | 0 | 0 |
-| professor | 20 | 0 | 0 | 0 |
+| professor | 22 | 0 | 0 | 0 |
 | relogio | 7 | 0 | 0 | 0 |
 | sons | 10 | index.html:ap-workout-audio, professor.html:ap-workout-audio | 0 | 0 |
 
@@ -288,10 +289,10 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 | avaliacoes | 8 | 0 | 0 | 0 |
 | cadastro | 5 | 0 | 0 | 0 |
 | evolucao | 15 | 0 | 0 | 0 |
-| geral | 220 | index.html:exercise-execution-css, index.html:#fora-dos-blocos | 0 | 0 |
+| geral | 218 | index.html:exercise-execution-css, index.html:#fora-dos-blocos | 0 | 0 |
 | pagamentos | 14 | 0 | 0 | 0 |
 | pets | 25 | 0 | 0 | 0 |
-| professor | 20 | 0 | 0 | 0 |
+| professor | 22 | 0 | 0 | 0 |
 | relogio | 7 | 0 | 0 | 0 |
 | sons | 10 | index.html:ap-workout-audio, professor.html:ap-workout-audio | 0 | 0 |
 

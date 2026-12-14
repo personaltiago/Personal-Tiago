@@ -150,6 +150,7 @@ const CADEIA = [
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
+  ['AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json', 'effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c'],
   ['AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json', 'fe66f2a859a29a075010bfdef328d1a1e9d10779c71cd5c040a3dfdb19fc91f0'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],

@@ -110,6 +110,7 @@
   "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
+  "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
   "AgendaPersonal-Pets-Raposinha.agenda.json",
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
@@ -2902,12 +2903,12 @@
    },
    "ap-treino-texto-css": {
     "hash": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
-    "area": "geral",
+    "area": "professor",
     "vezes": 1
    },
    "ap-treino-texto": {
     "hash": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
-    "area": "geral",
+    "area": "professor",
     "vezes": 1
    },
    "ap-cronometro-livre-css": {
@@ -7068,14 +7069,14 @@
     {
      "pagina": "professor.html",
      "id": "ap-treino-texto-css",
-     "area": "geral",
+     "area": "professor",
      "antes": null,
      "depois": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207"
     },
     {
      "pagina": "professor.html",
      "id": "ap-treino-texto",
-     "area": "geral",
+     "area": "professor",
      "antes": null,
      "depois": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b"
     },
@@ -8447,6 +8448,34 @@
   }
  ],
  "correcoes": [
+  {
+   "id": "correcao-treino-texto-ficha-completa",
+   "arquivo": "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
+   "sha256": "effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c",
+   "titulo": "Importar ficha completa de treino por texto",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto-css",
+     "area": "professor",
+     "antes": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
+     "depois": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0",
+     "situacao_no_canonico": "aplicavel"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto",
+     "area": "professor",
+     "antes": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
+     "depois": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
   {
    "id": "correcao-professor-copiar-treino",
    "arquivo": "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
