@@ -11,15 +11,15 @@
   "motivo": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos."
  },
  "referencia": {
-  "id": "pacote-1-12-364-descanso-som-do-fim-volta-a-tocar-com-a-tela-bloqueada",
+  "id": "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.364-Descanso-Som-Volta-Para-Revisar.agenda.json",
-  "sha256": "4392692bee66214e720724ddbdde528c6ad3a9fe64c243b6ae540aefe55da7de",
-  "versao_efetiva": "1.12.364",
-  "sequencia_efetiva": 470,
-  "proxima_versao_livre": "1.12.365",
-  "proxima_sequencia_livre": 471,
-  "impressao": "c09fe89dff79beeb0e269bbaad549e46ee103eb7dc43a43fa48e1618a73d8d1c"
+  "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
+  "sha256": "50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
+  "versao_efetiva": "1.12.368",
+  "sequencia_efetiva": 474,
+  "proxima_versao_livre": "1.12.369",
+  "proxima_sequencia_livre": 475,
+  "impressao": "e2eede0224285d4515c3ea3a42dd1674d2462a2df58cf6402a77ea6d40c9ab80"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -101,8 +101,13 @@
   "AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.364-Descanso-Som-Volta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
+  "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
   "AgendaPersonal-Pets-Raposinha.agenda.json",
@@ -1346,6 +1351,74 @@
     "instalado": "não",
     "validado": "não"
    }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.365",
+   "sequencia": 471,
+   "arquivo": "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
+   "sha256": "200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
+   "origem": "main",
+   "titulo": "Tipo de série conforme a prescrição",
+   "status": {
+    "proposto": "sim: PR #240, branch personaltiago-patch-2; classificação do tipo de série pela prescrição; SHA-256 200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d",
+    "aprovado": "sim: Silvana autorizou explicitamente nesta conversa o merge, a assinatura e a publicação da versão 1.12.365 em 11/12/2026.",
+    "assinado": "sim: PR #240 mesclado (merge 4826075); fluxo Assinar atualizações do Agenda Personal (execução 48853485714) criou o pré-lançamento conteudo-48853485714-1 (AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar-Assinado.agenda.json, 21690823 bytes, SHA-256 7cd545d92a3bddaba6c6a2985ddaca057e58136327ce42a0a6f0b65b7c65a981); sem a assinatura, conteúdo idêntico ao proposto 200217c9….",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.366",
+   "sequencia": 472,
+   "arquivo": "AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json",
+   "sha256": "ca923577762e9f0189d06950b2368fdcb91fff21ec3a552fefe02a3ddd157648",
+   "origem": "main",
+   "titulo": "Mostrar meta de carga abaixo do peso",
+   "status": {
+    "proposto": "sim: PR #242, correção do layout da meta de carga dentro do campo branco, gerado por tools/gerar-meta-carga-1.12.366.cjs a partir do 1.12.365/471; SHA-256 ca923577762e9f0189d06950b2368fdcb91fff21ec3a552fefe02a3ddd157648",
+    "aprovado": "pendente: Silvana ainda não autorizou o merge, a assinatura ou a publicação; o PR #242 permanece em rascunho.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.367",
+   "sequencia": 473,
+   "arquivo": "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
+   "sha256": "5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
+   "origem": "main",
+   "titulo": "Meta por série sem cartão Técnica",
+   "status": {
+    "proposto": "sim: PR novo, remoção do cartão Técnica e meta por série (+5 kg por carga registrada); SHA-256 5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd",
+    "aprovado": "sim: Silvana autorizou explicitamente nesta conversa a publicação da versão 1.12.367 em 11/12/2026.",
+    "assinado": "sim: execução 48886520029 do workflow de assinatura (sucesso); release conteudo-48886520029-1",
+    "publicado": "sim: workflow Publicar site do aluno, execução 48888165020; /versao.json confirmado em 11/12/2026 com 1.12.367/473. Regressão de inicialização relatada pelo usuário e reproduzida no navegador.",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.368",
+   "sequencia": 474,
+   "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
+   "sha256": "50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
+   "origem": "main",
+   "titulo": "Corrigir inicialização da área do aluno",
+   "status": {
+    "proposto": "sim: correção de inicialização sobre 1.12.367; SHA-256 50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
+    "aprovado": "sim: publicação da atualização dos alunos autorizada pelo usuário nesta conversa, incluindo a correção da regressão relatada.",
+    "assinado": "sim: execução 48904067599 do workflow de assinatura (sucesso); release conteudo-48904067599-1",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
   }
  ],
  "blocos": {
@@ -1456,7 +1529,7 @@
     "vezes": 1
    },
    "exercise-execution-css": {
-    "hash": "b036bcff27aa6a5162a076f90b6fd2901df0184e12ba5d6ae610eeac8eecd895",
+    "hash": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
     "area": "geral",
     "vezes": 1
    },
@@ -1556,7 +1629,7 @@
     "vezes": 1
    },
    "ap-student-model": {
-    "hash": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
+    "hash": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
     "area": "alunos",
     "vezes": 1
    },
@@ -1741,7 +1814,7 @@
     "vezes": 1
    },
    "ap-student-ui": {
-    "hash": "c1cf70f4580573a4dacd4829020f6779c787e6b229c344fb49aa9b55d6d63408",
+    "hash": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
     "area": "alunos",
     "vezes": 1
    },
@@ -2051,7 +2124,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f",
+    "hash": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38",
     "area": "geral",
     "vezes": 1
    }
@@ -3237,6 +3310,10 @@
    {
     "hash": "b036bcff27aa6a5162a076f90b6fd2901df0184e12ba5d6ae610eeac8eecd895",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
+    "desde": "1.12.366"
    }
   ],
   "index.html|flow-v2-css": [
@@ -3369,6 +3446,10 @@
    {
     "hash": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
     "desde": "1.12.324"
+   },
+   {
+    "hash": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+    "desde": "1.12.365"
    }
   ],
   "index.html|ap-student-areas-css": [
@@ -3609,6 +3690,14 @@
    {
     "hash": "c1cf70f4580573a4dacd4829020f6779c787e6b229c344fb49aa9b55d6d63408",
     "desde": "1.12.328"
+   },
+   {
+    "hash": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131",
+    "desde": "1.12.366"
+   },
+   {
+    "hash": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
+    "desde": "1.12.368"
    }
   ],
   "index.html|ap-student-workout-audio": [
@@ -4013,6 +4102,14 @@
    {
     "hash": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f",
     "desde": "1.12.360"
+   },
+   {
+    "hash": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919",
+    "desde": "1.12.365"
+   },
+   {
+    "hash": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38",
+    "desde": "1.12.367"
    }
   ],
   "professor.html|ap-native-store": [
@@ -8251,9 +8348,133 @@
    "depende_de": [
     "pacote-1-12-359-descanso-som-do-fim-sem-atraso"
    ]
+  },
+  {
+   "id": "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao",
+   "titulo": "Tipo de série conforme a prescrição",
+   "tipo": "pacote-completo",
+   "versao": "1.12.365",
+   "sequencia": 471,
+   "arquivo": "AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-model",
+     "area": "alunos",
+     "antes": "b447bd485aa251525db20e699006d2bd2234e1b8a47e36846d1cf7ffcc32189b",
+     "depois": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "309125d7336892fb5cb686861146cb6e302f27b2adb2bc0fed423f38989f677f",
+     "depois": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-324-treinos-por-dia-da-semana",
+    "pacote-1-12-360-alunos-exclusao-definitiva"
+   ]
+  },
+  {
+   "id": "pacote-1-12-366-mostrar-meta-de-carga-abaixo-do-peso",
+   "titulo": "Mostrar meta de carga abaixo do peso",
+   "tipo": "pacote-completo",
+   "versao": "1.12.366",
+   "sequencia": 472,
+   "arquivo": "AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "exercise-execution-css",
+     "area": "geral",
+     "antes": "b036bcff27aa6a5162a076f90b6fd2901df0184e12ba5d6ae610eeac8eecd895",
+     "depois": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-ui",
+     "area": "alunos",
+     "antes": "c1cf70f4580573a4dacd4829020f6779c787e6b229c344fb49aa9b55d6d63408",
+     "depois": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-328-meus-treinos-do-aluno-so-por-dia-da-semana"
+   ]
+  },
+  {
+   "id": "pacote-1-12-367-meta-por-serie-sem-cartao-tecnica",
+   "titulo": "Meta por série sem cartão Técnica",
+   "tipo": "pacote-completo",
+   "versao": "1.12.367",
+   "sequencia": 473,
+   "arquivo": "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "ec7bb9a2cef1846bf68a6d80739a24bd11cf6eebfd87b4d651d3e084ededb919",
+     "depois": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao"
+   ]
+  },
+  {
+   "id": "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
+   "titulo": "Corrigir inicialização da área do aluno",
+   "tipo": "pacote-completo",
+   "versao": "1.12.368",
+   "sequencia": 474,
+   "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-ui",
+     "area": "alunos",
+     "antes": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131",
+     "depois": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-366-mostrar-meta-de-carga-abaixo-do-peso"
+   ]
   }
  ],
  "correcoes": [
+  {
+   "id": "correcao-professor-copiar-treino",
+   "arquivo": "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
+   "sha256": "fe66f2a859a29a075010bfdef328d1a1e9d10779c71cd5c040a3dfdb19fc91f0",
+   "titulo": "Copiar treino entre alunos",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-model",
+     "area": "professor",
+     "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+     "depois": "e4b29b8f7b960fbd1b9ee34598c85f08f535bc3f73f032e4779382283b3d74c4",
+     "situacao_no_canonico": "aplicavel"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-css",
+     "area": "professor",
+     "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+     "depois": "7659cd8fb59e18fc07e8a881d0e31282f0578e9aeddf1402048a58cb247fc506",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",
    "arquivo": "AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json",

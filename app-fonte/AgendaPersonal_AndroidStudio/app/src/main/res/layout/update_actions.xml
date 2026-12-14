@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="false"
+    android:clipToPadding="false"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <Button android:id="@+id/update_import" style="@style/AgendaUpdateAction" android:text="@string/update_import" android:drawableStart="@drawable/update_import" />
+        <Button android:id="@+id/update_restore" style="@style/AgendaUpdateAction" android:text="@string/update_restore" android:drawableStart="@drawable/update_restore" />
+        <Button android:id="@+id/update_conference" style="@style/AgendaUpdateAction" android:text="@string/update_conference" android:drawableStart="@drawable/update_conference" />
+        <Button android:id="@+id/update_details" style="@style/AgendaUpdateAction" android:text="@string/update_details" android:drawableStart="@drawable/update_details" />
+        <Button android:id="@+id/update_verify" style="@style/AgendaUpdateAction" android:text="@string/update_verify" android:drawableStart="@drawable/update_verify" />
+        <Button android:id="@+id/update_publish" style="@style/AgendaUpdateAction" android:text="@string/update_publish" android:drawableStart="@drawable/update_publish" />
+        <Button android:id="@+id/update_installer" style="@style/AgendaUpdateAction" android:text="@string/update_installer" android:drawableStart="@drawable/update_verify" />
+        <Button android:id="@+id/update_installer_publish" style="@style/AgendaUpdateAction" android:text="@string/update_installer_publish" android:drawableStart="@drawable/update_publish" />
+        <Button android:id="@+id/update_close" style="@style/AgendaUpdateAction" android:text="@string/update_close" android:drawableStart="@drawable/update_close" android:layout_marginBottom="0dp" />
+    </LinearLayout>
+</ScrollView>

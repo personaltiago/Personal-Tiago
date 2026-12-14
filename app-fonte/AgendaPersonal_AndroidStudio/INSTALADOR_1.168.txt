@@ -1,0 +1,13 @@
+AGENDA PERSONAL — ANDROID 1.168 / CONTEÚDO 1.12.215
+
+Alteração restrita a Download da versão em uso. O pacote não inclui as 22 cópias de versões anteriores. O conteúdo aprovado da 1.12.213 é a base: professor.html, avaliacoes.html e cadastro.html permanecem idênticos; no index.html somente o código e o estilo da área de atualizações diferem.
+
+Envie o ZIP fechado ao GitHub, substituindo AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip. Gere o APK com a assinatura existente e instale por cima do atual. Não desinstale. Se o aplicativo mantiver a atualização local anterior, importe AgendaPersonal-1.12.215-download-simples.agenda.json.
+
+Mais > Atualizar aplicativo > Conferência de atualizações > três pontos > Download. A janela mostra o número da versão em uso e o nome real do arquivo. Toque em Download e escolha onde salvar. Salva o pacote completo da versão atual, com os recursos incluídos na lista. Uma função integrada não vira um instalador separado; os arquivos antigos não são embutidos neste APK.
+
+Download não instala, não altera a versão em uso e não exporta dados dos alunos. Os treinos, áudios, evolução, feedbacks, XP, compras, poses e urso atual estão preservados. O salvamento usa gravação em partes e não transfere o pacote inteiro em Base64 pela ponte Android.
+
+O ZIP mantém o nome fixo exigido pelo GitHub; a versão interna é 1.168. Este ZIP é o projeto-fonte, não um APK. Importar apenas o JSON atualiza o menu, mas o salvamento no Android exige um APK compatível.
+
+Validação: python3 tests/run_all.py. Exportação das quatro páginas reais incluídas no APK e da atualização local, metadados, limite de memória, permissões, cancelamento, falha de escrita, troca de conta e retorno do seletor. APIs Android simuladas; gere o APK assinado e confira no aparelho.

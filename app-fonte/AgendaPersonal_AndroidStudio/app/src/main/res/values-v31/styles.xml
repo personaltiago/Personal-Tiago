@@ -1,0 +1,12 @@
+<resources>
+    <!-- Keep the launch window consistent with the native and web loading screens. -->
+    <style name="Theme.AgendaPersonal" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#09080C</item>
+        <item name="android:statusBarColor">#09080C</item>
+        <item name="android:navigationBarColor">#09080C</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">#09080C</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_splash_icon</item>
+    </style>
+</resources>

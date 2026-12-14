@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
+    "impressao": "e2eede0224285d4515c3ea3a42dd1674d2462a2df58cf6402a77ea6d40c9ab80"
+  },
+  "pedido": "Implantar Copiar treino no professor conforme rascunho e telas enviados.",
+  "aprovado_por": "Solicitação de desenvolvimento. Mesclagem e assinatura pendentes.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-export-model",
+      "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+      "depois": "e4b29b8f7b960fbd1b9ee34598c85f08f535bc3f73f032e4779382283b3d74c4",
+      "motivo": "Adicionar a cópia local de fichas sem cargas ao módulo de exercícios, mantendo a exportação existente."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-export-css",
+      "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+      "depois": "7659cd8fb59e18fc07e8a881d0e31282f0578e9aeddf1402048a58cb247fc506",
+      "motivo": "Adicionar a cópia local de fichas sem cargas ao módulo de exercícios, mantendo a exportação existente."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

@@ -22,6 +22,21 @@ Verificado [V], Chrome, dados fictícios, 390×844 e 360×640:
 
 Sintaxe: 0 erros nos 215 scripts (`node --check`). O teste enxerga erro de verdade: um controle negativo (linha quebrada de propósito numa cópia) deu 420 erros no aluno e erro de `showScreen` em todas as telas do professor.
 
+## Atualização de 13/12/2026: refeita no 1.12.368
+Referência atual: `AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json`, SHA-256 `50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b` (igual ao manifesto). Entre o 364 e o 368 só mudaram três blocos de `index.html`: `exercise-execution-css`, `ap-student-model` e `ap-student-ui`.
+
+O roteiro do aluno passou a cobrir também a tela de execução do exercício em três estados (lista, treino iniciado, detalhe do exercício), que é onde as versões 365 a 367 mexem.
+
+| Medida | Professor (16 telas) | Aluno (10 estados) |
+|---|---|---|
+| Erros de página e de console | 0 | 0 |
+| Botões visíveis / clicados | 504 / 271 | 161 / 154 |
+| Imagens quebradas, botões sem nome, campos sem rótulo, IDs duplicados, rolagem horizontal | 0 | 0 |
+
+**Validação com defeito real.** O 1.12.367 foi publicado com um erro que quebrava a inicialização do aluno (`exLoadGoalText` sem declaração). A mesma auditoria no pacote 1.12.367 acusa `exLoadGoalText is not defined` na abertura; no 1.12.368 dá limpo. Portanto o teste pega esse tipo de falha, e rodá-lo antes de assinar teria barrado o 367. Isso não prova ausência de outros erros: a cobertura continua limitada ao descrito em "Limites".
+
+Lacuna nova: metas de carga com técnica (drop-set, bi-set) não foram semeadas na ficha fictícia; os caminhos de `exLoadGoalText` com técnica não são exercitados.
+
 ## Código nunca chamado
 18 funções declaradas e referenciadas só na própria declaração (contagem por arquivo, conferida por texto): `index.html` `evDate`, `hideGender`; `professor.html` `availabilityOutsideDetails`, `availabilityOverviewStatus`, `availabilitySundayStart`, `conflictsForSlot`, `keptActive`, `onAutomaticAvailabilityDayToggle`, `renderAvailabilityCalendar`, `renderAvailabilityMonthCaption`, `roundsHtml`, `setWorkoutPlanVisibility`, `textoSemTabela`, `workoutImportInstructionConflict`; `avaliacoes.html` `pdfRowValueFlexible`, `saveComparisonPdfImport`, `shareArrow`, `sharePhotos`. (`createEvolutionReview` é função nomeada em expressão, não é código morto.) Remover muda o hash do bloco e exige autorização: não feito aqui.
 

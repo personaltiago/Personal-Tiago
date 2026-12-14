@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
+      - name: Montar o ZIP do projeto Android a partir de app-fonte/
+        run: python3 -I tools/montar-zip-android.py
       - name: Configurar Node
         uses: actions/setup-node@v4
         with:

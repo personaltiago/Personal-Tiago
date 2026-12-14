@@ -1,0 +1,23 @@
+{
+  "versao": "1.12.368",
+  "sequencia": 474,
+  "titulo": "Corrigir inicialização da área do aluno",
+  "base": {
+    "referencia": "pacote-1-12-367-meta-por-serie-sem-cartao-tecnica",
+    "impressao": "6e87eb822a608a8905705c26c6c34fa21fb94af422e2b22bd214365ccea3e129"
+  },
+  "pedido": "11/12/2026: usuário relatou falha após atualização: window.APstudentUI.activate indefinido. Correção da regressão da publicação já autorizada nesta conversa (Pode mesclar; Pode publicar para os alunos).",
+  "aprovado_por": "Usuário nesta conversa: correção e publicação da atualização dos alunos; sem ampliar o escopo.",
+  "gerador": "tools/gerar-login-1.12.368.cjs",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-student-ui",
+      "antes": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131",
+      "depois": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
+      "motivo": "Declara localmente os dois auxiliares da meta, antes das atribuições em modo estrito, permitindo concluir a inicialização de APstudentUI."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

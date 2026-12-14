@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Montar o ZIP do projeto Android a partir de app-fonte/
+        run: python3 -I tools/montar-zip-android.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android first renders a non-adaptive splash drawable in a 108dp cache,
+     expands its foreground by 1.5, then scales that cache to 192dp.
+     Fixed dp-sized children are enlarged in that second step. Use fractional
+     insets instead: 288 * (1 - 2 * 0.30555556) = 112dp of visible artwork.
+     See ABERTURA_LOGO_CONSTANTE.md and LaunchDrawableTest. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/launch_logo"
+    android:insetLeft="30.555556%"
+    android:insetTop="30.555556%"
+    android:insetRight="30.555556%"
+    android:insetBottom="30.555556%" />

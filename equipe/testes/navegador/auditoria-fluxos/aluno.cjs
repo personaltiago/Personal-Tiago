@@ -13,8 +13,11 @@ const ex=(id,name,n=3)=>({id,name,muscles:'Glúteo',rows:Array.from({length:n},(
 const PLANOS=[{id:'p1',name:'Ficha A',organization:'sequence',days:[
  {id:'d1',name:'Treino A',weekday:null,exercises:[ex('e1','Elevação de Quadril',4),ex('e2','Glúteo coice'),ex('e3','Stiff com Halteres'),ex('e4','Prancha')]},
  {id:'d2',name:'Treino B',weekday:null,exercises:[ex('e6','Supino'),ex('e7','Remada'),ex('e9','Agachamento')]}]}];
-const ROTAS=[['home','studentHome'],['agenda','agendaScreen'],['payments','paymentsScreen'],['profile','profileScreen'],['history','historyScreen'],['workouts','workoutsScreen'],['assessments','assessmentsScreen']];
-const PERIGOSO=/exclu|apag|remov|delet|sair|logout|arquiv|encerr|limpar|restaur|zerar|resetar|enviar|publicar|sincron|importar|backup|desinstal|baixar|compartilh|whatsapp|ligar|pdf|finalizar treino|salvar/i;
+// [nome, id da seção, comando que abre a tela]. A execução do exercício tem três estados: lista, treino iniciado e detalhe.
+const ID_TREINO='p1~d1';
+const ROTAS=[['home','studentHome',"route('home')"],['agenda','agendaScreen',"route('agenda')"],['payments','paymentsScreen',"route('payments')"],['profile','profileScreen',"route('profile')"],['history','historyScreen',"route('history')"],['workouts','workoutsScreen',"route('workouts')"],['assessments','assessmentsScreen',"route('assessments')"],
+ ['exercicio-lista','exerciseScreen',"openExerciseHub('"+ID_TREINO+"')"],['exercicio-em-curso','exerciseScreen',"openExerciseHub('"+ID_TREINO+"');beginExerciseWorkout()"],['exercicio-detalhe','exerciseScreen',"openExerciseHub('"+ID_TREINO+"');beginExerciseWorkout();openExerciseDetail(0)"]];
+const PERIGOSO=/concluir|encerrar treino|exclu|apag|remov|delet|sair|logout|arquiv|encerr|limpar|restaur|zerar|resetar|enviar|publicar|sincron|importar|backup|desinstal|baixar|compartilh|whatsapp|ligar|pdf|finalizar treino|salvar/i;
 (async()=>{
  // O app do aluno busca cadastro.html/avaliacoes.html por fetch (só funciona em http, como no site publicado): serve a pasta localmente.
  const srv=http.createServer((q,r)=>{const f=path.join(dir,path.basename(q.url.split('?')[0])||'index.html');if(!fs.existsSync(f)||!fs.statSync(f).isFile()){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});r.end(fs.readFileSync(f))});
@@ -37,9 +40,9 @@ const PERIGOSO=/exclu|apag|remov|delet|sair|logout|arquiv|encerr|limpar|restaur|
    await page.waitForTimeout(1500)};
   await iniciar();const navegou=[];
   const telas={};
-  for(const [rota,id] of ROTAS){
+  for(const [rota,id,abrir] of ROTAS){
    atual=rota;const antes=errs.length;
-   const r=await page.evaluate(rota=>{try{route(rota);return 'ok'}catch(e){return 'ERRO '+e.message}},rota);
+   const r=await page.evaluate(a=>{try{(0,eval)(a);return 'ok'}catch(e){return 'ERRO '+e.message}},abrir);
    await page.waitForTimeout(500);
    const info=await page.evaluate(id=>{const s=document.getElementById(id);if(!s)return null;const vis=e=>e.getClientRects().length>0;
      const dupIds=(()=>{const c={};document.querySelectorAll('[id]').forEach(e=>c[e.id]=(c[e.id]||0)+1);return Object.keys(c).filter(k=>c[k]>1).slice(0,5)})(),nome=e=>(e.textContent||e.getAttribute('aria-label')||e.title||e.getAttribute('alt')||(e.querySelector('img[alt]')&&e.querySelector('img[alt]').alt)||'').trim(),btns=[...s.querySelectorAll('button,[role=button]')].filter(vis),semNome=btns.filter(b=>!nome(b)).slice(0,4).map(b=>(b.id||b.className||b.tagName).toString().slice(0,40)),pequeno=btns.filter(b=>{const r=b.getBoundingClientRect();return r.width>0&&(r.width<32||r.height<32)}).length,inputsSemRotulo=[...s.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea')].filter(i=>vis(i)&&!i.labels?.length&&!i.getAttribute('aria-label')&&!i.getAttribute('aria-labelledby')&&!i.title&&!i.placeholder).slice(0,4).map(i=>(i.id||i.name||i.type).toString().slice(0,30)); return {dupIds,semNome,pequeno,inputsSemRotulo,ativa:vis(s),overflowX:document.documentElement.scrollWidth>innerWidth+1,imgQuebrada:[...s.querySelectorAll('img')].filter(i=>vis(i)&&i.complete&&i.naturalWidth===0).length,botoes:[...s.querySelectorAll('button,[role=button]')].filter(vis).length,vazio:s.innerText.trim().length<10,textoCortado:[...s.querySelectorAll('button,h1,h2,h3,p,span')].filter(e=>vis(e)&&e.children.length===0&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflow==='hidden'&&getComputedStyle(e).textOverflow!=='ellipsis').slice(0,3).map(e=>e.textContent.trim().slice(0,30))}},id);
@@ -53,9 +56,9 @@ const PERIGOSO=/exclu|apag|remov|delet|sair|logout|arquiv|encerr|limpar|restaur|
     await page.waitForTimeout(150);await page.keyboard.press('Escape');
     await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close&&d.close()));
     cliques.push({txt:b.txt,res,erros:errs.length-e0});if(errs.length>e0)errs[errs.length-1].botao=b.txt;
-    await page.evaluate(rota=>{try{route(rota)}catch(_){}},rota);await page.waitForTimeout(80);
+    await page.evaluate(a=>{try{(0,eval)(a)}catch(_){}},abrir);await page.waitForTimeout(80);
     }catch(e){if(!/context was destroyed|navigation/i.test(e.message))throw e;
-     navegou.push({tela:rota,botao:b.txt,url:page.url().slice(-60)});cliques.push({txt:b.txt,res:'navegou',erros:0});await iniciar();await page.evaluate(rota=>{try{route(rota)}catch(_){}},rota);await page.waitForTimeout(300)}
+     navegou.push({tela:rota,botao:b.txt,url:page.url().slice(-60)});cliques.push({txt:b.txt,res:'navegou',erros:0});await iniciar();await page.evaluate(a=>{try{(0,eval)(a)}catch(_){}},abrir);await page.waitForTimeout(300)}
    }
    telas[rota]={rota:r,info,clicados:cliques.length,comErro:cliques.filter(c=>c.erros).map(c=>c.txt),errosNaTela:errs.length-antes};
   }

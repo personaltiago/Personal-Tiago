@@ -1,0 +1,30 @@
+{
+  "versao": "1.12.366",
+  "sequencia": 472,
+  "titulo": "Mostrar meta de carga abaixo do peso",
+  "base": {
+    "referencia": "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao",
+    "impressao": "3b4ed7daef8723be05dc6b0fd35312b3393ef2b78a320f656aa530e86cfda2de"
+  },
+  "pedido": "Silvana (11/12/2026): a meta de carga deve aparecer na área branca do peso, logo abaixo da carga realizada, como no desenho de referência. A classificação Técnica permanece separada abaixo das séries.",
+  "aprovado_por": "pendente: aguardando aprovação explícita da Silvana para mesclar, assinar e publicar a versão 1.12.366.",
+  "gerador": "tools/gerar-meta-carga-1.12.366.cjs; alteração restrita aos estilos e ao renderizador da execução do aluno.",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "exercise-execution-css",
+      "antes": "b036bcff27aa6a5162a076f90b6fd2901df0184e12ba5d6ae610eeac8eecd895",
+      "depois": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
+      "motivo": "Transforma o campo branco de carga em uma coluna para acomodar a meta logo abaixo do peso, sem deslocar a classificação Técnica."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-student-ui",
+      "antes": "c1cf70f4580573a4dacd4829020f6779c787e6b229c344fb49aa9b55d6d63408",
+      "depois": "48d27d0a9a0e1c491a20cecf389583c5d2fda0d711992dcb356a5473942a7131",
+      "motivo": "Renderiza dentro do campo branco a linha Meta: carga atual + 5 kg; para carga inicial ausente, mostra a meta padrão de 20 kg."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

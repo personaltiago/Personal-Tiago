@@ -1,0 +1,73 @@
+name: Gerar APK Agenda Personal
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, principal]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar telas a partir dos arquivos-fonte
+        run: node tools/prepare_assets.cjs
+      - name: Testar agenda
+        run: |
+          node tests/verify_registration_link.cjs
+          node tests/verify_reps_by_series.cjs
+          node tests/verify_drag_reorder.cjs
+          node tests/verify_agenda.cjs
+          node tests/verify_availability.cjs
+          node tests/verify_finance.cjs
+          node tests/verify_pdf_roundtrip.cjs
+          node tests/verify_panel_link.cjs
+          node tests/verify_update_center.cjs
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Testar retorno do Android
+        run: python3 tests/verify_system_back.py
+      - name: Testar atualização após recuperação
+        run: |
+          python3 tests/verify_update_menu.py
+          python3 tests/verify_native_updates.py
+          python3 tests/verify_recovery_updates.py
+          python3 tests/verify_update_import_review.py
+          python3 tests/verify_update_memory.py
+          python3 tests/verify_update_downloads.py
+          python3 tests/verify_update_signatures.py
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Restaurar assinatura existente
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE"
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/agenda-personal-release.jks"
+          test -s "$RUNNER_TEMP/agenda-personal-release.jks"
+      - name: Gerar APK assinado
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/agenda-personal-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          export ANDROID_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))
+          gradle :app:assembleRelease
+          python3 tools/verify_apk.py app/build/outputs/apk/release/app-release.apk
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Agenda-Personal-APK
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
