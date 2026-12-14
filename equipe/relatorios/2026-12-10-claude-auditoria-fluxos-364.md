@@ -37,6 +37,10 @@ O roteiro do aluno passou a cobrir também a tela de execução do exercício em
 
 Lacuna nova: metas de carga com técnica (drop-set, bi-set) não foram semeadas na ficha fictícia; os caminhos de `exLoadGoalText` com técnica não são exercitados.
 
+## Aluno no WebKit (14/12/2026)
+Como os alunos entram só pelo site, rodei a auditoria do aluno também no WebKitGTK 2.52.6 (`aluno-webkit.py`), no pacote 1.12.368: 10 telas, 390×844 e 360×640, 0 erros de JavaScript, 0 imagens quebradas, 0 botões sem nome, 0 IDs duplicados, 0 rolagem horizontal. Controle negativo: no 1.12.367 o mesmo teste acusa `Can't find variable: exLoadGoalText`.
+Limites: WebKitGTK não é o Safari do iPhone (barra de endereço, teclado, áudio/vibração e PWA não são reproduzidos); não passa por login/Firebase; a largura real da janela não foi conferida; o site publicado não foi lido (host bloqueado). Última publicação do site, pelo log do GitHub: 1.12.368, em 12/12/2026.
+
 ## Código nunca chamado
 18 funções declaradas e referenciadas só na própria declaração (contagem por arquivo, conferida por texto): `index.html` `evDate`, `hideGender`; `professor.html` `availabilityOutsideDetails`, `availabilityOverviewStatus`, `availabilitySundayStart`, `conflictsForSlot`, `keptActive`, `onAutomaticAvailabilityDayToggle`, `renderAvailabilityCalendar`, `renderAvailabilityMonthCaption`, `roundsHtml`, `setWorkoutPlanVisibility`, `textoSemTabela`, `workoutImportInstructionConflict`; `avaliacoes.html` `pdfRowValueFlexible`, `saveComparisonPdfImport`, `shareArrow`, `sharePhotos`. (`createEvolutionReview` é função nomeada em expressão, não é código morto.) Remover muda o hash do bloco e exige autorização: não feito aqui.
 
