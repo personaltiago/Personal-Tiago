@@ -2,10 +2,13 @@ name: Fumaça de navegador (professor e aluno)
 
 # Abre as páginas reais do professor e do aluno (referência assinada + correções por área da raiz) em Chromium, com dados fictícios e sem
 # rede, e reprova em erro de JavaScript na inicialização, função indefinida, ativação do aluno, ficha, módulos principais, meta de
-# carga, cópia de treino, importação por texto e rolagem horizontal.
-# SEM filtro `paths:` de propósito: o job `fumaca` roda e reporta em TODO PR, para poder ser exigido na regra da main sem deixar PR
-# "pendente para sempre". Quem decide se os passos pesados são dispensáveis é relevancia.cjs (lista explícita, dúvida = roda). Os controles negativos injetam defeitos numa cópia e exigem que
+# carga, cópia de treino, importação por texto e rolagem horizontal. Os controles negativos injetam defeitos numa cópia e exigem que
 # o teste os detecte. Não assina, não publica e não escreve no repositório. Independente de verificar-regressao.yml.
+#
+# SEM filtro `paths:` de propósito: o job `fumaca` roda e reporta em TODO PR, para poder ser exigido na regra da main sem deixar PR
+# "pendente para sempre". relevancia.cjs decide se os passos pesados são dispensáveis (lista explícita; dúvida = roda) e
+# classificar.cjs dá um de quatro estados: EXECUTADO E APROVADO, EXECUTADO E REPROVADO, DISPENSADO, FALHA DE INFRAESTRUTURA.
+# Segurança: nenhum texto vindo do PR (nomes de arquivo, títulos) é interpolado com ${{ }} em comandos; tudo passa por env.
 on:
   pull_request:
   workflow_dispatch:
@@ -32,29 +35,49 @@ jobs:
       - name: Relevância (dispensa só PR que não chega às páginas)
         id: gate
         env:
+          EVENTO: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
         run: |
-          if [[ "${{ github.event_name }}" != "pull_request" ]] || ! git diff --name-only "origin/${BASE_REF}...HEAD" > "$RUNNER_TEMP/alterados.txt"; then
-            : > "$RUNNER_TEMP/alterados.txt"   # sem diff confiável: lista vazia = roda
+          set -euo pipefail
+          node --test equipe/testes/navegador/fumaca/relevancia.test.cjs
+          : > "$RUNNER_TEMP/alteracoes.z"
+          if [[ "$EVENTO" == "pull_request" ]]; then
+            git diff --name-status -z --no-renames "origin/${BASE_REF}...HEAD" > "$RUNNER_TEMP/alteracoes.z" || : > "$RUNNER_TEMP/alteracoes.z"
           fi
-          node equipe/testes/navegador/fumaca/relevancia.test.cjs
-          node equipe/testes/navegador/fumaca/relevancia.cjs < "$RUNNER_TEMP/alterados.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          node equipe/testes/navegador/fumaca/relevancia.cjs "$RUNNER_TEMP/alteracoes.z"
       - name: Playwright e Chromium
-        if: steps.gate.outputs.rodar == 'true'
+        id: preparo
+        if: steps.gate.outputs.rodar != 'false'
+        continue-on-error: true
         run: |
           npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
       - name: Montar as páginas (referência + correções por área da raiz)
-        if: steps.gate.outputs.rodar == 'true'
+        id: montagem
+        if: steps.gate.outputs.rodar != 'false' && steps.preparo.outcome == 'success'
+        continue-on-error: true
         run: node equipe/testes/navegador/fumaca/montar-paginas.cjs "$RUNNER_TEMP/paginas"
       - name: Controles negativos (cada defeito injetado precisa ser detectado)
-        if: steps.gate.outputs.rodar == 'true'
-        run: node equipe/testes/navegador/fumaca/fumaca.cjs "$RUNNER_TEMP/paginas" --controle
-      - name: Fumaça nas páginas íntegras (360 e 390 px)
-        if: steps.gate.outputs.rodar == 'true'
-        run: node equipe/testes/navegador/fumaca/fumaca.cjs "$RUNNER_TEMP/paginas"
-      - name: Resultado
-        if: always()
+        id: controle
+        if: steps.gate.outputs.rodar != 'false' && steps.montagem.outcome == 'success'
         run: |
-          echo "relevância: rodar=${{ steps.gate.outputs.rodar }} — ${{ steps.gate.outputs.motivo }}"
+          set +e
+          node equipe/testes/navegador/fumaca/fumaca.cjs "$RUNNER_TEMP/paginas" --controle
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Fumaça nas páginas íntegras (360 e 390 px)
+        id: suite
+        if: steps.gate.outputs.rodar != 'false' && steps.montagem.outcome == 'success'
+        run: |
+          set +e
+          node equipe/testes/navegador/fumaca/fumaca.cjs "$RUNNER_TEMP/paginas"
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Resultado (aprovado, reprovado, dispensado ou infraestrutura)
+        if: always()
+        env:
+          RODAR: ${{ steps.gate.outputs.rodar }}
+          PREPARO: ${{ steps.preparo.outcome }}
+          MONTAGEM: ${{ steps.montagem.outcome }}
+          CONTROLE: ${{ steps.controle.outputs.codigo }}
+          SUITE: ${{ steps.suite.outputs.codigo }}
+        run: node equipe/testes/navegador/fumaca/classificar.cjs
