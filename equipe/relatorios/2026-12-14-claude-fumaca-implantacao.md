@@ -23,7 +23,12 @@ Registro de 14/12/2026, autorizado pelo Tiago ("Autorizo concluir o PR #254").
 2. Em "Require status checks to pass", clique em "Add checks", digite `fumaca` e escolha o que vem de **GitHub Actions**.
 3. Confira que `regressao` continua na lista e que nada mais mudou. Clique em "Save changes".
 
-## 6. Validação depois de ativar
+## 6. Validação
+Resultado já medido, com o check ainda não obrigatório:
+- **#271** (este PR, só documentação, a partir da `main` `cb750ab`): `fumaca` = DISPENSADO (verde), `regressao` = sucesso, `mergeable_state` = `clean`. Execução [49377114252](https://github.com/personaltiago/Personal-Tiago/actions/runs/49377114252).
+- **#270** (base: branch do #253, anterior à mesclagem): sem `fumaca`, porque a base não contém o workflow. Esperado; a regra da `main` não se aplica a ele.
+
+Depois de ativar, conferir:
 - Este PR é só de documentação: o `fumaca` precisa aparecer como DISPENSADO (verde) e o PR não pode ficar bloqueado por ele.
 - O #270 (base: branch do #253) toca `release.json`: o `fumaca` precisa rodar de fato (EXECUTADO E APROVADO).
 - Os experimentos #255–#269 já mostraram os quatro estados (ver `2026-12-14-claude-fumaca-estrategia-254.md`).
