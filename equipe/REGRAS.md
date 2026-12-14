@@ -181,3 +181,4 @@ Hipóteses [H]:
 Áreas de risco tocadas: cronômetros | alarmes | fichas | financeiro | pets | atualizações | armazenamento
 Como reverter:
 ```
+
