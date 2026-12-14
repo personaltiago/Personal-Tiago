@@ -1,0 +1,42 @@
+'use strict';
+// Monta, numa pasta, as quatro páginas que o navegador vai abrir: a referência assinada (manifesto.json → referencia) com as
+// correções por área da raiz aplicadas por cima, na ordem em que o app as aplicaria (L.aplicarCorrecao, a mesma regra do
+// UpdateAreaPatch: bloco único, hash "antes" conferido, hash "depois" conferido). Conflito ou bloco ausente REPROVA: nunca
+// se pula uma correção em silêncio, porque aí o teste passaria sobre uma página que o aluno/professor não receberia.
+// Uso: node montar-paginas.cjs <pasta-de-saida> [correcao.agenda.json ...]
+//      sem correções na linha de comando, usa as que estão em CORRECOES_PADRAO e existem na raiz.
+const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
+const L = require('../../../canonico/lib.cjs');
+process.chdir(L.RAIZ);
+
+// Independentes entre si (blocos distintos), ambas montadas sobre a referência 1.12.368.
+const CORRECOES_PADRAO = [
+  'AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json',
+  'AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json',
+];
+
+function montar(saida, correcoes) {
+  const m = L.lerJson('equipe/canonico/manifesto.json');
+  const bytes = fs.readFileSync(m.referencia.arquivo);
+  assert.equal(L.sha256Bytes(bytes), m.referencia.sha256, 'a referência da raiz não tem o SHA-256 do manifesto');
+  let pacote = JSON.parse(bytes);
+  const aplicadas = [];
+  for (const f of correcoes) {
+    const patch = JSON.parse(fs.readFileSync(f, 'utf8'));
+    assert.equal(patch.format, 'agenda-patch/2', f + ': não é uma correção por área');
+    pacote = L.aplicarCorrecao(pacote, patch); // lança em conflito
+    aplicadas.push(patch.id);
+  }
+  fs.mkdirSync(saida, {recursive: true});
+  for (const p of L.PAGINAS) fs.writeFileSync(path.join(saida, p), pacote.files[p]);
+  return {referencia: m.referencia.id, versao: JSON.parse(bytes).version, aplicadas};
+}
+
+module.exports = {montar, CORRECOES_PADRAO};
+
+if (require.main === module) {
+  const [saida, ...resto] = process.argv.slice(2);
+  assert(saida, 'uso: montar-paginas.cjs <pasta-de-saida> [correcao ...]');
+  const lista = resto.length ? resto : CORRECOES_PADRAO.filter(f => fs.existsSync(f));
+  console.log(JSON.stringify(montar(path.resolve(saida), lista)));
+}
