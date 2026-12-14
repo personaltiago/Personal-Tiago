@@ -23,7 +23,8 @@ jobs:
         include:
           - rotulo: controle-negativo
             execucao: '49352401178'
-          # controle-positivo (execução 49358302496) entra quando ela terminar e tiver os artefatos
+          - rotulo: controle-positivo
+            execucao: '49361692227'
     steps:
       - uses: actions/download-artifact@v4
         with:
