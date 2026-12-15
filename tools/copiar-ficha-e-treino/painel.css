@@ -42,3 +42,8 @@
 .ap-cp-destaque{outline:2px solid var(--purple2);outline-offset:3px;animation:ap-cp-pulso 1.2s ease-out 2}
 @keyframes ap-cp-pulso{0%{box-shadow:0 0 0 0 var(--purple)}100%{box-shadow:0 0 0 10px transparent}}
 @media (prefers-reduced-motion:reduce){.ap-cp-destaque{animation:none}}
+.ap-cp-visivel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin:12px 0 2px;padding-top:12px;border-top:1px solid var(--line)}
+.ap-cp-visivel-estado{margin:0;color:var(--muted);font-size:calc((.78rem) * var(--ap-ts,1));line-height:1.4}
+.ap-cp-visivel-estado.is-visivel{color:var(--text)}
+.ap-cp-visivel .btn{flex:none;min-height:44px;padding:8px 14px;white-space:nowrap}
+.ap-cp-chip{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:calc((.68rem) * var(--ap-ts,1));font-weight:600;line-height:1.5;vertical-align:middle}

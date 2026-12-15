@@ -637,7 +637,7 @@
       "substituida_por": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json (proposta em 15/12/2026)"
     },
     "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json": {
-      "proposto": "sim: PR do Claude (15/12/2026), correção por área agenda-patch/2 professor-copiar-ficha-e-treino 1.0.0 (professor · exercícios) sobre a referência 1.12.369/475 (complemento-treino-texto-ficha-completa); muda ap-workout-export-model e ap-workout-export-css em professor.html (hashes na autorização equipe/canonico/alteracoes-autorizadas/professor-copiar-ficha-e-treino.json); SHA-256 099702420aa75335c1bda29dc2c0e33a866ccf6a85f4b00452176974409a1f20. Substitui a professor-copiar-treino (PR #248). Gerada por tools/copiar-ficha-e-treino/gerar.cjs.",
+      "proposto": "sim: PR do Claude (15/12/2026), correção por área agenda-patch/2 professor-copiar-ficha-e-treino 1.0.0 (professor · exercícios) sobre a referência 1.12.369/475 (complemento-treino-texto-ficha-completa); muda ap-workout-export-model e ap-workout-export-css em professor.html (hashes na autorização equipe/canonico/alteracoes-autorizadas/professor-copiar-ficha-e-treino.json); SHA-256 e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147. Substitui a professor-copiar-treino (PR #248). Gerada por tools/copiar-ficha-e-treino/gerar.cjs.",
       "aprovado": "não: aguarda o Tiago no PR.",
       "assinado": "não",
       "publicado": "não: só professor; não vai para o site do aluno.",

@@ -28,9 +28,10 @@ const changes = [['ap-workout-export-model', ";if(typeof document!=='undefined')
 });
 const patch = {format: 'agenda-patch/2', appId: base.appId, bridgeVersion: 3, dataSchema: 4, id: 'professor-copiar-ficha-e-treino',
   area: 'professor', module: 'exercicios', version: '1.0.0', title: 'Copiar ficha completa ou um treino',
-  notes: 'Treinos → Copiar ficha completa, ou ⋮ de um treino → Copiar treino. Escolha o aluno e revise antes de salvar. ' +
+  notes: 'Treinos → Copiar ficha completa (vira ficha nova oculta), ou ⋮ de um treino → Copiar treino (entra na ficha de quem recebe, com o dia da semana). ' +
     'Vão exercícios, ordem, séries, repetições, técnicas e descansos; cargas, metas, orientações, observações e histórico ficam de fora. ' +
-    'A ficha nova fica oculta. O Importar PDF do menu não abre mais o seletor sozinho. Substitui a correção "Copiar treino entre alunos": desinstale-a antes.',
+    'Ficha selecionada ganha Ocultar do aluno / Mostrar ao aluno. O Importar PDF do menu não abre mais o seletor sozinho. ' +
+    'Substitui a correção "Copiar treino entre alunos": desinstale-a antes.',
   changes};
 const nome = 'AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json', bytes = JSON.stringify(patch);
 
@@ -43,11 +44,11 @@ if (process.argv[2]) {
 } else {
   fs.writeFileSync(nome, bytes);
   const aut = {base: {referencia: ref.id, impressao: ref.impressao},
-    pedido: 'Tiago, 15/12/2026: Treinos abre só a lista (o seletor de PDF só com pedido explícito); corrigir a exibição de "Copiar ficha completa" aproveitando o PR #248; "Copiar treino" no menu ⋮ de cada dia, entre "Orientações do treino" e "Excluir treino", voltando à lista de alunos para escolher o destino; copiar exercícios, ordem, séries, repetições, técnicas e descansos, sem cargas, metas, orientações, observações, dados do aluno, histórico ou feedbacks; não sobrescrever fichas nem liberar ao aluno sem revisão.',
+    pedido: 'Tiago, 15/12/2026: Treinos abre só a lista (o seletor de PDF só com pedido explícito); corrigir a exibição de "Copiar ficha completa" aproveitando o PR #248; "Copiar treino" no menu ⋮ de cada dia, entre "Orientações do treino" e "Excluir treino", voltando à lista de alunos para escolher o destino; copiar exercícios, ordem, séries, repetições, técnicas e descansos, sem cargas, metas, orientações, observações, dados do aluno, histórico ou feedbacks; não sobrescrever fichas nem liberar ao aluno sem revisão. Complemento (15/12): o treino avulso entra direto na ficha de quem recebe, preservando o dia da semana; a ficha completa copiada fica oculta e a ficha selecionada ganha o botão Ocultar / Mostrar ao aluno.',
     aprovado_por: 'Pedido de desenvolvimento do Tiago (15/12/2026). Mesclagem, assinatura e instalação aguardam aprovação dele no PR.',
     alteracoes: changes.map(c => ({pagina: page, id: c.id, antes: c.before, depois: c.after,
       motivo: c.id.endsWith('-css') ? 'Visual do botão "Copiar ficha completa", da faixa de seleção, da revisão e do destaque do botão de importação.'
-        : 'Cópia da ficha completa e de um treino com revisão; "Importar PDF" do menu não abre o seletor sozinho. Mantém a exportação da ficha (conteúdo do bloco na referência, intacto, no início).'})),
+        : 'Cópia da ficha completa e de um treino com revisão; botão Ocultar do aluno / Mostrar ao aluno na ficha selecionada; "Importar PDF" do menu não abre o seletor sozinho. Mantém a exportação da ficha (conteúdo do bloco na referência, intacto, no início).'})),
     remocoes: [], reversoes: []};
   fs.writeFileSync('equipe/canonico/alteracoes-autorizadas/' + patch.id + '.json', JSON.stringify(aut, null, 2) + '\n');
   console.log(nome, L.sha256(bytes), bytes.length, 'bytes');

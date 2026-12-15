@@ -147,8 +147,11 @@
     const l=el('label','ap-cp-opcao');const r=el('input');r.type='radio';r.name='apCopyWhere';r.value=valor;r.checked=marcado;r.dataset.visivel=visivel?'1':'';
     const t=el('span');t.append(el('strong',null,tit),el('small',null,sub));l.append(r,t);onde.append(l);
    };
-   opcao('','Nova ficha oculta','O aluno só vê depois que você liberar a ficha.',true,false);
-   for(const p of ativas(destino)){const v=workoutPlanVisible(p);opcao(p.id,'Adicionar à ficha “'+p.name+'”',v?'Ficha visível: o aluno verá este treino assim que você salvar.':'Ficha oculta para o aluno. O treino entra no fim da ficha.',false,v)}
+   // Pedido do Tiago (15/12): o treino avulso entra direto na ficha de quem recebe (visíveis primeiro); ficha nova só se ele quiser
+   // ou se o aluno não tiver ficha ativa. O dia da semana do treino vai junto.
+   const fichas=ativas(destino).sort((x,y)=>Number(workoutPlanVisible(y))-Number(workoutPlanVisible(x)));
+   fichas.forEach((p,i)=>{const v=workoutPlanVisible(p);opcao(p.id,'Na ficha “'+p.name+'”',(v?'Ficha visível: o aluno verá este treino assim que você salvar.':'Ficha oculta para o aluno.')+' O treino entra no fim da ficha.',i===0,v)});
+   opcao('','Numa ficha nova, oculta','O aluno só vê depois que você mostrar a ficha.',!fichas.length,false);
    const atualizar=()=>{const r=onde.querySelector('input:checked');rascunho.alvo=r?.value||'';rascunho.alvoJson=rascunho.alvo?JSON.stringify(plano(rascunho.alvo)):'';salvar.textContent=r?.dataset.visivel?'Salvar e mostrar ao aluno':'Salvar cópia'};
    onde.addEventListener('change',atualizar);corpo.append(onde);atualizar();
   }else{
@@ -204,6 +207,28 @@
    toast('Toque em “'+b.textContent.trim()+'” para escolher o arquivo.');
   };
  }
+ // "Ficha selecionada": botão Ocultar do aluno / Mostrar ao aluno, com a situação atual. Usa setWorkoutPlanVisibility do app
+ // (que guarda se a ficha era "Sempre" ou "Durante o período" e volta para isso ao mostrar). Ficha arquivada não tem o botão.
+ const folha=document.getElementById('workoutStudentDialog');
+ function botaoVisibilidade(){
+  const sec=folha?.querySelector('.workout-plan-selector');if(!sec)return;
+  const p=typeof currentWorkoutPlan==='function'?currentWorkoutPlan():null,antigo=sec.querySelector('.ap-cp-visivel');
+  if(!p||workoutPlanArchived(p)||typeof setWorkoutPlanVisibility!=='function'){antigo?.remove();return}
+  const oculta=p.visibility==='hidden',ve=workoutPlanVisible(p),chave=p.id+'|'+p.visibility+'|'+ve;
+  // Com o cartão fechado, o título já diz que a ficha está oculta; aberto, a linha "N treinos · Ativa" também.
+  const resumo=sec.querySelector(':scope>details.ap-selected-plan>summary');
+  for(const c of sec.querySelectorAll('.ap-cp-chip'))if(!oculta||c.parentElement!==resumo)c.remove();
+  if(oculta&&resumo&&!resumo.querySelector(':scope>.ap-cp-chip'))resumo.append(el('span','ap-cp-chip','Oculta'));
+  const linha=sec.querySelector('.workout-plan-selected span');
+  if(linha&&oculta!==linha.textContent.endsWith(' · Oculta'))linha.textContent=oculta?linha.textContent+' · Oculta':linha.textContent.replace(/ · Oculta$/,'');
+  if(antigo?.dataset.chave===chave)return;
+  const caixa=el('div','ap-cp-visivel');caixa.dataset.chave=chave;
+  const estado=el('p','ap-cp-visivel-estado'+(ve?' is-visivel':''),oculta?'Oculta: o aluno não vê esta ficha.':ve?'Visível para o aluno.':'Fora do período: o aluno não vê esta ficha agora.');
+  const b=botao(oculta?'Mostrar ao aluno':'Ocultar do aluno',()=>{setWorkoutPlanVisibility(oculta);toast(oculta?'Ficha visível para o aluno.':'Ficha oculta para o aluno.')},oculta?'btn primary':'btn');
+  b.setAttribute('aria-describedby','apCopyVisState');estado.id='apCopyVisState';caixa.append(estado,b);
+  if(antigo)antigo.replaceWith(caixa);else{const nome=sec.querySelector('.workout-plan-selected');(nome?.closest('.ap-selected-plan-heading')||nome||sec.lastElementChild).after(caixa)}
+ }
+ if(folha)new MutationObserver(()=>botaoVisibilidade()).observe(folha,{childList:true,subtree:true});
  window.APCopiarTreino=Object.freeze({iniciarFicha,iniciarDia,sair,modo:()=>modo&&{...modo}});
  decorar();
 })();

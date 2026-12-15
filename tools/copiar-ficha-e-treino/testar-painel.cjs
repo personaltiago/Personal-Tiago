@@ -92,19 +92,19 @@ let passos = 0; const ok = m => { passos++; console.log('ok  ' + m); };
     a.ok(!(await p.locator('#apCopyDialog').evaluate(d => d.classList.contains('open'))), 'tocar na origem não faz nada');
     a.ok(await sobra() <= 0); await cap('4-destino'); ok('lista em modo de destino; origem bloqueada');
 
-    // 5. Revisão: exercícios na ordem, opções de destino, padrão = ficha nova oculta; visível muda o botão.
+    // 5. Revisão: exercícios na ordem; o treino vai para a ficha de quem recebe (visível primeiro), ou numa ficha nova oculta.
     await p.locator('.workout-student-choice[data-student-id="bia"]').click(); await p.waitForTimeout(250);
     a.ok(await p.locator('#apCopyDialog').evaluate(d => d.classList.contains('open')));
     a.deepEqual(await p.locator('.ap-cp-exercicios li strong').allInnerTexts(), ['Agachamento livre', 'Leg press 45°', 'Cadeira extensora', 'Panturrilha em pé', 'Bicicleta']);
     const opcoes = p.locator('.ap-cp-opcao');
-    a.deepEqual((await opcoes.locator('strong').allInnerTexts()), ['Nova ficha oculta', 'Adicionar à ficha “Ficha visível da Bia”', 'Adicionar à ficha “Ficha oculta da Bia”']);
-    a.ok(await opcoes.nth(0).locator('input').isChecked()); a.equal(await p.locator('#apCopyFoot .btn.primary').innerText(), 'Salvar cópia');
+    a.deepEqual((await opcoes.locator('strong').allInnerTexts()), ['Na ficha “Ficha visível da Bia”', 'Na ficha “Ficha oculta da Bia”', 'Numa ficha nova, oculta']);
+    a.ok(await opcoes.nth(0).locator('input').isChecked()); a.equal(await p.locator('#apCopyFoot .btn.primary').innerText(), 'Salvar e mostrar ao aluno');
     a.ok(!/Ana Origem|Nota de|Obs de|Orientação/.test(await p.locator('#apCopyBody .ap-cp-revisao').innerText()), 'revisão sem textos da origem');
     a.ok(await ev(() => { const s = document.querySelector('#apCopyDialog .sheet'); return s.scrollWidth <= s.clientWidth + 1; }), 'janela sem rolagem horizontal');
     await cap('5-revisao');
-    await opcoes.nth(1).click(); a.equal(await p.locator('#apCopyFoot .btn.primary').innerText(), 'Salvar e mostrar ao aluno');
-    await opcoes.nth(0).click(); a.equal(await p.locator('#apCopyFoot .btn.primary').innerText(), 'Salvar cópia');
-    ok('revisão com exercícios, destino padrão oculto e aviso quando a ficha é visível');
+    await opcoes.nth(1).click(); a.equal(await p.locator('#apCopyFoot .btn.primary').innerText(), 'Salvar cópia');
+    await opcoes.nth(2).click(); a.equal(await p.locator('#apCopyFoot .btn.primary').innerText(), 'Salvar cópia');
+    ok('revisão com exercícios; padrão = ficha de quem recebe, com aviso quando ela é visível; ficha nova oculta como opção');
 
     // 6. Salvar em ficha nova oculta.
     const qtd = await ev(() => state.workoutPlans.length);
@@ -121,13 +121,37 @@ let passos = 0; const ok = m => { passos++; console.log('ok  ' + m); };
     a.ok(!(await p.locator('#apCopyBanner').evaluate(b => !b.hidden)), 'modo encerrado');
     await cap('6-salvo'); ok('salvo em ficha nova oculta; origem e fichas da Bia intactas; abre a cópia para revisar');
 
+    // 6b. Ficha selecionada: botão Ocultar do aluno / Mostrar ao aluno.
+    const vis = p.locator('#workoutStudentDialog .ap-cp-visivel'), idNova = nova.id;
+    // "Ficha selecionada" é recolhível (fechada por padrão): abre antes de cada conferência.
+    const abrir = () => ev(() => { const d = document.querySelector('#workoutStudentDialog .workout-plan-selector details'); if (d) d.open = true; });
+    await abrir();
+    a.match(await vis.innerText(), /Oculta: o aluno não vê esta ficha/); a.equal(await vis.locator('.btn').innerText(), 'Mostrar ao aluno');
+    a.equal(await p.locator('#workoutStudentDialog .workout-plan-selector summary .ap-cp-chip').innerText(), 'Oculta');
+    a.match(await p.locator('#workoutStudentDialog .workout-plan-selected span').innerText(), / · Oculta$/);
+    await vis.locator('.btn').click(); await p.waitForTimeout(250); await abrir();
+    a.equal(await ev(i => state.workoutPlans.find(x => x.id === i).visibility, idNova), 'always'); a.ok(await ev(i => workoutPlanVisible(state.workoutPlans.find(x => x.id === i)), idNova));
+    a.match(await vis.innerText(), /Visível para o aluno/); a.equal(await vis.locator('.btn').innerText(), 'Ocultar do aluno');
+    a.equal(await p.locator('#workoutStudentDialog .workout-plan-selector summary .ap-cp-chip').count(), 0);
+    a.doesNotMatch(await p.locator('#workoutStudentDialog .workout-plan-selected span').innerText(), /Oculta/);
+    await cap('6b-visivel');
+    await vis.locator('.btn').click(); await p.waitForTimeout(250); await abrir();
+    a.equal(await ev(i => state.workoutPlans.find(x => x.id === i).visibility, idNova), 'hidden'); a.equal(await vis.locator('.btn').innerText(), 'Mostrar ao aluno');
+    a.equal(await p.locator('#workoutStudentDialog .ap-cp-visivel').count(), 1, 'um botão só');
+    // Ficha "Durante o período": ocultar e mostrar de novo volta para "Durante o período".
+    await ev(() => { const f = state.workoutPlans.find(x => x.id === 'fb1'); commitWorkoutChange({workoutPlans: state.workoutPlans.map(x => x.id === 'fb1' ? {...f, visibility: 'period', startDate: '2026-01-01', endDate: '2030-12-31'} : x)}, '', false); selectWorkoutPlan('fb1'); });
+    await p.waitForTimeout(200); await abrir(); await vis.locator('.btn').click(); await p.waitForTimeout(200); await abrir(); await vis.locator('.btn').click(); await p.waitForTimeout(200);
+    a.equal(await ev(() => state.workoutPlans.find(x => x.id === 'fb1').visibility), 'period');
+    await ev(() => { const f = state.workoutPlans.find(x => x.id === 'fb1'); commitWorkoutChange({workoutPlans: state.workoutPlans.map(x => x.id === 'fb1' ? {...f, visibility: 'always'} : x)}, '', false); });
+    ok('Ficha selecionada: Ocultar do aluno / Mostrar ao aluno (volta a "Durante o período" quando era assim)');
+
     // 7. Treino para o fim da ficha oculta existente.
     await ev(() => { closeDialog('workoutStudentDialog'); openWorkoutStudent('ana'); }); await p.waitForTimeout(200);
     await ev(() => APCopiarTreino.iniciarDia('ad1')); await p.waitForTimeout(250);
     await p.locator('.workout-student-choice[data-student-id="bia"]').click(); await p.waitForTimeout(200);
     await p.locator('.ap-cp-opcao', {hasText: 'Ficha oculta da Bia'}).click(); await p.locator('#apCopyFoot .btn.primary').click(); await p.waitForTimeout(300);
     const oculta = JSON.parse(await plano('fb2')), antes = JSON.parse(antesOculta);
-    a.equal(oculta.days.length, 2); a.deepEqual(oculta.days[0], antes.days[0]); a.equal(oculta.days[1].name, 'PEITO + TRÍCEPS');
+    a.equal(oculta.days.length, 2); a.deepEqual(oculta.days[0], antes.days[0]); a.equal(oculta.days[1].name, 'PEITO + TRÍCEPS'); a.equal(oculta.days[1].weekday, 1, 'dia da semana preservado');
     for (const k of ['name', 'visibility', 'goal', 'notes', 'startDate']) a.equal(oculta[k], antes[k]);
     ok('treino entra no fim da ficha escolhida sem mudar o que já estava nela');
 
