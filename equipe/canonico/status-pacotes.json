@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.363",
-  "motivo_canonico": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos.",
+  "canonico": "1.12.368",
+  "motivo_canonico": "1.12.368 (seq 474) com o complemento \"Importar ficha completa de treino por texto\" (treino-texto-ficha-completa), numeração efetiva no aparelho 1.12.369/475: o Tiago mostrou a notificação \"Versão 1.12.369 instalada\" de 15/12/2026 06:48 (Cuiabá) no aparelho do professor e confirmou em 15/12/2026 que usa essa atualização no APK. O app numera a correção como instalada + 1, então a base no aparelho era o 1.12.368. Instalado, não validado: nenhum teste da importação no aparelho foi relatado. Antes: 1.12.363 (validado em 09/12/2026 07:18).",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -615,9 +615,17 @@
       "proposto": "sim: correção de inicialização sobre 1.12.367; SHA-256 50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
       "aprovado": "sim: publicação da atualização dos alunos autorizada pelo usuário nesta conversa, incluindo a correção da regressão relatada.",
       "assinado": "sim: execução 48904067599 do workflow de assinatura (sucesso); release conteudo-48904067599-1",
-      "publicado": "não",
-      "instalado": "não",
+      "publicado": "sim, no site do aluno: workflow Publicar site do aluno com versao=1.12.368, execução 48914284001 (12/12/2026) e execução 49545263375 (15/12/2026, main 123d57b, com a opção Música no treino do #272).",
+      "instalado": "sim, no aparelho do professor (deduzido): o complemento da ficha completa instalou como 1.12.369 em 15/12/2026 06:48, e o app numera a correção como a instalada + 1.",
       "validado": "não"
+    },
+    "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json": {
+      "proposto": "sim: PR #252 (ChatGPT, 14/12/2026), correção por área agenda-patch/2 treino-texto-ficha-completa (área professor, módulo exercicios) sobre o 1.12.368: muda só ap-treino-texto-css (b5ee0d0d… -> bcf359cb…) e ap-treino-texto (4e430fcd… -> 665c7620…) em professor.html; SHA-256 effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c; requer Android 1.216.",
+      "aprovado": "sim: PR #252 mesclado em 14/12/2026 13:13 UTC (merge aedc020); autorização equipe/canonico/alteracoes-autorizadas/treino-texto-ficha-completa.json.",
+      "assinado": "sim: execução 49294478245 do workflow de assinatura (sucesso), release conteudo-49294478245-1: AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar-Assinado.agenda.json, 54307 bytes, SHA-256 aeee31ffb5c27cb3ecb50bea496ec1a1cd068334c8204268c0feaf6e9daafb15 (conferido pelo Claude em 15/12/2026, idêntico ao arquivo que o Tiago enviou).",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "sim: aparelho do professor, notificação \"Versão 1.12.369 instalada\" em 15/12/2026 06:48 (Cuiabá); confirmado pelo Tiago em 15/12/2026 (\"já estou usando no APK essa atualização\").",
+      "validado": "não: nenhum teste da importação da ficha completa no aparelho relatado."
     }
   },
   "pendencias": [

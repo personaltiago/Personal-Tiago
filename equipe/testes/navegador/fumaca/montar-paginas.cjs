@@ -9,7 +9,8 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const L = require('../../../canonico/lib.cjs');
 process.chdir(L.RAIZ);
 
-// Independentes entre si (blocos distintos), ambas montadas sobre a referência 1.12.368.
+// Independentes entre si (blocos distintos), ambas montadas sobre o 1.12.368. A da ficha completa é o complemento que forma a
+// referência 1.12.369: já vem nela ("presente", como o app diria "Esta correção já está presente.") e não é aplicada de novo.
 const CORRECOES_PADRAO = [
   'AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json',
   'AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json',
@@ -17,19 +18,24 @@ const CORRECOES_PADRAO = [
 
 function montar(saida, correcoes) {
   const m = L.lerJson('equipe/canonico/manifesto.json');
-  const bytes = fs.readFileSync(m.referencia.arquivo);
-  assert.equal(L.sha256Bytes(bytes), m.referencia.sha256, 'a referência da raiz não tem o SHA-256 do manifesto');
-  let pacote = JSON.parse(bytes);
-  const aplicadas = [];
+  const ler = (arquivo, sha) => {
+    const bytes = fs.readFileSync(arquivo);
+    assert.equal(L.sha256Bytes(bytes), sha, arquivo + ': não tem o SHA-256 do manifesto');
+    return JSON.parse(bytes);
+  };
+  let pacote = L.referenciaEfetiva(m, ler);
+  const versao = pacote.version, aplicadas = [], presentes = [];
   for (const f of correcoes) {
     const patch = JSON.parse(fs.readFileSync(f, 'utf8'));
     assert.equal(patch.format, 'agenda-patch/2', f + ': não é uma correção por área');
-    pacote = L.aplicarCorrecao(pacote, patch); // lança em conflito
+    // já presente por inteiro (todo bloco como ela deixa): o app recusa como "já presente"; qualquer outra situação aplica e lança em conflito
+    if (patch.changes.length && patch.changes.every(c => L.situacaoMudanca(pacote, c) === 'presente')) { presentes.push(patch.id); continue; }
+    pacote = L.aplicarCorrecao(pacote, patch);
     aplicadas.push(patch.id);
   }
   fs.mkdirSync(saida, {recursive: true});
   for (const p of L.PAGINAS) fs.writeFileSync(path.join(saida, p), pacote.files[p]);
-  return {referencia: m.referencia.id, versao: JSON.parse(bytes).version, aplicadas};
+  return {referencia: m.referencia.id, versao, aplicadas, presentes};
 }
 
 module.exports = {montar, CORRECOES_PADRAO};

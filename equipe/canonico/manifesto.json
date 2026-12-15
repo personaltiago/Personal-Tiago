@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.363",
-  "sequencia": 469,
-  "arquivo": "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
-  "sha256": "edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
+  "versao": "1.12.368",
+  "sequencia": 474,
+  "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
+  "sha256": "50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos."
+  "motivo": "1.12.368 (seq 474) com o complemento \"Importar ficha completa de treino por texto\" (treino-texto-ficha-completa), numeração efetiva no aparelho 1.12.369/475: o Tiago mostrou a notificação \"Versão 1.12.369 instalada\" de 15/12/2026 06:48 (Cuiabá) no aparelho do professor e confirmou em 15/12/2026 que usa essa atualização no APK. O app numera a correção como instalada + 1, então a base no aparelho era o 1.12.368. Instalado, não validado: nenhum teste da importação no aparelho foi relatado. Antes: 1.12.363 (validado em 09/12/2026 07:18)."
  },
  "referencia": {
-  "id": "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
+  "id": "complemento-treino-texto-ficha-completa",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
-  "sha256": "50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
-  "versao_efetiva": "1.12.368",
-  "sequencia_efetiva": 474,
-  "proxima_versao_livre": "1.12.369",
-  "proxima_sequencia_livre": 475,
-  "impressao": "e2eede0224285d4515c3ea3a42dd1674d2462a2df58cf6402a77ea6d40c9ab80"
+  "arquivo": "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
+  "sha256": "effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c",
+  "versao_efetiva": "1.12.369",
+  "sequencia_efetiva": 475,
+  "proxima_versao_livre": "1.12.370",
+  "proxima_sequencia_livre": 476,
+  "impressao": "664205819718df6c6ae52c5306d2793f7e020f8ad64e5f2e1ccfe1d1227c5e10"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1416,9 +1416,28 @@
     "proposto": "sim: correção de inicialização sobre 1.12.367; SHA-256 50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
     "aprovado": "sim: publicação da atualização dos alunos autorizada pelo usuário nesta conversa, incluindo a correção da regressão relatada.",
     "assinado": "sim: execução 48904067599 do workflow de assinatura (sucesso); release conteudo-48904067599-1",
-    "publicado": "não",
-    "instalado": "não",
+    "publicado": "sim, no site do aluno: workflow Publicar site do aluno com versao=1.12.368, execução 48914284001 (12/12/2026) e execução 49545263375 (15/12/2026, main 123d57b, com a opção Música no treino do #272).",
+    "instalado": "sim, no aparelho do professor (deduzido): o complemento da ficha completa instalou como 1.12.369 em 15/12/2026 06:48, e o app numera a correção como a instalada + 1.",
     "validado": "não"
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.369",
+   "sequencia": 475,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.368 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
+   "sha256": "effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c",
+   "origem": "main",
+   "base": "1.12.368",
+   "titulo": "Importar ficha completa de treino por texto",
+   "status": {
+    "proposto": "sim: PR #252 (ChatGPT, 14/12/2026), correção por área agenda-patch/2 treino-texto-ficha-completa (área professor, módulo exercicios) sobre o 1.12.368: muda só ap-treino-texto-css (b5ee0d0d… -> bcf359cb…) e ap-treino-texto (4e430fcd… -> 665c7620…) em professor.html; SHA-256 effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c; requer Android 1.216.",
+    "aprovado": "sim: PR #252 mesclado em 14/12/2026 13:13 UTC (merge aedc020); autorização equipe/canonico/alteracoes-autorizadas/treino-texto-ficha-completa.json.",
+    "assinado": "sim: execução 49294478245 do workflow de assinatura (sucesso), release conteudo-49294478245-1: AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar-Assinado.agenda.json, 54307 bytes, SHA-256 aeee31ffb5c27cb3ecb50bea496ec1a1cd068334c8204268c0feaf6e9daafb15 (conferido pelo Claude em 15/12/2026, idêntico ao arquivo que o Tiago enviou).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "sim: aparelho do professor, notificação \"Versão 1.12.369 instalada\" em 15/12/2026 06:48 (Cuiabá); confirmado pelo Tiago em 15/12/2026 (\"já estou usando no APK essa atualização\").",
+    "validado": "não: nenhum teste da importação da ficha completa no aparelho relatado."
    }
   }
  ],
@@ -2902,12 +2921,12 @@
     "vezes": 1
    },
    "ap-treino-texto-css": {
-    "hash": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
+    "hash": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0",
     "area": "professor",
     "vezes": 1
    },
    "ap-treino-texto": {
-    "hash": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
+    "hash": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
     "area": "professor",
     "vezes": 1
    },
@@ -5641,12 +5660,20 @@
    {
     "hash": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
     "desde": "1.12.314"
+   },
+   {
+    "hash": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0",
+    "desde": "Importacao-Ficha-Treino-Completa-Para-Revisar"
    }
   ],
   "professor.html|ap-treino-texto": [
    {
     "hash": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
     "desde": "1.12.314"
+   },
+   {
+    "hash": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+    "desde": "Importacao-Ficha-Treino-Completa-Para-Revisar"
    }
   ],
   "professor.html|ap-cronometro-livre-css": [
@@ -8445,6 +8472,33 @@
    "depende_de": [
     "pacote-1-12-366-mostrar-meta-de-carga-abaixo-do-peso"
    ]
+  },
+  {
+   "id": "complemento-treino-texto-ficha-completa",
+   "titulo": "Importar ficha completa de treino por texto",
+   "tipo": "complemento",
+   "versao": "1.12.369",
+   "sequencia": 475,
+   "arquivo": "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto-css",
+     "area": "professor",
+     "antes": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
+     "depois": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto",
+     "area": "professor",
+     "antes": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
+     "depois": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-314-treino-por-texto-e-orientacoes"
+   ]
   }
  ],
  "correcoes": [
@@ -8463,7 +8517,7 @@
      "area": "professor",
      "antes": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
      "depois": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     },
     {
      "pagina": "professor.html",
@@ -8471,10 +8525,10 @@
      "area": "professor",
      "antes": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
      "depois": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-copiar-treino",
