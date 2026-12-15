@@ -24,6 +24,12 @@
 //    acesa durante o descanso (Screen Wake Lock), para a página não congelar. Se o aluno bloquear a tela mesmo assim, o aviso toca
 //    ao desbloquear (o mesmo caminho de "voltou depois do fim").
 // A escolha fica guardada na mesma chave da primeira versão ('1' = música), então quem já tinha ligado continua com a música.
+// Correção (15/12, noite: no teste do Tiago com aluno, "Priorizar a música" não tocou o aviso nem com a tela ligada): o modo
+// música passa a seguir a página de teste que funcionou no iPhone ("TELA ACESA" + ambient): o próprio áudio toca o alarme até o
+// fim, sem ser cortado; se ficou para trás (tela bloqueada, interrupção), pula direto para o alarme no mesmo áudio, em vez de
+// cortar e tocar o som reserva do app (Web Audio), que pode não sair com a música de outro app tocando; o realinhamento só
+// acontece ao voltar para a página (não a cada segundo); e o alarme sai mais alto (pico de 95% do volume dos avisos), porque
+// toca por cima da música. O modo padrão ("Priorizar o aviso") não muda.
 // No Android a escolha não aparece: lá a música e o alarme já tocam juntos (teste do Tiago, 15/12).
 
 const initialize = function initialize(win) {
@@ -88,6 +94,16 @@ const initialize = function initialize(win) {
       const ini = Math.round(k * 0.32 * RATE), len = Math.round(0.23 * RATE);
       for (let i = 0; i < len; i++) { const env = Math.min(1, i / 240, (len - i) / 800); out[ini + i] = nivel * env * Math.sin(2 * Math.PI * 880 * i / RATE); }
     }
+    return out;
+  }
+  // Modo música: o alarme toca por cima da música, então sobe até o pico de 95% do volume dos avisos (no máximo 4x; nunca abaixa).
+  function alto(pcm, vol) {
+    let pico = 0;
+    for (let i = 0; i < pcm.length; i++) { const x = Math.abs(pcm[i]); if (x > pico) pico = x; }
+    const ganho = pico > 0 ? Math.min(4, 0.95 * vol / 100 / pico) : 1;
+    if (!(ganho > 1)) return pcm;
+    const out = new Float32Array(pcm.length);
+    for (let i = 0; i < pcm.length; i++) out[i] = pcm[i] * ganho;
     return out;
   }
   // Mesmo som que o app tocaria no fim do descanso (ap-workout-audio: escolha do aluno, senão o do professor, senão o padrão).
@@ -171,11 +187,11 @@ const initialize = function initialize(win) {
   }
   function armar(id, fim, audio) {
     limpar();
-    const t0 = Date.now(), sil = (fim - t0) / 1000;
+    const t0 = Date.now(), sil = (fim - t0) / 1000, musica = modoMusica();
+    const pcm = musica ? alto(audio.pcm, escolha().vol) : audio.pcm;
     let url;
-    try { url = win.URL.createObjectURL(new win.Blob([wav(sil, audio.pcm)], {type: 'audio/wav'})); } catch (_) { return; }
-    const musica = modoMusica();
-    const a = elemento(), meu = {id, fim, url, sil, ok: false, musica};
+    try { url = win.URL.createObjectURL(new win.Blob([wav(sil, pcm)], {type: 'audio/wav'})); } catch (_) { return; }
+    const a = elemento(), meu = {id, fim, url, sil, ok: false, musica, dur: pcm.length / RATE, pulou: 0};
     armado = meu;
     ajustarSessao(musica);
     // Com a música, o cartão "Descanso" na tela bloqueada não deve tomar o lugar do app de música.
@@ -205,18 +221,35 @@ const initialize = function initialize(win) {
       if (el.paused) { const p = el.play(); if (p && p.catch) p.catch(() => {}); }
     } catch (_) {}
   }
+  // Modo música, no fim do descanso com a página visível: o próprio áudio toca o alarme. Se ele ficou para trás, pula direto para o
+  // alarme (uma vez) e retoma; só usa o som reserva do app se o iPhone recusar o áudio. Limpa ao terminar o áudio ('ended') ou,
+  // por segurança, se ele não terminar até a duração do alarme + 10 s depois do pulo.
+  function fimMusica(agora) {
+    const a = armado;
+    if (!el || el.ended) { limpar(); return; }
+    if (a.pulou) { if (agora > a.pulou + (a.dur + 10) * 1000) limpar(); return; }
+    a.pulou = agora;
+    try { if (el.currentTime < a.sil) el.currentTime = a.sil; } catch (_) {}
+    if (!el.paused) return;
+    let p;
+    try { p = el.play(); } catch (e) { p = Promise.reject(e); }
+    Promise.resolve(p).catch(() => { if (armado === a) { try { A.play('rest').catch(() => {}); } catch (_) {} limpar(); } });
+  }
   function chegouAoAlarme() { try { return !!el && (el.ended || el.currentTime > armado.sil); } catch (_) { return false; } }
   // Confere se o descanso armado ainda é o mesmo; arma um descanso novo.
-  function conferir(antes) {
+  function conferir(antes, voltou) {
     if (!aluno()) { if (armado) limpar(); return; }
     const agora = Date.now(), ativos = store().active || {};
     if (armado) {
       const s = ativos[armado.id];
       if (!s || Number(s.restUntil) !== armado.fim) limpar();
       else if (agora >= armado.fim && !doc.hidden) {
-        if (armado.ok && !chegouAoAlarme()) { try { A.play('rest').catch(() => {}); } catch (_) {} }
-        if (!armado.ok || !chegouAoAlarme() || el?.ended) limpar();
-      } else if (armado.musica && armado.ok && !doc.hidden) realinhar(agora);
+        if (armado.musica && armado.ok) fimMusica(agora);
+        else {
+          if (armado.ok && !chegouAoAlarme()) { try { A.play('rest').catch(() => {}); } catch (_) {} }
+          if (!armado.ok || !chegouAoAlarme() || el?.ended) limpar();
+        }
+      } else if (voltou && armado.musica && armado.ok && !doc.hidden) realinhar(agora);
     }
     if (!antes) return;
     // O som padrão pode ser preparado no próprio toque, mesmo no primeiro descanso.
@@ -280,7 +313,7 @@ const initialize = function initialize(win) {
     });
     win.addEventListener('ap-account-changed', () => { painel.hidden = true; abrir.setAttribute('aria-expanded', 'false'); });
   }
-  doc.addEventListener('visibilitychange', () => { if (!doc.hidden) { conferir(null); preparar(); if (armado?.musica) manterTela(); } });
+  doc.addEventListener('visibilitychange', () => { if (!doc.hidden) { conferir(null, true); preparar(); if (armado?.musica) manterTela(); } });
   win.addEventListener('ap-student-ready', () => { preparar(); });
   win.addEventListener('ap-account-changed', () => { limpar(); som = null; setTimeout(preparar, 1500); });
   try { A.subscribe(() => { setTimeout(preparar, 0); }); } catch (_) {}
@@ -304,7 +337,7 @@ const row = '<button id="apSiteMusicaOpen" type="button" class="profile-option" 
   + '<section id="apSiteMusicaPanel" class="profile-panel ap-musica-panel" tabindex="-1" aria-labelledby="apSiteMusicaTitulo" hidden><h2 id="apSiteMusicaTitulo">O que priorizar no descanso?</h2>'
   + '<div class="ap-musica-opcoes" role="radiogroup" aria-labelledby="apSiteMusicaTitulo">'
   + opcao('aviso', 'Priorizar o aviso', 'Toca mesmo com a tela bloqueada. Sua música pausa no descanso.')
-  + opcao('musica', 'Priorizar a música', 'A música continua e o aviso toca junto. Deixe a tela acesa no descanso.')
+  + opcao('musica', 'Priorizar a música', 'A música continua e o aviso toca junto. Deixe a tela acesa e o iPhone fora do silencioso.')
   + '</div><p>No iPhone, o aviso não toca junto com a música quando a tela está bloqueada. Em “Priorizar a música”, se você bloquear a tela, o aviso só toca quando você desbloquear.</p></section>';
 const css = [
   '#apSiteMusicaOpen[hidden],#apSiteMusicaPanel[hidden]{display:none!important}',
