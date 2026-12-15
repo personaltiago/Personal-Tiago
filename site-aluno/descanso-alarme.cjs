@@ -16,11 +16,15 @@
 //
 // Música no treino (pedido do Tiago, 15/12/2026). No iPhone, o áudio que toca com a tela bloqueada pausa a música do aluno, e o
 // iPhone não deixa um site ter as duas coisas (testes do Tiago no iPhone, 15/12, página teste-musica.html: os tipos que misturam
-// com a música congelam com a tela bloqueada; trocar de tipo ao bloquear não funciona). Por isso, uma opção no Perfil, desligada
-// por padrão e só no iPhone: ligada, o alarme pede ao iPhone o tipo de som "ambient" (mistura com a música, que continua) e mantém
-// a tela acesa durante o descanso (Screen Wake Lock), para a página não congelar. Se o aluno bloquear a tela mesmo assim, o aviso
-// toca ao desbloquear (o mesmo caminho de "voltou depois do fim"). Desligada, tudo funciona como antes. No Android a opção não
-// aparece: lá a música e o alarme já tocam juntos (teste do Tiago, 15/12).
+// com a música congelam com a tela bloqueada; trocar de tipo ao bloquear não funciona). Por isso, uma escolha no Perfil, só no
+// iPhone, com duas opções e um texto curto embaixo (pedido do Tiago, 15/12, depois de testar a primeira versão, que era um
+// interruptor liga/desliga):
+//  - "Priorizar o aviso" (padrão): tudo como antes; o aviso toca com a tela bloqueada e a música pausa no descanso.
+//  - "Priorizar a música": o alarme pede ao iPhone o tipo de som "ambient" (mistura com a música, que continua) e mantém a tela
+//    acesa durante o descanso (Screen Wake Lock), para a página não congelar. Se o aluno bloquear a tela mesmo assim, o aviso toca
+//    ao desbloquear (o mesmo caminho de "voltou depois do fim").
+// A escolha fica guardada na mesma chave da primeira versão ('1' = música), então quem já tinha ligado continua com a música.
+// No Android a escolha não aparece: lá a música e o alarme já tocam juntos (teste do Tiago, 15/12).
 
 const initialize = function initialize(win) {
   'use strict';
@@ -30,7 +34,7 @@ const initialize = function initialize(win) {
   const CHAVE_MUSICA = 'ap_site_aluno_musica_treino_v1';
   let el = null, armado = null, som = null, preparando = null, pedido = 0, trava = null, tipoMudado = false;
 
-  // Opção "Música no treino": só no iPhone/iPad com navigator.audioSession (iOS 16.4+).
+  // Escolha "Música no treino": só no iPhone/iPad com navigator.audioSession.
   function iphone() {
     try {
       const n = win.navigator || {}, ua = n.userAgent || '';
@@ -237,19 +241,44 @@ const initialize = function initialize(win) {
     if (r !== false && antes) { try { conferir(antes); } catch (_) {} }
     return r;
   };
-  // Botão "Música no treino" no Perfil. Vale a partir do próximo descanso.
+  // "Música no treino" no Perfil: linha que abre o painel com as duas escolhas, como o "Ícone do feedback". Vale a partir do
+  // próximo descanso.
   function opcaoMusica() {
-    const b = doc.getElementById ? doc.getElementById('apSiteMusicaToggle') : null, st = doc.getElementById ? doc.getElementById('apSiteMusicaStatus') : null;
-    if (!b || !st) return;
-    if (!iphone()) { b.hidden = true; return; }
-    b.hidden = false;
+    const g = id => (doc.getElementById ? doc.getElementById(id) : null);
+    const abrir = g('apSiteMusicaOpen'), painel = g('apSiteMusicaPanel'), st = g('apSiteMusicaStatus');
+    if (!abrir || !painel || !st) return;
+    if (!iphone()) { abrir.hidden = true; painel.hidden = true; return; }
+    abrir.hidden = false;
     const pintar = () => {
-      const on = preferenciaMusica();
-      b.setAttribute('aria-pressed', String(on));
-      st.textContent = on ? 'Ligada: a música segue; deixe a tela ligada' : 'Desligada: o aviso pausa sua música';
+      const musica = preferenciaMusica();
+      for (const r of painel.querySelectorAll('input[name="apSiteMusicaModo"]')) r.checked = r.value === (musica ? 'musica' : 'aviso');
+      st.textContent = musica ? 'Prioridade: música (deixe a tela acesa)' : 'Prioridade: aviso do descanso';
     };
     pintar();
-    b.addEventListener('click', () => { musicaMemoria = !preferenciaMusica(); try { win.localStorage.setItem(CHAVE_MUSICA, musicaMemoria ? '1' : '0'); } catch (_) {} pintar(); });
+    try {
+      const ch = abrir.querySelector('[data-profile-icon="chevron"]');
+      if (ch && !ch.firstChild && typeof win.profileSymbol === 'function') ch.innerHTML = win.profileSymbol('chevron');
+    } catch (_) {}
+    abrir.addEventListener('click', () => {
+      const abrindo = painel.hidden;
+      painel.hidden = !abrindo;
+      abrir.setAttribute('aria-expanded', String(abrindo));
+      if (!abrindo) return;
+      pintar();
+      try {
+        const suave = !(win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        painel.focus({preventScroll: true});
+        painel.scrollIntoView({block: 'nearest', behavior: suave ? 'smooth' : 'auto'});
+      } catch (_) {}
+    });
+    painel.addEventListener('change', ev => {
+      const r = ev.target;
+      if (!r || r.name !== 'apSiteMusicaModo') return;
+      musicaMemoria = r.value === 'musica';
+      try { win.localStorage.setItem(CHAVE_MUSICA, musicaMemoria ? '1' : '0'); } catch (_) {}
+      pintar();
+    });
+    win.addEventListener('ap-account-changed', () => { painel.hidden = true; abrir.setAttribute('aria-expanded', 'false'); });
   }
   doc.addEventListener('visibilitychange', () => { if (!doc.hidden) { conferir(null); preparar(); if (armado?.musica) manterTela(); } });
   win.addEventListener('ap-student-ready', () => { preparar(); });
@@ -264,15 +293,45 @@ const initialize = function initialize(win) {
 
 const script = '(function(){(' + initialize.toString() + ')(window)})();';
 
-// Linha "Música no treino" no Perfil, logo antes de Configurações (a mesma âncora do ajuste de tela, #219). Começa escondida; o
-// script só a mostra no iPhone com navigator.audioSession.
+// "Música no treino" no Perfil, logo antes de Configurações (a mesma âncora do ajuste de tela, #219): a linha e o painel das duas
+// escolhas, no padrão do "Ícone do feedback" (profile-option + profile-panel, ícone de 27 px na cor de destaque). Começam
+// escondidos; o script só os mostra no iPhone com navigator.audioSession.
 const anchor = '<button type="button" class="profile-option" onclick="profileSettings()">';
-const row = '<button id="apSiteMusicaToggle" type="button" class="profile-option" aria-pressed="false" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><div><strong>Música no treino</strong><small id="apSiteMusicaStatus">Desligada: o aviso pausa sua música</small></div><span class="ap-musica-switch" aria-hidden="true"></span></button>';
-const css = '#apSiteMusicaToggle[hidden]{display:none!important}\n#apSiteMusicaToggle .ap-musica-switch{flex:0 0 40px;width:40px;height:24px;border-radius:14px;border:1px solid currentColor;position:relative;opacity:.65}\n#apSiteMusicaToggle .ap-musica-switch:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:currentColor}\n#apSiteMusicaToggle[aria-pressed="true"] .ap-musica-switch{opacity:1;background:var(--prof-accent,#f52283);border-color:var(--prof-accent,#f52283);color:#fff}\n#apSiteMusicaToggle[aria-pressed="true"] .ap-musica-switch:after{left:19px}\n#apSiteMusicaToggle:focus-visible{outline:2px solid var(--prof-accent,#f52283);outline-offset:2px}';
+const opcao = (valor, titulo, texto) => '<label class="ap-musica-opcao"><input type="radio" name="apSiteMusicaModo" value="' + valor + '"><span class="ap-musica-face"><span class="ap-musica-marca" aria-hidden="true"></span><span><strong>' + titulo + '</strong><small>' + texto + '</small></span></span></label>';
+const row = '<button id="apSiteMusicaOpen" type="button" class="profile-option" aria-expanded="false" aria-controls="apSiteMusicaPanel" hidden>'
+  + '<span class="ap-musica-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>'
+  + '<div><strong>Música no treino</strong><small id="apSiteMusicaStatus">Prioridade: aviso do descanso</small></div><span class="profile-chevron" data-profile-icon="chevron"></span></button>'
+  + '<section id="apSiteMusicaPanel" class="profile-panel ap-musica-panel" tabindex="-1" aria-labelledby="apSiteMusicaTitulo" hidden><h2 id="apSiteMusicaTitulo">O que priorizar no descanso?</h2>'
+  + '<div class="ap-musica-opcoes" role="radiogroup" aria-labelledby="apSiteMusicaTitulo">'
+  + opcao('aviso', 'Priorizar o aviso', 'Toca mesmo com a tela bloqueada. Sua música pausa no descanso.')
+  + opcao('musica', 'Priorizar a música', 'A música continua e o aviso toca junto. Deixe a tela acesa no descanso.')
+  + '</div><p>No iPhone, o aviso não toca junto com a música quando a tela está bloqueada. Em “Priorizar a música”, se você bloquear a tela, o aviso só toca quando você desbloquear.</p></section>';
+const css = [
+  '#apSiteMusicaOpen[hidden],#apSiteMusicaPanel[hidden]{display:none!important}',
+  '#profileScreen .profile-option>.ap-musica-icone{display:inline-grid;place-items:center;flex:none}',
+  '#profileScreen .profile-option>.ap-musica-icone svg{width:27px;height:27px;color:var(--prof-accent,#f52283);flex:none}',
+  '#profileScreen .profile-panel.ap-musica-panel{display:grid;gap:10px;margin:0;padding:14px}',
+  '.ap-musica-panel h2{margin:0;font-size:1.05em}',
+  '.ap-musica-panel p{margin:0;font-size:12px;line-height:1.35;color:#c2ccd7}',
+  '.ap-musica-opcoes{display:grid;gap:8px}',
+  '.ap-musica-opcao{position:relative;display:block;-webkit-tap-highlight-color:transparent}',
+  '.ap-musica-opcao input{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}',
+  '.ap-musica-face{display:flex;align-items:flex-start;gap:12px;border:1px solid #2a414f;border-radius:11px;padding:12px 13px}',
+  '.ap-musica-marca{position:relative;flex:none;width:18px;height:18px;margin-top:1px;border:2px solid #5b7080;border-radius:50%}',
+  '.ap-musica-face strong{display:block;font-size:14px;margin-bottom:4px}',
+  '.ap-musica-face small{display:block;font-size:11px;line-height:1.3;color:#c2ccd7}',
+  '.ap-musica-opcao input:checked+.ap-musica-face{border-color:var(--prof-accent,#f52283);box-shadow:inset 0 0 0 1px var(--prof-accent,#f52283)}',
+  '.ap-musica-opcao input:checked+.ap-musica-face .ap-musica-marca{border-color:var(--prof-accent,#f52283)}',
+  '.ap-musica-opcao input:checked+.ap-musica-face .ap-musica-marca:after{content:"";position:absolute;top:3px;right:3px;bottom:3px;left:3px;border-radius:50%;background:var(--prof-accent,#f52283)}',
+  '.ap-musica-opcao input:focus-visible+.ap-musica-face{outline:2px dashed var(--prof-accent,#f52283);outline-offset:3px}',
+  '#profileScreen.profile-light .ap-musica-panel p,#profileScreen.profile-light .ap-musica-face small{color:#526271}',
+  '#profileScreen.profile-light .ap-musica-face{border-color:#d5dee5}',
+  '#profileScreen.profile-light .ap-musica-marca{border-color:#9aa8b4}',
+].join('\n');
 
 function aplicarAlarmeDescanso(source) {
   if (typeof source !== 'string') throw new Error('index.html inválido');
-  if (source.includes('id="ap-site-aluno-alarme-descanso"') || source.includes('id="apSiteMusicaToggle"')) throw new Error('Alarme do descanso já presente');
+  if (source.includes('id="ap-site-aluno-alarme-descanso"') || source.includes('id="apSiteMusicaOpen"')) throw new Error('Alarme do descanso já presente');
   for (const nome of ['function exStore(', 'function exSave(', 'restUntil', 'workoutAudioCue', 'id="ap-student-workout-audio"', 'global.APWorkoutAudio=Object.freeze(', 'localFile', "'agenda_workout_audio_v1'", "diskKey=(key,kind)=>key+':'+kind", "kind+'-choice'"]) {
     if (!source.includes(nome)) throw new Error('Estrutura do descanso mudou: ' + nome);
   }
