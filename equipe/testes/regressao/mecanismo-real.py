@@ -63,8 +63,11 @@ def main():
         referencia = trabalho / 'referencia.agenda.json'
         subprocess.run(['node', '-e', "const L=require(process.argv[1]),fs=require('fs');let p=L.lerJson(process.argv[2]);for(const c of process.argv.slice(4))p=L.aplicarCorrecao(p,L.lerJson(c));fs.writeFileSync(process.argv[3],JSON.stringify(p))",
                         str(RAIZ / 'equipe' / 'canonico' / 'lib.cjs'), str(p295), str(referencia), *map(str, pcomps)], check=True)
-        # a referência de verdade (último passo assinado do manifesto); a montada acima é 295 + complementos (= 1.12.298)
-        referencia_real = RAIZ / manifesto['referencia']['arquivo']
+        # a referência de verdade (último passo assinado do manifesto: pacote completo + complementos seguintes, como o app a monta);
+        # a montada acima é 295 + complementos (= 1.12.298)
+        referencia_real = trabalho / 'referencia-real.agenda.json'
+        subprocess.run(['node', '-e', "const L=require(process.argv[1]),fs=require('fs');fs.writeFileSync(process.argv[2],JSON.stringify(L.referenciaEfetiva(L.lerJson(process.argv[3]))))",
+                        str(RAIZ / 'equipe' / 'canonico' / 'lib.cjs'), str(referencia_real), str(RAIZ / 'equipe' / 'canonico' / 'manifesto.json')], check=True)
         candidatos = [Path(c).resolve() for c in opcoes.candidato] or [referencia_real]
 
         with zipfile.ZipFile(opcoes.zip) as zip_:

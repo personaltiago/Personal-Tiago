@@ -173,6 +173,9 @@ const CORRECOES = [
 const COMPLEMENTOS = [
   ['AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json', '1.12.295'],
   ['AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json', '1.12.295'],
+  // PR #252 (ChatGPT, 14/12/2026), assinado na execução 49294478245 e instalado pelo Tiago no aparelho do professor como 1.12.369
+  // (15/12/2026 06:48). Registrado como passo da cadeia em 15/12/2026 para o próximo pacote completo não perder a ficha completa.
+  ['AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json', '1.12.368'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
