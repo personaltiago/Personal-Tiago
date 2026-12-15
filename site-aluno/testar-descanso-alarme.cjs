@@ -18,7 +18,10 @@ function janela({papel = 'student', android = false, playFalha = false, sel = 'd
   const guardado = new Map(); if (musica !== null) guardado.set('ap_site_aluno_musica_treino_v1', musica);
   const travas = [], sessao = audioSession ? {type: 'auto', tipos: []} : null;
   if (sessao) { let t = 'auto'; Object.defineProperty(sessao, 'type', {get: () => t, set: v => { t = v; sessao.tipos.push(v); }}); }
-  const botao = {hidden: true, attrs: {}, ev: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(k, f) { this.ev[k] = f; }};
+  // Perfil: linha "Música no treino", painel com as duas escolhas (rádios) e o texto de estado.
+  const abrir = {hidden: true, attrs: {}, ev: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(k, f) { this.ev[k] = f; }, querySelector: () => null};
+  const radios = ['aviso', 'musica'].map(value => ({name: 'apSiteMusicaModo', value, checked: false}));
+  const painel = {hidden: true, ev: {}, focou: 0, querySelectorAll: () => radios, addEventListener(k, f) { this.ev[k] = f; }, focus() { this.focou++; }, scrollIntoView() {}};
   const status = {textContent: ''};
   let dados = {active: {}};
   const tocados = [], audios = [];
@@ -34,7 +37,7 @@ function janela({papel = 'student', android = false, playFalha = false, sel = 'd
     top: null, Android: android ? {} : undefined,
     __AP_STUDENT_CONTEXT: {role: papel, storageId: 'aluno1'},
     document: {hidden: false, addEventListener(k, f) { (docListeners[k] = docListeners[k] || []).push(f); },
-      getElementById: id => id === 'apSiteMusicaToggle' ? botao : id === 'apSiteMusicaStatus' ? status : null},
+      getElementById: id => ({apSiteMusicaOpen: abrir, apSiteMusicaPanel: painel, apSiteMusicaStatus: status})[id] || null},
     localStorage: {getItem: k => { if (armazenamentoFalha) throw new Error('negado'); return guardado.has(k) ? guardado.get(k) : null; }, setItem: (k, v) => { if (armazenamentoFalha) throw new Error('negado'); guardado.set(k, String(v)); }},
     MediaMetadata: class { constructor(m) { Object.assign(this, m); } },
     addEventListener(k, f) { (listeners[k] = listeners[k] || []).push(f); },
@@ -67,9 +70,12 @@ function janela({papel = 'student', android = false, playFalha = false, sel = 'd
     }
     dados = JSON.parse(JSON.stringify(d)); return true;
   };
-  return {win, tocados, audios, urls, docListeners, botao, status, travas, sessao, guardado, get dados() { return dados; }, set hidden(v) { win.document.hidden = v; }};
+  return {win, tocados, audios, urls, listeners, docListeners, abrir, painel, radios, status, travas, sessao, guardado, get dados() { return dados; }, set hidden(v) { win.document.hidden = v; }};
 }
 async function iniciar(j) { initialize(j.win); await j.win.APRestAlarm.preparar(); }
+// Toque do aluno numa das duas escolhas do painel (o navegador marca o rádio e dispara "change").
+function escolher(j, valor) { const r = j.radios.find(x => x.value === valor); j.radios.forEach(x => { x.checked = x === r; }); j.painel.ev.change({target: r}); }
+const marcado = j => j.radios.filter(x => x.checked).map(x => x.value).join(',');
 function descanso(j, seg) { const d = j.win.exStore(); d.active.t1 = {...(d.active.t1 || {}), restUntil: Date.now() + seg * 1000}; j.win.exSave(d); return d.active.t1.restUntil; }
 
 (async () => {
@@ -162,8 +168,10 @@ function descanso(j, seg) { const d = j.win.exStore(); d.active.t1 = {...(d.acti
     assert.deepEqual(j.sessao.tipos, [], 'tipo de som intocado');
     assert.equal(j.travas.length, 0, 'sem tela acesa');
     assert.equal(j.win.navigator.mediaSession.metadata.title, 'Descanso');
-    assert.equal(j.botao.hidden, false, 'opção aparece no iPhone');
-    assert.equal(j.botao.attrs['aria-pressed'], 'false');
+    assert.equal(j.abrir.hidden, false, 'linha aparece no iPhone');
+    assert.equal(j.painel.hidden, true, 'painel começa fechado');
+    assert.equal(marcado(j), 'aviso', 'padrão: priorizar o aviso');
+    assert.equal(j.status.textContent, 'Prioridade: aviso do descanso');
   });
   await caso('música ligada no iPhone: mistura com a música, sem cartão Descanso, tela acesa só durante o descanso', async () => {
     const j = janela({iphone: true, musica: '1'}); await iniciar(j);
@@ -219,36 +227,48 @@ function descanso(j, seg) { const d = j.win.exStore(); d.active.t1 = {...(d.acti
     try { j.docListeners.visibilitychange.forEach(f => f()); } finally { Date.now = real; }
     assert.equal(j.audios[0].currentTime, 10);
   });
-  await caso('desligar a opção volta ao jeito de antes a partir do próximo descanso', async () => {
+  await caso('voltar para "Priorizar o aviso" volta ao jeito de antes a partir do próximo descanso', async () => {
     const j = janela({iphone: true, musica: '1'}); await iniciar(j);
+    assert.equal(marcado(j), 'musica', 'quem já tinha ligado a primeira versão continua com a música');
     descanso(j, 60); await espera(5);
     assert.equal(j.sessao.type, 'ambient');
-    j.botao.ev.click();
-    assert.equal(j.guardado.get('ap_site_aluno_musica_treino_v1'), '0'); assert.equal(j.botao.attrs['aria-pressed'], 'false');
-    assert.match(j.status.textContent, /^Desligada/);
+    escolher(j, 'aviso');
+    assert.equal(j.guardado.get('ap_site_aluno_musica_treino_v1'), '0'); assert.equal(marcado(j), 'aviso');
+    assert.equal(j.status.textContent, 'Prioridade: aviso do descanso');
     descanso(j, 90); await espera(5);
     assert.equal(j.sessao.type, 'auto', 'volta ao tipo padrão');
     assert.equal(j.win.navigator.mediaSession.metadata.title, 'Descanso');
     assert.ok(j.travas.every(t => t.solto), 'tela acesa liberada');
   });
-  await caso('ligar a opção grava a escolha; armazenamento recusado vale até fechar', async () => {
+  await caso('"Priorizar a música" grava a escolha; armazenamento recusado vale até fechar', async () => {
     const j = janela({iphone: true}); await iniciar(j);
-    j.botao.ev.click();
-    assert.equal(j.guardado.get('ap_site_aluno_musica_treino_v1'), '1'); assert.equal(j.botao.attrs['aria-pressed'], 'true');
-    assert.match(j.status.textContent, /^Ligada: a música segue; deixe a tela ligada$/);
+    escolher(j, 'musica');
+    assert.equal(j.guardado.get('ap_site_aluno_musica_treino_v1'), '1'); assert.equal(marcado(j), 'musica');
+    assert.equal(j.status.textContent, 'Prioridade: música (deixe a tela acesa)');
+    j.painel.ev.change({target: {name: 'outro', value: 'aviso'}});
+    assert.equal(j.guardado.get('ap_site_aluno_musica_treino_v1'), '1', 'ignora mudança de outro campo');
     const k = janela({iphone: true, armazenamentoFalha: true}); await iniciar(k);
-    k.botao.ev.click(); descanso(k, 60); await espera(5);
+    escolher(k, 'musica'); descanso(k, 60); await espera(5);
     assert.ok(k.win.APRestAlarm.armado().musica); assert.equal(k.sessao.type, 'ambient');
   });
   await caso('Android e iPhone sem audioSession: opção escondida e preferência ignorada', async () => {
     for (const op of [{musica: '1'}, {iphone: true, audioSession: false, musica: '1'}]) {
       const j = janela(op); await iniciar(j);
       descanso(j, 60); await espera(5);
-      assert.equal(j.botao.hidden, true, JSON.stringify(op));
+      assert.equal(j.abrir.hidden, true, JSON.stringify(op)); assert.equal(j.painel.hidden, true, JSON.stringify(op));
       assert.ok(!j.win.APRestAlarm.armado().musica);
       assert.equal(j.travas.length, 0);
       assert.equal(j.win.navigator.mediaSession.metadata.title, 'Descanso');
     }
+  });
+  await caso('a linha abre e fecha o painel; trocar de conta fecha', async () => {
+    const j = janela({iphone: true}); await iniciar(j);
+    j.abrir.ev.click();
+    assert.equal(j.painel.hidden, false); assert.equal(j.abrir.attrs['aria-expanded'], 'true'); assert.equal(j.painel.focou, 1);
+    j.abrir.ev.click();
+    assert.equal(j.painel.hidden, true); assert.equal(j.abrir.attrs['aria-expanded'], 'false');
+    j.abrir.ev.click(); j.listeners['ap-account-changed'].forEach(f => f());
+    assert.equal(j.painel.hidden, true); assert.equal(j.abrir.attrs['aria-expanded'], 'false');
   });
   await caso('iPhone sem tela acesa (iOS antigo): mistura com a música mesmo assim, sem erro', async () => {
     const j = janela({iphone: true, wakeLock: false, musica: '1'}); await iniciar(j);
@@ -259,9 +279,12 @@ function descanso(j, seg) { const d = j.win.exStore(); d.active.t1 = {...(d.acti
     const minimo = "function exStore(){} function exSave(){} restUntil workoutAudioCue <script id=\"ap-student-workout-audio\"> global.APWorkoutAudio=Object.freeze( localFile 'agenda_workout_audio_v1' diskKey=(key,kind)=>key+':'+kind kind+'-choice' <div id=\"profileScreen\">" + anchor + "Configurações</button></div></body></html>";
     const out = aplicarAlarmeDescanso(minimo);
     assert.equal(out.split('id="ap-site-aluno-alarme-descanso"').length, 2);
-    assert.equal(out.split('id="apSiteMusicaToggle"').length, 2, 'linha da música uma vez');
+    assert.equal(out.split('id="apSiteMusicaOpen"').length, 2, 'linha da música uma vez');
+    assert.equal(out.split('id="apSiteMusicaPanel"').length, 2, 'painel uma vez');
+    assert.equal(row.split('name="apSiteMusicaModo"').length, 3, 'duas escolhas');
+    assert.ok(row.indexOf('value="aviso"') < row.indexOf('value="musica"'), 'aviso primeiro');
     assert.ok(out.indexOf(row) < out.indexOf(anchor), 'linha antes de Configurações');
-    assert.ok(row.includes(' hidden>'), 'começa escondida');
+    assert.equal(row.split(' hidden>').length, 3, 'linha e painel começam escondidos');
     assert.equal(out.replace(row, '').replace('<style id="ap-site-aluno-musica-css">' + css + '</style>', '').replace(/<script id="ap-site-aluno-alarme-descanso">[\s\S]*<\/script>/, ''), minimo, 'só acrescenta, não altera o resto');
     assert.throws(() => aplicarAlarmeDescanso(minimo.replace(anchor, '')), /Âncora/);
     assert.throws(() => aplicarAlarmeDescanso(out), /já presente/);
