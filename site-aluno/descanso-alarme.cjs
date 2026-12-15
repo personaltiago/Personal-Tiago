@@ -13,13 +13,55 @@
 //  - O celular recusou o áudio: nada é marcado e vale o jeito de antes.
 //  - Voltou depois do fim e o áudio não chegou ao alarme (interrompido): toca o som do fim do jeito de antes, uma vez.
 // Não roda dentro do APK (window.Android), para o professor nem em descansos de mais de 10 min.
+//
+// Música no treino (pedido do Tiago, 15/12/2026). No iPhone, o áudio que toca com a tela bloqueada pausa a música do aluno, e o
+// iPhone não deixa um site ter as duas coisas (testes do Tiago no iPhone, 15/12, página teste-musica.html: os tipos que misturam
+// com a música congelam com a tela bloqueada; trocar de tipo ao bloquear não funciona). Por isso, uma opção no Perfil, desligada
+// por padrão e só no iPhone: ligada, o alarme pede ao iPhone o tipo de som "ambient" (mistura com a música, que continua) e mantém
+// a tela acesa durante o descanso (Screen Wake Lock), para a página não congelar. Se o aluno bloquear a tela mesmo assim, o aviso
+// toca ao desbloquear (o mesmo caminho de "voltou depois do fim"). Desligada, tudo funciona como antes. No Android a opção não
+// aparece: lá a música e o alarme já tocam juntos (teste do Tiago, 15/12).
 
 const initialize = function initialize(win) {
   'use strict';
   const doc = win.document, A = win.APWorkoutAudio;
   if (!A || typeof win.exSave !== 'function' || typeof win.exStore !== 'function' || typeof win.Audio !== 'function') return;
   const RATE = 16000, MAX_DESCANSO_S = 600, MAX_ALARME_S = 30, MIN_S = 1.5;
-  let el = null, armado = null, som = null, preparando = null, pedido = 0;
+  const CHAVE_MUSICA = 'ap_site_aluno_musica_treino_v1';
+  let el = null, armado = null, som = null, preparando = null, pedido = 0, trava = null, tipoMudado = false;
+
+  // Opção "Música no treino": só no iPhone/iPad com navigator.audioSession (iOS 16.4+).
+  function iphone() {
+    try {
+      const n = win.navigator || {}, ua = n.userAgent || '';
+      return (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && n.maxTouchPoints > 1)) && !!n.audioSession;
+    } catch (_) { return false; }
+  }
+  // Se o armazenamento recusar, a escolha vale até fechar o app.
+  let musicaMemoria = null;
+  function preferenciaMusica() {
+    if (musicaMemoria !== null) return musicaMemoria;
+    try { return win.localStorage.getItem(CHAVE_MUSICA) === '1'; } catch (_) { return false; }
+  }
+  function modoMusica() { return iphone() && preferenciaMusica(); }
+  function ajustarSessao(musica) {
+    try {
+      const s = win.navigator.audioSession;
+      if (!s) return;
+      if (musica) { if (s.type !== 'ambient') s.type = 'ambient'; tipoMudado = true; }
+      else if (tipoMudado) { s.type = 'auto'; tipoMudado = false; }
+    } catch (_) {}
+  }
+  function soltarTela() { const t = trava; trava = null; if (t) { try { Promise.resolve(t.release()).catch(() => {}); } catch (_) {} } }
+  async function manterTela() {
+    try {
+      if (trava || !win.navigator?.wakeLock || doc.hidden) return;
+      const t = await win.navigator.wakeLock.request('screen');
+      if (!armado || !modoMusica() || trava) { try { Promise.resolve(t.release()).catch(() => {}); } catch (_) {} return; }
+      trava = t;
+      try { t.addEventListener('release', () => { if (trava === t) trava = null; }); } catch (_) {}
+    } catch (_) {}
+  }
 
   function aluno() { try { return win.top === win && win.__AP_STUDENT_CONTEXT?.role === 'student' && !!win.__AP_STUDENT_CONTEXT.storageId && !win.Android; } catch (_) { return false; } }
   function store() { try { return win.exStore() || {active: {}}; } catch (_) { return {active: {}}; } }
@@ -107,6 +149,7 @@ const initialize = function initialize(win) {
   }
   function limpar() {
     const a = armado; armado = null;
+    soltarTela();
     if (!a) return;
     try { if (el) { el.pause(); el.removeAttribute('src'); el.load(); } } catch (_) {}
     try { win.URL.revokeObjectURL(a.url); } catch (_) {}
@@ -127,20 +170,36 @@ const initialize = function initialize(win) {
     const t0 = Date.now(), sil = (fim - t0) / 1000;
     let url;
     try { url = win.URL.createObjectURL(new win.Blob([wav(sil, audio.pcm)], {type: 'audio/wav'})); } catch (_) { return; }
-    const a = elemento(), meu = {id, fim, url, sil, ok: false};
+    const musica = modoMusica();
+    const a = elemento(), meu = {id, fim, url, sil, ok: false, musica};
     armado = meu;
-    try {
-      if (win.navigator?.mediaSession && typeof win.MediaMetadata === 'function') win.navigator.mediaSession.metadata = new win.MediaMetadata({title: 'Descanso', artist: 'Agenda Personal'});
-    } catch (_) {}
+    ajustarSessao(musica);
+    // Com a música, o cartão "Descanso" na tela bloqueada não deve tomar o lugar do app de música.
+    if (!musica) {
+      try {
+        if (win.navigator?.mediaSession && typeof win.MediaMetadata === 'function') win.navigator.mediaSession.metadata = new win.MediaMetadata({title: 'Descanso', artist: 'Agenda Personal'});
+      } catch (_) {}
+    }
     a.src = url;
     let p;
     try { p = a.play(); } catch (_) { limpar(); return; }
+    if (musica) manterTela();
     Promise.resolve(p).then(() => {
       if (armado !== meu) return;
       const atraso = (Date.now() - t0) / 1000;
       if (atraso > 0.05) { try { a.currentTime = Math.min(atraso, sil); } catch (_) {} }
       meu.ok = true; marcar(fim);
     }, () => { if (armado === meu) limpar(); });
+  }
+  // Com a música, o iPhone congela o áudio se a tela bloquear; ao voltar antes do fim, o áudio retomaria de onde parou e o alarme
+  // atrasaria pelo tempo bloqueado. Realinha a posição ao relógio do descanso (só no modo música; o jeito padrão não muda).
+  function realinhar(agora) {
+    try {
+      if (!el || el.ended) return;
+      const esperado = armado.sil - (armado.fim - agora) / 1000;
+      if (Math.abs(el.currentTime - esperado) > 0.75) el.currentTime = Math.max(0, esperado);
+      if (el.paused) { const p = el.play(); if (p && p.catch) p.catch(() => {}); }
+    } catch (_) {}
   }
   function chegouAoAlarme() { try { return !!el && (el.ended || el.currentTime > armado.sil); } catch (_) { return false; } }
   // Confere se o descanso armado ainda é o mesmo; arma um descanso novo.
@@ -153,7 +212,7 @@ const initialize = function initialize(win) {
       else if (agora >= armado.fim && !doc.hidden) {
         if (armado.ok && !chegouAoAlarme()) { try { A.play('rest').catch(() => {}); } catch (_) {} }
         if (!armado.ok || !chegouAoAlarme() || el?.ended) limpar();
-      }
+      } else if (armado.musica && armado.ok && !doc.hidden) realinhar(agora);
     }
     if (!antes) return;
     // O som padrão pode ser preparado no próprio toque, mesmo no primeiro descanso.
@@ -178,27 +237,51 @@ const initialize = function initialize(win) {
     if (r !== false && antes) { try { conferir(antes); } catch (_) {} }
     return r;
   };
-  doc.addEventListener('visibilitychange', () => { if (!doc.hidden) { conferir(null); preparar(); } });
+  // Botão "Música no treino" no Perfil. Vale a partir do próximo descanso.
+  function opcaoMusica() {
+    const b = doc.getElementById ? doc.getElementById('apSiteMusicaToggle') : null, st = doc.getElementById ? doc.getElementById('apSiteMusicaStatus') : null;
+    if (!b || !st) return;
+    if (!iphone()) { b.hidden = true; return; }
+    b.hidden = false;
+    const pintar = () => {
+      const on = preferenciaMusica();
+      b.setAttribute('aria-pressed', String(on));
+      st.textContent = on ? 'Ligada: a música segue; deixe a tela ligada' : 'Desligada: o aviso pausa sua música';
+    };
+    pintar();
+    b.addEventListener('click', () => { musicaMemoria = !preferenciaMusica(); try { win.localStorage.setItem(CHAVE_MUSICA, musicaMemoria ? '1' : '0'); } catch (_) {} pintar(); });
+  }
+  doc.addEventListener('visibilitychange', () => { if (!doc.hidden) { conferir(null); preparar(); if (armado?.musica) manterTela(); } });
   win.addEventListener('ap-student-ready', () => { preparar(); });
   win.addEventListener('ap-account-changed', () => { limpar(); som = null; setTimeout(preparar, 1500); });
   try { A.subscribe(() => { setTimeout(preparar, 0); }); } catch (_) {}
   win.setInterval(() => { if (!doc.hidden) conferir(null); }, 1000);
+  try { opcaoMusica(); } catch (_) {}
   preparar();
   setTimeout(preparar, 2000);
-  win.APRestAlarm = Object.freeze({armado: () => armado && {...armado}, pronto: () => !!som, preparar, _wav: wav});
+  win.APRestAlarm = Object.freeze({armado: () => armado && {...armado}, pronto: () => !!som, preparar, musica: modoMusica, _wav: wav});
 };
 
 const script = '(function(){(' + initialize.toString() + ')(window)})();';
 
+// Linha "Música no treino" no Perfil, logo antes de Configurações (a mesma âncora do ajuste de tela, #219). Começa escondida; o
+// script só a mostra no iPhone com navigator.audioSession.
+const anchor = '<button type="button" class="profile-option" onclick="profileSettings()">';
+const row = '<button id="apSiteMusicaToggle" type="button" class="profile-option" aria-pressed="false" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><div><strong>Música no treino</strong><small id="apSiteMusicaStatus">Desligada: o aviso pausa sua música</small></div><span class="ap-musica-switch" aria-hidden="true"></span></button>';
+const css = '#apSiteMusicaToggle[hidden]{display:none!important}\n#apSiteMusicaToggle .ap-musica-switch{flex:0 0 40px;width:40px;height:24px;border-radius:14px;border:1px solid currentColor;position:relative;opacity:.65}\n#apSiteMusicaToggle .ap-musica-switch:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:currentColor}\n#apSiteMusicaToggle[aria-pressed="true"] .ap-musica-switch{opacity:1;background:var(--prof-accent,#f52283);border-color:var(--prof-accent,#f52283);color:#fff}\n#apSiteMusicaToggle[aria-pressed="true"] .ap-musica-switch:after{left:19px}\n#apSiteMusicaToggle:focus-visible{outline:2px solid var(--prof-accent,#f52283);outline-offset:2px}';
+
 function aplicarAlarmeDescanso(source) {
   if (typeof source !== 'string') throw new Error('index.html inválido');
-  if (source.includes('id="ap-site-aluno-alarme-descanso"')) throw new Error('Alarme do descanso já presente');
+  if (source.includes('id="ap-site-aluno-alarme-descanso"') || source.includes('id="apSiteMusicaToggle"')) throw new Error('Alarme do descanso já presente');
   for (const nome of ['function exStore(', 'function exSave(', 'restUntil', 'workoutAudioCue', 'id="ap-student-workout-audio"', 'global.APWorkoutAudio=Object.freeze(', 'localFile', "'agenda_workout_audio_v1'", "diskKey=(key,kind)=>key+':'+kind", "kind+'-choice'"]) {
     if (!source.includes(nome)) throw new Error('Estrutura do descanso mudou: ' + nome);
   }
+  if (source.split(anchor).length !== 2) throw new Error('Âncora Configurações do perfil não encontrada uma única vez');
   const fim = source.lastIndexOf('</body></html>');
   if (fim < 0 || source.slice(fim).trim() !== '</body></html>') throw new Error('Fim do index.html inesperado');
-  return source.slice(0, fim) + '<script id="ap-site-aluno-alarme-descanso">' + script + '</script>' + source.slice(fim);
+  const comLinha = source.replace(anchor, () => row + anchor);
+  const corte = comLinha.lastIndexOf('</body></html>');
+  return comLinha.slice(0, corte) + '<style id="ap-site-aluno-musica-css">' + css + '</style><script id="ap-site-aluno-alarme-descanso">' + script + '</script>' + comLinha.slice(corte);
 }
 
-module.exports = {aplicarAlarmeDescanso, initialize, script};
+module.exports = {aplicarAlarmeDescanso, initialize, script, row, css, anchor};
