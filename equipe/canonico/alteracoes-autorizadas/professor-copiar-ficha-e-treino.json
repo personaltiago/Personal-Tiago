@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "complemento-treino-texto-ficha-completa",
+    "impressao": "664205819718df6c6ae52c5306d2793f7e020f8ad64e5f2e1ccfe1d1227c5e10"
+  },
+  "pedido": "Tiago, 15/12/2026: Treinos abre só a lista (o seletor de PDF só com pedido explícito); corrigir a exibição de \"Copiar ficha completa\" aproveitando o PR #248; \"Copiar treino\" no menu ⋮ de cada dia, entre \"Orientações do treino\" e \"Excluir treino\", voltando à lista de alunos para escolher o destino; copiar exercícios, ordem, séries, repetições, técnicas e descansos, sem cargas, metas, orientações, observações, dados do aluno, histórico ou feedbacks; não sobrescrever fichas nem liberar ao aluno sem revisão.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (15/12/2026). Mesclagem, assinatura e instalação aguardam aprovação dele no PR.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-export-model",
+      "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+      "depois": "b87db27d6d8429d180436f79e37d8c902199ac0f4a498900b7ebf09ccdd635db",
+      "motivo": "Cópia da ficha completa e de um treino com revisão; \"Importar PDF\" do menu não abre o seletor sozinho. Mantém a exportação da ficha (conteúdo do bloco na referência, intacto, no início)."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-export-css",
+      "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+      "depois": "93316ed880b4661784addc2d286242cd21217759baf965e311da1e7ce6d3fc97",
+      "motivo": "Visual do botão \"Copiar ficha completa\", da faixa de seleção, da revisão e do destaque do botão de importação."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

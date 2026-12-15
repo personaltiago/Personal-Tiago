@@ -108,9 +108,14 @@ const verificacoes = {
   async professorCopiarTreino(browser, base, largura) {
     const {ctx, page, erros} = await abrir(browser, base, 'professor.html', largura);
     const p = [];
-    await page.evaluate(([a, b]) => { state.students = [a, b]; state.workoutPlans = [{id: 'f1', studentId: 'origem', name: 'Ficha fictícia', visibility: 'always', startDate: '2026-12-11', days: [{id: 'd', name: 'Dia', weekday: 1, exercises: [{id: 'x', name: 'Agachamento', sets: '3', reps: '8-10', rest: '60 s', load: '70'}]}]}]; showScreen('workouts'); renderWorkouts(); }, [aluno('origem', 'Aluna Origem Fictícia'), aluno('destino', 'Aluno Destino Fictício')]);
+    await page.evaluate(([a, b]) => { state.students = [a, b]; state.workoutPlans = [{id: 'f1', studentId: 'origem', name: 'Ficha fictícia', visibility: 'always', organization: 'week', startDate: '2026-12-11', days: [{id: 'd', name: 'Dia', weekday: 1, notes: '', bisets: [], exercises: [{id: 'x', name: 'Agachamento', sets: '3', reps: '8-10', rest: '60 s', load: '70'}]}]}]; showScreen('workouts'); renderWorkouts(); }, [aluno('origem', 'Aluna Origem Fictícia'), aluno('destino', 'Aluno Destino Fictício')]);
     await page.waitForTimeout(200);
-    if (await page.getByRole('button', {name: 'Copiar treino', exact: true}).count() !== 1) p.push('botão "Copiar treino" ausente na tela de treinos');
+    if (await page.getByRole('button', {name: 'Copiar ficha completa', exact: true}).count() !== 1) p.push('botão "Copiar ficha completa" ausente na tela de treinos');
+    // "Copiar treino" de um dia: entra no menu ⋮ do treino quando ele abre, entre "Orientações do treino" e "Excluir treino".
+    await page.evaluate(() => openWorkoutStudent('origem')); await page.waitForTimeout(200);
+    await page.locator('#workoutStudentDialog details.workout-day-menu summary').first().click(); await page.waitForTimeout(150);
+    const itens = await page.locator('#workoutStudentDialog details.workout-day-menu .workout-day-menu-items .btn').allInnerTexts();
+    if (itens.join('|') !== 'Orientações do treino|Copiar treino|Excluir treino') p.push('menu do treino sem "Copiar treino" no lugar certo: ' + itens.join(' / '));
     await ctx.close();
     return p.concat(erros);
   },
@@ -202,7 +207,8 @@ const DEFEITOS = [
   {nome: 'função do professor indefinida (showScreen renomeada)', pagina: 'professor.html', quem: 'professorInicializa', mutar: h => h.replace(/function showScreen\(/, 'function showScreenX('), espera: /showScreen/},
   {nome: 'auxiliar de meta de carga do aluno indefinido (falha real do 1.12.367)', pagina: 'index.html', quem: 'alunoInicializaEAtiva', mutar: h => h.replace('exLoadGoalText=function', 'exLoadGoalTextOff=function'), espera: /exLoadGoalText|ativa|meta de carga|indefinid/i},
   {nome: 'importação por texto removida do professor', pagina: 'professor.html', quem: 'professorImportarTexto', mutar: h => h.replace('window.APTreinoTexto=Object.freeze', 'window.APTreinoTextoOff=Object.freeze'), espera: /APTreinoTexto ausente/},
-  {nome: 'botão Copiar treino removido', pagina: 'professor.html', quem: 'professorCopiarTreino', mutar: h => h.split('Copiar treino').join('Copiar'), espera: /Copiar treino/},
+  {nome: 'botão Copiar treino removido', pagina: 'professor.html', quem: 'professorCopiarTreino', mutar: h => h.split("'Copiar treino'").join("'Copiar'"), espera: /Copiar treino/},
+  {nome: 'botão Copiar ficha completa removido', pagina: 'professor.html', quem: 'professorCopiarTreino', mutar: h => h.split("'Copiar ficha completa'").join("'Copiar'"), espera: /Copiar ficha completa/},
 ];
 
 async function controles(pasta) {
