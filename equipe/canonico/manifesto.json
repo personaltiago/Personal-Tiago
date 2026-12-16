@@ -107,6 +107,7 @@
   "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
+  "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
@@ -8553,6 +8554,34 @@
      "area": "professor",
      "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
      "depois": "7659cd8fb59e18fc07e8a881d0e31282f0578e9aeddf1402048a58cb247fc506",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
+  {
+   "id": "correcao-professor-copiar-ficha-e-treino",
+   "arquivo": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
+   "sha256": "e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147",
+   "titulo": "Copiar ficha completa ou um treino",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-model",
+     "area": "professor",
+     "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+     "depois": "b30908949495745083686024af9203897452f7fe8c9a0e43c72a0031ce1b9087",
+     "situacao_no_canonico": "aplicavel"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-css",
+     "area": "professor",
+     "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+     "depois": "ee53724fb39a51fae29b7cf425f135334c586ddab513090f817615b1747a1e2c",
      "situacao_no_canonico": "aplicavel"
     }
    ],
