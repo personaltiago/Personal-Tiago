@@ -629,8 +629,8 @@
     },
     "1.12.370": {
       "proposto": "sim: Claude, 16/12/2026, tools/gerar-370.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa): cardio com o tempo como meta (aviso na meta, tempo extra até Finalizar ou 1 hora, confirmação \"Você fez mesmo...?\"), opção Tempo fixo por exercício, tempo feito no histórico do aluno e nas aulas presenciais, sugestão de nova meta para o professor aplicar; o tempo do cardio dos treinos feitos sozinho no app chega ao professor (filtro do Firebase, autorizado pelo Tiago em 16/12) e entra na sugestão e no gráfico Evolução do aluno (Tempo do cardio). Blocos: ap-cardio-core e ap-cardio-style (duas cópias), ap-cardio-student, ap-student-finish-control, ap-student-model, ap-progress-sync-source, ap-servidor-firebase (duas cópias, igual a tools/servidor-firebase/ponte.js), ap-cardio-teacher, ap-student-progress-model, ap-teacher-student-progress. SHA-256 8897ef2abf856483b65b0d87cd3fea64332888c9dbe2141b65f2bc705d78b0b0",
-      "aprovado": "não",
-      "assinado": "não",
+      "aprovado": "não: substituído pelo 1.12.373 (o mesmo cardio refeito sobre a referência 1.12.372). Não publicar o 1.12.370: ele é anterior ao 1.12.371/372 e tiraria as mudanças do treino.",
+      "assinado": "não (vale como não assinado): o fluxo automático de assinatura rodou quando o PR #279 entrou na main (execução 49712217475, sucesso), mas o Tiago não aprovou este pacote, e ele foi substituído pelo 1.12.373. A release não é registrada aqui de propósito, para o fluxo de publicação não aceitar a versão 1.12.370.",
       "publicado": "não",
       "instalado": "não",
       "validado": "não"
@@ -675,6 +675,14 @@
       "publicado": "não",
       "instalado": "não",
       "validado": "não: teste no Chromium aprovado; aparelho não testado."
+    },
+    "1.12.373": {
+      "proposto": "sim: Claude, 16/12/2026, tools/gerar-373.cjs a partir da referência 1.12.372/478: o cardio do 1.12.370 (tempo como meta, tempo extra até Finalizar ou 1 hora, confirmação, tempo fixo, tempo do cardio no professor e no gráfico Evolução; filtro do Firebase autorizado pelo Tiago em 16/12) refeito sobre a referência vigente, sem perder o 1.12.371 e o 1.12.372. Os 12 blocos do cardio são idênticos aos do 1.12.370; ap-student-finish-control = o do 1.12.370 + o trecho do 1.12.371/372 (752d8ec9… -> novo). SHA-256 14c8cfc1a33cbd83f1d9065217a4a658eeea74075d244d921c2c9b0bdbe75348.",
+      "aprovado": "pendente: o Tiago pediu o envio aos alunos para teste (16/12/2026); falta o merge deste PR.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [
