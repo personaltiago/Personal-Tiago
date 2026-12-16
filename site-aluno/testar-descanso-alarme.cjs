@@ -14,7 +14,7 @@ async function caso(nome, fn) {
 }
 
 function janela({papel = 'student', android = false, playFalha = false, sel = 'default', volume = 80, removed = false, iphone = false, audioSession = iphone, wakeLock = iphone, musica = null, armazenamentoFalha = false} = {}) {
-  const listeners = {}, docListeners = {};
+  const listeners = {}, docListeners = {}, ticks = [];
   const guardado = new Map(); if (musica !== null) guardado.set('ap_site_aluno_musica_treino_v1', musica);
   const travas = [], sessao = audioSession ? {type: 'auto', tipos: []} : null;
   if (sessao) { let t = 'auto'; Object.defineProperty(sessao, 'type', {get: () => t, set: v => { t = v; sessao.tipos.push(v); }}); }
@@ -41,7 +41,7 @@ function janela({papel = 'student', android = false, playFalha = false, sel = 'd
     localStorage: {getItem: k => { if (armazenamentoFalha) throw new Error('negado'); return guardado.has(k) ? guardado.get(k) : null; }, setItem: (k, v) => { if (armazenamentoFalha) throw new Error('negado'); guardado.set(k, String(v)); }},
     MediaMetadata: class { constructor(m) { Object.assign(this, m); } },
     addEventListener(k, f) { (listeners[k] = listeners[k] || []).push(f); },
-    setInterval() { return 0; },
+    setInterval(f) { ticks.push(f); return 0; },
     Audio: FakeAudio,
     Blob: class { constructor(partes) { this.size = partes.reduce((n, p) => n + p.byteLength, 0); this.partes = partes; } },
     URL: {createObjectURL(b) { const u = 'blob:' + (++nUrl); urls.set(u, b); return u; }, revokeObjectURL(u) { urls.delete(u); }},
@@ -70,12 +70,16 @@ function janela({papel = 'student', android = false, playFalha = false, sel = 'd
     }
     dados = JSON.parse(JSON.stringify(d)); return true;
   };
-  return {win, tocados, audios, urls, listeners, docListeners, abrir, painel, radios, status, travas, sessao, guardado, get dados() { return dados; }, set hidden(v) { win.document.hidden = v; }};
+  return {win, tocados, audios, urls, listeners, docListeners, tick: () => ticks.forEach(f => f()), abrir, painel, radios, status, travas, sessao, guardado, get dados() { return dados; }, set hidden(v) { win.document.hidden = v; }};
 }
 async function iniciar(j) { initialize(j.win); await j.win.APRestAlarm.preparar(); }
 // Toque do aluno numa das duas escolhas do painel (o navegador marca o rádio e dispara "change").
 function escolher(j, valor) { const r = j.radios.find(x => x.value === valor); j.radios.forEach(x => { x.checked = x === r; }); j.painel.ev.change({target: r}); }
 const marcado = j => j.radios.filter(x => x.checked).map(x => x.value).join(',');
+// Executa f com o relógio em t (ms).
+function em(t, f) { const real = Date.now; Date.now = () => t; try { return f(); } finally { Date.now = real; } }
+// Pico do alarme no WAV entregue ao <audio> (0 a 1).
+function picoWav(j, url) { const b = j.urls.get(url), v = new DataView(b.partes[0]); let m = 0; for (let o = 44; o + 1 < v.byteLength; o += 2) m = Math.max(m, Math.abs(v.getInt16(o, true))); return m / 32767; }
 function descanso(j, seg) { const d = j.win.exStore(); d.active.t1 = {...(d.active.t1 || {}), restUntil: Date.now() + seg * 1000}; j.win.exSave(d); return d.active.t1.restUntil; }
 
 (async () => {
@@ -192,14 +196,58 @@ function descanso(j, seg) { const d = j.win.exStore(); d.active.t1 = {...(d.acti
     j.audios[0].ended = true; j.audios[0].ev.ended();
     assert.equal(j.travas[0].solto, true); assert.equal(j.win.APRestAlarm.armado(), null);
   });
-  await caso('música ligada e tela bloqueada: ao desbloquear depois do fim, toca o aviso uma vez', async () => {
+  await caso('música ligada e tela bloqueada: ao desbloquear depois do fim, o próprio áudio pula para o alarme (sem som reserva)', async () => {
     const j = janela({iphone: true, musica: '1'}); await iniciar(j);
     const fim = descanso(j, 2); await espera(5);
-    j.audios[0].currentTime = 0.4; // o iPhone congela o áudio que mistura com a música
-    const real = Date.now; Date.now = () => fim + 8000;
-    try { j.docListeners.visibilitychange.forEach(f => f()); } finally { Date.now = real; }
+    const a = j.audios[0], sil = j.win.APRestAlarm.armado().sil;
+    a.currentTime = 0.4; a.paused = true; // o iPhone congela o áudio que mistura com a música
+    em(fim + 8000, () => j.docListeners.visibilitychange.forEach(f => f()));
+    assert.equal(a.currentTime, sil, 'pulou para o começo do alarme'); assert.equal(a.paused, false, 'voltou a tocar');
+    assert.deepEqual(j.tocados, [], 'sem o som reserva do app');
+    em(fim + 9000, () => j.tick());
+    assert.equal(a.currentTime, sil, 'pula uma vez só'); assert.deepEqual(j.tocados, []);
+    a.ended = true; a.ev.ended();
+    assert.equal(j.win.APRestAlarm.armado(), null); assert.ok(j.travas.every(t => t.solto), 'nenhuma tela acesa sobrando');
+  });
+  await caso('música ligada, tela ligada: áudio um pouco atrasado no fim pula para o alarme em vez de ser cortado', async () => {
+    const j = janela({iphone: true, musica: '1'}); await iniciar(j);
+    const fim = descanso(j, 30); await espera(5);
+    const a = j.audios[0], sil = j.win.APRestAlarm.armado().sil;
+    a.currentTime = sil - 0.4; // 0,4 s atrás do relógio, tocando
+    em(fim + 300, () => j.tick());
+    assert.equal(a.currentTime, sil); assert.equal(a.paused, false);
+    assert.deepEqual(j.tocados, [], 'não corta nem toca o som reserva');
+    assert.ok(j.win.APRestAlarm.armado(), 'continua armado até o fim do áudio');
+  });
+  await caso('música ligada: se o iPhone recusar retomar o áudio no fim, toca o som reserva uma vez', async () => {
+    const j = janela({iphone: true, musica: '1'}); await iniciar(j);
+    const fim = descanso(j, 30); await espera(5);
+    const a = j.audios[0]; a.paused = true; a.play = () => Promise.reject(new Error('NotAllowedError'));
+    em(fim + 500, () => j.tick()); await espera(5);
     assert.deepEqual(j.tocados, ['rest']); assert.equal(j.win.APRestAlarm.armado(), null);
-    assert.ok(j.travas.every(t => t.solto), 'nenhuma tela acesa sobrando');
+  });
+  await caso('música ligada: se o áudio não terminar depois do pulo, limpa por segurança', async () => {
+    const j = janela({iphone: true, musica: '1'}); await iniciar(j);
+    const fim = descanso(j, 30); await espera(5);
+    const dur = j.win.APRestAlarm.armado().dur;
+    em(fim + 500, () => j.tick());
+    em(fim + 500 + (dur + 9) * 1000, () => j.tick()); assert.ok(j.win.APRestAlarm.armado(), 'ainda espera');
+    em(fim + 500 + (dur + 11) * 1000, () => j.tick()); assert.equal(j.win.APRestAlarm.armado(), null);
+    assert.deepEqual(j.tocados, []);
+  });
+  await caso('música ligada: não mexe na posição do áudio a cada segundo com a tela ligada (só ao voltar para a página)', async () => {
+    const j = janela({iphone: true, musica: '1'}); await iniciar(j);
+    const fim = descanso(j, 60); await espera(5);
+    const a = j.audios[0]; a.currentTime = 10;
+    em(fim - 30000, () => j.tick());
+    assert.equal(a.currentTime, 10, 'o relógio de 1 s não realinha');
+  });
+  await caso('música ligada: alarme mais alto (pico de 95% do volume dos avisos); jeito padrão com o volume de antes', async () => {
+    const m = janela({iphone: true, musica: '1'}); await iniciar(m); descanso(m, 30); await espera(5);
+    const d = janela({iphone: true}); await iniciar(d); descanso(d, 30); await espera(5);
+    const pm = picoWav(m, m.win.APRestAlarm.armado().url), pd = picoWav(d, d.win.APRestAlarm.armado().url);
+    assert.ok(Math.abs(pm - 0.95 * 0.8) < 0.01, 'música: ' + pm.toFixed(3));
+    assert.ok(Math.abs(pd - 0.35 * 0.8) < 0.01, 'padrão: ' + pd.toFixed(3));
   });
   await caso('música ligada e volta à página antes do fim: pede a tela acesa de novo', async () => {
     const j = janela({iphone: true, musica: '1'}); await iniciar(j);

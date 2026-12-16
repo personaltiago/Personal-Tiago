@@ -72,7 +72,12 @@ const INSTR=iphone=>{const L=window.__L=[];const log=(k,o)=>L.push({t:Math.round
     const a=APRestAlarm.armado();return {ct:el.currentTime,esperado:a.sil-(a.fim-Date.now())/1000,paused:el.paused}});
   ok(Math.abs(re.ct-re.esperado)<0.4&&!re.paused,'iPhone, opção ligada: realinha ao voltar ('+re.ct.toFixed(2)+' s x esperado '+re.esperado.toFixed(2)+' s)');
   await page.waitForTimeout(4000);lg=(await L(page)).map(x=>x.k);
-  ok(lg.filter(k=>k==='wakeLock-pede').length===2,'iPhone, opção ligada: pede tela acesa no toque e de novo ao voltar à página (o Chromium sem tela recusa: '+lg.includes('wakeLock-recusado')+')');ok(umFim(lg),'opção ligada: um único som no fim, sem duplicar '+(lg.includes('el-ended')?'(pelo elemento)':'(recuperação)'));
+  ok(lg.filter(k=>k==='wakeLock-pede').length===2,'iPhone, opção ligada: pede tela acesa no toque e de novo ao voltar à página (o Chromium sem tela recusa: '+lg.includes('wakeLock-recusado')+')');ok(lg.includes('el-ended')&&!lg.includes('webaudio'),'opção ligada: o próprio áudio toca o alarme até o fim, sem som reserva');
+  // atraso no fim com a tela ligada: 0,5 s atrás do relógio, o áudio pula para o alarme em vez de ser cortado
+  await treino(page);await page.waitForTimeout(300);await L(page);await page.click('#exRestButton');await page.waitForTimeout(400);
+  await page.evaluate(()=>{const a=APRestAlarm.armado();setTimeout(()=>{const el=window.__el;el.currentTime=Math.max(0,el.currentTime-0.5)},Math.max(0,a.fim-Date.now()-300))});
+  await page.waitForTimeout(5500);lg=(await L(page)).map(x=>x.k);
+  ok(lg.includes('el-ended')&&!lg.includes('webaudio'),'opção ligada: áudio atrasado no fim pula para o alarme, sem som reserva');
   ok(erros.length===0,'iPhone: sem erro de página '+JSON.stringify(erros));await ctx.close()}
  await br.close();srv.close();console.log('\nTelas do Perfil: '+SAIDA);console.log(falhas?'FALHAS: '+falhas:'Todos aprovados');process.exit(falhas?1:0)
 })().catch(e=>{console.error('FALHOU',e);process.exit(1)});
