@@ -466,18 +466,49 @@ final class AlarmScheduler {
         long now = System.currentTimeMillis(), trigger = rest.getLong("triggerAtMillis");
         String studentId = rest.getString("studentId");
         JSONObject agenda = AlarmStore.snapshot(context);
+        // Pedido inválido: recusa ANTES de tocar em qualquer estado. O descanso válido em andamento continua como está.
         if (trigger <= now || trigger > now + 3_600_500L || agenda == null
                 || !hasStudent(registeredWorkoutStudents(agenda), studentId)) throw new IllegalArgumentException("Intervalo inválido");
-        JSONObject running = AlarmStore.plan(context, WORKOUT_REST_KEY);
-        if (running != null && running.optLong("triggerAtMillis") > now) return;
         JSONObject plan = new JSONObject().put("kind", WORKOUT_REST_KEY).put("alarmKey", WORKOUT_REST_KEY)
                 .put("classDate", rest.optString("id")).put("triggerAtMillis", trigger).put("studentId", studentId)
                 .put("student", rest.optString("student", "Aluno")).put("exercise", rest.optString("exercise", "Exercício"))
                 .put("accent", rest.optString("accent", "#9CC72C"));
-        scheduleWorkoutRest(context, plan);
+        JSONObject running = AlarmStore.plan(context, WORKOUT_REST_KEY);
+        boolean live = running != null && running.optLong("triggerAtMillis") > now;
+        // Repetição realmente idêntica (mesmo descanso, aluno, exercício e prazo) de um descanso que já está programado: nada a fazer.
+        if (live && sameWorkoutRest(running, plan) && alarmArmed(context, WORKOUT_REST_KEY)) return;
+        // Qualquer outro pedido válido SUBSTITUI o descanso em andamento. schedule() reutiliza o mesmo PendingIntent (mesma chave),
+        // então o AlarmManager troca o alarme antigo pelo novo, e pending() rejeita toda entrega que traga o prazo substituído.
+        try { scheduleWorkoutRest(context, plan); }
+        catch (Exception failure) {
+            // A falha não pode deixar o app sem o descanso que já valia (o PendingIntent compartilhado pode ter recebido os extras novos).
+            if (live) restoreWorkoutRest(context, running);
+            throw failure;
+        }
         WorkoutRestAlarmService.cancelTeacher(context);
         NotificationManager notifications = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         notifications.cancel(WORKOUT_REST_KEY, NOTIFICATION_ID);
+    }
+
+    private static boolean sameWorkoutRest(JSONObject a, JSONObject b) {
+        for (String field : new String[]{"classDate", "studentId", "student", "exercise", "accent"}) {
+            if (!a.optString(field).equals(b.optString(field))) return false;
+        }
+        return a.optLong("triggerAtMillis") == b.optLong("triggerAtMillis");
+    }
+
+    private static boolean alarmArmed(Context context, String key) {
+        return PendingIntent.getBroadcast(context, 0, alarmIntent(context, key),
+                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE) != null;
+    }
+
+    private static void restoreWorkoutRest(Context context, JSONObject previous) {
+        try {
+            if (previous.optLong("triggerAtMillis") > System.currentTimeMillis()) schedule(context, previous);
+        } catch (Exception error) {
+            try { AlarmStore.recordDelivery(context, "Não foi possível manter o descanso anterior: " + error.getMessage()); }
+            catch (Exception ignored) {}
+        }
     }
 
     static synchronized void startStudentRest(Context context, long trigger, String exercise) throws Exception {
