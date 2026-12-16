@@ -653,12 +653,20 @@
       "validado": "não"
     },
     "AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json": {
-      "proposto": "sim: PR #278 do Claude (16/12/2026, rascunho), correção por área agenda-patch/2 treino-abre-em-andamento (área alunos, módulo treinos) sobre a referência 1.12.369/475; muda só ap-student-finish-control em index.html; SHA-256 5d6b74ca5fa5b6dd9faf533848e2c257ee590cf576502039d517a6e1f85c814d; antes 775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821, depois 891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69.",
-      "aprovado": "não: aguardando o teste do Tiago e a autorização de merge, assinatura e publicação.",
+      "proposto": "sim: PR #278 do Claude (16/12/2026), correção por área agenda-patch/2 treino-abre-em-andamento (área alunos, módulo treinos) sobre a referência 1.12.369/475; muda só ap-student-finish-control em index.html; SHA-256 5d6b74ca5fa5b6dd9faf533848e2c257ee590cf576502039d517a6e1f85c814d; antes 775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821, depois 891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69.",
+      "aprovado": "sim: o Tiago pediu para enviar aos alunos (16/12/2026: \"Pode enviar para os alunos\"); PR #278 mesclado (squash 3d3083b).",
+      "assinado": "sim: execução 49706084931 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49706084931-1: AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar-Assinado.agenda.json, 10802 bytes, SHA-256 eff6ebc6059e354aaa32b1fd008002f807939024f32d1394fe406d4e75948aec; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
+      "publicado": "não: o site do aluno só publica pacote completo; vai aos alunos dentro do 1.12.371.",
+      "instalado": "não",
+      "validado": "não: testes automáticos passaram (verificador, mecanismo real, funcionalidades). Navegador não alcançou a tela de treinos (login Firebase). Aparelho não testado."
+    },
+    "1.12.371": {
+      "proposto": "sim: Claude, 16/12/2026, tools/gerar-371.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa), sem o 1.12.370 (cardio, só proposto): leva aos alunos a correção treino-abre-em-andamento (Treino abre o treino iniciado nas últimas 4 horas; a seta da lista volta para a seleção). Muda só ap-student-finish-control em index.html (775a2c1e… -> 891e61a0…, o mesmo texto da correção assinada); SHA-256 3420dd5aeb51ac357638f1d6fcc3983621e791b9c784a14adbaf218cfad60c7c.",
+      "aprovado": "pendente: o Tiago pediu a publicação para os alunos como 1.12.371 (16/12/2026); falta o merge deste PR.",
       "assinado": "não",
       "publicado": "não",
       "instalado": "não",
-      "validado": "não: testes automáticos passaram (verificador, mecanismo real, funcionalidades). Navegador não alcançou a tela de treinos (login Firebase). Aparelho não testado."
+      "validado": "não: testes automáticos (ver ESTADO); a tela de treinos não foi alcançada no navegador (login Firebase); aparelho não testado."
     }
   },
   "pendencias": [
