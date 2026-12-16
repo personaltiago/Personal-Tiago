@@ -54,15 +54,28 @@
   return area;
  }});
  // Fase 3: últimas execuções registradas deste cardio (do aluno, ficha e dia) e sugestão de nova meta.
+ // Tempo feito: aulas presenciais (state.workoutExecutions) e treinos que o aluno fez sozinho no app e enviou (APWorkoutSync).
+ const sessionId=(plan,day)=>[plan,day].map(v=>encodeURIComponent(v).replace(/'/g,'%27')).join('~').slice(0,160);
+ function online(p,day,ex){
+  let list=[];
+  try{const uid=studentById(p.studentId)?.firebaseUid||'',sync=window.parent.APWorkoutSync;if(uid&&sync?.records)list=sync.records(uid)||[]}catch(_){return []}
+  const id=sessionId(p.id,day.id),out=[];
+  for(const record of Array.isArray(list)?list:[]){
+   if(!record||record.id!==id||!Number.isFinite(record.finishedAt))continue;
+   const entry=(record.exerciseRecords||[]).find(e=>e?.exerciseId===ex.id),seconds=entry?.performedSeconds,goal=entry?.goalSeconds;
+   if(Number.isInteger(seconds)&&seconds>0&&Number.isInteger(goal)&&goal>0)out.push({id:'app:'+record.finishedAt,when:record.finishedAt,seconds,goal,app:true});
+  }
+  return out;
+ }
  function executions(p,day,ex){
-  const out=[];
+  const out=online(p,day,ex);
   for(const record of Array.isArray(state.workoutExecutions)?state.workoutExecutions:[]){
    if(!record||record.studentId!==p.studentId||record.planId!==p.id||record.dayId!==day.id)continue;
    const entry=(record.exercises||[]).find(e=>e?.exerciseId===ex.id),row=entry?.performedSets?.find(r=>r?.unit==='seconds'&&r.done!==false);
-   const seconds=Number(row?.seconds??row?.reps),goal=Number(row?.goalSeconds);
-   if(Number.isInteger(seconds)&&seconds>0&&Number.isInteger(goal)&&goal>0)out.push({id:String(record.id||''),date:String(record.date||''),at:String(record.finishedAt||record.recordedAt||''),seconds,goal});
+   const seconds=Number(row?.seconds??row?.reps),goal=Number(row?.goalSeconds),when=Date.parse(record.finishedAt||record.recordedAt||'')||Date.parse(String(record.date||'')+'T12:00:00')||0;
+   if(Number.isInteger(seconds)&&seconds>0&&Number.isInteger(goal)&&goal>0)out.push({id:String(record.id||''),when,seconds,goal,app:false});
   }
-  return out.sort((a,b)=>b.date.localeCompare(a.date)||b.at.localeCompare(a.at)||b.id.localeCompare(a.id));
+  return out.sort((a,b)=>b.when-a.when||b.id.localeCompare(a.id));
  }
  // Regra: em pelo menos 2 das 3 últimas vezes com a meta atual, passou dela em 10% e 1 minuto. Sobe metade da média do excesso,
  // arredondada para minuto cheio, entre 1 e 5 minutos, sem passar de 1 hora. Nada muda sem o professor tocar em Aplicar.
@@ -78,7 +91,7 @@
  function dismissed(p,day,ex,record){try{return JSON.parse(localStorage.getItem(DISMISS)||'{}')[[p.id,day.id,ex.id].join('|')]===record}catch(_){return false}}
  function suggestionHtml(p,day,ex,archived){
   const s=archived?null:suggestion(p,day,ex);if(!s||dismissed(p,day,ex,s.record))return '';
-  return '<div class="ap-cardio-suggestion" data-cardio-suggestion="'+hesc(ex.id)+'"><p class="ap-cardio-history">Últimas vezes: '+s.last.map(r=>hesc(C.spoken(r.seconds))).join(' · ')+' (meta atual '+hesc(C.spoken(C.duration(ex)))+')</p><p><strong>Sugestão:</strong> subir a meta para '+hesc(C.spoken(s.next))+'.</p><div class="ap-cardio-suggestion-actions"><button class="btn primary" type="button" data-exercise-id="'+hesc(ex.id)+'" data-seconds="'+s.next+'" onclick="APCardioTeacher.applySuggestion(this)">Aplicar '+hesc(C.spoken(s.next))+'</button><button class="btn ghost" type="button" data-exercise-id="'+hesc(ex.id)+'" data-record="'+hesc(s.record)+'" onclick="APCardioTeacher.dismissSuggestion(this)">Agora não</button></div></div>';
+  return '<div class="ap-cardio-suggestion" data-cardio-suggestion="'+hesc(ex.id)+'"><p class="ap-cardio-history">Últimas vezes: '+s.last.map(r=>hesc(C.spoken(r.seconds)+(r.app?' (app)':''))).join(' · ')+' (meta atual '+hesc(C.spoken(C.duration(ex)))+')</p><p><strong>Sugestão:</strong> subir a meta para '+hesc(C.spoken(s.next))+'.</p><div class="ap-cardio-suggestion-actions"><button class="btn primary" type="button" data-exercise-id="'+hesc(ex.id)+'" data-seconds="'+s.next+'" onclick="APCardioTeacher.applySuggestion(this)">Aplicar '+hesc(C.spoken(s.next))+'</button><button class="btn ghost" type="button" data-exercise-id="'+hesc(ex.id)+'" data-record="'+hesc(s.record)+'" onclick="APCardioTeacher.dismissSuggestion(this)">Agora não</button></div></div>';
  }
  function applySuggestion(button){
   const p=currentWorkoutPlan(),day=currentWorkoutDay(),ex=day?.exercises.find(e=>e.id===button.dataset.exerciseId),seconds=Number(button.dataset.seconds);

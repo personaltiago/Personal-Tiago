@@ -5,13 +5,14 @@
 // pode continuar; o tempo extra é registrado (limite de 1 hora). Confirmação "Você fez mesmo X?" quando passa muito da meta.
 // Opção "Tempo fixo" por exercício. Evolução do tempo do cardio e sugestão de nova meta para o professor aprovar.
 // Muda: ap-cardio-core e ap-cardio-style (as duas cópias, mesmo texto), ap-cardio-student, ap-student-finish-control e
-// ap-student-model (index.html), ap-cardio-teacher (professor.html). Nada fora dos blocos; avaliacoes e cadastro iguais.
+// ap-student-model e ap-progress-sync-source (index.html), ap-servidor-firebase (index e professor, mesmo texto),
+// ap-cardio-teacher (professor.html). Nada fora dos blocos; avaliacoes e cadastro iguais.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), assert = require('node:assert/strict');
 const lib = require('../equipe/canonico/lib.cjs');
 const VERSION = '1.12.370', SEQUENCE = 476, BASE_VERSION = '1.12.369', BASE_SEQUENCE = 475;
 const TITLE = 'Cardio: o tempo vira meta e o aluno pode continuar';
 const SUMMARY = 'No cardio, o aviso toca na meta e o tempo extra é registrado (até 1 hora).';
-const NOTES = 'Cardio (aluno e professor): o tempo prescrito passa a ser a meta. Ao chegar nela, o aviso toca uma vez, o exercício conta como feito e o cronômetro continua; o aluno toca em Finalizar e o tempo feito fica registrado, com limite de 1 hora. Se o tempo passar muito da meta, o app pergunta "Você fez mesmo...?" e deixa salvar o tempo certo. Na ficha, o professor escolhe por exercício "Meta mínima" (padrão) ou "Tempo fixo" (para no tempo, como antes). O aluno vê a última vez e o melhor tempo; o professor vê o tempo feito nas aulas presenciais e recebe sugestão de nova meta, que só muda ao tocar em Aplicar. Não muda descanso, alarmes, notificações, Firebase nem dados de alunos. Inclui tudo do 1.12.369.';
+const NOTES = 'Cardio (aluno e professor): o tempo prescrito passa a ser a meta. Ao chegar nela, o aviso toca uma vez, o exercício conta como feito e o cronômetro continua; o aluno toca em Finalizar e o tempo feito fica registrado, com limite de 1 hora. Se o tempo passar muito da meta, o app pergunta "Você fez mesmo...?" e deixa salvar o tempo certo. Na ficha, o professor escolhe por exercício "Meta mínima" (padrão) ou "Tempo fixo" (para no tempo, como antes). O aluno vê a última vez e o melhor tempo; o professor vê o tempo feito nas aulas presenciais e recebe sugestão de nova meta, que só muda ao tocar em Aplicar. O tempo do cardio dos treinos feitos sozinho no app também chega ao professor e entra na sugestão. Não muda descanso, alarmes nem notificações. Inclui tudo do 1.12.369.';
 const DIR = path.join(__dirname, 'cardio-meta-370');
 const ler = f => fs.readFileSync(path.join(DIR, f), 'utf8');
 const sha = t => crypto.createHash('sha256').update(t, 'utf8').digest('hex');
@@ -23,6 +24,8 @@ const ANTES = {
   'ap-student-finish-control': '775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821',
   'ap-student-model': '805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8',
   'ap-cardio-teacher': 'e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c',
+  'ap-servidor-firebase': '475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2',
+  'ap-progress-sync-source': '40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34',
 };
 const RE = (tag, id) => new RegExp('(<' + tag + ' id="' + id + '"[^>]*>)([\\s\\S]*?)(</' + tag + '>)', 'g');
 function bloco(html, tag, id) {
@@ -56,16 +59,29 @@ const MODEL = [
   ['...(r.category?{category:r.category,durationSeconds:r.durationSeconds}:{})',
    '...(r.category?{category:r.category,durationSeconds:r.durationSeconds,...("fixed"===r.cardioMode?{cardioMode:"fixed"}:{})}:{})'],
 ];
+// Firebase (autorizado pelo Tiago em 16/12/2026: "Pode fazer tô autorizando"): os três filtros que guardam o treino enviado pelo
+// aluno passam a manter, só no exercício de cardio, o tempo feito e a meta (segundos inteiros de 1 a 86400). Nada mais muda.
+const CARDIO_TIME = "const cardioTime=ex=>Number.isInteger(ex.performedSeconds)&&ex.performedSeconds>0&&ex.performedSeconds<=86400&&Number.isInteger(ex.goalSeconds)&&ex.goalSeconds>0&&ex.goalSeconds<=86400?{performedSeconds:ex.performedSeconds,goalSeconds:ex.goalSeconds}:{};";
+const SERVIDOR = [
+  ['function normalizedWorkout(record){\n const text=', 'function normalizedWorkout(record){\n ' + CARDIO_TIME + '\n const text='],
+  ['done:ex.done.slice()});\n }\n if(partial&&', 'done:ex.done.slice(),...cardioTime(ex)});\n }\n if(partial&&'],
+];
+const SYNC = [
+  ['function normalize(record){\n  const partial', 'function normalize(record){\n  ' + CARDIO_TIME + '\n  const partial'],
+  ['done:ex.done.slice()});\n  }\n  if(partial&&', 'done:ex.done.slice(),...cardioTime(ex)});\n  }\n  if(partial&&'],
+];
 function gerar(base) {
   assert.equal(base.version, BASE_VERSION); assert.equal(base.sequence, BASE_SEQUENCE);
   const files = { ...base.files }, core = ler('ap-cardio-core.js'), style = ler('ap-cardio-style.css');
   for (const pagina of ['index.html', 'professor.html']) {
     files[pagina] = trocar(files[pagina], 'script', 'ap-cardio-core', core);
     files[pagina] = trocar(files[pagina], 'style', 'ap-cardio-style', style);
+    files[pagina] = trocar(files[pagina], 'script', 'ap-servidor-firebase', editar(bloco(files[pagina], 'script', 'ap-servidor-firebase'), 'ap-servidor-firebase', SERVIDOR));
   }
   let i = files['index.html'];
   i = trocar(i, 'script', 'ap-cardio-student', ler('ap-cardio-student.js'));
   i = trocar(i, 'script', 'ap-student-finish-control', editar(bloco(i, 'script', 'ap-student-finish-control'), 'ap-student-finish-control', FINISH));
+  i = trocar(i, 'script', 'ap-progress-sync-source', editar(bloco(i, 'script', 'ap-progress-sync-source'), 'ap-progress-sync-source', SYNC));
   i = trocar(i, 'script', 'ap-student-model', editar(bloco(i, 'script', 'ap-student-model'), 'ap-student-model', MODEL));
   files['index.html'] = i;
   files['professor.html'] = trocar(files['professor.html'], 'script', 'ap-cardio-teacher', ler('ap-cardio-teacher.js'));

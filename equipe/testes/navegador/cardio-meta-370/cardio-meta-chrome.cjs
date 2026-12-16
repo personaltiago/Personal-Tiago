@@ -30,6 +30,13 @@ const AREA = () => ({version: 2, enabled: true, plans: [{id: 'p1', name: 'Ficha 
   {category: 'Cardio', durationSeconds: 60, cardioMode: 'fixed', id: 'c2', name: 'Bicicleta', muscles: 'Cardio', rows: [{reps: '60 s', load: null, rest: 0}]},
   {id: 'e1', name: 'Agachamento', muscles: 'Quadríceps', rows: [{reps: '10', load: 40, rest: 60}]}]}]}]});
 
+// Extrai normalizedWorkout do bloco ap-servidor-firebase da página (o mesmo código que roda no envio e na leitura do professor).
+function normalizedWorkout(html) {
+  const b = html.match(/<script id="ap-servidor-firebase"[^>]*>([\s\S]*?)<\/script>/)[1], i = b.indexOf('function normalizedWorkout(record){');
+  let d = 0, j = i; for (; j < b.length; j++) { if (b[j] === '{') d++; else if (b[j] === '}' && --d === 0) break; }
+  return new Function(b.slice(i, j + 1) + ';return normalizedWorkout')();
+}
+
 async function aluno(browser, html, controle) {
   const {ctx, page, erros} = await abrir(browser, html);
   const ok = await page.evaluate(area => {
@@ -90,6 +97,16 @@ async function aluno(browser, html, controle) {
   conferir('aluno: finalizar o treino com o cardio no tempo extra grava o tempo antes (5 min) e abre a finalização', fim.modal && fim.c1?.status === 'completed' && fim.c1.performedSeconds === 300, JSON.stringify(fim));
   const salvo = await page.evaluate(() => { document.getElementById('exFinishIntensity').value = 'Moderada'; confirmExerciseWorkoutFinish(); const r = exStore().history[0]; return {c1: r?.exerciseRecords?.find(x => x.exerciseId === 'c1'), c2: r?.exerciseRecords?.find(x => x.exerciseId === 'c2'), e1: r?.exerciseRecords?.find(x => x.exerciseId === 'e1')}; });
   conferir('aluno: histórico guarda tempo feito, meta e extra', salvo.c1?.seconds === 300 && salvo.c1.performedSeconds === 300 && salvo.c1.goalSeconds === 120 && salvo.c1.durationSeconds === 120 && salvo.c1.extraSeconds === 180 && salvo.c2?.performedSeconds === 60 && !('performedSeconds' in (salvo.e1 || {})), JSON.stringify(salvo));
+  // Envio ao professor (Firebase): o filtro do aparelho (APStudentProgressModel) e o do servidor (normalizedWorkout) mantêm o tempo.
+  const envio = await page.evaluate(() => { const h = exStore().history[0], n = APStudentProgressModel.normalize(h); return {h, id: n?.id, c1: n?.exerciseRecords?.find(x => x.exerciseId === 'c1'), e1: n?.exerciseRecords?.find(x => x.exerciseId === 'e1')}; });
+  conferir('aluno: o registro enviado leva o id da ficha (p1~d1) e o tempo do cardio (5 min, meta 2 min); musculação sem tempo', envio.id === 'p1~d1' && envio.c1?.performedSeconds === 300 && envio.c1.goalSeconds === 120 && !('performedSeconds' in (envio.e1 || {})), JSON.stringify({id: envio.id, c1: envio.c1, e1: envio.e1}));
+  if (!controle) {
+    // O relógio do navegador é simulado; o servidor recusa treino "no futuro", então as datas vão para o relógio real.
+    const servidor = normalizedWorkout(html), desvio = Date.now() - 60000 - envio.h.finishedAt;
+    envio.h = {...envio.h, startedAt: envio.h.startedAt + desvio, finishedAt: envio.h.finishedAt + desvio};
+    const r = servidor(envio.h), falso = servidor({...envio.h, exerciseRecords: envio.h.exerciseRecords.map(x => x.exerciseId === 'c1' ? {...x, performedSeconds: 1e9, goalSeconds: 120} : x)});
+    conferir('servidor: normalizedWorkout guarda 300 s / meta 120 s e descarta tempo inválido', r?.exerciseRecords?.find(x => x.exerciseId === 'c1')?.performedSeconds === 300 && r.exerciseRecords.find(x => x.exerciseId === 'c1').goalSeconds === 120 && !('performedSeconds' in falso.exerciseRecords.find(x => x.exerciseId === 'c1')), JSON.stringify(r?.exerciseRecords));
+  }
   const cartao = await page.evaluate(() => { APStudentFinish.history(); return document.getElementById('wsCards')?.innerText || ''; });
   conferir('aluno: cartão do histórico mostra "Esteira 5 min (meta 2 min)"', /Esteira 5 min \(meta 2 min\)/.test(cartao) && /Bicicleta 1 min/.test(cartao), cartao);
   await page.evaluate(() => { const w = workoutsForProfile(); openExerciseHub(w[0].id); beginExerciseWorkout(); openExerciseDetail(0); }); await page.clock.runFor(300); e = await estado();
@@ -120,6 +137,18 @@ async function professor(browser, html) {
   conferir('professor: 2 das 3 últimas acima da meta (20 e 21 min, meta 15) sugere 18 min', sug?.next === 1080, JSON.stringify(sug));
   const semSug = await page.evaluate(() => { const p = state.workoutPlans[0], d = p.days[0]; return APCardioTeacher.suggestion(p, d, d.exercises[1]); });
   conferir('professor: tempo fixo não recebe sugestão', semSug === null, JSON.stringify(semSug));
+  // Treinos feitos sozinho no app (APWorkoutSync do aplicativo do professor): entram na sugestão; outra ficha e outra meta ficam fora.
+  const app = await page.evaluate(() => {
+    const s1 = state.students.find(s => s.id === 's1'); s1.firebaseUid = 'uidFicticio123';
+    const rec = (id, at, seconds, goal = 900) => ({id, startedAt: at - 3600e3, finishedAt: at, exerciseRecords: [{exerciseId: 'c1', name: 'Esteira', sets: 1, reps: '900 s', targets: ['900 s'], loads: [null], done: [true], performedSeconds: seconds, goalSeconds: goal}]});
+    window.APWorkoutSync = {records: uid => uid === 'uidFicticio123' ? [rec('p1~d1', Date.parse('2026-12-15T10:00:00Z'), 1500), rec('p1~d1', Date.parse('2026-12-16T09:00:00Z'), 1500), rec('p9~d1', Date.parse('2026-12-16T10:00:00Z'), 3000), rec('p1~d1', Date.parse('2026-12-16T11:00:00Z'), 3000, 600)] : []};
+    const p = state.workoutPlans[0], d = p.days[0], sug = APCardioTeacher.suggestion(p, d, d.exercises[0]), card = APCardioTeacher.card(d.exercises[0], 0, p, d, {running: false, archived: false});
+    const tmp = document.createElement('div'); tmp.innerHTML = card; const texto = tmp.querySelector('.ap-cardio-history')?.textContent || '';
+    delete window.APWorkoutSync; delete s1.firebaseUid;
+    return {sug, texto};
+  });
+  conferir('professor: treinos do app (25 e 25 min) + aula (21 min) sugerem 19 min; outra ficha/meta ignoradas', app.sug?.next === 1140 && app.sug.last.length === 3 && app.sug.last[0].app === true && app.sug.last[2].app === false, JSON.stringify(app.sug));
+  conferir('professor: o cartão marca o que veio do app', /Últimas vezes: 25 min \(app\) · 25 min \(app\) · 21 min \(meta atual 15 min\)/.test(app.texto), app.texto);
   await page.evaluate(() => { workoutPlanId = 'p1'; openWorkoutDay('d1'); }).catch(() => {});
   await page.clock.runFor(500);
   let tela = await page.evaluate(() => ({texto: document.querySelector('.ap-cardio-suggestion')?.innerText || null, rotulos: [...document.querySelectorAll('.ap-cardio-duration')].map(n => n.textContent)}));

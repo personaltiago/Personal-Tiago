@@ -628,7 +628,7 @@
       "validado": "não: nenhum teste da importação da ficha completa no aparelho relatado."
     },
     "1.12.370": {
-      "proposto": "sim: Claude, 16/12/2026, tools/gerar-370.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa): cardio com o tempo como meta (aviso na meta, tempo extra até Finalizar ou 1 hora, confirmação \"Você fez mesmo...?\"), opção Tempo fixo por exercício, tempo feito no histórico do aluno e nas aulas presenciais, sugestão de nova meta para o professor aplicar. Blocos: ap-cardio-core e ap-cardio-style (duas cópias), ap-cardio-student, ap-student-finish-control, ap-student-model, ap-cardio-teacher. SHA-256 64b1d0f406a309878549c4a47d3d02598fd978f61fc538969a8b601cd8969205",
+      "proposto": "sim: Claude, 16/12/2026, tools/gerar-370.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa): cardio com o tempo como meta (aviso na meta, tempo extra até Finalizar ou 1 hora, confirmação \"Você fez mesmo...?\"), opção Tempo fixo por exercício, tempo feito no histórico do aluno e nas aulas presenciais, sugestão de nova meta para o professor aplicar; o tempo do cardio dos treinos feitos sozinho no app chega ao professor (filtro do Firebase, autorizado pelo Tiago em 16/12) e entra na sugestão. Blocos: ap-cardio-core e ap-cardio-style (duas cópias), ap-cardio-student, ap-student-finish-control, ap-student-model, ap-progress-sync-source, ap-servidor-firebase (duas cópias), ap-cardio-teacher. SHA-256 a3fc24218d404c4d4b9e23ecb79eaabca554a44d86953d50ff7769e188133fc3",
       "aprovado": "não",
       "assinado": "não",
       "publicado": "não",
