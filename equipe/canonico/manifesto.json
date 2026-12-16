@@ -11,15 +11,15 @@
   "motivo": "1.12.368 (seq 474) com o complemento \"Importar ficha completa de treino por texto\" (treino-texto-ficha-completa), numeração efetiva no aparelho 1.12.369/475: o Tiago mostrou a notificação \"Versão 1.12.369 instalada\" de 15/12/2026 06:48 (Cuiabá) no aparelho do professor e confirmou em 15/12/2026 que usa essa atualização no APK. O app numera a correção como instalada + 1, então a base no aparelho era o 1.12.368. Instalado, não validado: nenhum teste da importação no aparelho foi relatado. Antes: 1.12.363 (validado em 09/12/2026 07:18)."
  },
  "referencia": {
-  "id": "complemento-evolucao-treinos-online",
+  "id": "pacote-1-12-376-treino-confirma-o-tempo-de-treinos-longos",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
-  "sha256": "1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f",
-  "versao_efetiva": "1.12.375",
-  "sequencia_efetiva": 481,
-  "proxima_versao_livre": "1.12.376",
-  "proxima_sequencia_livre": 482,
-  "impressao": "1ac8bd4db0156b3f051d2fd5ee9afba8416821f496ad2555bbf0ff18460a1df3"
+  "arquivo": "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
+  "sha256": "d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c",
+  "versao_efetiva": "1.12.376",
+  "sequencia_efetiva": 482,
+  "proxima_versao_livre": "1.12.377",
+  "proxima_sequencia_livre": 483,
+  "impressao": "fbc43f2062acd557e17bb60c1f67ad72da285f1d974ee42804f3684b5c31d159"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1566,8 +1566,8 @@
    "titulo": "Treino: confirma o tempo de treinos longos",
    "status": {
     "proposto": "sim: Claude, 16/12/2026, tools/gerar-376.cjs a partir da referência 1.12.375/481 (1.12.373 + complementos copiar-ficha-e-treino e evolucao-treinos-online): ao finalizar um treino aberto há mais de 2 horas, o aluno vê \"Você treinou mesmo Xh YYmin?\" (Sim / Corrigir o tempo em minutos / Voltar); o tempo informado fica no histórico e chega ao professor (startedAt salvo = fim − tempo informado). Substitui a ideia do PR #293 (fechado). Muda só ap-student-finish-control em index.html (253054b2… -> 121284b2…); professor.html, avaliacoes.html e cadastro.html iguais à referência. SHA-256 d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c.",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago pediu \"mescle o 294 quando o CI passar\" (16/12/2026); CI verde (fumaca e regressao); PR #294 mesclado (squash 7874dc1).",
+    "assinado": "sim: execução 49803748069 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49803748069-1: AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar-Assinado.agenda.json, 21789668 bytes, SHA-256 2b2c6b91ce9183e5521d9ddf89f0d108eb7b4e2af6443ae4e50736baf6277c7c; sem a assinatura, idêntico ao proposto d7438884… (conferido pelo Claude em 16/12/2026).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/treino-longo-376); aparelho não testado."
@@ -1982,7 +1982,7 @@
     "vezes": 1
    },
    "ap-student-finish-control": {
-    "hash": "253054b2845d5d75b94a4e0b68a33370f126397eb8ce5d3b1d200b1ab0c9be96",
+    "hash": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
     "area": "alunos",
     "vezes": 1
    },
@@ -3899,6 +3899,10 @@
    {
     "hash": "253054b2845d5d75b94a4e0b68a33370f126397eb8ce5d3b1d200b1ab0c9be96",
     "desde": "1.12.373"
+   },
+   {
+    "hash": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
+    "desde": "1.12.376"
    }
   ],
   "index.html|ap-workout-security-rules": [
