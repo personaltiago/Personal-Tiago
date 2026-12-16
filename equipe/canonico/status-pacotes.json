@@ -693,6 +693,14 @@
       "instalado": "sim: Tiago confirmou em 16/12/2026 (\"instalei e funcionou\") no aparelho do professor, com o arquivo assinado de conteudo-49793270443-1; prints de 08:23–08:24 mostram treinos de aluna online com \"Registrado pelo aluno no aplicativo\". Número de versão mostrado no aparelho não informado.",
       "validado": "parcial: no aparelho, a Evolução do treino de uma aluna online mostra 6 treinos do app, cargas por exercício e tempo realizado (prints do Tiago, 16/12/2026). Não relatados: PDF, linha \"Última execução\" e Evolução completa.",
       "cadeia": "sim: registrada em 16/12/2026 como complemento do 1.12.373, depois de \"Copiar ficha e treino\" (COMPLEMENTOS em gerar-manifesto.cjs). Sobre o 1.12.373 + cópia o app numera 1.12.375/481; a referência passa a este complemento e a próxima versão livre a 1.12.376/482."
+    },
+    "1.12.376": {
+      "proposto": "sim: Claude, 16/12/2026, tools/gerar-376.cjs a partir da referência 1.12.375/481 (1.12.373 + complementos copiar-ficha-e-treino e evolucao-treinos-online): ao finalizar um treino aberto há mais de 2 horas, o aluno vê \"Você treinou mesmo Xh YYmin?\" (Sim / Corrigir o tempo em minutos / Voltar); o tempo informado fica no histórico e chega ao professor (startedAt salvo = fim − tempo informado). Substitui a ideia do PR #293 (fechado). Muda só ap-student-finish-control em index.html (253054b2… -> 121284b2…); professor.html, avaliacoes.html e cadastro.html iguais à referência. SHA-256 d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/treino-longo-376); aparelho não testado."
     }
   },
   "pendencias": [

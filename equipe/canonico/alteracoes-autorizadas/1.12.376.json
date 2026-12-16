@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.376",
+ "sequencia": 482,
+ "titulo": "Treino: confirma o tempo de treinos longos",
+ "base": {
+  "referencia": "complemento-evolucao-treinos-online",
+  "impressao": "1ac8bd4db0156b3f051d2fd5ee9afba8416821f496ad2555bbf0ff18460a1df3"
+ },
+ "pedido": "Tiago, 16/12/2026: não descartar treinos com mais de 2 horas na Evolução do professor (tem aluno que treina 3 horas de verdade; PR #293 fechado); em vez disso, perguntar ao aluno, como no cardio (\"você realmente fez esse tempo\"), com opção de informar o tempo feito: \"pode fechar o 293 e fazer a pergunta pro aluno\".",
+ "aprovado_por": "pendente: o Tiago aprova no PR antes de mesclar, assinar e publicar.",
+ "gerador": "tools/gerar-376.cjs (edições ancoradas em tools/treino-longo-376/gerar-trecho.cjs; funções da pergunta em tools/treino-longo-376/pergunta.js).",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-student-finish-control",
+   "antes": "253054b2845d5d75b94a4e0b68a33370f126397eb8ce5d3b1d200b1ab0c9be96",
+   "depois": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
+   "motivo": "Ao tocar em Concluir/Encerrar com o treino aberto há mais de 2 horas, pergunta \"Você treinou mesmo Xh YYmin?\" (Sim / Corrigir o tempo em minutos / Voltar) antes de salvar. Com o tempo corrigido, o registro guarda startedAt = fim − tempo informado e durationMs = tempo informado (a sincronização calcula fim − início), mais openedAt (início real) e durationCorrected. Até 2 horas, nada muda. Não altera descanso, cronômetros, alarmes nem notificações; o trecho do 1.12.371/372 no fim do bloco e o cardio do 1.12.373 ficam iguais."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
