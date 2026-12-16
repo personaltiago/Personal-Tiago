@@ -626,6 +626,23 @@
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "sim: aparelho do professor, notificação \"Versão 1.12.369 instalada\" em 15/12/2026 06:48 (Cuiabá); confirmado pelo Tiago em 15/12/2026 (\"já estou usando no APK essa atualização\").",
       "validado": "não: nenhum teste da importação da ficha completa no aparelho relatado."
+    },
+    "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json": {
+      "proposto": "sim: PR #248 (ChatGPT, 11/12/2026), correção por área agenda-patch/2 professor-copiar-treino 1.0.0 (professor · exercícios) sobre o 1.12.368: muda ap-workout-export-model (d4387ea7… -> e4b29b8f…) e ap-workout-export-css (e1a15e47… -> 7659cd8f…); SHA-256 fe66f2a859a29a075010bfdef328d1a1e9d10779c71cd5c040a3dfdb19fc91f0.",
+      "aprovado": "sim: PR #248 mesclado em 12/12/2026 09:19 UTC (merge 71ee6f7); autorização equipe/canonico/alteracoes-autorizadas/professor-copiar-treino.json.",
+      "assinado": "sim: execução 48957068910 do workflow de assinatura, release conteudo-48957068910-1: AgendaPersonal-Copiar-Treino-Para-Revisar-Assinado.agenda.json, 23207 bytes, SHA-256 987a23607522e169bf292dcb92fb856ea9d1b8894780dbcff86bd0889bb6f81e (conferido pelo Claude em 15/12/2026: igual ao arquivo da raiz mais agendaSignature). Não estava registrado aqui até 15/12/2026.",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não confirmado: nenhum registro do Tiago. Se estiver instalada, precisa ser desinstalada antes da correção professor-copiar-ficha-e-treino, que muda os mesmos dois blocos a partir da referência (o app recusa com \"Conflito em ap-workout-export-…\").",
+      "validado": "não confirmado",
+      "substituida_por": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json (proposta em 15/12/2026)"
+    },
+    "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json": {
+      "proposto": "sim: PR do Claude (15/12/2026), correção por área agenda-patch/2 professor-copiar-ficha-e-treino 1.0.0 (professor · exercícios) sobre a referência 1.12.369/475 (complemento-treino-texto-ficha-completa); muda ap-workout-export-model e ap-workout-export-css em professor.html (hashes na autorização equipe/canonico/alteracoes-autorizadas/professor-copiar-ficha-e-treino.json); SHA-256 e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147. Substitui a professor-copiar-treino (PR #248). Gerada por tools/copiar-ficha-e-treino/gerar.cjs.",
+      "aprovado": "não: aguarda o Tiago no PR.",
+      "assinado": "não",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [

@@ -99,6 +99,14 @@ jobs:
           for width in 360 390; do
             WIDTH="$width" node tools/copiar-treino/testar-painel.cjs "$RUNNER_TEMP/copia"
           done
+      - name: Copiar ficha completa ou um treino no painel do professor
+        run: |
+          grep -Fxq "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json" pacotes.txt || exit 0
+          node --test tools/copiar-ficha-e-treino/testar-motor.cjs
+          node tools/copiar-ficha-e-treino/gerar.cjs "$RUNNER_TEMP/copia-2"
+          for width in 360 390; do
+            WIDTH="$width" node tools/copiar-ficha-e-treino/testar-painel.cjs "$RUNNER_TEMP/copia-2"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

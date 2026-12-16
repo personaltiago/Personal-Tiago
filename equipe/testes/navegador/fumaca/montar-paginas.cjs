@@ -9,10 +9,11 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const L = require('../../../canonico/lib.cjs');
 process.chdir(L.RAIZ);
 
-// Independentes entre si (blocos distintos), ambas montadas sobre o 1.12.368. A da ficha completa é o complemento que forma a
-// referência 1.12.369: já vem nela ("presente", como o app diria "Esta correção já está presente.") e não é aplicada de novo.
+// Independentes entre si (blocos distintos). A da ficha completa é o complemento que forma a referência 1.12.369: já vem nela
+// ("presente", como o app diria "Esta correção já está presente.") e não é aplicada de novo. A cópia de ficha e treino (15/12/2026)
+// substitui a "Copiar treino entre alunos" do PR #248: as duas mudam os mesmos blocos, então só a nova entra (a antiga conflitaria).
 const CORRECOES_PADRAO = [
-  'AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json',
+  'AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json',
   'AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json',
 ];
 
