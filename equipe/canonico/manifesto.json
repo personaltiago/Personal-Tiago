@@ -11,15 +11,15 @@
   "motivo": "1.12.368 (seq 474) com o complemento \"Importar ficha completa de treino por texto\" (treino-texto-ficha-completa), numeração efetiva no aparelho 1.12.369/475: o Tiago mostrou a notificação \"Versão 1.12.369 instalada\" de 15/12/2026 06:48 (Cuiabá) no aparelho do professor e confirmou em 15/12/2026 que usa essa atualização no APK. O app numera a correção como instalada + 1, então a base no aparelho era o 1.12.368. Instalado, não validado: nenhum teste da importação no aparelho foi relatado. Antes: 1.12.363 (validado em 09/12/2026 07:18)."
  },
  "referencia": {
-  "id": "pacote-1-12-373-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar",
+  "id": "complemento-professor-copiar-ficha-e-treino",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar.agenda.json",
-  "sha256": "14c8cfc1a33cbd83f1d9065217a4a658eeea74075d244d921c2c9b0bdbe75348",
-  "versao_efetiva": "1.12.373",
-  "sequencia_efetiva": 479,
-  "proxima_versao_livre": "1.12.374",
-  "proxima_sequencia_livre": 480,
-  "impressao": "72e4716f03d485f37fcdd28271622c4dba8673767ddf441d524830f496155762"
+  "arquivo": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
+  "sha256": "e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147",
+  "versao_efetiva": "1.12.374",
+  "sequencia_efetiva": 480,
+  "proxima_versao_livre": "1.12.375",
+  "proxima_sequencia_livre": 481,
+  "impressao": "b2addadaeea02d9e748783f3cf850e7c55a357092205ab3a727828322a739482"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1513,6 +1513,26 @@
     "instalado": "não",
     "validado": "não"
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.374",
+   "sequencia": 480,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.373 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
+   "sha256": "e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147",
+   "origem": "main",
+   "base": "1.12.373",
+   "titulo": "Copiar ficha completa ou um treino",
+   "status": {
+    "proposto": "sim: PR do Claude (15/12/2026), correção por área agenda-patch/2 professor-copiar-ficha-e-treino 1.0.0 (professor · exercícios) sobre a referência 1.12.369/475 (complemento-treino-texto-ficha-completa); muda ap-workout-export-model e ap-workout-export-css em professor.html (hashes na autorização equipe/canonico/alteracoes-autorizadas/professor-copiar-ficha-e-treino.json); SHA-256 e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147. Substitui a professor-copiar-treino (PR #248). Gerada por tools/copiar-ficha-e-treino/gerar.cjs.",
+    "aprovado": "sim: Tiago pediu no PR #276 para mesclar e assinar (16/12/2026). PR #276 mesclado na main em 16/12/2026 (merge a283554d).",
+    "assinado": "sim: execução 49693256802 do workflow de assinatura (sucesso), release conteudo-49693256802-1: AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar-Assinado.agenda.json, 43614 bytes, SHA-256 29c8813c70e15cd9bd234261213a854121d9018db2d5256bbf5d41ff88c51452 (conferido pelo Claude em 16/12/2026: igual ao arquivo da raiz mais agendaSignature).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "sim: Tiago confirmou em 16/12/2026 (\"Instalei e funcionou\") no aparelho do professor, instalando o arquivo assinado de conteudo-49693256802-1. Número da versão mostrado no aparelho não foi informado: não registrado aqui.",
+    "validado": "não: Tiago não relatou quais itens testou no aparelho; testes no Chromium (360 e 390 px) e fumaça passaram, mas não contam como validação no aparelho.",
+    "cadeia": "sim: registrada em 16/12/2026 como complemento do 1.12.373 (COMPLEMENTOS em gerar-manifesto.cjs), a pedido do Tiago (\"Pode abrir o PR para incluir a cópia na cadeia\"). Conferido pelo Claude: ap-workout-export-model (d4387ea7…) e ap-workout-export-css (e1a15e47…) do professor.html do 1.12.373 estão no estado \"antes\" da correção, que aplica sem conflito. Instalada sobre o 1.12.373 o app numera 1.12.374/480; por isso a referência passa a ser este complemento e a próxima versão livre passa a 1.12.375/481. No aparelho do Tiago ela foi instalada sobre um conteúdo anterior ao 1.12.373 (o botão \"Copiar ficha completa\" aparece na tela Alunos, print de 16/12/2026 07:39); o 1.12.373 ainda não foi instalado no professor."
+   }
   }
  ],
  "blocos": {
@@ -2620,7 +2640,7 @@
     "vezes": 1
    },
    "ap-workout-export-css": {
-    "hash": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+    "hash": "ee53724fb39a51fae29b7cf425f135334c586ddab513090f817615b1747a1e2c",
     "area": "professor",
     "vezes": 1
    },
@@ -2910,7 +2930,7 @@
     "vezes": 1
    },
    "ap-workout-export-model": {
-    "hash": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+    "hash": "b30908949495745083686024af9203897452f7fe8c9a0e43c72a0031ce1b9087",
     "area": "professor",
     "vezes": 1
    },
@@ -4712,6 +4732,10 @@
    {
     "hash": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "ee53724fb39a51fae29b7cf425f135334c586ddab513090f817615b1747a1e2c",
+    "desde": "Copiar-Ficha-E-Treino-Para-Revisar"
    }
   ],
   "professor.html|ap-scroll-boundaries-css": [
@@ -5148,6 +5172,10 @@
    {
     "hash": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "b30908949495745083686024af9203897452f7fe8c9a0e43c72a0031ce1b9087",
+    "desde": "Copiar-Ficha-E-Treino-Para-Revisar"
    }
   ],
   "professor.html|ap-workout-export": [
@@ -8986,6 +9014,33 @@
     "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao",
     "pacote-1-12-372-inicio-continuar-o-treino-em-andamento"
    ]
+  },
+  {
+   "id": "complemento-professor-copiar-ficha-e-treino",
+   "titulo": "Copiar ficha completa ou um treino",
+   "tipo": "complemento",
+   "versao": "1.12.374",
+   "sequencia": 480,
+   "arquivo": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-css",
+     "area": "professor",
+     "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+     "depois": "ee53724fb39a51fae29b7cf425f135334c586ddab513090f817615b1747a1e2c"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-model",
+     "area": "professor",
+     "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+     "depois": "b30908949495745083686024af9203897452f7fe8c9a0e43c72a0031ce1b9087"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
+   ]
   }
  ],
  "correcoes": [
@@ -9032,7 +9087,7 @@
      "area": "professor",
      "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
      "depois": "e4b29b8f7b960fbd1b9ee34598c85f08f535bc3f73f032e4779382283b3d74c4",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "conflito"
     },
     {
      "pagina": "professor.html",
@@ -9040,10 +9095,10 @@
      "area": "professor",
      "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
      "depois": "7659cd8fb59e18fc07e8a881d0e31282f0578e9aeddf1402048a58cb247fc506",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "conflito"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "conflito"
   },
   {
    "id": "correcao-treino-abre-em-andamento",
@@ -9080,7 +9135,7 @@
      "area": "professor",
      "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
      "depois": "b30908949495745083686024af9203897452f7fe8c9a0e43c72a0031ce1b9087",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     },
     {
      "pagina": "professor.html",
@@ -9088,10 +9143,10 @@
      "area": "professor",
      "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
      "depois": "ee53724fb39a51fae29b7cf425f135334c586ddab513090f817615b1747a1e2c",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",
@@ -9296,7 +9351,7 @@
      "area": "professor",
      "antes": "186d196b333416a2f19b8eb38874f6d3e64288728a24d26f6f8f19c134bef4b4",
      "depois": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
    "situacao_no_canonico": "evoluida"
