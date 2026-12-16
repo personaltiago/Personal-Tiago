@@ -113,6 +113,7 @@
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
+  "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
   "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
@@ -9147,6 +9148,26 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-evolucao-treinos-online",
+   "arquivo": "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
+   "sha256": "1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f",
+   "titulo": "Evolução com os treinos online dos alunos",
+   "area": "evolucao",
+   "modulo": "progresso",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
+     "depois": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",
