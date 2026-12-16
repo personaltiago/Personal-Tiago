@@ -687,8 +687,8 @@
     },
     "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json": {
       "proposto": "sim: PR do Claude (16/12/2026), correção por área agenda-patch/2 evolucao-treinos-online 1.0.0 (evolução · progresso) sobre a referência 1.12.374/480 (complemento-professor-copiar-ficha-e-treino); muda só ap-teacher-student-progress em professor.html (hashes na autorização equipe/canonico/alteracoes-autorizadas/evolucao-treinos-online.json); SHA-256 1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f. Gerada por tools/evolucao-treinos-online/gerar.cjs.",
-      "aprovado": "não: aguarda o Tiago no PR.",
-      "assinado": "não",
+      "aprovado": "sim: Tiago pediu \"pode mesclar o PR 291\" (16/12/2026); PR #291 mesclado (squash b47fa6c).",
+      "assinado": "sim: execução 49793270443 do workflow de assinatura (sucesso), pré-lançamento conteudo-49793270443-1: AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar-Assinado.agenda.json, 18343 bytes, SHA-256 111a5cf0faf3b024888f415a1ad98b9fb8eb1056f0d6267f6abd7fa3ed1490e0; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "não",
       "validado": "não"
