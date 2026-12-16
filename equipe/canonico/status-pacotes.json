@@ -678,8 +678,8 @@
     },
     "1.12.373": {
       "proposto": "sim: Claude, 16/12/2026, tools/gerar-373.cjs a partir da referência 1.12.372/478: o cardio do 1.12.370 (tempo como meta, tempo extra até Finalizar ou 1 hora, confirmação, tempo fixo, tempo do cardio no professor e no gráfico Evolução; filtro do Firebase autorizado pelo Tiago em 16/12) refeito sobre a referência vigente, sem perder o 1.12.371 e o 1.12.372. Os 12 blocos do cardio são idênticos aos do 1.12.370; ap-student-finish-control = o do 1.12.370 + o trecho do 1.12.371/372 (752d8ec9… -> novo). SHA-256 14c8cfc1a33cbd83f1d9065217a4a658eeea74075d244d921c2c9b0bdbe75348.",
-      "aprovado": "pendente: o Tiago pediu o envio aos alunos para teste (16/12/2026); falta o merge deste PR.",
-      "assinado": "não",
+      "aprovado": "sim: o Tiago pediu o envio aos alunos para teste (16/12/2026: \"arruma pendência e pode mandar para os alunos para eu testar\"); PR #287 mesclado (squash f7936ff).",
+      "assinado": "sim: execução 49780606558 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49780606558-1: AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar-Assinado.agenda.json, 21745671 bytes, SHA-256 e2aa42b931e82509c0cdeecb0cbc473b6ba36d2c4296173e2a6c1f5b5193d2bf; sem a assinatura, idêntico ao proposto 14c8cfc1… (conferido pelo Claude em 16/12/2026).",
       "publicado": "não",
       "instalado": "não",
       "validado": "não"
