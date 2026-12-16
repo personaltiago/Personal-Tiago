@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.378",
-  "sequencia": 484,
-  "arquivo": "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
-  "sha256": "1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4",
+  "versao": "1.12.380",
+  "sequencia": 486,
+  "arquivo": "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
+  "sha256": "3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.378 (seq 484), pacote completo assinado (conteudo-49831169338-1), instalado pelo Tiago no app do professor em 16/12/2026 (tela \"Versão instalada: 1.12.378\"; confirmação dele: \"já confirmei, tá tudo funcionando perfeitamente\"). Inclui tudo até o 1.12.377 e os complementos copiar-ficha-e-treino e evolucao-treinos-online."
+  "motivo": "1.12.380 (seq 486), pacote completo assinado (conteudo-49853544904-1), instalado pelo Tiago no app do professor em 16/12/2026 (\"Verificação concluída, ficou perfeito\"). Inclui tudo até o 1.12.379 (foto do aluno só para ver) e o 1.12.378 (aba Sem mensalidade)."
  },
  "referencia": {
-  "id": "pacote-1-12-379-perfil-do-aluno-foto-so-para-ver",
+  "id": "pacote-1-12-380-perfil-do-aluno-foto-encaixada",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
-  "sha256": "10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3",
-  "versao_efetiva": "1.12.379",
-  "sequencia_efetiva": 485,
-  "proxima_versao_livre": "1.12.380",
-  "proxima_sequencia_livre": 486,
-  "impressao": "5dd10f8591b4b10d3e5dd080e5d5ebbc282e264fef1de12e3852f8baea8eb617"
+  "arquivo": "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
+  "sha256": "3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d",
+  "versao_efetiva": "1.12.380",
+  "sequencia_efetiva": 486,
+  "proxima_versao_livre": "1.12.381",
+  "proxima_sequencia_livre": 487,
+  "impressao": "9197b5d96b68e76903e3cd46d96846d9a9b22f414226121c908753ed36b212c2"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1624,7 +1624,7 @@
     "aprovado": "sim: o Tiago pediu \"pode mesclar o 304 quando o CI passar\" (16/12/2026); CI verde (fumaca e regressao); PR #304 mesclado (squash 1eb1fd2).",
     "assinado": "sim: execução 49842610411 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49842610411-1: AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar-Assinado.agenda.json, 21808986 bytes, SHA-256 785dab4b36ca1831cda2be74bc66f668f5588efd740be3bd63c8257c31df1962; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
     "publicado": "não: só professor; o aluno não muda (o Tiago confirmou: \"essa atualização é só para mim professor\").",
-    "instalado": "não",
+    "instalado": "sim, por meio do 1.12.380, que o inclui: o Tiago instalou o 1.12.380 no app do professor (16/12/2026); o 1.12.379 sozinho não foi instalado.",
     "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-ver-379); aparelho não testado."
    }
   },
@@ -1638,11 +1638,11 @@
    "titulo": "Perfil do aluno: foto encaixada",
    "status": {
     "proposto": "sim: Claude, 16/12/2026, tools/gerar-380.cjs a partir da referência 1.12.379/485: no Perfil do aluno (professor), a foto preenche o quadro inteiro, sem a faixa que sobrava em volta (padding padrão do botão, 1px 6px). Bloco de professor.html: ap-teacher-photo-sync (3491f162… -> 80a4ec0b…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d.",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago pediu \"pode mandar aqui para eu instalar para ver se ficou bom\" (16/12/2026) depois do CI verde (fumaca e regressao); PR #306 mesclado (squash 66f2f6e), depois do registro #305 (c34f4ae).",
+    "assinado": "sim: execução 49853544904 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49853544904-1: AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar-Assinado.agenda.json, 21809686 bytes, SHA-256 c61a9df2c9402f8965b625f279b12af5a3b1f4cc9b7de3714bec557176127cfc; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
     "publicado": "não: só professor.",
-    "instalado": "não",
-    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-encaixe-380); aparelho não testado."
+    "instalado": "sim: o Tiago instalou no app do professor (16/12/2026: \"Verificação concluída, ficou perfeito\").",
+    "validado": "parcial: o Tiago confirmou no aparelho do professor que a foto ficou encaixada no quadro do Perfil do aluno (16/12/2026). Demais casos (sem foto, aluno sem conta) cobertos pelo teste no Chromium."
    }
   }
  ],
@@ -2836,7 +2836,7 @@
     "vezes": 1
    },
    "ap-teacher-photo-sync": {
-    "hash": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c",
+    "hash": "80a4ec0bf01802682ca04f01d22f6632604bf81809824cce3cd1a33a2f9077f8",
     "area": "geral",
     "vezes": 1
    },
@@ -4967,6 +4967,10 @@
    {
     "hash": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c",
     "desde": "1.12.379"
+   },
+   {
+    "hash": "80a4ec0bf01802682ca04f01d22f6632604bf81809824cce3cd1a33a2f9077f8",
+    "desde": "1.12.380"
    }
   ],
   "professor.html|ap-student-archive": [
