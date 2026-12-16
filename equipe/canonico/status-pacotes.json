@@ -704,8 +704,8 @@
     },
     "1.12.377": {
       "proposto": "sim: Claude, 16/12/2026, tools/gerar-377.cjs a partir da referência 1.12.376/482: tempo do cardio na Evolução. Aluno (aba Evolução): o cardio aparece pelo tempo feito em minutos (gráfico, cartão Tempo inicial/atual, detalhe com meta e tempo a mais). Professor (Evolução do treino, Cargas por exercício, Comparar todos e PDF): cardio em minutos, aula presencial e treino do app. Blocos: ap-progress-sync-source (b9aaade7… -> c04c768d…; a sincronização não muda) e ap-evolucao-primeira-carga (11e248a0… -> c695aab1…) em index.html; ap-teacher-student-progress (83acaf7a… -> 00d7fe9a…, trecho no fim) em professor.html. SHA-256 32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192.",
-      "aprovado": "não",
-      "assinado": "não",
+      "aprovado": "sim: o Tiago pediu \"pode mesclar e mandar atualização para os alunos\" (16/12/2026); CI verde (fumaca e regressao); PR #297 mesclado (squash 966cf88).",
+      "assinado": "sim: execução 49810294798 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49810294798-1: AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar-Assinado.agenda.json, 21796967 bytes, SHA-256 4a224e8cbd9fb6f63cecb7b8e72a20c7f3d35d6a1278f8efdcaf118150b418b1; sem a assinatura, idêntico ao proposto 32539c41… (conferido pelo Claude em 16/12/2026).",
       "publicado": "não",
       "instalado": "não",
       "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/cardio-tempo-evolucao-377); aparelho não testado."

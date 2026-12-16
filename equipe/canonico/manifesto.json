@@ -11,15 +11,15 @@
   "motivo": "1.12.368 (seq 474) com o complemento \"Importar ficha completa de treino por texto\" (treino-texto-ficha-completa), numeração efetiva no aparelho 1.12.369/475: o Tiago mostrou a notificação \"Versão 1.12.369 instalada\" de 15/12/2026 06:48 (Cuiabá) no aparelho do professor e confirmou em 15/12/2026 que usa essa atualização no APK. O app numera a correção como instalada + 1, então a base no aparelho era o 1.12.368. Instalado, não validado: nenhum teste da importação no aparelho foi relatado. Antes: 1.12.363 (validado em 09/12/2026 07:18)."
  },
  "referencia": {
-  "id": "pacote-1-12-376-treino-confirma-o-tempo-de-treinos-longos",
+  "id": "pacote-1-12-377-evolucao-tempo-do-cardio",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
-  "sha256": "d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c",
-  "versao_efetiva": "1.12.376",
-  "sequencia_efetiva": 482,
-  "proxima_versao_livre": "1.12.377",
-  "proxima_sequencia_livre": 483,
-  "impressao": "fbc43f2062acd557e17bb60c1f67ad72da285f1d974ee42804f3684b5c31d159"
+  "arquivo": "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
+  "sha256": "32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192",
+  "versao_efetiva": "1.12.377",
+  "sequencia_efetiva": 483,
+  "proxima_versao_livre": "1.12.378",
+  "proxima_sequencia_livre": 484,
+  "impressao": "c1afcc249e9e57f9421a654b42dfb7b89466fbc392b1b8dd13b09dd5f8bb9212"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1584,8 +1584,8 @@
    "titulo": "Evolução: tempo do cardio",
    "status": {
     "proposto": "sim: Claude, 16/12/2026, tools/gerar-377.cjs a partir da referência 1.12.376/482: tempo do cardio na Evolução. Aluno (aba Evolução): o cardio aparece pelo tempo feito em minutos (gráfico, cartão Tempo inicial/atual, detalhe com meta e tempo a mais). Professor (Evolução do treino, Cargas por exercício, Comparar todos e PDF): cardio em minutos, aula presencial e treino do app. Blocos: ap-progress-sync-source (b9aaade7… -> c04c768d…; a sincronização não muda) e ap-evolucao-primeira-carga (11e248a0… -> c695aab1…) em index.html; ap-teacher-student-progress (83acaf7a… -> 00d7fe9a…, trecho no fim) em professor.html. SHA-256 32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192.",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago pediu \"pode mesclar e mandar atualização para os alunos\" (16/12/2026); CI verde (fumaca e regressao); PR #297 mesclado (squash 966cf88).",
+    "assinado": "sim: execução 49810294798 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49810294798-1: AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar-Assinado.agenda.json, 21796967 bytes, SHA-256 4a224e8cbd9fb6f63cecb7b8e72a20c7f3d35d6a1278f8efdcaf118150b418b1; sem a assinatura, idêntico ao proposto 32539c41… (conferido pelo Claude em 16/12/2026).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/cardio-tempo-evolucao-377); aparelho não testado."
@@ -2035,7 +2035,7 @@
     "vezes": 1
    },
    "ap-evolucao-primeira-carga": {
-    "hash": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
+    "hash": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
     "area": "geral",
     "vezes": 1
    },
@@ -2185,7 +2185,7 @@
     "vezes": 1
    },
    "ap-progress-sync-source": {
-    "hash": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93",
+    "hash": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
     "area": "evolucao",
     "vezes": 1
    },
@@ -2872,7 +2872,7 @@
     "vezes": 1
    },
    "ap-teacher-student-progress": {
-    "hash": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+    "hash": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
     "area": "evolucao",
     "vezes": 1
    },
@@ -4141,6 +4141,10 @@
    {
     "hash": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93",
     "desde": "1.12.370"
+   },
+   {
+    "hash": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
+    "desde": "1.12.377"
    }
   ],
   "index.html|ap-progress-sync-loader": [
@@ -5035,6 +5039,10 @@
    {
     "hash": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
     "desde": "Evolucao-Treinos-Online-Para-Revisar"
+   },
+   {
+    "hash": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
+    "desde": "1.12.377"
    }
   ],
   "professor.html|ap-colored-cards-css": [
@@ -5999,6 +6007,10 @@
    {
     "hash": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
     "desde": "1.12.335"
+   },
+   {
+    "hash": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
+    "desde": "1.12.377"
    }
   ],
   "index.html|ap-servidor-firebase": [
@@ -9304,10 +9316,10 @@
      "area": "evolucao",
      "antes": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
      "depois": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",
