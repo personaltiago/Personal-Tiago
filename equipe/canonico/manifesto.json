@@ -112,6 +112,7 @@
   "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1607,6 +1608,23 @@
     "publicado": "não",
     "instalado": "sim: o Tiago instalou no app do professor (16/12/2026). A tela \"Atualizar aplicativo\" mostra \"Versão instalada: 1.12.378\"; ao importar o mesmo arquivo de novo, o app recusou porque o conteúdo já estava instalado (\"Nenhuma alteração foi feita\").",
     "validado": "parcial: o Tiago confirmou no aparelho do professor (16/12/2026) que a aba \"Sem mensalidade\" funciona como ele pediu. Demais casos (aluno com dados antigos, lembretes) cobertos pelo teste no Chromium; sem teste no aparelho do aluno, que não muda."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.379",
+   "sequencia": 485,
+   "arquivo": "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
+   "sha256": "10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3",
+   "origem": "main",
+   "titulo": "Perfil do aluno: foto só para ver",
+   "status": {
+    "proposto": "sim: Claude, 17/12/2026, tools/gerar-379.cjs a partir da referência 1.12.378/484: no Perfil do aluno (professor), tocar na foto de aluno com conta no aplicativo só amplia a foto num quadrado, sem trocar nem remover; aluno sem conta continua com a troca pelo professor. Bloco de professor.html: ap-teacher-photo-sync (885404f2… -> 3491f162…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-ver-379); aparelho não testado."
    }
   }
  ],
@@ -9242,6 +9260,26 @@
      "area": "pagamentos",
      "antes": "3e09a26bfe4b92e26ad55464e20b14dd9dfabbb32be2db52069e8cc1791a0e91",
      "depois": "877043407c1b1b8c9d0f0964e2f55207ace468429b42c44da18b12039ad10331"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
+   ]
+  },
+  {
+   "id": "pacote-1-12-379-perfil-do-aluno-foto-so-para-ver",
+   "titulo": "Perfil do aluno: foto só para ver",
+   "tipo": "pacote-completo",
+   "versao": "1.12.379",
+   "sequencia": 485,
+   "arquivo": "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-photo-sync",
+     "area": "geral",
+     "antes": "885404f2ef8fac24362d995ba52300adc29631dfbfc244cf3f541658cc4de0bd",
+     "depois": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c"
     }
    ],
    "depende_de": [
