@@ -11,15 +11,15 @@
   "motivo": "1.12.378 (seq 484), pacote completo assinado (conteudo-49831169338-1), instalado pelo Tiago no app do professor em 16/12/2026 (tela \"Versão instalada: 1.12.378\"; confirmação dele: \"já confirmei, tá tudo funcionando perfeitamente\"). Inclui tudo até o 1.12.377 e os complementos copiar-ficha-e-treino e evolucao-treinos-online."
  },
  "referencia": {
-  "id": "pacote-1-12-378-financeiro-alunos-sem-mensalidade",
+  "id": "pacote-1-12-379-perfil-do-aluno-foto-so-para-ver",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
-  "sha256": "1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4",
-  "versao_efetiva": "1.12.378",
-  "sequencia_efetiva": 484,
-  "proxima_versao_livre": "1.12.379",
-  "proxima_sequencia_livre": 485,
-  "impressao": "5294d11fce996cfcf966c1b8d34cce0abc64e54e139f2c21c398fbeb3fd712a7"
+  "arquivo": "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
+  "sha256": "10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3",
+  "versao_efetiva": "1.12.379",
+  "sequencia_efetiva": 485,
+  "proxima_versao_livre": "1.12.380",
+  "proxima_sequencia_livre": 486,
+  "impressao": "5dd10f8591b4b10d3e5dd080e5d5ebbc282e264fef1de12e3852f8baea8eb617"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1620,9 +1620,9 @@
    "titulo": "Perfil do aluno: foto só para ver",
    "status": {
     "proposto": "sim: Claude, 17/12/2026, tools/gerar-379.cjs a partir da referência 1.12.378/484: no Perfil do aluno (professor), tocar na foto de aluno com conta no aplicativo só amplia a foto num quadrado, sem trocar nem remover; aluno sem conta continua com a troca pelo professor. Bloco de professor.html: ap-teacher-photo-sync (885404f2… -> 3491f162…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3.",
-    "aprovado": "não",
-    "assinado": "não",
-    "publicado": "não",
+    "aprovado": "sim: o Tiago pediu \"pode mesclar o 304 quando o CI passar\" (16/12/2026); CI verde (fumaca e regressao); PR #304 mesclado (squash 1eb1fd2).",
+    "assinado": "sim: execução 49842610411 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49842610411-1: AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar-Assinado.agenda.json, 21808986 bytes, SHA-256 785dab4b36ca1831cda2be74bc66f668f5588efd740be3bd63c8257c31df1962; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
+    "publicado": "não: só professor; o aluno não muda (o Tiago confirmou: \"essa atualização é só para mim professor\").",
     "instalado": "não",
     "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-ver-379); aparelho não testado."
    }
@@ -2818,7 +2818,7 @@
     "vezes": 1
    },
    "ap-teacher-photo-sync": {
-    "hash": "885404f2ef8fac24362d995ba52300adc29631dfbfc244cf3f541658cc4de0bd",
+    "hash": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c",
     "area": "geral",
     "vezes": 1
    },
@@ -4945,6 +4945,10 @@
    {
     "hash": "885404f2ef8fac24362d995ba52300adc29631dfbfc244cf3f541658cc4de0bd",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c",
+    "desde": "1.12.379"
    }
   ],
   "professor.html|ap-student-archive": [
