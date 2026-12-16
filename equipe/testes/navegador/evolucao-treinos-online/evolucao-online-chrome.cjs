@@ -13,7 +13,10 @@ let falhas = 0;
 const conferir = (nome, ok, detalhe = '') => { if (!controle) console.log((ok ? 'OK ' : 'FALHOU ') + nome + (ok || !detalhe ? '' : ' :: ' + detalhe)); if (!ok) falhas++; return ok; };
 
 function pagina() {
-  const base = L.referenciaEfetiva(L.lerJson(path.join(root, 'equipe/canonico/manifesto.json')));
+  // Base fixa: 1.12.373 + "Copiar ficha e treino" (a referência sobre a qual a correção foi feita). Desde 16/12/2026 a própria
+  // correção está na referência; usar a referência atual deixaria o controle sem o defeito.
+  const base = L.aplicarCorrecao(L.lerJson(path.join(root, 'AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar.agenda.json')),
+    L.lerJson(path.join(root, 'AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json')));
   if (controle) return base.files['professor.html'];
   const patch = L.lerJson(path.join(root, 'AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json'));
   return L.aplicarCorrecao(base, patch).files['professor.html'];

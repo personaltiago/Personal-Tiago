@@ -690,8 +690,9 @@
       "aprovado": "sim: Tiago pediu \"pode mesclar o PR 291\" (16/12/2026); PR #291 mesclado (squash b47fa6c).",
       "assinado": "sim: execução 49793270443 do workflow de assinatura (sucesso), pré-lançamento conteudo-49793270443-1: AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar-Assinado.agenda.json, 18343 bytes, SHA-256 111a5cf0faf3b024888f415a1ad98b9fb8eb1056f0d6267f6abd7fa3ed1490e0; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
       "publicado": "não: só professor; não vai para o site do aluno.",
-      "instalado": "não",
-      "validado": "não"
+      "instalado": "sim: Tiago confirmou em 16/12/2026 (\"instalei e funcionou\") no aparelho do professor, com o arquivo assinado de conteudo-49793270443-1; prints de 08:23–08:24 mostram treinos de aluna online com \"Registrado pelo aluno no aplicativo\". Número de versão mostrado no aparelho não informado.",
+      "validado": "parcial: no aparelho, a Evolução do treino de uma aluna online mostra 6 treinos do app, cargas por exercício e tempo realizado (prints do Tiago, 16/12/2026). Não relatados: PDF, linha \"Última execução\" e Evolução completa.",
+      "cadeia": "sim: registrada em 16/12/2026 como complemento do 1.12.373, depois de \"Copiar ficha e treino\" (COMPLEMENTOS em gerar-manifesto.cjs). Sobre o 1.12.373 + cópia o app numera 1.12.375/481; a referência passa a este complemento e a próxima versão livre a 1.12.376/482."
     }
   },
   "pendencias": [
