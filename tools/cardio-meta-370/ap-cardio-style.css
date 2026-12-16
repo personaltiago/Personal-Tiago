@@ -1,0 +1,48 @@
+.ap-cardio-clock{--cardio-accent:var(--accent,var(--purple,#a974e9));padding:20px 16px;margin:16px 0;border:1px solid var(--line,rgba(150,150,150,.28));border-radius:20px;background:var(--panel,#191a1e);text-align:center;clear:both}
+.ap-cardio-caption{display:block;font-weight:650;margin-bottom:14px}
+.ap-cardio-dial{background:conic-gradient(var(--cardio-accent) var(--cardio-progress,0%),rgba(145,145,150,.17) 0);border-radius:50%;width:min(220px,66vw);aspect-ratio:1;display:grid;place-items:center;margin:auto;position:relative;isolation:isolate}
+.ap-cardio-dial:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--panel,#191a1e);z-index:-1}
+.ap-cardio-dial strong{font-size:clamp(32px,8vw,46px);font-variant-numeric:tabular-nums;font-weight:600}
+.ap-cardio-clock[data-state="completed"] .ap-cardio-dial{background:var(--cardio-accent)}
+.ap-cardio-clock [data-cardio-status]{min-height:1.5em;margin:16px 0;color:inherit}
+.ap-cardio-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ap-cardio-actions button{min-height:48px;min-width:110px;font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line,rgba(150,150,150,.4));border-radius:14px;padding:10px 16px}
+.ap-cardio-actions button[data-cardio-action="start"]{border:2px solid var(--cardio-accent);font-weight:650}
+.ap-cardio-actions button:disabled{opacity:.55;cursor:default}
+.ap-cardio-actions button[hidden],.ap-cardio-clock[hidden]{display:none!important}
+#workoutExerciseForm.ap-cardio-form [data-cardio-standard]{display:none!important}
+.ap-cardio-time-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ap-cardio-time-fields[hidden]{display:none!important}
+.ap-cardio-time-fields>legend{font-weight:650;margin-bottom:12px}
+.ap-cardio-time-fields .note{grid-column:1/-1;margin:0}
+.ap-cardio-time-fields{border:0;padding:0;margin:0;min-width:0}
+#exerciseScreen .ap-cardio-clock{--cardio-accent:var(--ex-accent,#8f35df);color:var(--ex-text,#f2f2f6);background:var(--ex-card,#191a1e)}
+#exerciseScreen .ap-cardio-dial:before{background:var(--ex-card,#191a1e)}
+.ex-light .ap-cardio-clock,.ws-light .ap-cardio-clock{--panel:#fff;--ex-card:#fff;color:#222532!important}
+/* 1.12.370: meta do cardio (tempo extra, Finalizar e confirmação do tempo feito). */
+.ap-cardio-dial{grid-template-rows:auto;align-content:center;gap:2px}
+.ap-cardio-dial small{display:block;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.86;max-width:80%;margin:auto;line-height:1.25}
+.ap-cardio-dial small[hidden]{display:none!important}
+.ap-cardio-clock[data-state="extra"] .ap-cardio-dial,.ap-cardio-clock[data-state="extra-paused"] .ap-cardio-dial{background:var(--cardio-accent)}
+.ap-cardio-clock[data-state="extra-paused"] .ap-cardio-dial strong{opacity:.7}
+.ap-cardio-actions button[data-cardio-action="finish"]{border:2px solid var(--cardio-accent);font-weight:650;width:auto;flex:0 1 auto}
+.ap-cardio-hint{margin:14px auto 0;max-width:34ch;font-size:13px;line-height:1.4;opacity:.72}
+.ap-cardio-hint[hidden]{display:none!important}
+.ap-cardio-record{margin:12px auto 0;max-width:36ch;font-size:13px;line-height:1.4;opacity:.8;font-variant-numeric:tabular-nums}
+.ap-cardio-confirm{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:rgba(8,8,12,.62)}
+.ap-cardio-confirm-box{width:min(380px,100%);max-height:calc(100dvh - 40px);overflow:auto;box-sizing:border-box;padding:22px 18px 18px;border-radius:20px;border:1px solid var(--line,rgba(150,150,150,.28));background:var(--ex-card,var(--panel,#191a1e));color:var(--ex-text,var(--text,#f2f2f6));box-shadow:0 18px 48px rgba(0,0,0,.35);display:grid;gap:10px;text-align:left}
+.ap-cardio-confirm-box h2{margin:0;font-size:20px;line-height:1.25;font-variant-numeric:tabular-nums}
+.ap-cardio-confirm-box p{margin:0 0 6px;font-size:14px;line-height:1.45;opacity:.82}
+.ap-cardio-confirm-box button{min-height:48px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line,rgba(150,150,150,.4));border-radius:14px;padding:10px 14px;cursor:pointer}
+.ap-cardio-confirm-box .ap-cardio-confirm-main{border:2px solid var(--ex-accent,var(--accent,var(--purple,#a974e9)));font-weight:650}
+.ap-cardio-confirm-box .ap-cardio-confirm-back{border-color:transparent;opacity:.8}
+.ap-cardio-confirm-box button[hidden],.ap-cardio-confirm-other[hidden]{display:none!important}
+.ap-cardio-confirm-other{display:grid;gap:6px;font-size:14px}
+.ap-cardio-confirm-other input{min-height:46px;font:inherit;font-size:18px;color:inherit;background:transparent;border:1px solid var(--line,rgba(150,150,150,.5));border-radius:12px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.ex-light .ap-cardio-confirm-box,.ws-light .ap-cardio-confirm-box{--ex-card:#fff;color:#222532}
+.ap-cardio-suggestion{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line,rgba(150,150,150,.28));border-radius:14px;display:grid;gap:8px;font-size:14px;line-height:1.4}
+.ap-cardio-suggestion p{margin:0}
+.ap-cardio-suggestion .ap-cardio-history{font-variant-numeric:tabular-nums;opacity:.82}
+.ap-cardio-suggestion-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ap-cardio-suggestion-actions .btn{min-height:44px}
+#workoutExerciseTime .ap-cardio-mode{grid-column:1/-1}

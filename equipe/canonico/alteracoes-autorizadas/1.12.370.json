@@ -1,0 +1,107 @@
+{
+ "versao": "1.12.370",
+ "sequencia": 476,
+ "titulo": "Cardio: o tempo vira meta e o aluno pode continuar",
+ "base": {
+  "referencia": "complemento-treino-texto-ficha-completa",
+  "impressao": "664205819718df6c6ae52c5306d2793f7e020f8ad64e5f2e1ccfe1d1227c5e10"
+ },
+ "pedido": "Tiago (16/12/2026): no cardio, o tempo que o professor coloca é a meta; ao chegar nela desperta e, se o aluno não parar, continua contando, para ver a evolução e entrar num sistema de metas que aumentam. Depois da proposta do Claude (meta mínima, Finalizar, limite, confirmação \"Você fez mesmo...?\", tempo fixo por exercício, evolução e sugestão de nova meta aprovada pelo professor): \"pode fazer tudo que você falou ... faz um faz dois faz três\", com limite máximo de 1 hora. Depois, sobre o filtro do Firebase que descartava o tempo do cardio dos treinos que o aluno faz sozinho no app: \"Pode fazer tô autorizando eu gostei ficou legal\".",
+ "aprovado_por": "Tiago, 16/12/2026, nesta conversa: pedido específico sobre o cronômetro do cardio (área protegida: cronômetros e alarmes) e autorização explícita para mexer no filtro do Firebase (ap-servidor-firebase, ap-progress-sync-source e a cópia ap-student-progress-model do professor) só para guardar o tempo do cardio. Mesclar, assinar e publicar continuam dependendo da aprovação dele no PR.",
+ "gerador": "tools/gerar-370.cjs (blocos novos em tools/cardio-meta-370/; ap-student-finish-control, ap-student-model, ap-servidor-firebase, ap-progress-sync-source, ap-student-progress-model e ap-teacher-student-progress por trocas de texto conferidas; ap-servidor-firebase igual a tools/servidor-firebase/ponte.js)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-cardio-core",
+   "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+   "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+   "motivo": "Núcleo do cronômetro do cardio (cópia idêntica nas duas páginas): modo meta (padrão) ou tempo fixo; estados de tempo extra (extra/extraPaused) com limite de 1 hora (congela e pede confirmação); tempo feito (performed); pergunta \"Você fez mesmo...?\" quando passa da meta em 10 min ou metade dela; botão Finalizar e rótulo \"Meta:\"."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-model",
+   "antes": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+   "depois": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab",
+   "motivo": "Aluno: repassa cardioMode \"fixed\" da área publicada para o exercício (uma troca de texto)."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-cardio-style",
+   "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+   "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+   "motivo": "Estilos (cópia idêntica nas duas páginas) do tempo extra no mostrador, do botão Finalizar, da janela de confirmação, da linha Última vez/Melhor e da sugestão de nova meta."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-cardio-student",
+   "antes": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef",
+   "depois": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
+   "motivo": "Aluno: na meta o aviso toca uma vez, o exercício conta como feito e o tempo segue até Finalizar (ou 1 hora); tempo fixo como antes; Última vez/Melhor a partir do histórico do aparelho; pending/settle para a finalização do treino."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-finish-control",
+   "antes": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
+   "depois": "d3a91876ac0b41d98fc2142b99c85cec74c0a29b45a8a17340e9bbb3fa6cbd1a",
+   "motivo": "Aluno: antes de abrir a finalização, grava (com confirmação) o cardio que seguia depois da meta; o registro do treino guarda seconds = tempo feito, durationSeconds/goalSeconds = meta, performedSeconds e extraSeconds; o cartão do histórico mostra o tempo do cardio."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-servidor-firebase",
+   "antes": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+   "motivo": "Firebase (autorizado pelo Tiago em 16/12/2026; cópia idêntica nas duas páginas): normalizedWorkout, o filtro do envio do treino pelo aluno (/api/student-workout) e da leitura pelo professor (/api/student-workouts e evolução), passa a manter no exercício de cardio performedSeconds e goalSeconds (inteiros de 1 a 86400; qualquer outro valor é descartado). Nenhum outro campo, regra, coleção ou permissão muda; treinos já enviados não mudam.",
+   "depois": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b"
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-progress-sync-source",
+   "antes": "40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34",
+   "motivo": "Firebase (autorizado pelo Tiago em 16/12/2026): APStudentProgressModel.normalize, o filtro do aparelho antes do envio e ao ler a cópia local do professor, passa a manter performedSeconds e goalSeconds do cardio (mesma regra do servidor); points() ganha o dado \"time\" (minutos feitos, uma casa decimal) para o gráfico do professor. A cópia diferente de cadastro.html (cadastro público, não envia nem lê treinos) não muda.",
+   "depois": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93"
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-cardio-core",
+   "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+   "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+   "motivo": "Núcleo do cronômetro do cardio (cópia idêntica nas duas páginas): modo meta (padrão) ou tempo fixo; estados de tempo extra (extra/extraPaused) com limite de 1 hora (congela e pede confirmação); tempo feito (performed); pergunta \"Você fez mesmo...?\" quando passa da meta em 10 min ou metade dela; botão Finalizar e rótulo \"Meta:\"."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-cardio-style",
+   "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+   "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+   "motivo": "Estilos (cópia idêntica nas duas páginas) do tempo extra no mostrador, do botão Finalizar, da janela de confirmação, da linha Última vez/Melhor e da sugestão de nova meta."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-cardio-teacher",
+   "antes": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c",
+   "depois": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc",
+   "motivo": "Professor: campo \"Ao chegar no tempo\" (Meta mínima ou Tempo fixo) no formulário do Cardio; leva o modo para a área do aluno (embrulho de APStudentModel.makeArea, como ap-feedback-symbol); na aula presencial, meta + tempo extra + Finalizar, gravando o tempo feito; sugestão de nova meta (2 das 3 últimas com a meta atual acima em 10% e 1 min; sobe metade do excesso, 1 a 5 min, até 1 hora), aplicada só ao tocar em Aplicar. A sugestão também usa o tempo dos treinos que o aluno fez sozinho no app e enviou (APWorkoutSync, mesma ficha e mesmo treino), marcados \"(app)\"."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-servidor-firebase",
+   "antes": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+   "motivo": "Firebase (autorizado pelo Tiago em 16/12/2026; cópia idêntica nas duas páginas): normalizedWorkout, o filtro do envio do treino pelo aluno (/api/student-workout) e da leitura pelo professor (/api/student-workouts e evolução), passa a manter no exercício de cardio performedSeconds e goalSeconds (inteiros de 1 a 86400; qualquer outro valor é descartado). Nenhum outro campo, regra, coleção ou permissão muda; treinos já enviados não mudam.",
+   "depois": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b"
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-student-progress-model",
+   "antes": "0489d9345b0aeef45ad9a4a48c223d0fb8eed4ffa8c86d2e5429e4304d421b55",
+   "motivo": "Cópia do professor do mesmo modelo (é o começo de ap-progress-sync-source; o gerador confere que continuam iguais): mantém performedSeconds e goalSeconds do cardio e ganha o dado \"time\" no points().",
+   "depois": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c"
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-teacher-student-progress",
+   "antes": "7e868a1eddd20c24546c6a42b897c4d601f583d089ee29b0a8dc40899c373864",
+   "motivo": "Evolução do aluno (professor): no exercício de cardio com tempo registrado pelo app, o gráfico mostra \"Tempo do cardio\" em minutos (com a tabela e o resumo) no lugar de Cargas/Repetições; nos outros exercícios nada muda. O foco depois do toque passa a usar ?. (o botão pode não existir no exercício seguinte).",
+   "depois": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f"
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
