@@ -1,8 +1,9 @@
 'use strict';
 // Teste no Chromium do 1.12.371 (Treino abre o treino em andamento). Páginas reais do pacote, aluno fictício, sem rede, relógio simulado.
 // Uso: node equipe/testes/navegador/treino-em-andamento-371/treino-em-andamento-chrome.cjs [pacote.agenda.json] [--telas <pasta>]
-// Roda também o roteiro principal na referência (1.12.369) como CONTROLE: lá, tocar em Treino com treino iniciado precisa mostrar a
-// lista de treinos (comportamento antigo). Se o controle não reprovar, o teste não está medindo a mudança.
+// Roda também o roteiro principal na página do aluno ANTERIOR à mudança como CONTROLE (index.html do pacote 1.12.368, igual à da
+// 1.12.369, cujo complemento só mexe no professor): lá, tocar em Treino com treino iniciado precisa mostrar a lista de treinos
+// (comportamento antigo). Fixo, e não "a referência atual", porque a partir do 1.12.371 a referência já tem a mudança.
 const fs = require('node:fs'), path = require('node:path');
 const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '../../../..');
@@ -97,13 +98,13 @@ async function controle(browser, html) {
 
 (async () => {
   const pacote = JSON.parse(fs.readFileSync(pacoteArq, 'utf8'));
-  const referencia = L.referenciaEfetiva(L.lerJson(path.join(root, 'equipe/canonico/manifesto.json')));
+  const anterior = L.lerJson(path.join(root, 'AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json'));
   const browser = await chromium.launch({headless: true, args: ['--no-sandbox'], ...(process.env.CHROME ? {executablePath: process.env.CHROME} : {})});
   try {
     console.log('Pacote ' + pacote.version + ' (' + path.basename(pacoteArq) + ')');
     await principal(browser, pacote.files['index.html']);
-    console.log('Controle: referência ' + referencia.version);
-    conferir('controle: na referência, Treino com treino iniciado ainda mostra a lista (o teste mede a mudança)', await controle(browser, referencia.files['index.html']));
+    console.log('Controle: página do aluno anterior à mudança (' + anterior.version + ')');
+    conferir('controle: antes da mudança, Treino com treino iniciado ainda mostra a lista (o teste mede a mudança)', await controle(browser, anterior.files['index.html']));
   } finally { await browser.close(); }
   console.log(falhas ? 'RESULTADO: REPROVADO (' + falhas + ')' : 'RESULTADO: APROVADO');
   process.exit(falhas ? 1 : 0);
