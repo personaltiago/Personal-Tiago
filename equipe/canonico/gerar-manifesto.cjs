@@ -152,6 +152,7 @@ const CADEIA = [
 const CORRECOES = [
   ['AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json', 'effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c'],
   ['AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json', 'fe66f2a859a29a075010bfdef328d1a1e9d10779c71cd5c040a3dfdb19fc91f0'],
+  ['AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json', '5d6b74ca5fa5b6dd9faf533848e2c257ee590cf576502039d517a6e1f85c814d'],
   // Substitui a de cima (PR #248): mesmos dois blocos, a partir da referência 1.12.369. Gerada por tools/copiar-ficha-e-treino/gerar.cjs.
   ['AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json', 'e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],

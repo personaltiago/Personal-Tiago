@@ -116,7 +116,8 @@
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
   "AgendaPersonal-Sininho-Cadastro-Professor-para-assinar.agenda.json",
-  "AgendaPersonal-Testar-Enviar-Sons-Treino-para-assinar.agenda.json"
+  "AgendaPersonal-Testar-Enviar-Sons-Treino-para-assinar.agenda.json",
+  "AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json"
  ],
  "anteriores_a_cadeia": [
   {
@@ -8554,6 +8555,26 @@
      "area": "professor",
      "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
      "depois": "7659cd8fb59e18fc07e8a881d0e31282f0578e9aeddf1402048a58cb247fc506",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
+  {
+   "id": "correcao-treino-abre-em-andamento",
+   "arquivo": "AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json",
+   "sha256": "5d6b74ca5fa5b6dd9faf533848e2c257ee590cf576502039d517a6e1f85c814d",
+   "titulo": "Treino: abre o treino em andamento",
+   "area": "alunos",
+   "modulo": "treinos",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
+     "depois": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
      "situacao_no_canonico": "aplicavel"
     }
    ],
