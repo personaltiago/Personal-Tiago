@@ -113,6 +113,7 @@
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
+  "AgendaPersonal-Evolucao-Tempo-Aberto-Para-Revisar.agenda.json",
   "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
@@ -9212,6 +9213,26 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-evolucao-tempo-aberto",
+   "arquivo": "AgendaPersonal-Evolucao-Tempo-Aberto-Para-Revisar.agenda.json",
+   "sha256": "f78c3fa348d8f7433a04fc39568e251f945f6963a80fdd53dcca48542d892535",
+   "titulo": "Evolução: aviso de treino do app com tempo aberto",
+   "area": "evolucao",
+   "modulo": "progresso",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+     "depois": "a71e1c8b0c822b36fc9fd516ac6215710f451c5013b9b219fb284a7727a0c120",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

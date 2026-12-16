@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-evolucao-treinos-online",
+    "impressao": "1ac8bd4db0156b3f051d2fd5ee9afba8416821f496ad2555bbf0ff18460a1df3"
+  },
+  "pedido": "Tiago, 16/12/2026: \"pode fazer o aviso dos treinos com mais de 2 horas\" (proposta do Claude: treino do app com mais de 2 horas aparece com o aviso \"tempo provavelmente aberto\" e fica fora da soma e do gráfico, mas continua na lista).",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (16/12/2026). Mesclagem, assinatura e instalação aguardam aprovação dele no PR.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-student-progress",
+      "antes": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+      "depois": "a71e1c8b0c822b36fc9fd516ac6215710f451c5013b9b219fb284a7727a0c120",
+      "motivo": "Treino do app do aluno com mais de 2 horas: aviso \"Tempo provavelmente ficou aberto\" e fora do tempo registrado e do gráfico; continua na lista. Mantém o conteúdo do bloco na referência (painel \"Evolução do aluno\" e evolução online) intacto, no início."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
