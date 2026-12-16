@@ -149,6 +149,30 @@ async function professor(browser, html) {
   });
   conferir('professor: treinos do app (25 e 25 min) + aula (21 min) sugerem 19 min; outra ficha/meta ignoradas', app.sug?.next === 1140 && app.sug.last.length === 3 && app.sug.last[0].app === true && app.sug.last[2].app === false, JSON.stringify(app.sug));
   conferir('professor: o cartão marca o que veio do app', /Últimas vezes: 25 min \(app\) · 25 min \(app\) · 21 min \(meta atual 15 min\)/.test(app.texto), app.texto);
+  // Evolução do aluno (treinos do app): o cardio mostra "Tempo do cardio" em minutos; a musculação continua com Cargas/Repetições.
+  const evo = await page.evaluate(async () => {
+    const s1 = state.students.find(s => s.id === 's1'); s1.firebaseUid = 'uidFicticio123';
+    const rec = (at, seconds) => ({id: 'p1~d1', incomplete: false, workoutName: 'Treino A', intensity: 'Moderada', comment: '', startedAt: at - 3600e3, finishedAt: at, durationMs: 3600e3, exerciseRecords: [
+      {exerciseId: 'c1', name: 'Esteira', sets: 1, reps: '900 s', targets: ['900 s'], loads: [null], done: [true], performedSeconds: seconds, goalSeconds: 900},
+      {exerciseId: 'e1', name: 'Agachamento', sets: 1, reps: '10', targets: ['10'], loads: [40], done: [true]}]});
+    const lista = [rec(Date.parse('2026-12-09T10:00:00Z'), 960), rec(Date.parse('2026-12-15T10:00:00Z'), 1290)];
+    window.APWorkoutSync = {records: uid => uid === 'uidFicticio123' ? lista : [], summary: () => ({at: '2026-12-16T11:00:00Z', message: ''})};
+    window.APloadWorkoutSync = async () => ({refresh: async () => lista});
+    window.APaccounts = {...(window.APaccounts || {}), isTeacher: () => true};
+    currentProfileStudentId = 's1';
+    APTeacherProgress.open(); await new Promise(r => setTimeout(r, 50));
+    const ler = () => ({botoes: [...document.querySelectorAll('[data-progress-metric]')].map(b => b.textContent), titulo: document.querySelector('.ap-student-evolution-plot p')?.textContent || '', tabela: [...document.querySelectorAll('.ap-student-evolution-table td:last-child')].map(t => t.textContent), opcoes: [...document.querySelectorAll('#studentEvolutionExercise option')].map(o => o.textContent)});
+    const sel = document.getElementById('studentEvolutionExercise'), cardio = [...sel.options].find(o => /Esteira/.test(o.textContent));
+    sel.value = cardio.value; sel.dispatchEvent(new Event('change')); const a = ler();
+    const sel2 = document.getElementById('studentEvolutionExercise'), musc = [...sel2.options].find(o => /Agachamento/.test(o.textContent));
+    sel2.value = musc.value; sel2.dispatchEvent(new Event('change')); const b = ler();
+    return {a, b};
+  });
+  conferir('professor: Evolução do aluno mostra "Tempo do cardio" com 16 e 21,5 min', JSON.stringify(evo.a.botoes) === '["Tempo do cardio"]' && JSON.stringify(evo.a.tabela) === '["21,5 min","16 min"]' && /Minutos feitos pelo aluno/.test(evo.a.titulo), JSON.stringify(evo.a));
+  conferir('professor: musculação continua com Cargas e Repetições (40 kg)', JSON.stringify(evo.b.botoes) === '["Cargas","Repetições da ficha"]' && JSON.stringify(evo.b.tabela) === '["40 kg","40 kg"]', JSON.stringify(evo.b));
+  await page.evaluate(() => { const sel = document.getElementById('studentEvolutionExercise'); sel.value = [...sel.options].find(o => /Esteira/.test(o.textContent)).value; sel.dispatchEvent(new Event('change')); document.querySelector('.ap-student-evolution-metrics').scrollIntoView(); });
+  await foto(page, 'professor-evolucao-cardio');
+  await page.evaluate(() => { closeDialog('studentEvolutionDialog'); delete window.APWorkoutSync; delete state.students.find(s => s.id === 's1').firebaseUid; });
   await page.evaluate(() => { workoutPlanId = 'p1'; openWorkoutDay('d1'); }).catch(() => {});
   await page.clock.runFor(500);
   let tela = await page.evaluate(() => ({texto: document.querySelector('.ap-cardio-suggestion')?.innerText || null, rotulos: [...document.querySelectorAll('.ap-cardio-duration')].map(n => n.textContent)}));

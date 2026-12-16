@@ -147,12 +147,14 @@ const CADEIA = [
   ['1.12.366', 'AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json', 'ca923577762e9f0189d06950b2368fdcb91fff21ec3a552fefe02a3ddd157648', 'main'],
   ['1.12.367', 'AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json', '5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd', 'main'],
   ['1.12.368', 'AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json', '50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b', 'main'],
-  ['1.12.370', 'AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json', 'a3fc24218d404c4d4b9e23ecb79eaabca554a44d86953d50ff7769e188133fc3', 'main'],
+  ['1.12.370', 'AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json', '8897ef2abf856483b65b0d87cd3fea64332888c9dbe2141b65f2bc705d78b0b0', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
   ['AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json', 'effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c'],
   ['AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json', 'fe66f2a859a29a075010bfdef328d1a1e9d10779c71cd5c040a3dfdb19fc91f0'],
+  // Substitui a de cima (PR #248): mesmos dois blocos, a partir da referência 1.12.369. Gerada por tools/copiar-ficha-e-treino/gerar.cjs.
+  ['AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json', 'e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],

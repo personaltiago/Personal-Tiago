@@ -7,8 +7,8 @@
   "impressao": "664205819718df6c6ae52c5306d2793f7e020f8ad64e5f2e1ccfe1d1227c5e10"
  },
  "pedido": "Tiago (16/12/2026): no cardio, o tempo que o professor coloca é a meta; ao chegar nela desperta e, se o aluno não parar, continua contando, para ver a evolução e entrar num sistema de metas que aumentam. Depois da proposta do Claude (meta mínima, Finalizar, limite, confirmação \"Você fez mesmo...?\", tempo fixo por exercício, evolução e sugestão de nova meta aprovada pelo professor): \"pode fazer tudo que você falou ... faz um faz dois faz três\", com limite máximo de 1 hora. Depois, sobre o filtro do Firebase que descartava o tempo do cardio dos treinos que o aluno faz sozinho no app: \"Pode fazer tô autorizando eu gostei ficou legal\".",
- "aprovado_por": "Tiago, 16/12/2026, nesta conversa: pedido específico sobre o cronômetro do cardio (área protegida: cronômetros e alarmes) e autorização explícita para mexer no filtro do Firebase (ap-servidor-firebase e ap-progress-sync-source) só para guardar o tempo do cardio. Mesclar, assinar e publicar continuam dependendo da aprovação dele no PR.",
- "gerador": "tools/gerar-370.cjs (blocos novos em tools/cardio-meta-370/; ap-student-finish-control, ap-student-model, ap-servidor-firebase e ap-progress-sync-source por trocas de texto conferidas)",
+ "aprovado_por": "Tiago, 16/12/2026, nesta conversa: pedido específico sobre o cronômetro do cardio (área protegida: cronômetros e alarmes) e autorização explícita para mexer no filtro do Firebase (ap-servidor-firebase, ap-progress-sync-source e a cópia ap-student-progress-model do professor) só para guardar o tempo do cardio. Mesclar, assinar e publicar continuam dependendo da aprovação dele no PR.",
+ "gerador": "tools/gerar-370.cjs (blocos novos em tools/cardio-meta-370/; ap-student-finish-control, ap-student-model, ap-servidor-firebase, ap-progress-sync-source, ap-student-progress-model e ap-teacher-student-progress por trocas de texto conferidas; ap-servidor-firebase igual a tools/servidor-firebase/ponte.js)",
  "alteracoes": [
   {
    "pagina": "index.html",
@@ -56,8 +56,8 @@
    "pagina": "index.html",
    "id": "ap-progress-sync-source",
    "antes": "40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34",
-   "motivo": "Firebase (autorizado pelo Tiago em 16/12/2026): APStudentProgressModel.normalize, o filtro do aparelho antes do envio e ao ler a cópia local do professor, passa a manter performedSeconds e goalSeconds do cardio (mesma regra do servidor). A cópia diferente de cadastro.html (cadastro público, não envia nem lê treinos) não muda.",
-   "depois": "b1bea38217180466d287ca782c6139b802997b7f725d9c8e1c3521f58db7623d"
+   "motivo": "Firebase (autorizado pelo Tiago em 16/12/2026): APStudentProgressModel.normalize, o filtro do aparelho antes do envio e ao ler a cópia local do professor, passa a manter performedSeconds e goalSeconds do cardio (mesma regra do servidor); points() ganha o dado \"time\" (minutos feitos, uma casa decimal) para o gráfico do professor. A cópia diferente de cadastro.html (cadastro público, não envia nem lê treinos) não muda.",
+   "depois": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93"
   },
   {
    "pagina": "professor.html",
@@ -86,6 +86,20 @@
    "antes": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
    "motivo": "Firebase (autorizado pelo Tiago em 16/12/2026; cópia idêntica nas duas páginas): normalizedWorkout, o filtro do envio do treino pelo aluno (/api/student-workout) e da leitura pelo professor (/api/student-workouts e evolução), passa a manter no exercício de cardio performedSeconds e goalSeconds (inteiros de 1 a 86400; qualquer outro valor é descartado). Nenhum outro campo, regra, coleção ou permissão muda; treinos já enviados não mudam.",
    "depois": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b"
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-student-progress-model",
+   "antes": "0489d9345b0aeef45ad9a4a48c223d0fb8eed4ffa8c86d2e5429e4304d421b55",
+   "motivo": "Cópia do professor do mesmo modelo (é o começo de ap-progress-sync-source; o gerador confere que continuam iguais): mantém performedSeconds e goalSeconds do cardio e ganha o dado \"time\" no points().",
+   "depois": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c"
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-teacher-student-progress",
+   "antes": "7e868a1eddd20c24546c6a42b897c4d601f583d089ee29b0a8dc40899c373864",
+   "motivo": "Evolução do aluno (professor): no exercício de cardio com tempo registrado pelo app, o gráfico mostra \"Tempo do cardio\" em minutos (com a tabela e o resumo) no lugar de Cargas/Repetições; nos outros exercícios nada muda. O foco depois do toque passa a usar ?. (o botão pode não existir no exercício seguinte).",
+   "depois": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f"
   }
  ],
  "remocoes": [],
