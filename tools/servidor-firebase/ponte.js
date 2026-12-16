@@ -53,6 +53,7 @@ function uidDoToken(token){try{const p=JSON.parse(atob(token.split('.')[1].repla
 
 // ---------- Mesmas validações do servidor antigo ----------
 function normalizedWorkout(record){
+ const cardioTime=ex=>Number.isInteger(ex.performedSeconds)&&ex.performedSeconds>0&&ex.performedSeconds<=86400&&Number.isInteger(ex.goalSeconds)&&ex.goalSeconds>0&&ex.goalSeconds<=86400?{performedSeconds:ex.performedSeconds,goalSeconds:ex.goalSeconds}:{};
  const text=(value,max=160)=>String(value??'').trim().slice(0,max);
  const numeric=value=>{if(typeof value!=='number'&&typeof value!=='string'||typeof value==='string'&&!/^\d+(?:[.,]\d+)?$/.test(value.trim()))return null;const number=Number(String(value).replace(',','.'));return Number.isFinite(number)&&number>=0&&number<=1000?number:null};
  const partial=record?.incomplete===true&&record.finishMode==='partial';
@@ -61,7 +62,7 @@ function normalizedWorkout(record){
  for(const ex of record.exerciseRecords){
   if(!ex||!text(ex.name)||!Array.isArray(ex.done)||!ex.done.length||ex.done.length>30||ex.done.some(value=>typeof value!=='boolean')||!partial&&ex.done.some(value=>value!==true))return null;
   const sets=ex.done.length;
-  exerciseRecords.push({exerciseId:text(ex.exerciseId),name:text(ex.name),sets,reps:text(ex.reps,40),targets:Array.from({length:sets},(_,i)=>text(ex.targets?.[i]??ex.reps,40)),loads:Array.from({length:sets},(_,i)=>numeric(ex.loads?.[i])),done:ex.done.slice()});
+  exerciseRecords.push({exerciseId:text(ex.exerciseId),name:text(ex.name),sets,reps:text(ex.reps,40),targets:Array.from({length:sets},(_,i)=>text(ex.targets?.[i]??ex.reps,40)),loads:Array.from({length:sets},(_,i)=>numeric(ex.loads?.[i])),done:ex.done.slice(),...cardioTime(ex)});
  }
  if(partial&&exerciseRecords.every(ex=>ex.done.every(value=>value===true)))return null;
  return {id:text(record.id),startedAt:record.startedAt,finishedAt:record.finishedAt,durationMs:record.finishedAt-record.startedAt,workoutName:text(record.workoutName||record.workoutSnapshot?.label),intensity:text(record.intensity,60),comment:text(record.comment,1000),incomplete:partial,
