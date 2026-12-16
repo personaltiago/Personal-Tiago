@@ -110,6 +110,7 @@
   "AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1571,6 +1572,23 @@
     "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49805028825 (sucesso), 16/12/2026, versão 1.12.376, a pedido do Tiago (\"pode mesclar e pode mandar atualização para os alunos\"). Registro #295 mesclado antes (4d3c1da).",
     "instalado": "não",
     "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/treino-longo-376); aparelho não testado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.377",
+   "sequencia": 483,
+   "arquivo": "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
+   "sha256": "32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192",
+   "origem": "main",
+   "titulo": "Evolução: tempo do cardio",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-377.cjs a partir da referência 1.12.376/482: tempo do cardio na Evolução. Aluno (aba Evolução): o cardio aparece pelo tempo feito em minutos (gráfico, cartão Tempo inicial/atual, detalhe com meta e tempo a mais). Professor (Evolução do treino, Cargas por exercício, Comparar todos e PDF): cardio em minutos, aula presencial e treino do app. Blocos: ap-progress-sync-source (b9aaade7… -> c04c768d…; a sincronização não muda) e ap-evolucao-primeira-carga (11e248a0… -> c695aab1…) em index.html; ap-teacher-student-progress (83acaf7a… -> 00d7fe9a…, trecho no fim) em professor.html. SHA-256 32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/cardio-tempo-evolucao-377); aparelho não testado."
    }
   }
  ],
@@ -9127,6 +9145,42 @@
    ],
    "depende_de": [
     "pacote-1-12-373-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
+   ]
+  },
+  {
+   "id": "pacote-1-12-377-evolucao-tempo-do-cardio",
+   "titulo": "Evolução: tempo do cardio",
+   "tipo": "pacote-completo",
+   "versao": "1.12.377",
+   "sequencia": 483,
+   "arquivo": "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-primeira-carga",
+     "area": "geral",
+     "antes": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
+     "depois": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93",
+     "depois": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+     "depois": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040"
+    }
+   ],
+   "depende_de": [
+    "complemento-evolucao-treinos-online",
+    "pacote-1-12-335-evolucao-pela-media-das-series-com-seta-de-subida-e-de-queda",
+    "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
    ]
   }
  ],
