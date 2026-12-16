@@ -113,6 +113,7 @@
   "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1625,6 +1626,23 @@
     "publicado": "não: só professor; o aluno não muda (o Tiago confirmou: \"essa atualização é só para mim professor\").",
     "instalado": "não",
     "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-ver-379); aparelho não testado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.380",
+   "sequencia": 486,
+   "arquivo": "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
+   "sha256": "3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d",
+   "origem": "main",
+   "titulo": "Perfil do aluno: foto encaixada",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-380.cjs a partir da referência 1.12.379/485: no Perfil do aluno (professor), a foto preenche o quadro inteiro, sem a faixa que sobrava em volta (padding padrão do botão, 1px 6px). Bloco de professor.html: ap-teacher-photo-sync (3491f162… -> 80a4ec0b…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não: só professor.",
+    "instalado": "não",
+    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-encaixe-380); aparelho não testado."
    }
   }
  ],
@@ -9288,6 +9306,26 @@
    ],
    "depende_de": [
     "base-1.12.273"
+   ]
+  },
+  {
+   "id": "pacote-1-12-380-perfil-do-aluno-foto-encaixada",
+   "titulo": "Perfil do aluno: foto encaixada",
+   "tipo": "pacote-completo",
+   "versao": "1.12.380",
+   "sequencia": 486,
+   "arquivo": "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-photo-sync",
+     "area": "geral",
+     "antes": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c",
+     "depois": "80a4ec0bf01802682ca04f01d22f6632604bf81809824cce3cd1a33a2f9077f8"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-379-perfil-do-aluno-foto-so-para-ver"
    ]
   }
  ],

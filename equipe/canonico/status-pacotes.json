@@ -725,6 +725,14 @@
       "publicado": "não: só professor; o aluno não muda (o Tiago confirmou: \"essa atualização é só para mim professor\").",
       "instalado": "não",
       "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-ver-379); aparelho não testado."
+    },
+    "1.12.380": {
+      "proposto": "sim: Claude, 16/12/2026, tools/gerar-380.cjs a partir da referência 1.12.379/485: no Perfil do aluno (professor), a foto preenche o quadro inteiro, sem a faixa que sobrava em volta (padding padrão do botão, 1px 6px). Bloco de professor.html: ap-teacher-photo-sync (3491f162… -> 80a4ec0b…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não: só professor.",
+      "instalado": "não",
+      "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-encaixe-380); aparelho não testado."
     }
   },
   "pendencias": [
