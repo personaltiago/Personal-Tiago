@@ -13,3 +13,7 @@ A renderização é decidida pelo WhatsApp: a imagem de 180 px pode produzir min
 
 ## Reversão
 Reverter as cinco linhas por PR, caso a miniatura não seja satisfatória. Sem alteração na main ou publicação por este assistente.
+
+
+## Validação e autorização — 16/12/2026
+O usuário mostrou captura real do WhatsApp com a miniatura de 180 px à esquerda e título completo, usando página temporária. Autorizou a publicação e solicitou assegurar a instalação dos alunos. A página de teste foi retirada da branch antes do merge. Verificada a documentação atual de site-aluno: APK exclusivo do professor; alunos Android e iPhone usam Firebase Hosting. Corrigidos os dois destinos da página de instalação para https://agenda-personal-bdb58.web.app/ e o texto Android para instalação web pelo Chrome. Preservados layout, logomarca, título e descrição. A publicação do site do aluno 1.12.376 foi comprovada pelo workflow 49805028825. Não houve instalação física dos dois sistemas nem verificação HTTP independente (consulta indisponível). Não altera APK, pacote assinado, Firebase ou dados. Reverter os metadados e destinos por PR, se necessário.
