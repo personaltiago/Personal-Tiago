@@ -11,15 +11,15 @@
   "motivo": "1.12.368 (seq 474) com o complemento \"Importar ficha completa de treino por texto\" (treino-texto-ficha-completa), numeração efetiva no aparelho 1.12.369/475: o Tiago mostrou a notificação \"Versão 1.12.369 instalada\" de 15/12/2026 06:48 (Cuiabá) no aparelho do professor e confirmou em 15/12/2026 que usa essa atualização no APK. O app numera a correção como instalada + 1, então a base no aparelho era o 1.12.368. Instalado, não validado: nenhum teste da importação no aparelho foi relatado. Antes: 1.12.363 (validado em 09/12/2026 07:18)."
  },
  "referencia": {
-  "id": "complemento-treino-texto-ficha-completa",
+  "id": "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
-  "sha256": "effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c",
-  "versao_efetiva": "1.12.369",
-  "sequencia_efetiva": 475,
-  "proxima_versao_livre": "1.12.370",
-  "proxima_sequencia_livre": 476,
-  "impressao": "664205819718df6c6ae52c5306d2793f7e020f8ad64e5f2e1ccfe1d1227c5e10"
+  "arquivo": "AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json",
+  "sha256": "8897ef2abf856483b65b0d87cd3fea64332888c9dbe2141b65f2bc705d78b0b0",
+  "versao_efetiva": "1.12.370",
+  "sequencia_efetiva": 476,
+  "proxima_versao_livre": "1.12.371",
+  "proxima_sequencia_livre": 477,
+  "impressao": "0f13b3b989edfa9849f12084b9d5ba8248aca64cac990849ef70a6b3c3e13ec7"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1453,9 +1453,9 @@
    "titulo": "Cardio: o tempo vira meta e o aluno pode continuar",
    "status": {
     "proposto": "sim: Claude, 16/12/2026, tools/gerar-370.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa): cardio com o tempo como meta (aviso na meta, tempo extra até Finalizar ou 1 hora, confirmação \"Você fez mesmo...?\"), opção Tempo fixo por exercício, tempo feito no histórico do aluno e nas aulas presenciais, sugestão de nova meta para o professor aplicar; o tempo do cardio dos treinos feitos sozinho no app chega ao professor (filtro do Firebase, autorizado pelo Tiago em 16/12) e entra na sugestão e no gráfico Evolução do aluno (Tempo do cardio). Blocos: ap-cardio-core e ap-cardio-style (duas cópias), ap-cardio-student, ap-student-finish-control, ap-student-model, ap-progress-sync-source, ap-servidor-firebase (duas cópias, igual a tools/servidor-firebase/ponte.js), ap-cardio-teacher, ap-student-progress-model, ap-teacher-student-progress. SHA-256 8897ef2abf856483b65b0d87cd3fea64332888c9dbe2141b65f2bc705d78b0b0",
-    "aprovado": "não",
-    "assinado": "não",
-    "publicado": "não",
+    "aprovado": "sim: Tiago, 16/12/2026 (\"pode assinar o 1.12.370 primeiro\"); PR #279 mesclado em 16/12/2026 03:42 UTC (merge f1b31b6).",
+    "assinado": "sim: execução 49712217475 do workflow de assinatura (sucesso, com a conferência antes de assinar), release conteudo-49712217475-1: AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar-Assinado.agenda.json, 21743990 bytes, SHA-256 a331794e0ba58f79380b4d10a3f40587529be1d3cff0e6bae5798b0db7bf704e (conferido pelo Claude em 16/12/2026: igual ao arquivo da raiz mais agendaSignature).",
+    "publicado": "não: o site do aluno ainda serve 1.12.368; publicar só com aprovação do Tiago.",
     "instalado": "não",
     "validado": "não"
    }
@@ -1469,7 +1469,7 @@
     "vezes": 1
    },
    "ap-servidor-firebase": {
-    "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
     "area": "geral",
     "vezes": 1
    },
@@ -1654,7 +1654,7 @@
     "vezes": 1
    },
    "ap-cardio-core": {
-    "hash": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+    "hash": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
     "area": "geral",
     "vezes": 1
    },
@@ -1669,7 +1669,7 @@
     "vezes": 1
    },
    "ap-student-model": {
-    "hash": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+    "hash": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab",
     "area": "alunos",
     "vezes": 1
    },
@@ -1774,7 +1774,7 @@
     "vezes": 1
    },
    "ap-cardio-style": {
-    "hash": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+    "hash": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
     "area": "geral",
     "vezes": 1
    },
@@ -1849,7 +1849,7 @@
     "vezes": 1
    },
    "ap-cardio-student": {
-    "hash": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef",
+    "hash": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
     "area": "alunos",
     "vezes": 1
    },
@@ -1869,7 +1869,7 @@
     "vezes": 1
    },
    "ap-student-finish-control": {
-    "hash": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
+    "hash": "d3a91876ac0b41d98fc2142b99c85cec74c0a29b45a8a17340e9bbb3fa6cbd1a",
     "area": "alunos",
     "vezes": 1
    },
@@ -2054,7 +2054,7 @@
     "vezes": 1
    },
    "ap-progress-sync-source": {
-    "hash": "40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34",
+    "hash": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93",
     "area": "evolucao",
     "vezes": 1
    },
@@ -2176,7 +2176,7 @@
     "vezes": 1
    },
    "ap-servidor-firebase": {
-    "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
     "area": "geral",
     "vezes": 1
    },
@@ -2366,7 +2366,7 @@
     "vezes": 1
    },
    "ap-cardio-core": {
-    "hash": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+    "hash": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
     "area": "geral",
     "vezes": 1
    },
@@ -2576,7 +2576,7 @@
     "vezes": 1
    },
    "ap-cardio-style": {
-    "hash": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+    "hash": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
     "area": "geral",
     "vezes": 1
    },
@@ -2616,7 +2616,7 @@
     "vezes": 1
    },
    "ap-cardio-teacher": {
-    "hash": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c",
+    "hash": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc",
     "area": "professor",
     "vezes": 1
    },
@@ -2736,12 +2736,12 @@
     "vezes": 1
    },
    "ap-student-progress-model": {
-    "hash": "0489d9345b0aeef45ad9a4a48c223d0fb8eed4ffa8c86d2e5429e4304d421b55",
+    "hash": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
     "area": "evolucao",
     "vezes": 1
    },
    "ap-teacher-student-progress": {
-    "hash": "7e868a1eddd20c24546c6a42b897c4d601f583d089ee29b0a8dc40899c373864",
+    "hash": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
     "area": "evolucao",
     "vezes": 1
    },
@@ -3456,6 +3456,10 @@
    {
     "hash": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-cardio-sound": [
@@ -3490,6 +3494,10 @@
    {
     "hash": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
     "desde": "1.12.365"
+   },
+   {
+    "hash": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-student-areas-css": [
@@ -3628,6 +3636,10 @@
    {
     "hash": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-workout-audio-options-css": [
@@ -3716,6 +3728,10 @@
    {
     "hash": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-student-ui": [
@@ -3750,6 +3766,10 @@
    {
     "hash": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "d3a91876ac0b41d98fc2142b99c85cec74c0a29b45a8a17340e9bbb3fa6cbd1a",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-workout-security-rules": [
@@ -3966,6 +3986,10 @@
    {
     "hash": "40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-progress-sync-loader": [
@@ -4372,6 +4396,10 @@
    {
     "hash": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|ap-cardio-sound": [
@@ -4626,6 +4654,10 @@
    {
     "hash": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|ap-video-duplicate-style": [
@@ -4674,6 +4706,10 @@
    {
     "hash": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|agenda-drag-reorder-css": [
@@ -4826,12 +4862,20 @@
    {
     "hash": "0489d9345b0aeef45ad9a4a48c223d0fb8eed4ffa8c86d2e5429e4304d421b55",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|ap-teacher-student-progress": [
    {
     "hash": "7e868a1eddd20c24546c6a42b897c4d601f583d089ee29b0a8dc40899c373864",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|ap-colored-cards-css": [
@@ -5814,6 +5858,10 @@
    {
     "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
     "desde": "1.12.360"
+   },
+   {
+    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|ap-servidor-firebase": [
@@ -5836,6 +5884,10 @@
    {
     "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
     "desde": "1.12.360"
+   },
+   {
+    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+    "desde": "1.12.370"
    }
   ],
   "cadastro.html|ap-servidor-firebase": [
@@ -8699,10 +8751,10 @@
      "area": "alunos",
      "antes": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
      "depois": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "conflito"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "conflito"
   },
   {
    "id": "correcao-professor-copiar-ficha-e-treino",
