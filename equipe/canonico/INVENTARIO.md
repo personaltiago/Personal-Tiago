@@ -179,6 +179,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 |---|---|---|---|---|---|---|
 | `correcao-treino-texto-ficha-completa` | Importacao-Ficha-Treino-Completa-Para-Revisar | professor/exercicios | professor:ap-treino-texto-css, professor:ap-treino-texto | aplicável | presente | presente |
 | `correcao-professor-copiar-treino` | Copiar-Treino-Para-Revisar | professor/exercicios | professor:ap-workout-export-model, professor:ap-workout-export-css | aplicável | aplicável | aplicável |
+| `correcao-treino-abre-em-andamento` | Treino-Abrir-Em-Andamento-Para-Revisar | alunos/treinos | index:ap-student-finish-control | aplicável | aplicável | **conflito** |
 | `correcao-professor-copiar-ficha-e-treino` | Copiar-Ficha-E-Treino-Para-Revisar | professor/exercicios | professor:ap-workout-export-model, professor:ap-workout-export-css | aplicável | aplicável | aplicável |
 | `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída | evoluída |
 | `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | presente | presente | presente |

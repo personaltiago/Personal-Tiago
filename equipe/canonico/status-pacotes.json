@@ -651,6 +651,14 @@
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "não",
       "validado": "não"
+    },
+    "AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json": {
+      "proposto": "sim: PR #278 do Claude (16/12/2026, rascunho), correção por área agenda-patch/2 treino-abre-em-andamento (área alunos, módulo treinos) sobre a referência 1.12.369/475; muda só ap-student-finish-control em index.html; SHA-256 5d6b74ca5fa5b6dd9faf533848e2c257ee590cf576502039d517a6e1f85c814d; antes 775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821, depois 891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69.",
+      "aprovado": "não: aguardando o teste do Tiago e a autorização de merge, assinatura e publicação.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: testes automáticos passaram (verificador, mecanismo real, funcionalidades). Navegador não alcançou a tela de treinos (login Firebase). Aparelho não testado."
     }
   },
   "pendencias": [

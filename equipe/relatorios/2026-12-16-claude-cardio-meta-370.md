@@ -80,6 +80,15 @@ do aluno por um embrulho de `APStudentModel.makeArea` dentro de `ap-cardio-teach
 **O que se perde:** nada. O cardio que já existia muda de comportamento (passa a ser meta mínima); para manter o antigo num exercício,
 o professor marca "Tempo fixo".
 
+## Dependência com a correção `treino-abre-em-andamento` (#278)
+A #278 (mesclada na `main` em 16/12, ainda **não assinada**) também muda `ap-student-finish-control`, a partir do mesmo bloco da
+referência (`775a2c1e…`). Conferido: ela só **acrescenta** um trecho ao fim do bloco (redefine `openWorkouts`, `openExerciseHub` e
+`exerciseBack`) e o 1.12.370 troca trechos do meio; o bloco com as duas seria o deste pacote mais o trecho dela (`097d4cb4…`).
+Não há conflito de texto nem de função, mas há de **ordem**: a que for assinada primeiro muda a base da outra.
+- Se a #278 for assinada antes: gerar o 1.12.370 de novo a partir da referência nova (o gerador recusa o hash antigo de propósito).
+- Se o 1.12.370 for assinado antes: refazer a #278 sobre ele (antes = `d3a91876…`).
+O 1.12.370 **não** inclui a #278, porque ela não está na referência e é outra funcionalidade (CLAUDE.md §2.3 e §2.6).
+
 ## Verificado [V] (16/12/2026, nesta branch)
 - `python3 -I tools/montar-zip-android.py`: ZIP montado (166 arquivos).
 - `verificar-pacote.cjs --modo pr`: **aprovado** (13 alterações autorizadas, nada mais).
