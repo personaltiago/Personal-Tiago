@@ -664,14 +664,14 @@
       "proposto": "sim: Claude, 16/12/2026, tools/gerar-371.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa), sem o 1.12.370 (cardio, só proposto): leva aos alunos a correção treino-abre-em-andamento (Treino abre o treino iniciado nas últimas 4 horas; a seta da lista volta para a seleção). Muda só ap-student-finish-control em index.html (775a2c1e… -> 891e61a0…, o mesmo texto da correção assinada); SHA-256 3420dd5aeb51ac357638f1d6fcc3983621e791b9c784a14adbaf218cfad60c7c.",
       "aprovado": "sim: o Tiago pediu a publicação para os alunos (16/12/2026: \"Sim eu quero\" e \"Publicar só a correção do treino como 1.12.371\"); PR #282 mesclado (squash 48ba05c).",
       "assinado": "sim: execução 49713927982 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49713927982-1: AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar-Assinado.agenda.json, 21703962 bytes, SHA-256 ffe59e985f995c55371619c3f7fcd0fa1fd9aabbaaee5d4384591e89ca09a7ca; sem a assinatura, idêntico ao proposto 3420dd5a… (conferido pelo Claude em 16/12/2026).",
-      "publicado": "não",
+      "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49714689808 (sucesso), 16/12/2026 ~00h01 (Cuiabá), versão 1.12.371.",
       "instalado": "não",
-      "validado": "não: testes automáticos (ver ESTADO); a tela de treinos não foi alcançada no navegador (login Firebase); aparelho não testado."
+      "validado": "parcial: o Tiago testou no aparelho pelo site do aluno (16/12/2026): \"testei, iniciei o treino, aí saí; quando eu clico em treino já entro direto\". Não confirmados no aparelho: a seta voltando para a seleção, o prazo de 4 horas e o descanso em andamento (cobertos só pelo teste no Chromium)."
     },
     "1.12.372": {
       "proposto": "sim: Claude, 16/12/2026, tools/gerar-372.cjs a partir da referência 1.12.371/477, sem o 1.12.370 (cardio): com treino em andamento (iniciado nas últimas 4 horas), o cartão do Início mostra esse treino com \"Treino em andamento\" e \"Continuar treino\". Muda ap-student-finish-control (891e61a0… -> 752d8ec9…) e ap-student-ui (9e621487… -> b79b11d5…) em index.html; SHA-256 9b366629cdb4d087260a5256950f06dc0b2199e3a28129fa1a7a3fdaefba947a.",
-      "aprovado": "não: aguardando a autorização do Tiago para merge, assinatura e publicação.",
-      "assinado": "não",
+      "aprovado": "sim: o Tiago pediu o envio aos alunos (16/12/2026: \"Pode enviar para os alunos\"); PR #285 mesclado (squash 9d7648c).",
+      "assinado": "sim: execução 49777515581 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49777515581-1: AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar-Assinado.agenda.json, 21704194 bytes, SHA-256 9e14e290af9f990e7d04a0a7d72134788b76d674c4124249c7b3ffe15fcaeeba; sem a assinatura, idêntico ao proposto 9b366629… (conferido pelo Claude em 16/12/2026).",
       "publicado": "não",
       "instalado": "não",
       "validado": "não: teste no Chromium aprovado; aparelho não testado."
