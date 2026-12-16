@@ -664,9 +664,9 @@
       "proposto": "sim: Claude, 16/12/2026, tools/gerar-371.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa), sem o 1.12.370 (cardio, só proposto): leva aos alunos a correção treino-abre-em-andamento (Treino abre o treino iniciado nas últimas 4 horas; a seta da lista volta para a seleção). Muda só ap-student-finish-control em index.html (775a2c1e… -> 891e61a0…, o mesmo texto da correção assinada); SHA-256 3420dd5aeb51ac357638f1d6fcc3983621e791b9c784a14adbaf218cfad60c7c.",
       "aprovado": "sim: o Tiago pediu a publicação para os alunos (16/12/2026: \"Sim eu quero\" e \"Publicar só a correção do treino como 1.12.371\"); PR #282 mesclado (squash 48ba05c).",
       "assinado": "sim: execução 49713927982 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49713927982-1: AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar-Assinado.agenda.json, 21703962 bytes, SHA-256 ffe59e985f995c55371619c3f7fcd0fa1fd9aabbaaee5d4384591e89ca09a7ca; sem a assinatura, idêntico ao proposto 3420dd5a… (conferido pelo Claude em 16/12/2026).",
-      "publicado": "não",
+      "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49714689808 (sucesso), 16/12/2026 ~00h01 (Cuiabá), versão 1.12.371.",
       "instalado": "não",
-      "validado": "não: testes automáticos (ver ESTADO); a tela de treinos não foi alcançada no navegador (login Firebase); aparelho não testado."
+      "validado": "parcial: o Tiago testou no aparelho pelo site do aluno (16/12/2026): \"testei, iniciei o treino, aí saí; quando eu clico em treino já entro direto\". Não confirmados no aparelho: a seta voltando para a seleção, o prazo de 4 horas e o descanso em andamento (cobertos só pelo teste no Chromium)."
     }
   },
   "pendencias": [
