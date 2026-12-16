@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-copiar-ficha-e-treino",
+    "impressao": "b2addadaeea02d9e748783f3cf850e7c55a357092205ab3a727828322a739482"
+  },
+  "pedido": "Tiago, 16/12/2026: \"o pessoal online quando eles registraram ... essas informações tem que vir para o meu também ... preciso saber da evolução dele se entrar pelo meu celular e ver só que não tá mostrando\"; depois \"pode montar a correção\".",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (16/12/2026). Mesclagem, assinatura e instalação aguardam aprovação dele no PR.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-student-progress",
+      "antes": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
+      "depois": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+      "motivo": "Treinos concluídos pelo aluno online (já sincronizados) entram, só para leitura, na Evolução do treino, na Evolução completa, no PDF e em \"Última execução\"; ao abrir a ficha ou a evolução, busca os treinos novos (no máximo a cada 10 minutos) e redesenha. Mantém o painel \"Evolução do aluno\" (conteúdo do bloco na referência, intacto, no início)."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

@@ -159,6 +159,9 @@ const CORRECOES = [
   ['AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json', '5d6b74ca5fa5b6dd9faf533848e2c257ee590cf576502039d517a6e1f85c814d'],
   // Substitui a de cima (PR #248): mesmos dois blocos, a partir da referência 1.12.369. Gerada por tools/copiar-ficha-e-treino/gerar.cjs.
   ['AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json', 'e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147'],
+  // Proposta em 16/12/2026 sobre a referência 1.12.374/480: treinos do aluno online na Evolução do professor (só leitura).
+  // Gerada por tools/evolucao-treinos-online/gerar.cjs.
+  ['AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json', '1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],

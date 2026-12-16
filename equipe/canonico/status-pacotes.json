@@ -684,6 +684,14 @@
       "publicado": "não",
       "instalado": "não",
       "validado": "não"
+    },
+    "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json": {
+      "proposto": "sim: PR do Claude (16/12/2026), correção por área agenda-patch/2 evolucao-treinos-online 1.0.0 (evolução · progresso) sobre a referência 1.12.374/480 (complemento-professor-copiar-ficha-e-treino); muda só ap-teacher-student-progress em professor.html (hashes na autorização equipe/canonico/alteracoes-autorizadas/evolucao-treinos-online.json); SHA-256 1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f. Gerada por tools/evolucao-treinos-online/gerar.cjs.",
+      "aprovado": "não: aguarda o Tiago no PR.",
+      "assinado": "não",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [
