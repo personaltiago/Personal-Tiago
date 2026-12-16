@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**16/12/2026 (Claude): registro. 1.12.377 instalado pelo Tiago no app do professor e testado no aparelho** ("testei no meu do professor apareceu ainda do aluno também"): o tempo do cardio aparece na Evolução do professor e do aluno. O canônico (último instalado no aparelho do Tiago) passa a 1.12.377/483.
+
 **16/12/2026 (Claude): registro. 1.12.377 publicado no site do aluno** (workflow Publicar site do aluno, execução 49811564545, sucesso), a pedido do Tiago; registro de aprovado/assinado (#298, 218159c) mesclado antes. Não instalado no professor (falta o Tiago instalar o pacote completo assinado) e não validado no aparelho.
 
 **16/12/2026 (Claude): registro. 1.12.377 (seq 483, tempo do cardio na Evolução) aprovado pelo Tiago ("pode mesclar e mandar atualização para os alunos"), mesclado (#297, 966cf88) e assinado (execução 49810294798, pré-lançamento conteudo-49810294798-1, 21.796.967 bytes, SHA-256 4a224e8c…18b1; sem a assinatura, idêntico ao proposto 32539c41…). A referência passa a ser o pacote completo 1.12.377/483; próxima versão livre 1.12.378/484.** A seguir: publicar no site do aluno (pedido do Tiago) e o Tiago instala o pacote completo no app do professor.

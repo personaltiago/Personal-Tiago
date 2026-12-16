@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.368",
-  "sequencia": 474,
-  "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
-  "sha256": "50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
+  "versao": "1.12.377",
+  "sequencia": 483,
+  "arquivo": "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
+  "sha256": "32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.368 (seq 474) com o complemento \"Importar ficha completa de treino por texto\" (treino-texto-ficha-completa), numeração efetiva no aparelho 1.12.369/475: o Tiago mostrou a notificação \"Versão 1.12.369 instalada\" de 15/12/2026 06:48 (Cuiabá) no aparelho do professor e confirmou em 15/12/2026 que usa essa atualização no APK. O app numera a correção como instalada + 1, então a base no aparelho era o 1.12.368. Instalado, não validado: nenhum teste da importação no aparelho foi relatado. Antes: 1.12.363 (validado em 09/12/2026 07:18)."
+  "motivo": "1.12.377 (seq 483), pacote completo assinado (conteudo-49810294798-1), instalado pelo Tiago no app do professor em 16/12/2026 (\"testei no meu do professor apareceu\"). Inclui tudo até o 1.12.376 e os complementos copiar-ficha-e-treino e evolucao-treinos-online."
  },
  "referencia": {
   "id": "pacote-1-12-377-evolucao-tempo-do-cardio",
@@ -1587,8 +1587,8 @@
     "aprovado": "sim: o Tiago pediu \"pode mesclar e mandar atualização para os alunos\" (16/12/2026); CI verde (fumaca e regressao); PR #297 mesclado (squash 966cf88).",
     "assinado": "sim: execução 49810294798 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49810294798-1: AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar-Assinado.agenda.json, 21796967 bytes, SHA-256 4a224e8cbd9fb6f63cecb7b8e72a20c7f3d35d6a1278f8efdcaf118150b418b1; sem a assinatura, idêntico ao proposto 32539c41… (conferido pelo Claude em 16/12/2026).",
     "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49811564545 (sucesso), 16/12/2026, versão 1.12.377, a pedido do Tiago (\"pode mesclar e mandar atualização para os alunos\"). Registro #298 mesclado antes (218159c).",
-    "instalado": "não",
-    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/cardio-tempo-evolucao-377); aparelho não testado."
+    "instalado": "sim: o Tiago instalou no app do professor e testou (16/12/2026: \"testei no meu do professor apareceu ainda do aluno também\").",
+    "validado": "parcial: o Tiago confirmou no aparelho (professor e aluno) que o tempo do cardio aparece na Evolução (16/12/2026). Demais casos (PDF, aula presencial, treino sem tempo) cobertos só pelo teste no Chromium."
    }
   }
  ],
