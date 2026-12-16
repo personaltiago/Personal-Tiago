@@ -11,15 +11,15 @@
   "motivo": "1.12.368 (seq 474) com o complemento \"Importar ficha completa de treino por texto\" (treino-texto-ficha-completa), numeração efetiva no aparelho 1.12.369/475: o Tiago mostrou a notificação \"Versão 1.12.369 instalada\" de 15/12/2026 06:48 (Cuiabá) no aparelho do professor e confirmou em 15/12/2026 que usa essa atualização no APK. O app numera a correção como instalada + 1, então a base no aparelho era o 1.12.368. Instalado, não validado: nenhum teste da importação no aparelho foi relatado. Antes: 1.12.363 (validado em 09/12/2026 07:18)."
  },
  "referencia": {
-  "id": "pacote-1-12-371-treino-abre-o-treino-em-andamento",
+  "id": "pacote-1-12-372-inicio-continuar-o-treino-em-andamento",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar.agenda.json",
-  "sha256": "3420dd5aeb51ac357638f1d6fcc3983621e791b9c784a14adbaf218cfad60c7c",
-  "versao_efetiva": "1.12.371",
-  "sequencia_efetiva": 477,
-  "proxima_versao_livre": "1.12.372",
-  "proxima_sequencia_livre": 478,
-  "impressao": "2c8758878383c7d4a3495d30ba97e9a6db8498073df7747d3750c801059bfb39"
+  "arquivo": "AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json",
+  "sha256": "9b366629cdb4d087260a5256950f06dc0b2199e3a28129fa1a7a3fdaefba947a",
+  "versao_efetiva": "1.12.372",
+  "sequencia_efetiva": 478,
+  "proxima_versao_livre": "1.12.373",
+  "proxima_sequencia_livre": 479,
+  "impressao": "6e68c788efdb5f64936f37bf016ca272866acafe4654b74ad732d7240ce26c92"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1474,9 +1474,9 @@
     "proposto": "sim: Claude, 16/12/2026, tools/gerar-371.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa), sem o 1.12.370 (cardio, só proposto): leva aos alunos a correção treino-abre-em-andamento (Treino abre o treino iniciado nas últimas 4 horas; a seta da lista volta para a seleção). Muda só ap-student-finish-control em index.html (775a2c1e… -> 891e61a0…, o mesmo texto da correção assinada); SHA-256 3420dd5aeb51ac357638f1d6fcc3983621e791b9c784a14adbaf218cfad60c7c.",
     "aprovado": "sim: o Tiago pediu a publicação para os alunos (16/12/2026: \"Sim eu quero\" e \"Publicar só a correção do treino como 1.12.371\"); PR #282 mesclado (squash 48ba05c).",
     "assinado": "sim: execução 49713927982 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49713927982-1: AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar-Assinado.agenda.json, 21703962 bytes, SHA-256 ffe59e985f995c55371619c3f7fcd0fa1fd9aabbaaee5d4384591e89ca09a7ca; sem a assinatura, idêntico ao proposto 3420dd5a… (conferido pelo Claude em 16/12/2026).",
-    "publicado": "não",
+    "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49714689808 (sucesso), 16/12/2026 ~00h01 (Cuiabá), versão 1.12.371.",
     "instalado": "não",
-    "validado": "não: testes automáticos (ver ESTADO); a tela de treinos não foi alcançada no navegador (login Firebase); aparelho não testado."
+    "validado": "parcial: o Tiago testou no aparelho pelo site do aluno (16/12/2026): \"testei, iniciei o treino, aí saí; quando eu clico em treino já entro direto\". Não confirmados no aparelho: a seta voltando para a seleção, o prazo de 4 horas e o descanso em andamento (cobertos só pelo teste no Chromium)."
    }
   },
   {
@@ -1489,8 +1489,8 @@
    "titulo": "Início: continuar o treino em andamento",
    "status": {
     "proposto": "sim: Claude, 16/12/2026, tools/gerar-372.cjs a partir da referência 1.12.371/477, sem o 1.12.370 (cardio): com treino em andamento (iniciado nas últimas 4 horas), o cartão do Início mostra esse treino com \"Treino em andamento\" e \"Continuar treino\". Muda ap-student-finish-control (891e61a0… -> 752d8ec9…) e ap-student-ui (9e621487… -> b79b11d5…) em index.html; SHA-256 9b366629cdb4d087260a5256950f06dc0b2199e3a28129fa1a7a3fdaefba947a.",
-    "aprovado": "não: aguardando a autorização do Tiago para merge, assinatura e publicação.",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago pediu o envio aos alunos (16/12/2026: \"Pode enviar para os alunos\"); PR #285 mesclado (squash 9d7648c).",
+    "assinado": "sim: execução 49777515581 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49777515581-1: AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar-Assinado.agenda.json, 21704194 bytes, SHA-256 9e14e290af9f990e7d04a0a7d72134788b76d674c4124249c7b3ffe15fcaeeba; sem a assinatura, idêntico ao proposto 9b366629… (conferido pelo Claude em 16/12/2026).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: teste no Chromium aprovado; aparelho não testado."
@@ -1890,7 +1890,7 @@
     "vezes": 1
    },
    "ap-student-ui": {
-    "hash": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
+    "hash": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
     "area": "alunos",
     "vezes": 1
    },
@@ -1905,7 +1905,7 @@
     "vezes": 1
    },
    "ap-student-finish-control": {
-    "hash": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
+    "hash": "752d8ec9ddcd94a2dd7778a33a04481852fb385c256a59d14592ff62f783144c",
     "area": "alunos",
     "vezes": 1
    },
@@ -3790,6 +3790,10 @@
    {
     "hash": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
     "desde": "1.12.368"
+   },
+   {
+    "hash": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
+    "desde": "1.12.372"
    }
   ],
   "index.html|ap-student-workout-audio": [
@@ -3810,6 +3814,10 @@
    {
     "hash": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
     "desde": "1.12.371"
+   },
+   {
+    "hash": "752d8ec9ddcd94a2dd7778a33a04481852fb385c256a59d14592ff62f783144c",
+    "desde": "1.12.372"
    }
   ],
   "index.html|ap-workout-security-rules": [
@@ -8923,10 +8931,10 @@
      "area": "alunos",
      "antes": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
      "depois": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-copiar-ficha-e-treino",
