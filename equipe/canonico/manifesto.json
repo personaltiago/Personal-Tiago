@@ -111,6 +111,7 @@
   "AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1589,6 +1590,23 @@
     "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49811564545 (sucesso), 16/12/2026, versão 1.12.377, a pedido do Tiago (\"pode mesclar e mandar atualização para os alunos\"). Registro #298 mesclado antes (218159c).",
     "instalado": "sim: o Tiago instalou no app do professor e testou (16/12/2026: \"testei no meu do professor apareceu ainda do aluno também\").",
     "validado": "parcial: o Tiago confirmou no aparelho (professor e aluno) que o tempo do cardio aparece na Evolução (16/12/2026). Demais casos (PDF, aula presencial, treino sem tempo) cobertos só pelo teste no Chromium."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.378",
+   "sequencia": 484,
+   "arquivo": "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
+   "sha256": "1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4",
+   "origem": "main",
+   "titulo": "Financeiro: alunos sem mensalidade",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-378.cjs a partir da referência 1.12.377/483: Financeiro do professor com a aba \"Sem mensalidade\" (alunos ativos sem vencimento ou sem valor) e o aviso \"N alunos sem mensalidade · Ver\"; vencimento e valor preenchidos ali mesmo. Blocos de professor.html: ap-finance-wallet (3e09a26b… -> 87704340…, trecho no fim) e ap-finance-wallet-css (b5a7c4d9… -> d8fb4101…, regras no fim). index, avaliacoes e cadastro iguais. SHA-256 1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/financeiro-sem-mensalidade-378); aparelho não testado."
    }
   }
  ],
@@ -9193,6 +9211,33 @@
     "complemento-evolucao-treinos-online",
     "pacote-1-12-335-evolucao-pela-media-das-series-com-seta-de-subida-e-de-queda",
     "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
+   ]
+  },
+  {
+   "id": "pacote-1-12-378-financeiro-alunos-sem-mensalidade",
+   "titulo": "Financeiro: alunos sem mensalidade",
+   "tipo": "pacote-completo",
+   "versao": "1.12.378",
+   "sequencia": 484,
+   "arquivo": "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-finance-wallet-css",
+     "area": "pagamentos",
+     "antes": "b5a7c4d96b930c0f24b8982d839581371661eb81281210b057af66d761c6b32c",
+     "depois": "d8fb410114abb7d106c216a62e9ffe8fbefb02288bb375dd679027de01fe90c7"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-finance-wallet",
+     "area": "pagamentos",
+     "antes": "3e09a26bfe4b92e26ad55464e20b14dd9dfabbb32be2db52069e8cc1791a0e91",
+     "depois": "877043407c1b1b8c9d0f0964e2f55207ace468429b42c44da18b12039ad10331"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
    ]
   }
  ],
