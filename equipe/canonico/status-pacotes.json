@@ -720,9 +720,9 @@
     },
     "1.12.379": {
       "proposto": "sim: Claude, 17/12/2026, tools/gerar-379.cjs a partir da referência 1.12.378/484: no Perfil do aluno (professor), tocar na foto de aluno com conta no aplicativo só amplia a foto num quadrado, sem trocar nem remover; aluno sem conta continua com a troca pelo professor. Bloco de professor.html: ap-teacher-photo-sync (885404f2… -> 3491f162…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3.",
-      "aprovado": "não",
-      "assinado": "não",
-      "publicado": "não",
+      "aprovado": "sim: o Tiago pediu \"pode mesclar o 304 quando o CI passar\" (16/12/2026); CI verde (fumaca e regressao); PR #304 mesclado (squash 1eb1fd2).",
+      "assinado": "sim: execução 49842610411 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49842610411-1: AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar-Assinado.agenda.json, 21808986 bytes, SHA-256 785dab4b36ca1831cda2be74bc66f668f5588efd740be3bd63c8257c31df1962; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
+      "publicado": "não: só professor; o aluno não muda (o Tiago confirmou: \"essa atualização é só para mim professor\").",
       "instalado": "não",
       "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-ver-379); aparelho não testado."
     }
