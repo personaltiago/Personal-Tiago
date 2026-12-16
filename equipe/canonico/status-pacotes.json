@@ -712,8 +712,8 @@
     },
     "1.12.378": {
       "proposto": "sim: Claude, 16/12/2026, tools/gerar-378.cjs a partir da referência 1.12.377/483: Financeiro do professor com a aba \"Sem mensalidade\" (alunos ativos sem vencimento ou sem valor) e o aviso \"N alunos sem mensalidade · Ver\"; vencimento e valor preenchidos ali mesmo. Blocos de professor.html: ap-finance-wallet (3e09a26b… -> 87704340…, trecho no fim) e ap-finance-wallet-css (b5a7c4d9… -> d8fb4101…, regras no fim). index, avaliacoes e cadastro iguais. SHA-256 1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4.",
-      "aprovado": "não",
-      "assinado": "não",
+      "aprovado": "sim: o Tiago pediu \"Pode fazer\" (16/12/2026) depois do CI verde (fumaca e regressao); PR #301 mesclado (squash c1bc8e2).",
+      "assinado": "sim: execução 49831169338 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49831169338-1: AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar-Assinado.agenda.json, 21805611 bytes, SHA-256 926a14de423de79634e3b5ee2ae70c7a17ee10b8996466b07d38501d8e4b2da3; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
       "publicado": "não",
       "instalado": "não",
       "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/financeiro-sem-mensalidade-378); aparelho não testado."
