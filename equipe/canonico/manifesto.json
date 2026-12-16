@@ -107,6 +107,7 @@
   "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1476,6 +1477,23 @@
     "publicado": "não",
     "instalado": "não",
     "validado": "não: testes automáticos (ver ESTADO); a tela de treinos não foi alcançada no navegador (login Firebase); aparelho não testado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.372",
+   "sequencia": 478,
+   "arquivo": "AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json",
+   "sha256": "9b366629cdb4d087260a5256950f06dc0b2199e3a28129fa1a7a3fdaefba947a",
+   "origem": "main",
+   "titulo": "Início: continuar o treino em andamento",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-372.cjs a partir da referência 1.12.371/477, sem o 1.12.370 (cardio): com treino em andamento (iniciado nas últimas 4 horas), o cartão do Início mostra esse treino com \"Treino em andamento\" e \"Continuar treino\". Muda ap-student-finish-control (891e61a0… -> 752d8ec9…) e ap-student-ui (9e621487… -> b79b11d5…) em index.html; SHA-256 9b366629cdb4d087260a5256950f06dc0b2199e3a28129fa1a7a3fdaefba947a.",
+    "aprovado": "não: aguardando a autorização do Tiago para merge, assinatura e publicação.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: teste no Chromium aprovado; aparelho não testado."
    }
   }
  ],
@@ -8802,6 +8820,34 @@
    ],
    "depende_de": [
     "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
+   ]
+  },
+  {
+   "id": "pacote-1-12-372-inicio-continuar-o-treino-em-andamento",
+   "titulo": "Início: continuar o treino em andamento",
+   "tipo": "pacote-completo",
+   "versao": "1.12.372",
+   "sequencia": 478,
+   "arquivo": "AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-ui",
+     "area": "alunos",
+     "antes": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
+     "depois": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
+     "depois": "752d8ec9ddcd94a2dd7778a33a04481852fb385c256a59d14592ff62f783144c"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
+    "pacote-1-12-371-treino-abre-o-treino-em-andamento"
    ]
   }
  ],

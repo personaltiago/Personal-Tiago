@@ -667,6 +667,14 @@
       "publicado": "não",
       "instalado": "não",
       "validado": "não: testes automáticos (ver ESTADO); a tela de treinos não foi alcançada no navegador (login Firebase); aparelho não testado."
+    },
+    "1.12.372": {
+      "proposto": "sim: Claude, 16/12/2026, tools/gerar-372.cjs a partir da referência 1.12.371/477, sem o 1.12.370 (cardio): com treino em andamento (iniciado nas últimas 4 horas), o cartão do Início mostra esse treino com \"Treino em andamento\" e \"Continuar treino\". Muda ap-student-finish-control (891e61a0… -> 752d8ec9…) e ap-student-ui (9e621487… -> b79b11d5…) em index.html; SHA-256 9b366629cdb4d087260a5256950f06dc0b2199e3a28129fa1a7a3fdaefba947a.",
+      "aprovado": "não: aguardando a autorização do Tiago para merge, assinatura e publicação.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: teste no Chromium aprovado; aparelho não testado."
     }
   },
   "pendencias": [
