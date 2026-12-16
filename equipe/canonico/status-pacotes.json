@@ -698,7 +698,7 @@
       "proposto": "sim: Claude, 16/12/2026, tools/gerar-376.cjs a partir da referência 1.12.375/481 (1.12.373 + complementos copiar-ficha-e-treino e evolucao-treinos-online): ao finalizar um treino aberto há mais de 2 horas, o aluno vê \"Você treinou mesmo Xh YYmin?\" (Sim / Corrigir o tempo em minutos / Voltar); o tempo informado fica no histórico e chega ao professor (startedAt salvo = fim − tempo informado). Substitui a ideia do PR #293 (fechado). Muda só ap-student-finish-control em index.html (253054b2… -> 121284b2…); professor.html, avaliacoes.html e cadastro.html iguais à referência. SHA-256 d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c.",
       "aprovado": "sim: o Tiago pediu \"mescle o 294 quando o CI passar\" (16/12/2026); CI verde (fumaca e regressao); PR #294 mesclado (squash 7874dc1).",
       "assinado": "sim: execução 49803748069 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49803748069-1: AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar-Assinado.agenda.json, 21789668 bytes, SHA-256 2b2c6b91ce9183e5521d9ddf89f0d108eb7b4e2af6443ae4e50736baf6277c7c; sem a assinatura, idêntico ao proposto d7438884… (conferido pelo Claude em 16/12/2026).",
-      "publicado": "não",
+      "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49805028825 (sucesso), 16/12/2026, versão 1.12.376, a pedido do Tiago (\"pode mesclar e pode mandar atualização para os alunos\"). Registro #295 mesclado antes (4d3c1da).",
       "instalado": "não",
       "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/treino-longo-376); aparelho não testado."
     }
