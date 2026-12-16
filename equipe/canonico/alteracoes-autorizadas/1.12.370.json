@@ -1,0 +1,72 @@
+{
+ "versao": "1.12.370",
+ "sequencia": 476,
+ "titulo": "Cardio: o tempo vira meta e o aluno pode continuar",
+ "base": {
+  "referencia": "complemento-treino-texto-ficha-completa",
+  "impressao": "664205819718df6c6ae52c5306d2793f7e020f8ad64e5f2e1ccfe1d1227c5e10"
+ },
+ "pedido": "Tiago (16/12/2026): no cardio, o tempo que o professor coloca é a meta; ao chegar nela desperta e, se o aluno não parar, continua contando, para ver a evolução e entrar num sistema de metas que aumentam. Depois da proposta do Claude (meta mínima, Finalizar, limite, confirmação \"Você fez mesmo...?\", tempo fixo por exercício, evolução e sugestão de nova meta aprovada pelo professor): \"pode fazer tudo que você falou ... faz um faz dois faz três\", com limite máximo de 1 hora.",
+ "aprovado_por": "Tiago, 16/12/2026, pedido específico sobre o cronômetro do cardio (área protegida: cronômetros e alarmes) nesta conversa. Mesclar, assinar e publicar continuam dependendo da aprovação dele no PR.",
+ "gerador": "tools/gerar-370.cjs (blocos novos em tools/cardio-meta-370/; ap-student-finish-control e ap-student-model por trocas de texto conferidas)",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-cardio-core",
+   "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+   "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+   "motivo": "Núcleo do cronômetro do cardio (cópia idêntica nas duas páginas): modo meta (padrão) ou tempo fixo; estados de tempo extra (extra/extraPaused) com limite de 1 hora (congela e pede confirmação); tempo feito (performed); pergunta \"Você fez mesmo...?\" quando passa da meta em 10 min ou metade dela; botão Finalizar e rótulo \"Meta:\"."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-model",
+   "antes": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+   "depois": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab",
+   "motivo": "Aluno: repassa cardioMode \"fixed\" da área publicada para o exercício (uma troca de texto)."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-cardio-style",
+   "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+   "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+   "motivo": "Estilos (cópia idêntica nas duas páginas) do tempo extra no mostrador, do botão Finalizar, da janela de confirmação, da linha Última vez/Melhor e da sugestão de nova meta."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-cardio-student",
+   "antes": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef",
+   "depois": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
+   "motivo": "Aluno: na meta o aviso toca uma vez, o exercício conta como feito e o tempo segue até Finalizar (ou 1 hora); tempo fixo como antes; Última vez/Melhor a partir do histórico do aparelho; pending/settle para a finalização do treino."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-finish-control",
+   "antes": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
+   "depois": "d3a91876ac0b41d98fc2142b99c85cec74c0a29b45a8a17340e9bbb3fa6cbd1a",
+   "motivo": "Aluno: antes de abrir a finalização, grava (com confirmação) o cardio que seguia depois da meta; o registro do treino guarda seconds = tempo feito, durationSeconds/goalSeconds = meta, performedSeconds e extraSeconds; o cartão do histórico mostra o tempo do cardio."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-cardio-core",
+   "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+   "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+   "motivo": "Núcleo do cronômetro do cardio (cópia idêntica nas duas páginas): modo meta (padrão) ou tempo fixo; estados de tempo extra (extra/extraPaused) com limite de 1 hora (congela e pede confirmação); tempo feito (performed); pergunta \"Você fez mesmo...?\" quando passa da meta em 10 min ou metade dela; botão Finalizar e rótulo \"Meta:\"."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-cardio-style",
+   "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+   "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+   "motivo": "Estilos (cópia idêntica nas duas páginas) do tempo extra no mostrador, do botão Finalizar, da janela de confirmação, da linha Última vez/Melhor e da sugestão de nova meta."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-cardio-teacher",
+   "antes": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c",
+   "depois": "b3464a0adb077c3c7d82684a56ca4bda425b913ba67f4a47810d63f94245e827",
+   "motivo": "Professor: campo \"Ao chegar no tempo\" (Meta mínima ou Tempo fixo) no formulário do Cardio; leva o modo para a área do aluno (embrulho de APStudentModel.makeArea, como ap-feedback-symbol); na aula presencial, meta + tempo extra + Finalizar, gravando o tempo feito; sugestão de nova meta (2 das 3 últimas com a meta atual acima em 10% e 1 min; sobe metade do excesso, 1 a 5 min, até 1 hora), aplicada só ao tocar em Aplicar."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

@@ -1,0 +1,86 @@
+'use strict';
+// Gera o pacote 1.12.370 (sem assinatura) a partir da referência 1.12.369/475 (pacote completo 1.12.368 + complemento
+// treino-texto-ficha-completa), montada por equipe/canonico/lib.cjs como o CI.
+// Pedido do Tiago (16/12/2026): no cardio, o tempo que o professor coloca passa a ser a META. Ao chegar nela o aviso toca e o aluno
+// pode continuar; o tempo extra é registrado (limite de 1 hora). Confirmação "Você fez mesmo X?" quando passa muito da meta.
+// Opção "Tempo fixo" por exercício. Evolução do tempo do cardio e sugestão de nova meta para o professor aprovar.
+// Muda: ap-cardio-core e ap-cardio-style (as duas cópias, mesmo texto), ap-cardio-student, ap-student-finish-control e
+// ap-student-model (index.html), ap-cardio-teacher (professor.html). Nada fora dos blocos; avaliacoes e cadastro iguais.
+const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), assert = require('node:assert/strict');
+const lib = require('../equipe/canonico/lib.cjs');
+const VERSION = '1.12.370', SEQUENCE = 476, BASE_VERSION = '1.12.369', BASE_SEQUENCE = 475;
+const TITLE = 'Cardio: o tempo vira meta e o aluno pode continuar';
+const SUMMARY = 'No cardio, o aviso toca na meta e o tempo extra é registrado (até 1 hora).';
+const NOTES = 'Cardio (aluno e professor): o tempo prescrito passa a ser a meta. Ao chegar nela, o aviso toca uma vez, o exercício conta como feito e o cronômetro continua; o aluno toca em Finalizar e o tempo feito fica registrado, com limite de 1 hora. Se o tempo passar muito da meta, o app pergunta "Você fez mesmo...?" e deixa salvar o tempo certo. Na ficha, o professor escolhe por exercício "Meta mínima" (padrão) ou "Tempo fixo" (para no tempo, como antes). O aluno vê a última vez e o melhor tempo; o professor vê o tempo feito nas aulas presenciais e recebe sugestão de nova meta, que só muda ao tocar em Aplicar. Não muda descanso, alarmes, notificações, Firebase nem dados de alunos. Inclui tudo do 1.12.369.';
+const DIR = path.join(__dirname, 'cardio-meta-370');
+const ler = f => fs.readFileSync(path.join(DIR, f), 'utf8');
+const sha = t => crypto.createHash('sha256').update(t, 'utf8').digest('hex');
+// SHA-256 do conteúdo de cada bloco na referência 1.12.369 (antes).
+const ANTES = {
+  'ap-cardio-core': '6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c',
+  'ap-cardio-style': '5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff',
+  'ap-cardio-student': 'e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef',
+  'ap-student-finish-control': '775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821',
+  'ap-student-model': '805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8',
+  'ap-cardio-teacher': 'e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c',
+};
+const RE = (tag, id) => new RegExp('(<' + tag + ' id="' + id + '"[^>]*>)([\\s\\S]*?)(</' + tag + '>)', 'g');
+function bloco(html, tag, id) {
+  const all = [...html.matchAll(RE(tag, id))];
+  assert.equal(all.length, 1, id + ' precisa aparecer uma vez');
+  return all[0][2];
+}
+function trocar(html, tag, id, depois) {
+  const antes = bloco(html, tag, id);
+  if (ANTES[id]) assert.equal(sha(antes), ANTES[id], id + ': o bloco na base não é o da referência 1.12.369');
+  return html.replace(RE(tag, id), (_, a, __, c) => a + depois + c);
+}
+function editar(texto, id, pares) {
+  for (const [velho, novo] of pares) {
+    assert.equal(texto.split(velho).length, 2, id + ': trecho esperado não encontrado uma vez: ' + velho.slice(0, 80));
+    texto = texto.replace(velho, () => novo);
+  }
+  return texto;
+}
+const FINISH = [
+  ["function open(){\n  if(saving||!account())return;",
+   "function open(){\n  if(saving||!account())return;\n  // 1.12.370: cardio que seguia depois da meta é finalizado (com a confirmação do tempo) antes de abrir a finalização.\n  if(global.APCardioStudent?.pending?.().length){global.APCardioStudent.settle().then(ok=>{if(ok)open()});return}"],
+  ["   const records=exercises.map((ex,index)=>({\n    ...(APCardio.is(ex)?{category:'Cardio',unit:'seconds',seconds:APCardio.duration(ex),durationSeconds:APCardio.duration(ex)}:{}),",
+   "   const cardio=Object.fromEntries(Object.entries(session.cardio||{}).map(([id,clock])=>[id,\n    clock?.status==='running'&&APCardio.matches(clock,clock.key,clock.durationSeconds)\n     ?{...clock,status:'paused',remainingMs:APCardio.remaining(clock,now),endAt:null}\n     :APCardio.extraState(clock)&&APCardio.matches(clock,clock.key,clock.durationSeconds)?APCardio.transition(clock,'finish',clock.key,clock.durationSeconds,now)||clock:clock\n   ]));\n   // 1.12.370: seconds = tempo feito; durationSeconds/goalSeconds = meta; performedSeconds só quando o cronômetro chegou ao fim.\n   const cardioRecord=ex=>{const goal=APCardio.duration(ex),clock=cardio[ex.id],real=clock?.status==='completed'&&APCardio.matches(clock,clock.key,goal)?APCardio.performed(clock):0;return {category:'Cardio',unit:'seconds',seconds:real||goal,durationSeconds:goal,goalSeconds:goal,...(real?{performedSeconds:real}:{}),...(real>goal?{extraSeconds:real-goal}:{})}};\n   const records=exercises.map((ex,index)=>({\n    ...(APCardio.is(ex)?cardioRecord(ex):{}),"],
+  ["   const cardio=Object.fromEntries(Object.entries(session.cardio||{}).map(([id,clock])=>[id,\n    clock?.status==='running'&&APCardio.matches(clock,clock.key,clock.durationSeconds)\n     ?{...clock,status:'paused',remainingMs:APCardio.remaining(clock,now),endAt:null}:clock\n   ]));\n",
+   ""],
+  ["   const facts=Math.round(record.durationMs/60000)+' minutos · '+(partial?completed+' de '+exercises.length+' exercícios concluídos':exercises.length+' exercícios');",
+   "   const cardio=exercises.filter(ex=>ex.category==='Cardio'&&Number.isInteger(ex.performedSeconds)&&ex.performedSeconds>0).map(ex=>ex.name+' '+APCardio.spoken(ex.performedSeconds)+(Number.isInteger(ex.goalSeconds)&&ex.performedSeconds>ex.goalSeconds?' (meta '+APCardio.spoken(ex.goalSeconds)+')':''));\n   const facts=Math.round(record.durationMs/60000)+' minutos · '+(partial?completed+' de '+exercises.length+' exercícios concluídos':exercises.length+' exercícios')+(cardio.length?' · '+cardio.join(' · '):'');"],
+];
+const MODEL = [
+  ['...(r.category?{category:r.category,durationSeconds:r.durationSeconds}:{})',
+   '...(r.category?{category:r.category,durationSeconds:r.durationSeconds,...("fixed"===r.cardioMode?{cardioMode:"fixed"}:{})}:{})'],
+];
+function gerar(base) {
+  assert.equal(base.version, BASE_VERSION); assert.equal(base.sequence, BASE_SEQUENCE);
+  const files = { ...base.files }, core = ler('ap-cardio-core.js'), style = ler('ap-cardio-style.css');
+  for (const pagina of ['index.html', 'professor.html']) {
+    files[pagina] = trocar(files[pagina], 'script', 'ap-cardio-core', core);
+    files[pagina] = trocar(files[pagina], 'style', 'ap-cardio-style', style);
+  }
+  let i = files['index.html'];
+  i = trocar(i, 'script', 'ap-cardio-student', ler('ap-cardio-student.js'));
+  i = trocar(i, 'script', 'ap-student-finish-control', editar(bloco(i, 'script', 'ap-student-finish-control'), 'ap-student-finish-control', FINISH));
+  i = trocar(i, 'script', 'ap-student-model', editar(bloco(i, 'script', 'ap-student-model'), 'ap-student-model', MODEL));
+  files['index.html'] = i;
+  files['professor.html'] = trocar(files['professor.html'], 'script', 'ap-cardio-teacher', ler('ap-cardio-teacher.js'));
+  for (const f of ['avaliacoes.html', 'cadastro.html']) assert.equal(files[f], base.files[f]);
+  const { agendaSignature, ...resto } = base;
+  return { ...resto, files, version: VERSION, sequence: SEQUENCE, notes: NOTES, update: { category: 'general', title: TITLE, summary: SUMMARY } };
+}
+function referencia() {
+  const manifesto = JSON.parse(fs.readFileSync(path.join(lib.RAIZ, 'equipe/canonico/manifesto.json'), 'utf8'));
+  return lib.referenciaEfetiva(manifesto);
+}
+if (require.main === module) {
+  const destino = path.join(lib.RAIZ, 'AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json');
+  const json = JSON.stringify(gerar(referencia()));
+  fs.writeFileSync(destino, json, { flag: process.argv.includes('--sobrescrever') ? 'w' : 'wx' });
+  console.log(destino, crypto.createHash('sha256').update(json).digest('hex'), json.length);
+}
+module.exports = { gerar, referencia, ANTES, sha };

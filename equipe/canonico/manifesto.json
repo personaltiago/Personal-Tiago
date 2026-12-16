@@ -105,6 +105,7 @@
   "AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
@@ -1438,6 +1439,23 @@
     "publicado": "não: só professor; não vai para o site do aluno.",
     "instalado": "sim: aparelho do professor, notificação \"Versão 1.12.369 instalada\" em 15/12/2026 06:48 (Cuiabá); confirmado pelo Tiago em 15/12/2026 (\"já estou usando no APK essa atualização\").",
     "validado": "não: nenhum teste da importação da ficha completa no aparelho relatado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.370",
+   "sequencia": 476,
+   "arquivo": "AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json",
+   "sha256": "64b1d0f406a309878549c4a47d3d02598fd978f61fc538969a8b601cd8969205",
+   "origem": "main",
+   "titulo": "Cardio: o tempo vira meta e o aluno pode continuar",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-370.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa): cardio com o tempo como meta (aviso na meta, tempo extra até Finalizar ou 1 hora, confirmação \"Você fez mesmo...?\"), opção Tempo fixo por exercício, tempo feito no histórico do aluno e nas aulas presenciais, sugestão de nova meta para o professor aplicar. Blocos: ap-cardio-core e ap-cardio-style (duas cópias), ap-cardio-student, ap-student-finish-control, ap-student-model, ap-cardio-teacher. SHA-256 64b1d0f406a309878549c4a47d3d02598fd978f61fc538969a8b601cd8969205",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -8498,6 +8516,76 @@
    ],
    "depende_de": [
     "pacote-1-12-314-treino-por-texto-e-orientacoes"
+   ]
+  },
+  {
+   "id": "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar",
+   "titulo": "Cardio: o tempo vira meta e o aluno pode continuar",
+   "tipo": "pacote-completo",
+   "versao": "1.12.370",
+   "sequencia": 476,
+   "arquivo": "AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-core",
+     "area": "geral",
+     "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+     "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-model",
+     "area": "alunos",
+     "antes": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+     "depois": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-style",
+     "area": "geral",
+     "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+     "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-student",
+     "area": "alunos",
+     "antes": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef",
+     "depois": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
+     "depois": "d3a91876ac0b41d98fc2142b99c85cec74c0a29b45a8a17340e9bbb3fa6cbd1a"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-core",
+     "area": "geral",
+     "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+     "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-style",
+     "area": "geral",
+     "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+     "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-teacher",
+     "area": "professor",
+     "antes": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c",
+     "depois": "b3464a0adb077c3c7d82684a56ca4bda425b913ba67f4a47810d63f94245e827"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao"
    ]
   }
  ],
