@@ -11,15 +11,15 @@
   "motivo": "1.12.368 (seq 474) com o complemento \"Importar ficha completa de treino por texto\" (treino-texto-ficha-completa), numeração efetiva no aparelho 1.12.369/475: o Tiago mostrou a notificação \"Versão 1.12.369 instalada\" de 15/12/2026 06:48 (Cuiabá) no aparelho do professor e confirmou em 15/12/2026 que usa essa atualização no APK. O app numera a correção como instalada + 1, então a base no aparelho era o 1.12.368. Instalado, não validado: nenhum teste da importação no aparelho foi relatado. Antes: 1.12.363 (validado em 09/12/2026 07:18)."
  },
  "referencia": {
-  "id": "complemento-professor-copiar-ficha-e-treino",
+  "id": "complemento-evolucao-treinos-online",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
-  "sha256": "e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147",
-  "versao_efetiva": "1.12.374",
-  "sequencia_efetiva": 480,
-  "proxima_versao_livre": "1.12.375",
-  "proxima_sequencia_livre": 481,
-  "impressao": "b2addadaeea02d9e748783f3cf850e7c55a357092205ab3a727828322a739482"
+  "arquivo": "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
+  "sha256": "1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f",
+  "versao_efetiva": "1.12.375",
+  "sequencia_efetiva": 481,
+  "proxima_versao_livre": "1.12.376",
+  "proxima_sequencia_livre": 482,
+  "impressao": "1ac8bd4db0156b3f051d2fd5ee9afba8416821f496ad2555bbf0ff18460a1df3"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1534,6 +1534,26 @@
     "validado": "não: Tiago não relatou quais itens testou no aparelho; testes no Chromium (360 e 390 px) e fumaça passaram, mas não contam como validação no aparelho.",
     "cadeia": "sim: registrada em 16/12/2026 como complemento do 1.12.373 (COMPLEMENTOS em gerar-manifesto.cjs), a pedido do Tiago (\"Pode abrir o PR para incluir a cópia na cadeia\"). Conferido pelo Claude: ap-workout-export-model (d4387ea7…) e ap-workout-export-css (e1a15e47…) do professor.html do 1.12.373 estão no estado \"antes\" da correção, que aplica sem conflito. Instalada sobre o 1.12.373 o app numera 1.12.374/480; por isso a referência passa a ser este complemento e a próxima versão livre passa a 1.12.375/481. No aparelho do Tiago ela foi instalada sobre um conteúdo anterior ao 1.12.373 (o botão \"Copiar ficha completa\" aparece na tela Alunos, print de 16/12/2026 07:39); o 1.12.373 ainda não foi instalado no professor."
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.375",
+   "sequencia": 481,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.373 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
+   "sha256": "1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f",
+   "origem": "main",
+   "base": "1.12.373",
+   "titulo": "Evolução com os treinos online dos alunos",
+   "status": {
+    "proposto": "sim: PR do Claude (16/12/2026), correção por área agenda-patch/2 evolucao-treinos-online 1.0.0 (evolução · progresso) sobre a referência 1.12.374/480 (complemento-professor-copiar-ficha-e-treino); muda só ap-teacher-student-progress em professor.html (hashes na autorização equipe/canonico/alteracoes-autorizadas/evolucao-treinos-online.json); SHA-256 1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f. Gerada por tools/evolucao-treinos-online/gerar.cjs.",
+    "aprovado": "sim: Tiago pediu \"pode mesclar o PR 291\" (16/12/2026); PR #291 mesclado (squash b47fa6c).",
+    "assinado": "sim: execução 49793270443 do workflow de assinatura (sucesso), pré-lançamento conteudo-49793270443-1: AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar-Assinado.agenda.json, 18343 bytes, SHA-256 111a5cf0faf3b024888f415a1ad98b9fb8eb1056f0d6267f6abd7fa3ed1490e0; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "sim: Tiago confirmou em 16/12/2026 (\"instalei e funcionou\") no aparelho do professor, com o arquivo assinado de conteudo-49793270443-1; prints de 08:23–08:24 mostram treinos de aluna online com \"Registrado pelo aluno no aplicativo\". Número de versão mostrado no aparelho não informado.",
+    "validado": "parcial: no aparelho, a Evolução do treino de uma aluna online mostra 6 treinos do app, cargas por exercício e tempo realizado (prints do Tiago, 16/12/2026). Não relatados: PDF, linha \"Última execução\" e Evolução completa.",
+    "cadeia": "sim: registrada em 16/12/2026 como complemento do 1.12.373, depois de \"Copiar ficha e treino\" (COMPLEMENTOS em gerar-manifesto.cjs). Sobre o 1.12.373 + cópia o app numera 1.12.375/481; a referência passa a este complemento e a próxima versão livre a 1.12.376/482."
+   }
   }
  ],
  "blocos": {
@@ -2816,7 +2836,7 @@
     "vezes": 1
    },
    "ap-teacher-student-progress": {
-    "hash": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
+    "hash": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
     "area": "evolucao",
     "vezes": 1
    },
@@ -4971,6 +4991,10 @@
    {
     "hash": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
     "desde": "1.12.370"
+   },
+   {
+    "hash": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+    "desde": "Evolucao-Treinos-Online-Para-Revisar"
    }
   ],
   "professor.html|ap-colored-cards-css": [
@@ -9042,6 +9066,26 @@
    "depende_de": [
     "base-1.12.273"
    ]
+  },
+  {
+   "id": "complemento-evolucao-treinos-online",
+   "titulo": "Evolução com os treinos online dos alunos",
+   "tipo": "complemento",
+   "versao": "1.12.375",
+   "sequencia": 481,
+   "arquivo": "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
+     "depois": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
+   ]
   }
  ],
  "correcoes": [
@@ -9164,10 +9208,10 @@
      "area": "evolucao",
      "antes": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
      "depois": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

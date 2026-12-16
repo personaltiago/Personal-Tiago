@@ -189,6 +189,9 @@ const COMPLEMENTOS = [
   // Registrado como passo da cadeia em 16/12/2026 sobre o 1.12.373 (os 2 blocos continuam no estado "antes") para o próximo
   // pacote completo não apagar "Copiar ficha completa" / "Copiar treino" do aparelho do professor.
   ['AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json', '1.12.373'],
+  // PR #291 (Claude, 16/12/2026), assinado na execução 49793270443 e instalado pelo Tiago no aparelho do professor (16/12/2026:
+  // "instalei e funcionou"). Sobre o 1.12.373 + cópia de ficha: muda só ap-teacher-student-progress (a cópia não toca esse bloco).
+  ['AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json', '1.12.373'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
