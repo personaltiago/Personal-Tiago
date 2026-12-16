@@ -11,15 +11,15 @@
   "motivo": "1.12.377 (seq 483), pacote completo assinado (conteudo-49810294798-1), instalado pelo Tiago no app do professor em 16/12/2026 (\"testei no meu do professor apareceu\"). Inclui tudo até o 1.12.376 e os complementos copiar-ficha-e-treino e evolucao-treinos-online."
  },
  "referencia": {
-  "id": "pacote-1-12-377-evolucao-tempo-do-cardio",
+  "id": "pacote-1-12-378-financeiro-alunos-sem-mensalidade",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
-  "sha256": "32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192",
-  "versao_efetiva": "1.12.377",
-  "sequencia_efetiva": 483,
-  "proxima_versao_livre": "1.12.378",
-  "proxima_sequencia_livre": 484,
-  "impressao": "c1afcc249e9e57f9421a654b42dfb7b89466fbc392b1b8dd13b09dd5f8bb9212"
+  "arquivo": "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
+  "sha256": "1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4",
+  "versao_efetiva": "1.12.378",
+  "sequencia_efetiva": 484,
+  "proxima_versao_livre": "1.12.379",
+  "proxima_sequencia_livre": 485,
+  "impressao": "5294d11fce996cfcf966c1b8d34cce0abc64e54e139f2c21c398fbeb3fd712a7"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1602,8 +1602,8 @@
    "titulo": "Financeiro: alunos sem mensalidade",
    "status": {
     "proposto": "sim: Claude, 16/12/2026, tools/gerar-378.cjs a partir da referência 1.12.377/483: Financeiro do professor com a aba \"Sem mensalidade\" (alunos ativos sem vencimento ou sem valor) e o aviso \"N alunos sem mensalidade · Ver\"; vencimento e valor preenchidos ali mesmo. Blocos de professor.html: ap-finance-wallet (3e09a26b… -> 87704340…, trecho no fim) e ap-finance-wallet-css (b5a7c4d9… -> d8fb4101…, regras no fim). index, avaliacoes e cadastro iguais. SHA-256 1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4.",
-    "aprovado": "não",
-    "assinado": "não",
+    "aprovado": "sim: o Tiago pediu \"Pode fazer\" (16/12/2026) depois do CI verde (fumaca e regressao); PR #301 mesclado (squash c1bc8e2).",
+    "assinado": "sim: execução 49831169338 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49831169338-1: AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar-Assinado.agenda.json, 21805611 bytes, SHA-256 926a14de423de79634e3b5ee2ae70c7a17ee10b8996466b07d38501d8e4b2da3; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/financeiro-sem-mensalidade-378); aparelho não testado."
@@ -2600,7 +2600,7 @@
     "vezes": 1
    },
    "ap-finance-wallet-css": {
-    "hash": "b5a7c4d96b930c0f24b8982d839581371661eb81281210b057af66d761c6b32c",
+    "hash": "d8fb410114abb7d106c216a62e9ffe8fbefb02288bb375dd679027de01fe90c7",
     "area": "pagamentos",
     "vezes": 1
    },
@@ -2850,7 +2850,7 @@
     "vezes": 1
    },
    "ap-finance-wallet": {
-    "hash": "3e09a26bfe4b92e26ad55464e20b14dd9dfabbb32be2db52069e8cc1791a0e91",
+    "hash": "877043407c1b1b8c9d0f0964e2f55207ace468429b42c44da18b12039ad10331",
     "area": "pagamentos",
     "vezes": 1
    },
@@ -4677,6 +4677,10 @@
    {
     "hash": "b5a7c4d96b930c0f24b8982d839581371661eb81281210b057af66d761c6b32c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "d8fb410114abb7d106c216a62e9ffe8fbefb02288bb375dd679027de01fe90c7",
+    "desde": "1.12.378"
    }
   ],
   "professor.html|ap-finance-results-css": [
@@ -4991,6 +4995,10 @@
    {
     "hash": "3e09a26bfe4b92e26ad55464e20b14dd9dfabbb32be2db52069e8cc1791a0e91",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "877043407c1b1b8c9d0f0964e2f55207ace468429b42c44da18b12039ad10331",
+    "desde": "1.12.378"
    }
   ],
   "professor.html|ap-finance-results-model": [
