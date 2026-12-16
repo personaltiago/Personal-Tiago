@@ -109,6 +109,7 @@
   "AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1553,6 +1554,23 @@
     "instalado": "sim: Tiago confirmou em 16/12/2026 (\"instalei e funcionou\") no aparelho do professor, com o arquivo assinado de conteudo-49793270443-1; prints de 08:23–08:24 mostram treinos de aluna online com \"Registrado pelo aluno no aplicativo\". Número de versão mostrado no aparelho não informado.",
     "validado": "parcial: no aparelho, a Evolução do treino de uma aluna online mostra 6 treinos do app, cargas por exercício e tempo realizado (prints do Tiago, 16/12/2026). Não relatados: PDF, linha \"Última execução\" e Evolução completa.",
     "cadeia": "sim: registrada em 16/12/2026 como complemento do 1.12.373, depois de \"Copiar ficha e treino\" (COMPLEMENTOS em gerar-manifesto.cjs). Sobre o 1.12.373 + cópia o app numera 1.12.375/481; a referência passa a este complemento e a próxima versão livre a 1.12.376/482."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.376",
+   "sequencia": 482,
+   "arquivo": "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
+   "sha256": "d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c",
+   "origem": "main",
+   "titulo": "Treino: confirma o tempo de treinos longos",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-376.cjs a partir da referência 1.12.375/481 (1.12.373 + complementos copiar-ficha-e-treino e evolucao-treinos-online): ao finalizar um treino aberto há mais de 2 horas, o aluno vê \"Você treinou mesmo Xh YYmin?\" (Sim / Corrigir o tempo em minutos / Voltar); o tempo informado fica no histórico e chega ao professor (startedAt salvo = fim − tempo informado). Substitui a ideia do PR #293 (fechado). Muda só ap-student-finish-control em index.html (253054b2… -> 121284b2…); professor.html, avaliacoes.html e cadastro.html iguais à referência. SHA-256 d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/treino-longo-376); aparelho não testado."
    }
   }
  ],
@@ -9085,6 +9103,26 @@
    ],
    "depende_de": [
     "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
+   ]
+  },
+  {
+   "id": "pacote-1-12-376-treino-confirma-o-tempo-de-treinos-longos",
+   "titulo": "Treino: confirma o tempo de treinos longos",
+   "tipo": "pacote-completo",
+   "versao": "1.12.376",
+   "sequencia": 482,
+   "arquivo": "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "253054b2845d5d75b94a4e0b68a33370f126397eb8ce5d3b1d200b1ab0c9be96",
+     "depois": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-373-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
    ]
   }
  ],
