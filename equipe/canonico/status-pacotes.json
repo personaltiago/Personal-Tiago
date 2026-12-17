@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.381",
-  "motivo_canonico": "1.12.381 (seq 487), pacote completo assinado (conteudo-49969502580-1), instalado pelo Tiago no app do professor em 17/12/2026 e testado no aparelho (\"agora deu certo\"). Inclui tudo até o 1.12.380 (foto do aluno encaixada).",
+  "canonico": "1.12.382",
+  "motivo_canonico": "1.12.382 (seq 488), pacote completo assinado (conteudo-50109595492-1), instalado pelo Tiago no app do professor em 17/12/2026 (\"já instalei no meu aqui\"). Inclui tudo até o 1.12.381. Ainda não validado no aparelho (falta uma aluna corrigir o cadastro e a correção chegar na agenda).",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -746,8 +746,8 @@
       "proposto": "sim: Claude, 17/12/2026, PR #319 (rascunho), tools/gerar-382.cjs a partir da referência 1.12.381/487: o aluno corrige nome, nascimento e telefone no Editar perfil (grava em usuarios/{uid}) e a agenda do professor recebe a correção. Blocos novos: index.html ap-aluno-corrige-cadastro (cd09ea3b…), professor.html ap-cadastro-aluno-recebe (beb904a8…); nenhum bloco existente alterado; avaliacoes e cadastro iguais. Depende das regras novas de firebase/firestore.rules (mesmo PR, ainda não publicadas). SHA-256 c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1.",
       "aprovado": "sim: o Tiago escreveu \"Aprovado, pode mesclar e assinar o 382\" (17/12/2026); CI verde (6 de 6); PR #319 mesclado (squash abe03ef).",
       "assinado": "sim: execução 50109595492 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-50109595492-1: AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar-Assinado.agenda.json, 21827445 bytes, SHA-256 440fccd50617d9cd971d60ab75fb2b1a1ea9fd122839d5a73aa532947527db26; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 17/12/2026).",
-      "publicado": "não: falta publicar as regras do Firebase (Tiago, Cloud Shell) e depois publicar para os alunos.",
-      "instalado": "não",
+      "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 50111524107 (sucesso), 17/12/2026, a pedido do Tiago (\"é só você publicar para os alunos\"). Regras do Firestore publicadas pelo Tiago antes, no Cloud Shell (Deploy complete). Não instalado no app do professor: sem ele, a agenda do professor não recebe as correções automaticamente.",
+      "instalado": "sim: o Tiago confirmou em 17/12/2026: \"já instalei no meu aqui\".",
       "validado": "não"
     },
     "1.12.383": {
