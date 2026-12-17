@@ -736,9 +736,9 @@
     },
     "1.12.381": {
       "proposto": "sim: Claude, 17/12/2026, tools/gerar-381.cjs a partir da referência 1.12.380/486: no professor, o mesmo vídeo não é salvo em dois exercícios (catálogo ou ficha) quando é colocado ou trocado; o aviso aparece centralizado. Bloco de professor.html: ap-video-duplicates-ui (3d9ac64b… -> a4d8a94d…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934.",
-      "aprovado": "não",
-      "assinado": "não",
-      "publicado": "não: só professor.",
+      "aprovado": "sim: o Tiago pediu \"pode mesclar o 310 e assinar\" (17/12/2026); CI verde (fumaca e regressao); PR #310 mesclado (squash 1151910).",
+      "assinado": "sim: execução 49969502580 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49969502580-1: AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar-Assinado.agenda.json, 21812876 bytes, SHA-256 1b0b7a64f8246a6608a6e671882d9766b25921ca7beae69b87d9b26fefb561da; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 17/12/2026).",
+      "publicado": "não: só professor; o site do aluno não muda.",
       "instalado": "não",
       "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/video-repetido-381); aparelho não testado."
     }
