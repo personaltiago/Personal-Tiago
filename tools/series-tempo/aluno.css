@@ -1,0 +1,23 @@
+#exerciseScreen .ap-seconds :is(.ex-load-head,.ex-load-row) {
+ display:grid!important;grid-template-columns:11% 28% 19% 28% 14%!important;
+ gap:0!important;align-items:center;text-align:center;min-width:0
+}
+#exerciseScreen .ap-seconds .ex-load-head {font-size:clamp(10px,2.8vw,13px);line-height:1.3;font-weight:650}
+#exerciseScreen .ap-seconds :is(.ex-load-head,.ex-load-row)>* {min-width:0;overflow-wrap:anywhere}
+#exerciseScreen .ap-seconds .ex-reps:has(.ap-stopwatch) {background:none;border:0;padding:4px 0;margin:0;color:inherit}
+#exerciseScreen .ap-seconds .ex-reps small {display:block;margin:3px 0;font-size:11px;color:inherit}
+#exerciseScreen .ap-stopwatch {
+ display:grid;place-items:center;min-width:46px;height:46px;padding:0 4px;border-radius:40px;
+ margin:auto;font:inherit;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;
+ border:2px solid var(--ex-accent);color:var(--ex-accent);background:transparent;touch-action:manipulation
+}
+#exerciseScreen .ap-stopwatch[aria-pressed=true] {background:var(--ex-accent);color:white}
+#exerciseScreen .ap-stopwatch:disabled {opacity:.75}
+#exerciseScreen .ap-seconds output {border:1px solid #9099aa66;border-radius:9px;padding:10px 0;margin:0 4px;font-weight:650}
+#exerciseScreen .ap-seconds .ap-prior {font-variant-numeric:tabular-nums;font-size:14px}
+#exerciseScreen .ap-seconds .ex-weight input {min-width:0;width:100%}
+
+#exerciseScreen .ap-stopwatch:disabled {opacity:1;color:inherit;border-color:#9199ac88}
+#exerciseScreen .ap-seconds .ex-load-head>span {overflow-wrap:normal;white-space:normal}
+#exerciseScreen .ap-seconds .ex-load-head>span:nth-child(3) {padding:0 4px}
+
