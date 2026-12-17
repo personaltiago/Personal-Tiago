@@ -1,0 +1,48 @@
+{
+  "versao": 1,
+  "definido_em": "2026-12-10, antes de qualquer execução da simulação nova (commit próprio, anterior aos resultados)",
+  "regra": "Não aumentar tolerâncias depois de ver falhas. Mudança de critério só com autorização do Tiago e registrada no histórico deste arquivo.",
+  "medicao": {
+    "fonte_do_tempo": "relógio do próprio emulador (System.currentTimeMillis), o mesmo usado pelo app para agendar o fim (triggerAtMillis)",
+    "amostragem_ms": 100,
+    "margem_de_erro_ms": 250,
+    "justificativa_margem": "amostragem de 100 ms + escrita assíncrona do SharedPreferences (apply) e da notificação; 250 ms cobre as duas com folga"
+  },
+  "eventos": {
+    "agendamento": "plano 'workout-rest' gravado pelo app (AlarmStore) depois do startWorkoutRest pela ponte da página",
+    "disparo": "notificação de primeiro plano do serviço do descanso (id 174405, WorkoutRestAlarmService) aparece, ou registro de entrega do aviso de reserva",
+    "solicitacao_de_reproducao": "registro do app 'Toque do descanso iniciado pela Agenda Personal.' (MediaPlayer iniciado)",
+    "som_ouvido": "NÃO verificável no emulador (opção -noaudio, sem saída de som). Só em aparelho físico."
+  },
+  "tolerancias": {
+    "alarme_exato_disparo_ms": {
+      "valor": 2000,
+      "justificativa": "com 'Alarmes e lembretes' permitido o app usa AlarmManager.setAlarmClock (exato). 2 s cobrem a entrega do alarme e o início do serviço em primeiro plano num emulador de CI sem aceleração gráfica"
+    },
+    "alarme_exato_reproducao_ms": {
+      "valor": 5000,
+      "justificativa": "o app espera até PREPARE_MS = 4.000 ms para preparar o toque (WorkoutRestAlarmService); 4 s + 1 s de entrega"
+    },
+    "antecipacao_maxima_ms": {
+      "valor": 250,
+      "justificativa": "o alarme nunca pode tocar antes do fim; só a margem de medição é aceita"
+    },
+    "alarme_nao_exato": {
+      "valor": null,
+      "situacao": "SEM FUNDAMENTO TÉCNICO PARA DEFINIR",
+      "justificativa": "sem 'Alarmes e lembretes' o app usa setAndAllowWhileIdle (inexato). O Android só garante 'não antes do horário'; o atraso permitido depende do sistema (lotes, modo soneca) e não tem limite documentado. O próprio app diz 'pode chegar alguns segundos atrasado'.",
+      "criterio_aplicado": "reprova se disparar antes do fim ou se não disparar em 120 s; o atraso é medido e registrado; o resultado é 'medido, aguardando tolerância do Tiago' (nunca 'aprovado')",
+      "janela_maxima_observacao_ms": 120000
+    }
+  },
+  "resultado_por_cenario": {
+    "aprovado": "todos os eventos exigidos observados, dentro das tolerâncias, sem duplicidade, relatório completo e do commit certo",
+    "reprovado": "evento exigido fora da tolerância, antecipado, duplicado, ausente quando devia ocorrer, ou presente quando não devia (cancelado)",
+    "inconclusivo": "relatório ausente/incompleto/de outro commit, instrumentação interrompida, cenário sem critério definido, ou medição impossível; NUNCA conta como aprovado",
+    "falha_de_infraestrutura": "compilação, instalação, emulador ou armazenamento falharam: separado de defeito do app"
+  },
+  "repeticoes_minimas": 3,
+  "regra_das_repeticoes": "cenário crítico só é aprovado se as 3 execuções forem aprovadas; 1 reprovação em 3 = reprovado (falha intermitente), não 'aprovado na nova tentativa'",
+  "tempo_maximo_execucao_min": 45,
+  "duracao_descanso_s": 20
+}
