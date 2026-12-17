@@ -70,6 +70,7 @@ const seriesTime = (() => {
     const list = exercisesFor(exActiveId), ex = list[exIndex];
     const single = el('exSingleLoadTable');
     if (pair !== null) {
+      single.classList.remove("ap-seconds");
       const a = biSetSourceIndex(exIndex), ids = [a,list[a].paired];
       el('exPairTables').querySelectorAll('.ex-load-table').forEach((table,i) => decorate(table,ids[i],session));
       if (ids.some(i => list[i].rows.some(timed))) el('exPairTables').querySelector('.ex-pair-instruction').textContent = 'Alterne os exercícios e descanse após a dupla.';

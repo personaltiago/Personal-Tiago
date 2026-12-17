@@ -173,6 +173,30 @@ async function setupStudent(page){
  await teacher.clock.fastForward(22000);
  await click(ptable.locator('input[type=checkbox]').nth(1));
  assert.equal(await ptable.locator('output').nth(1).textContent(),'22');
+ // Usa a preferência do app para conferir o modo claro e o contraste da série.
+ await student.evaluate(()=>{
+  savePref('mode','claro');savePref('color','#7833a8');renderExerciseApp();
+  document.querySelector('#exSingleLoadTable').scrollIntoView({block:'center',behavior:'instant'});
+ });
+ await student.screenshot({path:'previews/aluno-claro.png'});
+ const pair=await pageFor(browser,'index.html');
+ await setupStudent(pair);
+ await pair.evaluate(()=>{
+  const d=exStore(), workout=d.active[exActiveId].workoutSnapshot;
+  Object.assign(workout.exercises[0],{pairOwner:true,paired:1,pair:'pair',tech:'Bi-set'});
+  Object.assign(workout.exercises[1],{pairOwner:false,paired:0,pair:'pair'});
+  exSave(d);renderExerciseDetail(false);
+ });
+ const buttons=pair.locator('#exPairTables .ap-stopwatch');
+ assert.equal(await buttons.count(),6);
+ await click(buttons.nth(3));
+ assert.equal(await pair.evaluate(()=>!!exGetSession().seriesClock),false);
+ await click(buttons.first());await pair.clock.fastForward(18000);await click(buttons.first());
+ assert.equal(await pair.evaluate(()=>exGetSession().seriesSeconds[0][0]),18);
+ assert.ok(!await pair.evaluate(()=>exGetSession().restUntil));
+ await click(buttons.nth(3));await pair.clock.fastForward(11000);await click(buttons.nth(3));
+ assert.deepEqual(await pair.evaluate(()=>[exGetSession().seriesSeconds[1][0],exGetSession().restUntil-Date.now()]),[11,30000]);
+ console.log('Bi-set do aluno: ordem e intervalo aprovados.');
  assert.deepEqual(errors,[]);
  console.log('Repetições, tempo com peso, desfazer, reabertura e quatro cores aprovados.');
  }finally{await browser.close()}

@@ -12,7 +12,6 @@
  border:2px solid var(--ex-accent);color:var(--ex-accent);background:transparent;touch-action:manipulation
 }
 #exerciseScreen .ap-stopwatch[aria-pressed=true] {background:var(--ex-accent);color:white}
-#exerciseScreen .ap-stopwatch:disabled {opacity:.75}
 #exerciseScreen .ap-seconds output {border:1px solid #9099aa66;border-radius:9px;padding:10px 0;margin:0 4px;font-weight:650}
 #exerciseScreen .ap-seconds .ap-prior {font-variant-numeric:tabular-nums;font-size:14px}
 #exerciseScreen .ap-seconds .ex-weight input {min-width:0;width:100%}
@@ -20,4 +19,14 @@
 #exerciseScreen .ap-stopwatch:disabled {opacity:1;color:inherit;border-color:#9199ac88}
 #exerciseScreen .ap-seconds .ex-load-head>span {overflow-wrap:normal;white-space:normal}
 #exerciseScreen .ap-seconds .ex-load-head>span:nth-child(3) {padding:0 4px}
+
+#exerciseScreen .ap-seconds .ex-num {border:none;background:none}
+#exerciseScreen.ex-light .ap-seconds .ex-load-row {border-color:#c9d4df}
+#exerciseScreen.ex-light #exDetailView:has(.ap-seconds:not([hidden])) :is(#exPrescription,.ex-progress-strip,.ex-list-instruction) {
+ color:#38495c!important
+}
+#exerciseScreen.ex-light #exDetailView:has(.ap-seconds:not([hidden])) #exRestButton:not(.running) {
+ color:#223449;background:transparent
+}
+#exerciseScreen.ex-light #exDetailView:has(.ap-seconds:not([hidden])) #exRestText {color:inherit}
 
