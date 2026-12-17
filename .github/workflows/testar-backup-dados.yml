@@ -1,0 +1,46 @@
+name: Testar backup e restauração dos dados (fictícios)
+
+# Roda o teste integral do backup completo do professor no Chromium, com dados fictícios e rede externa bloqueada.
+# Só lê o repositório: não assina, não publica, não acessa Firebase nem dados de alunos.
+on:
+  pull_request:
+    paths:
+      - 'equipe/testes/backup-dados/**'
+      - '.github/workflows/testar-backup-dados.yml'
+      - 'equipe/canonico/manifesto.json'
+      - 'tools/exclusao-aluno/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testar-backup-dados-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright (Chromium)
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Backup e restauração no navegador (referência do manifesto)
+        run: |
+          set -o pipefail
+          node equipe/testes/backup-dados/backup-navegador.cjs --relatorio "$RUNNER_TEMP/relatorio.json" | tee "$RUNNER_TEMP/saida.txt"
+      - name: Resumo
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/relatorio.json" ]; then
+            node -e "const r=require(process.argv[1]);const o=['## Backup e restauração (dados fictícios)','','Pacote: '+r.pacote+' ('+r.versao+') · rede externa: '+r.pedidosExternos+' · falhas: '+r.falhas,'','| Caso | Resultado | Título |','|---|---|---|',...r.casos.map(c=>'| '+c.id+' | '+c.resultado+' | '+c.titulo+' |'),'','### Achados (não reprovam; registrados no ESTADO)',...r.achados.map(a=>'- **'+a.id+'** ['+a.gravidade+'] '+a.texto)];console.log(o.join('\n'))" "$RUNNER_TEMP/relatorio.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
