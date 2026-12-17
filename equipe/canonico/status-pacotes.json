@@ -733,6 +733,14 @@
       "publicado": "não: só professor.",
       "instalado": "sim: o Tiago instalou no app do professor (16/12/2026: \"Verificação concluída, ficou perfeito\").",
       "validado": "parcial: o Tiago confirmou no aparelho do professor que a foto ficou encaixada no quadro do Perfil do aluno (16/12/2026). Demais casos (sem foto, aluno sem conta) cobertos pelo teste no Chromium."
+    },
+    "1.12.381": {
+      "proposto": "sim: Claude, 17/12/2026, tools/gerar-381.cjs a partir da referência 1.12.380/486: no professor, o mesmo vídeo não é salvo em dois exercícios (catálogo ou ficha) quando é colocado ou trocado; o aviso aparece centralizado. Bloco de professor.html: ap-video-duplicates-ui (3d9ac64b… -> a4d8a94d…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não: só professor.",
+      "instalado": "não",
+      "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/video-repetido-381); aparelho não testado."
     }
   },
   "pendencias": [
