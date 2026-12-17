@@ -54,6 +54,17 @@ service cloud.firestore {
         && relatedStudent(data) && data.criadoEm == request.time
         && validPhoto(data.get('fotoCadastro', ''));
     }
+    // Correção do próprio cadastro pelo aluno já aprovado (pedido do Tiago, 17/12/2026: "se ela errar o número de telefone
+    // ou o próprio nome ... ela pode ir lá e mudar depois e aí eu recebo"). Só nome, WhatsApp e nascimento, com as mesmas
+    // checagens do cadastro, e sempre com dadosAlteradosEm = horário do servidor: é por ele que o app do professor percebe a
+    // mudança e a leva para a agenda. E-mail (login), aprovação, perfil e professor continuam fora do alcance do aluno.
+    function validOwnCorrection(data) {
+      return data.nome is string && data.nome.size() >= 2 && data.nome.size() <= 120
+        && data.whatsapp is string && data.whatsapp.size() <= 25
+        && data.whatsapp.matches('^[+]?[(]?[0-9]{2}[)]?[ -]?[0-9]{4,5}[ -]?[0-9]{4}$')
+        && data.nascimento is string && data.nascimento.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.dadosAlteradosEm == request.time;
+    }
 
     match /usuarios/{uid} {
       // A missing own document must remain readable for the first registration.
@@ -81,7 +92,13 @@ service cloud.firestore {
         || (signedIn() && request.auth.uid == uid && !teacher() && notDeleting(resource.data)
           && relatedStudent(resource.data) && resource.data.get('ativo', true) == false
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fotoCadastro'])
-          && validPhoto(request.resource.data.get('fotoCadastro', '')));
+          && validPhoto(request.resource.data.get('fotoCadastro', '')))
+        || (signedIn() && request.auth.uid == uid && !teacher() && notDeleting(resource.data)
+          && relatedStudent(resource.data) && relatedStudent(request.resource.data)
+          && resource.data.get('ativo', false) == true && request.resource.data.get('ativo', false) == true
+          && !exclusionRunning(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome', 'whatsapp', 'nascimento', 'dadosAlteradosEm'])
+          && validOwnCorrection(request.resource.data));
       allow delete: if teacher() && uid != request.auth.uid && relatedStudent(resource.data)
         && resource.data.get('excluindo', false) == true && teacherDeleting(uid)
         && get(markerPath(uid)).data.get('geracao', '') == resource.data.get('exclusaoGeracao', '');

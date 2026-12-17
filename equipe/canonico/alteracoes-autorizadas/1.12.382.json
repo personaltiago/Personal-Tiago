@@ -1,0 +1,45 @@
+{
+ "versao": "1.12.382",
+ "sequencia": 488,
+ "titulo": "Aluno corrige o próprio cadastro",
+ "base": {
+  "referencia": "pacote-1-12-381-exercicios-video-repetido-nao-salva",
+  "impressao": "3aed5e1945889704b8a1c262e606ab2373d922e28d1a77bffe950090ddca0cb3"
+ },
+ "pedido": "Tiago, 17/12/2026, com prints do \"Editar perfil\" de uma aluna: \"tô tentando atualizar o nome da aluna ... ela atualiza certinho quando ela salva não fica salvo o nome dela não muda\". Depois do diagnóstico (o app mostra sempre os dados da área do professor), recusou travar os campos: \"se quando ela fazer o cadastro ela errar o número de telefone ou errar o próprio nome que as vezes acontece ela pode ir lá e mudar depois e aí eu recebo normal\". Aprovou a proposta com a mudança nas regras do Firebase: \"Pode fazer o pacote 1.12.382\" e \"esse pacote vai só para o aluno\".",
+ "aprovado_por": "Pedido explícito do Tiago no chat, inclusive a mudança nas regras do Firebase. Mesclagem, assinatura, publicação das regras e publicação para os alunos: pendentes de aprovação.",
+ "gerador": "tools/gerar-382.cjs (blocos em tools/cadastro-aluno-382/aluno.js e professor.js, inseridos sobre a referência 1.12.381).",
+ "firebase": "Muda firebase/firestore.rules (mesmo PR): o aluno aprovado e ativo, fora de exclusão, pode alterar no próprio usuarios/{uid} somente nome, whatsapp e nascimento, com as mesmas checagens do cadastro, e sempre com dadosAlteradosEm = request.time. E-mail, aprovação, perfil, professor, gênero e foto continuam fora do alcance do aluno. Testado no emulador oficial (firebase/security/test/cadastro-aluno-corrige.test.cjs). As regras precisam ser publicadas pelo Tiago (firebase/publicar-regras.sh) antes do pacote; sem elas o aluno vê 'O servidor ainda não aceita esta correção' e nada muda.",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "#fora-dos-blocos",
+   "antes": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38",
+   "depois": "006f115ef10f476b19903807556335a4f6943b598bec177642824fd7c320cb43",
+   "motivo": "Só a posição do bloco novo, logo depois de ap-student-accounts."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-aluno-corrige-cadastro",
+   "antes": null,
+   "depois": "cd09ea3b61805d060117a8762d311e7eee5fe6bdd46b95935a7405e2d648c27c",
+   "motivo": "Bloco novo. Aluno conectado: o Editar perfil grava nome, nascimento e telefone no próprio cadastro (usuarios/{uid}, com dadosAlteradosEm do servidor), valida antes (nome, data real e não futura, telefone com DDD), avisa sem internet ou se o servidor recusar e só então fecha; e-mail travado (é o login). Depois da primeira correção, o perfil mostra o cadastro do aluno em vez da área antiga. Aluno que nunca corrigiu: igual ao 1.12.381. Prévia do professor: os quatro campos travados. Cidade, peso, altura e objetivo continuam só no aparelho."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "341c8328e60944260a4f44ea287572e0f7131895300d93fa415315bfdf6b3cc5",
+   "depois": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
+   "motivo": "Só a posição do bloco novo, logo depois do bloco data-ap-student-area."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-cadastro-aluno-recebe",
+   "antes": null,
+   "depois": "beb904a8362172525505c60fb88ad96d10b27361b83777e43f490c12a9d95b69",
+   "motivo": "Bloco novo. Com a conta do professor aberta, lê os cadastros dos alunos (a mesma consulta de Alunos para aprovar) ao abrir, ao voltar ao app (no máximo a cada 2 min) e a cada 10 min. Aluno que corrigiu: nome, WhatsApp e nascimento da agenda passam a ser os do cadastro (valores inválidos ignorados), com histórico e aviso; o save() de sempre republica a área. Depois disso, mudança do professor nesses dados vai também ao cadastro do aluno. Vínculo duplicado não é tocado. A última sincronia fica em localStorage (agenda_cadastro_aluno_sincronia_v1)."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

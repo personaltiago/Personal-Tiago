@@ -115,6 +115,7 @@
   "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1661,6 +1662,23 @@
     "publicado": "não: só professor; o site do aluno não muda.",
     "instalado": "sim: o Tiago instalou no app do professor e confirmou em 17/12/2026 (\"agora deu certo\").",
     "validado": "sim, no aparelho do Tiago (17/12/2026): vídeo novo já usado em outro exercício não salva e mostra o aviso. Em exercícios que já estavam repetidos antes, salva sem bloquear, como previsto. Teste no Chromium aprovado (equipe/testes/navegador/video-repetido-381)."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.382",
+   "sequencia": 488,
+   "arquivo": "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
+   "sha256": "c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1",
+   "origem": "main",
+   "titulo": "Aluno corrige o próprio cadastro",
+   "status": {
+    "proposto": "sim: Claude, 17/12/2026, tools/gerar-382.cjs a partir da referência 1.12.381/487: o aluno corrige nome, nascimento e telefone no Editar perfil (grava em usuarios/{uid}) e a agenda do professor recebe a correção. Blocos novos: index.html ap-aluno-corrige-cadastro (cd09ea3b…), professor.html ap-cadastro-aluno-recebe (beb904a8…); nenhum bloco existente alterado; avaliacoes e cadastro iguais. Depende das regras novas de firebase/firestore.rules (mesmo PR, ainda não publicadas). SHA-256 c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -9372,6 +9390,48 @@
    ],
    "depende_de": [
     "base-1.12.273"
+   ]
+  },
+  {
+   "id": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
+   "titulo": "Aluno corrige o próprio cadastro",
+   "tipo": "pacote-completo",
+   "versao": "1.12.382",
+   "sequencia": 488,
+   "arquivo": "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-aluno-corrige-cadastro",
+     "area": "geral",
+     "antes": null,
+     "depois": "cd09ea3b61805d060117a8762d311e7eee5fe6bdd46b95935a7405e2d648c27c"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38",
+     "depois": "006f115ef10f476b19903807556335a4f6943b598bec177642824fd7c320cb43"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cadastro-aluno-recebe",
+     "area": "geral",
+     "antes": null,
+     "depois": "beb904a8362172525505c60fb88ad96d10b27361b83777e43f490c12a9d95b69"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "341c8328e60944260a4f44ea287572e0f7131895300d93fa415315bfdf6b3cc5",
+     "depois": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-363-pagamento-pendente-automatico",
+    "pacote-1-12-367-meta-por-serie-sem-cartao-tecnica"
    ]
   }
  ],

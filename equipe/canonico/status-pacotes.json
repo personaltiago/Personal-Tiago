@@ -741,6 +741,14 @@
       "publicado": "não: só professor; o site do aluno não muda.",
       "instalado": "sim: o Tiago instalou no app do professor e confirmou em 17/12/2026 (\"agora deu certo\").",
       "validado": "sim, no aparelho do Tiago (17/12/2026): vídeo novo já usado em outro exercício não salva e mostra o aviso. Em exercícios que já estavam repetidos antes, salva sem bloquear, como previsto. Teste no Chromium aprovado (equipe/testes/navegador/video-repetido-381)."
+    },
+    "1.12.382": {
+      "proposto": "sim: Claude, 17/12/2026, tools/gerar-382.cjs a partir da referência 1.12.381/487: o aluno corrige nome, nascimento e telefone no Editar perfil (grava em usuarios/{uid}) e a agenda do professor recebe a correção. Blocos novos: index.html ap-aluno-corrige-cadastro (cd09ea3b…), professor.html ap-cadastro-aluno-recebe (beb904a8…); nenhum bloco existente alterado; avaliacoes e cadastro iguais. Depende das regras novas de firebase/firestore.rules (mesmo PR, ainda não publicadas). SHA-256 c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [
