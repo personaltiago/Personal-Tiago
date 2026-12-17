@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.363",
-  "sequencia": 469,
-  "arquivo": "AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json",
-  "sha256": "edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92",
+  "versao": "1.12.381",
+  "sequencia": 487,
+  "arquivo": "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
+  "sha256": "d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.363 (seq 469), instalado e validado pelo Tiago no aparelho em 09/12/2026 07:18 (Cuiabá): mensalidade vencida leva o aluno para Pagamento pendente, com as aulas em pausa e o aviso diário (a volta depois de Pago ainda não foi conferida no aparelho). Antes: 1.12.362 (validado em 09/12/2026 06:08). Não publicado para os alunos."
+  "motivo": "1.12.381 (seq 487), pacote completo assinado (conteudo-49969502580-1), instalado pelo Tiago no app do professor em 17/12/2026 e testado no aparelho (\"agora deu certo\"). Inclui tudo até o 1.12.380 (foto do aluno encaixada)."
  },
  "referencia": {
-  "id": "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
+  "id": "pacote-1-12-381-exercicios-video-repetido-nao-salva",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
-  "sha256": "50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
-  "versao_efetiva": "1.12.368",
-  "sequencia_efetiva": 474,
-  "proxima_versao_livre": "1.12.369",
-  "proxima_sequencia_livre": 475,
-  "impressao": "e2eede0224285d4515c3ea3a42dd1674d2462a2df58cf6402a77ea6d40c9ab80"
+  "arquivo": "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
+  "sha256": "d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934",
+  "versao_efetiva": "1.12.381",
+  "sequencia_efetiva": 487,
+  "proxima_versao_livre": "1.12.382",
+  "proxima_sequencia_livre": 488,
+  "impressao": "3aed5e1945889704b8a1c262e606ab2373d922e28d1a77bffe950090ddca0cb3"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -105,16 +105,30 @@
   "AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
+  "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
+  "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
+  "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
   "AgendaPersonal-Pets-Raposinha.agenda.json",
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
   "AgendaPersonal-Sininho-Cadastro-Professor-para-assinar.agenda.json",
-  "AgendaPersonal-Testar-Enviar-Sons-Treino-para-assinar.agenda.json"
+  "AgendaPersonal-Testar-Enviar-Sons-Treino-para-assinar.agenda.json",
+  "AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json"
  ],
  "anteriores_a_cadeia": [
   {
@@ -1415,9 +1429,238 @@
     "proposto": "sim: correção de inicialização sobre 1.12.367; SHA-256 50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b",
     "aprovado": "sim: publicação da atualização dos alunos autorizada pelo usuário nesta conversa, incluindo a correção da regressão relatada.",
     "assinado": "sim: execução 48904067599 do workflow de assinatura (sucesso); release conteudo-48904067599-1",
+    "publicado": "sim, no site do aluno: workflow Publicar site do aluno com versao=1.12.368, execução 48914284001 (12/12/2026) e execução 49545263375 (15/12/2026, main 123d57b, com a opção Música no treino do #272).",
+    "instalado": "sim, no aparelho do professor (deduzido): o complemento da ficha completa instalou como 1.12.369 em 15/12/2026 06:48, e o app numera a correção como a instalada + 1.",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.369",
+   "sequencia": 475,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.368 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
+   "sha256": "effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c",
+   "origem": "main",
+   "base": "1.12.368",
+   "titulo": "Importar ficha completa de treino por texto",
+   "status": {
+    "proposto": "sim: PR #252 (ChatGPT, 14/12/2026), correção por área agenda-patch/2 treino-texto-ficha-completa (área professor, módulo exercicios) sobre o 1.12.368: muda só ap-treino-texto-css (b5ee0d0d… -> bcf359cb…) e ap-treino-texto (4e430fcd… -> 665c7620…) em professor.html; SHA-256 effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c; requer Android 1.216.",
+    "aprovado": "sim: PR #252 mesclado em 14/12/2026 13:13 UTC (merge aedc020); autorização equipe/canonico/alteracoes-autorizadas/treino-texto-ficha-completa.json.",
+    "assinado": "sim: execução 49294478245 do workflow de assinatura (sucesso), release conteudo-49294478245-1: AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar-Assinado.agenda.json, 54307 bytes, SHA-256 aeee31ffb5c27cb3ecb50bea496ec1a1cd068334c8204268c0feaf6e9daafb15 (conferido pelo Claude em 15/12/2026, idêntico ao arquivo que o Tiago enviou).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "sim: aparelho do professor, notificação \"Versão 1.12.369 instalada\" em 15/12/2026 06:48 (Cuiabá); confirmado pelo Tiago em 15/12/2026 (\"já estou usando no APK essa atualização\").",
+    "validado": "não: nenhum teste da importação da ficha completa no aparelho relatado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.370",
+   "sequencia": 476,
+   "arquivo": "AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json",
+   "sha256": "8897ef2abf856483b65b0d87cd3fea64332888c9dbe2141b65f2bc705d78b0b0",
+   "origem": "main",
+   "titulo": "Cardio: o tempo vira meta e o aluno pode continuar",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-370.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa): cardio com o tempo como meta (aviso na meta, tempo extra até Finalizar ou 1 hora, confirmação \"Você fez mesmo...?\"), opção Tempo fixo por exercício, tempo feito no histórico do aluno e nas aulas presenciais, sugestão de nova meta para o professor aplicar; o tempo do cardio dos treinos feitos sozinho no app chega ao professor (filtro do Firebase, autorizado pelo Tiago em 16/12) e entra na sugestão e no gráfico Evolução do aluno (Tempo do cardio). Blocos: ap-cardio-core e ap-cardio-style (duas cópias), ap-cardio-student, ap-student-finish-control, ap-student-model, ap-progress-sync-source, ap-servidor-firebase (duas cópias, igual a tools/servidor-firebase/ponte.js), ap-cardio-teacher, ap-student-progress-model, ap-teacher-student-progress. SHA-256 8897ef2abf856483b65b0d87cd3fea64332888c9dbe2141b65f2bc705d78b0b0",
+    "aprovado": "não: substituído pelo 1.12.373 (o mesmo cardio refeito sobre a referência 1.12.372). Não publicar o 1.12.370: ele é anterior ao 1.12.371/372 e tiraria as mudanças do treino.",
+    "assinado": "não (vale como não assinado): o fluxo automático de assinatura rodou quando o PR #279 entrou na main (execução 49712217475, sucesso), mas o Tiago não aprovou este pacote, e ele foi substituído pelo 1.12.373. A release não é registrada aqui de propósito, para o fluxo de publicação não aceitar a versão 1.12.370.",
     "publicado": "não",
     "instalado": "não",
     "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.371",
+   "sequencia": 477,
+   "arquivo": "AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar.agenda.json",
+   "sha256": "3420dd5aeb51ac357638f1d6fcc3983621e791b9c784a14adbaf218cfad60c7c",
+   "origem": "main",
+   "titulo": "Treino: abre o treino em andamento",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-371.cjs a partir da referência 1.12.369/475 (1.12.368 + complemento treino-texto-ficha-completa), sem o 1.12.370 (cardio, só proposto): leva aos alunos a correção treino-abre-em-andamento (Treino abre o treino iniciado nas últimas 4 horas; a seta da lista volta para a seleção). Muda só ap-student-finish-control em index.html (775a2c1e… -> 891e61a0…, o mesmo texto da correção assinada); SHA-256 3420dd5aeb51ac357638f1d6fcc3983621e791b9c784a14adbaf218cfad60c7c.",
+    "aprovado": "sim: o Tiago pediu a publicação para os alunos (16/12/2026: \"Sim eu quero\" e \"Publicar só a correção do treino como 1.12.371\"); PR #282 mesclado (squash 48ba05c).",
+    "assinado": "sim: execução 49713927982 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49713927982-1: AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar-Assinado.agenda.json, 21703962 bytes, SHA-256 ffe59e985f995c55371619c3f7fcd0fa1fd9aabbaaee5d4384591e89ca09a7ca; sem a assinatura, idêntico ao proposto 3420dd5a… (conferido pelo Claude em 16/12/2026).",
+    "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49714689808 (sucesso), 16/12/2026 ~00h01 (Cuiabá), versão 1.12.371.",
+    "instalado": "não",
+    "validado": "parcial: o Tiago testou no aparelho pelo site do aluno (16/12/2026): \"testei, iniciei o treino, aí saí; quando eu clico em treino já entro direto\". Não confirmados no aparelho: a seta voltando para a seleção, o prazo de 4 horas e o descanso em andamento (cobertos só pelo teste no Chromium)."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.372",
+   "sequencia": 478,
+   "arquivo": "AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json",
+   "sha256": "9b366629cdb4d087260a5256950f06dc0b2199e3a28129fa1a7a3fdaefba947a",
+   "origem": "main",
+   "titulo": "Início: continuar o treino em andamento",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-372.cjs a partir da referência 1.12.371/477, sem o 1.12.370 (cardio): com treino em andamento (iniciado nas últimas 4 horas), o cartão do Início mostra esse treino com \"Treino em andamento\" e \"Continuar treino\". Muda ap-student-finish-control (891e61a0… -> 752d8ec9…) e ap-student-ui (9e621487… -> b79b11d5…) em index.html; SHA-256 9b366629cdb4d087260a5256950f06dc0b2199e3a28129fa1a7a3fdaefba947a.",
+    "aprovado": "sim: o Tiago pediu o envio aos alunos (16/12/2026: \"Pode enviar para os alunos\"); PR #285 mesclado (squash 9d7648c).",
+    "assinado": "sim: execução 49777515581 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49777515581-1: AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar-Assinado.agenda.json, 21704194 bytes, SHA-256 9e14e290af9f990e7d04a0a7d72134788b76d674c4124249c7b3ffe15fcaeeba; sem a assinatura, idêntico ao proposto 9b366629… (conferido pelo Claude em 16/12/2026).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: teste no Chromium aprovado; aparelho não testado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.373",
+   "sequencia": 479,
+   "arquivo": "AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar.agenda.json",
+   "sha256": "14c8cfc1a33cbd83f1d9065217a4a658eeea74075d244d921c2c9b0bdbe75348",
+   "origem": "main",
+   "titulo": "Cardio: o tempo vira meta e o aluno pode continuar",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-373.cjs a partir da referência 1.12.372/478: o cardio do 1.12.370 (tempo como meta, tempo extra até Finalizar ou 1 hora, confirmação, tempo fixo, tempo do cardio no professor e no gráfico Evolução; filtro do Firebase autorizado pelo Tiago em 16/12) refeito sobre a referência vigente, sem perder o 1.12.371 e o 1.12.372. Os 12 blocos do cardio são idênticos aos do 1.12.370; ap-student-finish-control = o do 1.12.370 + o trecho do 1.12.371/372 (752d8ec9… -> novo). SHA-256 14c8cfc1a33cbd83f1d9065217a4a658eeea74075d244d921c2c9b0bdbe75348.",
+    "aprovado": "sim: o Tiago pediu o envio aos alunos para teste (16/12/2026: \"arruma pendência e pode mandar para os alunos para eu testar\"); PR #287 mesclado (squash f7936ff).",
+    "assinado": "sim: execução 49780606558 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49780606558-1: AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar-Assinado.agenda.json, 21745671 bytes, SHA-256 e2aa42b931e82509c0cdeecb0cbc473b6ba36d2c4296173e2a6c1f5b5193d2bf; sem a assinatura, idêntico ao proposto 14c8cfc1… (conferido pelo Claude em 16/12/2026).",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.374",
+   "sequencia": 480,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.373 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
+   "sha256": "e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147",
+   "origem": "main",
+   "base": "1.12.373",
+   "titulo": "Copiar ficha completa ou um treino",
+   "status": {
+    "proposto": "sim: PR do Claude (15/12/2026), correção por área agenda-patch/2 professor-copiar-ficha-e-treino 1.0.0 (professor · exercícios) sobre a referência 1.12.369/475 (complemento-treino-texto-ficha-completa); muda ap-workout-export-model e ap-workout-export-css em professor.html (hashes na autorização equipe/canonico/alteracoes-autorizadas/professor-copiar-ficha-e-treino.json); SHA-256 e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147. Substitui a professor-copiar-treino (PR #248). Gerada por tools/copiar-ficha-e-treino/gerar.cjs.",
+    "aprovado": "sim: Tiago pediu no PR #276 para mesclar e assinar (16/12/2026). PR #276 mesclado na main em 16/12/2026 (merge a283554d).",
+    "assinado": "sim: execução 49693256802 do workflow de assinatura (sucesso), release conteudo-49693256802-1: AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar-Assinado.agenda.json, 43614 bytes, SHA-256 29c8813c70e15cd9bd234261213a854121d9018db2d5256bbf5d41ff88c51452 (conferido pelo Claude em 16/12/2026: igual ao arquivo da raiz mais agendaSignature).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "sim: Tiago confirmou em 16/12/2026 (\"Instalei e funcionou\") no aparelho do professor, instalando o arquivo assinado de conteudo-49693256802-1. Número da versão mostrado no aparelho não foi informado: não registrado aqui.",
+    "validado": "não: Tiago não relatou quais itens testou no aparelho; testes no Chromium (360 e 390 px) e fumaça passaram, mas não contam como validação no aparelho.",
+    "cadeia": "sim: registrada em 16/12/2026 como complemento do 1.12.373 (COMPLEMENTOS em gerar-manifesto.cjs), a pedido do Tiago (\"Pode abrir o PR para incluir a cópia na cadeia\"). Conferido pelo Claude: ap-workout-export-model (d4387ea7…) e ap-workout-export-css (e1a15e47…) do professor.html do 1.12.373 estão no estado \"antes\" da correção, que aplica sem conflito. Instalada sobre o 1.12.373 o app numera 1.12.374/480; por isso a referência passa a ser este complemento e a próxima versão livre passa a 1.12.375/481. No aparelho do Tiago ela foi instalada sobre um conteúdo anterior ao 1.12.373 (o botão \"Copiar ficha completa\" aparece na tela Alunos, print de 16/12/2026 07:39); o 1.12.373 ainda não foi instalado no professor."
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.375",
+   "sequencia": 481,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.373 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
+   "sha256": "1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f",
+   "origem": "main",
+   "base": "1.12.373",
+   "titulo": "Evolução com os treinos online dos alunos",
+   "status": {
+    "proposto": "sim: PR do Claude (16/12/2026), correção por área agenda-patch/2 evolucao-treinos-online 1.0.0 (evolução · progresso) sobre a referência 1.12.374/480 (complemento-professor-copiar-ficha-e-treino); muda só ap-teacher-student-progress em professor.html (hashes na autorização equipe/canonico/alteracoes-autorizadas/evolucao-treinos-online.json); SHA-256 1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f. Gerada por tools/evolucao-treinos-online/gerar.cjs.",
+    "aprovado": "sim: Tiago pediu \"pode mesclar o PR 291\" (16/12/2026); PR #291 mesclado (squash b47fa6c).",
+    "assinado": "sim: execução 49793270443 do workflow de assinatura (sucesso), pré-lançamento conteudo-49793270443-1: AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar-Assinado.agenda.json, 18343 bytes, SHA-256 111a5cf0faf3b024888f415a1ad98b9fb8eb1056f0d6267f6abd7fa3ed1490e0; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "sim: Tiago confirmou em 16/12/2026 (\"instalei e funcionou\") no aparelho do professor, com o arquivo assinado de conteudo-49793270443-1; prints de 08:23–08:24 mostram treinos de aluna online com \"Registrado pelo aluno no aplicativo\". Número de versão mostrado no aparelho não informado.",
+    "validado": "parcial: no aparelho, a Evolução do treino de uma aluna online mostra 6 treinos do app, cargas por exercício e tempo realizado (prints do Tiago, 16/12/2026). Não relatados: PDF, linha \"Última execução\" e Evolução completa.",
+    "cadeia": "sim: registrada em 16/12/2026 como complemento do 1.12.373, depois de \"Copiar ficha e treino\" (COMPLEMENTOS em gerar-manifesto.cjs). Sobre o 1.12.373 + cópia o app numera 1.12.375/481; a referência passa a este complemento e a próxima versão livre a 1.12.376/482."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.376",
+   "sequencia": 482,
+   "arquivo": "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
+   "sha256": "d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c",
+   "origem": "main",
+   "titulo": "Treino: confirma o tempo de treinos longos",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-376.cjs a partir da referência 1.12.375/481 (1.12.373 + complementos copiar-ficha-e-treino e evolucao-treinos-online): ao finalizar um treino aberto há mais de 2 horas, o aluno vê \"Você treinou mesmo Xh YYmin?\" (Sim / Corrigir o tempo em minutos / Voltar); o tempo informado fica no histórico e chega ao professor (startedAt salvo = fim − tempo informado). Substitui a ideia do PR #293 (fechado). Muda só ap-student-finish-control em index.html (253054b2… -> 121284b2…); professor.html, avaliacoes.html e cadastro.html iguais à referência. SHA-256 d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c.",
+    "aprovado": "sim: o Tiago pediu \"mescle o 294 quando o CI passar\" (16/12/2026); CI verde (fumaca e regressao); PR #294 mesclado (squash 7874dc1).",
+    "assinado": "sim: execução 49803748069 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49803748069-1: AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar-Assinado.agenda.json, 21789668 bytes, SHA-256 2b2c6b91ce9183e5521d9ddf89f0d108eb7b4e2af6443ae4e50736baf6277c7c; sem a assinatura, idêntico ao proposto d7438884… (conferido pelo Claude em 16/12/2026).",
+    "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49805028825 (sucesso), 16/12/2026, versão 1.12.376, a pedido do Tiago (\"pode mesclar e pode mandar atualização para os alunos\"). Registro #295 mesclado antes (4d3c1da).",
+    "instalado": "não",
+    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/treino-longo-376); aparelho não testado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.377",
+   "sequencia": 483,
+   "arquivo": "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
+   "sha256": "32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192",
+   "origem": "main",
+   "titulo": "Evolução: tempo do cardio",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-377.cjs a partir da referência 1.12.376/482: tempo do cardio na Evolução. Aluno (aba Evolução): o cardio aparece pelo tempo feito em minutos (gráfico, cartão Tempo inicial/atual, detalhe com meta e tempo a mais). Professor (Evolução do treino, Cargas por exercício, Comparar todos e PDF): cardio em minutos, aula presencial e treino do app. Blocos: ap-progress-sync-source (b9aaade7… -> c04c768d…; a sincronização não muda) e ap-evolucao-primeira-carga (11e248a0… -> c695aab1…) em index.html; ap-teacher-student-progress (83acaf7a… -> 00d7fe9a…, trecho no fim) em professor.html. SHA-256 32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192.",
+    "aprovado": "sim: o Tiago pediu \"pode mesclar e mandar atualização para os alunos\" (16/12/2026); CI verde (fumaca e regressao); PR #297 mesclado (squash 966cf88).",
+    "assinado": "sim: execução 49810294798 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49810294798-1: AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar-Assinado.agenda.json, 21796967 bytes, SHA-256 4a224e8cbd9fb6f63cecb7b8e72a20c7f3d35d6a1278f8efdcaf118150b418b1; sem a assinatura, idêntico ao proposto 32539c41… (conferido pelo Claude em 16/12/2026).",
+    "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 49811564545 (sucesso), 16/12/2026, versão 1.12.377, a pedido do Tiago (\"pode mesclar e mandar atualização para os alunos\"). Registro #298 mesclado antes (218159c).",
+    "instalado": "sim: o Tiago instalou no app do professor e testou (16/12/2026: \"testei no meu do professor apareceu ainda do aluno também\").",
+    "validado": "parcial: o Tiago confirmou no aparelho (professor e aluno) que o tempo do cardio aparece na Evolução (16/12/2026). Demais casos (PDF, aula presencial, treino sem tempo) cobertos só pelo teste no Chromium."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.378",
+   "sequencia": 484,
+   "arquivo": "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
+   "sha256": "1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4",
+   "origem": "main",
+   "titulo": "Financeiro: alunos sem mensalidade",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-378.cjs a partir da referência 1.12.377/483: Financeiro do professor com a aba \"Sem mensalidade\" (alunos ativos sem vencimento ou sem valor) e o aviso \"N alunos sem mensalidade · Ver\"; vencimento e valor preenchidos ali mesmo. Blocos de professor.html: ap-finance-wallet (3e09a26b… -> 87704340…, trecho no fim) e ap-finance-wallet-css (b5a7c4d9… -> d8fb4101…, regras no fim). index, avaliacoes e cadastro iguais. SHA-256 1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4.",
+    "aprovado": "sim: o Tiago pediu \"Pode fazer\" (16/12/2026) depois do CI verde (fumaca e regressao); PR #301 mesclado (squash c1bc8e2).",
+    "assinado": "sim: execução 49831169338 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49831169338-1: AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar-Assinado.agenda.json, 21805611 bytes, SHA-256 926a14de423de79634e3b5ee2ae70c7a17ee10b8996466b07d38501d8e4b2da3; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
+    "publicado": "não",
+    "instalado": "sim: o Tiago instalou no app do professor (16/12/2026). A tela \"Atualizar aplicativo\" mostra \"Versão instalada: 1.12.378\"; ao importar o mesmo arquivo de novo, o app recusou porque o conteúdo já estava instalado (\"Nenhuma alteração foi feita\").",
+    "validado": "parcial: o Tiago confirmou no aparelho do professor (16/12/2026) que a aba \"Sem mensalidade\" funciona como ele pediu. Demais casos (aluno com dados antigos, lembretes) cobertos pelo teste no Chromium; sem teste no aparelho do aluno, que não muda."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.379",
+   "sequencia": 485,
+   "arquivo": "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
+   "sha256": "10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3",
+   "origem": "main",
+   "titulo": "Perfil do aluno: foto só para ver",
+   "status": {
+    "proposto": "sim: Claude, 17/12/2026, tools/gerar-379.cjs a partir da referência 1.12.378/484: no Perfil do aluno (professor), tocar na foto de aluno com conta no aplicativo só amplia a foto num quadrado, sem trocar nem remover; aluno sem conta continua com a troca pelo professor. Bloco de professor.html: ap-teacher-photo-sync (885404f2… -> 3491f162…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3.",
+    "aprovado": "sim: o Tiago pediu \"pode mesclar o 304 quando o CI passar\" (16/12/2026); CI verde (fumaca e regressao); PR #304 mesclado (squash 1eb1fd2).",
+    "assinado": "sim: execução 49842610411 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49842610411-1: AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar-Assinado.agenda.json, 21808986 bytes, SHA-256 785dab4b36ca1831cda2be74bc66f668f5588efd740be3bd63c8257c31df1962; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
+    "publicado": "não: só professor; o aluno não muda (o Tiago confirmou: \"essa atualização é só para mim professor\").",
+    "instalado": "sim, por meio do 1.12.380, que o inclui: o Tiago instalou o 1.12.380 no app do professor (16/12/2026); o 1.12.379 sozinho não foi instalado.",
+    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-ver-379); aparelho não testado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.380",
+   "sequencia": 486,
+   "arquivo": "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
+   "sha256": "3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d",
+   "origem": "main",
+   "titulo": "Perfil do aluno: foto encaixada",
+   "status": {
+    "proposto": "sim: Claude, 16/12/2026, tools/gerar-380.cjs a partir da referência 1.12.379/485: no Perfil do aluno (professor), a foto preenche o quadro inteiro, sem a faixa que sobrava em volta (padding padrão do botão, 1px 6px). Bloco de professor.html: ap-teacher-photo-sync (3491f162… -> 80a4ec0b…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d.",
+    "aprovado": "sim: o Tiago pediu \"pode mandar aqui para eu instalar para ver se ficou bom\" (16/12/2026) depois do CI verde (fumaca e regressao); PR #306 mesclado (squash 66f2f6e), depois do registro #305 (c34f4ae).",
+    "assinado": "sim: execução 49853544904 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49853544904-1: AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar-Assinado.agenda.json, 21809686 bytes, SHA-256 c61a9df2c9402f8965b625f279b12af5a3b1f4cc9b7de3714bec557176127cfc; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026).",
+    "publicado": "não: só professor.",
+    "instalado": "sim: o Tiago instalou no app do professor (16/12/2026: \"Verificação concluída, ficou perfeito\").",
+    "validado": "parcial: o Tiago confirmou no aparelho do professor que a foto ficou encaixada no quadro do Perfil do aluno (16/12/2026). Demais casos (sem foto, aluno sem conta) cobertos pelo teste no Chromium."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.381",
+   "sequencia": 487,
+   "arquivo": "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
+   "sha256": "d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934",
+   "origem": "main",
+   "titulo": "Exercícios: vídeo repetido não salva",
+   "status": {
+    "proposto": "sim: Claude, 17/12/2026, tools/gerar-381.cjs a partir da referência 1.12.380/486: no professor, o mesmo vídeo não é salvo em dois exercícios (catálogo ou ficha) quando é colocado ou trocado; o aviso aparece centralizado. Bloco de professor.html: ap-video-duplicates-ui (3d9ac64b… -> a4d8a94d…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934.",
+    "aprovado": "sim: o Tiago pediu \"pode mesclar o 310 e assinar\" (17/12/2026); CI verde (fumaca e regressao); PR #310 mesclado (squash 1151910).",
+    "assinado": "sim: execução 49969502580 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49969502580-1: AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar-Assinado.agenda.json, 21812876 bytes, SHA-256 1b0b7a64f8246a6608a6e671882d9766b25921ca7beae69b87d9b26fefb561da; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 17/12/2026).",
+    "publicado": "não: só professor; o site do aluno não muda.",
+    "instalado": "sim: o Tiago instalou no app do professor e confirmou em 17/12/2026 (\"agora deu certo\").",
+    "validado": "sim, no aparelho do Tiago (17/12/2026): vídeo novo já usado em outro exercício não salva e mostra o aviso. Em exercícios que já estavam repetidos antes, salva sem bloquear, como previsto. Teste no Chromium aprovado (equipe/testes/navegador/video-repetido-381)."
    }
   }
  ],
@@ -1429,7 +1672,7 @@
     "vezes": 1
    },
    "ap-servidor-firebase": {
-    "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
     "area": "geral",
     "vezes": 1
    },
@@ -1614,7 +1857,7 @@
     "vezes": 1
    },
    "ap-cardio-core": {
-    "hash": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+    "hash": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
     "area": "geral",
     "vezes": 1
    },
@@ -1629,7 +1872,7 @@
     "vezes": 1
    },
    "ap-student-model": {
-    "hash": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+    "hash": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab",
     "area": "alunos",
     "vezes": 1
    },
@@ -1734,7 +1977,7 @@
     "vezes": 1
    },
    "ap-cardio-style": {
-    "hash": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+    "hash": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
     "area": "geral",
     "vezes": 1
    },
@@ -1809,12 +2052,12 @@
     "vezes": 1
    },
    "ap-cardio-student": {
-    "hash": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef",
+    "hash": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
     "area": "alunos",
     "vezes": 1
    },
    "ap-student-ui": {
-    "hash": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
+    "hash": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
     "area": "alunos",
     "vezes": 1
    },
@@ -1829,7 +2072,7 @@
     "vezes": 1
    },
    "ap-student-finish-control": {
-    "hash": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
+    "hash": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
     "area": "alunos",
     "vezes": 1
    },
@@ -1864,7 +2107,7 @@
     "vezes": 1
    },
    "ap-evolucao-primeira-carga": {
-    "hash": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
+    "hash": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
     "area": "geral",
     "vezes": 1
    },
@@ -2014,7 +2257,7 @@
     "vezes": 1
    },
    "ap-progress-sync-source": {
-    "hash": "40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34",
+    "hash": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
     "area": "evolucao",
     "vezes": 1
    },
@@ -2136,7 +2379,7 @@
     "vezes": 1
    },
    "ap-servidor-firebase": {
-    "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
     "area": "geral",
     "vezes": 1
    },
@@ -2326,7 +2569,7 @@
     "vezes": 1
    },
    "ap-cardio-core": {
-    "hash": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+    "hash": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
     "area": "geral",
     "vezes": 1
    },
@@ -2411,7 +2654,7 @@
     "vezes": 1
    },
    "ap-finance-wallet-css": {
-    "hash": "b5a7c4d96b930c0f24b8982d839581371661eb81281210b057af66d761c6b32c",
+    "hash": "d8fb410114abb7d106c216a62e9ffe8fbefb02288bb375dd679027de01fe90c7",
     "area": "pagamentos",
     "vezes": 1
    },
@@ -2526,7 +2769,7 @@
     "vezes": 1
    },
    "ap-workout-export-css": {
-    "hash": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+    "hash": "ee53724fb39a51fae29b7cf425f135334c586ddab513090f817615b1747a1e2c",
     "area": "professor",
     "vezes": 1
    },
@@ -2536,7 +2779,7 @@
     "vezes": 1
    },
    "ap-cardio-style": {
-    "hash": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+    "hash": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
     "area": "geral",
     "vezes": 1
    },
@@ -2576,7 +2819,7 @@
     "vezes": 1
    },
    "ap-cardio-teacher": {
-    "hash": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c",
+    "hash": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc",
     "area": "professor",
     "vezes": 1
    },
@@ -2611,7 +2854,7 @@
     "vezes": 1
    },
    "ap-teacher-photo-sync": {
-    "hash": "885404f2ef8fac24362d995ba52300adc29631dfbfc244cf3f541658cc4de0bd",
+    "hash": "80a4ec0bf01802682ca04f01d22f6632604bf81809824cce3cd1a33a2f9077f8",
     "area": "geral",
     "vezes": 1
    },
@@ -2646,7 +2889,7 @@
     "vezes": 1
    },
    "ap-video-duplicates-ui": {
-    "hash": "3d9ac64b4d3ce1f0e46a0a8ae64d441481e09175f614aef0cde20c4e611733d2",
+    "hash": "a4d8a94d72efbb4ebf51c8bc0fbb830a5af7cb7adab8f94db79e82961070d7ae",
     "area": "geral",
     "vezes": 1
    },
@@ -2661,7 +2904,7 @@
     "vezes": 1
    },
    "ap-finance-wallet": {
-    "hash": "3e09a26bfe4b92e26ad55464e20b14dd9dfabbb32be2db52069e8cc1791a0e91",
+    "hash": "877043407c1b1b8c9d0f0964e2f55207ace468429b42c44da18b12039ad10331",
     "area": "pagamentos",
     "vezes": 1
    },
@@ -2696,12 +2939,12 @@
     "vezes": 1
    },
    "ap-student-progress-model": {
-    "hash": "0489d9345b0aeef45ad9a4a48c223d0fb8eed4ffa8c86d2e5429e4304d421b55",
+    "hash": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
     "area": "evolucao",
     "vezes": 1
    },
    "ap-teacher-student-progress": {
-    "hash": "7e868a1eddd20c24546c6a42b897c4d601f583d089ee29b0a8dc40899c373864",
+    "hash": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
     "area": "evolucao",
     "vezes": 1
    },
@@ -2816,7 +3059,7 @@
     "vezes": 1
    },
    "ap-workout-export-model": {
-    "hash": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+    "hash": "b30908949495745083686024af9203897452f7fe8c9a0e43c72a0031ce1b9087",
     "area": "professor",
     "vezes": 1
    },
@@ -2901,13 +3144,13 @@
     "vezes": 1
    },
    "ap-treino-texto-css": {
-    "hash": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
-    "area": "geral",
+    "hash": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0",
+    "area": "professor",
     "vezes": 1
    },
    "ap-treino-texto": {
-    "hash": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
-    "area": "geral",
+    "hash": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+    "area": "professor",
     "vezes": 1
    },
    "ap-cronometro-livre-css": {
@@ -3416,6 +3659,10 @@
    {
     "hash": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-cardio-sound": [
@@ -3450,6 +3697,10 @@
    {
     "hash": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
     "desde": "1.12.365"
+   },
+   {
+    "hash": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-student-areas-css": [
@@ -3588,6 +3839,10 @@
    {
     "hash": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-workout-audio-options-css": [
@@ -3676,6 +3931,10 @@
    {
     "hash": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
+    "desde": "1.12.370"
    }
   ],
   "index.html|ap-student-ui": [
@@ -3698,6 +3957,10 @@
    {
     "hash": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
     "desde": "1.12.368"
+   },
+   {
+    "hash": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
+    "desde": "1.12.372"
    }
   ],
   "index.html|ap-student-workout-audio": [
@@ -3710,6 +3973,26 @@
    {
     "hash": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "d3a91876ac0b41d98fc2142b99c85cec74c0a29b45a8a17340e9bbb3fa6cbd1a",
+    "desde": "1.12.370"
+   },
+   {
+    "hash": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
+    "desde": "1.12.371"
+   },
+   {
+    "hash": "752d8ec9ddcd94a2dd7778a33a04481852fb385c256a59d14592ff62f783144c",
+    "desde": "1.12.372"
+   },
+   {
+    "hash": "253054b2845d5d75b94a4e0b68a33370f126397eb8ce5d3b1d200b1ab0c9be96",
+    "desde": "1.12.373"
+   },
+   {
+    "hash": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
+    "desde": "1.12.376"
    }
   ],
   "index.html|ap-workout-security-rules": [
@@ -3926,6 +4209,14 @@
    {
     "hash": "40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93",
+    "desde": "1.12.370"
+   },
+   {
+    "hash": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
+    "desde": "1.12.377"
    }
   ],
   "index.html|ap-progress-sync-loader": [
@@ -4332,6 +4623,10 @@
    {
     "hash": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|ap-cardio-sound": [
@@ -4436,6 +4731,10 @@
    {
     "hash": "b5a7c4d96b930c0f24b8982d839581371661eb81281210b057af66d761c6b32c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "d8fb410114abb7d106c216a62e9ffe8fbefb02288bb375dd679027de01fe90c7",
+    "desde": "1.12.378"
    }
   ],
   "professor.html|ap-finance-results-css": [
@@ -4574,6 +4873,10 @@
    {
     "hash": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "ee53724fb39a51fae29b7cf425f135334c586ddab513090f817615b1747a1e2c",
+    "desde": "Copiar-Ficha-E-Treino-Para-Revisar"
    }
   ],
   "professor.html|ap-scroll-boundaries-css": [
@@ -4586,6 +4889,10 @@
    {
     "hash": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|ap-video-duplicate-style": [
@@ -4634,6 +4941,10 @@
    {
     "hash": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|agenda-drag-reorder-css": [
@@ -4670,6 +4981,14 @@
    {
     "hash": "885404f2ef8fac24362d995ba52300adc29631dfbfc244cf3f541658cc4de0bd",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c",
+    "desde": "1.12.379"
+   },
+   {
+    "hash": "80a4ec0bf01802682ca04f01d22f6632604bf81809824cce3cd1a33a2f9077f8",
+    "desde": "1.12.380"
    }
   ],
   "professor.html|ap-student-archive": [
@@ -4716,6 +5035,10 @@
    {
     "hash": "3d9ac64b4d3ce1f0e46a0a8ae64d441481e09175f614aef0cde20c4e611733d2",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "a4d8a94d72efbb4ebf51c8bc0fbb830a5af7cb7adab8f94db79e82961070d7ae",
+    "desde": "1.12.381"
    }
   ],
   "professor.html|ap-teacher-external-video": [
@@ -4738,6 +5061,10 @@
    {
     "hash": "3e09a26bfe4b92e26ad55464e20b14dd9dfabbb32be2db52069e8cc1791a0e91",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "877043407c1b1b8c9d0f0964e2f55207ace468429b42c44da18b12039ad10331",
+    "desde": "1.12.378"
    }
   ],
   "professor.html|ap-finance-results-model": [
@@ -4786,12 +5113,28 @@
    {
     "hash": "0489d9345b0aeef45ad9a4a48c223d0fb8eed4ffa8c86d2e5429e4304d421b55",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|ap-teacher-student-progress": [
    {
     "hash": "7e868a1eddd20c24546c6a42b897c4d601f583d089ee29b0a8dc40899c373864",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
+    "desde": "1.12.370"
+   },
+   {
+    "hash": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+    "desde": "Evolucao-Treinos-Online-Para-Revisar"
+   },
+   {
+    "hash": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
+    "desde": "1.12.377"
    }
   ],
   "professor.html|ap-colored-cards-css": [
@@ -4994,6 +5337,10 @@
    {
     "hash": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "b30908949495745083686024af9203897452f7fe8c9a0e43c72a0031ce1b9087",
+    "desde": "Copiar-Ficha-E-Treino-Para-Revisar"
    }
   ],
   "professor.html|ap-workout-export": [
@@ -5640,12 +5987,20 @@
    {
     "hash": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
     "desde": "1.12.314"
+   },
+   {
+    "hash": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0",
+    "desde": "Importacao-Ficha-Treino-Completa-Para-Revisar"
    }
   ],
   "professor.html|ap-treino-texto": [
    {
     "hash": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
     "desde": "1.12.314"
+   },
+   {
+    "hash": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+    "desde": "Importacao-Ficha-Treino-Completa-Para-Revisar"
    }
   ],
   "professor.html|ap-cronometro-livre-css": [
@@ -5744,6 +6099,10 @@
    {
     "hash": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
     "desde": "1.12.335"
+   },
+   {
+    "hash": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
+    "desde": "1.12.377"
    }
   ],
   "index.html|ap-servidor-firebase": [
@@ -5766,6 +6125,10 @@
    {
     "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
     "desde": "1.12.360"
+   },
+   {
+    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+    "desde": "1.12.370"
    }
   ],
   "professor.html|ap-servidor-firebase": [
@@ -5788,6 +6151,10 @@
    {
     "hash": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
     "desde": "1.12.360"
+   },
+   {
+    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+    "desde": "1.12.370"
    }
   ],
   "cadastro.html|ap-servidor-firebase": [
@@ -7068,14 +7435,14 @@
     {
      "pagina": "professor.html",
      "id": "ap-treino-texto-css",
-     "area": "geral",
+     "area": "professor",
      "antes": null,
      "depois": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207"
     },
     {
      "pagina": "professor.html",
      "id": "ap-treino-texto",
-     "area": "geral",
+     "area": "professor",
      "antes": null,
      "depois": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b"
     },
@@ -8444,9 +8811,599 @@
    "depende_de": [
     "pacote-1-12-366-mostrar-meta-de-carga-abaixo-do-peso"
    ]
+  },
+  {
+   "id": "complemento-treino-texto-ficha-completa",
+   "titulo": "Importar ficha completa de treino por texto",
+   "tipo": "complemento",
+   "versao": "1.12.369",
+   "sequencia": 475,
+   "arquivo": "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto-css",
+     "area": "professor",
+     "antes": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
+     "depois": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto",
+     "area": "professor",
+     "antes": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
+     "depois": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-314-treino-por-texto-e-orientacoes"
+   ]
+  },
+  {
+   "id": "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar",
+   "titulo": "Cardio: o tempo vira meta e o aluno pode continuar",
+   "tipo": "pacote-completo",
+   "versao": "1.12.370",
+   "sequencia": 476,
+   "arquivo": "AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+     "depois": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-core",
+     "area": "geral",
+     "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+     "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-model",
+     "area": "alunos",
+     "antes": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+     "depois": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-style",
+     "area": "geral",
+     "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+     "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-student",
+     "area": "alunos",
+     "antes": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef",
+     "depois": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
+     "depois": "d3a91876ac0b41d98fc2142b99c85cec74c0a29b45a8a17340e9bbb3fa6cbd1a"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34",
+     "depois": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+     "depois": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-core",
+     "area": "geral",
+     "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+     "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-style",
+     "area": "geral",
+     "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+     "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-teacher",
+     "area": "professor",
+     "antes": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c",
+     "depois": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-progress-model",
+     "area": "evolucao",
+     "antes": "0489d9345b0aeef45ad9a4a48c223d0fb8eed4ffa8c86d2e5429e4304d421b55",
+     "depois": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "7e868a1eddd20c24546c6a42b897c4d601f583d089ee29b0a8dc40899c373864",
+     "depois": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-360-alunos-exclusao-definitiva",
+    "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao"
+   ]
+  },
+  {
+   "id": "pacote-1-12-371-treino-abre-o-treino-em-andamento",
+   "titulo": "Treino: abre o treino em andamento",
+   "tipo": "pacote-completo",
+   "versao": "1.12.371",
+   "sequencia": 477,
+   "arquivo": "AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+     "depois": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-core",
+     "area": "geral",
+     "antes": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+     "depois": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-model",
+     "area": "alunos",
+     "antes": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab",
+     "depois": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-style",
+     "area": "geral",
+     "antes": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+     "depois": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-student",
+     "area": "alunos",
+     "antes": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
+     "depois": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "d3a91876ac0b41d98fc2142b99c85cec74c0a29b45a8a17340e9bbb3fa6cbd1a",
+     "depois": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93",
+     "depois": "40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+     "depois": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-core",
+     "area": "geral",
+     "antes": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a",
+     "depois": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-style",
+     "area": "geral",
+     "antes": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9",
+     "depois": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-teacher",
+     "area": "professor",
+     "antes": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc",
+     "depois": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-progress-model",
+     "area": "evolucao",
+     "antes": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
+     "depois": "0489d9345b0aeef45ad9a4a48c223d0fb8eed4ffa8c86d2e5429e4304d421b55"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
+     "depois": "7e868a1eddd20c24546c6a42b897c4d601f583d089ee29b0a8dc40899c373864"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
+   ]
+  },
+  {
+   "id": "pacote-1-12-372-inicio-continuar-o-treino-em-andamento",
+   "titulo": "Início: continuar o treino em andamento",
+   "tipo": "pacote-completo",
+   "versao": "1.12.372",
+   "sequencia": 478,
+   "arquivo": "AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-ui",
+     "area": "alunos",
+     "antes": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
+     "depois": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
+     "depois": "752d8ec9ddcd94a2dd7778a33a04481852fb385c256a59d14592ff62f783144c"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
+    "pacote-1-12-371-treino-abre-o-treino-em-andamento"
+   ]
+  },
+  {
+   "id": "pacote-1-12-373-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar",
+   "titulo": "Cardio: o tempo vira meta e o aluno pode continuar",
+   "tipo": "pacote-completo",
+   "versao": "1.12.373",
+   "sequencia": 479,
+   "arquivo": "AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+     "depois": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-core",
+     "area": "geral",
+     "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+     "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-model",
+     "area": "alunos",
+     "antes": "805e7245e6c2c87c8be049a6bd21e53a6a9fec2cc337c8635295ec832e40ffa8",
+     "depois": "2df4cc38873eb081389521b0c54698aa1dc4cc077ec1d3e15ce787c3b5612cab"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-style",
+     "area": "geral",
+     "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+     "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-student",
+     "area": "alunos",
+     "antes": "e971c61026c1326065ffe19e9e0f9a3ea41cbb8cc071812fc5c23f88e46d43ef",
+     "depois": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "752d8ec9ddcd94a2dd7778a33a04481852fb385c256a59d14592ff62f783144c",
+     "depois": "253054b2845d5d75b94a4e0b68a33370f126397eb8ce5d3b1d200b1ab0c9be96"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "40f55070ee0f519c2b9566d050483f9c9d28c75b111cf56717e3417b2c77ab34",
+     "depois": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "475efd21719baa3326d79dbc167f46f140decbdab264e8b842f41e4c280f00a2",
+     "depois": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-core",
+     "area": "geral",
+     "antes": "6f09e32302dcee3d77e8e063b414c22257cfc27581dccbe3d16c85ceead34d0c",
+     "depois": "bb8a19ab9a49209e0c248b5bc953621e2d24daa879665f63eb29b0dd1f07ed7a"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-style",
+     "area": "geral",
+     "antes": "5bcad95521cda1293ec83d3604aef3a5c71d59d2494e5a5ff55fbeda7fbc8dff",
+     "depois": "8f426652ac8db528427f70bf87825e808c122023e3a41b45a6aedd662638b0b9"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-cardio-teacher",
+     "area": "professor",
+     "antes": "e6202dc89f7754f232e5453156d7a93d0f20ae7c27788ba67973647f66a0e68c",
+     "depois": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-progress-model",
+     "area": "evolucao",
+     "antes": "0489d9345b0aeef45ad9a4a48c223d0fb8eed4ffa8c86d2e5429e4304d421b55",
+     "depois": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "7e868a1eddd20c24546c6a42b897c4d601f583d089ee29b0a8dc40899c373864",
+     "depois": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-360-alunos-exclusao-definitiva",
+    "pacote-1-12-365-tipo-de-serie-conforme-a-prescricao",
+    "pacote-1-12-372-inicio-continuar-o-treino-em-andamento"
+   ]
+  },
+  {
+   "id": "complemento-professor-copiar-ficha-e-treino",
+   "titulo": "Copiar ficha completa ou um treino",
+   "tipo": "complemento",
+   "versao": "1.12.374",
+   "sequencia": 480,
+   "arquivo": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-css",
+     "area": "professor",
+     "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+     "depois": "ee53724fb39a51fae29b7cf425f135334c586ddab513090f817615b1747a1e2c"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-model",
+     "area": "professor",
+     "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+     "depois": "b30908949495745083686024af9203897452f7fe8c9a0e43c72a0031ce1b9087"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
+   ]
+  },
+  {
+   "id": "complemento-evolucao-treinos-online",
+   "titulo": "Evolução com os treinos online dos alunos",
+   "tipo": "complemento",
+   "versao": "1.12.375",
+   "sequencia": 481,
+   "arquivo": "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
+     "depois": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
+   ]
+  },
+  {
+   "id": "pacote-1-12-376-treino-confirma-o-tempo-de-treinos-longos",
+   "titulo": "Treino: confirma o tempo de treinos longos",
+   "tipo": "pacote-completo",
+   "versao": "1.12.376",
+   "sequencia": 482,
+   "arquivo": "AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "253054b2845d5d75b94a4e0b68a33370f126397eb8ce5d3b1d200b1ab0c9be96",
+     "depois": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-373-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
+   ]
+  },
+  {
+   "id": "pacote-1-12-377-evolucao-tempo-do-cardio",
+   "titulo": "Evolução: tempo do cardio",
+   "tipo": "pacote-completo",
+   "versao": "1.12.377",
+   "sequencia": 483,
+   "arquivo": "AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-primeira-carga",
+     "area": "geral",
+     "antes": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
+     "depois": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93",
+     "depois": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+     "depois": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040"
+    }
+   ],
+   "depende_de": [
+    "complemento-evolucao-treinos-online",
+    "pacote-1-12-335-evolucao-pela-media-das-series-com-seta-de-subida-e-de-queda",
+    "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar"
+   ]
+  },
+  {
+   "id": "pacote-1-12-378-financeiro-alunos-sem-mensalidade",
+   "titulo": "Financeiro: alunos sem mensalidade",
+   "tipo": "pacote-completo",
+   "versao": "1.12.378",
+   "sequencia": 484,
+   "arquivo": "AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-finance-wallet-css",
+     "area": "pagamentos",
+     "antes": "b5a7c4d96b930c0f24b8982d839581371661eb81281210b057af66d761c6b32c",
+     "depois": "d8fb410114abb7d106c216a62e9ffe8fbefb02288bb375dd679027de01fe90c7"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-finance-wallet",
+     "area": "pagamentos",
+     "antes": "3e09a26bfe4b92e26ad55464e20b14dd9dfabbb32be2db52069e8cc1791a0e91",
+     "depois": "877043407c1b1b8c9d0f0964e2f55207ace468429b42c44da18b12039ad10331"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
+   ]
+  },
+  {
+   "id": "pacote-1-12-379-perfil-do-aluno-foto-so-para-ver",
+   "titulo": "Perfil do aluno: foto só para ver",
+   "tipo": "pacote-completo",
+   "versao": "1.12.379",
+   "sequencia": 485,
+   "arquivo": "AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-photo-sync",
+     "area": "geral",
+     "antes": "885404f2ef8fac24362d995ba52300adc29631dfbfc244cf3f541658cc4de0bd",
+     "depois": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
+   ]
+  },
+  {
+   "id": "pacote-1-12-380-perfil-do-aluno-foto-encaixada",
+   "titulo": "Perfil do aluno: foto encaixada",
+   "tipo": "pacote-completo",
+   "versao": "1.12.380",
+   "sequencia": 486,
+   "arquivo": "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-photo-sync",
+     "area": "geral",
+     "antes": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c",
+     "depois": "80a4ec0bf01802682ca04f01d22f6632604bf81809824cce3cd1a33a2f9077f8"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-379-perfil-do-aluno-foto-so-para-ver"
+   ]
+  },
+  {
+   "id": "pacote-1-12-381-exercicios-video-repetido-nao-salva",
+   "titulo": "Exercícios: vídeo repetido não salva",
+   "tipo": "pacote-completo",
+   "versao": "1.12.381",
+   "sequencia": 487,
+   "arquivo": "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-video-duplicates-ui",
+     "area": "geral",
+     "antes": "3d9ac64b4d3ce1f0e46a0a8ae64d441481e09175f614aef0cde20c4e611733d2",
+     "depois": "a4d8a94d72efbb4ebf51c8bc0fbb830a5af7cb7adab8f94db79e82961070d7ae"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
+   ]
   }
  ],
  "correcoes": [
+  {
+   "id": "correcao-treino-texto-ficha-completa",
+   "arquivo": "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
+   "sha256": "effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c",
+   "titulo": "Importar ficha completa de treino por texto",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto-css",
+     "area": "professor",
+     "antes": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
+     "depois": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0",
+     "situacao_no_canonico": "presente"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto",
+     "area": "professor",
+     "antes": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
+     "depois": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+     "situacao_no_canonico": "presente"
+    }
+   ],
+   "situacao_no_canonico": "presente"
+  },
   {
    "id": "correcao-professor-copiar-treino",
    "arquivo": "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
@@ -8462,7 +9419,7 @@
      "area": "professor",
      "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
      "depois": "e4b29b8f7b960fbd1b9ee34598c85f08f535bc3f73f032e4779382283b3d74c4",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "conflito"
     },
     {
      "pagina": "professor.html",
@@ -8470,10 +9427,78 @@
      "area": "professor",
      "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
      "depois": "7659cd8fb59e18fc07e8a881d0e31282f0578e9aeddf1402048a58cb247fc506",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "conflito"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "conflito"
+  },
+  {
+   "id": "correcao-treino-abre-em-andamento",
+   "arquivo": "AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json",
+   "sha256": "5d6b74ca5fa5b6dd9faf533848e2c257ee590cf576502039d517a6e1f85c814d",
+   "titulo": "Treino: abre o treino em andamento",
+   "area": "alunos",
+   "modulo": "treinos",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
+     "depois": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
+     "situacao_no_canonico": "evoluida"
+    }
+   ],
+   "situacao_no_canonico": "evoluida"
+  },
+  {
+   "id": "correcao-professor-copiar-ficha-e-treino",
+   "arquivo": "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
+   "sha256": "e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147",
+   "titulo": "Copiar ficha completa ou um treino",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-model",
+     "area": "professor",
+     "antes": "d4387ea7fd10bc83a40414d90afa50ae6c5e96ffbf85daffe50480a3516bd413",
+     "depois": "b30908949495745083686024af9203897452f7fe8c9a0e43c72a0031ce1b9087",
+     "situacao_no_canonico": "presente"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export-css",
+     "area": "professor",
+     "antes": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
+     "depois": "ee53724fb39a51fae29b7cf425f135334c586ddab513090f817615b1747a1e2c",
+     "situacao_no_canonico": "presente"
+    }
+   ],
+   "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-evolucao-treinos-online",
+   "arquivo": "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
+   "sha256": "1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f",
+   "titulo": "Evolução com os treinos online dos alunos",
+   "area": "evolucao",
+   "modulo": "progresso",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "8d6307b0cd11c8f1047e8ad63a46647f84a6bffe2b4d8cb80f2669ad293dfa5f",
+     "depois": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+     "situacao_no_canonico": "evoluida"
+    }
+   ],
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",
@@ -8678,7 +9703,7 @@
      "area": "professor",
      "antes": "186d196b333416a2f19b8eb38874f6d3e64288728a24d26f6f8f19c134bef4b4",
      "depois": "e1a15e475f88c3f8cb0cf5cdb505527d9b6e142d06464385bb90c1d0cb6d735c",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
    "situacao_no_canonico": "evoluida"

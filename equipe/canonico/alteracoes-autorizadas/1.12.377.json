@@ -1,0 +1,37 @@
+{
+ "versao": "1.12.377",
+ "sequencia": 483,
+ "titulo": "Evolução: tempo do cardio",
+ "base": {
+  "referencia": "pacote-1-12-376-treino-confirma-o-tempo-de-treinos-longos",
+  "impressao": "fbc43f2062acd557e17bb60c1f67ad72da285f1d974ee42804f3684b5c31d159"
+ },
+ "pedido": "Tiago, 16/12/2026, com prints da Evolução do aluno e de \"Cargas por exercício\" do professor: a bike passou da meta e \"não registrou nada\"; \"tem que registrar ... concluiu a meta, colocar o tempo ... fez a mais ... a evolução normal\". Depois do diagnóstico (o tempo é gravado desde o 1.12.373, mas essas telas só liam carga e repetições): \"pode montar a correção do tempo do cardio\".",
+ "aprovado_por": "pendente: o Tiago aprova no PR antes de mesclar, assinar e publicar.",
+ "gerador": "tools/gerar-377.cjs (edições ancoradas em tools/cardio-tempo-evolucao-377/aluno-edicoes.cjs e cartao-edicoes.cjs; trecho do professor em tools/cardio-tempo-evolucao-377/professor-trecho.js).",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-progress-sync-source",
+   "antes": "b9aaade7bb2b44d1fa478b0bfc620a8330e05350ecfa944b79fbaf2f10ebeb93",
+   "depois": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
+   "motivo": "Evolução do aluno (APEvolutionReport/APEvolutionView): exercício de cardio medido pelo tempo feito (performedSeconds no treino do app; tempo das séries por tempo na aula presencial), gráfico \"Tempo (min)\", título \"Evolução do tempo do cardio\", detalhe \"Tempo feito · Meta · X a mais\". A sincronização (APWorkoutSync, normalize, envio) não muda; o tempo prescrito nunca conta como feito."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-primeira-carga",
+   "antes": "11e248a098cc38fb664da870d8a6c282bbfebb1821c4ced500fa4ce6375cb72a",
+   "depois": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
+   "motivo": "Cartão de cada exercício na aba Cargas: no cardio, \"Tempo inicial / Tempo atual / Evolução\" em min (em vez de média em kg). Exercícios com carga não mudam."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-teacher-student-progress",
+   "antes": "83acaf7a91c9d9da2beeb68533580b19bbe6e4cab77336629afe3e30c363eb38",
+   "depois": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
+   "motivo": "Trecho acrescentado ao fim (o resto do bloco igual): em Evolução do treino, \"Cargas por exercício\", a tabela Comparar todos e o PDF mostram o cardio pelo tempo feito em min (aula presencial com goalSeconds e treino do app com ex.cardio). Grupos com carga numérica e exercícios por tempo que não são cardio ficam como antes."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
