@@ -36,6 +36,7 @@ jobs:
           node equipe/canonico/gerar-manifesto.cjs --conferir
           node equipe/canonico/relatorio.cjs --conferir
           node equipe/canonico/conferir-raiz.cjs
+          node equipe/canonico/conferir-pacotes-historicos.cjs
       - name: Teste do teste (regressões propositais têm de ser reprovadas, inclusive as disfarçadas)
         if: success() || failure()
         run: node equipe/testes/regressao/testar-verificador.cjs
