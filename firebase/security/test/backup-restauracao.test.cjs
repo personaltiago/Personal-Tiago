@@ -147,7 +147,7 @@ test('caso 6: aparelho com backup restaurado que envia sem consultar a conta (re
 // "base com o pagamento novo, aparelho sem ele, conta com ele" como exclusão feita no aparelho: sem conflito, envia e a conta
 // perde o pagamento, o treino e a avaliação feitos depois do backup. Correção em PR separado. Quando corrigido, tirar o todo.
 test('caso 6 / E1: backup antigo restaurado no MESMO aparelho e sincronizado: a conta preserva os dados mais novos',
-  {todo:'DEFEITO: a sincronização depois de restaurar apaga da conta o que foi feito depois do backup (ver ESTADO 17/12/2026)'},async()=>{
+  {todo:'DEFEITO PENDENTE (NÃO APROVADO; correção no PR #323, ainda não mesclada): a sincronização depois de restaurar apaga da conta o que foi feito depois do backup (ver ESTADO 17/12/2026)'},async()=>{
   const a1=await inicio();const b=backup(a1);
   a1.local.agenda.payments.push(NOVO_PG);a1.local.agenda.workoutExecutions.push(NOVO_TREINO);a1.local.assessments.clients[0].evaluations.push(NOVA_AV);
   assert.equal((await sincronizar(a1)).status,201);
