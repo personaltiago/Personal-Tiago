@@ -1,0 +1,100 @@
+arquivo	MB	sha256	ultimo_commit_na_main	copia_assinada_em_release	decisao
+AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json	0.0	2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397	13d5a97		manter (CI)
+AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json	0.0	bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950	13d5a97		manter (CI)
+AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json	0.0	be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd	13d5a97		manter (CI)
+AgendaPersonal-1.12.255-Verificar-Para-Assinar.agenda.json	25.2	0cdb38d1d776a86794f884048eb2ae4373c01304df3a73582ba2660736136bc3	13d5a97		candidato
+AgendaPersonal-1.12.273-Modo-Telefone-Para-Assinar.agenda.json	19.1	8aa7535dd99f1d982409414eebe4ff40dbec04b07218f8e3f8a4098baa833553	13d5a97		candidato
+AgendaPersonal-1.12.274-Aviso-Recuperacao-Para-Assinar.agenda.json	19.1	c897216aed77dd2921c52b72d93a0971fd97c375bc95873d3b806e34479f513e	13d5a97		candidato
+AgendaPersonal-1.12.276-Links-Cadastro-Instalacao-Para-Assinar.agenda.json	19.1	3f0d4cc0b312c596abfe26019a6765d56e40a8270c8ee574861127b813019b65	13d5a97		candidato
+AgendaPersonal-1.12.278-Grupo-Turma-Para-Assinar.agenda.json	19.1	eb97ba3c234e3a70b83019b5dd23a331ecc2ec70e4ae09396b4c3db5675fd7a6	13d5a97		candidato
+AgendaPersonal-1.12.281-Links-Visual-Anamnese-Planos-Para-Assinar.agenda.json	19.1	643f5f9b6713a9b6d9240a614c11900d09c926cc25d58414664ec1d0ed47899d	13d5a97		candidato
+AgendaPersonal-1.12.282-Feedback-Aluno-Para-Assinar.agenda.json	19.1	f505ad6ad109812251a467417dd94d05ef2e7052def9d80eefc87ea34ea4e15e	13d5a97		candidato
+AgendaPersonal-1.12.283-Alunos-Para-Aprovar-Para-Assinar.agenda.json	19.1	1fe1c35fa54acea352a10e688cde5345b7f9c36f30cf99cd1f8b75762c688620	13d5a97		candidato
+AgendaPersonal-1.12.284-Lista-De-Alunos-Para-Assinar.agenda.json	19.1	87d7fd05c2fcf33e729c332773ec65ea058f56c156894bc9a2c65a4caa9c8442	13d5a97		candidato
+AgendaPersonal-1.12.286-Recados-Modo-Claro-Para-Assinar.agenda.json	19.1	7de8a60cdbba5d3f17d3d4072e76bb823017ef7427edf97ff015ab22317621e8	13d5a97		candidato
+AgendaPersonal-1.12.288-Janelas-Como-Pagina-Para-Assinar.agenda.json	19.1	1f9b66c8cb8af792ed661c435d46ba2ee172306e6f4b38c298e38836b2d29f15	13d5a97		manter (CI)
+AgendaPersonal-1.12.294-Icone-Feedback-Para-Assinar.agenda.json	19.2	2bf38cc59b48a663e00da9faf8d2feb7ca48ae186ff833500c0a0e68fea230e9	13d5a97		manter (CI)
+AgendaPersonal-1.12.295-Feedback-Topo-Para-Assinar.agenda.json	19.2	031b8a55010063925bc37d213ebe74d818d4c5249981f2d273a57f4ef1e20185	13d5a97		manter (CI)
+AgendaPersonal-1.12.298-Feedback-Consolidado-Para-Assinar.agenda.json	19.2	602b204bd7d93b460e4b9e9d1f8f12d89da18ffc6c5b7959105f6af778c87973	13d5a97		candidato
+AgendaPersonal-1.12.299-Financeiro-IMC-Idade-Para-Assinar.agenda.json	19.2	45e86b1368c86534abe4bb3c26bf34428feed7e23b2529f050ce214c644a671e	13d5a97		candidato
+AgendaPersonal-1.12.300-Pagamentos-Repetidos-Para-Assinar.agenda.json	19.2	c91d3a533b305c5bb518173094e93ea158f737e10b1107f23d12ee4db91496dd	13d5a97		candidato
+AgendaPersonal-1.12.301-Publicar-Barra-Erro-Para-Assinar.agenda.json	19.2	daf5e60ff1b08a780e4c6fbf339e24bee301772c684d4b94d6e00928c7fcb44f	13d5a97		candidato
+AgendaPersonal-1.12.302-Nome-Feedbacks-Para-Assinar.agenda.json	19.2	bb04ce6f59279e02d06dfd02c2c3ace762ca78f1bfaea4d0fa1e11b0036d59e1	13d5a97	conteudo-45041744787-1	candidato
+AgendaPersonal-1.12.303-Cartoes-Separados-Para-Assinar.agenda.json	19.2	b865827a6bd69c9408067e02622f25124dbdcce9d3c9e767ae3cf00bb46791b4	13d5a97	conteudo-45045674146-1	candidato
+AgendaPersonal-1.12.304-Icones-Perfil-Aluno-Para-Assinar.agenda.json	19.2	6bc7982e6e4b8daf4e32345d6cc287edf7ed9dbcbda81eb30ad59a21ea2cd1ef	13d5a97	conteudo-45046266345-1	candidato
+AgendaPersonal-1.12.305-Arquivado-Fora-Da-Agenda-Para-Assinar.agenda.json	19.2	691fbef2510b36ec9b1437c3728429d990378562fc1c32c1fc32a8f93928c536	13d5a97	conteudo-45166321377-1	candidato
+AgendaPersonal-1.12.306-Arquivar-Sem-Pagamento-Para-Assinar.agenda.json	19.2	e9c603aef95c53349efe402c13549c40e3ad4f1b5548c87e1ae5b5ee9082845e	13d5a97	conteudo-45173739915-1	candidato
+AgendaPersonal-1.12.307-Carga-Da-Ficha-Para-Assinar.agenda.json	19.2	59e739f68b0a71bf7b7a97041b12a047a40106cf44f6b9cd2e8be20d77841119	13d5a97	conteudo-45281622887-1	candidato
+AgendaPersonal-1.12.308-Feedback-Cor-Do-Tema-Para-Assinar.agenda.json	19.2	b077e1f0a38d25fddcbafa5e83522d01859cc1ebffd588fa08d62d7e8c9a366b	13d5a97	conteudo-45305916001-1	candidato
+AgendaPersonal-1.12.309-Simbolo-Feedback-Para-Assinar.agenda.json	19.3	8bdf9e4ffa67bf3949355728a8ace532ab0ad89df89ef94d2fae7e8d2663be07	13d5a97	conteudo-45316649873-1	candidato
+AgendaPersonal-1.12.310-Sons-E-Alertas-Para-Assinar.agenda.json	19.3	8a60b5d5c6cde7c0cc944de0a06675f3a278c0fcbe6df0348193bd0d5d75ff19	13d5a97	conteudo-45380753080-1	candidato
+AgendaPersonal-1.12.311-Aviso-Cadastro-Para-Assinar.agenda.json	19.3	e5613f6e85648b3b355eb3fd2c4196613a3d95e509b6369c79447f9e2c2240c7	13d5a97	conteudo-45425545030-1	candidato
+AgendaPersonal-1.12.312-Aviso-Cadastro-Local-Para-Assinar.agenda.json	19.3	8c5eb7b4bdf100456069eba71352737d62978547c2111d323940a56c27c8fabb	13d5a97	conteudo-45467647035-1	candidato
+AgendaPersonal-1.12.313-Aviso-No-Relogio-Para-Assinar.agenda.json	19.3	b67ea8dc12c1a6629e2f4f0e5efdfd724b5a41dec1bef200a086161faa695ee5	13d5a97	conteudo-45497636418-1	candidato
+AgendaPersonal-1.12.314-Treino-Por-Texto-Para-Assinar.agenda.json	19.4	c531474b5436f32f5c19561984f80369994b9c7876299f2c6db85ab8c469ecda	13d5a97	conteudo-45525434192-1	candidato
+AgendaPersonal-1.12.315-Criar-Treino-Manual-Para-Assinar.agenda.json	19.4	8eafe5b7637350a1cb51c9b144fe74242990a80181ab6b9ffe012b730d3a165c	13d5a97	conteudo-45529654324-1	candidato
+AgendaPersonal-1.12.316-Smartwatch-No-Treino-Para-Assinar.agenda.json	19.4	88c89220889ee15a769be5843537197c42b10aefe819a1f86e481421c07dc991	13d5a97	conteudo-45739327113-1	candidato
+AgendaPersonal-1.12.317-Cronometro-Livre-Para-Assinar.agenda.json	19.4	c04ce773d24fd81603a6836a0aa2ed3b8d4e71ed7416f4769e4eac5656c81329	13d5a97	conteudo-45904636416-1	candidato
+AgendaPersonal-1.12.320-Dobras-3-e-7-Compacta-Para-Revisar.agenda.json	23.1	d61bdc4b646f0ca48ecab75c9d81572abb83dabf69eb652851f937f54bea0400	13d5a97	conteudo-46143991725-1	candidato
+AgendaPersonal-1.12.322-Corrigir-Lista-Aprovacao-Para-Revisar.agenda.json	23.1	ed9977a6621664cea2bb708d1c4c9d4e80657f1dc71915e915a91e59b92f758f	13d5a97	conteudo-46435322036-1	candidato
+AgendaPersonal-1.12.323-Pagamento-Pendente-Para-Revisar.agenda.json	23.1	6b5dec389abc2b9897ef18310dfb67089b8a6bc4cc67ad4422a2d8d07f53489d	13d5a97	conteudo-46458252057-1	candidato
+AgendaPersonal-1.12.324-Treinos-Por-Dia-Para-Revisar.agenda.json	23.1	5b272f7afbcaeaf7ecbf90b3fa645a6c1c33a348b72fc34fe6d187a530e488f8	13d5a97	conteudo-46570099283-1	candidato
+AgendaPersonal-1.12.325-Treino-Em-Dupla-Para-Revisar.agenda.json	23.1	e85b0a70898e7b5dc9ea181dfd0a60329278bd02c6d08f8af11548903d9143d3	13d5a97	conteudo-46576838068-1	candidato
+AgendaPersonal-1.12.326-Descanso-Aluno-Fora-Do-App-Para-Revisar.agenda.json	23.1	5fa022be9a0722bf6370999c625ee96ca362be18940a288f666748b26142aa32	13d5a97	conteudo-46627894782-1	candidato
+AgendaPersonal-1.12.327-Dupla-Com-Nomes-Para-Revisar.agenda.json	23.2	8f8590265064d03ef1933c1dc6cecc8cdeedba55d92a9b98083b6afecbeeba65	13d5a97	conteudo-46631740737-1	candidato
+AgendaPersonal-1.12.328-Aluno-So-Dias-Para-Revisar.agenda.json	23.2	1d7ba57d61f29cfab7b425eca9b467cef36496bdf5ccd057fd9bceb53889930c	13d5a97	conteudo-46704833420-1	candidato
+AgendaPersonal-1.12.329-Avaliacao-Automatica-Para-Revisar.agenda.json	23.2	55cb17598062efdebffbc605c58a3ec19b29e97dcf4d977c1ee7c073c765d344	13d5a97	conteudo-46750394009-1	candidato
+AgendaPersonal-1.12.330-Contato-Professor-Para-Revisar.agenda.json	23.2	f816e36789fbcf0b3844016abdb3cb89c2fe789add815016e1aed971fb3851b3	13d5a97	conteudo-46866445836-1	candidato
+AgendaPersonal-1.12.331-Evolucao-Sem-Fotos-Para-Revisar.agenda.json	23.2	3b94232ad74c7c6fa4aa9ec3ccea93bec7eb1c9854364b9c8e66c6fe77f16b3e	13d5a97	conteudo-46874437318-1	candidato
+AgendaPersonal-1.12.332-Bloqueio-Atraso-Para-Revisar.agenda.json	23.5	5dff5dc95f8befc9bb834309cafe489ad799f34b7f1b4cebe4715a443f78d0f6	13d5a97	conteudo-46887146024-1	candidato
+AgendaPersonal-1.12.333-Evolucao-Primeira-Carga-Para-Revisar.agenda.json	23.5	fb4c07f6eb8c31cb282d5ac4e6035fd7b38f7f96e59c4c6018cd73ebcd6d8119	13d5a97	conteudo-46894856094-1	candidato
+AgendaPersonal-1.12.334-Servidor-Firebase-Para-Revisar.agenda.json	23.6	8394e48653e7c6ca4ffc740a5ca9d2e28b6cd4f07329437f5a2380e47db83075	13d5a97	conteudo-46950215824-1	candidato
+AgendaPersonal-1.12.335-Evolucao-Media-Para-Revisar.agenda.json	23.6	a0552020647b139ee157c66b1c3d7486b67605e659a7ef4cc1535733602479aa	13d5a97	conteudo-46958770729-1	manter (CI)
+AgendaPersonal-1.12.336-Publicar-Pelo-GitHub-Para-Revisar.agenda.json	23.6	bedc84bd67d5b07e436b1d626d86dedc08ace1ee4deb9dd0d357df1e44e1074b	13d5a97	conteudo-46982868009-1	candidato
+AgendaPersonal-1.12.337-Sem-Imagem-De-Fundo-Para-Revisar.agenda.json	23.6	4f66d7a22f0aaefd449231b277778090c46d694cb8a2d325ebc54fe7c6484c38	13d5a97	conteudo-46995810958-1	candidato
+AgendaPersonal-1.12.338-Foto-Perfil-Firebase-Para-Revisar.agenda.json	23.6	237639c56061e94f4c17f694ae1bdb3f92f0e9ca39d2652327836c07be720c99	13d5a97	conteudo-47002687011-1	candidato
+AgendaPersonal-1.12.339-Sons-Firebase-Para-Revisar.agenda.json	23.7	e4ecf321df027ea27efca5d085b0b2a4ca7f188c1ff53f1db0017932e85d16da	13d5a97	conteudo-47014146386-1	candidato
+AgendaPersonal-1.12.340-Lista-De-Sons-Para-Revisar.agenda.json	23.7	0640a97499a7fb992eccf860b005c8d6a21a839a24d95d7cb49bd9f2e1148ea1	13d5a97	conteudo-47032213919-1	candidato
+AgendaPersonal-1.12.342-Evolucao-E-Devedores-Para-Revisar.agenda.json	24.7	8b50f5032752356459e0dbb587abd9bae612a1385c07beb6150b8cbcc65219b7	13d5a97	conteudo-47711706372-1	candidato
+AgendaPersonal-1.12.343-Resumo-Anel-E-Trofeu-Para-Revisar.agenda.json	24.7	9c498f43d9e92ebbfab576fd18f5b9fb309a74554a5698d5d603fe53dd5f944d	13d5a97	conteudo-47713891664-1	candidato
+AgendaPersonal-1.12.344-Aviso-Evolucao-Para-Revisar.agenda.json	24.8	fa92000810ec1c4d0ed43a5adcef4877a9ec60889600d6014b988328a148198b	13d5a97	conteudo-47719804653-1	candidato
+AgendaPersonal-1.12.345-Render-Leve-Para-Revisar.agenda.json	24.8	97c83f9c55f58b759c207ef19ba090f35900b06a7711f29c8ea3d16e38b97ac2	13d5a97	conteudo-47723822129-1	candidato
+AgendaPersonal-1.12.346-Busca-Leve-Para-Revisar.agenda.json	24.8	a6f5f8e3706e39ee206167c011da3116a7b9fa26fdb0cd90b56a2ca492f11e7f	13d5a97	conteudo-47728248211-1	candidato
+AgendaPersonal-1.12.347-Painel-Leve-Para-Revisar.agenda.json	24.8	feaac4d8b0ce9cbf4b0e02e6270ad5112bc3230a67d3e196b694ed49d3134188	13d5a97	conteudo-47734905023-1	candidato
+AgendaPersonal-1.12.348-Convite-Pet-Para-Revisar.agenda.json	24.8	77259c364429cab591d9a91f206c757ad65694569373465528f4249d370e72e3	13d5a97	conteudo-47734905023-1	candidato
+AgendaPersonal-1.12.349-Sem-Importar-Pdf-Para-Revisar.agenda.json	24.8	3f3e10ed070868d604b8aa37ac63e448f492ab0c90e4c34ee1e192173354d004	13d5a97	conteudo-47840372157-1	candidato
+AgendaPersonal-1.12.357-Guia-Professor-E-Fotos-Leves-Para-Revisar.agenda.json	21.6	791502a818334421e9f3a6adf8ebc7eac01e2a92787b207d269f4730fdd7ed79	13d5a97	conteudo-48053636282-1	candidato
+AgendaPersonal-1.12.358-Guia-Professor-Letra-Maior-Para-Revisar.agenda.json	21.6	d2ec0c40b0a4faa9580a0564ecf7e3872489b7e9232ca77f05cba23c79e068ec	13d5a97	conteudo-48064196652-1	candidato
+AgendaPersonal-1.12.359-Som-Do-Descanso-Sem-Atraso-Para-Revisar.agenda.json	21.6	a23bdaf56208f201aadd544f47d24f845c1dab1f671d5e12fb2abb2ea4b86823	13d5a97	conteudo-48068842429-1	candidato
+AgendaPersonal-1.12.360-Exclusao-Definitiva-Para-Revisar.agenda.json	21.7	0af22ed21b301c8d7cc4e90532c133bc0dbddc133d888651acc3d6fcd8c4491b	13d5a97	conteudo-48163098720-1	candidato
+AgendaPersonal-1.12.361-Sem-Compartilhar-Relatorio-Para-Revisar.agenda.json	21.7	3b60cfbdd6046ca621736caec6ed18c4edcc8022583e8ed06c85a4e8c5f675dd	13d5a97	conteudo-48224474205-1	candidato
+AgendaPersonal-1.12.362-Arredondamento-Guia-Para-Revisar.agenda.json	21.7	b7ec0316eee7fe9cdbcd29b4a68b88b0399718b90735cf72defcbc35e4a67837	13d5a97	conteudo-48275027091-1	candidato
+AgendaPersonal-1.12.363-Pagamento-Pendente-Para-Revisar.agenda.json	21.7	edd896bd74ea2031016f8dadd419372f3494ec05907ba66f8c56bba093914d92	13d5a97	conteudo-48289486993-1	candidato
+AgendaPersonal-1.12.364-Descanso-Som-Volta-Para-Revisar.agenda.json	21.7	4392692bee66214e720724ddbdde528c6ad3a9fe64c243b6ae540aefe55da7de	13d5a97	conteudo-48306262784-1	manter (CI)
+AgendaPersonal-1.12.365-Tipo-De-Serie-Pela-Prescricao-Para-Revisar.agenda.json	21.7	200217c926b81060579a408a9237e3d1019e689f651a3a3de22354ca1c50a79d	7492d0c	conteudo-48853485714-1	candidato
+AgendaPersonal-1.12.366-Meta-De-Carga-Para-Revisar.agenda.json	21.7	ca923577762e9f0189d06950b2368fdcb91fff21ec3a552fefe02a3ddd157648	8204e21	conteudo-48880808817-1	candidato
+AgendaPersonal-1.12.367-Meta-Por-Serie-Sem-Tecnica-Para-Revisar.agenda.json	21.7	5717d41958ae49afbb7a5d5fb206e0f770174680f810e70afef751d54a48b7dd	87079ba	conteudo-48886520029-1	candidato
+AgendaPersonal-1.12.368-Inicializacao-Aluno-Para-Revisar.agenda.json	21.7	50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b	42f9aed	conteudo-48904067599-1	candidato
+AgendaPersonal-1.12.370-Cardio-Meta-Para-Revisar.agenda.json	21.7	8897ef2abf856483b65b0d87cd3fea64332888c9dbe2141b65f2bc705d78b0b0	f1b31b6	conteudo-49712217475-1	candidato
+AgendaPersonal-1.12.371-Treino-Em-Andamento-Para-Revisar.agenda.json	21.7	3420dd5aeb51ac357638f1d6fcc3983621e791b9c784a14adbaf218cfad60c7c	48ba05c	conteudo-49713927982-1	candidato
+AgendaPersonal-1.12.372-Continuar-Treino-Inicio-Para-Revisar.agenda.json	21.7	9b366629cdb4d087260a5256950f06dc0b2199e3a28129fa1a7a3fdaefba947a	9d7648c	conteudo-49777515581-1	candidato
+AgendaPersonal-1.12.373-Cardio-Meta-Para-Revisar.agenda.json	21.7	14c8cfc1a33cbd83f1d9065217a4a658eeea74075d244d921c2c9b0bdbe75348	f7936ff	conteudo-49780606558-1	candidato
+AgendaPersonal-1.12.376-Treino-Longo-Confirma-Tempo-Para-Revisar.agenda.json	21.8	d743888408ba0fd931287f068da2b478e552a9a1d5bb8f50863990347c67196c	7874dc1	conteudo-49803748069-1	candidato
+AgendaPersonal-1.12.377-Tempo-Do-Cardio-Na-Evolucao-Para-Revisar.agenda.json	21.8	32539c419c87d6bdad169a9ebd539bd04540c1319ee74cd35230d1f799208192	966cf88	conteudo-49810294798-1	candidato
+AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar.agenda.json	21.8	1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4	c1bc8e2	conteudo-49831169338-1	candidato
+AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar.agenda.json	21.8	10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3	1eb1fd2	conteudo-49842610411-1	candidato
+AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json	21.8	3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d	66f2f6e	conteudo-49853544904-1	candidato
+AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json	21.8	d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934	1151910	conteudo-49969502580-1	manter (CI)
+AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json	0.0	7d3724d46ee4ba242571f1b857d0a5d47ae05a466d7063be0204541159a14375	13d5a97		candidato
+AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json	0.0	0e5b7283321675b7f5d8a00c4ffb2efa8b9fa5772b7d9ecbf1ed357f8d3609ad	13d5a97		candidato
+AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json	0.0	e0af0bd1a540fa5de35934a3a5e2cf8d9d3a7d970b323c91a60818e13f0a2147	a283554	conteudo-49693256802-1	manter (CI)
+AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json	0.0	fe66f2a859a29a075010bfdef328d1a1e9d10779c71cd5c040a3dfdb19fc91f0	58ce203	conteudo-48957068910-1	manter (CI)
+AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json	0.0	1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f	b47fa6c	conteudo-49793270443-1	candidato
+AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json	0.0	2bd0403e274c0f071fdcd11512b03162b029a476b25598076267d8fbd494c9a6	13d5a97		manter (CI)
+AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json	0.0	17894274d08ac990c5761235cae408fb56ad5758fc4270daf3bd90a11aee252d	13d5a97		manter (CI)
+AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json	0.1	effab3d7bc031843125ac4a3ce91c9b43e8ecec0e097c214c84fc78514921d9c	aedc020	conteudo-49294478245-1	manter (CI)
+AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json	0.0	2f5ad122e4fd141d0fcc9db2938057718e287f6c0b7f9233c4bb65db5ecec5bc	13d5a97		candidato
+AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json	0.0	8eb9179bdc851637f8dbecc7669eec4c0bfc67f777222a85dfc94cdc4548afd8	13d5a97		manter (CI)
+AgendaPersonal-Sininho-Cadastro-Professor-para-assinar.agenda.json	0.0	97a1f3c989d8893cb8e7b6b1e277e1a238595737db7721da92dc0c2208dee9a9	13d5a97		manter (CI)
+AgendaPersonal-Testar-Enviar-Sons-Treino-para-assinar.agenda.json	0.1	85decba4e95464299ed6243d67b04d8169287138c1bcf14bf7259f3a3fa6e93e	13d5a97		candidato
+AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json	0.0	5d6b74ca5fa5b6dd9faf533848e2c257ee590cf576502039d517a6e1f85c814d	3d3083b	conteudo-49706084931-1	candidato
