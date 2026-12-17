@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.380",
-  "sequencia": 486,
-  "arquivo": "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
-  "sha256": "3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d",
+  "versao": "1.12.381",
+  "sequencia": 487,
+  "arquivo": "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
+  "sha256": "d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.380 (seq 486), pacote completo assinado (conteudo-49853544904-1), instalado pelo Tiago no app do professor em 16/12/2026 (\"Verificação concluída, ficou perfeito\"). Inclui tudo até o 1.12.379 (foto do aluno só para ver) e o 1.12.378 (aba Sem mensalidade)."
+  "motivo": "1.12.381 (seq 487), pacote completo assinado (conteudo-49969502580-1), instalado pelo Tiago no app do professor em 17/12/2026 e testado no aparelho (\"agora deu certo\"). Inclui tudo até o 1.12.380 (foto do aluno encaixada)."
  },
  "referencia": {
-  "id": "pacote-1-12-380-perfil-do-aluno-foto-encaixada",
+  "id": "pacote-1-12-381-exercicios-video-repetido-nao-salva",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
-  "sha256": "3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d",
-  "versao_efetiva": "1.12.380",
-  "sequencia_efetiva": 486,
-  "proxima_versao_livre": "1.12.381",
-  "proxima_sequencia_livre": 487,
-  "impressao": "9197b5d96b68e76903e3cd46d96846d9a9b22f414226121c908753ed36b212c2"
+  "arquivo": "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
+  "sha256": "d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934",
+  "versao_efetiva": "1.12.381",
+  "sequencia_efetiva": 487,
+  "proxima_versao_livre": "1.12.382",
+  "proxima_sequencia_livre": 488,
+  "impressao": "3aed5e1945889704b8a1c262e606ab2373d922e28d1a77bffe950090ddca0cb3"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1656,11 +1656,11 @@
    "titulo": "Exercícios: vídeo repetido não salva",
    "status": {
     "proposto": "sim: Claude, 17/12/2026, tools/gerar-381.cjs a partir da referência 1.12.380/486: no professor, o mesmo vídeo não é salvo em dois exercícios (catálogo ou ficha) quando é colocado ou trocado; o aviso aparece centralizado. Bloco de professor.html: ap-video-duplicates-ui (3d9ac64b… -> a4d8a94d…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934.",
-    "aprovado": "não",
-    "assinado": "não",
-    "publicado": "não: só professor.",
-    "instalado": "não",
-    "validado": "não: teste no Chromium aprovado (equipe/testes/navegador/video-repetido-381); aparelho não testado."
+    "aprovado": "sim: o Tiago pediu \"pode mesclar o 310 e assinar\" (17/12/2026); CI verde (fumaca e regressao); PR #310 mesclado (squash 1151910).",
+    "assinado": "sim: execução 49969502580 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49969502580-1: AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar-Assinado.agenda.json, 21812876 bytes, SHA-256 1b0b7a64f8246a6608a6e671882d9766b25921ca7beae69b87d9b26fefb561da; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 17/12/2026).",
+    "publicado": "não: só professor; o site do aluno não muda.",
+    "instalado": "sim: o Tiago instalou no app do professor e confirmou em 17/12/2026 (\"agora deu certo\").",
+    "validado": "sim, no aparelho do Tiago (17/12/2026): vídeo novo já usado em outro exercício não salva e mostra o aviso. Em exercícios que já estavam repetidos antes, salva sem bloquear, como previsto. Teste no Chromium aprovado (equipe/testes/navegador/video-repetido-381)."
    }
   }
  ],
@@ -2889,7 +2889,7 @@
     "vezes": 1
    },
    "ap-video-duplicates-ui": {
-    "hash": "3d9ac64b4d3ce1f0e46a0a8ae64d441481e09175f614aef0cde20c4e611733d2",
+    "hash": "a4d8a94d72efbb4ebf51c8bc0fbb830a5af7cb7adab8f94db79e82961070d7ae",
     "area": "geral",
     "vezes": 1
    },
@@ -5035,6 +5035,10 @@
    {
     "hash": "3d9ac64b4d3ce1f0e46a0a8ae64d441481e09175f614aef0cde20c4e611733d2",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "a4d8a94d72efbb4ebf51c8bc0fbb830a5af7cb7adab8f94db79e82961070d7ae",
+    "desde": "1.12.381"
    }
   ],
   "professor.html|ap-teacher-external-video": [
