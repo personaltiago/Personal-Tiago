@@ -748,7 +748,7 @@
       "assinado": "sim: execução 50109595492 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-50109595492-1: AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar-Assinado.agenda.json, 21827445 bytes, SHA-256 440fccd50617d9cd971d60ab75fb2b1a1ea9fd122839d5a73aa532947527db26; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 17/12/2026).",
       "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 50111524107 (sucesso), 17/12/2026, a pedido do Tiago (\"é só você publicar para os alunos\"). Regras do Firestore publicadas pelo Tiago antes, no Cloud Shell (Deploy complete). Não instalado no app do professor: sem ele, a agenda do professor não recebe as correções automaticamente.",
       "instalado": "sim: o Tiago confirmou em 17/12/2026: \"já instalei no meu aqui\".",
-      "validado": "não"
+      "validado": "sim, no aparelho, em 17/12/2026: a aluna atualizou o app, corrigiu o nome em Perfil → Editar perfil e salvou; o Tiago confirmou \"Deu certo\". Escopo confirmado: a correção funcionou para a aluna. Não foi detalhado se a agenda do professor também mostrou o nome novo; confirmar com o Tiago antes de dizer que o caminho inteiro foi validado."
     }
   },
   "pendencias": [

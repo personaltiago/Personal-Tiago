@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**17/12/2026 (Claude): 1.12.382 validado em aparelho, pelo relato do Tiago ("Deu certo"): a aluna atualizou o app, corrigiu o nome em Perfil → Editar perfil e salvou.** Escopo: a correção no lado da aluna. Não está confirmado se a agenda do professor também mostrou o nome novo.
+
 **17/12/2026 (Claude): registro. 1.12.382 instalado pelo Tiago no app do professor ("já instalei no meu aqui"); canônico passa a 1.12.382/488.** Não validado no aparelho: falta uma aluna corrigir o cadastro no app dela e a correção aparecer na agenda.
 
 **17/12/2026 (Claude): registro. Regras do Firestore do 1.12.382 publicadas pelo Tiago no Cloud Shell (firebase/publicar-regras.sh, "Deploy complete") e 1.12.382 publicado no site do aluno (Publicar site do aluno, execução 50111524107, sucesso), a pedido do Tiago. Registro do assinado mesclado antes (#322, 7467656).** Atenção: a conferência feita logo antes da publicação deu saida=1, com SHA-256 publicado df4916968811d25968c6b6e91bb8b4a000892c5089aa9d82a98e1de9da801b92, que não existe em nenhum ramo do repositório (nem como diferença só de fim de linha). A comparação textual registrada hoje (ChatGPT) não achou diferença funcional, então o mais provável é diferença de formatação; não confirmado. A versão anterior continua no histórico de regras do console do Firebase. Pendente: conferência com saida=0 (esperado SHA a7d9aff2…dbc20); instalar o 1.12.382 no app do professor (sem isso a agenda não recebe as correções); validar no aparelho.
