@@ -11,15 +11,15 @@
   "motivo": "1.12.381 (seq 487), pacote completo assinado (conteudo-49969502580-1), instalado pelo Tiago no app do professor em 17/12/2026 e testado no aparelho (\"agora deu certo\"). Inclui tudo até o 1.12.380 (foto do aluno encaixada)."
  },
  "referencia": {
-  "id": "pacote-1-12-381-exercicios-video-repetido-nao-salva",
+  "id": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
-  "sha256": "d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934",
-  "versao_efetiva": "1.12.381",
-  "sequencia_efetiva": 487,
-  "proxima_versao_livre": "1.12.382",
-  "proxima_sequencia_livre": 488,
-  "impressao": "3aed5e1945889704b8a1c262e606ab2373d922e28d1a77bffe950090ddca0cb3"
+  "arquivo": "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
+  "sha256": "c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1",
+  "versao_efetiva": "1.12.382",
+  "sequencia_efetiva": 488,
+  "proxima_versao_livre": "1.12.383",
+  "proxima_sequencia_livre": 489,
+  "impressao": "077c257878b2b363172853a833f8ff6aa5468f06e0dc9684423c14e0b5899278"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1674,9 +1674,9 @@
    "titulo": "Aluno corrige o próprio cadastro",
    "status": {
     "proposto": "sim: Claude, 17/12/2026, PR #319 (rascunho), tools/gerar-382.cjs a partir da referência 1.12.381/487: o aluno corrige nome, nascimento e telefone no Editar perfil (grava em usuarios/{uid}) e a agenda do professor recebe a correção. Blocos novos: index.html ap-aluno-corrige-cadastro (cd09ea3b…), professor.html ap-cadastro-aluno-recebe (beb904a8…); nenhum bloco existente alterado; avaliacoes e cadastro iguais. Depende das regras novas de firebase/firestore.rules (mesmo PR, ainda não publicadas). SHA-256 c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1.",
-    "aprovado": "sim: o Tiago escreveu \"Aprovado, pode mesclar e assinar o 382\" (17/12/2026), no PR #319.",
-    "assinado": "não",
-    "publicado": "não",
+    "aprovado": "sim: o Tiago escreveu \"Aprovado, pode mesclar e assinar o 382\" (17/12/2026); CI verde (6 de 6); PR #319 mesclado (squash abe03ef).",
+    "assinado": "sim: execução 50109595492 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-50109595492-1: AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar-Assinado.agenda.json, 21827445 bytes, SHA-256 440fccd50617d9cd971d60ab75fb2b1a1ea9fd122839d5a73aa532947527db26; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 17/12/2026).",
+    "publicado": "não: falta publicar as regras do Firebase (Tiago, Cloud Shell) e depois publicar para os alunos.",
     "instalado": "não",
     "validado": "não"
    }
@@ -2109,6 +2109,11 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-aluno-corrige-cadastro": {
+    "hash": "cd09ea3b61805d060117a8762d311e7eee5fe6bdd46b95935a7405e2d648c27c",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-avaliacao-automatica": {
     "hash": "cea58346d94d3a2a345a1ff8b6b8558f78ea00a38e121c9df6ebf73958f6963c",
     "area": "geral",
@@ -2385,7 +2390,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38",
+    "hash": "006f115ef10f476b19903807556335a4f6943b598bec177642824fd7c320cb43",
     "area": "geral",
     "vezes": 1
    }
@@ -2866,6 +2871,11 @@
     "area": "professor",
     "vezes": 1
    },
+   "ap-cadastro-aluno-recebe": {
+    "hash": "beb904a8362172525505c60fb88ad96d10b27361b83777e43f490c12a9d95b69",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-shared-pdf-assets": {
     "hash": "f7cced8eb7b848a4a6b85b7603b106ee82e04a92aac40ad4244b9c33c33b1ff2",
     "area": "geral",
@@ -3222,7 +3232,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "341c8328e60944260a4f44ea287572e0f7131895300d93fa415315bfdf6b3cc5",
+    "hash": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
     "area": "geral",
     "vezes": 1
    }
@@ -4419,6 +4429,10 @@
    {
     "hash": "810aebdde795d41abebcf3b79412a65a8b51637b1af76d7f204ea9334b321f38",
     "desde": "1.12.367"
+   },
+   {
+    "hash": "006f115ef10f476b19903807556335a4f6943b598bec177642824fd7c320cb43",
+    "desde": "1.12.382"
    }
   ],
   "professor.html|ap-native-store": [
@@ -5531,6 +5545,10 @@
    {
     "hash": "341c8328e60944260a4f44ea287572e0f7131895300d93fa415315bfdf6b3cc5",
     "desde": "1.12.363"
+   },
+   {
+    "hash": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
+    "desde": "1.12.382"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -6307,6 +6325,18 @@
    {
     "hash": "cd9804e41348e78ef6723876c23a211b86c44f22cd9e08a6bca202d6dd8eec4b",
     "desde": "1.12.363"
+   }
+  ],
+  "index.html|ap-aluno-corrige-cadastro": [
+   {
+    "hash": "cd09ea3b61805d060117a8762d311e7eee5fe6bdd46b95935a7405e2d648c27c",
+    "desde": "1.12.382"
+   }
+  ],
+  "professor.html|ap-cadastro-aluno-recebe": [
+   {
+    "hash": "beb904a8362172525505c60fb88ad96d10b27361b83777e43f490c12a9d95b69",
+    "desde": "1.12.382"
    }
   ]
  },
