@@ -3,7 +3,7 @@ const {test,before,after}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
-const {doc,collection,query,where,getDoc,getDocs,setDoc,updateDoc,deleteDoc,writeBatch,serverTimestamp}=require('firebase/firestore');
+const {doc,collection,query,where,getDoc,getDocFromServer,getDocs,setDoc,updateDoc,deleteDoc,writeBatch,serverTimestamp}=require('firebase/firestore');
 const PROJECT='demo-agenda-personal-security',TEACHER='R2EmnDVcvMWt7TjPxOP6DjW1VOn1';
 let env;
 const ctx=uid=>env.authenticatedContext(uid,{email:uid+'@example.invalid'}).firestore();
@@ -82,6 +82,66 @@ test('teacher can query the linked students and approve a pending student',async
   await assertSucceeds(updateDoc(doc(db,'usuarios','new-student'),{ativo:true,tipoAluno:'presencial',aprovadoEm:serverTimestamp()}));
   await assertSucceeds(setDoc(doc(db,'usuarios','new-student','treinos','atual'),area('new-student')));
   await assertSucceeds(getDoc(doc(ctx('new-student'),'usuarios','new-student','treinos','atual')));
+});
+test('aprovação, suspensão e reativação preservam os registros e isolam as contas', async () => {
+  const uid = 'ciclo-de-acesso';
+  const student = ctx(uid), teacher = ctx(TEACHER), other = ctx('bob');
+  const account = db => doc(db, 'usuarios', uid);
+  const ref = (db, key) => doc(account(db), key);
+  // Mesmo cliente durante as transições. Exigir resposta do servidor, sem aceitar a cópia local.
+  const read = (db, key) => getDocFromServer(ref(db, key));
+  const active = async () => (await getDocFromServer(account(student))).get('ativo');
+  const approve = value => updateDoc(account(teacher), {ativo: value});
+  const session = 'sessoes/' + 'd'.repeat(64);
+  const records = ['treinos/atual', 'evolucao/atual', 'foto/atual', 'feedback/pedido', session];
+  const blocked = async db => {
+    for (const key of records) await assertFails(read(db, key));
+  };
+
+  await setDoc(account(student), profile(uid));
+  assert.equal(await active(), false);
+  const queue = await getDocs(query(collection(teacher, 'usuarios'),
+    where('professorId', '==', TEACHER), where('perfil', '==', 'aluno')));
+  assert.ok(queue.docs.some(row => row.id === uid && row.get('ativo') === false));
+  await assertFails(updateDoc(account(student), {ativo: true}));
+  await blocked(student);
+
+  await approve(true);
+  assert.equal(await active(), true);
+  await setDoc(ref(teacher, 'treinos/atual'), area(uid));
+  const now = new Date().toISOString();
+  await setDoc(ref(teacher, 'evolucao/atual'), {
+    revision: 'r1', updatedAt: now, studentId: 'student-' + uid, bloqueio: '', json: '[]'
+  });
+  await setDoc(ref(teacher, 'feedback/pedido'), {
+    uid, professorId: TEACHER, sessao: '{}', criadoEm: now, respondido: false, resposta: ''
+  });
+  await setDoc(ref(student, 'foto/atual'), {
+    uid, professorId: TEACHER, photo: 'data:image/jpeg;base64,/9j/2Q==',
+    revision: 'foto_ciclo_de_acesso', updatedAt: now
+  });
+  await setDoc(ref(student, session), {
+    uid, professorId: TEACHER, recordKey: 'treino-1', receivedAt: now, json: '{}'
+  });
+  const before = new Map();
+  for (const key of records) {
+    const snapshot = await read(student, key);
+    assert.ok(snapshot.exists(), key);
+    before.set(key, snapshot.data());
+  }
+  await blocked(other);
+
+  await approve(false);
+  assert.equal(await active(), false);
+  await blocked(student);
+  await assertFails(updateDoc(ref(student, 'feedback/pedido'), {respondido: true, resposta: 'ok'}));
+  await assertFails(updateDoc(account(student), {ativo: true}));
+
+  await approve(true);
+  assert.equal(await active(), true);
+  for (const key of records) assert.deepEqual((await read(student, key)).data(), before.get(key), key);
+  await updateDoc(ref(student, 'feedback/pedido'), {respondido: true, resposta: 'ok'});
+  await blocked(other);
 });
 test('workout writes require teacher, correct owner, bounded payload and server timestamp',async()=>{
   const db=ctx(TEACHER),ref=doc(db,'usuarios','alice','treinos','atual');

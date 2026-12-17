@@ -2,12 +2,12 @@
 
 ## Estado atual
 
-Somente código proposto. Após o usuário concluir o login, as regras ativas e configurações Auth foram lidas no console em 28/11 e registradas em FIREBASE-OBSERVADO.md. Nenhuma regra/configuração foi alterada; nenhum teste de permissões foi executado com alunos reais. Não executar testes de carga, criar contas ou apagar dados em produção como substituto do emulador.
+O histórico de leitura e publicação de 28/11 está em [Firebase observado](FIREBASE-OBSERVADO.md). Nesta conferência, nenhuma regra ou configuração foi alterada e nenhum teste de permissões foi executado com alunos reais. Não executar testes de carga, criar contas ou apagar dados em produção como substituto do emulador.
 
 ## Firebase
 
 1. Entrar no projeto `agenda-personal-bdb58` com sua conta autorizada; nunca enviar senha, token ou chave em chat, commit ou PR.
-2. Reconfirmar que as regras ativas não mudaram desde a observação registrada. A transcrição normalizada está em `firebase/security/fixtures/firestore-observado-2026-11-28.rules`; ela contém política, sem registros de alunos ou segredos. Comparar com `firebase/firestore.rules`; investigar caminhos legítimos ausentes antes de adotar o deny-by-default.
+2. [Comparar as regras ativas](#comparar-as-regras-ativas) com `firebase/firestore.rules` da revisão em análise. O arquivo `firebase/security/fixtures/firestore-observado-2026-11-28.rules` é uma amostra histórica anterior à publicação de 28/11. Usá-lo apenas nos testes de comparação histórica. Investigar caminhos legítimos ausentes antes de adotar o deny-by-default.
 3. Executar os testes isolados de `TESTES.md`. Usar contas exclusivamente de teste em homologação para cadastro, login pendente/aprovado, aprovação, foto, treino e notificações.
 4. Registrar a decisão de publicar e o diff das regras. O runner de testes usa somente o projeto demo em localhost; `firebase/publicar.sh` continua publicando apenas funções, não as regras.
 5. Após publicação autorizada, conferir a versão ativa e os mesmos fluxos em homologação. Guardar evidência sem dados de alunos. Reversão: restaurar a versão anterior das regras no console, após avaliar se ela reabre acesso indevido.
@@ -15,6 +15,29 @@ Somente código proposto. Após o usuário concluir o login, as regras ativas e 
 Conferido em Authentication: mínimo 6 e máximo 4096, modo notificar, sem forçar upgrade no login; enumeração de e-mails protegida; E-mail/senha e Google ativados; cota exibida 100 inscrições/hora por IP; domínios localhost e os dois padrões do Firebase. Não alterar domínios ou desativar provedores sem identificar os clientes dependentes. A decisão sobre senha forte deve preservar login de contas existentes e compatibilidade do cadastro/reenvio. Configurar MFA na conta proprietária Google/GitHub e revisar IAM/recuperação/segredos fora do repositório.
 
 App Check mostra a tela inicial “Começar”; não foi iniciado. A implantação precisa de registro dos clientes web e Android, provedor/chave apropriados e análise das métricas antes de enforcement. Ativar enforcement sem atualizar todos os clientes pode bloquear alunos legítimos. Não foi adicionada chave fictícia nem bypass. Limites de custo/alertas não são um teto automático de cobrança; configurar quotas aplicáveis e proteção de borda. O plano observado é Spark; nenhum upgrade, serviço pago ou compromisso financeiro foi realizado.
+
+### Comparar as regras ativas
+
+Passo a passo simplificado, com a tabela das versões conhecidas: [COMPARAR-REGRAS-CLOUD-SHELL.md](COMPARAR-REGRAS-CLOUD-SHELL.md).
+
+Na raiz de uma cópia revisada do projeto, use o Cloud Shell autenticado no projeto indicado, com acesso de leitura às regras. Confira o commit antes de executar.
+
+```sh
+git rev-parse HEAD
+git status --short
+npm ci --ignore-scripts --prefix firebase/functions
+node equipe/seguranca/conferir-firestore.cjs --projeto agenda-personal-bdb58
+```
+
+O comando usa [getFirestoreRuleset](https://firebase.google.com/docs/reference/admin/node/firebase-admin.security-rules.securityrules) para ler a política do banco padrão. Não lê cadastros ou publica alterações. Registre a revisão, o horário UTC e os dois SHA-256. Nunca envie credenciais ou a saída de autenticação.
+
+| Saída | Interpretação |
+| --- | --- |
+| 0 | O conteúdo do arquivo local coincide byte a byte com a política lida. |
+| 1 | O conteúdo difere. O comando sinaliza se só mudaram finais de linha. Revise a diferença antes de decidir o que fazer. |
+| 2 | A conferência foi inconclusiva. Confira o projeto, o ambiente, a fonte e a permissão de leitura. |
+
+A comparação abrange um único arquivo de regras. Não atesta a configuração de Authentication, App Check ou IAM. O CI testa o comparador com dados sintéticos e não consulta o projeto real.
 
 ## Web e GitHub
 
