@@ -52,7 +52,14 @@ if [ $falhou -eq 0 ]; then
     elif grep -qE "^OK \([0-9]+ tests?\)" "$OUT/instrumentacao-$metodo.txt"; then r="ok"
     elif grep -q "FAILURES!!!" "$OUT/instrumentacao-$metodo.txt"; then r="testes com erro (FAILURES)"
     else r="saída inesperada (código $rc)"; fi
-    [ "$r" = ok ] || { problemas="$problemas $metodo: $r;"; falhou=1; }
+    if [ "$r" != ok ]; then
+      problemas="$problemas $metodo: $r;"; falhou=1
+      # Diagnóstico no próprio log do job (o artefato nem sempre é acessível): por que o processo caiu neste cenário.
+      echo "::group::diagnóstico $metodo ($r)"
+      tail -n 40 "$OUT/instrumentacao-$metodo.txt" 2>/dev/null || true
+      adb logcat -d -v time 2>/dev/null | grep -E "AndroidRuntime|FATAL|Process: $PKG|ActivityManager.*($PKG|Killing|died)|appops|lowmemorykiller" | tail -n 80 || true
+      echo "::endgroup::"
+    fi
   done
   if [ -z "$problemas" ]; then instr="ok"; else instr="falhas:$problemas"; fi
 fi
