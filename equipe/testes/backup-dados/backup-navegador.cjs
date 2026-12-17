@@ -225,7 +225,7 @@ async function main() {
     const perdeuPagamento = !depois.payments.some(p => p.id === 'pg-novo'), perdeuTreino = !depois.workoutExecutions.some(w => w.id === 'exec-novo');
     assert.ok(perdeuPagamento && perdeuTreino, 'esperado: a restauração substitui (comportamento documentado)');
     assert.ok(ref.painel.includes('estes dados substituirão os atuais'), 'o aviso de substituição sumiu da tela');
-    achado('E1', 'risco', 'Restaurar substitui tudo o que existe no aparelho: pagamento, avaliação e treino feitos depois do backup e ainda não sincronizados com a conta são perdidos neste aparelho. A tela avisa ("estes dados substituirão os atuais"). O que já foi sincronizado continua na cópia da conta e volta pela sincronização (teste no PR do emulador). Não há cópia automática do estado atual antes de restaurar.');
+    achado('E1', 'risco', 'Restaurar substitui tudo o que existe no aparelho: pagamento, avaliação e treino feitos depois do backup somem deste aparelho. A tela avisa ("estes dados substituirão os atuais"), marca a restauração como pendente e pausa a sincronização automática até o professor tocar em Sincronizar. Em aparelho NOVO a reunião com a conta traz esses dados de volta; no MESMO aparelho a reunião os apaga também da conta (DEFEITO, teste do emulador firebase/security/test/backup-restauracao.test.cjs, correção em PR separado). Não há cópia automática do estado atual antes de restaurar.');
     await ctx.close();
     return {perdeuPagamento, perdeuTreino};
   });
