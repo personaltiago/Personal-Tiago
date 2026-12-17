@@ -751,7 +751,7 @@
       "validado": "sim, no aparelho, em 17/12/2026: a aluna atualizou o app, corrigiu o nome em Perfil → Editar perfil e salvou; o Tiago confirmou \"Deu certo\". Escopo confirmado: a correção funcionou para a aluna. Não foi detalhado se a agenda do professor também mostrou o nome novo; confirmar com o Tiago antes de dizer que o caminho inteiro foi validado."
     },
     "1.12.383": {
-      "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321): com a restauração pendente, descarta a base da reunião (agenda-teacher-sync-{T}/sync/base) para a sincronização não apagar da conta o que foi feito depois do backup. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> 2a03e883… (trecho no fim); index, avaliacoes e cadastro iguais. SHA-256 7491488decfcf9346fcca72f37089f84d8377106b9bdcc0c7a2fa3b0f1a9fe8d.",
+      "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321). Revisado a pedido do Tiago (17/12): ao confirmar Sincronizar com a restauração pendente, a base da reunião vira o que ela e os dados restaurados têm em comum, gravada e conferida ANTES de qualquer consulta ou envio à conta; se falhar, a sincronização fica bloqueada com aviso. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> c4232e3c…; index, avaliacoes e cadastro iguais. SHA-256 5deb206df035308dc553f2e29ef2439df752eb66e99045dcdfee72e2eea91c1c.",
       "aprovado": "não",
       "assinado": "não",
       "publicado": "não",

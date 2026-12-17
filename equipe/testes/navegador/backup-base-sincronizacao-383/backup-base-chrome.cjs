@@ -15,6 +15,7 @@ const DB_KEY = 'agendaPersonalTL_v1', AVAL = 'tiago-lima-avaliacoes-v1', ORIGEM 
 const CONTA = 'https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site/api/teacher-agenda';
 let falhas = 0, mudo = false, externos = 0;
 const conferir = (nome, ok, detalhe = '') => { if (!mudo) console.log((ok ? 'OK ' : 'FALHOU ') + nome + (ok || !detalhe ? '' : ' :: ' + String(detalhe).slice(0, 400))); if (!ok) falhas++; return ok; };
+const T0 = Date.now(), dbg = process.env.DEBUG ? t => console.error(((Date.now() - T0) / 1000).toFixed(1) + 's ' + t) : () => {};
 const info = t => { if (!mudo) console.log('INFO ' + t); };
 
 // Conta fictícia (o que a ponte responde ao app). modo.travarGet: a consulta nunca responde (interrupção).
@@ -39,8 +40,16 @@ function conta() {
 // Antes dos scripts da página: conta do professor fictícia e falhas de IndexedDB comandadas por localStorage.__teste_falha.
 function preparo({T, BANCO}) {
   window.APaccounts = {isTeacher: () => true, teacherUid: () => T, getPublicationToken: () => Promise.resolve('token-ficticio'), retry() {}, logout() {}, registrationSdk: () => null};
+  // A ponte (ap-servidor-firebase) troca window.fetch e atende /api/teacher-agenda falando com o Firestore. Aqui a conta é o
+  // servidor fictício do teste: só esse endereço passa direto para a rede do Chromium (interceptada); o resto continua na ponte.
+  // O caminho ponte -> Firestore é testado no emulador (firebase/security/test/backup-restauracao.test.cjs).
+  const rede = window.fetch; let ponte = rede;
+  Object.defineProperty(window, 'fetch', {configurable: true, get: () => (input, init) => {
+    const u = typeof input === 'string' ? input : input?.url || String(input);
+    return (u.includes('/api/teacher-agenda') ? rede : ponte).call(window, input, init); }, set: f => { ponte = f; }});
   const falha = () => { try { return JSON.parse(localStorage.getItem('__teste_falha') || '{}'); } catch (_) { return {}; } };
   const abrir = IDBFactory.prototype.open, gravar = IDBObjectStore.prototype.put;
+  window.__abrirOriginal = abrir; // leituras do próprio teste não passam pelas falhas
   IDBFactory.prototype.open = function (nome, ...r) {
     const f = falha();
     if (nome === BANCO && f.abrir === 'erro') { window.__falhou = (window.__falhou || 0) + 1; return abrir.call(this, '__teste_v2', 1); } // VersionError real
@@ -89,7 +98,7 @@ async function comAppFechado(ctx, fn, arg) {
   const r = await p.evaluate(fn, arg); await p.close(); return r;
 }
 const LER = async ({BANCO, PENDENTE, DB_KEY}) => {
-  const base = await new Promise(res => { const q = indexedDB.open(BANCO); q.onupgradeneeded = () => { q.transaction.abort(); };
+  const base = await new Promise(res => { const q = (window.__abrirOriginal || IDBFactory.prototype.open).call(indexedDB, BANCO); q.onupgradeneeded = () => { q.transaction.abort(); };
     q.onerror = () => res(undefined); q.onsuccess = () => { const db = q.result; if (!db.objectStoreNames.contains('sync')) { db.close(); return res(null); }
       const g = db.transaction('sync').objectStore('sync').get('base'); g.onsuccess = () => { db.close(); res(g.result ?? null); }; }; });
   return {base, pendente: localStorage.getItem(PENDENTE), agenda: JSON.parse(localStorage.getItem(DB_KEY) || 'null')};
@@ -106,8 +115,9 @@ async function sincronizarPeloBotao(page, {duplo = false} = {}) {
 }
 // Estado final da janela de sincronização (sem tempo fixo): vinculada, conflito ou erro, e nada em andamento.
 const fim = page => page.waitForFunction(() => { const c = document.getElementById('apTeacherSync'); if (!c || APTeacherSync.status().busy) return false;
-  const t = c.querySelector('p').textContent; return c.dataset.kind === 'conflict' || c.dataset.kind === 'error' || /^Agenda vinculada|^Agenda enviada/.test(t) ? {kind: c.dataset.kind, texto: t} : false; }, null, {timeout: 60000}).then(h => h.jsonValue());
+  const t = c.querySelector('p').textContent; return c.dataset.kind === 'conflict' || c.dataset.kind === 'error' || /^Agenda vinculada|^Agenda enviada|^Outra janela/.test(t) ? {kind: c.dataset.kind, texto: t} : false; }, null, {timeout: 60000}).then(h => h.jsonValue());
 async function escolherConta(page) {
+  if (!await page.evaluate(() => document.getElementById('apTeacherSyncDialog')?.open)) await abrirItem(page, 'moreTeacherSync', 'apTeacherSyncDialog'); // a sincronização automática não abre a janela
   await page.locator('#apTeacherSync .teacher-sync-actions button').first().click(); // "Revisar alterações"
   const campos = await page.locator('#apTeacherSyncConflictFields').innerText();
   await page.locator('#apTeacherSyncReview [data-choice="remote"]').click();
@@ -119,13 +129,15 @@ async function ateRestaurar(browser, html) {
   const c = conta(), erros = [], ctx = await contexto(browser, html, c);
   await comAppFechado(ctx, ({DB_KEY, AVAL, S0, AV0}) => { localStorage.setItem(DB_KEY, JSON.stringify(S0)); localStorage.setItem(AVAL, JSON.stringify(AV0));
     return new Promise(res => { const q = indexedDB.open('__teste_v2', 2); q.onsuccess = () => { q.result.close(); res(); }; }); }, {DB_KEY, AVAL, S0, AV0});
+  dbg('semeado');
   let page = await abrirApp(ctx, erros);
+  dbg('app aberto');
   // 1) primeira sincronização (conta vazia): envia S0.
-  await sincronizarPeloBotao(page); const r1 = await fim(page);
+  await sincronizarPeloBotao(page); dbg('sync 1 clicado'); const r1 = await fim(page); dbg('sync 1 ' + JSON.stringify(r1));
   // 2) backup pelo botão real (download do arquivo).
   await abrirItem(page, 'moreFullBackup', 'apFullBackup');
   const [dl] = await Promise.all([page.waitForEvent('download', {timeout: 60000}), page.locator('#apFullBackup [data-export]').click()]);
-  const arquivo = fs.readFileSync(await dl.path());
+  const arquivo = fs.readFileSync(await dl.path()); dbg('backup ' + arquivo.length);
   await page.close();
   // 3) depois do backup: pagamento, treino e avaliação novos; valor de P1 editado; D2 apagado. Sincroniza.
   await comAppFechado(ctx, async ({DB_KEY, AVAL}) => {
@@ -139,7 +151,7 @@ async function ateRestaurar(browser, html) {
       tx.oncomplete = () => { db.close(); res(); }; tx.onerror = () => rej(tx.error); }; q.onerror = () => rej(q.error); });
   }, {DB_KEY, AVAL});
   page = await abrirApp(ctx, erros);
-  await sincronizarPeloBotao(page); const r2 = await fim(page);
+  dbg('app reaberto'); await sincronizarPeloBotao(page); const r2 = await fim(page); dbg('sync 2 ' + JSON.stringify(r2));
   const depoisSync = await ler(page);
   await page.close();
   // 4) outro aparelho, depois da última sincronização deste: apaga D1 e registra outro pagamento.
@@ -153,7 +165,7 @@ async function ateRestaurar(browser, html) {
   await page.waitForFunction(() => /Criado em/.test(document.querySelector('#apFullBackup [data-preview]').textContent), null, {timeout: 60000});
   const recarregou = page.waitForEvent('framenavigated', {predicate: f => f === page.mainFrame(), timeout: 60000});
   await page.locator('#apFullBackup [data-restore]').click();
-  await recarregou;
+  await recarregou; dbg('recarregou');
   await page.waitForFunction(() => typeof APTeacherSync === 'object' && !!document.getElementById('moreTeacherSync'), null, {timeout: 60000});
   return {c, ctx, page, erros, r1, r2, depoisSync, logAntes: c.log.length};
 }
@@ -214,12 +226,13 @@ async function cenarioFalha(browser, html, tipo) {
     conferir(rot + ` (tentativa ${i}): aviso de bloqueio, sem silêncio`, r.kind === 'error' && /bloqueada/.test(r.texto) && /Nada foi enviado/.test(r.texto), JSON.stringify(r));
   }
   await page.evaluate(() => APTeacherSync.sync());
+  const falhou = await page.evaluate(() => (window.__falhou || 0) >= 2);
+  await page.evaluate(() => localStorage.removeItem('__teste_falha')); // a leitura do teste também passaria pela falha
   const meio = await ler(page);
   conferir(rot + ': nada foi consultado nem enviado à conta', c.log.length === x.logAntes, c.log.slice(x.logAntes).join(','));
   conferir(rot + ': a pendência continua (sincronização automática parada)', meio.pendente === 'true', String(meio.pendente));
   conferir(rot + ': a base guardada não mudou', JSON.stringify(meio.base) === JSON.stringify(antes.base));
-  conferir(rot + ': a falha aconteceu de fato', await page.evaluate(() => (window.__falhou || 0) >= 2));
-  await page.evaluate(() => localStorage.removeItem('__teste_falha'));
+  conferir(rot + ': a falha aconteceu de fato', falhou);
   await sincronizarPeloBotao(page);
   const {r} = await concluir(page);
   conferir(rot + ': depois de resolvida, nova tentativa sincroniza', /vinculada/.test(r.texto), JSON.stringify(r));
@@ -250,7 +263,16 @@ async function cenarioInterrupcao(browser, html, quando) {
   }
   page = await abrirApp(ctx, erros); // reabre o app
   if (quando === 'preparo') await sincronizarPeloBotao(page); // pendência: o professor toca de novo
-  const {r} = await concluir(page); // na consulta: a sincronização automática retoma sozinha
+  let {r} = await concluir(page); // na consulta: a sincronização automática retoma sozinha
+  if (/^Outra janela/.test(r.texto)) {
+    // Comportamento anterior, não mudado: a trava da sincronização (lease) da janela fechada vale 3 min. Simula os 3 min.
+    info(rot + ': ao reabrir logo em seguida, a sincronização espera a trava da janela fechada (até 3 min; igual ao 1.12.382)');
+    await page.close();
+    await comAppFechado(ctx, BANCO => new Promise(res => { const q = (window.__abrirOriginal || IDBFactory.prototype.open).call(indexedDB, BANCO);
+      q.onsuccess = () => { const tx = q.result.transaction('sync', 'readwrite'), st = tx.objectStore('sync'), g = st.get('lease'); g.onsuccess = () => { if (g.result) st.put({...g.result, until: 0}, 'lease'); }; tx.oncomplete = () => { q.result.close(); res(); }; }; }), BANCO);
+    page = await abrirApp(ctx, erros);
+    ({r} = await concluir(page));
+  }
   conferir(rot + ': ao reabrir, a sincronização termina vinculada', /vinculada/.test(r.texto), JSON.stringify(r));
   conferirConta(rot, c, await ler(page));
   conferir(rot + ': sem erro de JavaScript', erros.length === 0, erros.join(' | '));
@@ -277,7 +299,7 @@ async function cenarioAparelhoNovo(browser, html) {
 }
 
 async function roteiro(browser, html) {
-  const passo = async (nome, f) => { try { await f(); } catch (e) { conferir(nome + ': roteiro completo', false, e.message.split('\n')[0]); } };
+  const passo = async (nome, f) => { let t; try { await Promise.race([f(), new Promise((_, rej) => { t = setTimeout(() => rej(Error('tempo esgotado (180 s)')), 180000); })]); } catch (e) { conferir(nome + ': roteiro completo', false, e.message.split('\n')[0]); } finally { clearTimeout(t); } };
   await passo('fluxo real', () => cenarioFluxo(browser, html));
   await passo('toque duplo', () => cenarioFluxo(browser, html, {duplo: true}));
   await passo('falha ao abrir', () => cenarioFalha(browser, html, 'abrir'));
@@ -290,7 +312,8 @@ async function roteiro(browser, html) {
 if (require.main === module) (async () => {
   const pacote = JSON.parse(fs.readFileSync(pacoteArq, 'utf8'));
   const anterior = L.lerJson(path.join(root, 'AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json'));
-  const browser = await chromium.launch({headless: true, args: ['--no-sandbox'], ...(process.env.CHROME ? {executablePath: process.env.CHROME} : {})});
+  // Rede isolada: proxy inexistente e nenhum nome resolve; o que o teste atende é respondido antes da rede.
+  const browser = await chromium.launch({headless: true, args: ['--no-sandbox', '--proxy-server=http://127.0.0.1:9', '--host-resolver-rules=MAP * ~NOTFOUND', '--disable-features=NetworkPrediction', '--dns-prefetch-disable'], ...(process.env.CHROME ? {executablePath: process.env.CHROME} : {})});
   try {
     console.log('Pacote ' + pacote.version + ' (' + path.basename(pacoteArq) + ')');
     await roteiro(browser, pacote.files['professor.html']);

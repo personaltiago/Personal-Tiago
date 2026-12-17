@@ -1687,11 +1687,11 @@
    "versao": "1.12.383",
    "sequencia": 489,
    "arquivo": "AgendaPersonal-1.12.383-Backup-Restaurado-Nao-Apaga-Conta-Para-Revisar.agenda.json",
-   "sha256": "7491488decfcf9346fcca72f37089f84d8377106b9bdcc0c7a2fa3b0f1a9fe8d",
+   "sha256": "5deb206df035308dc553f2e29ef2439df752eb66e99045dcdfee72e2eea91c1c",
    "origem": "main",
    "titulo": "Backup restaurado não apaga dados da conta",
    "status": {
-    "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321): com a restauração pendente, descarta a base da reunião (agenda-teacher-sync-{T}/sync/base) para a sincronização não apagar da conta o que foi feito depois do backup. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> 2a03e883… (trecho no fim); index, avaliacoes e cadastro iguais. SHA-256 7491488decfcf9346fcca72f37089f84d8377106b9bdcc0c7a2fa3b0f1a9fe8d.",
+    "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321). Revisado a pedido do Tiago (17/12): ao confirmar Sincronizar com a restauração pendente, a base da reunião vira o que ela e os dados restaurados têm em comum, gravada e conferida ANTES de qualquer consulta ou envio à conta; se falhar, a sincronização fica bloqueada com aviso. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> c4232e3c…; index, avaliacoes e cadastro iguais. SHA-256 5deb206df035308dc553f2e29ef2439df752eb66e99045dcdfee72e2eea91c1c.",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -9495,7 +9495,7 @@
      "id": "ap-teacher-sync-core",
      "area": "geral",
      "antes": "a81d61e9e6e1dcee0487fbcc47bfe09ef5a44a0b4db87bbd8e82ddb81e7d01fb",
-     "depois": "2a03e88308bddc434a4bb816cedc78607ab4f499cd5a0a6a6ab250f3a5ba82e7"
+     "depois": "c4232e3c3c098d068bf652d9c5c07976602e08f4e875225deedc4fa66615b9d5"
     }
    ],
    "depende_de": [
