@@ -1,5 +1,7 @@
 # Plano de limpeza do repositório — auditoria de 17/12/2026
 
+> **Correção (17/12, depois do merge):** ver `PRE-LIMPEZA.md`. (1) A lista de 16/12 e as "284 branches" deste plano estão superadas: 30 branches daquela lista são origem de pacotes ou evidência. A lista válida é `branches-apagar-revisada.tsv` (280) e as preservadas estão em `branches-preservar.tsv` (46). (2) O clone raso baixa 70 MiB hoje; o ganho de tirar os pacotes da raiz é de disco (~1,66 GB), não de download.
+
 **Só planejamento.** Nada foi apagado: nenhuma branch, pacote, release ou histórico. Cada etapa abaixo só será executada com
 autorização específica do Tiago, e uma por vez. Base auditada: `main` 9bee20f (depois do #314).
 
