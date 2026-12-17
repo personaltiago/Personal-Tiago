@@ -1,0 +1,47 @@
+branch	sha	categoria	motivo
+chatgpt/relatorio-fiscal-revisao	e777afe	A-pr-aberto	PR aberto ou branch da sessão
+claude/happy-pascal-efohyx	9019ac0	A-sessao-atual	PR aberto ou branch da sessão
+personaltiago-patch-2	94eca93	B-ja-na-main	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/alteracoes-autorizadas/1.12.365.json, equipe/canonico/manifesto.json, equipe/canonico/status-pacotes.json
+chatgpt/app-web	983e027	C-preservada-pelo-pr	citada em equipe/ESTADO.md, equipe/seguranca/AUDITORIA.md, equipe/seguranca/OPERACAO.md
+chatgpt/conferir-acesso-firestore	87838be	C-preservada-pelo-pr	citada em equipe/relatorios/2026-12-17-chatgpt-conferir-acesso-firestore.md
+chatgpt/modo-telefone	413848d	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+chatgpt/mural-feedback-turma	3c564c1	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+chatgpt/publication-503-diagnostic	4b0cbb3	C-preservada-pelo-pr	citada em equipe/ESTADO.md
+chatgpt/scanner-credenciais-ampliado	8ed52fb	C-preservada-pelo-pr	citada em equipe/relatorios/2026-12-10-chatgpt-scanner-credenciais.md
+claude/alunos-para-aprovar	62d1109	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/catalogo-janela-pagina	8b03f11	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/correcoes-exercicios	ec74ab6	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/descanso-reagendamento-nativo	8835a06	C-preservada-pelo-pr	citada em equipe/ESTADO.md
+claude/feedback-aluno-7-compartilhar	1cbcb2c	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/feedback-topo	28e7342	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/alteracoes-autorizadas/1.12.295.json, equipe/canonico/relatorio.cjs
+claude/gallant-wright-hsj4jm	ed22959	C-preservada-pelo-pr	citada em equipe/relatorios/2026-12-16-claude-cardio-meta-370.md
+claude/grupo-turma-whatsapp	8d31a07	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/icone-feedback	ec60823	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/janelas-como-pagina	d965c32	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/links-visual-anamnese-planos	2d3aee1	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/lista-alunos-excluidos	1d12406	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/lista-de-alunos	6f0b556	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/mural-limite-diario	65a6ea1	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/protecao-regressao	f6f401b	C-preservada-pelo-pr	citada em equipe/relatorios/2026-11-20-claude-protecao-regressao.md
+claude/recados-modo-claro	e4ce7bb	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/registro-340	8509152	C-preservada-pelo-pr	citada em equipe/relatorios/2026-12-03-chatgpt-registro-340.md
+claude/registro-340-instalado	f2d9a9d	C-preservada-pelo-pr	citada em equipe/relatorios/2026-12-03-chatgpt-registro-340.md
+claude/relatorio-professor-interpretacao	6453e0d	C-preservada-pelo-pr	citada em equipe/ESTADO.md
+claude/sair-chatgpt-etapa1	bb76afc	C-preservada-pelo-pr	citada em equipe/ESTADO.md, equipe/seguranca/COMPARAR-REGRAS-CLOUD-SHELL.md
+claude/seguranca-base	233835a	C-preservada-pelo-pr	citada em equipe/ESTADO.md
+claude/sininho-feedback	7091576	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/testar-regras-mural	1f04b50	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/testes-regressao	3f3ed44	C-preservada-pelo-pr	citada em equipe/relatorios/2026-11-13-claude-testes-regressao.md
+claude/voltar-cadastrar-aluno	f80faab	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+claude/voltar-passo-a-passo	57efac1	C-preservada-pelo-pr	citada em equipe/canonico/INVENTARIO.md, equipe/canonico/relatorio.cjs
+chatgpt/cors-firebase-aluno	983e027	E-sem-pr	commits só nela (sem PR)
+chatgpt/descanso-aluno-apk	d8e1558	E-sem-pr	commits só nela (sem PR)
+chatgpt/links-alunos-1.12.276	d06ad0f	E-sem-pr	commits só nela (sem PR)
+claude/apk-teste-modo-telefone	d9f10d2	E-sem-pr	commits só nela (sem PR)
+claude/arquitetura-app-fonte	870c74e	E-sem-pr	commits só nela (sem PR); citada em equipe/relatorios/2026-12-10-matriz-rastreabilidade-226-227.md
+claude/aviso-cadastro-push-guardado	e7e8ab7	E-sem-pr	commits só nela (sem PR); citada em equipe/ESTADO.md, equipe/canonico/alteracoes-autorizadas/1.12.312.json
+claude/descanso-reagendamento-nativo-backup	ca9281d	E-sem-pr	commits só nela (sem PR)
+claude/previa-site-aluno	b68d229	E-sem-pr	commits só nela (sem PR)
+claude/revisao-pr-1	c58f4f6	E-sem-pr	commits só nela (sem PR)
+claude/teste-colaboracao	d6d220b	E-sem-pr	commits só nela (sem PR)
+personaltiago-patch-1	d392c5e	E-sem-pr	commits só nela (sem PR)
