@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.380",
+ "sequencia": 486,
+ "titulo": "Perfil do aluno: foto encaixada",
+ "base": {
+  "referencia": "pacote-1-12-379-perfil-do-aluno-foto-so-para-ver",
+  "impressao": "5dd10f8591b4b10d3e5dd080e5d5ebbc282e264fef1de12e3852f8baea8eb617"
+ },
+ "pedido": "Tiago, 16/12/2026, com print da foto no Perfil do aluno: \"em volta da foto dela tem umas partes brancas; tem como deixar o quadradinho encaixadinho certinho a foto ... para ficar bem encaixadinho bonito\".",
+ "aprovado_por": "pendente: o Tiago aprova no PR antes de mesclar, assinar e publicar.",
+ "gerador": "tools/gerar-380.cjs (trecho em tools/foto-aluno-encaixe-380/trecho.js, acrescentado ao fim do bloco).",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-teacher-photo-sync",
+   "antes": "3491f1629c171f4e5f72ff3135f48cef1b49c778b10cb5094bb603f7e6ec8d2c",
+   "depois": "80a4ec0bf01802682ca04f01d22f6632604bf81809824cce3cd1a33a2f9077f8",
+   "motivo": "Trecho acrescentado ao fim (o resto do bloco igual, inclusive o do 1.12.379): estilo que tira o padding padrão do navegador do quadro da foto (#profileAvatarButton, 1px 6px) e faz a foto cobrir o quadro inteiro (antes 70x80 dentro de 84x84). Iniciais e ícone da câmera continuam no lugar."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

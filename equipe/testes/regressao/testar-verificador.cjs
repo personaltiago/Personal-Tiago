@@ -20,7 +20,7 @@ const p294 = L.lerJson(achar('AgendaPersonal-1.12.294-Icone-Feedback-Para-Assina
 const p295 = L.lerJson(achar('AgendaPersonal-1.12.295-Feedback-Topo-Para-Assinar.agenda.json'));
 const comp = L.lerJson(achar(COMP));
 const ONLINE = 'AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json';
-const ref = L.lerJson(achar(M.referencia.arquivo)); // a referência atual (último passo assinado da cadeia)
+const ref = L.referenciaEfetiva(M, nome => L.lerJson(achar(nome))); // a referência atual (último passo assinado da cadeia; pacote completo + complementos)
 const consolidado = L.aplicarCorrecao(L.aplicarCorrecao(p295, comp), L.lerJson(achar(ONLINE))); // 295 + os dois complementos (= 1.12.298)
 // Os casos de feedback montam pacotes a partir da referência: os blocos de feedback dela precisam ser os de 295 + complementos.
 // Os casos de feedback montam pacotes a partir da referência. Os dois complementos do 295 precisam continuar vivos nela: presentes ou

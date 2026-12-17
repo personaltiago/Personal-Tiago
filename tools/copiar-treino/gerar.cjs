@@ -3,9 +3,13 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const L=require('../../equipe/canonico/lib.cjs');
 process.chdir(L.RAIZ);
 const read=n=>fs.readFileSync(path.join(__dirname,n),'utf8');
-const m=L.lerJson('equipe/canonico/manifesto.json'), ref=m.referencia;
-assert.equal(ref.sha256,'50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b');
-const page='professor.html', bases=[ref,m.canonico].map(b=>{
+// Montada sobre o 1.12.368 (a referência até 15/12/2026; desde então a referência é 368 + o complemento da ficha completa, que não
+// toca nos blocos desta correção). A base fica fixa para o arquivo gerado continuar idêntico byte a byte.
+const m=L.lerJson('equipe/canonico/manifesto.json');
+const base368=m.pacotes.find(p=>p.tipo==='pacote-completo'&&p.versao==='1.12.368');
+assert.equal(base368.sha256,'50cd137ed9657790bfdb9cea4b11aeb101819160c8fa7a17e3238298cbc3e30b');
+const ref={id:'pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno',impressao:'e2eede0224285d4515c3ea3a42dd1674d2462a2df58cf6402a77ea6d40c9ab80'};
+const page='professor.html', bases=[base368,m.canonico].map(b=>{
  const bytes=fs.readFileSync(b.arquivo);
  assert.equal(L.sha256Bytes(bytes),b.sha256);
  return JSON.parse(bytes);

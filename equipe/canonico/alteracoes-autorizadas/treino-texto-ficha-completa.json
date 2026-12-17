@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno",
+    "impressao": "e2eede0224285d4515c3ea3a42dd1674d2462a2df58cf6402a77ea6d40c9ab80"
+  },
+  "pedido": "Importar a ficha completa no professor e manter privadas as observações profissionais.",
+  "aprovado_por": "Solicitante autorizou preparar e publicar o APK assinado para teste no próprio telefone em 14/12/2026. Sem publicação do site do aluno.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-treino-texto-css",
+      "antes": "b5ee0d0da7c77ba07b154b1788d3b4ef89d67f98bb2bcd8f8b52539cceb1d207",
+      "depois": "bcf359cbebb0c9bbbf69c8382b84a49cfcdceceb4eb8d0cc80f2f4d0b2627dd0",
+      "motivo": "Revisar a prescrição e criar uma ficha oculta com instruções por dia."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-treino-texto",
+      "antes": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
+      "depois": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+      "motivo": "Revisar a prescrição e criar uma ficha oculta com instruções por dia."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

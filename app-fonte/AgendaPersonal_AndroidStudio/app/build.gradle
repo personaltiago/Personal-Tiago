@@ -16,8 +16,8 @@ android {
         applicationId 'com.tiagolima.agendapersonal'
         minSdk 26
         targetSdk 35
-        versionCode ciVersionCode ? ciVersionCode.toInteger() : 215
-        versionName '1.215'
+        versionCode ciVersionCode ? ciVersionCode.toInteger() : 216
+        versionName '1.216'
     }
 
     sourceSets.main.java.srcDir '../watch-common/src/main/java'
