@@ -8,8 +8,11 @@ pare e pergunte ao Tiago antes de seguir. Detalhes e motivos: `equipe/REGRAS.md`
    (`gh api repos/personaltiago/Personal-Tiago/commits/main`). O cache local pode estar atrasado; confira pela API.
 2. Leia `equipe/ESTADO.md`, `equipe/REGRAS.md`, `equipe/canonico/INVENTARIO.md` e os PRs abertos relacionados ao assunto.
 3. Descubra a **referência**: `equipe/canonico/manifesto.json` → `referencia` (o último passo **assinado** da cadeia, pacote
-   completo ou complemento; hoje o pacote completo 1.12.364/470). Toda atualização nova
-   parte dela e não pode perder nada dela. O `canonico` é outra coisa: o último **instalado** no aparelho do Tiago (registrado: 1.12.363, em 09/12/2026; só o Tiago confirma mudanças).
+   completo ou complemento). Toda atualização nova parte dela e não pode perder nada dela. O `canonico` é outra coisa: o
+   último **instalado** no aparelho do Tiago (só o Tiago confirma mudanças). **Leia sempre os valores do manifesto da `main`
+   atual; não os copie para este arquivo** (números escritos aqui envelhecem: já mandaram partir do 1.12.364 quando a
+   referência era o 1.12.379):
+   `git show origin/main:equipe/canonico/manifesto.json | python3 -c "import json,sys;m=json.load(sys.stdin);r=m['referencia'];print('referencia',r['versao_efetiva'],r['sequencia_efetiva'],'| proxima',r['proxima_versao_livre'],r['proxima_sequencia_livre'],'| canonico',m['canonico']['versao'])"`
    Confira os SHA-256. Veja em `equipe/canonico/status-pacotes.json` o que está só proposto, aprovado, assinado, publicado,
    instalado ou validado. Cada estado tem evidência própria; nunca registre "instalado" sem confirmação do Tiago.
 4. **Nunca** parta de um pacote só porque ele está na raiz da `main`, tem o maior número ou o nome parece certo. A raiz guarda uploads
@@ -24,8 +27,9 @@ pare e pergunte ao Tiago antes de seguir. Detalhes e motivos: `equipe/REGRAS.md`
 2. Se mudar um componente compartilhado (`ap-feedback-css`, `ap-feedback-model`, `ap-workout-audio`…), mude **as duas cópias**
    (aluno e professor) para o **mesmo** texto, na mesma correção.
 3. Só faça **pacote completo** quando a mudança não couber em correção por área. Monte-o **exclusivamente a partir da referência**,
-   com versão e sequência novas: maiores que a efetiva da referência (`proxima_versao_livre`; hoje **1.12.365 / 471**) e sequência =
-   número da versão + 106. Nunca reutilize uma versão: confira na raiz da `main`, nos PRs e em `status-pacotes.json`.
+   com versão e sequência novas: maiores que a efetiva da referência (`referencia.proxima_versao_livre` / `proxima_sequencia_livre` do manifesto) e sequência =
+   número da versão + 106. Nunca reutilize uma versão: confira na raiz da `main`, nos PRs e em `status-pacotes.json`
+   (o manifesto só avança quando o PR de registro é mesclado; um pacote já mesclado pode estar à frente dele).
 4. Escreva a autorização: `equipe/canonico/alteracoes-autorizadas/<versão do pacote | id da correção>.json`, ou entregue
    `<nome-do-arquivo>.autorizacao.json` para o Tiago subir junto. Base = `referencia.id` + `referencia.impressao`; pedido do Tiago;
    cada bloco alterado (antes/depois), remoções e reversões. **Mudar o bloco de uma correção protegida** (01/02/03, complemento etc.),
@@ -45,9 +49,9 @@ python3 -I equipe/testes/testes-oficiais-android.py <pacote-completo.agenda.json
 python3 -I equipe/testes/verificar_funcionalidades.py
 ```
 E o teste no Chrome da funcionalidade (equipe/testes/navegador/…) quando ela for visível. O CI (`verificar-regressao.yml`) roda tudo
-isso em todo PR, mais `node equipe/canonico/conferir-raiz.cjs` (arquivo da raiz fora do manifesto reprova). **Todos** os fluxos que
-assinam conteúdo (`assinar-atualizacoes-agenda.yml`, `assinar-ficha-recolhivel.yml`, `assinar-descanso-aluno.yml`) rodam
-`equipe/testes/regressao/conferir-antes-de-assinar.sh` (verificador + mecanismo real) antes de ler a chave e não assinam se reprovar.
+isso em todo PR, mais `node equipe/canonico/conferir-raiz.cjs` (arquivo da raiz fora do manifesto reprova). O fluxo que
+assina conteúdo (`assinar-atualizacoes-agenda.yml`; os antigos de descanso e ficha estão em `equipe/workflows-desativados/`) roda
+`equipe/testes/regressao/conferir-antes-de-assinar.sh` (verificador + mecanismo real) antes de ler a chave e não assina se reprovar.
 Teste em Xiaomi ou iPhone/Safari só conta quando feito no aparelho: nunca declare validação em aparelho sem ter testado nele.
 
 ## 4. Depois de cada alteração

@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.371",
+ "sequencia": 477,
+ "titulo": "Treino: abre o treino em andamento",
+ "base": {
+  "referencia": "complemento-treino-texto-ficha-completa",
+  "impressao": "664205819718df6c6ae52c5306d2793f7e020f8ad64e5f2e1ccfe1d1227c5e10"
+ },
+ "pedido": "Tiago, 16/12/2026: enviar aos alunos a correção do treino em andamento (ao tocar em Treino com treino iniciado nas últimas 4 horas, abre direto a lista de exercícios desse treino; a seta volta para a seleção). Escolheu \"Publicar só a correção do treino como 1.12.371\", sem o 1.12.370 (cardio).",
+ "aprovado_por": "Tiago, na conversa de 16/12/2026: \"Sim eu quero\" (pacote completo para os alunos) e \"Publicar só a correção do treino como 1.12.371\".",
+ "gerador": "tools/gerar-371.cjs (trecho em tools/treino-em-andamento-371/trecho.js, o mesmo da correção assinada treino-abre-em-andamento, conferido pelo SHA-256 do bloco).",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-student-finish-control",
+   "antes": "775a2c1e1b6327783ee36f6bbc70cd9d78fb925d4e2d75f1376f2b377acb8821",
+   "depois": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
+   "motivo": "Acrescenta ao fim do bloco o trecho que redefine openWorkouts, openExerciseHub e exerciseBack: abre o treino iniciado nas últimas 4 horas e volta para a seleção pela seta da lista. Mesmo texto da correção assinada (PR #278, execução 49706084931). Não altera descanso, cronômetros nem alarmes."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

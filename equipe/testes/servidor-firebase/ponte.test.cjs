@@ -104,6 +104,15 @@ test('chamada relativa do site (/api/…) também é atendida pela ponte',async(
  const antes=chamadasServidorAntigo.length;const r=await window.fetch('/api/feedback-inbox',{method:'POST',headers:{Authorization:'Bearer '+token('aluna2')},body:'{}'});
  assert.equal(r.status,200);assert.equal(chamadasServidorAntigo.length,antes);
 });
+test('1.12.370: o tempo do cardio (feito e meta) chega ao professor; valor inválido e outros campos são descartados',async()=>{
+ const cardio=(id,feito,extra={})=>({...treino(id,[null]),exerciseRecords:[{exerciseId:'c1',name:'Esteira',reps:'900 s',targets:['900 s'],loads:[null],done:[true],category:'Cardio',seconds:feito,performedSeconds:feito,goalSeconds:900,extraSeconds:feito-900,...extra}]});
+ assert.equal((await chamar('aluna2','/api/student-workout',{workout:cardio('cv1',1260)})).status,201);
+ assert.equal((await chamar('aluna2','/api/student-workout',{workout:cardio('cv2',1260,{performedSeconds:1e9})})).status,201);
+ assert.equal((await chamar('aluna2','/api/student-workout',{workout:cardio('cv3',1260,{goalSeconds:'900'})})).status,201);
+ const w=(await chamar(TEACHER,'/api/student-workouts',{uid:'aluna2'})).body.workouts,ex=id=>w.find(x=>x.id===id).exerciseRecords[0];
+ assert.deepEqual(ex('cv1'),{exerciseId:'c1',name:'Esteira',sets:1,reps:'900 s',targets:['900 s'],loads:[null],done:[true],performedSeconds:1260,goalSeconds:900});
+ assert.equal('performedSeconds' in ex('cv2'),false);assert.equal('performedSeconds' in ex('cv3'),false);
+});
 test('sem token: 401',async()=>{const r=await window.fetch(ORIGEM+'/api/student-workout',{method:'POST',body:'{}'});assert.equal(r.status,401)});
 
 // Etapa 3: foto de perfil do aluno (só ela).

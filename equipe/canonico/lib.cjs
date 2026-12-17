@@ -134,6 +134,23 @@ function aplicarCorrecao(pacote, patch) {
   return novo;
 }
 
+// Pacote efetivo da referência do manifesto: o último pacote completo até ela mais os complementos seguintes, na ordem da cadeia
+// (a referência pode ser um complemento, como o da ficha completa sobre o 1.12.368). ler(arquivo, sha256) devolve o JSON do passo;
+// por padrão, o arquivo da raiz. Confere a numeração com a do manifesto.
+function referenciaEfetiva(manifesto, ler = arquivo => lerJson(path.join(RAIZ, arquivo))) {
+  const r = manifesto.referencia;
+  const fim = manifesto.pacotes.findIndex(x => x.arquivo === r.arquivo && x.sha256 === r.sha256);
+  if (fim < 0) throw new Error('a referência não está entre os passos da cadeia do manifesto');
+  let ini = fim;
+  while (ini >= 0 && manifesto.pacotes[ini].tipo !== 'pacote-completo') ini--;
+  if (ini < 0) throw new Error('nenhum pacote completo antes da referência');
+  let p = null;
+  for (const x of manifesto.pacotes.slice(ini, fim + 1)) p = x.tipo === 'complemento' ? aplicarCorrecao(p, ler(x.arquivo, x.sha256)) : ler(x.arquivo, x.sha256);
+  if (p.version !== r.versao_efetiva || p.sequence !== r.sequencia_efetiva)
+    throw new Error(`referência montada em ${p.version}/${p.sequence}, o manifesto diz ${r.versao_efetiva}/${r.sequencia_efetiva}`);
+  return p;
+}
+
 // Hashes de todos os blocos de um pacote: {pagina: Map(id -> hash)}.
 function hashesDoPacote(pacote) {
   const out = {};
@@ -141,4 +158,4 @@ function hashesDoPacote(pacote) {
   return out;
 }
 
-module.exports = {aplicarCorrecao, hashesDoPacote, FORA, RAIZ, ZIP, PAGINAS, sha256, sha256Bytes, blocos, regrasDoApp, areaDoBloco, lerJson, situacaoMudanca};
+module.exports = {aplicarCorrecao, referenciaEfetiva, hashesDoPacote, FORA, RAIZ, ZIP, PAGINAS, sha256, sha256Bytes, blocos, regrasDoApp, areaDoBloco, lerJson, situacaoMudanca};

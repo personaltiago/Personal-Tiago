@@ -1,0 +1,30 @@
+{
+ "versao": "1.12.372",
+ "sequencia": 478,
+ "titulo": "Início: continuar o treino em andamento",
+ "base": {
+  "referencia": "pacote-1-12-371-treino-abre-o-treino-em-andamento",
+  "impressao": "2c8758878383c7d4a3495d30ba97e9a6db8498073df7747d3750c801059bfb39"
+ },
+ "pedido": "Tiago, 16/12/2026 (opção 3): com um treino em andamento, o cartão do Início deve mostrar o treino que está sendo feito, e não o próximo pelo dia, com a palavra Continuar.",
+ "aprovado_por": "Tiago, na conversa de 16/12/2026, com a foto do cartão \"Próximo treino · Segunda / Iniciar treino\": \"quero que você faça... deve aparecer o treino que eu estou fazendo e a palavra continuar\".",
+ "gerador": "tools/gerar-372.cjs (trocas de texto conferidas, cada uma uma única vez, sobre a referência 1.12.371).",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-student-finish-control",
+   "antes": "891e61a0cc63adb124244a402a122bea5ab91fb3cc3735349b653298a5c25e69",
+   "depois": "752d8ec9ddcd94a2dd7778a33a04481852fb385c256a59d14592ff62f783144c",
+   "motivo": "Expõe a regra da aba Treino (treino iniciado nas últimas 4 horas, o mais recente) como APTreinoEmAndamento, para o Início usar o mesmo critério. O resto do bloco não muda."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-ui",
+   "antes": "9e621487f7127599334fbc52513cd395e6737290a1a28e86bd1c70d7855c7f2c",
+   "depois": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
+   "motivo": "Cartão principal do Início: com treino em andamento (APTreinoEmAndamento), mostra esse treino com o título \"Treino em andamento\" e o botão \"Continuar treino\"; o toque no botão abre esse treino. Sem treino em andamento, igual a antes."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}

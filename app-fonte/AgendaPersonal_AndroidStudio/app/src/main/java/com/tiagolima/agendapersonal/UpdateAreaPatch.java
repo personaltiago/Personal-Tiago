@@ -57,7 +57,7 @@ final class UpdateAreaPatch {
                 + "ap-workout-corrections ap-workout-corrections-css ap-workout-instructions ap-workout-instructions-css "
                 + "ap-workout-previous-series ap-workout-previous-series-css ap-workout-timed-series "
                 + "ap-workout-timed-series-css ap-cardio-teacher ap-workout-export ap-workout-export-model "
-                + "ap-workout-export-css",
+                + "ap-workout-export-css ap-treino-texto ap-treino-texto-css",
             "relogio ap-watch-model ap-watch-ui ap-watch-history ap-watch-teacher",
             "sons ap-timer-compatibility ap-cardio-sound ap-workout-audio ap-workout-audio-options-css "
                 + "ap-workout-audio-options-ui ap-cardio-sound-settings ap-sound-preview-js ap-sound-preview-css "
@@ -100,7 +100,7 @@ final class UpdateAreaPatch {
         {"alunos", "acesso", "Acesso", "", "ap-student-access"},
         {"professor", "painel", "Painel", "", "ap-teacher-features ap-more-organization ap-more-organization-css"},
         {"professor", "alunos", "Alunos", "", "ap-student-archive ap-student-archive-css ap-student-tools-css"},
-        {"professor", "exercicios", "Exercícios", "", "ap-workout-corrections ap-workout-corrections-css ap-workout-instructions ap-workout-instructions-css ap-workout-previous-series ap-workout-previous-series-css ap-workout-timed-series ap-workout-timed-series-css ap-cardio-teacher ap-workout-export ap-workout-export-model ap-workout-export-css"},
+        {"professor", "exercicios", "Exercícios", "", "ap-workout-corrections ap-workout-corrections-css ap-workout-instructions ap-workout-instructions-css ap-workout-previous-series ap-workout-previous-series-css ap-workout-timed-series ap-workout-timed-series-css ap-cardio-teacher ap-workout-export ap-workout-export-model ap-workout-export-css ap-treino-texto ap-treino-texto-css"},
         {"professor", "aparencia", "Aparência", "", "ap-teacher-appearance ap-teacher-appearance-css"},
         {"relogio", "relogio", "Treino no relógio", "", "ap-watch-ui"},
         {"relogio", "sincronizacao", "Sincronização", "", "ap-watch-teacher"},

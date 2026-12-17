@@ -51,7 +51,7 @@ Situação atual [V]:
 - O APK é assinado no workflow `android-apk.yml`, que só roda manualmente, com os segredos `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`.
 - Os pacotes `.agenda.json` são assinados com a **mesma chave** por:
   - `assinar-atualizacoes-agenda.yml`: **automático** em push na `main` com `*.agenda.json` na raiz;
-  - `assinar-descanso-aluno.yml` e `assinar-ficha-recolhivel.yml`: rodam quando o próprio arquivo muda.
+  - `assinar-descanso-aluno.yml` e `assinar-ficha-recolhivel.yml`: **retirados da pasta ativa** (descanso removido pelo #239 em 11/12; ficha por este PR) (guardados em `equipe/workflows-desativados/`, com instruções de reativação); rodavam sozinhos quando o próprio arquivo mudava.
 
 Regras:
 1. **Nenhum assistente mexe nos segredos, na chave, no keystore ou nos workflows de assinatura** sem um pedido expresso do Tiago naquele PR.

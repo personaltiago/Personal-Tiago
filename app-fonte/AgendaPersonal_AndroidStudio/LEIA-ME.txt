@@ -1,4 +1,6 @@
-AGENDA PERSONAL — ANDROID 1.215 / CONTEÚDO 1.12.269
+AGENDA PERSONAL — ANDROID 1.216 / CONTEÚDO 1.12.269
+
+O Android 1.216 aceita a atualização assinada do importador de texto em Professor > Exercícios. Importe o pacote após atualizar o APK.
 
 1. Envie o ZIP fechado à raiz de personaltiago/Personal-Tiago, substituindo AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip.
 2. Gere o APK com a assinatura existente e instale por cima do atual, sem desinstalar.

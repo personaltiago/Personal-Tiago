@@ -1,0 +1,16 @@
+/* 1.12.378: aba "Sem mensalidade" no Financeiro (mesmos cartões das outras listas). */
+.finance-missing-note{margin:0 0 12px;font-size:calc((.82rem) * var(--ap-ts,1));line-height:1.5;color:var(--ac-muted,var(--muted))}
+.finance-missing-card .finance-state{color:var(--ac-muted,var(--muted))}
+.finance-missing-form{display:grid;gap:12px;margin-top:14px}
+.finance-missing-form .field{margin:0}
+.finance-missing-error{margin:0;font-size:calc((.82rem) * var(--ap-ts,1));color:var(--red,#e5484d)}
+.finance-missing-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.finance-tabs .has-missing .finance-tab-count{background-color:var(--ac-warn-bg,#3a2c12);color:var(--ac-warn,#f5c46b)}
+.finance-missing-card .finance-state{text-transform:none}
+.finance-missing-card .finance-actions{display:block}
+.finance-missing-card .finance-actions .btn{width:100%}
+.finance-missing-alert{display:flex;align-items:center;gap:9px;width:100%;margin:-4px 0 14px;padding:11px 14px;border:1px solid var(--ac-warn-border,#6b5420);border-radius:12px;background:var(--ac-warn-bg,#2a2210);color:var(--ac-warn,#f5c46b);font-size:calc((.82rem) * var(--ap-ts,1));font-weight:600;text-align:left}
+.finance-missing-alert[hidden]{display:none}
+.finance-missing-alert span{flex:1;min-width:0}
+.finance-missing-alert b{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.finance-missing-alert svg{width:18px;height:18px;flex:none}

@@ -1,0 +1,30 @@
+{
+ "versao": "1.12.378",
+ "sequencia": 484,
+ "titulo": "Financeiro: alunos sem mensalidade",
+ "base": {
+  "referencia": "pacote-1-12-377-evolucao-tempo-do-cardio",
+  "impressao": "c1afcc249e9e57f9421a654b42dfb7b89466fbc392b1b8dd13b09dd5f8bb9212"
+ },
+ "pedido": "Tiago, 16/12/2026, com prints das abas do Financeiro: \"eu cadastro um aluno ... esqueço de colocar dia de vencimento e valor, tinha que ter um lugar pra eu ver esses alunos\"; depois: \"quero que os alunos que não estão com mensalidade ... fiquem lá ... e que entrando lá eu posso clicar e colocar a data de vencimento ... e quanto que ele vai pagar\". Área protegida (financeiro) mexida a pedido específico dele.",
+ "aprovado_por": "pendente: o Tiago aprova no PR antes de mesclar, assinar e publicar.",
+ "gerador": "tools/gerar-378.cjs (trecho em tools/financeiro-sem-mensalidade-378/trecho.js e estilo.css, acrescentados ao fim dos blocos).",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-finance-wallet",
+   "antes": "3e09a26bfe4b92e26ad55464e20b14dd9dfabbb32be2db52069e8cc1791a0e91",
+   "depois": "877043407c1b1b8c9d0f0964e2f55207ace468429b42c44da18b12039ad10331",
+   "motivo": "Trecho acrescentado ao fim (o resto do bloco igual): aba \"Sem mensalidade\" nas abas do Financeiro e aviso \"N alunos sem mensalidade · Ver\" logo abaixo delas. Lista os alunos não arquivados com o financeiro desligado, sem vencimento ou sem valor válido; em cada um, vencimento e valor ali mesmo. Salvar faz o que o cadastro do aluno faz (financeiro ligado, início = o já gravado ou hoje, lembrete 3 dias se não houver, atraso antigo zerado quando o vencimento muda, histórico, save() e alarmFeedback). Não muda pagamentos, cálculo de atraso, cobrança nem as outras abas."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-finance-wallet-css",
+   "antes": "b5a7c4d96b930c0f24b8982d839581371661eb81281210b057af66d761c6b32c",
+   "depois": "d8fb410114abb7d106c216a62e9ffe8fbefb02288bb375dd679027de01fe90c7",
+   "motivo": "Regras acrescentadas ao fim só para as classes novas (finance-missing-*, has-missing)."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
