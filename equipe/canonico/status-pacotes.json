@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.380",
-  "motivo_canonico": "1.12.380 (seq 486), pacote completo assinado (conteudo-49853544904-1), instalado pelo Tiago no app do professor em 16/12/2026 (\"Verificação concluída, ficou perfeito\"). Inclui tudo até o 1.12.379 (foto do aluno só para ver) e o 1.12.378 (aba Sem mensalidade).",
+  "canonico": "1.12.381",
+  "motivo_canonico": "1.12.381 (seq 487), pacote completo assinado (conteudo-49969502580-1), instalado pelo Tiago no app do professor em 17/12/2026 e testado no aparelho (\"agora deu certo\"). Inclui tudo até o 1.12.380 (foto do aluno encaixada).",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -733,6 +733,14 @@
       "publicado": "não: só professor.",
       "instalado": "sim: o Tiago instalou no app do professor (16/12/2026: \"Verificação concluída, ficou perfeito\").",
       "validado": "parcial: o Tiago confirmou no aparelho do professor que a foto ficou encaixada no quadro do Perfil do aluno (16/12/2026). Demais casos (sem foto, aluno sem conta) cobertos pelo teste no Chromium."
+    },
+    "1.12.381": {
+      "proposto": "sim: Claude, 17/12/2026, tools/gerar-381.cjs a partir da referência 1.12.380/486: no professor, o mesmo vídeo não é salvo em dois exercícios (catálogo ou ficha) quando é colocado ou trocado; o aviso aparece centralizado. Bloco de professor.html: ap-video-duplicates-ui (3d9ac64b… -> a4d8a94d…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934.",
+      "aprovado": "sim: o Tiago pediu \"pode mesclar o 310 e assinar\" (17/12/2026); CI verde (fumaca e regressao); PR #310 mesclado (squash 1151910).",
+      "assinado": "sim: execução 49969502580 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49969502580-1: AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar-Assinado.agenda.json, 21812876 bytes, SHA-256 1b0b7a64f8246a6608a6e671882d9766b25921ca7beae69b87d9b26fefb561da; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 17/12/2026).",
+      "publicado": "não: só professor; o site do aluno não muda.",
+      "instalado": "sim: o Tiago instalou no app do professor e confirmou em 17/12/2026 (\"agora deu certo\").",
+      "validado": "sim, no aparelho do Tiago (17/12/2026): vídeo novo já usado em outro exercício não salva e mostra o aviso. Em exercícios que já estavam repetidos antes, salva sem bloquear, como previsto. Teste no Chromium aprovado (equipe/testes/navegador/video-repetido-381)."
     }
   },
   "pendencias": [

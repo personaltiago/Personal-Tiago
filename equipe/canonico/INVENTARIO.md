@@ -1,8 +1,8 @@
 # Inventário do conteúdo do Agenda Personal (gerado)
 
-Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifesto.json`. Não editar à mão. **Canônico instalado: 1.12.380** (sequência 486, `AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json`, SHA-256 `3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d`). 1.12.380 (seq 486), pacote completo assinado (conteudo-49853544904-1), instalado pelo Tiago no app do professor em 16/12/2026 ("Verificação concluída, ficou perfeito"). Inclui tudo até o 1.12.379 (foto do aluno só para ver) e o 1.12.378 (aba Sem mensalidade).
+Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifesto.json`. Não editar à mão. **Canônico instalado: 1.12.381** (sequência 487, `AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json`, SHA-256 `d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934`). 1.12.381 (seq 487), pacote completo assinado (conteudo-49969502580-1), instalado pelo Tiago no app do professor em 17/12/2026 e testado no aparelho ("agora deu certo"). Inclui tudo até o 1.12.380 (foto do aluno encaixada).
 
-**Referência (o que nenhuma atualização nova pode perder): `pacote-1-12-380-perfil-do-aluno-foto-encaixada`** = último passo assinado (`AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json`, SHA-256 `3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d`), numeração efetiva no aparelho 1.12.380/486. **Próxima versão livre para pacote completo: 1.12.381 / sequência 487.**
+**Referência (o que nenhuma atualização nova pode perder): `pacote-1-12-381-exercicios-video-repetido-nao-salva`** = último passo assinado (`AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json`, SHA-256 `d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934`), numeração efetiva no aparelho 1.12.381/487. **Próxima versão livre para pacote completo: 1.12.382 / sequência 488.**
 
 ## 1. Passos da cadeia: pacotes completos e complementos (seis estados independentes)
 
@@ -96,6 +96,7 @@ Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifest
 | 1.12.378 | 484 | completo | 1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar (`1521076d7cce`) | main | sim: Claude, 16/12/2026, tools/gerar-378.cjs a partir da referência 1.12.377/483: Financeiro do professor com a aba "Sem mensalidade" (alunos ativos sem vencimento ou sem valor) e o aviso "N alunos sem mensalidade · Ver"; vencimento e valor preenchidos ali mesmo. Blocos de professor.html: ap-finance-wallet (3e09a26b… -> 87704340…, trecho no fim) e ap-finance-wallet-css (b5a7c4d9… -> d8fb4101…, regras no fim). index, avaliacoes e cadastro iguais. SHA-256 1521076d7cce38efa586a1ce6dfa12939155a5da8a1d5c40729bd9e8283c8ed4. | sim: o Tiago pediu "Pode fazer" (16/12/2026) depois do CI verde (fumaca e regressao); PR #301 mesclado (squash c1bc8e2). | sim: execução 49831169338 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49831169338-1: AgendaPersonal-1.12.378-Financeiro-Sem-Mensalidade-Para-Revisar-Assinado.agenda.json, 21805611 bytes, SHA-256 926a14de423de79634e3b5ee2ae70c7a17ee10b8996466b07d38501d8e4b2da3; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026). | não | sim: o Tiago instalou no app do professor (16/12/2026). A tela "Atualizar aplicativo" mostra "Versão instalada: 1.12.378"; ao importar o mesmo arquivo de novo, o app recusou porque o conteúdo já estava instalado ("Nenhuma alteração foi feita"). | parcial: o Tiago confirmou no aparelho do professor (16/12/2026) que a aba "Sem mensalidade" funciona como ele pediu. Demais casos (aluno com dados antigos, lembretes) cobertos pelo teste no Chromium; sem teste no aparelho do aluno, que não muda. |
 | 1.12.379 | 485 | completo | 1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar (`10724e2f6f3c`) | main | sim: Claude, 17/12/2026, tools/gerar-379.cjs a partir da referência 1.12.378/484: no Perfil do aluno (professor), tocar na foto de aluno com conta no aplicativo só amplia a foto num quadrado, sem trocar nem remover; aluno sem conta continua com a troca pelo professor. Bloco de professor.html: ap-teacher-photo-sync (885404f2… -> 3491f162…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 10724e2f6f3cc5606d388479c32796d78fbd4ea0687e7996497a47ed921709e3. | sim: o Tiago pediu "pode mesclar o 304 quando o CI passar" (16/12/2026); CI verde (fumaca e regressao); PR #304 mesclado (squash 1eb1fd2). | sim: execução 49842610411 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49842610411-1: AgendaPersonal-1.12.379-Foto-Do-Aluno-So-Ver-Para-Revisar-Assinado.agenda.json, 21808986 bytes, SHA-256 785dab4b36ca1831cda2be74bc66f668f5588efd740be3bd63c8257c31df1962; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026). | não: só professor; o aluno não muda (o Tiago confirmou: "essa atualização é só para mim professor"). | sim, por meio do 1.12.380, que o inclui: o Tiago instalou o 1.12.380 no app do professor (16/12/2026); o 1.12.379 sozinho não foi instalado. | não: teste no Chromium aprovado (equipe/testes/navegador/foto-aluno-ver-379); aparelho não testado. |
 | 1.12.380 | 486 | completo | 1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar (`3230a400aeee`) | main | sim: Claude, 16/12/2026, tools/gerar-380.cjs a partir da referência 1.12.379/485: no Perfil do aluno (professor), a foto preenche o quadro inteiro, sem a faixa que sobrava em volta (padding padrão do botão, 1px 6px). Bloco de professor.html: ap-teacher-photo-sync (3491f162… -> 80a4ec0b…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 3230a400aeeeaea4e133881ab563bd2ff6ac813b549927057ecb21273cb02f7d. | sim: o Tiago pediu "pode mandar aqui para eu instalar para ver se ficou bom" (16/12/2026) depois do CI verde (fumaca e regressao); PR #306 mesclado (squash 66f2f6e), depois do registro #305 (c34f4ae). | sim: execução 49853544904 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49853544904-1: AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar-Assinado.agenda.json, 21809686 bytes, SHA-256 c61a9df2c9402f8965b625f279b12af5a3b1f4cc9b7de3714bec557176127cfc; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 16/12/2026). | não: só professor. | sim: o Tiago instalou no app do professor (16/12/2026: "Verificação concluída, ficou perfeito"). | parcial: o Tiago confirmou no aparelho do professor que a foto ficou encaixada no quadro do Perfil do aluno (16/12/2026). Demais casos (sem foto, aluno sem conta) cobertos pelo teste no Chromium. |
+| 1.12.381 | 487 | completo | 1.12.381-Video-Repetido-Nao-Salva-Para-Revisar (`d0dcab251a72`) | main | sim: Claude, 17/12/2026, tools/gerar-381.cjs a partir da referência 1.12.380/486: no professor, o mesmo vídeo não é salvo em dois exercícios (catálogo ou ficha) quando é colocado ou trocado; o aviso aparece centralizado. Bloco de professor.html: ap-video-duplicates-ui (3d9ac64b… -> a4d8a94d…, trecho no fim). index, avaliacoes e cadastro iguais. SHA-256 d0dcab251a72af72b79bac7b46be9b07a61879b2cca2c5a553f563f200a46934. | sim: o Tiago pediu "pode mesclar o 310 e assinar" (17/12/2026); CI verde (fumaca e regressao); PR #310 mesclado (squash 1151910). | sim: execução 49969502580 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-49969502580-1: AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar-Assinado.agenda.json, 21812876 bytes, SHA-256 1b0b7a64f8246a6608a6e671882d9766b25921ca7beae69b87d9b26fefb561da; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 17/12/2026). | não: só professor; o site do aluno não muda. | sim: o Tiago instalou no app do professor e confirmou em 17/12/2026 ("agora deu certo"). | sim, no aparelho do Tiago (17/12/2026): vídeo novo já usado em outro exercício não salva e mostra o aviso. Em exercícios que já estavam repetidos antes, salva sem bloquear, como previsto. Teste no Chromium aprovado (equipe/testes/navegador/video-repetido-381). |
 
 "publicado" = distribuído ao app web dos alunos ou ao repositório de distribuição; nenhuma evidência disso foi verificada pelo Claude.
 
@@ -103,7 +104,7 @@ Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifest
 
 Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou complemento) mudou em relação à anterior da cadeia (identificador estável `pacote-<versão>-<título>`). "evoluída" = uma versão posterior continuou o mesmo bloco; "AUSENTE" = o bloco não está como nenhuma versão posterior o deixou.
 
-| Funcionalidade | Versão | Blocos | Depende de | 1.12.380 |
+| Funcionalidade | Versão | Blocos | Depende de | 1.12.381 |
 |---|---|---|---|---|
 | `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | 1.12.274 | professor:#fora-dos-blocos | `base-1.12.273` | ok (1 evoluído) |
 | `pacote-1-12-276-cadastro-e-instalacao-dos-alunos` | 1.12.276 | professor:ap-registration-link-editor-css, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | ok (1 evoluído) |
@@ -192,10 +193,11 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `pacote-1-12-378-financeiro-alunos-sem-mensalidade` | 1.12.378 | professor:ap-finance-wallet-css, professor:ap-finance-wallet | `base-1.12.273` | incorporada |
 | `pacote-1-12-379-perfil-do-aluno-foto-so-para-ver` | 1.12.379 | professor:ap-teacher-photo-sync | `base-1.12.273` | ok (1 evoluído) |
 | `pacote-1-12-380-perfil-do-aluno-foto-encaixada` | 1.12.380 | professor:ap-teacher-photo-sync | `pacote-1-12-379-perfil-do-aluno-foto-so-para-ver` | incorporada |
+| `pacote-1-12-381-exercicios-video-repetido-nao-salva` | 1.12.381 | professor:ap-video-duplicates-ui | `base-1.12.273` | incorporada |
 
 ## 3. Correções por área da raiz da main
 
-| Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.380 |
+| Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.381 |
 |---|---|---|---|---|
 | `correcao-treino-texto-ficha-completa` | Importacao-Ficha-Treino-Completa-Para-Revisar | professor/exercicios | professor:ap-treino-texto-css, professor:ap-treino-texto | presente |
 | `correcao-professor-copiar-treino` | Copiar-Treino-Para-Revisar | professor/exercicios | professor:ap-workout-export-model, professor:ap-workout-export-css | **conflito** |
@@ -219,7 +221,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 
 Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chegou ao aparelho pelos pacotes subidos à mão. A coluna diz se o que o PR entregou está no canônico.
 
-| PR | Branch | Pacote | No canônico 1.12.380 |
+| PR | Branch | Pacote | No canônico 1.12.381 |
 |---|---|---|---|
 | #4 | `chatgpt/modo-telefone` | 1.12.273 | Modo telefone e "Guardar a agenda no telefone" (ChatGPT): incorporado (base da cadeia) |
 | #5 | `chatgpt/mural-feedback-turma` | — | Mural da turma (engavetado; nunca virou pacote): não virou pacote |
@@ -245,7 +247,7 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 
 ## 6. Componentes compartilhados (aluno x professor)
 
-| Componente | 1.12.380 |
+| Componente | 1.12.381 |
 |---|---|
 | `ap-workout-audio` | igual |
 | `ap-workout-audio-options-css` | igual |
@@ -262,7 +264,7 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 - `index.html ap-mascot-homes`: a correção espera `55f9d7a3ec07` (era o conteúdo desde 1.12.273) e deixa `0a3745d9b4e2`; no canônico é `55f9d7a3ec07` → **aplicavel**. Hashes que o bloco teve na cadeia: `55f9d7a3` desde 1.12.273.
 - `cadastro.html ap-mascot-home-assets`: a correção espera `54af9dee5ef0` (era o conteúdo desde 1.12.273) e deixa `88304a6e054e`; no canônico é `54af9dee5ef0` → **aplicavel**. Hashes que o bloco teve na cadeia: `54af9dee` desde 1.12.273.
 
-Origem do conflito: o "antes" que a Raposinha espera em `ap-student-mascot-model` é exatamente o do pacote **1.12.255** (main, `AgendaPersonal-1.12.255-Verificar-Para-Assinar.agenda.json`), cujo modelo dos mascotes ainda cita o Galo (5 ocorrências de "rooster"/"galo"). O conteúdo-base do APK (1.12.269) e toda a cadeia 1.12.273 → 1.12.380 têm o modelo depois da retirada do Urso e do Galo (aprovada na 1.195). Por isso o app recusa.
+Origem do conflito: o "antes" que a Raposinha espera em `ap-student-mascot-model` é exatamente o do pacote **1.12.255** (main, `AgendaPersonal-1.12.255-Verificar-Para-Assinar.agenda.json`), cujo modelo dos mascotes ainda cita o Galo (5 ocorrências de "rooster"/"galo"). O conteúdo-base do APK (1.12.269) e toda a cadeia 1.12.273 → 1.12.381 têm o modelo depois da retirada do Urso e do Galo (aprovada na 1.195). Por isso o app recusa.
 
 Conclusão: a Raposinha foi feita sobre um conteúdo de pets anterior à cadeia. Aplicar à força as mudanças dela trocaria o modelo dos mascotes atual pelo dela, montado sobre o modelo antigo: risco [H] de trazer de volta o que foi retirado na 1.195. O app recusa a correção inteira ("Conflito em ap-student-mascot-model") e não aplica as outras três mudanças. Ela **nunca esteve** em nenhum pacote completo da cadeia. Integrar exige refazer as quatro mudanças sobre o conteúdo atual dos mascotes, revisar os mascotes aprovados (Gato, Lobo, Capivara; Urso e Galo removidos na 1.195) e testar no aparelho: **decisão do Tiago em 22/11: apagar da raiz; nada foi alterado nos mascotes**.
 

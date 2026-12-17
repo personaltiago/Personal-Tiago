@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.381",
+ "sequencia": 487,
+ "titulo": "Exercícios: vídeo repetido não salva",
+ "base": {
+  "referencia": "pacote-1-12-380-perfil-do-aluno-foto-encaixada",
+  "impressao": "9197b5d96b68e76903e3cd46d96846d9a9b22f414226121c908753ed36b212c2"
+ },
+ "pedido": "Tiago, 17/12/2026, com prints do catálogo (\"Abdominal Máquina\" e \"Abdominal Crunches Máquina\" com o mesmo vídeo do YouTube): \"quando eu tentava colar ... se já tivesse ele na minha lista de exercícios acusava que já tinha para eu não colocar igual ... deveria ter ativado o aviso\". Entre avisar com confirmação (A) e bloquear (B), escolheu: \"B\".",
+ "aprovado_por": "pendente: o Tiago aprova no PR antes de mesclar, assinar e publicar.",
+ "gerador": "tools/gerar-381.cjs (trecho em tools/video-repetido-381/trecho.js, acrescentado ao fim do bloco).",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-video-duplicates-ui",
+   "antes": "3d9ac64b4d3ce1f0e46a0a8ae64d441481e09175f614aef0cde20c4e611733d2",
+   "depois": "a4d8a94d72efbb4ebf51c8bc0fbb830a5af7cb7adab8f94db79e82961070d7ae",
+   "motivo": "Trecho acrescentado ao fim (o resto do bloco igual, inclusive o aviso do 1.12.202): ao salvar o formulário de exercício (catálogo ou ficha), se o vídeo foi colocado ou trocado nesta edição e já está em outro exercício, não salva e centraliza o aviso na tela com o texto 'Não dá para salvar'. Antes o aviso ficava embaixo do campo, fora da tela, e não impedia salvar. Vídeo que já estava repetido antes desta edição não bloqueia. Respeita a opção 'Aviso de vídeo repetido' da Central de atualizações. Sem o formulário na página, o trecho não faz nada."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
