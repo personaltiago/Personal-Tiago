@@ -744,7 +744,7 @@
     },
     "1.12.382": {
       "proposto": "sim: Claude, 17/12/2026, PR #319 (rascunho), tools/gerar-382.cjs a partir da referência 1.12.381/487: o aluno corrige nome, nascimento e telefone no Editar perfil (grava em usuarios/{uid}) e a agenda do professor recebe a correção. Blocos novos: index.html ap-aluno-corrige-cadastro (cd09ea3b…), professor.html ap-cadastro-aluno-recebe (beb904a8…); nenhum bloco existente alterado; avaliacoes e cadastro iguais. Depende das regras novas de firebase/firestore.rules (mesmo PR, ainda não publicadas). SHA-256 c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1.",
-      "aprovado": "não",
+      "aprovado": "sim: o Tiago escreveu \"Aprovado, pode mesclar e assinar o 382\" (17/12/2026), no PR #319.",
       "assinado": "não",
       "publicado": "não",
       "instalado": "não",
