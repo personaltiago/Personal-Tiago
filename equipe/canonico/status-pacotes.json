@@ -749,6 +749,14 @@
       "publicado": "não: falta publicar as regras do Firebase (Tiago, Cloud Shell) e depois publicar para os alunos.",
       "instalado": "não",
       "validado": "não"
+    },
+    "1.12.383": {
+      "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321): com a restauração pendente, descarta a base da reunião (agenda-teacher-sync-{T}/sync/base) para a sincronização não apagar da conta o que foi feito depois do backup. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> 2a03e883… (trecho no fim); index, avaliacoes e cadastro iguais. SHA-256 7491488decfcf9346fcca72f37089f84d8377106b9bdcc0c7a2fa3b0f1a9fe8d.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [

@@ -116,6 +116,7 @@
   "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.383-Backup-Restaurado-Nao-Apaga-Conta-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1677,6 +1678,23 @@
     "aprovado": "sim: o Tiago escreveu \"Aprovado, pode mesclar e assinar o 382\" (17/12/2026); CI verde (6 de 6); PR #319 mesclado (squash abe03ef).",
     "assinado": "sim: execução 50109595492 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-50109595492-1: AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar-Assinado.agenda.json, 21827445 bytes, SHA-256 440fccd50617d9cd971d60ab75fb2b1a1ea9fd122839d5a73aa532947527db26; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 17/12/2026).",
     "publicado": "não: falta publicar as regras do Firebase (Tiago, Cloud Shell) e depois publicar para os alunos.",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.383",
+   "sequencia": 489,
+   "arquivo": "AgendaPersonal-1.12.383-Backup-Restaurado-Nao-Apaga-Conta-Para-Revisar.agenda.json",
+   "sha256": "7491488decfcf9346fcca72f37089f84d8377106b9bdcc0c7a2fa3b0f1a9fe8d",
+   "origem": "main",
+   "titulo": "Backup restaurado não apaga dados da conta",
+   "status": {
+    "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321): com a restauração pendente, descarta a base da reunião (agenda-teacher-sync-{T}/sync/base) para a sincronização não apagar da conta o que foi feito depois do backup. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> 2a03e883… (trecho no fim); index, avaliacoes e cadastro iguais. SHA-256 7491488decfcf9346fcca72f37089f84d8377106b9bdcc0c7a2fa3b0f1a9fe8d.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
     "instalado": "não",
     "validado": "não"
    }
@@ -9462,6 +9480,26 @@
    "depende_de": [
     "pacote-1-12-363-pagamento-pendente-automatico",
     "pacote-1-12-367-meta-por-serie-sem-cartao-tecnica"
+   ]
+  },
+  {
+   "id": "pacote-1-12-383-backup-restaurado-nao-apaga-dados-da-conta",
+   "titulo": "Backup restaurado não apaga dados da conta",
+   "tipo": "pacote-completo",
+   "versao": "1.12.383",
+   "sequencia": 489,
+   "arquivo": "AgendaPersonal-1.12.383-Backup-Restaurado-Nao-Apaga-Conta-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-sync-core",
+     "area": "geral",
+     "antes": "a81d61e9e6e1dcee0487fbcc47bfe09ef5a44a0b4db87bbd8e82ddb81e7d01fb",
+     "depois": "2a03e88308bddc434a4bb816cedc78607ab4f499cd5a0a6a6ab250f3a5ba82e7"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
    ]
   }
  ],
