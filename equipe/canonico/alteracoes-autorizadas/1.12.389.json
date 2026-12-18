@@ -28,8 +28,8 @@
       "pagina": "professor.html",
       "id": "#fora-dos-blocos",
       "antes": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
-      "depois": "6dfb8cc5253c69259b82a9c1d8ef4c3196ce5bcdd5330d0daed7e4f718568872",
-      "motivo": "Na retomada, evitar que a atualização do relógio refaça o painel já desenhado no mesmo quadro e segundo. Mantém rótulos, rotinas periódicas, virada do dia e alarmes."
+      "depois": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b",
+      "motivo": "Na retomada, reaproveitar o painel entre quadros somente com dados e situações de aula equivalentes. Mantém rótulos, rotinas periódicas, virada do dia e alarmes."
     }
   ],
   "remocoes": [],

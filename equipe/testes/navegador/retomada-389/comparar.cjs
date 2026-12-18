@@ -136,4 +136,5 @@ async function principal() {
     assert.deepEqual(erros,[]);
   }finally{await b.close()}
 }
-principal().catch(e=>{console.error(e);process.exitCode=1});
+module.exports = {professor, base, nova, erros};
+if (require.main === module) principal().catch(e=>{console.error(e);process.exitCode=1});

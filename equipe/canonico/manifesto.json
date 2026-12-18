@@ -1705,7 +1705,7 @@
    "versao": "1.12.389",
    "sequencia": 495,
    "arquivo": "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
-   "sha256": "c955e0f630faee81d83b508cac4a2bd81d1fe9c7716da2387d6cf041b828a2fe",
+   "sha256": "2bea3389da7e8b023705927362fca0a1746b4a130fe8c158804a0fccf0d822b3",
    "origem": "main",
    "titulo": "Retomada do painel e histórico de atualizações",
    "status": {
@@ -9782,7 +9782,7 @@
      "id": "#fora-dos-blocos",
      "area": "geral",
      "antes": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
-     "depois": "6dfb8cc5253c69259b82a9c1d8ef4c3196ce5bcdd5330d0daed7e4f718568872"
+     "depois": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b"
     }
    ],
    "depende_de": [
