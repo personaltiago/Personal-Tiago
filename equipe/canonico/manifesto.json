@@ -1687,11 +1687,11 @@
    "versao": "1.12.388",
    "sequencia": 494,
    "arquivo": "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
-   "sha256": "cff700ea6c04aa3be37aa359a93ae99e6bf2dd71cd568eb7c924e2af41cb5fa7",
+   "sha256": "c3661e2ff0a2c6c9dcd32c8b4922c9daa30bfd4ed1968d1fb90b619d5ffa8b67",
    "origem": "main",
    "titulo": "Backup protegido, sincronização segura e cronômetro das séries",
    "status": {
-    "proposto": "sim: Claude, 18/12/2026, PR de integração em rascunho (pedido do Tiago de 18/12: uma única atualização consolidada). tools/gerar-388.cjs a partir da referência 1.12.382/488, com as alterações dos PRs #323 (backup restaurado não apaga a conta), #328 (backup protegido por senha), #329 (exclusões intencionais de fichas, treinos feitos e avaliações), #330 (trava com Web Locks) e #327 (cronômetro das séries). Substitui as propostas individuais 1.12.383, 1.12.384, 1.12.386 e 1.12.387 e a numeração provisória do #327, que não foram nem serão assinadas. SHA-256 cff700ea6c04aa3be37aa359a93ae99e6bf2dd71cd568eb7c924e2af41cb5fa7 (21865263 bytes).",
+    "proposto": "sim: Claude, 18/12/2026, PR de integração em rascunho (pedido do Tiago de 18/12: uma única atualização consolidada). tools/gerar-388.cjs a partir da referência 1.12.382/488, com as alterações dos PRs #323 (backup restaurado não apaga a conta), #328 (backup protegido por senha), #329 (exclusões intencionais de fichas, treinos feitos e avaliações), #330 (trava com Web Locks) e #327 (cronômetro das séries). Substitui as propostas individuais 1.12.383, 1.12.384, 1.12.386 e 1.12.387 e a numeração provisória do #327, que não foram nem serão assinadas. Inclui o refinamento final pedido pelo Tiago em 18/12 (tools/refinamento-388/aplicar.cjs: histórico do treino por tipo de prescrição, cabeçalhos sem quebra, nomes de duração e evolução). SHA-256 c3661e2ff0a2c6c9dcd32c8b4922c9daa30bfd4ed1968d1fb90b619d5ffa8b67 (21867428 bytes).",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -9537,7 +9537,14 @@
      "id": "ap-progress-sync-source",
      "area": "evolucao",
      "antes": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
-     "depois": "0849c8e5a2385220e266a332505c56be6efac855a3e7afeccdfc3adfceed3f77"
+     "depois": "6dcd38cd0941d231f95225abcdac3d1b4696a23cbd1bfa317159c2057fd3d6dc"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "006f115ef10f476b19903807556335a4f6943b598bec177642824fd7c320cb43",
+     "depois": "54fdaa8ed39be1335397e875ea5fe1a31c07fe5109aa9182ee6f27f875f723ab"
     },
     {
      "pagina": "professor.html",
@@ -9614,7 +9621,7 @@
      "id": "#fora-dos-blocos",
      "area": "geral",
      "antes": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
-     "depois": "afebd42890cbeecf9c46fff2593f9881a6dd6f5429b8b00caabc436640a36d25"
+     "depois": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68"
     },
     {
      "pagina": "avaliacoes.html",

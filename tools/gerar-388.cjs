@@ -12,6 +12,7 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const lib = require('../equipe/canonico/lib.cjs');
 const g383 = require('./gerar-383.cjs'), g384 = require('./gerar-384.cjs'), g386 = require('./gerar-386.cjs'), g387 = require('./gerar-387.cjs');
 const series = require('./series-tempo/aplicar.cjs');
+const refino = require('./refinamento-388/aplicar.cjs'); // ajustes finais pedidos pelo Tiago em 18/12 (histórico por tempo e nomes)
 const VERSION = '1.12.388', SEQUENCE = 494, BASE_VERSION = '1.12.382', BASE_SEQUENCE = 488;
 const ARQUIVO = 'AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json';
 const TITLE = 'Backup protegido, sincronização segura e cronômetro das séries';
@@ -54,6 +55,7 @@ function gerar(base, ordem = ORDEM) {
   let p = base;
   for (const pr of ['#323', ...ordem.filter(x => x !== '#323')]) p = PASSOS[pr](p); // o #323 confere a base, então vai primeiro
   p = guardar(p);
+  p = {...p, files: refino.aplicar(p.files)};
   const { agendaSignature, ...resto } = p;
   return { ...resto, version: VERSION, sequence: SEQUENCE, notes: NOTES, update: { category: 'general', title: TITLE, summary: SUMMARY } };
 }
@@ -64,4 +66,4 @@ if (require.main === module) {
   fs.writeFileSync(destino, json, { flag: process.argv.includes('--sobrescrever') ? 'w' : 'wx' });
   console.log(destino, crypto.createHash('sha256').update(json).digest('hex'), Buffer.byteLength(json));
 }
-module.exports = { gerar, GUARDAS, referencia, ORDEM, PASSOS, VERSION, SEQUENCE, ARQUIVO };
+module.exports = { gerar, GUARDAS, guardar, refino, referencia, ORDEM, PASSOS, VERSION, SEQUENCE, ARQUIVO };

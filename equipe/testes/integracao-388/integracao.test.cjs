@@ -19,6 +19,11 @@ const p383 = g383.gerar(REF), p384 = g384.gerar(REF, REF.version, REF.sequence),
 const p327 = (() => { const a = clone(REF); series(a); return a; })();
 const DONO = {}; for (const [pr, pk] of [['#323', p383], ['#328', p384], ['#329', p386], ['#330', p387], ['#327', p327]]) for (const m of mudancas(REF, pk)) (DONO[m] = DONO[m] || []).push(pr);
 // #329 e #330 são gerados sobre o #323: o bloco da sincronização aparece também neles; o dono real do trecho do #323 é o #323.
+// Refinamento final (tools/refinamento-388, pedido do Tiago em 18/12): os blocos que ele muda são declarados e vêm de aplicá-lo
+// sobre a soma pura dos PRs + guardas. REFINO = só esses blocos, e nenhum deles é do descanso, alarmes ou Financeiro (testes 6 e 8).
+const SOMA = (() => { let p = REF; for (const pr of G.ORDEM) p = G.PASSOS[pr](p); return G.guardar(p); })();
+const REFINO = mudancas(SOMA, {...SOMA, files: G.refino.aplicar(SOMA.files)});
+for (const m of REFINO) (DONO[m] = DONO[m] || []).includes('refino') || DONO[m].push('refino');
 
 test('versão e sequência únicas, acima da referência, sem assinatura', () => {
   assert.equal(P.version, '1.12.388'); assert.equal(P.sequence, 494); assert.equal(P.sequence, Number(P.version.split('.')[2]) + 106);
@@ -28,17 +33,18 @@ test('versão e sequência únicas, acima da referência, sem assinatura', () =>
   assert.ok(!fs.readdirSync(RAIZ).some(f => f.endsWith('.agenda.json') && f.includes('1.12.388') && f !== path.basename(arq)), 'outro arquivo 1.12.388 na raiz');
   assert.ok(!Object.keys(status.pacotes).some(v => v === '1.12.388') || /consolidad/i.test(JSON.stringify(status.pacotes['1.12.388'])));
 });
-test('só mudou o que os cinco PRs declaram (nenhum bloco a mais, nenhum a menos)', () => {
+test('só mudou o que os cinco PRs e o refinamento declaram (nenhum bloco a mais, nenhum a menos)', () => {
   assert.deepEqual(mudancas(REF, P), Object.keys(DONO).sort());
+  assert.deepEqual(REFINO, ['index.html #fora-dos-blocos', 'index.html ap-progress-sync-source', 'professor.html #fora-dos-blocos'], 'o refinamento só pode mexer nesses três trechos');
 });
 test('cada bloco alterado por um único PR é idêntico ao do pacote daquele PR', () => {
   const individuais = {'#323': p383, '#328': p384, '#329': p386, '#330': p387, '#327': p327};
   let n = 0;
   for (const [m, donos] of Object.entries(DONO)) {
-    const reais = donos.filter(d => !(m === 'professor.html ap-teacher-sync-core' && d !== '#323') ); if (m === 'professor.html ap-teacher-sync-core' || m === 'professor.html #fora-dos-blocos' || reais.length !== 1) continue;
+    const reais = donos.filter(d => !(m === 'professor.html ap-teacher-sync-core' && d !== '#323') ); if (m === 'professor.html ap-teacher-sync-core' || m === 'professor.html #fora-dos-blocos' || reais.length !== 1 || reais[0] === 'refino') continue;
     const [pg, id] = m.split(' '); assert.equal(blocos(P, pg).get(id)?.hash, blocos(individuais[reais[0]], pg).get(id)?.hash, m + ' difere do ' + reais[0]); n++;
   }
-  assert.ok(n >= 17, 'blocos conferidos: ' + n);
+  assert.ok(n >= 16, 'blocos conferidos: ' + n); // 17 antes do refinamento; ap-progress-sync-source agora é do #327 + refinamento
 });
 test('blocos comuns (sincronização e script principal do professor) não dependem da ordem dos PRs: 24 ordens, o mesmo pacote', () => {
   const outros = ['#328', '#329', '#330', '#327'], perm = a => a.length <= 1 ? [a] : a.flatMap((x, i) => perm([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r]));
@@ -88,19 +94,24 @@ test('todo bloco de script alterado compila', () => {
     if (!html.startsWith('<script', tag)) continue; const src = texto(P, pg, id); assert.ok(src.length > 100, m); new vm.Script(src, {filename: m}); n++; }
   assert.ok(n >= 12, 'scripts compilados: ' + n);
 });
-test('o site dos alunos (index.html) só recebe o cronômetro do #327; o cadastro não muda', () => {
+test('o site dos alunos (index.html) só recebe o cronômetro do #327 e os nomes de duração do refinamento; o cadastro não muda', () => {
   assert.equal(P.files['cadastro.html'], REF.files['cadastro.html']);
-  for (const m of mudancas(REF, P).filter(m => m.startsWith('index.html'))) assert.deepEqual(DONO[m], ['#327'], m);
+  for (const m of mudancas(REF, P).filter(m => m.startsWith('index.html'))) assert.ok(DONO[m].every(d => d === '#327' || d === 'refino'), m + ': ' + DONO[m]);
+  // No aluno o refinamento só troca 4 rótulos de duração (nenhum trecho de código além do texto).
+  for (const [, de, para] of G.refino.ALUNO) assert.equal(de.replace(/Tempo de treino: |Tempo: |Tempo registrado/, 'X'), para.replace(/Duração do treino: |Duração dos treinos/, 'X'));
 });
-test('ajuste de integração: as 4 chamadas do #327 a APTimedSeries ficam protegidas e é a única diferença para a soma pura dos PRs', () => {
+test('ajustes de integração: 4 guardas do #327 e o refinamento final (histórico por tempo e nomes) são a única diferença para a soma pura dos PRs', () => {
   const h = P.files['professor.html'];
   assert.equal(G.GUARDAS.length, 4);
   for (const [sem, com] of G.GUARDAS) { assert.ok(!h.includes(sem), 'chamada sem guarda: ' + sem); assert.equal(h.split(com).length, 2, 'guarda ausente: ' + com); }
   // A soma pura (sem o ajuste) só difere nesses 4 trechos: desfazendo a guarda, volta byte a byte à soma pura dos PRs.
+  // Desfazendo o refinamento final (tools/refinamento-388) e as 4 guardas, volta byte a byte à soma pura dos cinco PRs.
   let puro = REF; for (const pr of G.ORDEM) puro = G.PASSOS[pr](puro);
-  let desfeito = h; for (const [sem, com] of G.GUARDAS) desfeito = desfeito.replace(com, () => sem);
+  const desfaz = (html, lista) => { for (const [, de, para] of lista.slice().reverse()) { assert.equal(html.split(para).length, 2, 'refinamento ausente: ' + para.slice(0, 80)); html = html.replace(para, () => de); } return html; };
+  let desfeito = desfaz(h, G.refino.PROFESSOR); for (const [sem, com] of G.GUARDAS) desfeito = desfeito.replace(com, () => sem);
   assert.equal(desfeito, puro.files['professor.html']);
-  for (const pg of ['index.html', 'avaliacoes.html', 'cadastro.html']) assert.equal(P.files[pg], puro.files[pg]);
+  assert.equal(desfaz(P.files['index.html'], G.refino.ALUNO), puro.files['index.html']);
+  for (const pg of ['avaliacoes.html', 'cadastro.html']) assert.equal(P.files[pg], puro.files[pg]);
   // No script principal fora dos blocos (os blocos ap-* da página do professor rodam sempre junto de ap-workout-timed-series) não sobra uso de APTimedSeries sem window.APTimedSeries antes na mesma expressão,
   // a não ser os dois já protegidos pelo próprio #327 (timeOnly só roda se timedRow deu verdadeiro; toggle só com botão).
   const b = L.blocos(h), fora = [...b.entries()].filter(([id, x]) => id !== L.FORA && Number.isInteger(x.inicio)).map(([, x]) => x).sort((x, y) => x.inicio - y.inicio);

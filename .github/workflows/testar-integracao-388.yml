@@ -15,6 +15,8 @@ on:
       - 'tools/trava-web-locks-387/**'
       - 'equipe/testes/integracao-388/**'
       - 'equipe/testes/navegador/integracao-388/**'
+      - 'tools/refinamento-388/**'
+      - 'equipe/testes/navegador/historico-tempo-388/**'
       - 'equipe/testes/navegador/backup-base-sincronizacao-383/**'
       - 'equipe/testes/navegador/backup-protegido-384/**'
       - 'equipe/testes/navegador/exclusoes-386/**'
@@ -66,5 +68,7 @@ jobs:
         run: node tools/series-tempo/teste.cjs "$PACOTE"
       - name: Integração no Chromium (senha + marcas + restauração + trava, com controles)
         run: node equipe/testes/navegador/integracao-388/integracao-chrome.cjs "$PACOTE"
+      - name: Refinamento final no Chromium (histórico por tipo, Último treino, soma, evolução em s e kg, nomes, larguras; com controle)
+        run: node equipe/testes/navegador/historico-tempo-388/historico-tempo-chrome.cjs "$PACOTE"
       - name: Backup e restauração completos (#320) sobre o 1.12.388
         run: node equipe/testes/backup-dados/backup-navegador.cjs --pacote "$PACOTE"

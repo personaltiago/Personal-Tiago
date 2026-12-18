@@ -6,7 +6,7 @@
     "referencia": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
     "impressao": "077c257878b2b363172853a833f8ff6aa5468f06e0dc9684423c14e0b5899278"
   },
-  "pedido": "Tiago, 18/12/2026: \"Autorizo preparar uma única atualização completa e consolidada do Agenda Personal. Reúna as alterações aprovadas dos PRs #323, #327, #328, #329 e #330 em uma branch de integração separada, partindo da referência oficial mais recente. [...] Preserve integralmente todas as funcionalidades anteriores aprovadas. Não incorpore soluções descartadas, versões defeituosas ou códigos experimentais. [...] Não altere o Financeiro sem necessidade comprovada. Não altere o funcionamento do descanso, alarmes, sons ou mascotes. Defina uma numeração única para o pacote consolidado, conforme a cadeia oficial vigente. [...] Não mescle, assine ou publique antes da minha aprovação final.\"",
+  "pedido": "Tiago, 18/12/2026: \"Autorizo preparar uma única atualização completa e consolidada do Agenda Personal. Reúna as alterações aprovadas dos PRs #323, #327, #328, #329 e #330 em uma branch de integração separada, partindo da referência oficial mais recente. [...] Preserve integralmente todas as funcionalidades anteriores aprovadas. Não incorpore soluções descartadas, versões defeituosas ou códigos experimentais. [...] Não altere o Financeiro sem necessidade comprovada. Não altere o funcionamento do descanso, alarmes, sons ou mascotes. Defina uma numeração única para o pacote consolidado, conforme a cadeia oficial vigente. [...] Não mescle, assine ou publique antes da minha aprovação final.\" | Refinamento, Tiago, 18/12/2026: \"Autorizo executar imediatamente os ajustes descritos nesta ordem, dentro do PR #331, sem necessidade de outra confirmação para desenvolver e testar\" (histórico por tipo de prescrição, cabeçalho \"Rep. / tempo\" sem quebra, nomes de duração e evolução; mantém o visual aprovado do cronômetro e os zeros).",
   "aprovado_por": "pendente: o Tiago aprova no PR de integração antes de mesclar, assinar e publicar.",
   "gerador": "tools/gerar-388.cjs a partir da referência do manifesto; aplica, nesta ordem, tools/gerar-383.cjs (#323), tools/gerar-384.cjs (#328), aplicar() de tools/gerar-386.cjs (#329), aplicar() de tools/gerar-387.cjs (#330) e tools/series-tempo/aplicar.cjs (#327, as mesmas linhas de tools/series-tempo/gerar.cjs; equivalência conferida pelo SHA-256 do candidato).",
   "alteracoes": [
@@ -56,8 +56,8 @@
       "pagina": "index.html",
       "id": "ap-progress-sync-source",
       "antes": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
-      "depois": "0849c8e5a2385220e266a332505c56be6efac855a3e7afeccdfc3adfceed3f77",
-      "motivo": "#327: Separa segundos de metas e pesos na sincronização e evolução."
+      "depois": "6dcd38cd0941d231f95225abcdac3d1b4696a23cbd1bfa317159c2057fd3d6dc",
+      "motivo": "#327: Separa segundos de metas e pesos na sincronização e evolução. Refinamento final (ordem do Tiago de 18/12/2026, tools/refinamento-388/aplicar.cjs): o cartão da evolução do aluno passa de \"Tempo registrado\" para \"Duração dos treinos\" (só o rótulo)."
     },
     {
       "pagina": "professor.html",
@@ -119,8 +119,8 @@
       "pagina": "professor.html",
       "id": "#fora-dos-blocos",
       "antes": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
-      "depois": "afebd42890cbeecf9c46fff2593f9881a6dd6f5429b8b00caabc436640a36d25",
-      "motivo": "Reúne três PRs e um ajuste de integração no script principal: #328 só a posição do bloco novo; #329 deleteArchivedWorkoutPlan; #327 cabeçalho, campos e carga prescrita da tabela de séries. Trechos do Financeiro, Pix, mensalidade, descanso e alarmes iguais à referência (teste de integração). | #328: Só a posição do bloco novo, logo depois do script da janela Backup completo. | #329: Só deleteArchivedWorkoutPlan (apagar ficha): registra a marca da ficha e dos treinos feitos dela e a confirma depois de gravar. O que é apagado e as mensagens são os mesmos. Pagamentos, Financeiro e a exclusão de aluno (motor de exclusão definitiva) não são tocados. | #327: Cabeçalho, campos da tabela e carga prescrita no bi-set do professor. | Integração: o #327 chama APTimedSeries sem guarda em 4 pontos (window.workoutSetTable e o texto da prescrição); passaram a window.APTimedSeries?. como o resto do código. Com o bloco presente nada muda; sem ele (teste oficial verify_reps_by_series.cjs) evita ReferenceError — o #327 sozinho reprova esse teste oficial."
+      "depois": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
+      "motivo": "Reúne três PRs e um ajuste de integração no script principal: #328 só a posição do bloco novo; #329 deleteArchivedWorkoutPlan; #327 cabeçalho, campos e carga prescrita da tabela de séries. Trechos do Financeiro, Pix, mensalidade, descanso e alarmes iguais à referência (teste de integração). | #328: Só a posição do bloco novo, logo depois do script da janela Backup completo. | #329: Só deleteArchivedWorkoutPlan (apagar ficha): registra a marca da ficha e dos treinos feitos dela e a confirma depois de gravar. O que é apagado e as mensagens são os mesmos. Pagamentos, Financeiro e a exclusão de aluno (motor de exclusão definitiva) não são tocados. | #327: Cabeçalho, campos da tabela e carga prescrita no bi-set do professor. | Integração: o #327 chama APTimedSeries sem guarda em 4 pontos (window.workoutSetTable e o texto da prescrição); passaram a window.APTimedSeries?. como o resto do código. Com o bloco presente nada muda; sem ele (teste oficial verify_reps_by_series.cjs) evita ReferenceError — o #327 sozinho reprova esse teste oficial. Refinamento final (ordem do Tiago de 18/12/2026, tools/refinamento-388/aplicar.cjs): histórico do treino detecta a prescrição: só tempo mostra Série | Tempo realizado, sem coluna de carga, com prescrito, séries feitas e tempo total realizado (só séries concluídas com segundos válidos); tempo com carga mostra Série | Tempo realizado | Carga; convencional mostra Série | Repetições | Carga; misto \"Rep. / tempo\"; coluna Série estreita para não quebrar os cabeçalhos em 320 px; mesma regra no PDF. No cartão-resumo da sessão (celular), o exercício por tempo mostra \"Tempo (última série)\" no lugar de \"Repetições\". Eixo dos gráficos de evolução: valores a partir de 100 sem decimais (\"177,68\" saía cortado como \"77,68\"). Nomes: \"Duração do treino\" / \"Duração dos treinos\" para a duração da sessão e \"Evolução por exercício\" no relatório (kg, segundos e minutos)."
     },
     {
       "pagina": "professor.html",
@@ -142,6 +142,13 @@
       "antes": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
       "depois": "7205274dd501043aeca40f502827bfd520b289ed22d499b8d0216cc8f064b261",
       "motivo": "#329: Apagar avaliação ou aluno de avaliações registra a marca (depois de gravar) e a leitura do armazenamento deixa de devolver avaliações marcadas. Nada mais muda."
+    },
+    {
+      "pagina": "index.html",
+      "id": "#fora-dos-blocos",
+      "antes": "006f115ef10f476b19903807556335a4f6943b598bec177642824fd7c320cb43",
+      "depois": "54fdaa8ed39be1335397e875ea5fe1a31c07fe5109aa9182ee6f27f875f723ab",
+      "motivo": "Refinamento final (ordem do Tiago de 18/12/2026, tools/refinamento-388/aplicar.cjs): tela do treino do aluno: \"Tempo de treino\"/\"Tempo\" da duração da sessão passam a \"Duração do treino\" (só rótulos; o tempo do cardio continua \"Tempo\")."
     }
   ],
   "remocoes": [],
