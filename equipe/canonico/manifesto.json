@@ -117,6 +117,7 @@
   "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.383-Backup-Restaurado-Nao-Apaga-Conta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.386-Exclusoes-Intencionais-Nao-Voltam-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1692,6 +1693,23 @@
    "titulo": "Backup restaurado não apaga dados da conta",
    "status": {
     "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321). Revisado a pedido do Tiago (17/12): ao confirmar Sincronizar com a restauração pendente, a base da reunião vira o que ela e os dados restaurados têm em comum, gravada e conferida ANTES de qualquer consulta ou envio à conta; se falhar, a sincronização fica bloqueada com aviso. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> c4232e3c…; index, avaliacoes e cadastro iguais. SHA-256 5deb206df035308dc553f2e29ef2439df752eb66e99045dcdfee72e2eea91c1c.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.386",
+   "sequencia": 492,
+   "arquivo": "AgendaPersonal-1.12.386-Exclusoes-Intencionais-Nao-Voltam-Para-Revisar.agenda.json",
+   "sha256": "99cb9f42a84a4ef63c62889cd7971d6746f8dbfaaba2c1a138361eec8fc5f0f3",
+   "origem": "main",
+   "titulo": "Exclusões intencionais não voltam com o backup",
+   "status": {
+    "proposto": "sim: Claude, 18/12/2026, PR em rascunho (empilhado sobre o #323), tools/gerar-386.cjs sobre o 1.12.383 (que parte da referência 1.12.382/488). Marcas de exclusão de fichas de treino, treinos feitos e avaliações: apagados de propósito não voltam ao restaurar um backup antigo. Pagamentos e Financeiro não são tocados (nenhuma tela apaga pagamento isolado; a exclusão de aluno usa o motor de exclusão definitiva). Blocos: professor.html ap-teacher-sync-core, ap-exclusoes-marcas (novo) e #fora-dos-blocos; avaliacoes.html #fora-dos-blocos. SHA-256 99cb9f42a84a4ef63c62889cd7971d6746f8dbfaaba2c1a138361eec8fc5f0f3.",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -9500,6 +9518,49 @@
    ],
    "depende_de": [
     "base-1.12.273"
+   ]
+  },
+  {
+   "id": "pacote-1-12-386-exclusoes-intencionais-nao-voltam-com-o-backup",
+   "titulo": "Exclusões intencionais não voltam com o backup",
+   "tipo": "pacote-completo",
+   "versao": "1.12.386",
+   "sequencia": 492,
+   "arquivo": "AgendaPersonal-1.12.386-Exclusoes-Intencionais-Nao-Voltam-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-exclusoes-marcas",
+     "area": "geral",
+     "antes": null,
+     "depois": "d340dacab32a0bd7bede88821bed3e32a3e086cbd58b699850636dfb827207b8"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-sync-core",
+     "area": "geral",
+     "antes": "c4232e3c3c098d068bf652d9c5c07976602e08f4e875225deedc4fa66615b9d5",
+     "depois": "a04e8448c9f01f990b2319c57d3a08fcf0154b562284aa13afa5352dddcec57b"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
+     "depois": "4dc7c499f9309667fd55ad221f1e545f1f727c17e5be63930f2905b94dc70173"
+    },
+    {
+     "pagina": "avaliacoes.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
+     "depois": "7205274dd501043aeca40f502827bfd520b289ed22d499b8d0216cc8f064b261"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-361-avaliacao-sem-o-compartilhar-do-relatorio",
+    "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
+    "pacote-1-12-383-backup-restaurado-nao-apaga-dados-da-conta"
    ]
   }
  ],
