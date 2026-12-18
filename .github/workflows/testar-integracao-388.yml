@@ -21,6 +21,8 @@ on:
       - 'equipe/testes/navegador/backup-protegido-384/**'
       - 'equipe/testes/navegador/exclusoes-386/**'
       - 'equipe/testes/navegador/trava-web-locks-387/**'
+      - 'equipe/testes/navegador/cardio-meta-370/**'
+      - 'equipe/testes/navegador/cardio-tempo-evolucao-377/**'
       - '.github/workflows/testar-integracao-388.yml'
   workflow_dispatch:
 
@@ -64,6 +66,8 @@ jobs:
           node equipe/testes/navegador/exclusoes-386/exclusoes-chrome.cjs "$PACOTE"
       - name: '#330 trava da sincronização com Web Locks'
         run: node equipe/testes/navegador/trava-web-locks-387/trava-chrome.cjs "$PACOTE"
+      - name: '#330 confiabilidade do W3 (30 repetições em 6 variações + controles negativos)'
+        run: node equipe/testes/navegador/trava-web-locks-387/w3-confiabilidade.cjs "$PACOTE"
       - name: '#327 cronômetro das séries, Realizado (s), histórico, cargas e cores'
         run: node tools/series-tempo/teste.cjs "$PACOTE"
       - name: Integração no Chromium (senha + marcas + restauração + trava, com controles)
@@ -72,3 +76,9 @@ jobs:
         run: node equipe/testes/navegador/historico-tempo-388/historico-tempo-chrome.cjs "$PACOTE"
       - name: Backup e restauração completos (#320) sobre o 1.12.388
         run: node equipe/testes/backup-dados/backup-navegador.cjs --pacote "$PACOTE"
+      - name: Matriz de tempos A–N (aluno e professor, funções reais do app; riscos R1/R2 registrados)
+        run: node equipe/testes/navegador/historico-tempo-388/matriz-tempos.cjs "$PACOTE"
+      - name: Cardio 1.12.370 e 1.12.377 sobre o 1.12.388 (com controles 1.12.376 e 1.12.382)
+        run: |
+          node equipe/testes/navegador/cardio-meta-370/cardio-meta-chrome.cjs "$PACOTE"
+          node equipe/testes/navegador/cardio-tempo-evolucao-377/cardio-tempo-evolucao-chrome.cjs "$PACOTE"
