@@ -749,6 +749,14 @@
       "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 50111524107 (sucesso), 17/12/2026, a pedido do Tiago (\"é só você publicar para os alunos\"). Regras do Firestore publicadas pelo Tiago antes, no Cloud Shell (Deploy complete). Não instalado no app do professor: sem ele, a agenda do professor não recebe as correções automaticamente.",
       "instalado": "sim: o Tiago confirmou em 17/12/2026: \"já instalei no meu aqui\".",
       "validado": "sim, no aparelho, em 17/12/2026: a aluna atualizou o app, corrigiu o nome em Perfil → Editar perfil e salvou; o Tiago confirmou \"Deu certo\". Escopo confirmado: a correção funcionou para a aluna. Não foi detalhado se a agenda do professor também mostrou o nome novo; confirmar com o Tiago antes de dizer que o caminho inteiro foi validado."
+    },
+    "1.12.383": {
+      "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321). Revisado a pedido do Tiago (17/12): ao confirmar Sincronizar com a restauração pendente, a base da reunião vira o que ela e os dados restaurados têm em comum, gravada e conferida ANTES de qualquer consulta ou envio à conta; se falhar, a sincronização fica bloqueada com aviso. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> c4232e3c…; index, avaliacoes e cadastro iguais. SHA-256 5deb206df035308dc553f2e29ef2439df752eb66e99045dcdfee72e2eea91c1c.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [

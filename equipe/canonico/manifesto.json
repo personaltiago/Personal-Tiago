@@ -116,6 +116,7 @@
   "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.383-Backup-Restaurado-Nao-Apaga-Conta-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1679,6 +1680,23 @@
     "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 50111524107 (sucesso), 17/12/2026, a pedido do Tiago (\"é só você publicar para os alunos\"). Regras do Firestore publicadas pelo Tiago antes, no Cloud Shell (Deploy complete). Não instalado no app do professor: sem ele, a agenda do professor não recebe as correções automaticamente.",
     "instalado": "sim: o Tiago confirmou em 17/12/2026: \"já instalei no meu aqui\".",
     "validado": "sim, no aparelho, em 17/12/2026: a aluna atualizou o app, corrigiu o nome em Perfil → Editar perfil e salvou; o Tiago confirmou \"Deu certo\". Escopo confirmado: a correção funcionou para a aluna. Não foi detalhado se a agenda do professor também mostrou o nome novo; confirmar com o Tiago antes de dizer que o caminho inteiro foi validado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.383",
+   "sequencia": 489,
+   "arquivo": "AgendaPersonal-1.12.383-Backup-Restaurado-Nao-Apaga-Conta-Para-Revisar.agenda.json",
+   "sha256": "5deb206df035308dc553f2e29ef2439df752eb66e99045dcdfee72e2eea91c1c",
+   "origem": "main",
+   "titulo": "Backup restaurado não apaga dados da conta",
+   "status": {
+    "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321). Revisado a pedido do Tiago (17/12): ao confirmar Sincronizar com a restauração pendente, a base da reunião vira o que ela e os dados restaurados têm em comum, gravada e conferida ANTES de qualquer consulta ou envio à conta; se falhar, a sincronização fica bloqueada com aviso. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> c4232e3c…; index, avaliacoes e cadastro iguais. SHA-256 5deb206df035308dc553f2e29ef2439df752eb66e99045dcdfee72e2eea91c1c.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -9462,6 +9480,26 @@
    "depende_de": [
     "pacote-1-12-363-pagamento-pendente-automatico",
     "pacote-1-12-367-meta-por-serie-sem-cartao-tecnica"
+   ]
+  },
+  {
+   "id": "pacote-1-12-383-backup-restaurado-nao-apaga-dados-da-conta",
+   "titulo": "Backup restaurado não apaga dados da conta",
+   "tipo": "pacote-completo",
+   "versao": "1.12.383",
+   "sequencia": 489,
+   "arquivo": "AgendaPersonal-1.12.383-Backup-Restaurado-Nao-Apaga-Conta-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-sync-core",
+     "area": "geral",
+     "antes": "a81d61e9e6e1dcee0487fbcc47bfe09ef5a44a0b4db87bbd8e82ddb81e7d01fb",
+     "depois": "c4232e3c3c098d068bf652d9c5c07976602e08f4e875225deedc4fa66615b9d5"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
    ]
   }
  ],
