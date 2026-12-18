@@ -33,9 +33,18 @@ const AV0 = {clients: []};
 const abrirItem = (page, item, janela) => page.evaluate(({item, janela}) => { const b = document.getElementById(item), d = () => document.getElementById(janela)?.open; for (let i = 0; i < 2 && !d(); i++) b.click(); if (!d()) throw Error('o item ' + item + ' não abriu ' + janela); }, {item, janela});
 const fim = page => page.waitForFunction(() => { const c = document.getElementById('apTeacherSync'); if (!c || APTeacherSync.status().busy) return false; const t = c.querySelector('p').textContent;
   return c.dataset.kind === 'conflict' || c.dataset.kind === 'error' || /^Agenda vinculada|^Agenda enviada|^Outra janela/.test(t) ? {kind: c.dataset.kind, texto: t} : false; }, null, {timeout: 60000}).then(h => h.jsonValue());
+const diagnostico = page => page.evaluate(() => ({status: (() => { try { return APTeacherSync.status(); } catch (e) { return String(e); } })(),
+  janela: !!document.getElementById('apTeacherSyncDialog')?.open, cartao: document.getElementById('apTeacherSync')?.dataset.kind || '', texto: document.querySelector('#apTeacherSync p')?.textContent || '',
+  botoes: [...document.querySelectorAll('#apTeacherSync .teacher-sync-actions button')].map(b => ({texto: b.textContent.trim(), desabilitado: b.disabled, visivel: b.offsetParent !== null})),
+  online: navigator.onLine, webLocks: !!navigator.locks, oculto: document.hidden, agora: new Date().toISOString()}));
 async function sincronizar(page) { const botao = page.locator('#apTeacherSync .teacher-sync-actions button').first();
   // a janela pode ter sido aberta e fechada pela sincronização automática ao recarregar: reabre até o botão ficar visível
   for (let i = 0; i < 3 && !await botao.isVisible(); i++) { if (!await page.evaluate(() => document.getElementById('apTeacherSyncDialog')?.open)) await abrirItem(page, 'moreTeacherSync', 'apTeacherSyncDialog'); await botao.waitFor({state: 'visible', timeout: 10000}).catch(() => {}); }
+  // Diagnóstico (ordem complementar de 18/12, item 8): o mesmo prazo de 30 s do clique, mas, se o botão não ficar disponível, a falha
+  // diz por quê (sincronização em andamento, botão desabilitado ou escondido, janela, texto do cartão), em vez de só "Timeout".
+  const pronto = await page.waitForFunction(() => { const b = document.querySelector('#apTeacherSync .teacher-sync-actions button');
+    return !!b && !b.disabled && b.offsetParent !== null && !APTeacherSync.status().busy; }, null, {timeout: 30000}).then(() => true, () => false);
+  if (!pronto) throw Error('DIAGNÓSTICO: botão Sincronizar indisponível por 30 s: ' + JSON.stringify(await diagnostico(page)));
   await botao.click(); let r = await fim(page);
   if (r.kind === 'conflict') { await page.locator('#apTeacherSync .teacher-sync-actions button').first().click(); await page.locator('#apTeacherSyncReview [data-choice="remote"]').click(); r = await fim(page); } return r; }
 async function restaurar(page, arquivo) { await abrirItem(page, 'moreFullBackup', 'apFullBackup'); await escolherBackup(page, arquivo);

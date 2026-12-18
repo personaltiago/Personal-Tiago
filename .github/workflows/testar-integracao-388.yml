@@ -58,6 +58,10 @@ jobs:
         run: |
           PACOTE="$PACOTE" node --test equipe/testes/servidor-firebase/evolucao-formato.test.cjs
           node equipe/testes/servidor-firebase/evolucao-tamanho.cjs "$PACOTE"
+      - name: Concorrência na publicação da evolução (POST × POST, todas as intercalações, versão anterior, interrupção; Firestore falso)
+        run: PACOTE="$PACOTE" node --test equipe/testes/servidor-firebase/evolucao-concorrencia.test.cjs
+      - name: Desempenho da publicação da evolução (10 a 150 alunos; tempo SIMULADO, latência 0 e 120 ms por pedido)
+        run: node equipe/testes/servidor-firebase/evolucao-desempenho.cjs "$PACOTE"
       - name: Playwright (Chromium)
         run: |
           npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
@@ -83,7 +87,7 @@ jobs:
         run: node equipe/testes/navegador/historico-tempo-388/historico-tempo-chrome.cjs "$PACOTE"
       - name: Backup e restauração completos (#320) sobre o 1.12.388
         run: node equipe/testes/backup-dados/backup-navegador.cjs --pacote "$PACOTE"
-      - name: Matriz de tempos A–N (aluno e professor, funções reais do app; riscos R1/R2 registrados)
+      - name: Matriz de tempos A–N (aluno e professor, funções reais do app; R1/R2 obrigatórios)
         run: node equipe/testes/navegador/historico-tempo-388/matriz-tempos.cjs "$PACOTE"
       - name: Cardio 1.12.370 e 1.12.377 sobre o 1.12.388 (com controles 1.12.376 e 1.12.382)
         run: |
@@ -91,3 +95,5 @@ jobs:
           node equipe/testes/navegador/cardio-tempo-evolucao-377/cardio-tempo-evolucao-chrome.cjs "$PACOTE"
       - name: Origem dos tempos realizados R1–R10 no Chromium (com controle no pacote anterior c3661e2f)
         run: node equipe/testes/navegador/tempos-realizados-388/tempos-realizados-chrome.cjs "$PACOTE"
+      - name: Aparelho com a versão anterior (1.12.382) e marcas de exclusão (comportamento documentado; falha de ambiente sai com DIAGNÓSTICO)
+        run: node equipe/testes/navegador/integracao-388/versao-antiga-chrome.cjs "$PACOTE"

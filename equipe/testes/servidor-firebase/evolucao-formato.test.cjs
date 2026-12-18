@@ -75,6 +75,10 @@ test('POST publica no formato novo: séries feitas com a marca measured; prescri
   assert.equal(prancha(evo('aluna2').json, 't-b').measured, true, 'execução igual à meta continua valendo');
 });
 test('documento antigo (sem a marca) da revisão atual é refeito ao consultar, com gravação condicional; repetir não grava', async () => {
+  // O POST do teste 1 já deixou a marca desta revisão neste aparelho (publicação completa). O documento antigo simulado abaixo é o
+  // que outro aparelho (ou uma versão anterior) deixaria; este aparelho o confere quando a marca não vale: outro aparelho ou 6 h depois.
+  assert.ok(String(guardado.get('agenda_evolucao_formato_' + TEACHER) || '').startsWith('2:' + rev1 + ':'), 'POST completo marca a revisão');
+  guardado.clear();
   for (const uid of ['aluna1', 'aluna2']) { const d = banco.get('usuarios/' + uid + '/evolucao/atual'), j = JSON.parse(d.fields.json.stringValue);
     for (const w of j) for (const e of w.exerciseRecords) delete e.measured;                  // como o 1.12.382 publicava
     banco.set('usuarios/' + uid + '/evolucao/atual', {fields: {...d.fields, json: s(JSON.stringify(j))}, updateTime: 't' + (++relogio)}); }
@@ -89,16 +93,21 @@ test('documento antigo (sem a marca) da revisão atual é refeito ao consultar, 
   assert.equal(JSON.stringify(evo('aluna1').json), antes, 'repetir não muda nem duplica');
   assert.equal(evo('aluna1').json.length, 2);
 });
-test('outro aparelho grava no meio: a condição falha e nada é sobrescrito; fica pendente e refaz depois', async () => {
+test('outro aparelho grava no meio: a condição falha (nada é sobrescrito às cegas); relê documento e ponteiro e só então decide', async () => {
+  // Ordem complementar de 18/12: com a condição falhando, a consulta relê. O que foi gravado no meio é de uma revisão que NÃO é a do
+  // ponteiro (o ponteiro continua rev1): é atrasado, então é refeito na mesma consulta. Gravação de revisão mais nova (com o ponteiro
+  // já trocado) é preservada: testes 4, 8 e 9.
   guardado.clear(); const d = banco.get('usuarios/aluna1/evolucao/atual'), j = JSON.parse(d.fields.json.stringValue);
   for (const w of j) for (const e of w.exerciseRecords) delete e.measured;
   banco.set('usuarios/aluna1/evolucao/atual', {fields: {...d.fields, json: s(JSON.stringify(j))}, updateTime: 't' + (++relogio)});
   const intruso = {fields: {...d.fields, json: s('[]'), revision: s('99999999-9999-4999-8999-999999999999')}};
-  antesDaGravacao = p => banco.set(p, {...intruso, updateTime: 't' + (++relogio)});            // gravação concorrente entre ler e gravar
-  const {r} = await consultar(); assert.equal(r.pendentes, 1); assert.equal(evo('aluna1').json.length, 0, 'a gravação do outro aparelho foi preservada');
-  assert.notEqual(guardado.get('agenda_evolucao_formato_' + TEACHER), '2:' + rev1, 'pendente: sem marca');
-  // o documento agora é de outra revisão e o ponteiro ainda é rev1: é o atrasado, então é refeito
-  const {r: r2} = await consultar(); assert.equal(r2.pendentes, 0); assert.equal(evo('aluna1').revision, rev1); assert.equal(prancha(evo('aluna1').json, 't-feito').measured, true);
+  let gravouNoMeio = false; const antes = relogio;
+  antesDaGravacao = p => { banco.set(p, {...intruso, updateTime: 't' + (++relogio)}); gravouNoMeio = true; };   // entre ler e gravar
+  gravacoesEvolucao = 0; const {r} = await consultar();
+  assert.ok(gravouNoMeio, 'a gravação concorrente aconteceu');
+  assert.equal(r.pendentes, 0, JSON.stringify(r)); assert.equal(r.regravados, 1);
+  assert.equal(gravacoesEvolucao, 1, 'só a refeita foi aceita (a 1ª tentativa desta consulta foi recusada pela condição; a do outro aparelho entra direto no banco falso)');
+  assert.equal(evo('aluna1').revision, rev1); assert.equal(prancha(evo('aluna1').json, 't-feito').measured, true); assert.ok(relogio > antes);
 });
 test('documento de revisão MAIS NOVA (outro aparelho enviou no meio) não é tocado; documento que faltava é criado', async () => {
   guardado.clear(); let rev2 = null;
@@ -110,7 +119,8 @@ test('documento de revisão MAIS NOVA (outro aparelho enviou no meio) não é to
   assert.equal(r.pendentes, 2); assert.equal(r.regravados, 0);
   assert.notEqual(guardado.get('agenda_evolucao_formato_' + TEACHER), '2:' + rev1);
   rev1 = rev2;
-  banco.delete('usuarios/aluna2/evolucao/atual');
+  assert.ok(String(guardado.get('agenda_evolucao_formato_' + TEACHER) || '').startsWith('2:' + rev2 + ':'), 'o envio completo do meio marcou a revisão nova');
+  banco.delete('usuarios/aluna2/evolucao/atual'); guardado.clear();   // apagado por outro aparelho: este confere quando a marca não vale
   const {r: r2} = await consultar(); assert.equal(r2.pendentes, 0); assert.equal(r2.regravados, 1);
   assert.ok(evo('aluna2'), 'documento que faltava foi criado'); assert.equal(evo('aluna2').revision, rev2); assert.equal(prancha(evo('aluna2').json, 't-b').measured, true);
 });

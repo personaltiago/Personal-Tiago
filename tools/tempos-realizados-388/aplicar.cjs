@@ -66,9 +66,46 @@ const PUBLICAR_ANTES = `async function publicarEvolucao(db,snapshot,revision,upd
  const agenda=snapshot.agenda,porUid=new Map(),falhas=[],porAluno=new Map();`;
 const PUBLICAR_DEPOIS = `async function publicarEvolucao(db,snapshot,revision,updatedAt){
  const docs=docsEvolucao(snapshot,revision,updatedAt);if(!docs)return {falhas:["modelo"]};
- const falhas=[];
- for(const [uid,doc] of docs){try{if(!await db.gravar('usuarios/'+uid+'/evolucao/atual',doc))falhas.push(uid)}catch(_){falhas.push(uid)}}
- return {falhas};
+ // Ordem complementar de 18/12 (POST × POST): a gravação era sem condição; um envio antigo que terminasse depois de um mais novo
+ // devolvia ao aluno a evolução antiga. Agora usa as mesmas regras da republicação (gravarEvolucoes). Envio superado (o ponteiro
+ // já é de outra revisão) não grava nem é falha: a evolução é responsabilidade do envio do ponteiro.
+ const r=await gravarEvolucoes(db,docs,revision);
+ // Tudo desta revisão conferido e gravado: marca, para a consulta seguinte não reler todos os alunos (mesma marca da republicação).
+ if(!r.falhas.length&&!r.superados)try{global.localStorage?.setItem(MARCA_EVOLUCAO,FORMATO_EVOLUCAO+':'+revision+':'+Date.now())}catch(_){}
+ return {falhas:r.falhas,superados:r.superados};
+}
+// Grava a evolução de cada aluno SÓ se ela ainda pertencer à revisão do ponteiro (ordem complementar de 18/12):
+// 1) lê os documentos atuais (até 6 em paralelo); 2) relê o ponteiro DEPOIS de todas essas leituras (todo envio grava e confere o
+// ponteiro ANTES de publicar a evolução, no 1.12.382 e no 1.12.388: documento lido da revisão X implica ponteiro X ou mais novo);
+// 3) se o ponteiro não é desta revisão, não grava (superado); 4) grava cada um com condição: updateTime lido, ou "só se não
+// existir"; nunca sem condição. Se a condição falhar (outro aparelho gravou entre a leitura e a gravação), relê o documento e o
+// ponteiro e tenta de novo (até 3 vezes); se o ponteiro mudou, para (superado); se não der, falha (o envio informa a pendência e
+// a consulta seguinte refaz). A janela entre a releitura do ponteiro e a gravação é coberta pela condição do updateTime.
+const EVOLUCAO_PARALELO=6,EVOLUCAO_TENTATIVAS=3;
+async function emParalelo(itens,n,f){const out=new Array(itens.length);let i=0;await Promise.all(Array.from({length:Math.min(n,itens.length)},async()=>{while(i<itens.length){const k=i++;out[k]=await f(itens[k],k)}}));return out}
+const mesmaEvolucao=(a,d)=>!!a&&a.revision===d.revision&&a.updatedAt===d.updatedAt&&a.studentId===d.studentId&&a.bloqueio===d.bloqueio&&a.json===d.json;
+async function lerEvolucao(db,uid){try{return {ok:true,atual:await db.get('usuarios/'+uid+'/evolucao/atual')}}catch(_){return {ok:false}}}
+async function revisaoDoPonteiro(db){return (await db.get('professor/'+TEACHER+'/agenda/atual'))?.revision||''}
+async function gravarEvolucoes(db,docs,revision){
+ const lista=[...docs],res={gravados:0,iguais:0,superados:0,falhas:[]};
+ const lidos=await emParalelo(lista,EVOLUCAO_PARALELO,([uid])=>lerEvolucao(db,uid));
+ let ponteiro;try{ponteiro=await revisaoDoPonteiro(db)}catch(_){res.falhas=lista.map(([uid])=>uid);return res}
+ if(ponteiro!==revision){res.superados=lista.length;return res}
+ await emParalelo(lista,EVOLUCAO_PARALELO,async([uid,doc],k)=>{
+  let lido=lidos[k];
+  for(let t=0;t<EVOLUCAO_TENTATIVAS;t++){
+   try{
+    if(t){lido=await lerEvolucao(db,uid);if(!lido.ok)continue;if(await revisaoDoPonteiro(db)!==revision){res.superados++;return}}
+    if(!lido.ok)continue;
+    const atual=lido.atual;
+    if(mesmaEvolucao(atual,doc)){res.iguais++;return}
+    if(atual&&typeof atual.__updateTime!=='string')break;
+    if(await db.gravar('usuarios/'+uid+'/evolucao/atual',doc,atual?atual.__updateTime:null)){res.gravados++;return}
+   }catch(_){}
+  }
+  res.falhas.push(uid);
+ });
+ return res;
 }
 // Documentos da evolução de cada aluno com conta (o cálculo que publicarEvolucao sempre fez), sem gravar.
 function docsEvolucao(snapshot,revision,updatedAt){
@@ -85,29 +122,18 @@ const PUBLICAR_FIM_DEPOIS = `    doc={revision,updatedAt,studentId:student.id,bl
  return docs;
 }
 // PR #331: a sincronização sem mudanças não grava a agenda e não republica a evolução. Ao consultar a agenda, regrava só os
-// documentos da revisão ATUAL cujo conteúdo mudou (formato novo dos tempos feitos), com gravação condicional ao updateTime lido:
-// se outro aparelho gravar no meio, a condição falha e nada é sobrescrito. Documento de outra revisão só é tocado se o ponteiro
-// ainda for desta revisão (então ele é o atrasado). Sem gravar a agenda, sem regra nova. Repetir dá o mesmo resultado.
-const FORMATO_EVOLUCAO='2',MARCA_EVOLUCAO='agenda_evolucao_formato_'+TEACHER;
+// documentos cujo conteúdo não é o desta revisão, com as regras de gravarEvolucoes (ponteiro relido depois das leituras; gravação
+// sempre condicional). Sem gravar a agenda, sem regra nova. Repetir dá o mesmo resultado.
+// A marca local (formato:revisão:quando) evita reler todos os alunos a cada consulta (o app consulta a cada 30 s), mas vale só 6 h:
+// depois disso a consulta confere de novo e conserta o que uma gravação sem condição (aparelho com versão anterior) tenha deixado.
+const FORMATO_EVOLUCAO='2',MARCA_EVOLUCAO='agenda_evolucao_formato_'+TEACHER,MARCA_EVOLUCAO_VALIDADE=6*3600000;
 async function atualizarEvolucao(db,snapshot,revision,updatedAt){
- const marca=FORMATO_EVOLUCAO+':'+revision;
- try{if(global.localStorage?.getItem(MARCA_EVOLUCAO)===marca)return {regravados:0,pendentes:0,ja:true}}catch(_){}
+ const prefixo=FORMATO_EVOLUCAO+':'+revision+':';
+ try{const m=global.localStorage?.getItem(MARCA_EVOLUCAO)||'',idade=Date.now()-Number(m.slice(prefixo.length));if(m.startsWith(prefixo)&&idade>=0&&idade<MARCA_EVOLUCAO_VALIDADE)return {regravados:0,pendentes:0,ja:true}}catch(_){}
  const docs=docsEvolucao(snapshot,revision,updatedAt);if(!docs)return {regravados:0,pendentes:1};
- let regravados=0,pendentes=0;
- for(const [uid,doc] of docs){
-  try{const p='usuarios/'+uid+'/evolucao/atual',atual=await db.get(p);
-   if(!atual){if(await db.gravar(p,doc,null))regravados++;else pendentes++;continue}
-   // Ponteiro relido para CADA documento de outra revisão, depois de ler o documento (auditoria de 18/12: guardado uma vez só, um
-   // envio no meio fazia a revisão antiga sobrescrever a nova de outro aluno). Todo envio grava e confere o ponteiro ANTES de
-   // publicar a evolução; então documento da revisão X implica ponteiro X ou mais novo, e ponteiro igual ao desta revisão prova
-   // que o documento é o atrasado.
-   if(atual.revision!==revision){const ponteiro=(await db.get('professor/'+TEACHER+'/agenda/atual'))?.revision||'';if(ponteiro!==revision){pendentes++;continue}}
-   if(atual.revision===doc.revision&&atual.updatedAt===doc.updatedAt&&atual.studentId===doc.studentId&&atual.bloqueio===doc.bloqueio&&atual.json===doc.json)continue;
-   if(await db.gravar(p,doc,atual.__updateTime))regravados++;else pendentes++;
-  }catch(_){pendentes++}
- }
- if(!pendentes)try{global.localStorage?.setItem(MARCA_EVOLUCAO,marca)}catch(_){}
- return {regravados,pendentes};
+ const r=await gravarEvolucoes(db,docs,revision),pendentes=r.falhas.length+r.superados;
+ if(!pendentes)try{global.localStorage?.setItem(MARCA_EVOLUCAO,prefixo+Date.now())}catch(_){}
+ return {regravados:r.gravados,pendentes};
 }`;
 // T7 (auditoria de 18/12, compactação): a evolução publicada não leva o que todo leitor já supõe quando falta. Só três casos,
 // conferidos em todos os leitores do 1.12.382 e do 1.12.388 (página do aluno): rounds igual a 1, 2, 3… (os leitores usam índice+1;

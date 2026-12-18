@@ -14,8 +14,8 @@
       "pagina": "index.html",
       "id": "ap-servidor-firebase",
       "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
-      "depois": "d755f066ce9775f4bc3e66c38c054347cab1ea5591781035acba051ad43c1feb",
-      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova); auditoria independente de 18/12: ponteiro relido para cada documento (corrige a sobrescrita da evolução mais nova por uma consulta antiga) e publicação compactada (sem rounds 1,2,3…, muscles vazio e bodyWeight null; limite de 850.000 mantido)."
+      "depois": "7c179db8156d320b3385d79935178251f9ecb7207b12856b09d19fe9101e450b",
+      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova); auditoria independente de 18/12: ponteiro relido para cada documento (corrige a sobrescrita da evolução mais nova por uma consulta antiga) e publicação compactada (sem rounds 1,2,3…, muscles vazio e bodyWeight null; limite de 850.000 mantido); ordem complementar de 18/12 (POST × POST): publicarEvolucao e a republicação usam gravarEvolucoes (lê os documentos, relê o ponteiro depois, grava sempre com condição de updateTime ou de ausência, relê e tenta de novo se a condição falhar, para se o ponteiro mudou; até 6 em paralelo) e a marca local da republicação vale 6 h."
     },
     {
       "pagina": "index.html",
@@ -63,8 +63,8 @@
       "pagina": "professor.html",
       "id": "ap-servidor-firebase",
       "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
-      "depois": "d755f066ce9775f4bc3e66c38c054347cab1ea5591781035acba051ad43c1feb",
-      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova); auditoria independente de 18/12: ponteiro relido para cada documento (corrige a sobrescrita da evolução mais nova por uma consulta antiga) e publicação compactada (sem rounds 1,2,3…, muscles vazio e bodyWeight null; limite de 850.000 mantido)."
+      "depois": "7c179db8156d320b3385d79935178251f9ecb7207b12856b09d19fe9101e450b",
+      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova); auditoria independente de 18/12: ponteiro relido para cada documento (corrige a sobrescrita da evolução mais nova por uma consulta antiga) e publicação compactada (sem rounds 1,2,3…, muscles vazio e bodyWeight null; limite de 850.000 mantido); ordem complementar de 18/12 (POST × POST): publicarEvolucao e a republicação usam gravarEvolucoes (lê os documentos, relê o ponteiro depois, grava sempre com condição de updateTime ou de ausência, relê e tenta de novo se a condição falhar, para se o ponteiro mudou; até 6 em paralelo) e a marca local da republicação vale 6 h."
     },
     {
       "pagina": "professor.html",
