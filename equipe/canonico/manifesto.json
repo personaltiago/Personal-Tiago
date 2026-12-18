@@ -117,6 +117,7 @@
   "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.383-Backup-Restaurado-Nao-Apaga-Conta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.387-Sincronizacao-Sem-Espera-Ao-Fechar-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1692,6 +1693,23 @@
    "titulo": "Backup restaurado não apaga dados da conta",
    "status": {
     "proposto": "sim: Claude, 17/12/2026, PR #323 (rascunho), tools/gerar-383.cjs a partir da referência 1.12.382/488. Corrige o defeito achado pelo teste do backup no emulador (PR #321). Revisado a pedido do Tiago (17/12): ao confirmar Sincronizar com a restauração pendente, a base da reunião vira o que ela e os dados restaurados têm em comum, gravada e conferida ANTES de qualquer consulta ou envio à conta; se falhar, a sincronização fica bloqueada com aviso. Bloco alterado: professor.html ap-teacher-sync-core a81d61e9… -> c4232e3c…; index, avaliacoes e cadastro iguais. SHA-256 5deb206df035308dc553f2e29ef2439df752eb66e99045dcdfee72e2eea91c1c.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.387",
+   "sequencia": 493,
+   "arquivo": "AgendaPersonal-1.12.387-Sincronizacao-Sem-Espera-Ao-Fechar-Para-Revisar.agenda.json",
+   "sha256": "186f4fded144d1e9aa2f7cd61a715ecb7083a3351a7e43622789635962e001a0",
+   "origem": "main",
+   "titulo": "Sincronização sem espera depois de fechar o app",
+   "status": {
+    "proposto": "sim: Claude, 18/12/2026, PR em rascunho (empilhado sobre o #323), tools/gerar-387.cjs sobre o 1.12.383 (que parte da referência 1.12.382/488). Trava da sincronização do professor com Web Locks: fechar o app no meio da sincronização não trava a próxima por até 3 min; janela viva sincronizando continua protegida; sem navigator.locks, só o lease, como antes. Bloco: professor.html ap-teacher-sync-core (só a função da trava). SHA-256 186f4fded144d1e9aa2f7cd61a715ecb7083a3351a7e43622789635962e001a0.",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -9500,6 +9518,26 @@
    ],
    "depende_de": [
     "base-1.12.273"
+   ]
+  },
+  {
+   "id": "pacote-1-12-387-sincronizacao-sem-espera-depois-de-fechar-o-app",
+   "titulo": "Sincronização sem espera depois de fechar o app",
+   "tipo": "pacote-completo",
+   "versao": "1.12.387",
+   "sequencia": 493,
+   "arquivo": "AgendaPersonal-1.12.387-Sincronizacao-Sem-Espera-Ao-Fechar-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-sync-core",
+     "area": "geral",
+     "antes": "c4232e3c3c098d068bf652d9c5c07976602e08f4e875225deedc4fa66615b9d5",
+     "depois": "3e8a4773de64585636c6114aa6df078942943ba92ca8cc924ff11dd779e03ff4"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-383-backup-restaurado-nao-apaga-dados-da-conta"
    ]
   }
  ],

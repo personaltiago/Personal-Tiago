@@ -757,6 +757,14 @@
       "publicado": "não",
       "instalado": "não",
       "validado": "não"
+    },
+    "1.12.387": {
+      "proposto": "sim: Claude, 18/12/2026, PR em rascunho (empilhado sobre o #323), tools/gerar-387.cjs sobre o 1.12.383 (que parte da referência 1.12.382/488). Trava da sincronização do professor com Web Locks: fechar o app no meio da sincronização não trava a próxima por até 3 min; janela viva sincronizando continua protegida; sem navigator.locks, só o lease, como antes. Bloco: professor.html ap-teacher-sync-core (só a função da trava). SHA-256 186f4fded144d1e9aa2f7cd61a715ecb7083a3351a7e43622789635962e001a0.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [
