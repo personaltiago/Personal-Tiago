@@ -757,6 +757,14 @@
       "publicado": "não",
       "instalado": "não",
       "validado": "não"
+    },
+    "1.12.386": {
+      "proposto": "sim: Claude, 18/12/2026, PR em rascunho (empilhado sobre o #323), tools/gerar-386.cjs sobre o 1.12.383 (que parte da referência 1.12.382/488). Marcas de exclusão de fichas de treino, treinos feitos e avaliações: apagados de propósito não voltam ao restaurar um backup antigo. Pagamentos e Financeiro não são tocados (nenhuma tela apaga pagamento isolado; a exclusão de aluno usa o motor de exclusão definitiva). Blocos: professor.html ap-teacher-sync-core, ap-exclusoes-marcas (novo) e #fora-dos-blocos; avaliacoes.html #fora-dos-blocos. SHA-256 99cb9f42a84a4ef63c62889cd7971d6746f8dbfaaba2c1a138361eec8fc5f0f3.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [

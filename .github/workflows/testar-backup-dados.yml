@@ -9,6 +9,8 @@ on:
       - '.github/workflows/testar-backup-dados.yml'
       - 'equipe/canonico/manifesto.json'
       - 'tools/exclusao-aluno/**'
+      - 'equipe/testes/exclusoes-intencionais/**'
+      - 'tools/exclusoes-intencionais-386/**'
   workflow_dispatch:
 
 permissions:
@@ -38,6 +40,9 @@ jobs:
         run: |
           set -o pipefail
           node equipe/testes/backup-dados/backup-navegador.cjs --relatorio "$RUNNER_TEMP/relatorio.json" | tee "$RUNNER_TEMP/saida.txt"
+      - name: Marcas de exclusão (1.12.386, modelo e bloco; controle negativo no 1.12.383)
+        run: |
+          if ls AgendaPersonal-1.12.386-*.agenda.json >/dev/null 2>&1; then node --test equipe/testes/exclusoes-intencionais/modelo-marcas.test.cjs; else echo "pacote 1.12.386 ausente: nada a testar"; fi
       - name: Resumo
         if: always()
         run: |

@@ -1,0 +1,2 @@
+const AP_MK=["workoutPlans","workoutExecutions","assessments"],AP_ID=/^[A-Za-z0-9_.:-]{1,160}$/,AP_PROIBIDO=new Set(["__proto__","prototype","constructor"]);
+function apUne(...fontes){const r={};for(const k of AP_MK){const m=new Map();for(const f of fontes){const s=f&&typeof f==="object"&&!Array.isArray(f)?f[k]:null;if(s&&typeof s==="object"&&!Array.isArray(s))for(const[i,d]of Object.entries(s))if(AP_ID.test(i)&&!AP_PROIBIDO.has(i)&&typeof d==="string"&&d.length>0&&d.length<=40&&(!m.has(i)||d<m.get(i)))m.set(i,d)}if(m.size)r[k]=Object.fromEntries(m)}return r}

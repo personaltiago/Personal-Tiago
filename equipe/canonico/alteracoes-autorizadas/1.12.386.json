@@ -1,0 +1,44 @@
+{
+ "versao": "1.12.386",
+ "sequencia": 492,
+ "titulo": "Exclusões intencionais não voltam com o backup",
+ "base": {
+  "referencia": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
+  "impressao": "077c257878b2b363172853a833f8ff6aa5468f06e0dc9684423c14e0b5899278"
+ },
+ "pedido": "Tiago, 17/12/2026: \"Autorizo mexer especificamente no financeiro, nos treinos e nas avaliações para corrigir o problema de registros excluídos que podem reaparecer após uma restauração. Criar PR separado, em rascunho. Preservar todos os registros legítimos. Impedir que backups antigos ressuscitem registros intencionalmente excluídos. Verificar a compatibilidade entre versões antigas e novas. Testar exclusões simultâneas, restauração, sincronização, conflitos e interrupções. Não alterar valores, mensalidades ou outras funcionalidades financeiras.\" Confirmado em 18/12/2026: \"Autorizo continuar o desenvolvimento da proteção das exclusões intencionais … em PRs separados.\" Achado na implementação: nenhuma tela apaga um pagamento isolado (só a exclusão de aluno, que já usa o motor de exclusão definitiva com proteção e teste próprios); por isso pagamentos e Financeiro ficam sem alteração.",
+ "aprovado_por": "pendente: o Tiago aprova no PR antes de mesclar, assinar e publicar.",
+ "gerador": "tools/gerar-386.cjs (parte do 1.12.383 gerado por tools/gerar-383.cjs sobre a referência 1.12.382; trechos em tools/exclusoes-intencionais-386/). Empilhado sobre o PR #323: o bloco ap-teacher-sync-core abaixo reúne a mudança do 1.12.383 e a desta. Se o #323, o #328 ou o #327 forem registrados antes, gerar de novo sobre a nova referência.",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-teacher-sync-core",
+   "antes": "a81d61e9e6e1dcee0487fbcc47bfe09ef5a44a0b4db87bbd8e82ddb81e7d01fb",
+   "depois": "a04e8448c9f01f990b2319c57d3a08fcf0154b562284aa13afa5352dddcec57b",
+   "motivo": "Duas mudanças empilhadas. (a) 1.12.383 (PR #323): preparação da base da reunião depois de restaurar. (b) Esta: a reunião junta as marcas de exclusão (deletedMarks) da base, do aparelho e da conta e tira dos três lados os fichas, treinos feitos e avaliações marcados, antes de reunir. Não muda valores nem a regra de reunião dos demais campos."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-exclusoes-marcas",
+   "antes": null,
+   "depois": "d340dacab32a0bd7bede88821bed3e32a3e086cbd58b699850636dfb827207b8",
+   "motivo": "Bloco novo. Guarda as marcas em deletedMarks (agenda, vai para a conta) e num espelho local fora do backup (agenda_marcas_exclusao_v1_<professor>), que sobrevive à restauração; ao abrir e quando o espelho muda, une as duas fontes e tira da agenda o que está marcado. Só remove fichas, treinos feitos e avaliações cujo código foi apagado de propósito; marcas de outro tipo (inclusive pagamentos) são ignoradas."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
+   "depois": "4dc7c499f9309667fd55ad221f1e545f1f727c17e5be63930f2905b94dc70173",
+   "motivo": "Só deleteArchivedWorkoutPlan (apagar ficha): registra a marca da ficha e dos treinos feitos dela e a confirma depois de gravar. O que é apagado e as mensagens são os mesmos. Pagamentos, Financeiro e a exclusão de aluno (motor de exclusão definitiva) não são tocados."
+  },
+  {
+   "pagina": "avaliacoes.html",
+   "id": "#fora-dos-blocos",
+   "antes": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
+   "depois": "7205274dd501043aeca40f502827bfd520b289ed22d499b8d0216cc8f064b261",
+   "motivo": "Apagar avaliação ou aluno de avaliações registra a marca (depois de gravar) e a leitura do armazenamento deixa de devolver avaliações marcadas. Nada mais muda."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
