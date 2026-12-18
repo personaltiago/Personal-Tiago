@@ -11,15 +11,15 @@
   "motivo": "1.12.382 (seq 488), pacote completo assinado (conteudo-50109595492-1), instalado pelo Tiago no app do professor em 17/12/2026 (\"já instalei no meu aqui\"). Inclui tudo até o 1.12.381. Ainda não validado no aparelho (falta uma aluna corrigir o cadastro e a correção chegar na agenda)."
  },
  "referencia": {
-  "id": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
+  "id": "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
-  "sha256": "c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1",
-  "versao_efetiva": "1.12.382",
-  "sequencia_efetiva": 488,
-  "proxima_versao_livre": "1.12.383",
-  "proxima_sequencia_livre": 489,
-  "impressao": "077c257878b2b363172853a833f8ff6aa5468f06e0dc9684423c14e0b5899278"
+  "arquivo": "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
+  "sha256": "7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3",
+  "versao_efetiva": "1.12.388",
+  "sequencia_efetiva": 494,
+  "proxima_versao_livre": "1.12.389",
+  "proxima_sequencia_livre": 495,
+  "impressao": "e231bc6aa63f7632e1b339e054dd1f157631fd30884a5d99ef39b23831846afa"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1692,9 +1692,9 @@
    "titulo": "Backup protegido, sincronização segura e cronômetro das séries",
    "status": {
     "proposto": "sim: Claude, 18/12/2026, PR de integração em rascunho (pedido do Tiago de 18/12: uma única atualização consolidada). tools/gerar-388.cjs a partir da referência 1.12.382/488, com as alterações dos PRs #323 (backup restaurado não apaga a conta), #328 (backup protegido por senha), #329 (exclusões intencionais de fichas, treinos feitos e avaliações), #330 (trava com Web Locks) e #327 (cronômetro das séries). Substitui as propostas individuais 1.12.383, 1.12.384, 1.12.386 e 1.12.387 e a numeração provisória do #327, que não foram nem serão assinadas. Inclui o refinamento final pedido pelo Tiago em 18/12 (tools/refinamento-388/aplicar.cjs: histórico do treino por tipo de prescrição, cabeçalhos sem quebra, nomes de duração e evolução). SHA-256 c3661e2ff0a2c6c9dcd32c8b4922c9daa30bfd4ed1968d1fb90b619d5ffa8b67 (21867428 bytes). Correção definitiva da origem dos tempos realizados (ordem do Tiago de 18/12/2026, mesmo PR #331, mesma versão e sequência; tools/tempos-realizados-388/aplicar.cjs): a meta prescrita nunca conta como tempo feito sem evidência (marca measured nos registros do professor com séries feitas; Último treino e evolução só com tempo feito; tempo real do cardio preservado; republicação idempotente da evolução ao consultar a agenda). SHA-256 anterior c3661e2ff0a2c6c9dcd32c8b4922c9daa30bfd4ed1968d1fb90b619d5ffa8b67, depois 7b81e92ee64487b7201aaf2364ea452fa900b652ff55eb8c91138f0c98dfbadc. Auditoria independente de 18/12 (mesmo PR, mesma versão): concorrência na republicação corrigida (ponteiro relido para cada documento) e evolução publicada compactada (599 → 677 sessões no limite de 850.000). Depois 492cdd9380ff3e50aee03f2a192c0ad7f186948f5044683a757c3c393fbb08bf. Ordem complementar de 18/12 (POST × POST): gravação da evolução sempre condicional e conferida contra o ponteiro, com repetição; marca local de 6 h. SHA-256 atual 7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3. Não assinado, não publicado.",
-    "aprovado": "não",
-    "assinado": "não",
-    "publicado": "não",
+    "aprovado": "sim: o Tiago escreveu \"AUTORIZAÇÃO FINAL — PR #331 … Autorizo a mesclagem do PR #331 e a assinatura automática da atualização consolidada para que eu possa realizar o teste físico no meu Xiaomi. Commit aprovado: 8d810b9\" (18/12/2026), com o SHA-256 7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3; CI verde (9 de 9); PR #331 mesclado (squash 9adc1dc).",
+    "assinado": "sim: execução 50328556942 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-50328556942-1: AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar-Assinado.agenda.json, 21880332 bytes, SHA-256 6e9b1df261a6b3c94260f6a345390a20e7da9890b22b5db88380d2dc27fa6b8f; assinatura válida com o certificado do APK 1.216 (SHA-256 11:66:C0:B2…6C:11) e, sem a assinatura, idêntico ao aprovado 7b08d724… (conferido pelo Claude em 18/12/2026).",
+    "publicado": "não: o Tiago não autorizou publicar para os alunos; aguarda o teste físico no Xiaomi e uma autorização separada.",
     "instalado": "não",
     "validado": "não"
    }
@@ -1708,7 +1708,7 @@
     "vezes": 1
    },
    "ap-servidor-firebase": {
-    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+    "hash": "7c179db8156d320b3385d79935178251f9ecb7207b12856b09d19fe9101e450b",
     "area": "geral",
     "vezes": 1
    },
@@ -1808,7 +1808,7 @@
     "vezes": 1
    },
    "exercise-execution-css": {
-    "hash": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
+    "hash": "19d27e31cbce8d06c3562846013898361ccd8878b402afd00b7a6a9a96fff323",
     "area": "geral",
     "vezes": 1
    },
@@ -2088,12 +2088,12 @@
     "vezes": 1
    },
    "ap-cardio-student": {
-    "hash": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
+    "hash": "ed1f5f984c529a3045039540e6d739a9d9f252245a562c53e17a6fc9ddb653f3",
     "area": "alunos",
     "vezes": 1
    },
    "ap-student-ui": {
-    "hash": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
+    "hash": "ee262364a644cfef93916fe83fadf405fd8a990aa30e072468108bb1d72469f6",
     "area": "alunos",
     "vezes": 1
    },
@@ -2108,7 +2108,7 @@
     "vezes": 1
    },
    "ap-student-finish-control": {
-    "hash": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
+    "hash": "075e9188b340f934a79331a3d78216bb092f3745d98dcdb33785414244688d74",
     "area": "alunos",
     "vezes": 1
    },
@@ -2148,7 +2148,7 @@
     "vezes": 1
    },
    "ap-evolucao-primeira-carga": {
-    "hash": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
+    "hash": "6eac0f2d485986410152374b98088393054796fc20eaf4591a00ebc283518616",
     "area": "geral",
     "vezes": 1
    },
@@ -2298,7 +2298,7 @@
     "vezes": 1
    },
    "ap-progress-sync-source": {
-    "hash": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
+    "hash": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
     "area": "evolucao",
     "vezes": 1
    },
@@ -2408,7 +2408,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "006f115ef10f476b19903807556335a4f6943b598bec177642824fd7c320cb43",
+    "hash": "54fdaa8ed39be1335397e875ea5fe1a31c07fe5109aa9182ee6f27f875f723ab",
     "area": "geral",
     "vezes": 1
    }
@@ -2420,7 +2420,7 @@
     "vezes": 1
    },
    "ap-servidor-firebase": {
-    "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+    "hash": "7c179db8156d320b3385d79935178251f9ecb7207b12856b09d19fe9101e450b",
     "area": "geral",
     "vezes": 1
    },
@@ -2785,7 +2785,7 @@
     "vezes": 1
    },
    "ap-workout-timed-series-css": {
-    "hash": "94d8932770cba7482800101ff7e724eb182dc91996a0c258a1eb9b16d5fbea16",
+    "hash": "86a4480258c629bd703b4a91cf484610a77aff16003f9fb89200565c9ee0043b",
     "area": "professor",
     "vezes": 1
    },
@@ -2880,12 +2880,12 @@
     "vezes": 1
    },
    "ap-workout-timed-series": {
-    "hash": "2df710a285bbc2cd43500646c19aa89e842010935cb9f34c4e2df858156310de",
+    "hash": "80985fe13aa7e4a5dbc9370c23ed4bfb8f29d1e53bf3d1a8ce686530be3803c8",
     "area": "professor",
     "vezes": 1
    },
    "ap-workout-previous-series": {
-    "hash": "6b515bd724c5e868947d0973a5d700b638c5f8a60f3536159ddaf18f49d48336",
+    "hash": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
     "area": "professor",
     "vezes": 1
    },
@@ -2985,12 +2985,12 @@
     "vezes": 1
    },
    "ap-student-progress-model": {
-    "hash": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
+    "hash": "2d610ec043d2db3ea3e7b0d2f890d85ce95d218fda01c2c4f7824c8344ac86a0",
     "area": "evolucao",
     "vezes": 1
    },
    "ap-teacher-student-progress": {
-    "hash": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
+    "hash": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
     "area": "evolucao",
     "vezes": 1
    },
@@ -3009,8 +3009,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-exclusoes-marcas": {
+    "hash": "d340dacab32a0bd7bede88821bed3e32a3e086cbd58b699850636dfb827207b8",
+    "area": "geral",
+    "vezes": 1
+   },
    "ap-teacher-sync-core": {
-    "hash": "a81d61e9e6e1dcee0487fbcc47bfe09ef5a44a0b4db87bbd8e82ddb81e7d01fb",
+    "hash": "f863e357f61fe037de49a18b932be9a377f4a54abb423ee73a53d1e7f787b5d2",
     "area": "geral",
     "vezes": 1
    },
@@ -3065,8 +3070,13 @@
     "vezes": 1
    },
    "ap-workout-corrections": {
-    "hash": "fd9e09c52e9c318fc631fdb087fd02e4e15627ac83cc3262063c5a382b4ebb5d",
+    "hash": "404963fdce3e38506a366272cd22143a1042f7e188e5444df7e6f75d4dcacb80",
     "area": "professor",
+    "vezes": 1
+   },
+   "ap-backup-protegido": {
+    "hash": "c479fcfa406e28c3139a2238950775d976df5953e2c027e82714068031554cdc",
+    "area": "geral",
     "vezes": 1
    },
    "ap-feedback-model": {
@@ -3250,7 +3260,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
+    "hash": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
     "area": "geral",
     "vezes": 1
    }
@@ -3392,7 +3402,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
+    "hash": "7205274dd501043aeca40f502827bfd520b289ed22d499b8d0216cc8f064b261",
     "area": "geral",
     "vezes": 1
    }
@@ -3603,6 +3613,10 @@
    {
     "hash": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
     "desde": "1.12.366"
+   },
+   {
+    "hash": "19d27e31cbce8d06c3562846013898361ccd8878b402afd00b7a6a9a96fff323",
+    "desde": "1.12.388"
    }
   ],
   "index.html|flow-v2-css": [
@@ -3981,6 +3995,10 @@
    {
     "hash": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
     "desde": "1.12.370"
+   },
+   {
+    "hash": "ed1f5f984c529a3045039540e6d739a9d9f252245a562c53e17a6fc9ddb653f3",
+    "desde": "1.12.388"
    }
   ],
   "index.html|ap-student-ui": [
@@ -4007,6 +4025,10 @@
    {
     "hash": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
     "desde": "1.12.372"
+   },
+   {
+    "hash": "ee262364a644cfef93916fe83fadf405fd8a990aa30e072468108bb1d72469f6",
+    "desde": "1.12.388"
    }
   ],
   "index.html|ap-student-workout-audio": [
@@ -4039,6 +4061,10 @@
    {
     "hash": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
     "desde": "1.12.376"
+   },
+   {
+    "hash": "075e9188b340f934a79331a3d78216bb092f3745d98dcdb33785414244688d74",
+    "desde": "1.12.388"
    }
   ],
   "index.html|ap-workout-security-rules": [
@@ -4263,6 +4289,10 @@
    {
     "hash": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
     "desde": "1.12.377"
+   },
+   {
+    "hash": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
+    "desde": "1.12.388"
    }
   ],
   "index.html|ap-progress-sync-loader": [
@@ -4451,6 +4481,10 @@
    {
     "hash": "006f115ef10f476b19903807556335a4f6943b598bec177642824fd7c320cb43",
     "desde": "1.12.382"
+   },
+   {
+    "hash": "54fdaa8ed39be1335397e875ea5fe1a31c07fe5109aa9182ee6f27f875f723ab",
+    "desde": "1.12.388"
    }
   ],
   "professor.html|ap-native-store": [
@@ -4891,6 +4925,10 @@
    {
     "hash": "94d8932770cba7482800101ff7e724eb182dc91996a0c258a1eb9b16d5fbea16",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "86a4480258c629bd703b4a91cf484610a77aff16003f9fb89200565c9ee0043b",
+    "desde": "1.12.388"
    }
   ],
   "professor.html|ap-feedback-css": [
@@ -5013,12 +5051,20 @@
    {
     "hash": "2df710a285bbc2cd43500646c19aa89e842010935cb9f34c4e2df858156310de",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "80985fe13aa7e4a5dbc9370c23ed4bfb8f29d1e53bf3d1a8ce686530be3803c8",
+    "desde": "1.12.388"
    }
   ],
   "professor.html|ap-workout-previous-series": [
    {
     "hash": "6b515bd724c5e868947d0973a5d700b638c5f8a60f3536159ddaf18f49d48336",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
+    "desde": "1.12.388"
    }
   ],
   "professor.html|ap-shared-pdf-assets": [
@@ -5167,6 +5213,10 @@
    {
     "hash": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
     "desde": "1.12.370"
+   },
+   {
+    "hash": "2d610ec043d2db3ea3e7b0d2f890d85ce95d218fda01c2c4f7824c8344ac86a0",
+    "desde": "1.12.388"
    }
   ],
   "professor.html|ap-teacher-student-progress": [
@@ -5185,6 +5235,10 @@
    {
     "hash": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
     "desde": "1.12.377"
+   },
+   {
+    "hash": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
+    "desde": "1.12.388"
    }
   ],
   "professor.html|ap-colored-cards-css": [
@@ -5209,6 +5263,10 @@
    {
     "hash": "a81d61e9e6e1dcee0487fbcc47bfe09ef5a44a0b4db87bbd8e82ddb81e7d01fb",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "f863e357f61fe037de49a18b932be9a377f4a54abb423ee73a53d1e7f787b5d2",
+    "desde": "1.12.388"
    }
   ],
   "professor.html|ap-waitlist-css": [
@@ -5291,6 +5349,10 @@
    {
     "hash": "fd9e09c52e9c318fc631fdb087fd02e4e15627ac83cc3262063c5a382b4ebb5d",
     "desde": "1.12.325"
+   },
+   {
+    "hash": "404963fdce3e38506a366272cd22143a1042f7e188e5444df7e6f75d4dcacb80",
+    "desde": "1.12.388"
    }
   ],
   "professor.html|ap-feedback-model": [
@@ -5567,6 +5629,10 @@
    {
     "hash": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
     "desde": "1.12.382"
+   },
+   {
+    "hash": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
+    "desde": "1.12.388"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -5741,6 +5807,10 @@
    {
     "hash": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
     "desde": "1.12.361"
+   },
+   {
+    "hash": "7205274dd501043aeca40f502827bfd520b289ed22d499b8d0216cc8f064b261",
+    "desde": "1.12.388"
    }
   ],
   "cadastro.html|ap-registration-photo-css": [
@@ -6157,6 +6227,10 @@
    {
     "hash": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
     "desde": "1.12.377"
+   },
+   {
+    "hash": "6eac0f2d485986410152374b98088393054796fc20eaf4591a00ebc283518616",
+    "desde": "1.12.388"
    }
   ],
   "index.html|ap-servidor-firebase": [
@@ -6183,6 +6257,10 @@
    {
     "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
     "desde": "1.12.370"
+   },
+   {
+    "hash": "7c179db8156d320b3385d79935178251f9ecb7207b12856b09d19fe9101e450b",
+    "desde": "1.12.388"
    }
   ],
   "professor.html|ap-servidor-firebase": [
@@ -6209,6 +6287,10 @@
    {
     "hash": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
     "desde": "1.12.370"
+   },
+   {
+    "hash": "7c179db8156d320b3385d79935178251f9ecb7207b12856b09d19fe9101e450b",
+    "desde": "1.12.388"
    }
   ],
   "cadastro.html|ap-servidor-firebase": [
@@ -6355,6 +6437,18 @@
    {
     "hash": "beb904a8362172525505c60fb88ad96d10b27361b83777e43f490c12a9d95b69",
     "desde": "1.12.382"
+   }
+  ],
+  "professor.html|ap-exclusoes-marcas": [
+   {
+    "hash": "d340dacab32a0bd7bede88821bed3e32a3e086cbd58b699850636dfb827207b8",
+    "desde": "1.12.388"
+   }
+  ],
+  "professor.html|ap-backup-protegido": [
+   {
+    "hash": "c479fcfa406e28c3139a2238950775d976df5953e2c027e82714068031554cdc",
+    "desde": "1.12.388"
    }
   ]
  },
@@ -9844,10 +9938,10 @@
      "area": "professor",
      "antes": "c6db3a3869c7f5dc93cb79fce3c27b5d8640dc4598410ab613a0951750af3226",
      "depois": "6b515bd724c5e868947d0973a5d700b638c5f8a60f3536159ddaf18f49d48336",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-apagar-exercicio-do-catalogo",
@@ -9864,10 +9958,10 @@
      "area": "professor",
      "antes": "c6db3a3869c7f5dc93cb79fce3c27b5d8640dc4598410ab613a0951750af3226",
      "depois": "6b515bd724c5e868947d0973a5d700b638c5f8a60f3536159ddaf18f49d48336",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-raposinha-tres-fases",
