@@ -1,0 +1,23 @@
+{
+ "versao": "1.12.387",
+ "sequencia": 493,
+ "titulo": "Sincronização sem espera depois de fechar o app",
+ "base": {
+  "referencia": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
+  "impressao": "077c257878b2b363172853a833f8ff6aa5468f06e0dc9684423c14e0b5899278"
+ },
+ "pedido": "Tiago, 17/12/2026: \"Trava de sincronização. Autorizo desenvolver a solução com Web Locks em PR separado. Verificar a compatibilidade com o Android WebView e os navegadores utilizados pelos alunos. Preservar um mecanismo alternativo seguro para ambientes incompatíveis. Testar fechamento inesperado, perda de conexão, múltiplas janelas e sincronizações simultâneas. Garantir que nenhuma sincronização ativa seja interrompida indevidamente.\" Confirmado em 18/12/2026.",
+ "aprovado_por": "pendente: o Tiago aprova no PR antes de mesclar, assinar e publicar.",
+ "gerador": "tools/gerar-387.cjs (parte do 1.12.383 gerado por tools/gerar-383.cjs sobre a referência 1.12.382; trecho em tools/trava-web-locks-387/trava.js). Empilhado sobre o PR #323: o bloco abaixo reúne a mudança do 1.12.383 e a desta. Se o #323, o #328, o #327 ou o 1.12.386 forem registrados antes, gerar de novo sobre a nova referência.",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "ap-teacher-sync-core",
+   "antes": "a81d61e9e6e1dcee0487fbcc47bfe09ef5a44a0b4db87bbd8e82ddb81e7d01fb",
+   "depois": "3e8a4773de64585636c6114aa6df078942943ba92ca8cc924ff11dd779e03ff4",
+   "motivo": "Duas mudanças empilhadas. (a) 1.12.383 (PR #323): preparação da base depois de restaurar. (b) Esta: só a função da trava (N). Com navigator.locks, a janela que sincroniza segura uma trava exclusiva do navegador (solta sozinha quando a janela fecha); trava ocupada = não entra; trava livre e lease marcado wl:true = janela morta, assume na hora; lease sem wl (versão anterior) é respeitado até vencer; sem navigator.locks, só o lease, como antes. Nada mais muda na sincronização."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
