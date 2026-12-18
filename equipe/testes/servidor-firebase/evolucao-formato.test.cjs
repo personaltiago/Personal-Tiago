@@ -1,0 +1,129 @@
+'use strict';
+// Evolução publicada pelo professor (PR #331, origem dos tempos realizados): marca measured nos registros com séries feitas, republicação idempotente
+// ao consultar a agenda, gravação condicional e falhas. Roda os blocos REAIS do pacote (ap-exclusao-aluno + ap-servidor-firebase do
+// professor.html) com um Firestore falso em memória (mesma técnica de ponte.test.cjs). Dados FICTÍCIOS; sem rede.
+// Uso: PACOTE=<arquivo.agenda.json> node --test equipe/testes/servidor-firebase/evolucao-formato.test.cjs
+const {test} = require('node:test'); const assert = require('node:assert/strict');
+const fs = require('node:fs'), path = require('node:path');
+const root = path.resolve(__dirname, '../../..');
+const lib = require(path.join(root, 'equipe/canonico/lib.cjs'));
+const pacoteArq = process.env.PACOTE || path.join(root, 'AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json');
+const html = JSON.parse(fs.readFileSync(pacoteArq, 'utf8')).files['professor.html'];
+const bloco = n => { const b = lib.blocos(html).get(n); assert.ok(b && b.inicio !== undefined, 'bloco ' + n); return html.slice(b.inicio, b.fim); };
+const TEACHER = 'R2EmnDVcvMWt7TjPxOP6DjW1VOn1', ORIGEM = 'https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
+const BASE = 'https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
+const banco = new Map(); let relogio = 0, falharEvolucao = false, gravacoesEvolucao = 0, antesDaGravacao = null, antesDaLeitura = null;
+const docJson = (p, d) => ({name: 'projects/x/databases/(default)/documents/' + p, fields: d.fields, updateTime: d.updateTime});
+async function falso(url, init = {}) {
+  if (!url.startsWith(BASE)) return new Response('{"antigo":true}', {status: 200});
+  const u = new URL(url), p = decodeURIComponent(u.pathname.split('/documents/')[1]), m = (init.method || 'GET').toUpperCase();
+  if (falharEvolucao && m !== 'GET' && p.includes('/evolucao/atual')) return new Response('{"error":{"status":"UNAVAILABLE"}}', {status: 503});
+  const segs = p.split('/'), colecao = segs.length % 2 === 1;
+  if (m === 'GET' && !colecao && p.includes('/evolucao/atual') && antesDaLeitura) { const f = antesDaLeitura; antesDaLeitura = null; await f(p); }
+  if (m === 'GET' && !colecao) { const d = banco.get(p); return d ? new Response(JSON.stringify(docJson(p, d)), {status: 200}) : new Response('{}', {status: 404}); }
+  if (m === 'GET' && colecao) { const f = [...banco.keys()].filter(k => k.startsWith(p + '/') && k.split('/').length === segs.length + 1).sort(); return new Response(JSON.stringify({documents: f.map(k => docJson(k, banco.get(k)))}), {status: 200}); }
+  if (m === 'PATCH') { const ex = u.searchParams.get('currentDocument.exists'), ut = u.searchParams.get('currentDocument.updateTime'), atual = banco.get(p);
+    if (p.includes('/evolucao/atual') && antesDaGravacao) { const f = antesDaGravacao; antesDaGravacao = null; f(p); }
+    const agora = banco.get(p);
+    if (ex === 'false' && agora || ut && (!agora || agora.updateTime !== ut)) return new Response(JSON.stringify({error: {status: 'FAILED_PRECONDITION'}}), {status: 400});
+    if (p.includes('/evolucao/atual')) gravacoesEvolucao++;
+    banco.set(p, {fields: JSON.parse(init.body).fields, updateTime: 't' + (++relogio)}); return new Response(JSON.stringify(docJson(p, banco.get(p))), {status: 200}); }
+  if (m === 'DELETE') { banco.delete(p); return new Response('{}', {status: 200}); }
+  return new Response('{}', {status: 400});
+}
+const guardado = new Map();
+const window = {fetch: falso, location: {origin: 'https://agenda-personal-bdb58.web.app'}, localStorage: {getItem: k => guardado.has(k) ? guardado.get(k) : null, setItem: (k, v) => guardado.set(k, String(v)), removeItem: k => guardado.delete(k)}};
+new Function('window', 'globalThis', bloco('ap-exclusao-aluno'))(window, window);
+new Function('window', 'globalThis', bloco('ap-servidor-firebase'))(window, window);
+const token = uid => 'x.' + Buffer.from(JSON.stringify({user_id: uid, sub: uid})).toString('base64url') + '.assinatura-fake-0123456789';
+const chamar = async (uid, rota, body, metodo = 'POST') => { const r = await window.fetch(ORIGEM + rota, {method: metodo, headers: {Authorization: 'Bearer ' + token(uid), 'Content-Type': 'application/json'}, ...(body === undefined ? {} : {body: JSON.stringify(body)})}); return {status: r.status, body: await r.json()}; };
+const s = v => ({stringValue: v}), b = v => ({booleanValue: v});
+for (const uid of ['aluna1', 'aluna2']) banco.set('usuarios/' + uid, {fields: {perfil: s('aluno'), professorId: s(TEACHER), ativo: b(true)}, updateTime: 't0'});
+const evo = uid => { const d = banco.get('usuarios/' + uid + '/evolucao/atual'); return d ? {revision: d.fields.revision.stringValue, json: JSON.parse(d.fields.json.stringValue), updateTime: d.updateTime} : null; };
+const consultar = async () => { const g = await chamar(TEACHER, '/api/teacher-agenda?format=2', undefined, 'GET'); assert.equal(g.status, 200); return {g, r: await window.__apEvolucaoFormato}; };
+// Treinos fictícios do professor: prancha com séries feitas (22, 25, 28 s), prancha antiga só com a prescrição "30" em segundos,
+// e agachamento convencional (12 × 3).
+const seg = (n, r) => ({round: r, unit: 'seconds', seconds: n, reps: n, done: true, load: ''});
+const execs = [
+  {id: 't-feito', studentId: 'st1', planId: 'p1', dayId: 'd1', dayName: 'Treino A', date: '2026-12-01', totalExercises: 2, exercises: [
+    {exerciseId: 'k1', name: 'Prancha', prescribed: {sets: '3', reps: '30 s'}, unit: 'seconds', performedSets: [seg(22, 1), seg(25, 2), seg(28, 3)]},
+    {exerciseId: 'g1', name: 'Agachamento', prescribed: {sets: '3', reps: '12', load: '10'}, performedSets: [1, 2, 3].map(r => ({round: r, reps: 12, load: '10', done: true}))}]},
+  {id: 't-antigo', studentId: 'st1', planId: 'p1', dayId: 'd1', dayName: 'Treino A', date: '2026-11-20', totalExercises: 1, exercises: [
+    {exerciseId: 'k1', name: 'Prancha', sets: '3', reps: '30', unit: 'seconds'}]},
+  {id: 't-b', studentId: 'st2', planId: 'p2', dayId: 'd1', dayName: 'Treino B', date: '2026-12-02', totalExercises: 1, exercises: [
+    {exerciseId: 'k1', name: 'Prancha', prescribed: {sets: '2', reps: '30 s'}, unit: 'seconds', performedSets: [seg(30, 1), seg(30, 2)]}]}];
+const snap = {agenda: {students: [{id: 'st1', firebaseUid: 'aluna1'}, {id: 'st2', firebaseUid: 'aluna2'}], workoutExecutions: execs}, assessments: {clients: []}};
+const prancha = (j, id) => j.find(w => w.teacherRecordId === id)?.exerciseRecords.find(e => e.exerciseId === 'k1');
+let rev1;
+
+test('POST publica no formato novo: séries feitas com a marca measured; prescrição antiga sem; registro só convencional sem campo novo', async () => {
+  const r = await chamar(TEACHER, '/api/teacher-agenda', {version: 2, baseRevision: null, mutationId: 'mutacao-evo-000001', snapshot: snap});
+  assert.equal(r.status, 201); assert.equal(r.body.evolucaoPendente, undefined); rev1 = r.body.revision;
+  const j = evo('aluna1').json;
+  assert.equal(prancha(j, 't-feito').measured, true); assert.deepEqual(prancha(j, 't-feito').targets, ['22', '25', '28']);
+  assert.equal(prancha(j, 't-antigo').measured, undefined, 'prescrição antiga não pode ganhar a marca de feito');
+  assert.deepEqual(prancha(j, 't-antigo').targets, ['30', '30', '30']);
+  assert.equal(j.find(w => w.teacherRecordId === 't-feito').exerciseRecords.find(e => e.exerciseId === 'g1').measured, undefined, 'convencional não cresce');
+  assert.ok(j.every(window.APTeacherEvolutionModel.valid));
+  assert.equal(prancha(evo('aluna2').json, 't-b').measured, true, 'execução igual à meta continua valendo');
+});
+test('documento antigo (sem a marca) da revisão atual é refeito ao consultar, com gravação condicional; repetir não grava', async () => {
+  for (const uid of ['aluna1', 'aluna2']) { const d = banco.get('usuarios/' + uid + '/evolucao/atual'), j = JSON.parse(d.fields.json.stringValue);
+    for (const w of j) for (const e of w.exerciseRecords) delete e.measured;                  // como o 1.12.382 publicava
+    banco.set('usuarios/' + uid + '/evolucao/atual', {fields: {...d.fields, json: s(JSON.stringify(j))}, updateTime: 't' + (++relogio)}); }
+  assert.equal(prancha(evo('aluna1').json, 't-feito').measured, undefined);
+  gravacoesEvolucao = 0; const {r} = await consultar();
+  assert.deepEqual(r, {regravados: 2, pendentes: 0}); assert.equal(gravacoesEvolucao, 2);
+  assert.equal(prancha(evo('aluna1').json, 't-feito').measured, true); assert.equal(evo('aluna1').revision, rev1);
+  assert.equal(prancha(evo('aluna1').json, 't-antigo').measured, undefined);
+  gravacoesEvolucao = 0; const {r: r2} = await consultar(); assert.equal(r2.ja, true); assert.equal(gravacoesEvolucao, 0, 'marca da revisão: não refaz');
+  guardado.clear(); const antes = JSON.stringify(evo('aluna1').json);
+  const {r: r3} = await consultar(); assert.deepEqual(r3, {regravados: 0, pendentes: 0}); assert.equal(gravacoesEvolucao, 0, 'sem marca: recalcula, é igual, não grava');
+  assert.equal(JSON.stringify(evo('aluna1').json), antes, 'repetir não muda nem duplica');
+  assert.equal(evo('aluna1').json.length, 2);
+});
+test('outro aparelho grava no meio: a condição falha e nada é sobrescrito; fica pendente e refaz depois', async () => {
+  guardado.clear(); const d = banco.get('usuarios/aluna1/evolucao/atual'), j = JSON.parse(d.fields.json.stringValue);
+  for (const w of j) for (const e of w.exerciseRecords) delete e.measured;
+  banco.set('usuarios/aluna1/evolucao/atual', {fields: {...d.fields, json: s(JSON.stringify(j))}, updateTime: 't' + (++relogio)});
+  const intruso = {fields: {...d.fields, json: s('[]'), revision: s('99999999-9999-4999-8999-999999999999')}};
+  antesDaGravacao = p => banco.set(p, {...intruso, updateTime: 't' + (++relogio)});            // gravação concorrente entre ler e gravar
+  const {r} = await consultar(); assert.equal(r.pendentes, 1); assert.equal(evo('aluna1').json.length, 0, 'a gravação do outro aparelho foi preservada');
+  assert.notEqual(guardado.get('agenda_evolucao_formato_' + TEACHER), '2:' + rev1, 'pendente: sem marca');
+  // o documento agora é de outra revisão e o ponteiro ainda é rev1: é o atrasado, então é refeito
+  const {r: r2} = await consultar(); assert.equal(r2.pendentes, 0); assert.equal(evo('aluna1').revision, rev1); assert.equal(prancha(evo('aluna1').json, 't-feito').measured, true);
+});
+test('documento de revisão MAIS NOVA (outro aparelho enviou no meio) não é tocado; documento que faltava é criado', async () => {
+  guardado.clear(); let rev2 = null;
+  // a consulta lê o ponteiro rev1; antes da 1ª leitura da evolução, outro aparelho envia rev2 (ponteiro e evolução novos)
+  antesDaLeitura = async () => { const r = await chamar(TEACHER, '/api/teacher-agenda', {version: 2, baseRevision: rev1, mutationId: 'mutacao-evo-000002', snapshot: snap}); rev2 = r.body.revision; };
+  gravacoesEvolucao = 0; const {g, r} = await consultar();
+  assert.equal(g.body.revision, rev1); assert.ok(rev2 && rev2 !== rev1);
+  assert.equal(evo('aluna1').revision, rev2); assert.equal(evo('aluna2').revision, rev2, 'nada da revisão antiga sobrescreveu a nova');
+  assert.equal(r.pendentes, 2); assert.equal(r.regravados, 0);
+  assert.notEqual(guardado.get('agenda_evolucao_formato_' + TEACHER), '2:' + rev1);
+  rev1 = rev2;
+  banco.delete('usuarios/aluna2/evolucao/atual');
+  const {r: r2} = await consultar(); assert.equal(r2.pendentes, 0); assert.equal(r2.regravados, 1);
+  assert.ok(evo('aluna2'), 'documento que faltava foi criado'); assert.equal(evo('aluna2').revision, rev2); assert.equal(prancha(evo('aluna2').json, 't-b').measured, true);
+});
+test('falha temporária ao gravar a evolução não apaga nada, fica pendente e é refeita na próxima consulta', async () => {
+  guardado.clear(); const antes = banco.get('usuarios/aluna1/evolucao/atual'), j = JSON.parse(antes.fields.json.stringValue);
+  for (const w of j) for (const e of w.exerciseRecords) delete e.measured;
+  banco.set('usuarios/aluna1/evolucao/atual', {fields: {...antes.fields, json: s(JSON.stringify(j))}, updateTime: 't' + (++relogio)});
+  falharEvolucao = true; const {r} = await consultar(); falharEvolucao = false;
+  assert.ok(r.pendentes >= 1); assert.equal(evo('aluna1').json.length, 2, 'nenhum registro perdido');
+  const {r: r2} = await consultar(); assert.equal(r2.pendentes, 0); assert.equal(prancha(evo('aluna1').json, 't-feito').measured, true);
+});
+test('aluno lê a própria evolução (rota do aluno) no formato novo, válido, sem dados de outro aluno', async () => {
+  const r = await chamar('aluna1', '/api/student-evolution', {cursor: null});
+  assert.equal(r.status, 200); assert.equal(r.body.uid, 'aluna1'); assert.ok(r.body.workouts.every(window.APTeacherEvolutionModel.valid));
+  assert.deepEqual(prancha(r.body.workouts, 't-feito').measured, true); assert.ok(!r.body.workouts.some(w => w.teacherRecordId === 't-b'));
+});
+test('valid recusa a marca incoerente (valor diferente de true, registro sem série por tempo)', () => {
+  const w = JSON.parse(JSON.stringify(evo('aluna1').json.find(x => x.teacherRecordId === 't-feito'))), V = window.APTeacherEvolutionModel.valid;
+  assert.equal(V(w), true);
+  const k = w.exerciseRecords.find(e => e.exerciseId === 'k1'), g = w.exerciseRecords.find(e => e.exerciseId === 'g1');
+  k.measured = 'sim'; assert.equal(V(w), false); k.measured = 1; assert.equal(V(w), false); k.measured = true;
+  g.measured = true; assert.equal(V(w), false, 'marca num registro só de repetições');
+});

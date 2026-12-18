@@ -10,7 +10,7 @@ const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '../../../..');
 const L = require(path.join(root, 'equipe/canonico/lib.cjs'));
 const pacoteArq = process.argv.slice(2).find(a => a.endsWith('.agenda.json')) || path.join(root, 'AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json');
-let falhas = 0, pendencias = 0;
+let falhas = 0;
 const conferir = (nome, ok, detalhe = '') => { console.log((ok ? 'OK ' : 'FALHOU ') + nome + (ok && !detalhe ? '' : ' :: ' + String(detalhe).slice(0, 400))); if (!ok) falhas++; return ok; };
 async function abrir(browser, html, pagina) {
   const page = await browser.newPage(); const erros = []; page.on('pageerror', e => erros.push(e.message));
@@ -117,14 +117,12 @@ const profCasos = () => {
   conferir('M série desfeita (aluno): só a série feita conta (30 s, não 58)', s(A.M_app?.valores) === '[30]', s(A.M_app));
   conferir('M série desfeita (aluno→professor): 1 linha de 30 s e total 30 s', s(P.KM) === '["30 s"]' && /Realizado: 1 série · Tempo total realizado: 30 s/.test(P.KM_resumo || ''), s({l: P.KM, r: P.KM_resumo}));
   conferir('N mesmo nome, prescrições diferentes: tempo em um, kg no outro, sem misturar', s(A.N) === s([{id: 'k1', s: [64], kg: [null]}, {id: 'k9', s: [null], kg: [5]}]), s(A.N));
-  // Falhas conhecidas (PENDENTES de decisão do Tiago; não alteram o pacote): a meta pode ser lida como tempo feito em 2 formatos antigos.
-  // Ficam registradas aqui de forma estrita: se o comportamento mudar, o teste avisa para virar verificação comum.
-  const pendente = (nome, presente, detalhe) => { console.log((presente ? 'PENDENTE (falha conhecida) ' : 'AVISO (falha conhecida não ocorre mais: transformar em verificação) ') + nome + ' :: ' + detalhe); pendencias += presente ? 1 : 0; };
-  pendente('R1: cardio do app com meta em dígitos ("600"), sem tempo feito, cujo exercício deixou de ser cardio na ficha, conta 600 s como feitos (1.12.382: sem valor)',
-    s(A.R1?.valores) === '[600]', s({'1.12.388': A.R1, 'meta em texto': A.R1_texto, '1.12.382': r.aluno.R1}));
-  pendente('R2: registro antigo do professor sem séries feitas, prescrição em dígitos ("30") + unidade segundos, conta 3 × 30 = 90 s como feitos (1.12.382: sem valor)',
-    s(A.E3_prof?.valores) === '[90]', s({conversao: A.E3_conv?.targets, '1.12.388': A.E3_prof, '1.12.382': r.aluno.E3_prof}));
+  // R1 e R2 (antes falhas conhecidas, corrigidas pelo passo tools/tempos-realizados-388 no PR #331): agora verificações comuns.
+  conferir('R1 cardio do app com meta em dígitos ("600"), sem tempo feito, cujo exercício deixou de ser cardio: sem tempo feito (não 600 s)',
+    s(A.R1?.valores) === '[null]' && s(A.R1_texto?.valores) === '[null]', s({'meta 600': A.R1, 'meta em texto': A.R1_texto}));
+  conferir('R2 registro antigo do professor sem séries feitas (prescrição "30" + segundos): sem tempo feito (não 90 s) e sem a marca de execução',
+    s(A.E3_prof?.valores) === '[null]' && A.E3_conv && A.E3_conv.measured === undefined, s({conversao: A.E3_conv, evolucao: A.E3_prof}));
   console.log('INFO comparação 1.12.382: D → ' + s(r.aluno.D_prof) + ' · A_app → ' + s(r.aluno.A_app) + ' (antes do #327 a evolução não somava segundos fora do cardio)');
   conferir('sem erro de JavaScript', !n.erros.length, n.erros.join(' | '));
-  console.log((falhas ? 'RESULTADO: REPROVADO (' + falhas + ')' : 'RESULTADO: APROVADO') + (pendencias ? ' · ' + pendencias + ' falha(s) conhecida(s) PENDENTE(S) de decisão (R1/R2; ver relatório)' : '')); process.exit(falhas ? 1 : 0);
+  console.log(falhas ? 'RESULTADO: REPROVADO (' + falhas + ')' : 'RESULTADO: APROVADO'); process.exit(falhas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

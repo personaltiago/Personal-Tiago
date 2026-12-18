@@ -6,7 +6,7 @@
     "referencia": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
     "impressao": "077c257878b2b363172853a833f8ff6aa5468f06e0dc9684423c14e0b5899278"
   },
-  "pedido": "Tiago, 18/12/2026: \"Autorizo preparar uma única atualização completa e consolidada do Agenda Personal. Reúna as alterações aprovadas dos PRs #323, #327, #328, #329 e #330 em uma branch de integração separada, partindo da referência oficial mais recente. [...] Preserve integralmente todas as funcionalidades anteriores aprovadas. Não incorpore soluções descartadas, versões defeituosas ou códigos experimentais. [...] Não altere o Financeiro sem necessidade comprovada. Não altere o funcionamento do descanso, alarmes, sons ou mascotes. Defina uma numeração única para o pacote consolidado, conforme a cadeia oficial vigente. [...] Não mescle, assine ou publique antes da minha aprovação final.\" | Refinamento, Tiago, 18/12/2026: \"Autorizo executar imediatamente os ajustes descritos nesta ordem, dentro do PR #331, sem necessidade de outra confirmação para desenvolver e testar\" (histórico por tipo de prescrição, cabeçalho \"Rep. / tempo\" sem quebra, nomes de duração e evolução; mantém o visual aprovado do cronômetro e os zeros).",
+  "pedido": "Tiago, 18/12/2026: \"Autorizo preparar uma única atualização completa e consolidada do Agenda Personal. Reúna as alterações aprovadas dos PRs #323, #327, #328, #329 e #330 em uma branch de integração separada, partindo da referência oficial mais recente. [...] Preserve integralmente todas as funcionalidades anteriores aprovadas. Não incorpore soluções descartadas, versões defeituosas ou códigos experimentais. [...] Não altere o Financeiro sem necessidade comprovada. Não altere o funcionamento do descanso, alarmes, sons ou mascotes. Defina uma numeração única para o pacote consolidado, conforme a cadeia oficial vigente. [...] Não mescle, assine ou publique antes da minha aprovação final.\" | Refinamento, Tiago, 18/12/2026: \"Autorizo executar imediatamente os ajustes descritos nesta ordem, dentro do PR #331, sem necessidade de outra confirmação para desenvolver e testar\" (histórico por tipo de prescrição, cabeçalho \"Rep. / tempo\" sem quebra, nomes de duração e evolução; mantém o visual aprovado do cronômetro e os zeros). Correção definitiva da origem dos tempos realizados (ordem do Tiago de 18/12/2026, PR #331): autorizada a opção A ampliada.",
   "aprovado_por": "pendente: o Tiago aprova no PR de integração antes de mesclar, assinar e publicar.",
   "gerador": "tools/gerar-388.cjs a partir da referência do manifesto; aplica, nesta ordem, tools/gerar-383.cjs (#323), tools/gerar-384.cjs (#328), aplicar() de tools/gerar-386.cjs (#329), aplicar() de tools/gerar-387.cjs (#330) e tools/series-tempo/aplicar.cjs (#327, as mesmas linhas de tools/series-tempo/gerar.cjs; equivalência conferida pelo SHA-256 do candidato).",
   "alteracoes": [
@@ -14,8 +14,8 @@
       "pagina": "index.html",
       "id": "ap-servidor-firebase",
       "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
-      "depois": "03f75edbba7435daecf7cea1ab2a3275f11871f7125caa2ce06119dfb3a3d5f2",
-      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro."
+      "depois": "dc28f82993a6cfa2a8997bdbe15413cbec1a2dcfb6d10816310b7a6ee8028cb5",
+      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova)."
     },
     {
       "pagina": "index.html",
@@ -35,8 +35,8 @@
       "pagina": "index.html",
       "id": "ap-student-ui",
       "antes": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
-      "depois": "59103c4946b8bde14effded73be882f6fefef77771291ffa3ff6ec9f43ccdc2f",
-      "motivo": "#327: Cronômetro do aluno por prescrição. Conserva a ordem, os pesos, a sessão e o descanso."
+      "depois": "ee262364a644cfef93916fe83fadf405fd8a990aa30e072468108bb1d72469f6",
+      "motivo": "#327: Cronômetro do aluno por prescrição. Conserva a ordem, os pesos, a sessão e o descanso. PR #331 (origem dos tempos): Último treino só com tempo feito (seriesSeconds ou registro do professor com measured), nunca a meta."
     },
     {
       "pagina": "index.html",
@@ -56,15 +56,15 @@
       "pagina": "index.html",
       "id": "ap-progress-sync-source",
       "antes": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
-      "depois": "6dcd38cd0941d231f95225abcdac3d1b4696a23cbd1bfa317159c2057fd3d6dc",
-      "motivo": "#327: Separa segundos de metas e pesos na sincronização e evolução. Refinamento final (ordem do Tiago de 18/12/2026, tools/refinamento-388/aplicar.cjs): o cartão da evolução do aluno passa de \"Tempo registrado\" para \"Duração dos treinos\" (só o rótulo)."
+      "depois": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
+      "motivo": "#327: Separa segundos de metas e pesos na sincronização e evolução. Refinamento final (ordem do Tiago de 18/12/2026, tools/refinamento-388/aplicar.cjs): o cartão da evolução do aluno passa de \"Tempo registrado\" para \"Duração dos treinos\" (só o rótulo). PR #331 (origem dos tempos): conversão do treino do professor marca as séries feitas (measured); evolução só conta tempo com evidência (meta nunca vira tempo feito); tempo real do cardio preservado quando o exercício deixa de ser cardio."
     },
     {
       "pagina": "professor.html",
       "id": "ap-servidor-firebase",
       "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
-      "depois": "03f75edbba7435daecf7cea1ab2a3275f11871f7125caa2ce06119dfb3a3d5f2",
-      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro."
+      "depois": "dc28f82993a6cfa2a8997bdbe15413cbec1a2dcfb6d10816310b7a6ee8028cb5",
+      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova)."
     },
     {
       "pagina": "professor.html",

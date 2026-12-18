@@ -16,6 +16,9 @@ on:
       - 'equipe/testes/integracao-388/**'
       - 'equipe/testes/navegador/integracao-388/**'
       - 'tools/refinamento-388/**'
+      - 'tools/tempos-realizados-388/**'
+      - 'equipe/testes/navegador/tempos-realizados-388/**'
+      - 'equipe/testes/servidor-firebase/evolucao-*.cjs'
       - 'equipe/testes/navegador/historico-tempo-388/**'
       - 'equipe/testes/navegador/backup-base-sincronizacao-383/**'
       - 'equipe/testes/navegador/backup-protegido-384/**'
@@ -51,6 +54,10 @@ jobs:
           node -e "const G=require('./tools/gerar-388.cjs'),fs=require('fs'),c=require('crypto');const a=JSON.stringify(G.gerar(G.referencia())),b=fs.readFileSync(process.env.PACOTE,'utf8');const h=s=>c.createHash('sha256').update(s).digest('hex');console.log('gerado',h(a),'raiz',h(b));if(a!==b)process.exit(1)"
       - name: Integração estática (blocos, ordem dos PRs, áreas protegidas, compilação)
         run: node --test equipe/testes/integracao-388/integracao.test.cjs
+      - name: Evolução publicada pelo professor (marca de execução, republicação idempotente, Firestore falso) e tamanho
+        run: |
+          PACOTE="$PACOTE" node --test equipe/testes/servidor-firebase/evolucao-formato.test.cjs
+          node equipe/testes/servidor-firebase/evolucao-tamanho.cjs "$PACOTE"
       - name: Playwright (Chromium)
         run: |
           npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
@@ -82,3 +89,5 @@ jobs:
         run: |
           node equipe/testes/navegador/cardio-meta-370/cardio-meta-chrome.cjs "$PACOTE"
           node equipe/testes/navegador/cardio-tempo-evolucao-377/cardio-tempo-evolucao-chrome.cjs "$PACOTE"
+      - name: Origem dos tempos realizados R1–R10 no Chromium (com controle no pacote anterior c3661e2f)
+        run: node equipe/testes/navegador/tempos-realizados-388/tempos-realizados-chrome.cjs "$PACOTE"

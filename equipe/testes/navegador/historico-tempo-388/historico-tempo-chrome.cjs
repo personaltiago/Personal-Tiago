@@ -9,8 +9,8 @@ const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '../../../..');
 const G = require(path.join(root, 'tools/gerar-388.cjs'));
 const pacoteArq = process.argv.slice(2).find(a => a.endsWith('.agenda.json')) || path.join(root, G.ARQUIVO);
-let falhas = 0, mudo = false;
-const conferir = (nome, ok, detalhe = '') => { if (!mudo) console.log((ok ? 'OK ' : 'FALHOU ') + nome + (ok || !detalhe ? '' : ' :: ' + String(detalhe).slice(0, 400))); if (!ok) falhas++; return ok; };
+let falhas = 0, mudo = false, nomesControle = [];
+const conferir = (nome, ok, detalhe = '') => { if (!mudo) console.log((ok ? 'OK ' : 'FALHOU ') + nome + (ok || !detalhe ? '' : ' :: ' + String(detalhe).slice(0, 400))); if (!ok) { falhas++; if (mudo) nomesControle.push(nome + (detalhe ? ' :: ' + String(detalhe).slice(0, 160) : '')); } return ok; };
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const LARGURAS = [320, 360, 375, 390, 412, 430];
 
@@ -218,6 +218,8 @@ if (require.main === module) (async () => {
     if (!process.argv.includes('--sem-controle')) {
       let soma = G.referencia(); for (const pr of G.ORDEM) soma = G.PASSOS[pr](soma); soma = G.guardar(soma);
       const reais = falhas; mudo = true; falhas = 0; await roteiro(browser, soma.files); const ctl = falhas; mudo = false; falhas = reais;
+      // Os nomes (não só a quantidade) de cada verificação que reprova no controle (ordem do Tiago de 18/12, item 12).
+      console.log('Controle (soma dos cinco PRs + guardas, sem o refinamento): reprovou ' + ctl + ' verificações:'); for (const n of nomesControle) console.log('   - ' + n);
       conferir('controle: sem o refinamento (soma dos cinco PRs + guardas) o roteiro reprova (' + ctl + ' verificações)', ctl > 0);
     }
   } finally { await browser.close(); }

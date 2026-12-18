@@ -88,7 +88,11 @@ async function aluno(browser, html) {
     const R = APEvolutionReport.report, w = {id: 'x', exercises: [{id: 'c1', name: 'Bike', category: 'Cardio'}, {id: 'k1', name: 'Prancha'}]};
     const hist = [
       {id: 'x', finishedAt: 1, exerciseRecords: [{exerciseId: 'c1', name: 'Bike', category: 'Cardio', unit: 'seconds', sets: 1, targets: ['600'], loads: [null], done: [true], seconds: 600, goalSeconds: 600}]},
-      {id: 'x', finishedAt: 2, source: 'teacher', teacherRecordId: 't1', exerciseRecords: [{exerciseId: 'c1', name: 'Bike', sets: 1, targets: ['900'], units: ['seconds'], loads: [null], done: [true]}]}];
+      // Aula presencial de 15 min: registro montado pela conversão real do app a partir da série FEITA (performedSets, 900 s).
+      // Revisão PR #331 (origem dos tempos): o registro convertido à mão, sem a marca de execução, não se distingue de uma prescrição
+      // e deixou de contar (ver "registro presencial sem a marca" abaixo).
+      globalThis.APTeacherEvolutionModel?.fromTeacher({id: 't1', planId: 'x', dayId: 'd', dayName: 'Treino', date: '1970-01-01', totalExercises: 1, exercises: [{exerciseId: 'c1', name: 'Bike', prescribed: {sets: '1', reps: '15 min'}, unit: 'seconds', performedSets: [{round: 1, unit: 'seconds', seconds: 900, reps: 900, done: true, load: ''}]}]})].filter(Boolean).map(w => w.source === 'teacher' ? {...w, id: 'x', finishedAt: 2} : w);
+    const semMarca = R(w, [{id: 'x', finishedAt: 3, source: 'teacher', teacherRecordId: 't9', exerciseRecords: [{exerciseId: 'c1', name: 'Bike', sets: 1, targets: ['900'], units: ['seconds'], loads: [null], done: [true]}]}], {tab: 'cargas'}).items.find(i => i.name === 'Bike').entries.map(e => e.value);
     const d = R(w, hist, {tab: 'cargas'}), bike = d.items.find(i => i.name === 'Bike'), prancha = d.items.find(i => i.name === 'Prancha');
     // Prancha (por tempo, não cardio). Revisão 18/12/2026 (PR #331): a expectativa antiga ([null]) usava um registro presencial já
     // convertido (targets ['30','30'] + units seconds) e valia porque até o 1.12.382 a evolução não somava segundos fora do cardio.
@@ -102,10 +106,11 @@ async function aluno(browser, html) {
     const soMetaProf = M?.fromTeacher({id: 't3', planId: 'p1', dayId: 'd1', dayName: 'Treino A', date: '2026-12-04', totalExercises: 1, exercises: [{exerciseId: 'k1', name: 'Prancha', sets: '2', reps: '30 s', unit: 'seconds'}]});
     const soMetaApp = {id: 'p1~d1', startedAt: 5000, finishedAt: 605000, exerciseRecords: [{exerciseId: 'k1', name: 'Prancha', sets: 2, reps: '30 s', targets: ['30 s', '30 s'], loads: [null, null], done: [true, true]}]};
     const v = h => { const it = R(wp, h, {tab: 'cargas'}).items.find(i => i.name === 'Prancha'); return it ? it.entries.map(e => e.seconds ?? null) : null; };
-    return {bike: bike.entries.map(e => e.value), prancha: prancha.timed, pranchaFeita: feito ? v([feito]) : 'sem fromTeacher', pranchaFeitaAlvos: feito?.exerciseRecords?.[0]?.targets,
+    return {bike: bike.entries.map(e => e.value), semMarca, prancha: prancha.timed, pranchaFeita: feito ? v([feito]) : 'sem fromTeacher', pranchaFeitaAlvos: feito?.exerciseRecords?.[0]?.targets,
       soMetaProf: soMetaProf ? v([soMetaProf]) : 'sem fromTeacher', soMetaApp: v([soMetaApp])};
   });
   conferir('aluno: treino do app sem tempo real (só a meta) fica sem valor; aula presencial de 15 min conta 15', JSON.stringify(regras.bike) === JSON.stringify([null, 15]), JSON.stringify(regras));
+  conferir('aluno: registro presencial sem a marca de execução (só "900" em segundos, como uma prescrição) fica sem valor', JSON.stringify(regras.semMarca) === '[null]', JSON.stringify(regras));
   conferir('aluno: prancha (por tempo) não vira cardio', regras.prancha === false, JSON.stringify(regras));
   conferir('aluno: prancha presencial com 2 séries FEITAS de 30 s (conversão real do app) soma 60 s', JSON.stringify(regras.pranchaFeitaAlvos) === '["30","30"]' && JSON.stringify(regras.pranchaFeita) === '[60]', JSON.stringify(regras));
   conferir('aluno: prescrição sem execução não gera evolução (registro do app só com a meta; registro antigo do professor sem séries feitas)', JSON.stringify(regras.soMetaApp) === '[null]' && JSON.stringify(regras.soMetaProf) === '[null]', JSON.stringify(regras));

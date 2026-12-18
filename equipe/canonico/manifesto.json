@@ -1687,11 +1687,11 @@
    "versao": "1.12.388",
    "sequencia": 494,
    "arquivo": "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
-   "sha256": "c3661e2ff0a2c6c9dcd32c8b4922c9daa30bfd4ed1968d1fb90b619d5ffa8b67",
+   "sha256": "7b81e92ee64487b7201aaf2364ea452fa900b652ff55eb8c91138f0c98dfbadc",
    "origem": "main",
    "titulo": "Backup protegido, sincronização segura e cronômetro das séries",
    "status": {
-    "proposto": "sim: Claude, 18/12/2026, PR de integração em rascunho (pedido do Tiago de 18/12: uma única atualização consolidada). tools/gerar-388.cjs a partir da referência 1.12.382/488, com as alterações dos PRs #323 (backup restaurado não apaga a conta), #328 (backup protegido por senha), #329 (exclusões intencionais de fichas, treinos feitos e avaliações), #330 (trava com Web Locks) e #327 (cronômetro das séries). Substitui as propostas individuais 1.12.383, 1.12.384, 1.12.386 e 1.12.387 e a numeração provisória do #327, que não foram nem serão assinadas. Inclui o refinamento final pedido pelo Tiago em 18/12 (tools/refinamento-388/aplicar.cjs: histórico do treino por tipo de prescrição, cabeçalhos sem quebra, nomes de duração e evolução). SHA-256 c3661e2ff0a2c6c9dcd32c8b4922c9daa30bfd4ed1968d1fb90b619d5ffa8b67 (21867428 bytes).",
+    "proposto": "sim: Claude, 18/12/2026, PR de integração em rascunho (pedido do Tiago de 18/12: uma única atualização consolidada). tools/gerar-388.cjs a partir da referência 1.12.382/488, com as alterações dos PRs #323 (backup restaurado não apaga a conta), #328 (backup protegido por senha), #329 (exclusões intencionais de fichas, treinos feitos e avaliações), #330 (trava com Web Locks) e #327 (cronômetro das séries). Substitui as propostas individuais 1.12.383, 1.12.384, 1.12.386 e 1.12.387 e a numeração provisória do #327, que não foram nem serão assinadas. Inclui o refinamento final pedido pelo Tiago em 18/12 (tools/refinamento-388/aplicar.cjs: histórico do treino por tipo de prescrição, cabeçalhos sem quebra, nomes de duração e evolução). SHA-256 c3661e2ff0a2c6c9dcd32c8b4922c9daa30bfd4ed1968d1fb90b619d5ffa8b67 (21867428 bytes). Correção definitiva da origem dos tempos realizados (ordem do Tiago de 18/12/2026, mesmo PR #331, mesma versão e sequência; tools/tempos-realizados-388/aplicar.cjs): a meta prescrita nunca conta como tempo feito sem evidência (marca measured nos registros do professor com séries feitas; Último treino e evolução só com tempo feito; tempo real do cardio preservado; republicação idempotente da evolução ao consultar a agenda). SHA-256 anterior c3661e2ff0a2c6c9dcd32c8b4922c9daa30bfd4ed1968d1fb90b619d5ffa8b67, novo 7b81e92ee64487b7201aaf2364ea452fa900b652ff55eb8c91138f0c98dfbadc. Não assinado, não publicado.",
     "aprovado": "não",
     "assinado": "não",
     "publicado": "não",
@@ -9495,7 +9495,7 @@
      "id": "ap-servidor-firebase",
      "area": "geral",
      "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
-     "depois": "03f75edbba7435daecf7cea1ab2a3275f11871f7125caa2ce06119dfb3a3d5f2"
+     "depois": "dc28f82993a6cfa2a8997bdbe15413cbec1a2dcfb6d10816310b7a6ee8028cb5"
     },
     {
      "pagina": "index.html",
@@ -9516,7 +9516,7 @@
      "id": "ap-student-ui",
      "area": "alunos",
      "antes": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
-     "depois": "59103c4946b8bde14effded73be882f6fefef77771291ffa3ff6ec9f43ccdc2f"
+     "depois": "ee262364a644cfef93916fe83fadf405fd8a990aa30e072468108bb1d72469f6"
     },
     {
      "pagina": "index.html",
@@ -9537,7 +9537,7 @@
      "id": "ap-progress-sync-source",
      "area": "evolucao",
      "antes": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
-     "depois": "6dcd38cd0941d231f95225abcdac3d1b4696a23cbd1bfa317159c2057fd3d6dc"
+     "depois": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091"
     },
     {
      "pagina": "index.html",
@@ -9551,7 +9551,7 @@
      "id": "ap-servidor-firebase",
      "area": "geral",
      "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
-     "depois": "03f75edbba7435daecf7cea1ab2a3275f11871f7125caa2ce06119dfb3a3d5f2"
+     "depois": "dc28f82993a6cfa2a8997bdbe15413cbec1a2dcfb6d10816310b7a6ee8028cb5"
     },
     {
      "pagina": "professor.html",
