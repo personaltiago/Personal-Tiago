@@ -1,0 +1,30 @@
+{
+ "versao": "1.12.384",
+ "sequencia": 490,
+ "titulo": "Backup protegido por senha",
+ "base": {
+  "referencia": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
+  "impressao": "077c257878b2b363172853a833f8ff6aa5468f06e0dc9684423c14e0b5899278"
+ },
+ "pedido": "Tiago, 17/12/2026: \"Autorizo também preparar, em PR separado e em rascunho, a proteção dos backups com criptografia AES-256-GCM, derivação segura de chave por senha, verificação autenticada de integridade e compatibilidade com os backups antigos.\" Achado E3 do teste do backup (PR #320): o arquivo era texto puro, sem senha, e um arquivo forjado com o SHA-256 recalculado era aceito para a mesma conta.",
+ "aprovado_por": "pendente: o Tiago aprova no PR antes de mesclar, assinar e publicar.",
+ "gerador": "tools/gerar-384.cjs (parte da referência 1.12.382; bloco em tools/backup-protegido-384/protegido.js). Se o 1.12.383 (PR #323) for registrado antes, gerar de novo a partir dele.",
+ "alteracoes": [
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
+   "depois": "a8d0f1e60ea461d74eaa991ac26c15778ef627697b3f181cb702e4c9d66dd42c",
+   "motivo": "Só a posição do bloco novo, logo depois do script da janela Backup completo."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-backup-protegido",
+   "antes": null,
+   "depois": "c479fcfa406e28c3139a2238950775d976df5953e2c027e82714068031554cdc",
+   "motivo": "Bloco novo. Envolve APFullBackupCore.create/prepare: criar pede senha (mínimo 8, repetida) e salva format 2 = backup de sempre (format 1) comprimido (gzip) e cifrado com AES-256-GCM, chave por PBKDF2-HMAC-SHA-256 (600.000 iterações, sal de 16 bytes), IV de 12 bytes, cabeçalho como dado autenticado. Restaurar: format 2 pede a senha (errada = nada muda, tenta de novo), recusa cabeçalho fora do padrão, iterações fora de 100.000–5.000.000, outra conta, conteúdo acima de 50 MB ao descomprimir e backup interno diferente do cabeçalho; format 1 (antigo) continua aceito com confirmação. capture, restore, recover e o formato interno não mudam."
+  }
+ ],
+ "remocoes": [],
+ "reversoes": []
+}
