@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.382",
-  "sequencia": 488,
-  "arquivo": "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
-  "sha256": "c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1",
+  "versao": "1.12.388",
+  "sequencia": 494,
+  "arquivo": "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
+  "sha256": "7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.382 (seq 488), pacote completo assinado (conteudo-50109595492-1), instalado pelo Tiago no app do professor em 17/12/2026 (\"já instalei no meu aqui\"). Inclui tudo até o 1.12.381. Ainda não validado no aparelho (falta uma aluna corrigir o cadastro e a correção chegar na agenda)."
+  "motivo": "1.12.388 (seq 494), pacote completo assinado (conteudo-50328556942-1). Instalado: o Tiago confirmou que a 1.12.388/494 está no Xiaomi (mensagem de 18/12/2026 e captura da Conferência de atualizações às 13:02, com 1.12.388 marcada como \"Em uso\", registrada neste aparelho em 18/12/2026, 12:38:58). Não validado no aparelho: o teste físico de desempenho, cronômetro e alarmes ainda não foi relatado. Antes: canônico 1.12.382 (seq 488), instalado em 17/12/2026."
  },
  "referencia": {
   "id": "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series",
@@ -1695,7 +1695,7 @@
     "aprovado": "sim: o Tiago escreveu \"AUTORIZAÇÃO FINAL — PR #331 … Autorizo a mesclagem do PR #331 e a assinatura automática da atualização consolidada para que eu possa realizar o teste físico no meu Xiaomi. Commit aprovado: 8d810b9\" (18/12/2026), com o SHA-256 7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3; CI verde (9 de 9); PR #331 mesclado (squash 9adc1dc).",
     "assinado": "sim: execução 50328556942 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-50328556942-1: AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar-Assinado.agenda.json, 21880332 bytes, SHA-256 6e9b1df261a6b3c94260f6a345390a20e7da9890b22b5db88380d2dc27fa6b8f; assinatura válida com o certificado do APK 1.216 (SHA-256 11:66:C0:B2…6C:11) e, sem a assinatura, idêntico ao aprovado 7b08d724… (conferido pelo Claude em 18/12/2026).",
     "publicado": "não: o Tiago não autorizou publicar para os alunos; aguarda o teste físico no Xiaomi e uma autorização separada.",
-    "instalado": "não",
+    "instalado": "sim: o Tiago confirmou que a 1.12.388/494 está instalada no Xiaomi (mensagem de 18/12/2026 e captura da Conferência de atualizações às 13:02: versão 1.12.388 \"Em uso\", registrada neste aparelho em 18/12/2026, 12:38:58). A captura não confere o SHA-256 do pacote instalado.",
     "validado": "não"
    }
   }
