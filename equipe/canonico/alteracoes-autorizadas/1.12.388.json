@@ -1,0 +1,156 @@
+{
+  "versao": "1.12.388",
+  "sequencia": 494,
+  "titulo": "Atualização consolidada: backup protegido, sincronização segura e cronômetro das séries",
+  "base": {
+    "referencia": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
+    "impressao": "077c257878b2b363172853a833f8ff6aa5468f06e0dc9684423c14e0b5899278"
+  },
+  "pedido": "Tiago, 18/12/2026: \"Autorizo preparar uma única atualização completa e consolidada do Agenda Personal. Reúna as alterações aprovadas dos PRs #323, #327, #328, #329 e #330 em uma branch de integração separada, partindo da referência oficial mais recente. [...] Preserve integralmente todas as funcionalidades anteriores aprovadas. Não incorpore soluções descartadas, versões defeituosas ou códigos experimentais. [...] Não altere o Financeiro sem necessidade comprovada. Não altere o funcionamento do descanso, alarmes, sons ou mascotes. Defina uma numeração única para o pacote consolidado, conforme a cadeia oficial vigente. [...] Não mescle, assine ou publique antes da minha aprovação final.\" | Refinamento, Tiago, 18/12/2026: \"Autorizo executar imediatamente os ajustes descritos nesta ordem, dentro do PR #331, sem necessidade de outra confirmação para desenvolver e testar\" (histórico por tipo de prescrição, cabeçalho \"Rep. / tempo\" sem quebra, nomes de duração e evolução; mantém o visual aprovado do cronômetro e os zeros). Correção definitiva da origem dos tempos realizados (ordem do Tiago de 18/12/2026, PR #331): autorizada a opção A ampliada.",
+  "aprovado_por": "pendente: o Tiago aprova no PR de integração antes de mesclar, assinar e publicar.",
+  "gerador": "tools/gerar-388.cjs a partir da referência do manifesto; aplica, nesta ordem, tools/gerar-383.cjs (#323), tools/gerar-384.cjs (#328), aplicar() de tools/gerar-386.cjs (#329), aplicar() de tools/gerar-387.cjs (#330) e tools/series-tempo/aplicar.cjs (#327, as mesmas linhas de tools/series-tempo/gerar.cjs; equivalência conferida pelo SHA-256 do candidato).",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-servidor-firebase",
+      "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+      "depois": "7c179db8156d320b3385d79935178251f9ecb7207b12856b09d19fe9101e450b",
+      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova); auditoria independente de 18/12: ponteiro relido para cada documento (corrige a sobrescrita da evolução mais nova por uma consulta antiga) e publicação compactada (sem rounds 1,2,3…, muscles vazio e bodyWeight null; limite de 850.000 mantido); ordem complementar de 18/12 (POST × POST): publicarEvolucao e a republicação usam gravarEvolucoes (lê os documentos, relê o ponteiro depois, grava sempre com condição de updateTime ou de ausência, relê e tenta de novo se a condição falhar, para se o ponteiro mudou; até 6 em paralelo) e a marca local da republicação vale 6 h."
+    },
+    {
+      "pagina": "index.html",
+      "id": "exercise-execution-css",
+      "antes": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
+      "depois": "19d27e31cbce8d06c3562846013898361ccd8878b402afd00b7a6a9a96fff323",
+      "motivo": "#327: Grade temporizada do aluno e botão com cor do tema."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-cardio-student",
+      "antes": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
+      "depois": "ed1f5f984c529a3045039540e6d739a9d9f252245a562c53e17a6fc9ddb653f3",
+      "motivo": "#327: Impede iniciar o cardio durante uma série em andamento."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-student-ui",
+      "antes": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
+      "depois": "ee262364a644cfef93916fe83fadf405fd8a990aa30e072468108bb1d72469f6",
+      "motivo": "#327: Cronômetro do aluno por prescrição. Conserva a ordem, os pesos, a sessão e o descanso. PR #331 (origem dos tempos): Último treino só com tempo feito (seriesSeconds ou registro do professor com measured), nunca a meta."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-student-finish-control",
+      "antes": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
+      "depois": "075e9188b340f934a79331a3d78216bb092f3745d98dcdb33785414244688d74",
+      "motivo": "#327: Impede finalizar com série ativa. Grava e mostra o realizado."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-evolucao-primeira-carga",
+      "antes": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
+      "depois": "6eac0f2d485986410152374b98088393054796fc20eaf4591a00ebc283518616",
+      "motivo": "#327: Resumo da evolução em segundos nas séries sem peso."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-progress-sync-source",
+      "antes": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
+      "depois": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
+      "motivo": "#327: Separa segundos de metas e pesos na sincronização e evolução. Refinamento final (ordem do Tiago de 18/12/2026, tools/refinamento-388/aplicar.cjs): o cartão da evolução do aluno passa de \"Tempo registrado\" para \"Duração dos treinos\" (só o rótulo). PR #331 (origem dos tempos): conversão do treino do professor marca as séries feitas (measured); evolução só conta tempo com evidência (meta nunca vira tempo feito); tempo real do cardio preservado quando o exercício deixa de ser cardio."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-servidor-firebase",
+      "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+      "depois": "7c179db8156d320b3385d79935178251f9ecb7207b12856b09d19fe9101e450b",
+      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova); auditoria independente de 18/12: ponteiro relido para cada documento (corrige a sobrescrita da evolução mais nova por uma consulta antiga) e publicação compactada (sem rounds 1,2,3…, muscles vazio e bodyWeight null; limite de 850.000 mantido); ordem complementar de 18/12 (POST × POST): publicarEvolucao e a republicação usam gravarEvolucoes (lê os documentos, relê o ponteiro depois, grava sempre com condição de updateTime ou de ausência, relê e tenta de novo se a condição falhar, para se o ponteiro mudou; até 6 em paralelo) e a marca local da republicação vale 6 h."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-timed-series-css",
+      "antes": "94d8932770cba7482800101ff7e724eb182dc91996a0c258a1eb9b16d5fbea16",
+      "depois": "86a4480258c629bd703b4a91cf484610a77aff16003f9fb89200565c9ee0043b",
+      "motivo": "#327: Contraste, grade e campos somente para leitura."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-timed-series",
+      "antes": "2df710a285bbc2cd43500646c19aa89e842010935cb9f34c4e2df858156310de",
+      "depois": "80985fe13aa7e4a5dbc9370c23ed4bfb8f29d1e53bf3d1a8ce686530be3803c8",
+      "motivo": "#327: Início local sem redesenhar o painel, atualização da tabela e parada."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-previous-series",
+      "antes": "6b515bd724c5e868947d0973a5d700b638c5f8a60f3536159ddaf18f49d48336",
+      "depois": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
+      "motivo": "#327: Inclui histórico online já disponível para o aluno da ficha."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-progress-model",
+      "antes": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
+      "depois": "2d610ec043d2db3ea3e7b0d2f890d85ce95d218fda01c2c4f7824c8344ac86a0",
+      "motivo": "#327: Preserva o tempo realizado do aluno por série."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-student-progress",
+      "antes": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
+      "depois": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
+      "motivo": "#327: Leitura de séries online e evolução em segundos, separada da carga e do cardio."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-sync-core",
+      "antes": "a81d61e9e6e1dcee0487fbcc47bfe09ef5a44a0b4db87bbd8e82ddb81e7d01fb",
+      "depois": "f863e357f61fe037de49a18b932be9a377f4a54abb423ee73a53d1e7f787b5d2",
+      "motivo": "Reúne três PRs, cada trecho aplicado pelo gerador do PR, sem conflito (teste de integração: 24 ordens dão o mesmo pacote). | #323: Duas mudanças no módulo da tela de sincronizar; o modelo de reunião (APTeacherSyncModel) e a função de sincronizar (I) ficam iguais. (1) Funções novas apRestComum/apRestPreparar: com um backup restaurado ainda pendente (agenda_backup_restored_pending_sync_v1_{T}), a base da reunião (agenda-teacher-sync-{T}/sync/base) passa a ser só o que ela e os dados restaurados têm em comum, registro a registro pelo id e campo a campo; é gravada, relida e conferida, com a trava da sincronização (lease). (2) Botão Sincronizar com a restauração pendente: depois do 'Sincronizar os dados restaurados com a conta?', prepara a base ANTES de tirar a pendência e de consultar a conta; se a preparação falhar (IndexedDB, espaço, outra janela), mostra 'Sincronização dos dados restaurados bloqueada … Nada foi enviado à conta', a pendência continua e a sincronização automática segue parada. Resultado: o que foi feito depois do backup continua na conta; o que foi apagado na conta depois da última sincronização continua apagado; campo editado dos dois lados vira escolha, em vez de voltar em silêncio ao valor do backup. | #329: a reunião junta as marcas de exclusão (deletedMarks) da base, do aparelho e da conta e tira dos três lados os fichas, treinos feitos e avaliações marcados, antes de reunir. Não muda valores nem a regra de reunião dos demais campos. | #330: só a função da trava (N). Com navigator.locks, a janela que sincroniza segura uma trava exclusiva do navegador (solta sozinha quando a janela fecha); trava ocupada = não entra; trava livre e lease marcado wl:true = janela morta, assume na hora; lease sem wl (versão anterior) é respeitado até vencer; sem navigator.locks, só o lease, como antes. Nada mais muda na sincronização."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-corrections",
+      "antes": "fd9e09c52e9c318fc631fdb087fd02e4e15627ac83cc3262063c5a382b4ebb5d",
+      "depois": "404963fdce3e38506a366272cd22143a1042f7e188e5444df7e6f75d4dcacb80",
+      "motivo": "#327: Conclusão via cronômetro ou Feito, preservando a rotina de descanso."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "#fora-dos-blocos",
+      "antes": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
+      "depois": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
+      "motivo": "Reúne três PRs e um ajuste de integração no script principal: #328 só a posição do bloco novo; #329 deleteArchivedWorkoutPlan; #327 cabeçalho, campos e carga prescrita da tabela de séries. Trechos do Financeiro, Pix, mensalidade, descanso e alarmes iguais à referência (teste de integração). | #328: Só a posição do bloco novo, logo depois do script da janela Backup completo. | #329: Só deleteArchivedWorkoutPlan (apagar ficha): registra a marca da ficha e dos treinos feitos dela e a confirma depois de gravar. O que é apagado e as mensagens são os mesmos. Pagamentos, Financeiro e a exclusão de aluno (motor de exclusão definitiva) não são tocados. | #327: Cabeçalho, campos da tabela e carga prescrita no bi-set do professor. | Integração: o #327 chama APTimedSeries sem guarda em 4 pontos (window.workoutSetTable e o texto da prescrição); passaram a window.APTimedSeries?. como o resto do código. Com o bloco presente nada muda; sem ele (teste oficial verify_reps_by_series.cjs) evita ReferenceError — o #327 sozinho reprova esse teste oficial. Refinamento final (ordem do Tiago de 18/12/2026, tools/refinamento-388/aplicar.cjs): histórico do treino detecta a prescrição: só tempo mostra Série | Tempo realizado, sem coluna de carga, com prescrito, séries feitas e tempo total realizado (só séries concluídas com segundos válidos); tempo com carga mostra Série | Tempo realizado | Carga; convencional mostra Série | Repetições | Carga; misto \"Rep. / tempo\"; coluna Série estreita para não quebrar os cabeçalhos em 320 px; mesma regra no PDF. No cartão-resumo da sessão (celular), o exercício por tempo mostra \"Tempo (última série)\" no lugar de \"Repetições\". Eixo dos gráficos de evolução: valores a partir de 100 sem decimais (\"177,68\" saía cortado como \"77,68\"). Nomes: \"Duração do treino\" / \"Duração dos treinos\" para a duração da sessão e \"Evolução por exercício\" no relatório (kg, segundos e minutos)."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-exclusoes-marcas",
+      "antes": null,
+      "depois": "d340dacab32a0bd7bede88821bed3e32a3e086cbd58b699850636dfb827207b8",
+      "motivo": "#329: Bloco novo. Guarda as marcas em deletedMarks (agenda, vai para a conta) e num espelho local fora do backup (agenda_marcas_exclusao_v1_<professor>), que sobrevive à restauração; ao abrir e quando o espelho muda, une as duas fontes e tira da agenda o que está marcado. Só remove fichas, treinos feitos e avaliações cujo código foi apagado de propósito; marcas de outro tipo (inclusive pagamentos) são ignoradas."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-backup-protegido",
+      "antes": null,
+      "depois": "c479fcfa406e28c3139a2238950775d976df5953e2c027e82714068031554cdc",
+      "motivo": "#328: Bloco novo. Envolve APFullBackupCore.create/prepare: criar pede senha (mínimo 8, repetida) e salva format 2 = backup de sempre (format 1) comprimido (gzip) e cifrado com AES-256-GCM, chave por PBKDF2-HMAC-SHA-256 (600.000 iterações, sal de 16 bytes), IV de 12 bytes, cabeçalho como dado autenticado. Restaurar: format 2 pede a senha (errada = nada muda, tenta de novo), recusa cabeçalho fora do padrão, iterações fora de 100.000–5.000.000, outra conta, conteúdo acima de 50 MB ao descomprimir e backup interno diferente do cabeçalho; format 1 (antigo) continua aceito com confirmação. capture, restore, recover e o formato interno não mudam."
+    },
+    {
+      "pagina": "avaliacoes.html",
+      "id": "#fora-dos-blocos",
+      "antes": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
+      "depois": "7205274dd501043aeca40f502827bfd520b289ed22d499b8d0216cc8f064b261",
+      "motivo": "#329: Apagar avaliação ou aluno de avaliações registra a marca (depois de gravar) e a leitura do armazenamento deixa de devolver avaliações marcadas. Nada mais muda."
+    },
+    {
+      "pagina": "index.html",
+      "id": "#fora-dos-blocos",
+      "antes": "006f115ef10f476b19903807556335a4f6943b598bec177642824fd7c320cb43",
+      "depois": "54fdaa8ed39be1335397e875ea5fe1a31c07fe5109aa9182ee6f27f875f723ab",
+      "motivo": "Refinamento final (ordem do Tiago de 18/12/2026, tools/refinamento-388/aplicar.cjs): tela do treino do aluno: \"Tempo de treino\"/\"Tempo\" da duração da sessão passam a \"Duração do treino\" (só rótulos; o tempo do cardio continua \"Tempo\")."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

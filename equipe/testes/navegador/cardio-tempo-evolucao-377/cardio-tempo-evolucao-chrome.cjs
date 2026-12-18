@@ -88,12 +88,32 @@ async function aluno(browser, html) {
     const R = APEvolutionReport.report, w = {id: 'x', exercises: [{id: 'c1', name: 'Bike', category: 'Cardio'}, {id: 'k1', name: 'Prancha'}]};
     const hist = [
       {id: 'x', finishedAt: 1, exerciseRecords: [{exerciseId: 'c1', name: 'Bike', category: 'Cardio', unit: 'seconds', sets: 1, targets: ['600'], loads: [null], done: [true], seconds: 600, goalSeconds: 600}]},
-      {id: 'x', finishedAt: 2, source: 'teacher', teacherRecordId: 't1', exerciseRecords: [{exerciseId: 'c1', name: 'Bike', sets: 1, targets: ['900'], units: ['seconds'], loads: [null], done: [true]}, {exerciseId: 'k1', name: 'Prancha', sets: 2, targets: ['30', '30'], units: ['seconds', 'seconds'], loads: [null, null], done: [true, true]}]}];
+      // Aula presencial de 15 min: registro montado pela conversão real do app a partir da série FEITA (performedSets, 900 s).
+      // Revisão PR #331 (origem dos tempos): o registro convertido à mão, sem a marca de execução, não se distingue de uma prescrição
+      // e deixou de contar (ver "registro presencial sem a marca" abaixo).
+      globalThis.APTeacherEvolutionModel?.fromTeacher({id: 't1', planId: 'x', dayId: 'd', dayName: 'Treino', date: '1970-01-01', totalExercises: 1, exercises: [{exerciseId: 'c1', name: 'Bike', prescribed: {sets: '1', reps: '15 min'}, unit: 'seconds', performedSets: [{round: 1, unit: 'seconds', seconds: 900, reps: 900, done: true, load: ''}]}]})].filter(Boolean).map(w => w.source === 'teacher' ? {...w, id: 'x', finishedAt: 2} : w);
+    const semMarca = R(w, [{id: 'x', finishedAt: 3, source: 'teacher', teacherRecordId: 't9', exerciseRecords: [{exerciseId: 'c1', name: 'Bike', sets: 1, targets: ['900'], units: ['seconds'], loads: [null], done: [true]}]}], {tab: 'cargas'}).items.find(i => i.name === 'Bike').entries.map(e => e.value);
     const d = R(w, hist, {tab: 'cargas'}), bike = d.items.find(i => i.name === 'Bike'), prancha = d.items.find(i => i.name === 'Prancha');
-    return {bike: bike.entries.map(e => e.value), prancha: prancha.timed, pranchaValores: prancha.entries.map(e => e.value)};
+    // Prancha (por tempo, não cardio). Revisão 18/12/2026 (PR #331): a expectativa antiga ([null]) usava um registro presencial já
+    // convertido (targets ['30','30'] + units seconds) e valia porque até o 1.12.382 a evolução não somava segundos fora do cardio.
+    // O #327 passou a somar o tempo REALIZADO das séries por tempo. Para não confundir meta com execução, o registro agora é montado
+    // pela conversão real do app (APTeacherEvolutionModel.fromTeacher) a partir das séries FEITAS (performedSets 2 × 30 s) → 60 s.
+    // E, à parte, prescrições sem execução (registro do app só com a meta "30 s"; registro antigo do professor sem séries feitas,
+    // meta "30 s") não podem gerar valor. O formato antigo com meta só em dígitos é risco conhecido (R2, matriz-tempos.cjs).
+    const M = globalThis.APTeacherEvolutionModel, wp = {id: 'p1~d1', exercises: [{id: 'k1', name: 'Prancha'}]};
+    const segs = n => ({round: n, unit: 'seconds', seconds: 30, reps: 30, done: true, load: ''});
+    const feito = M?.fromTeacher({id: 't2', planId: 'p1', dayId: 'd1', dayName: 'Treino A', date: '2026-12-03', totalExercises: 1, exercises: [{exerciseId: 'k1', name: 'Prancha', prescribed: {sets: '2', reps: '30 s'}, unit: 'seconds', performedSets: [segs(1), segs(2)]}]});
+    const soMetaProf = M?.fromTeacher({id: 't3', planId: 'p1', dayId: 'd1', dayName: 'Treino A', date: '2026-12-04', totalExercises: 1, exercises: [{exerciseId: 'k1', name: 'Prancha', sets: '2', reps: '30 s', unit: 'seconds'}]});
+    const soMetaApp = {id: 'p1~d1', startedAt: 5000, finishedAt: 605000, exerciseRecords: [{exerciseId: 'k1', name: 'Prancha', sets: 2, reps: '30 s', targets: ['30 s', '30 s'], loads: [null, null], done: [true, true]}]};
+    const v = h => { const it = R(wp, h, {tab: 'cargas'}).items.find(i => i.name === 'Prancha'); return it ? it.entries.map(e => e.seconds ?? null) : null; };
+    return {bike: bike.entries.map(e => e.value), semMarca, prancha: prancha.timed, pranchaFeita: feito ? v([feito]) : 'sem fromTeacher', pranchaFeitaAlvos: feito?.exerciseRecords?.[0]?.targets,
+      soMetaProf: soMetaProf ? v([soMetaProf]) : 'sem fromTeacher', soMetaApp: v([soMetaApp])};
   });
   conferir('aluno: treino do app sem tempo real (só a meta) fica sem valor; aula presencial de 15 min conta 15', JSON.stringify(regras.bike) === JSON.stringify([null, 15]), JSON.stringify(regras));
-  conferir('aluno: prancha (por tempo, não cardio) continua como antes', regras.prancha === false && JSON.stringify(regras.pranchaValores) === JSON.stringify([null]), JSON.stringify(regras));
+  conferir('aluno: registro presencial sem a marca de execução (só "900" em segundos, como uma prescrição) fica sem valor', JSON.stringify(regras.semMarca) === '[null]', JSON.stringify(regras));
+  conferir('aluno: prancha (por tempo) não vira cardio', regras.prancha === false, JSON.stringify(regras));
+  conferir('aluno: prancha presencial com 2 séries FEITAS de 30 s (conversão real do app) soma 60 s', JSON.stringify(regras.pranchaFeitaAlvos) === '["30","30"]' && JSON.stringify(regras.pranchaFeita) === '[60]', JSON.stringify(regras));
+  conferir('aluno: prescrição sem execução não gera evolução (registro do app só com a meta; registro antigo do professor sem séries feitas)', JSON.stringify(regras.soMetaApp) === '[null]' && JSON.stringify(regras.soMetaProf) === '[null]', JSON.stringify(regras));
   conferir('aluno: sem erro de JavaScript', erros.length === 0, erros.join(' | '));
   await ctx.close();
 }
@@ -159,10 +179,16 @@ async function professor(browser, html) {
     try { await aluno(browser, anterior.files['index.html']); } catch (_) { falhas++; }
     const ctlAluno = falhas; falhas = 0;
     try { await professor(browser, anterior.files['professor.html']); } catch (_) { falhas++; }
-    const ctlProf = falhas; mudo = false; falhas = reais;
+    const ctlProf = falhas; falhas = 0;
+    // Controle adicional (PR #331): a referência 1.12.382, anterior ao #327, não soma o tempo feito da prancha: o roteiro do aluno reprova.
+    const ref382 = L.referenciaEfetiva(L.lerJson(path.join(root, 'equipe/canonico/manifesto.json')));
+    const usa382 = ref382.version === '1.12.382' && !process.argv.includes('--sem-controle-382');
+    if (usa382) { try { await aluno(browser, ref382.files['index.html']); } catch (_) { falhas++; } }
+    const ctl382 = falhas; mudo = false; falhas = reais;
     console.log('Controle: páginas do ' + anterior.version + ' (anteriores à mudança)');
     conferir('controle aluno: no ' + anterior.version + ' o roteiro reprova (' + ctlAluno + ' verificações)', ctlAluno > 0);
     conferir('controle professor: no ' + anterior.version + ' o roteiro reprova (' + ctlProf + ' verificações)', ctlProf > 0);
+    if (usa382) conferir('controle aluno: na referência 1.12.382 (antes do #327) o roteiro reprova (' + ctl382 + ' verificações)', ctl382 > 0);
   } finally { await browser.close(); }
   console.log(falhas ? 'RESULTADO: REPROVADO (' + falhas + ')' : 'RESULTADO: APROVADO');
   process.exit(falhas ? 1 : 0);
