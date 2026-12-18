@@ -1,0 +1,20 @@
+html body .ws-set-table .ws-time-button {color:var(--ac-accent,var(--purple))!important;
+ background:transparent!important;border:2px solid var(--ac-accent,var(--purple))!important;
+ touch-action:manipulation;min-width:46px;width:fit-content;padding:0 4px;border-radius:48px}
+html body .ws-set-table .ws-time-button.is-running {background:var(--ac-accent,var(--purple))!important;color:white!important;outline:none}
+html body .ws-set-table .ws-seconds {display:grid;place-items:center;min-height:44px;box-sizing:border-box;
+ border-radius:9px;border:1px solid var(--ac-line,var(--line));font-weight:650;font-variant-numeric:tabular-nums}
+html body .ws-set-table input[hidden] {display:none!important}
+html body .ws-set-table:has(.ws-time-cell) :is(.ws-set-columns,.ws-set-row) {
+ grid-template-columns:11fr 29fr 19fr 26fr 15fr;gap:3px;align-items:center}
+html body .ws-set-table:has(.ws-time-cell) .ws-set-columns {text-align:center}
+html body .ws-set-table:has(.ws-time-cell) .ws-set-columns>span {line-height:1.3;overflow-wrap:normal}
+html body .ws-set-table:has(.ws-time-cell) .ws-set-previous {border:0;background:none;font-size:14px}
+
+html body .ws-set-table .ws-set-row.is-done .ws-time-button:disabled {
+ opacity:1!important;color:var(--ac-text,var(--text))!important;border-color:var(--ac-line,var(--line))!important
+}
+@media(max-width:360px) {
+ html body .ws-set-table:has(.ws-time-cell) .ws-set-columns {font-size:calc(.60rem * var(--ap-ts,1))}
+}
+

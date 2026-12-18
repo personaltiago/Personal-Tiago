@@ -1,0 +1,118 @@
+{
+ "versao": "1.12.384",
+ "sequencia": 490,
+ "titulo": "Tempo realizado por série",
+ "base": {
+  "referencia": "pacote-1-12-382-aluno-corrige-o-proprio-cadastro",
+  "impressao": "077c257878b2b363172853a833f8ff6aa5468f06e0dc9684423c14e0b5899278"
+ },
+ "pedido": "17/12/2026. Cronômetro e tempo efetivamente realizado por série no professor e no aluno. Somente rascunho, testes e prévias. Sem aprovação de publicação, assinatura ou merge.",
+ "gerador": "tools/series-tempo/gerar.cjs",
+ "alteracoes": [
+  {
+   "pagina": "index.html",
+   "id": "ap-servidor-firebase",
+   "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+   "depois": "03f75edbba7435daecf7cea1ab2a3275f11871f7125caa2ce06119dfb3a3d5f2",
+   "motivo": "Preserva os segundos validados de séries concluídas na ida e volta do registro."
+  },
+  {
+   "pagina": "index.html",
+   "id": "exercise-execution-css",
+   "antes": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
+   "depois": "19d27e31cbce8d06c3562846013898361ccd8878b402afd00b7a6a9a96fff323",
+   "motivo": "Grade temporizada do aluno e botão com cor do tema."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-cardio-student",
+   "antes": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
+   "depois": "ed1f5f984c529a3045039540e6d739a9d9f252245a562c53e17a6fc9ddb653f3",
+   "motivo": "Impede iniciar o cardio durante uma série em andamento."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-ui",
+   "antes": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
+   "depois": "59103c4946b8bde14effded73be882f6fefef77771291ffa3ff6ec9f43ccdc2f",
+   "motivo": "Cronômetro do aluno por prescrição. Conserva a ordem, os pesos, a sessão e o descanso."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-student-finish-control",
+   "antes": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
+   "depois": "075e9188b340f934a79331a3d78216bb092f3745d98dcdb33785414244688d74",
+   "motivo": "Impede finalizar com série ativa. Grava e mostra o realizado."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-evolucao-primeira-carga",
+   "antes": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
+   "depois": "6eac0f2d485986410152374b98088393054796fc20eaf4591a00ebc283518616",
+   "motivo": "Resumo da evolução em segundos nas séries sem peso."
+  },
+  {
+   "pagina": "index.html",
+   "id": "ap-progress-sync-source",
+   "antes": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
+   "depois": "0849c8e5a2385220e266a332505c56be6efac855a3e7afeccdfc3adfceed3f77",
+   "motivo": "Separa segundos de metas e pesos na sincronização e evolução."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-servidor-firebase",
+   "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+   "depois": "03f75edbba7435daecf7cea1ab2a3275f11871f7125caa2ce06119dfb3a3d5f2",
+   "motivo": "Preserva os segundos validados de séries concluídas na ida e volta do registro."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-workout-timed-series-css",
+   "antes": "94d8932770cba7482800101ff7e724eb182dc91996a0c258a1eb9b16d5fbea16",
+   "depois": "86a4480258c629bd703b4a91cf484610a77aff16003f9fb89200565c9ee0043b",
+   "motivo": "Contraste, grade e campos somente para leitura."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-workout-timed-series",
+   "antes": "2df710a285bbc2cd43500646c19aa89e842010935cb9f34c4e2df858156310de",
+   "depois": "80985fe13aa7e4a5dbc9370c23ed4bfb8f29d1e53bf3d1a8ce686530be3803c8",
+   "motivo": "Início local sem redesenhar o painel, atualização da tabela e parada."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-workout-previous-series",
+   "antes": "6b515bd724c5e868947d0973a5d700b638c5f8a60f3536159ddaf18f49d48336",
+   "depois": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
+   "motivo": "Inclui histórico online já disponível para o aluno da ficha."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-student-progress-model",
+   "antes": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
+   "depois": "2d610ec043d2db3ea3e7b0d2f890d85ce95d218fda01c2c4f7824c8344ac86a0",
+   "motivo": "Preserva o tempo realizado do aluno por série."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-teacher-student-progress",
+   "antes": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
+   "depois": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
+   "motivo": "Leitura de séries online e evolução em segundos, separada da carga e do cardio."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "ap-workout-corrections",
+   "antes": "fd9e09c52e9c318fc631fdb087fd02e4e15627ac83cc3262063c5a382b4ebb5d",
+   "depois": "404963fdce3e38506a366272cd22143a1042f7e188e5444df7e6f75d4dcacb80",
+   "motivo": "Conclusão via cronômetro ou Feito, preservando a rotina de descanso."
+  },
+  {
+   "pagina": "professor.html",
+   "id": "#fora-dos-blocos",
+   "antes": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
+   "depois": "a6af32f00a4b2d156c19dfc421b2c2888e249a7b8215b2f81aacf5c95cfbeb99",
+   "motivo": "Cabeçalho, campos da tabela e carga prescrita no bi-set do professor."
+  }
+ ]
+}

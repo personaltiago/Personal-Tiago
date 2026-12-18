@@ -1,0 +1,70 @@
+name: Atualização consolidada 1.12.388 • testes individuais e de integração
+
+# Refaz o pacote 1.12.388 a partir da referência do manifesto e confere que é byte a byte o da raiz; depois roda sobre ele o teste de
+# cada PR reunido (#323, #328, #329, #330, #327) e os testes de integração. Dados fictícios, rede externa bloqueada no Chromium.
+# Só lê o repositório: não assina, não publica, não acessa Firebase real nem dados de alunos.
+on:
+  pull_request:
+    paths:
+      - 'AgendaPersonal-1.12.388-*.agenda.json'
+      - 'tools/gerar-38[3-8].cjs'
+      - 'tools/series-tempo/**'
+      - 'tools/backup-base-sincronizacao-383/**'
+      - 'tools/backup-protegido-384/**'
+      - 'tools/exclusoes-intencionais-386/**'
+      - 'tools/trava-web-locks-387/**'
+      - 'equipe/testes/integracao-388/**'
+      - 'equipe/testes/navegador/integracao-388/**'
+      - 'equipe/testes/navegador/backup-base-sincronizacao-383/**'
+      - 'equipe/testes/navegador/backup-protegido-384/**'
+      - 'equipe/testes/navegador/exclusoes-386/**'
+      - 'equipe/testes/navegador/trava-web-locks-387/**'
+      - '.github/workflows/testar-integracao-388.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testar-integracao-388-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integracao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PACOTE: AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: O pacote da raiz é exatamente o que o gerador monta a partir da referência
+        run: |
+          node -e "const G=require('./tools/gerar-388.cjs'),fs=require('fs'),c=require('crypto');const a=JSON.stringify(G.gerar(G.referencia())),b=fs.readFileSync(process.env.PACOTE,'utf8');const h=s=>c.createHash('sha256').update(s).digest('hex');console.log('gerado',h(a),'raiz',h(b));if(a!==b)process.exit(1)"
+      - name: Integração estática (blocos, ordem dos PRs, áreas protegidas, compilação)
+        run: node --test equipe/testes/integracao-388/integracao.test.cjs
+      - name: Playwright (Chromium)
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: '#323 backup restaurado não apaga a conta'
+        run: node equipe/testes/navegador/backup-base-sincronizacao-383/backup-base-chrome.cjs "$PACOTE"
+      - name: '#328 backup com senha obrigatória e backups antigos'
+        run: node equipe/testes/navegador/backup-protegido-384/backup-protegido-chrome.cjs "$PACOTE"
+      - name: '#329 exclusões intencionais (modelo e Chromium)'
+        run: |
+          MARCAS_PACOTE="$PACOTE" node --test equipe/testes/exclusoes-intencionais/modelo-marcas.test.cjs
+          node equipe/testes/navegador/exclusoes-386/exclusoes-chrome.cjs "$PACOTE"
+      - name: '#330 trava da sincronização com Web Locks'
+        run: node equipe/testes/navegador/trava-web-locks-387/trava-chrome.cjs "$PACOTE"
+      - name: '#327 cronômetro das séries, Realizado (s), histórico, cargas e cores'
+        run: node tools/series-tempo/teste.cjs "$PACOTE"
+      - name: Integração no Chromium (senha + marcas + restauração + trava, com controles)
+        run: node equipe/testes/navegador/integracao-388/integracao-chrome.cjs "$PACOTE"
+      - name: Backup e restauração completos (#320) sobre o 1.12.388
+        run: node equipe/testes/backup-dados/backup-navegador.cjs --pacote "$PACOTE"

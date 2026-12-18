@@ -116,6 +116,7 @@
   "AgendaPersonal-1.12.380-Foto-Do-Aluno-Encaixada-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1679,6 +1680,23 @@
     "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 50111524107 (sucesso), 17/12/2026, a pedido do Tiago (\"é só você publicar para os alunos\"). Regras do Firestore publicadas pelo Tiago antes, no Cloud Shell (Deploy complete). Não instalado no app do professor: sem ele, a agenda do professor não recebe as correções automaticamente.",
     "instalado": "sim: o Tiago confirmou em 17/12/2026: \"já instalei no meu aqui\".",
     "validado": "sim, no aparelho, em 17/12/2026: a aluna atualizou o app, corrigiu o nome em Perfil → Editar perfil e salvou; o Tiago confirmou \"Deu certo\". Escopo confirmado: a correção funcionou para a aluna. Não foi detalhado se a agenda do professor também mostrou o nome novo; confirmar com o Tiago antes de dizer que o caminho inteiro foi validado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.388",
+   "sequencia": 494,
+   "arquivo": "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
+   "sha256": "cff700ea6c04aa3be37aa359a93ae99e6bf2dd71cd568eb7c924e2af41cb5fa7",
+   "origem": "main",
+   "titulo": "Backup protegido, sincronização segura e cronômetro das séries",
+   "status": {
+    "proposto": "sim: Claude, 18/12/2026, PR de integração em rascunho (pedido do Tiago de 18/12: uma única atualização consolidada). tools/gerar-388.cjs a partir da referência 1.12.382/488, com as alterações dos PRs #323 (backup restaurado não apaga a conta), #328 (backup protegido por senha), #329 (exclusões intencionais de fichas, treinos feitos e avaliações), #330 (trava com Web Locks) e #327 (cronômetro das séries). Substitui as propostas individuais 1.12.383, 1.12.384, 1.12.386 e 1.12.387 e a numeração provisória do #327, que não foram nem serão assinadas. SHA-256 cff700ea6c04aa3be37aa359a93ae99e6bf2dd71cd568eb7c924e2af41cb5fa7 (21865263 bytes).",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -9462,6 +9480,160 @@
    "depende_de": [
     "pacote-1-12-363-pagamento-pendente-automatico",
     "pacote-1-12-367-meta-por-serie-sem-cartao-tecnica"
+   ]
+  },
+  {
+   "id": "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series",
+   "titulo": "Backup protegido, sincronização segura e cronômetro das séries",
+   "tipo": "pacote-completo",
+   "versao": "1.12.388",
+   "sequencia": 494,
+   "arquivo": "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+     "depois": "03f75edbba7435daecf7cea1ab2a3275f11871f7125caa2ce06119dfb3a3d5f2"
+    },
+    {
+     "pagina": "index.html",
+     "id": "exercise-execution-css",
+     "area": "geral",
+     "antes": "d5afb5ad48fe94896d9a5b348a999999c5afdccb5e0748408cd38c120a36b93d",
+     "depois": "19d27e31cbce8d06c3562846013898361ccd8878b402afd00b7a6a9a96fff323"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-cardio-student",
+     "area": "alunos",
+     "antes": "1c43bd54fb8c1ab8011ce2c21587cbbf015024ca2729a7e4fc69403a2d688e50",
+     "depois": "ed1f5f984c529a3045039540e6d739a9d9f252245a562c53e17a6fc9ddb653f3"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-ui",
+     "area": "alunos",
+     "antes": "b79b11d514c0ac0fd15ca8e744bb5befa66de2fb99ae612c781a03328f194e21",
+     "depois": "59103c4946b8bde14effded73be882f6fefef77771291ffa3ff6ec9f43ccdc2f"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "121284b2fa432a68bc98e529fed8aa92d581ac211825cb452cf7f9957095cd52",
+     "depois": "075e9188b340f934a79331a3d78216bb092f3745d98dcdb33785414244688d74"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-evolucao-primeira-carga",
+     "area": "geral",
+     "antes": "c695aab183f52ca31b7532012131e779d0c276fa39d91a75215dc11a2ef6d64c",
+     "depois": "6eac0f2d485986410152374b98088393054796fc20eaf4591a00ebc283518616"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "c04c768d64824e93aafd52717dac9cb6fdb3a9e67f5fa9786941a85f9d92c3ee",
+     "depois": "0849c8e5a2385220e266a332505c56be6efac855a3e7afeccdfc3adfceed3f77"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-servidor-firebase",
+     "area": "geral",
+     "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
+     "depois": "03f75edbba7435daecf7cea1ab2a3275f11871f7125caa2ce06119dfb3a3d5f2"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-timed-series-css",
+     "area": "professor",
+     "antes": "94d8932770cba7482800101ff7e724eb182dc91996a0c258a1eb9b16d5fbea16",
+     "depois": "86a4480258c629bd703b4a91cf484610a77aff16003f9fb89200565c9ee0043b"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-timed-series",
+     "area": "professor",
+     "antes": "2df710a285bbc2cd43500646c19aa89e842010935cb9f34c4e2df858156310de",
+     "depois": "80985fe13aa7e4a5dbc9370c23ed4bfb8f29d1e53bf3d1a8ce686530be3803c8"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-previous-series",
+     "area": "professor",
+     "antes": "6b515bd724c5e868947d0973a5d700b638c5f8a60f3536159ddaf18f49d48336",
+     "depois": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-progress-model",
+     "area": "evolucao",
+     "antes": "f41090250a08ab86a506f372756345b98f79878626f0672ecef23279eec9ad1c",
+     "depois": "2d610ec043d2db3ea3e7b0d2f890d85ce95d218fda01c2c4f7824c8344ac86a0"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "00d7fe9a5483a7c247bd1c4e1dac6d0e874db2693bd727c0445afe98a8269040",
+     "depois": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-exclusoes-marcas",
+     "area": "geral",
+     "antes": null,
+     "depois": "d340dacab32a0bd7bede88821bed3e32a3e086cbd58b699850636dfb827207b8"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-sync-core",
+     "area": "geral",
+     "antes": "a81d61e9e6e1dcee0487fbcc47bfe09ef5a44a0b4db87bbd8e82ddb81e7d01fb",
+     "depois": "f863e357f61fe037de49a18b932be9a377f4a54abb423ee73a53d1e7f787b5d2"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-corrections",
+     "area": "professor",
+     "antes": "fd9e09c52e9c318fc631fdb087fd02e4e15627ac83cc3262063c5a382b4ebb5d",
+     "depois": "404963fdce3e38506a366272cd22143a1042f7e188e5444df7e6f75d4dcacb80"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-backup-protegido",
+     "area": "geral",
+     "antes": null,
+     "depois": "c479fcfa406e28c3139a2238950775d976df5953e2c027e82714068031554cdc"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "98c30706c761b6f122eeaf5059666e9a8c38d580612aa0d9c6e6cd41ff736d7d",
+     "depois": "afebd42890cbeecf9c46fff2593f9881a6dd6f5429b8b00caabc436640a36d25"
+    },
+    {
+     "pagina": "avaliacoes.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "51bd5e983d9acce628ccc228ab950ec8e21de27f370418d46ef1a4c3e6fcd2f2",
+     "depois": "7205274dd501043aeca40f502827bfd520b289ed22d499b8d0216cc8f064b261"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-325-treino-em-dupla-dois-intervalos",
+    "pacote-1-12-361-avaliacao-sem-o-compartilhar-do-relatorio",
+    "pacote-1-12-366-mostrar-meta-de-carga-abaixo-do-peso",
+    "pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar",
+    "pacote-1-12-372-inicio-continuar-o-treino-em-andamento",
+    "pacote-1-12-376-treino-confirma-o-tempo-de-treinos-longos",
+    "pacote-1-12-377-evolucao-tempo-do-cardio",
+    "pacote-1-12-382-aluno-corrige-o-proprio-cadastro"
    ]
   }
  ],

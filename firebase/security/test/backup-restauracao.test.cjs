@@ -17,14 +17,21 @@ const EMU='http://127.0.0.1:8089/v1/projects/'+PROJECT+'/databases/(default)/doc
 const ORIGEM='https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
 
 // ---------- código da referência ----------
+// BACKUP_PACOTE=<arquivo.agenda.json> usa um pacote candidato no lugar da referência (ex.: o 1.12.383 em revisão).
 function referencia(){
-  const L=require(path.join(RAIZ,'equipe/canonico/lib.cjs')),M=L.lerJson(path.join(RAIZ,'equipe/canonico/manifesto.json'));
-  const fim=M.pacotes.findIndex(x=>x.arquivo===M.referencia.arquivo);let ini=fim;while(M.pacotes[ini].tipo!=='pacote-completo')ini--;
-  let p=null;for(const x of M.pacotes.slice(ini,fim+1))p=x.tipo==='complemento'?L.aplicarCorrecao(p,L.lerJson(path.join(RAIZ,x.arquivo))):L.lerJson(path.join(RAIZ,x.arquivo));
+  const L=require(path.join(RAIZ,'equipe/canonico/lib.cjs'));let p;
+  if(process.env.BACKUP_PACOTE)p=L.lerJson(path.resolve(RAIZ,process.env.BACKUP_PACOTE));
+  else{const M=L.lerJson(path.join(RAIZ,'equipe/canonico/manifesto.json'));
+    const fim=M.pacotes.findIndex(x=>x.arquivo===M.referencia.arquivo);let ini=fim;while(M.pacotes[ini].tipo!=='pacote-completo')ini--;
+    for(const x of M.pacotes.slice(ini,fim+1))p=x.tipo==='complemento'?L.aplicarCorrecao(p,L.lerJson(path.join(RAIZ,x.arquivo))):L.lerJson(path.join(RAIZ,x.arquivo));}
   const html=p.files['professor.html'];
   const bloco=id=>{const a=html.indexOf('<script id="'+id+'">');assert.ok(a>=0,'bloco ausente: '+id);const i=a+id.length+14;return html.slice(i,html.indexOf('</script>',i));};
   const sync=bloco('ap-teacher-sync-core');
-  return {versao:p.version,ponte:bloco('ap-servidor-firebase'),exclusao:bloco('ap-exclusao-aluno'),modelo:sync.slice(0,sync.indexOf('}(globalThis);')+14)};
+  // Correção do 1.12.383: ao confirmar Sincronizar com a restauração pendente, a base vira o que ela e os dados restaurados têm
+  // em comum (apRestComum). Quando o pacote a tem, o teste usa ESSE código, extraído do pacote, no mesmo ponto do fluxo.
+  const a=sync.indexOf('const apRestFalta='),b=sync.indexOf('\nfunction apRestPreparar(');
+  return {versao:p.version,ponte:bloco('ap-servidor-firebase'),exclusao:bloco('ap-exclusao-aluno'),modelo:sync.slice(0,sync.indexOf('}(globalThis);')+14),
+    comum:a>=0&&b>a?sync.slice(a,b):null};
 }
 const R=referencia();
 const externos=[];let derrubar=null;
@@ -48,6 +55,7 @@ function emulador(alvo,init){
 }
 for(const src of [R.exclusao,R.modelo,R.ponte])new Function('window','globalThis',src)(win,win);
 const M=win.APTeacherSyncModel,D=win.APStudentDeletion;
+const COMUM=R.comum?new Function('e',R.comum+'\nreturn apRestComum;')(M):null;
 assert.ok(M?.merge&&D?.filterIncoming&&win.__AP_SERVIDOR_FIREBASE,'código da referência não carregou');
 
 // ---------- dados fictícios ----------
@@ -82,7 +90,14 @@ async function sincronizar(ap,{semConsultar=null,mutationId,escolha=''}={}){
 // Backup completo = agenda + avaliações do aparelho (o que o APFullBackupCore leva; ver equipe/testes/backup-dados). Restaurar
 // troca a agenda e as avaliações; a base da sincronização (outro banco) fica como estava.
 const backup=ap=>JSON.parse(JSON.stringify(ap.local));
-const restaurar=(ap,b)=>{ap.local=JSON.parse(JSON.stringify(b));};
+const restaurar=(ap,b)=>{ap.local=JSON.parse(JSON.stringify(b));ap.pendente=true;};
+// Botão Sincronizar com a restauração pendente (confirmado): no 1.12.383 prepara a base ANTES de consultar a conta.
+async function sincronizarRestaurado(ap,op){
+  if(ap.pendente&&COMUM&&ap.base)ap.base={revision:ap.base.revision,snapshot:COMUM(ap.base.snapshot,M.snapshot(ap.local.agenda,ap.local.assessments))};
+  ap.pendente=false;let r=await sincronizar(ap,op);
+  if(r.conflitos)r={...(await sincronizar(ap,{...op,escolha:'remote'})),conflitosAntes:r.conflitos}; // o professor mantém a conta nos campos em conflito
+  return r;
+}
 const conta=async()=>(await chamar('GET')).body;
 const temPg=(s,id)=>s.agenda.payments.some(p=>p.id===id),temTreino=(s,id)=>s.agenda.workoutExecutions.some(e=>e.id===id),temAv=(s,date)=>s.assessments.clients.some(c=>c.evaluations?.some(e=>e.date===date));
 
@@ -113,6 +128,7 @@ after(async()=>{
 });
 
 test('referência carregada (ponte, motor de exclusão e modelo de sincronização) e rede isolada',()=>{
+  console.log('# código testado: '+R.versao+(COMUM?' (com a preparação da base do 1.12.383)':' (sem a correção do 1.12.383)'));
   assert.match(R.versao,/^1\.12\.\d+$/);assert.deepEqual(externos,[]);
 });
 
@@ -143,20 +159,38 @@ test('caso 6: aparelho com backup restaurado que envia sem consultar a conta (re
 });
 
 // DEFEITO encontrado por este teste (17/12/2026): a base da reunião (IndexedDB agenda-teacher-sync-{T}) não entra no backup e
-// não é descartada ao restaurar. No MESMO aparelho, depois de restaurar um backup antigo e tocar em Sincronizar, a reunião vê
-// "base com o pagamento novo, aparelho sem ele, conta com ele" como exclusão feita no aparelho: sem conflito, envia e a conta
-// perde o pagamento, o treino e a avaliação feitos depois do backup. Correção em PR separado. Quando corrigido, tirar o todo.
-test('caso 6 / E1: backup antigo restaurado no MESMO aparelho e sincronizado: a conta preserva os dados mais novos',
-  {todo:'DEFEITO PENDENTE (NÃO APROVADO; correção no PR #323, ainda não mesclada): a sincronização depois de restaurar apaga da conta o que foi feito depois do backup (ver ESTADO 17/12/2026)'},async()=>{
+// não era tratada ao restaurar. No MESMO aparelho, depois de restaurar um backup antigo e tocar em Sincronizar, a reunião via
+// "base com o pagamento novo, aparelho sem ele, conta com ele" como exclusão feita no aparelho: sem conflito, enviava e a conta
+// perdia o pagamento, o treino e a avaliação feitos depois do backup. Correção: 1.12.383 (PR #323). Enquanto o código testado
+// não tiver a correção, o caso fica marcado como DEFEITO PENDENTE (todo), nunca como aprovado.
+const PENDENTE=COMUM?false:'DEFEITO PENDENTE (NÃO APROVADO; correção no 1.12.383, PR #323, ainda não mesclada): a sincronização depois de restaurar apaga da conta o que foi feito depois do backup (ver ESTADO 17/12/2026)';
+test('caso 6 / E1: backup antigo restaurado no MESMO aparelho e sincronizado: a conta preserva os dados mais novos',{todo:PENDENTE},async()=>{
   const a1=await inicio();const b=backup(a1);
   a1.local.agenda.payments.push(NOVO_PG);a1.local.agenda.workoutExecutions.push(NOVO_TREINO);a1.local.assessments.clients[0].evaluations.push(NOVA_AV);
   assert.equal((await sincronizar(a1)).status,201);
   restaurar(a1,b); // a base continua a da última sincronização
-  const r=await sincronizar(a1);
+  const r=await sincronizarRestaurado(a1);assert.ok([200,201].includes(r.status),JSON.stringify(r));
   const c=(await conta()).snapshot;
-  assert.ok(r.conflitos||temPg(c,NOVO_PG.id),'a conta perdeu o pagamento feito depois do backup');
-  assert.ok(r.conflitos||temTreino(c,NOVO_TREINO.id),'a conta perdeu o treino feito depois do backup');
-  assert.ok(r.conflitos||temAv(c,NOVA_AV.date),'a conta perdeu a avaliação feita depois do backup');
+  assert.ok(temPg(c,NOVO_PG.id),'a conta perdeu o pagamento feito depois do backup');
+  assert.ok(temTreino(c,NOVO_TREINO.id),'a conta perdeu o treino feito depois do backup');
+  assert.ok(temAv(c,NOVA_AV.date),'a conta perdeu a avaliação feita depois do backup');
+  assert.ok(temPg(a1.local,NOVO_PG.id)&&temTreino(a1.local,NOVO_TREINO.id),'o aparelho não recebeu a agenda reunida');
+});
+
+// Registros apagados de propósito (pedido do Tiago, 17/12): o que estava na conta e no backup e foi apagado na conta DEPOIS da
+// última sincronização deste aparelho (por outro aparelho) não volta; um valor editado depois do backup não volta em silêncio.
+test('caso 6: restaurado no mesmo aparelho: o apagado na conta depois da última sincronização continua apagado e o valor editado não volta',{todo:PENDENTE},async()=>{
+  const a1=await inicio();a1.local.agenda.payments.push({id:'pg-apagar',studentId:'bk-ana',amount:90,paidAt:'2026-12-02'});
+  assert.equal((await sincronizar(a1)).status,201);const b=backup(a1);
+  a1.local.agenda.payments=a1.local.agenda.payments.map(p=>p.id==='pg-1'?{...p,amount:180}:p);assert.equal((await sincronizar(a1)).status,201);
+  // outro aparelho apaga pg-apagar depois da última sincronização deste
+  const a3=aparelho({agenda:VAZIA,assessments:{clients:[]}});assert.equal((await sincronizar(a3)).recebeu,true);
+  a3.local.agenda.payments=a3.local.agenda.payments.filter(p=>p.id!=='pg-apagar');assert.equal((await sincronizar(a3)).status,201);
+  restaurar(a1,b);const r=await sincronizarRestaurado(a1);assert.ok([200,201].includes(r.status),JSON.stringify(r));
+  const c=(await conta()).snapshot;
+  assert.ok(!temPg(c,'pg-apagar'),'o pagamento apagado na conta voltou com o backup');
+  assert.equal(c.agenda.payments.find(p=>p.id==='pg-1').amount,180,'o valor editado depois do backup voltou ao antigo');
+  assert.ok(r.conflitosAntes?.some(x=>x.path.at(-1)==='amount'),'a diferença de valor precisa aparecer como escolha');
 });
 
 test('caso 7: aparelho novo SEM backup recupera tudo só pela cópia da conta',async()=>{
