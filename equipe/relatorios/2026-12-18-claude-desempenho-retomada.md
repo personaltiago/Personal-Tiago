@@ -126,3 +126,59 @@ node equipe/testes/desempenho-retomada/equivalencia-alunos.cjs <original.html> <
 node equipe/testes/regressao/testar-verificador.cjs
 ```
 Os HTMLs saem do pacote da referência (`files['professor.html']`). O candidato é a mudança da seção 5, feita só no mapa do `ap-render-leve`.
+
+---
+
+## 10. Revisão do documento externo e densidade da agenda
+
+**Escopo:** revisão do documento `Agenda Personal — Retorno à tela no Xiaomi` (investigação de 18/12/2026, conteúdo 1.12.388), e medição de 150 alunos com agenda densa. Chromium headless, dados fictícios. Nenhum arquivo do pacote foi alterado.
+
+### 10.1 Afirmações do documento
+
+| Afirmação | Situação |
+|---|---|
+| `active.json` e `previous.json` no armazenamento interno | **Confere** (`UpdateManager.java:106`) |
+| 3 pacotes ≈ 65,6 MB; 5 pacotes ≈ 109,4 MB (21,88 MB cada) | **Confere** (aritmética) |
+| Duas chamadas de `syncNativeAlarms` por retomada (nativa + JS) | **Confere** no código. O documento acerta ao dizer que duas chamadas não provam dois alarmes entregues. |
+| Painel: 146,15 → 91,35 ms (mediana de 10) com redesenhos bloqueados | **Origem do 143 → 91 citado.** O bloqueio foi feito só durante o teste, no Painel, com CPU 4× mais lenta e 30 alunos com 30 aulas por semana em 3 dias. Não é mudança entregue, e o 36% não é ganho do app. |
+| Histórico 3 × 100 registros sem efeito | **Plausível, não testado por mim.** É compatível com a conclusão de que o fator é a agenda, não o histórico. Testado só com 30 alunos. |
+| Alunos: 62,75 → 60,80 ms (pouco efeito) | **Consistente** com a análise: a tela de alunos continua desenhando a lista. |
+| "Até 100 registros por conta" na Conferência | **Não verificado.** Não encontrei o limite no Java nem no JavaScript lido. |
+| Conferência "não contém a versão para reinstalar" | **Não verificado.** |
+| Limpeza por quantidade inexistente em correções individuais | **Não verificado.** |
+| SHA-256 `6e9b1df2…` do pacote assinado, e `7b08d724…` sem a assinatura | **Não verificado.** Exige baixar o artefato do Actions. A conferência é de integridade por hash, não criptográfica, como o documento diz. |
+| Lista de preservação (virada do dia, relógio, treino em andamento, posição da rolagem) | **Correta, e não coberta pelo meu teste de equivalência.** Qualquer mudança no Painel precisa desse teste antes de ser aceita. |
+| Compilação de diagnóstico com registro de tempos | Muda o APK: fica para apresentação separada, como o próprio documento sugere. |
+
+**Nota ao documento:** 7/10. Bem estruturado e honesto sobre os limites. Perde pontos pela manchete de 36% baseada em bloqueio de teste, pela ausência de variação da densidade da agenda e por afirmações específicas sem fonte verificável.
+
+### 10.2 Densidade da agenda: 150 alunos
+
+**Leitura adotada:** "150 aula por dia por aluno" foi lido como **1 aula por dia por aluno** (agenda densa: `repeatDays` com os sete dias). O cenário anterior tinha uma aula por aluno, só hoje. Medição com três repetições por configuração, em processos separados, mediana. Script: `equipe/testes/desempenho-retomada/densidade.cjs`.
+
+| Tela | Agenda | `refreshAgendaState` original | com candidato | Ciclo de retomada original | com candidato |
+|---|---|---:|---:|---:|---:|
+| Painel | uma aula, só hoje | 68,4 ms | 38,2 ms (−44%) | 139,0 ms | 121,3 ms (−13%) |
+| Painel | uma aula por dia | 101,6 ms | 76,0 ms (−25%) | 256,6 ms | 218,0 ms (−15%) |
+| Hoje | uma aula, só hoje | 60,2 ms | 38,0 ms (−37%) | 90,3 ms | 54,3 ms (−40%) |
+| Hoje | uma aula por dia | 77,2 ms | 57,6 ms (−25%) | 127,6 ms | 93,9 ms (−26%) |
+| Alunos | uma aula, só hoje | 34,4 ms | 35,9 ms | 50,5 ms | 51,2 ms |
+| Alunos | uma aula por dia | 60,8 ms | 50,4 ms | 93,2 ms | 86,6 ms |
+
+**Leitura:**
+1. **O ganho se mantém com agenda densa, mas é menor em proporção** (−15% a −26% no ciclo do Painel e de Hoje).
+2. **A densidade é o fator maior.** O ciclo do Painel quase dobra (139 → 257 ms) só com a agenda densa, e isso sem nenhuma mudança no código. O custo cresce com o número de ocorrências expandidas por `scheduled()` e por `renderAll()`. Isso não aparecia no relatório até aqui, que variou só o número de alunos.
+3. **Alunos:** a diferença em "uma aula por dia" (60,8 → 50,4 ms) está dentro da dispersão das repetições (53–66 e 48–55 ms). Não deve haver ganho nessa tela, e não há.
+4. **Limite de leitura:** `aulasNaAgenda` marca 150 nos dois cenários, porque o registro é um por aluno com repetição. O número de ocorrências é que muda (7 por semana no cenário denso).
+
+### 10.3 Ressalvas
+
+- Chromium headless em computador. Os milissegundos não valem para o Xiaomi; as proporções, sim, com a ressalva de não ter sido medido em aparelho.
+- Três repetições por configuração. A dispersão do cenário denso no Painel vai de 213 a 229 ms no candidato e de 255 a 264 ms no original (uma execução chegou a 159 ms no `refreshAgendaState`). A conclusão de direção se sustenta; a magnitude exata precisa de mais repetições.
+- Não testado: 30 e 60 alunos com agenda densa, e a combinação de agenda densa com histórico grande.
+
+### 10.4 Consequência para as decisões
+
+- O candidato continua válido como melhoria, mas o ganho real no aparelho pode ser menor que o das simulações de agenda leve.
+- A redução do custo que depende da densidade (ocorrências expandidas a cada `refresh` e cada `renderAll`) é o próximo alvo a medir. Ele não é coberto pelo candidato.
+- Antes de qualquer mudança no Painel, medir no Xiaomi com a agenda real do professor, não com dados sintéticos.
