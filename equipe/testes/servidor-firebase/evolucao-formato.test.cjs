@@ -1,6 +1,7 @@
 'use strict';
-// Evolução publicada pelo professor (PR #331, origem dos tempos realizados): marca measured nos registros com séries feitas, republicação idempotente
-// ao consultar a agenda, gravação condicional e falhas. Roda os blocos REAIS do pacote (ap-exclusao-aluno + ap-servidor-firebase do
+// Evolução publicada pelo professor (PR #331, origem dos tempos realizados): marca measured nos registros com séries feitas, publicação
+// compactada (T7), republicação idempotente ao consultar a agenda, gravação condicional, falhas e concorrência (testes 8 e 9: auditoria
+// independente de 18/12; ponteiro relido para cada documento). Roda os blocos REAIS do pacote (ap-exclusao-aluno + ap-servidor-firebase do
 // professor.html) com um Firestore falso em memória (mesma técnica de ponte.test.cjs). Dados FICTÍCIOS; sem rede.
 // Uso: PACOTE=<arquivo.agenda.json> node --test equipe/testes/servidor-firebase/evolucao-formato.test.cjs
 const {test} = require('node:test'); const assert = require('node:assert/strict');
@@ -12,14 +13,16 @@ const html = JSON.parse(fs.readFileSync(pacoteArq, 'utf8')).files['professor.htm
 const bloco = n => { const b = lib.blocos(html).get(n); assert.ok(b && b.inicio !== undefined, 'bloco ' + n); return html.slice(b.inicio, b.fim); };
 const TEACHER = 'R2EmnDVcvMWt7TjPxOP6DjW1VOn1', ORIGEM = 'https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
 const BASE = 'https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
-const banco = new Map(); let relogio = 0, falharEvolucao = false, gravacoesEvolucao = 0, antesDaGravacao = null, antesDaLeitura = null;
+const banco = new Map(); let relogio = 0, falharEvolucao = false, gravacoesEvolucao = 0, antesDaGravacao = null, antesDaLeitura = null, antesDaLeituraDe = null, interromper = null, pedidoN = 0;
 const docJson = (p, d) => ({name: 'projects/x/databases/(default)/documents/' + p, fields: d.fields, updateTime: d.updateTime});
 async function falso(url, init = {}) {
   if (!url.startsWith(BASE)) return new Response('{"antigo":true}', {status: 200});
+  if (interromper && ++pedidoN === interromper.em) { const f = interromper.f; interromper = null; await f(); }
   const u = new URL(url), p = decodeURIComponent(u.pathname.split('/documents/')[1]), m = (init.method || 'GET').toUpperCase();
   if (falharEvolucao && m !== 'GET' && p.includes('/evolucao/atual')) return new Response('{"error":{"status":"UNAVAILABLE"}}', {status: 503});
   const segs = p.split('/'), colecao = segs.length % 2 === 1;
   if (m === 'GET' && !colecao && p.includes('/evolucao/atual') && antesDaLeitura) { const f = antesDaLeitura; antesDaLeitura = null; await f(p); }
+  if (m === 'GET' && !colecao && antesDaLeituraDe && p === antesDaLeituraDe.p) { const f = antesDaLeituraDe.f; antesDaLeituraDe = null; await f(p); }
   if (m === 'GET' && !colecao) { const d = banco.get(p); return d ? new Response(JSON.stringify(docJson(p, d)), {status: 200}) : new Response('{}', {status: 404}); }
   if (m === 'GET' && colecao) { const f = [...banco.keys()].filter(k => k.startsWith(p + '/') && k.split('/').length === segs.length + 1).sort(); return new Response(JSON.stringify({documents: f.map(k => docJson(k, banco.get(k)))}), {status: 200}); }
   if (m === 'PATCH') { const ex = u.searchParams.get('currentDocument.exists'), ut = u.searchParams.get('currentDocument.updateTime'), atual = banco.get(p);
@@ -65,6 +68,10 @@ test('POST publica no formato novo: séries feitas com a marca measured; prescri
   assert.deepEqual(prancha(j, 't-antigo').targets, ['30', '30', '30']);
   assert.equal(j.find(w => w.teacherRecordId === 't-feito').exerciseRecords.find(e => e.exerciseId === 'g1').measured, undefined, 'convencional não cresce');
   assert.ok(j.every(window.APTeacherEvolutionModel.valid));
+  // T7: publicado compactado (sem rounds 1,2,3…, muscles vazio e bodyWeight null); targets, units, loads e done intactos
+  const k = prancha(j, 't-feito'), w0 = j.find(w => w.teacherRecordId === 't-feito');
+  assert.ok(!('rounds' in k) && !('muscles' in k) && !('bodyWeight' in w0), 'publicado compactado: ' + JSON.stringify(k));
+  assert.deepEqual([k.units, k.loads, k.done, k.sets], [['seconds', 'seconds', 'seconds'], [null, null, null], [true, true, true], 3]);
   assert.equal(prancha(evo('aluna2').json, 't-b').measured, true, 'execução igual à meta continua valendo');
 });
 test('documento antigo (sem a marca) da revisão atual é refeito ao consultar, com gravação condicional; repetir não grava', async () => {
@@ -126,4 +133,55 @@ test('valid recusa a marca incoerente (valor diferente de true, registro sem sé
   const k = w.exerciseRecords.find(e => e.exerciseId === 'k1'), g = w.exerciseRecords.find(e => e.exerciseId === 'g1');
   k.measured = 'sim'; assert.equal(V(w), false); k.measured = 1; assert.equal(V(w), false); k.measured = true;
   g.measured = true; assert.equal(V(w), false, 'marca num registro só de repetições');
+});
+test('auditoria independente (18/12): duas consultas e um envio no meio, com dois alunos; a revisão antiga não pode sobrescrever a evolução mais nova do 2º aluno', async () => {
+  // Defeito do commit 32fcf89: o ponteiro era lido uma vez e guardado para todos os alunos. A aluna1 tinha documento de outra revisão
+  // (ponteiro lido = revisão da consulta); o envio no meio grava o ponteiro novo e depois a evolução nova; a aluna2, já na revisão nova,
+  // era comparada com o ponteiro guardado (antigo), tratada como "atrasada" e sobrescrita (updateTime batia), com 0 pendências.
+  guardado.clear();
+  const d1 = banco.get('usuarios/aluna1/evolucao/atual');
+  banco.set('usuarios/aluna1/evolucao/atual', {fields: {...d1.fields, revision: s('00000000-0000-4000-8000-000000000000')}, updateTime: 't' + (++relogio)});
+  const snap2 = JSON.parse(JSON.stringify(snap)); const b2 = snap2.agenda.workoutExecutions.find(w => w.id === 't-b');
+  b2.exercises[0].performedSets = [seg(48, 1), seg(52, 2)];
+  let revNova = null;
+  antesDaLeituraDe = {p: 'usuarios/aluna2/evolucao/atual', f: async () => { const r = await chamar(TEACHER, '/api/teacher-agenda', {version: 2, baseRevision: rev1, mutationId: 'mutacao-evo-000003', snapshot: snap2}); assert.equal(r.status, 201); revNova = r.body.revision; }};
+  const {g, r} = await consultar();
+  assert.equal(g.body.revision, rev1); assert.ok(revNova && revNova !== rev1, 'o envio do meio aconteceu');
+  assert.equal(evo('aluna2').revision, revNova, 'a evolução da aluna2 continua na revisão nova');
+  assert.deepEqual(prancha(evo('aluna2').json, 't-b').targets, ['48', '52'], 'o aluno recebe 48 e 52 s, não 30 e 30');
+  assert.equal(evo('aluna1').revision, revNova, 'a aluna1 também fica na revisão nova');
+  assert.ok(r.pendentes >= 1, 'a consulta antiga reconhece que não terminou: ' + JSON.stringify(r));
+  assert.notEqual(guardado.get('agenda_evolucao_formato_' + TEACHER), '2:' + rev1, 'sem marca da revisão antiga');
+  rev1 = revNova;
+  const {r: r2} = await consultar(); assert.equal(r2.pendentes, 0); assert.deepEqual(prancha(evo('aluna2').json, 't-b').targets, ['48', '52']);
+});
+test('todas as intercalações: um envio do professor antes de CADA pedido ao Firebase da consulta; nunca fica revisão antiga nem tempo antigo', async () => {
+  // Para cada posição k (1º, 2º, … pedido da consulta: ponteiro, partes, leitura e gravação de cada aluno), outro aparelho envia uma
+  // agenda nova logo antes do pedido k. Depois da consulta, os dois alunos têm de estar na revisão do ponteiro e com os tempos do
+  // envio novo; se a consulta não terminou, tem de dizer que ficou pendente (sem marca). A seguinte não pode deixar pendência.
+  const pedidosDaConsulta = async () => { pedidoN = 0; interromper = {em: Infinity, f: async () => {}}; await consultar(); const n = pedidoN; interromper = null; return n; };
+  const envelhecer = () => { guardado.clear(); for (const [uid, rev] of [['aluna1', '00000000-0000-4000-8000-000000000000'], ['aluna2', null]]) {
+    const d = banco.get('usuarios/' + uid + '/evolucao/atual'), j = JSON.parse(d.fields.json.stringValue); for (const w of j) for (const e of w.exerciseRecords) delete e.measured;
+    banco.set('usuarios/' + uid + '/evolucao/atual', {fields: {...d.fields, json: s(JSON.stringify(j)), ...(rev ? {revision: s(rev)} : {})}, updateTime: 't' + (++relogio)}); } };
+  envelhecer(); const total = await pedidosDaConsulta(); assert.ok(total >= 6, 'pedidos numa consulta: ' + total);
+  let casos = 0;
+  for (let k = 1; k <= total + 1; k++) {
+    envelhecer(); const tempos = [40 + k, 50 + k], snapK = JSON.parse(JSON.stringify(snap));
+    snapK.agenda.workoutExecutions.find(w => w.id === 't-b').exercises[0].performedSets = [seg(tempos[0], 1), seg(tempos[1], 2)];
+    let revNova = null; pedidoN = 0;
+    interromper = {em: k, f: async () => { const r = await chamar(TEACHER, '/api/teacher-agenda', {version: 2, baseRevision: rev1, mutationId: 'mutacao-int-' + String(k).padStart(6, '0'), snapshot: snapK}); assert.equal(r.status, 201, 'envio no pedido ' + k); revNova = r.body.revision; }};
+    const {g, r} = await consultar(); interromper = null;
+    if (!revNova) { assert.equal(k, total + 1); assert.equal(r.pendentes, 0); continue; }   // depois do último pedido: consulta normal
+    const ponteiro = banco.get('professor/' + TEACHER + '/agenda/atual').fields.revision.stringValue; assert.equal(ponteiro, revNova);
+    for (const uid of ['aluna1', 'aluna2']) assert.equal(evo(uid).revision, revNova, 'pedido ' + k + ': ' + uid + ' ficou na revisão antiga');
+    assert.deepEqual(prancha(evo('aluna2').json, 't-b').targets, tempos.map(String), 'pedido ' + k + ': tempos antigos voltaram');
+    if (g.body.revision !== revNova) {   // a consulta respondeu com a revisão antiga: não pode se dar por concluída
+      assert.ok(r.pendentes >= 1, 'pedido ' + k + ': consulta da revisão antiga sem pendência: ' + JSON.stringify(r));
+      assert.notEqual(guardado.get('agenda_evolucao_formato_' + TEACHER), '2:' + g.body.revision, 'pedido ' + k + ': marca da revisão antiga');
+    } else assert.equal(r.pendentes, 0, 'pedido ' + k + ': consulta já na revisão nova');
+    rev1 = revNova; snap.agenda.workoutExecutions = snapK.agenda.workoutExecutions;
+    const {r: r2} = await consultar(); assert.equal(r2.pendentes, 0, 'pedido ' + k + ': a consulta seguinte termina');
+    assert.deepEqual(prancha(evo('aluna2').json, 't-b').targets, tempos.map(String)); casos++;
+  }
+  assert.equal(casos, total, 'intercalações conferidas: ' + casos + ' de ' + total); console.log('# intercalações conferidas: ' + casos);
 });

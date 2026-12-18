@@ -10,7 +10,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '../../../..');
-const G = require(path.join(root, 'tools/gerar-388.cjs'));
+const G = require(path.join(root, 'tools/gerar-388.cjs')), lib = require(path.join(root, 'equipe/canonico/lib.cjs'));
 const pacoteArq = process.argv.slice(2).find(a => a.endsWith('.agenda.json')) || path.join(root, G.ARQUIVO);
 const ANTES_SHA = 'c3661e2ff0a2c6c9dcd32c8b4922c9daa30bfd4ed1968d1fb90b619d5ffa8b67';
 let falhas = 0, mudo = false, reprovadas = [];
@@ -144,13 +144,54 @@ async function compatibilidade(browser, novos) {
   await page.close();
 }
 
+// T7 (auditoria de 18/12): a evolução PUBLICADA vai compactada (sem rounds 1,2,3…, muscles vazio, bodyWeight null). Na página do
+// aluno nova e na antiga (1.12.382), o registro compactado tem de passar na validação e mostrar exatamente o mesmo que o inteiro:
+// evolução (segundos, kg, repetições) e Último treino, inclusive com série pulada (numeração 30 s / — / 32 s).
+function compactadorDoPacote(files) {
+  const h = files['professor.html'], b = lib.blocos(h).get('ap-servidor-firebase'), f = h.slice(b.inicio, b.fim), i = f.indexOf('function compactarEvolucao(');
+  return i < 0 ? null : new Function(f.slice(i, f.indexOf('\n// Documentos da evolução', i)) + '\nreturn compactarEvolucao;')();
+}
+async function equivalencia(browser, files, rotulo, inteiros, compactos) {
+  const {page, erros} = await abrir(browser, files, 'index.html');
+  const r = await page.evaluate(({inteiros, compactos}) => {
+    const M = APTeacherEvolutionModel, plano = {id: 'p1~d1', exercises: [{id: 'k1', name: 'Prancha'}, {id: 'k2', name: 'Sustentação'}, {id: 'g1', name: 'Agachamento'}]};
+    const evo = w => ['cargas', 'repeticoes'].map(tab => APEvolutionReport.report(plano, [w], {tab}).items.map(i => [i.name, i.timed, i.entries.map(e => [e.seconds, e.load, e.totalReps])]));
+    const ult = (caso, w) => { const day = {id: 'd1', name: 'Treino A', exercises: [{id: 'k1', name: 'Prancha', muscles: 'Abdômen', rows: Array.from({length: 3}, () => ({reps: '30 s', load: null, rest: 30}))}]}, id = 'eq-' + caso + '-' + Math.random().toString(36).slice(2);
+      window.__AP_STUDENT_CONTEXT = {role: 'student', storageId: id, area: {enabled: true, studentId: 's1', profile: {name: 'Aluno Teste'}, plans: [{id: 'p1', name: 'Ficha', days: [day]}]}};
+      localStorage.setItem('agenda_teacher_evolution_v1_' + id, JSON.stringify({uid: id, revision: null, at: '', workouts: [w]}));
+      const st = exStore(); st.history = []; exSave(st); exActiveId = 'p1~d1'; exIndex = 0; exView = 'detail'; exTab = 'video'; if (!exGetSession()) exNewSession(exActiveId);
+      document.body.dataset.view = 'exercise'; renderExerciseApp(); renderExerciseDetail(false);
+      return [window.APTeacherEvolution.records().length, [...document.querySelectorAll('#exSingleLoadTable .ap-prior')].map(n => n.textContent.trim())]; };
+    const out = {};
+    for (const k of Object.keys(inteiros)) { const a = inteiros[k], c = compactos[k]; if (!a) continue;
+      out[k] = {valido: M.valid(c), menor: JSON.stringify(c).length <= JSON.stringify(a).length, evo: JSON.stringify(evo(a)) === JSON.stringify(evo(c)), ult: JSON.stringify(ult(k + 'a', a)) === JSON.stringify(ult(k + 'c', c)), ultC: ult(k + 'v', c)[1]}; }
+    return out; }, {inteiros, compactos});
+  const v = Object.values(r);
+  conferir('T7 ' + rotulo + ': registro compactado passa na validação da página', v.length === Object.keys(inteiros).length && v.every(x => x.valido), JSON.stringify(r));
+  conferir('T7 ' + rotulo + ': compactado mostra a mesma evolução (s, kg, repetições) que o inteiro', v.every(x => x.evo), JSON.stringify(r));
+  conferir('T7 ' + rotulo + ': compactado mostra o mesmo Último treino que o inteiro', v.every(x => x.ult), JSON.stringify(r));
+  conferir('T7 ' + rotulo + ': sem erro de JavaScript', erros.length === 0, erros.join(' | '));
+  await page.close(); return r;
+}
+async function compactacao(browser, files, inteiros) {
+  const compactar = compactadorDoPacote(files);
+  if (!conferir('T7 compactação presente na publicação (ap-servidor-firebase)', !!compactar)) return;
+  const compactos = Object.fromEntries(Object.entries(inteiros).map(([k, w]) => [k, compactar(JSON.parse(JSON.stringify(w)))]));
+  conferir('T7 compacta só o previsto: rounds 1,2,3… some, série pulada mantém [1,3], muscles vazio e bodyWeight null somem, o resto igual',
+    !('rounds' in compactos.feito.exerciseRecords[0]) && igual(compactos.pulada.exerciseRecords[0].rounds, [1, 3]) && !('muscles' in compactos.feito.exerciseRecords[0]) && !('bodyWeight' in compactos.feito) &&
+    Object.entries(inteiros).every(([k, w]) => { const c = compactos[k], e = JSON.parse(JSON.stringify(w)); delete e.bodyWeight; for (const x of e.exerciseRecords) { if (x.muscles === '') delete x.muscles; if (x.rounds.every((r, i) => r === i + 1)) delete x.rounds; } return igual(c, e); }), JSON.stringify(compactos.pulada));
+  const novo = await equivalencia(browser, files, 'página do aluno nova (1.12.388)', inteiros, compactos);
+  conferir('T7 Último treino com o compactado (página nova): 22 s / 25 s / 28 s; parcial 30 s / 32 s / —; pulada 30 s / — / 32 s', igual(novo.feito?.ultC, ['22 s', '25 s', '28 s']) && igual(novo.parcial?.ultC, ['30 s', '32 s', '—']) && igual(novo.pulada?.ultC, ['30 s', '—', '32 s']), JSON.stringify(novo));
+  await equivalencia(browser, G.referencia().files, 'página do aluno antiga (1.12.382)', inteiros, compactos);
+}
+
 (async () => {
   const pacote = JSON.parse(fs.readFileSync(pacoteArq, 'utf8'));
   const browser = await chromium.launch({headless: true, args: ['--no-sandbox'], ...(process.env.CHROME ? {executablePath: process.env.CHROME} : {})});
   try {
     console.log('Pacote ' + pacote.version + ' (' + path.basename(pacoteArq) + ')');
     await roteiro(browser, pacote.files);
-    { const p = await abrir(browser, pacote.files, 'index.html'); const novos = await p.page.evaluate(PROF => Object.fromEntries(Object.entries(PROF).map(([k, v]) => [k, APTeacherEvolutionModel.fromTeacher(v)])), PROF); await p.page.close(); await compatibilidade(browser, novos); }
+    { const p = await abrir(browser, pacote.files, 'index.html'); const novos = await p.page.evaluate(PROF => Object.fromEntries(Object.entries(PROF).map(([k, v]) => [k, APTeacherEvolutionModel.fromTeacher(v)])), PROF); await p.page.close(); await compatibilidade(browser, novos); await compactacao(browser, pacote.files, novos); }
     if (!process.argv.includes('--sem-controle')) {
       const antesJson = JSON.stringify(G.gerar(G.referencia(), G.ORDEM, {semTempos: true})), sha = crypto.createHash('sha256').update(antesJson).digest('hex');
       conferir('controle: o pacote anterior à correção foi refeito byte a byte (' + sha.slice(0, 12) + '…)', sha === ANTES_SHA, sha);

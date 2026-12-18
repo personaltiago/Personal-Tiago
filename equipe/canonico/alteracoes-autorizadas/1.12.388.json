@@ -14,8 +14,8 @@
       "pagina": "index.html",
       "id": "ap-servidor-firebase",
       "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
-      "depois": "dc28f82993a6cfa2a8997bdbe15413cbec1a2dcfb6d10816310b7a6ee8028cb5",
-      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova)."
+      "depois": "d755f066ce9775f4bc3e66c38c054347cab1ea5591781035acba051ad43c1feb",
+      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova); auditoria independente de 18/12: ponteiro relido para cada documento (corrige a sobrescrita da evolução mais nova por uma consulta antiga) e publicação compactada (sem rounds 1,2,3…, muscles vazio e bodyWeight null; limite de 850.000 mantido)."
     },
     {
       "pagina": "index.html",
@@ -63,8 +63,8 @@
       "pagina": "professor.html",
       "id": "ap-servidor-firebase",
       "antes": "2bfa5ee4f0aa08f35bdc5ceffa1aa938d969fdef2706beac8bcde6b12c88ba5b",
-      "depois": "dc28f82993a6cfa2a8997bdbe15413cbec1a2dcfb6d10816310b7a6ee8028cb5",
-      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova)."
+      "depois": "d755f066ce9775f4bc3e66c38c054347cab1ea5591781035acba051ad43c1feb",
+      "motivo": "#327: Preserva os segundos validados de séries concluídas na ida e volta do registro. PR #331 (origem dos tempos): mesma marca measured na cópia do modelo usada ao publicar a evolução; republicação idempotente e condicional da evolução da revisão atual ao consultar a agenda (sem gravar a agenda, sem regra nova); auditoria independente de 18/12: ponteiro relido para cada documento (corrige a sobrescrita da evolução mais nova por uma consulta antiga) e publicação compactada (sem rounds 1,2,3…, muscles vazio e bodyWeight null; limite de 850.000 mantido)."
     },
     {
       "pagina": "professor.html",

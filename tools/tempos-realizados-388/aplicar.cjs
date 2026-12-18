@@ -93,11 +93,15 @@ async function atualizarEvolucao(db,snapshot,revision,updatedAt){
  const marca=FORMATO_EVOLUCAO+':'+revision;
  try{if(global.localStorage?.getItem(MARCA_EVOLUCAO)===marca)return {regravados:0,pendentes:0,ja:true}}catch(_){}
  const docs=docsEvolucao(snapshot,revision,updatedAt);if(!docs)return {regravados:0,pendentes:1};
- let regravados=0,pendentes=0,ponteiro;
+ let regravados=0,pendentes=0;
  for(const [uid,doc] of docs){
   try{const p='usuarios/'+uid+'/evolucao/atual',atual=await db.get(p);
    if(!atual){if(await db.gravar(p,doc,null))regravados++;else pendentes++;continue}
-   if(atual.revision!==revision){if(ponteiro===undefined)ponteiro=(await db.get('professor/'+TEACHER+'/agenda/atual'))?.revision||'';if(ponteiro!==revision){pendentes++;continue}}
+   // Ponteiro relido para CADA documento de outra revisão, depois de ler o documento (auditoria de 18/12: guardado uma vez só, um
+   // envio no meio fazia a revisão antiga sobrescrever a nova de outro aluno). Todo envio grava e confere o ponteiro ANTES de
+   // publicar a evolução; então documento da revisão X implica ponteiro X ou mais novo, e ponteiro igual ao desta revisão prova
+   // que o documento é o atrasado.
+   if(atual.revision!==revision){const ponteiro=(await db.get('professor/'+TEACHER+'/agenda/atual'))?.revision||'';if(ponteiro!==revision){pendentes++;continue}}
    if(atual.revision===doc.revision&&atual.updatedAt===doc.updatedAt&&atual.studentId===doc.studentId&&atual.bloqueio===doc.bloqueio&&atual.json===doc.json)continue;
    if(await db.gravar(p,doc,atual.__updateTime))regravados++;else pendentes++;
   }catch(_){pendentes++}
@@ -105,6 +109,18 @@ async function atualizarEvolucao(db,snapshot,revision,updatedAt){
  if(!pendentes)try{global.localStorage?.setItem(MARCA_EVOLUCAO,marca)}catch(_){}
  return {regravados,pendentes};
 }`;
+// T7 (auditoria de 18/12, compactação): a evolução publicada não leva o que todo leitor já supõe quando falta. Só três casos,
+// conferidos em todos os leitores do 1.12.382 e do 1.12.388 (página do aluno): rounds igual a 1, 2, 3… (os leitores usam índice+1;
+// numeração com série pulada continua indo), muscles vazio (nenhum leitor dos registros do professor usa) e bodyWeight null (o único
+// leitor filtra por Number.isFinite). O validador das duas versões não exige esses campos. fromTeacher não muda (prévia e leituras
+// locais continuam com o registro inteiro). reps e durationKnown ficam: normalize copia reps e "durationKnown ausente" vale "conhecida".
+const COMPACTAR_ANTES = "{const w=model.fromTeacher(raw);if(w&&!unique.has";
+const COMPACTAR_DEPOIS = "{const w=compactarEvolucao(model.fromTeacher(raw));if(w&&!unique.has";
+const COMPACTAR_FUNCAO_ANTES = "// Documentos da evolução de cada aluno com conta (o cálculo que publicarEvolucao sempre fez), sem gravar.\n";
+const COMPACTAR_FUNCAO_DEPOIS = "// Registro publicado sem o que os leitores já supõem quando falta (PR #331): rounds 1,2,3…, muscles vazio, bodyWeight null.\n" +
+  "function compactarEvolucao(w){if(!w||!Array.isArray(w.exerciseRecords))return w;const c={};for(const k of Object.keys(w))if(!(k==='bodyWeight'&&w[k]===null))c[k]=w[k];\n" +
+  " c.exerciseRecords=w.exerciseRecords.map(e=>{const o={};for(const k of Object.keys(e)){if(k==='muscles'&&e[k]==='')continue;if(k==='rounds'&&Array.isArray(e[k])&&e[k].every((r,i)=>r===i+1))continue;o[k]=e[k]}return o});return c}\n" +
+  COMPACTAR_FUNCAO_ANTES;
 const GET_ANTES = "  return resposta({available:true,revision:record.revision,snapshot:outgoing,updatedAt:record.updatedAt});";
 const GET_DEPOIS = "  global.__apEvolucaoFormato=atualizarEvolucao(db,outgoing,record.revision,record.updatedAt).catch(()=>({regravados:0,pendentes:1}));\n" + GET_ANTES;
 
@@ -114,6 +130,8 @@ function servidor(html, rotulo) {
   h = trocaNoBloco(h, 'ap-servidor-firebase', PUBLICAR_ANTES, PUBLICAR_DEPOIS, rotulo + ' T6 docsEvolucao');
   h = trocaNoBloco(h, 'ap-servidor-firebase', PUBLICAR_FIM_ANTES, PUBLICAR_FIM_DEPOIS, rotulo + ' T6 atualizarEvolucao');
   h = trocaNoBloco(h, 'ap-servidor-firebase', GET_ANTES, GET_DEPOIS, rotulo + ' T6 GET');
+  h = trocaNoBloco(h, 'ap-servidor-firebase', COMPACTAR_ANTES, COMPACTAR_DEPOIS, rotulo + ' T7 compactação');
+  h = trocaNoBloco(h, 'ap-servidor-firebase', COMPACTAR_FUNCAO_ANTES, COMPACTAR_FUNCAO_DEPOIS, rotulo + ' T7 função');
   return h;
 }
 
