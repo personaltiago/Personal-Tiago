@@ -760,11 +760,11 @@
     },
     "1.12.389": {
       "proposto": "sim: Codex, 18/12/2026, rascunho sobre 1.12.388/494. Retomada do painel, lista de alunos e histórico expansível. Gerador tools/gerar-389.cjs.",
-      "aprovado": "não",
-      "assinado": "não",
-      "publicado": "não",
-      "instalado": "não",
-      "validado": "não"
+      "aprovado": "sim: Tiago autorizou a mesclagem e a assinatura para teste no Xiaomi. PR #336, d773601, merge a12b683.",
+      "assinado": "sim: pré-lançamento conteudo-50422895294-1. SHA-256 e6e205edaada1d15f9a9c5d9c6f71b54e5db9b0586c00cf8f9774c47d5c7da17.",
+      "publicado": "não: teste do professor, sem distribuição para alunos.",
+      "instalado": "sim: captura da Conferência enviada pelo Tiago em 18/12/2026 mostra 1.12.389 em uso.",
+      "validado": "não: desempenho no Xiaomi ainda não confirmado."
     }
   },
   "pendencias": [
