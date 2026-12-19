@@ -117,6 +117,7 @@
   "AgendaPersonal-1.12.381-Video-Repetido-Nao-Salva-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1695,6 +1696,23 @@
     "aprovado": "sim: o Tiago escreveu \"AUTORIZAÇÃO FINAL — PR #331 … Autorizo a mesclagem do PR #331 e a assinatura automática da atualização consolidada para que eu possa realizar o teste físico no meu Xiaomi. Commit aprovado: 8d810b9\" (18/12/2026), com o SHA-256 7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3; CI verde (9 de 9); PR #331 mesclado (squash 9adc1dc).",
     "assinado": "sim: execução 50328556942 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-50328556942-1: AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar-Assinado.agenda.json, 21880332 bytes, SHA-256 6e9b1df261a6b3c94260f6a345390a20e7da9890b22b5db88380d2dc27fa6b8f; assinatura válida com o certificado do APK 1.216 (SHA-256 11:66:C0:B2…6C:11) e, sem a assinatura, idêntico ao aprovado 7b08d724… (conferido pelo Claude em 18/12/2026).",
     "publicado": "não: o Tiago não autorizou publicar para os alunos; aguarda o teste físico no Xiaomi e uma autorização separada.",
+    "instalado": "não",
+    "validado": "não"
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.389",
+   "sequencia": 495,
+   "arquivo": "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
+   "sha256": "2bea3389da7e8b023705927362fca0a1746b4a130fe8c158804a0fccf0d822b3",
+   "origem": "main",
+   "titulo": "Retomada do painel e histórico de atualizações",
+   "status": {
+    "proposto": "sim: Codex, 18/12/2026, rascunho sobre 1.12.388/494. Retomada do painel, lista de alunos e histórico expansível. Gerador tools/gerar-389.cjs.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
     "instalado": "não",
     "validado": "não"
    }
@@ -9735,6 +9753,42 @@
     "pacote-1-12-376-treino-confirma-o-tempo-de-treinos-longos",
     "pacote-1-12-377-evolucao-tempo-do-cardio",
     "pacote-1-12-382-aluno-corrige-o-proprio-cadastro"
+   ]
+  },
+  {
+   "id": "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes",
+   "titulo": "Retomada do painel e histórico de atualizações",
+   "tipo": "pacote-completo",
+   "versao": "1.12.389",
+   "sequencia": 495,
+   "arquivo": "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-release-center",
+     "area": "geral",
+     "antes": "2ea9a2cf58fc34aff1b8c1784ea2a2a67d84d822882cdb47a974e6e54892f5d1",
+     "depois": "cd62049f87426e385ce3bc9a1f681a9c10268125a528408f0170d18e1a8e9651"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-render-leve",
+     "area": "geral",
+     "antes": "f889545d2e8960b6fade5d984163c13dbb4c9a7bbafcbf3218a172137e2be26a",
+     "depois": "b2d06e11e559388ef4af47d6ced5346f2bbab50fd443618a914bfd93f5375fb6"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
+     "depois": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-347-salvar-ainda-mais-rapido-com-muitos-alunos",
+    "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
    ]
   }
  ],

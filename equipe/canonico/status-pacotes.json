@@ -757,6 +757,14 @@
       "publicado": "não: o Tiago não autorizou publicar para os alunos; aguarda o teste físico no Xiaomi e uma autorização separada.",
       "instalado": "não",
       "validado": "não"
+    },
+    "1.12.389": {
+      "proposto": "sim: Codex, 18/12/2026, rascunho sobre 1.12.388/494. Retomada do painel, lista de alunos e histórico expansível. Gerador tools/gerar-389.cjs.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [

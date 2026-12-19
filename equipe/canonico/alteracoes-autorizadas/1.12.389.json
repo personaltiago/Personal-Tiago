@@ -1,0 +1,37 @@
+{
+  "versao": "1.12.389",
+  "sequencia": 495,
+  "titulo": "Retomada do painel e histórico de atualizações",
+  "base": {
+    "referencia": "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series",
+    "impressao": "e231bc6aa63f7632e1b339e054dd1f157631fd30884a5d99ef39b23831846afa"
+  },
+  "pedido": "Tiago, 18/12/2026. Preparar e testar em PR de rascunho a lista sob demanda, o painel com menos desenhos na retomada e a Conferência com cinco instalações e histórico completo. Sem autorização para mesclar, assinar ou publicar.",
+  "aprovado_por": "Pendente de aprovação final do Tiago.",
+  "gerador": "tools/gerar-389.cjs sobre a referência 1.12.388/494",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-release-center",
+      "antes": "2ea9a2cf58fc34aff1b8c1784ea2a2a67d84d822882cdb47a974e6e54892f5d1",
+      "depois": "cd62049f87426e385ce3bc9a1f681a9c10268125a528408f0170d18e1a8e9651",
+      "motivo": "Apresentar cinco instalações, incluindo a ativa, com controle para expandir e recolher. Mantém o armazenamento por conta."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-render-leve",
+      "antes": "f889545d2e8960b6fade5d984163c13dbb4c9a7bbafcbf3218a172137e2be26a",
+      "depois": "b2d06e11e559388ef4af47d6ced5346f2bbab50fd443618a914bfd93f5375fb6",
+      "motivo": "Adiar a lista de alunos fora da tela durante renderAll. A entrada em Alunos continua a montar a lista."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "#fora-dos-blocos",
+      "antes": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
+      "depois": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b",
+      "motivo": "Na retomada, reaproveitar o painel entre quadros somente com dados e situações de aula equivalentes. Mantém rótulos, rotinas periódicas, virada do dia e alarmes."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
