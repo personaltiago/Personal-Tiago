@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**18/12/2026 · Proposta 1.12.390/496 para revisão.** O gerador tools/gerar-390.cjs parte da 1.12.389/495 e altera apenas ap-release-center em index.html. O APK não aceita esse bloco por área. SHA-256 do candidato sem assinatura eb897904a8a26f04e75d8a910600beae9c9ec2cc36cc7f787f3d4e0ca5e6d84f. Em cada conta do professor, após reconhecer a instalação, ficam a versão ativa e até quatro registros anteriores. A redução é permanente para os registros descartados. Voltar à versão anterior não recompõe a lista. Pacotes de recuperação, dados dos alunos e Downloads não são alterados. [Teste, escopo e reprodução](testes/navegador/historico-390/LEIA-ME.md). Em Chromium, 100 registros passaram a cinco. Mecanismo real com 298 verificações e 15 correções mantidas, 18 oficiais e 46 controles do verificador aprovados. Sem assinatura, instalação ou publicação da 390. Somente após autorização e assinatura, importar sobre a 389 e conferir a lista. Para reverter o aplicativo, usar Restaurar versão anterior e conferir a 389.
+
 ## 18/12/2026 · Registro da 1.12.389/495 no Xiaomi
 
 - Tiago autorizou a mesclagem e a assinatura para testar no Xiaomi. O [PR #336](https://github.com/personaltiago/Personal-Tiago/pull/336) passou pelos quatro controles em d773601 e entrou na main em a12b683. A autorização inicial e a decisão posterior constam de [1.12.389.json](canonico/alteracoes-autorizadas/1.12.389.json). Nenhuma autorização para distribuir aos alunos.

@@ -1,0 +1,23 @@
+{
+  "versao": "1.12.390",
+  "sequencia": 496,
+  "titulo": "Histórico de cinco instalações",
+  "base": {
+    "referencia": "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes",
+    "impressao": "4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528"
+  },
+  "pedido": "Tiago, 18/12/2026. Preparar a exclusão dos registros antigos da Conferência, mantendo apenas cinco, sem botão de histórico completo. Preservar a restauração anterior. Sem autorização para mesclar, assinar ou publicar esta versão.",
+  "aprovado_por": "Pendente de aprovação final do Tiago.",
+  "gerador": "tools/gerar-390.cjs sobre a referência 1.12.389/495",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-release-center",
+      "antes": "cd62049f87426e385ce3bc9a1f681a9c10268125a528408f0170d18e1a8e9651",
+      "depois": "5855bb28d38e6397c64d9d66da41a5e9ad9876598a9542ead617a28c6c16c25b",
+      "motivo": "Reduzir o histórico local da conta do professor para a instalação ativa e até quatro anteriores, inclusive na migração. Retirar o botão de expansão. Não altera pacotes, dados de alunos ou recuperação."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
