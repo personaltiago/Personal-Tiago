@@ -6,8 +6,8 @@
     "referencia": "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series",
     "impressao": "e231bc6aa63f7632e1b339e054dd1f157631fd30884a5d99ef39b23831846afa"
   },
-  "pedido": "Tiago, 18/12/2026. Preparar e testar em PR de rascunho a lista sob demanda, o painel com menos desenhos na retomada e a Conferência com cinco instalações e histórico completo. Sem autorização para mesclar, assinar ou publicar.",
-  "aprovado_por": "Pendente de aprovação final do Tiago.",
+  "pedido": "Tiago, 18/12/2026. Preparar e testar em PR de rascunho a lista sob demanda, o painel com menos desenhos na retomada e a Conferência com cinco instalações e histórico completo. O pedido inicial limitava-se ao rascunho. A autorização posterior cobre a mesclagem e a assinatura para teste no Xiaomi. Publicação para os alunos não autorizada.",
+  "aprovado_por": "Tiago, em 18/12/2026, na conversa do projeto no ChatGPT. “Sim, mesclar e assinar a 1.12.389 para testar no Xiaomi”. PR #336, commit d773601279df254e0d7a8ea57ec300fa33012ffc, mesclado em a12b6837967ff2e3cabd83b764683171d03c980f. Sem autorização para distribuir aos alunos.",
   "gerador": "tools/gerar-389.cjs sobre a referência 1.12.388/494",
   "alteracoes": [
     {
