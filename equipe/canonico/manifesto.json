@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.382",
-  "sequencia": 488,
-  "arquivo": "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
-  "sha256": "c33fc229ca3a45a89ac83cc193955d72ecdf4dcbc92d164b51fbcdcdc3bc73a1",
+  "versao": "1.12.389",
+  "sequencia": 495,
+  "arquivo": "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
+  "sha256": "2bea3389da7e8b023705927362fca0a1746b4a130fe8c158804a0fccf0d822b3",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.382 (seq 488), pacote completo assinado (conteudo-50109595492-1), instalado pelo Tiago no app do professor em 17/12/2026 (\"já instalei no meu aqui\"). Inclui tudo até o 1.12.381. Ainda não validado no aparelho (falta uma aluna corrigir o cadastro e a correção chegar na agenda)."
+  "motivo": "1.12.389/495, assinada no pré-lançamento conteudo-50422895294-1 e exibida como “Em uso” na Conferência do Xiaomi do professor em 18/12/2026. A instalação está documentada. A validação física de desempenho permanece pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series",
+  "id": "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
-  "sha256": "7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3",
-  "versao_efetiva": "1.12.388",
-  "sequencia_efetiva": 494,
-  "proxima_versao_livre": "1.12.389",
-  "proxima_sequencia_livre": 495,
-  "impressao": "e231bc6aa63f7632e1b339e054dd1f157631fd30884a5d99ef39b23831846afa"
+  "arquivo": "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
+  "sha256": "2bea3389da7e8b023705927362fca0a1746b4a130fe8c158804a0fccf0d822b3",
+  "versao_efetiva": "1.12.389",
+  "sequencia_efetiva": 495,
+  "proxima_versao_livre": "1.12.390",
+  "proxima_sequencia_livre": 496,
+  "impressao": "4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1696,7 +1696,7 @@
     "aprovado": "sim: o Tiago escreveu \"AUTORIZAÇÃO FINAL — PR #331 … Autorizo a mesclagem do PR #331 e a assinatura automática da atualização consolidada para que eu possa realizar o teste físico no meu Xiaomi. Commit aprovado: 8d810b9\" (18/12/2026), com o SHA-256 7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3; CI verde (9 de 9); PR #331 mesclado (squash 9adc1dc).",
     "assinado": "sim: execução 50328556942 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-50328556942-1: AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar-Assinado.agenda.json, 21880332 bytes, SHA-256 6e9b1df261a6b3c94260f6a345390a20e7da9890b22b5db88380d2dc27fa6b8f; assinatura válida com o certificado do APK 1.216 (SHA-256 11:66:C0:B2…6C:11) e, sem a assinatura, idêntico ao aprovado 7b08d724… (conferido pelo Claude em 18/12/2026).",
     "publicado": "não: o Tiago não autorizou publicar para os alunos; aguarda o teste físico no Xiaomi e uma autorização separada.",
-    "instalado": "não",
+    "instalado": "sim: em 18/12/2026, a Conferência do professor mostrou a 1.12.388 em uso antes da 1.12.389. Ver também o registro proposto no PR #335.",
     "validado": "não"
    }
   },
@@ -1710,11 +1710,11 @@
    "titulo": "Retomada do painel e histórico de atualizações",
    "status": {
     "proposto": "sim: Codex, 18/12/2026, rascunho sobre 1.12.388/494. Retomada do painel, lista de alunos e histórico expansível. Gerador tools/gerar-389.cjs.",
-    "aprovado": "não",
-    "assinado": "não",
-    "publicado": "não",
-    "instalado": "não",
-    "validado": "não"
+    "aprovado": "sim: Tiago autorizou mesclar e assinar para teste no Xiaomi em 18/12/2026. PR #336, d773601, merge a12b683. Ver alteracoes-autorizadas/1.12.389.json.",
+    "assinado": "sim: execução 50422895294, tentativa 1, assinatura e verificação aprovadas. Pré-lançamento público conteudo-50422895294-1. Arquivo assinado de 21.883.372 bytes, SHA-256 e6e205edaada1d15f9a9c5d9c6f71b54e5db9b0586c00cf8f9774c47d5c7da17.",
+    "publicado": "não: sem autorização de distribuição aos alunos. O pré-lançamento do GitHub é público. Em 18/12/2026, o manifesto de atualização e o site dos alunos ofereciam 1.12.382/488.",
+    "instalado": "sim: captura da Conferência enviada pelo Tiago em 18/12/2026 mostra 1.12.389 em uso.",
+    "validado": "não: a captura confirma instalação e exibição da Conferência. Desbloqueio, resposta ao toque, edição de aluno e cronômetro ainda precisam de validação no Xiaomi."
    }
   }
  ],
@@ -2351,7 +2351,7 @@
     "vezes": 1
    },
    "ap-release-center": {
-    "hash": "2ea9a2cf58fc34aff1b8c1784ea2a2a67d84d822882cdb47a974e6e54892f5d1",
+    "hash": "cd62049f87426e385ce3bc9a1f681a9c10268125a528408f0170d18e1a8e9651",
     "area": "geral",
     "vezes": 1
    },
@@ -3263,7 +3263,7 @@
     "vezes": 1
    },
    "ap-render-leve": {
-    "hash": "f889545d2e8960b6fade5d984163c13dbb4c9a7bbafcbf3218a172137e2be26a",
+    "hash": "b2d06e11e559388ef4af47d6ced5346f2bbab50fd443618a914bfd93f5375fb6",
     "area": "geral",
     "vezes": 1
    },
@@ -3278,7 +3278,7 @@
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
+    "hash": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b",
     "area": "geral",
     "vezes": 1
    }
@@ -4383,6 +4383,10 @@
    {
     "hash": "2ea9a2cf58fc34aff1b8c1784ea2a2a67d84d822882cdb47a974e6e54892f5d1",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "cd62049f87426e385ce3bc9a1f681a9c10268125a528408f0170d18e1a8e9651",
+    "desde": "1.12.389"
    }
   ],
   "index.html|ap-modular-packed": [
@@ -5651,6 +5655,10 @@
    {
     "hash": "5c6de626f7485eb56bed5fe44f9d5e6fe8fafeb034f22b400b71d0e9ca347c68",
     "desde": "1.12.388"
+   },
+   {
+    "hash": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b",
+    "desde": "1.12.389"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -6375,6 +6383,10 @@
    {
     "hash": "f889545d2e8960b6fade5d984163c13dbb4c9a7bbafcbf3218a172137e2be26a",
     "desde": "1.12.347"
+   },
+   {
+    "hash": "b2d06e11e559388ef4af47d6ced5346f2bbab50fd443618a914bfd93f5375fb6",
+    "desde": "1.12.389"
    }
   ],
   "professor.html|ap-busca-debounce": [

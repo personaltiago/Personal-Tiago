@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.382",
-  "motivo_canonico": "1.12.382 (seq 488), pacote completo assinado (conteudo-50109595492-1), instalado pelo Tiago no app do professor em 17/12/2026 (\"já instalei no meu aqui\"). Inclui tudo até o 1.12.381. Ainda não validado no aparelho (falta uma aluna corrigir o cadastro e a correção chegar na agenda).",
+  "canonico": "1.12.389",
+  "motivo_canonico": "1.12.389/495, assinada no pré-lançamento conteudo-50422895294-1 e exibida como “Em uso” na Conferência do Xiaomi do professor em 18/12/2026. A instalação está documentada. A validação física de desempenho permanece pendente.",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -755,16 +755,16 @@
       "aprovado": "sim: o Tiago escreveu \"AUTORIZAÇÃO FINAL — PR #331 … Autorizo a mesclagem do PR #331 e a assinatura automática da atualização consolidada para que eu possa realizar o teste físico no meu Xiaomi. Commit aprovado: 8d810b9\" (18/12/2026), com o SHA-256 7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3; CI verde (9 de 9); PR #331 mesclado (squash 9adc1dc).",
       "assinado": "sim: execução 50328556942 do workflow de assinatura (sucesso, com a conferência de regressão), pré-lançamento conteudo-50328556942-1: AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar-Assinado.agenda.json, 21880332 bytes, SHA-256 6e9b1df261a6b3c94260f6a345390a20e7da9890b22b5db88380d2dc27fa6b8f; assinatura válida com o certificado do APK 1.216 (SHA-256 11:66:C0:B2…6C:11) e, sem a assinatura, idêntico ao aprovado 7b08d724… (conferido pelo Claude em 18/12/2026).",
       "publicado": "não: o Tiago não autorizou publicar para os alunos; aguarda o teste físico no Xiaomi e uma autorização separada.",
-      "instalado": "não",
+      "instalado": "sim: em 18/12/2026, a Conferência do professor mostrou a 1.12.388 em uso antes da 1.12.389. Ver também o registro proposto no PR #335.",
       "validado": "não"
     },
     "1.12.389": {
       "proposto": "sim: Codex, 18/12/2026, rascunho sobre 1.12.388/494. Retomada do painel, lista de alunos e histórico expansível. Gerador tools/gerar-389.cjs.",
-      "aprovado": "não",
-      "assinado": "não",
-      "publicado": "não",
-      "instalado": "não",
-      "validado": "não"
+      "aprovado": "sim: Tiago autorizou mesclar e assinar para teste no Xiaomi em 18/12/2026. PR #336, d773601, merge a12b683. Ver alteracoes-autorizadas/1.12.389.json.",
+      "assinado": "sim: execução 50422895294, tentativa 1, assinatura e verificação aprovadas. Pré-lançamento público conteudo-50422895294-1. Arquivo assinado de 21.883.372 bytes, SHA-256 e6e205edaada1d15f9a9c5d9c6f71b54e5db9b0586c00cf8f9774c47d5c7da17.",
+      "publicado": "não: sem autorização de distribuição aos alunos. O pré-lançamento do GitHub é público. Em 18/12/2026, o manifesto de atualização e o site dos alunos ofereciam 1.12.382/488.",
+      "instalado": "sim: captura da Conferência enviada pelo Tiago em 18/12/2026 mostra 1.12.389 em uso.",
+      "validado": "não: a captura confirma instalação e exibição da Conferência. Desbloqueio, resposta ao toque, edição de aluno e cronômetro ainda precisam de validação no Xiaomi."
     }
   },
   "pendencias": [
