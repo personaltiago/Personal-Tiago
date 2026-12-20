@@ -31,15 +31,14 @@
 
 | # | Onde | O que acontece | Custo medido (150 alunos, headless) |
 |---|---|---|---|
-| 1 | `professor.html` → `refreshAgendaState()`, ligado ao `visibilitychange` | Ao voltar ao app: `load()` (parse do estado, 0,6 ms), `renderAll()` (**62 ms**), `syncNativeAlarms()`. O `renderAll` redesenha **todas as telas**, mesmo as fechadas, e a lista de alunos (`renderStudents`) é sempre desenhada. | 43–64 ms por retomada |
+| 1 | `professor.html` → `refreshAgendaState()`, ligado ao `visibilitychange` | Ao voltar ao app: `load()` (parse do estado, 0,6 ms), `renderAll()` (**62 ms**), `syncNativeAlarms()`. O bloco `ap-render-leve` já evita várias telas fechadas, mas a lista de alunos (`renderStudents`) ainda é montada mesmo fora da tela. | 43–64 ms por retomada |
 | 2 | `ap-waitlist` → handler de `visibilitychange` | Redesenha a lista de espera ao voltar, sem checar se mudou. Não faz parte do `renderAll`, então não é redundante lá. | 13–18 ms |
-| 3a | `professor.html`, `resumeFinanceCountdown()` → `updateClock()` → `renderDashboard()`, ligado a `focus`, `pageshow` e `visibilitychange` | No Painel, três redesenhos do painel além do `renderAll()`: **4 por retomada** na 1.12.388; 1 na 1.12.389. | ~22 ms cada |
 | 3 | `professor.html`, `refresh()` ligado a `focus`, `pageshow` e `visibilitychange` | Três chamadas por retomada, cada uma recalcula `scheduled()` (agenda de dois dias) e reordena a lista. | ~1,5 ms cada |
 | 4 | `MainActivity.onResume` + `refreshAgendaState` | `syncNativeAlarms()` roda **duas vezes** a cada retomada (JS e nativo). **Confirmado no código.** Protegido pelo `CLAUDE.md`: não alterado. | não medido (ponte nativa ausente no navegador) |
 | 5 | `save()` | Regrava o estado inteiro no `localStorage`, chama `renderAll()` e `syncNativeAlarms()` a cada alteração. **Cresce linearmente com os dados.** | 23 → 54 → 109 ms (30 → 60 → 150) |
 | 6 | `setInterval` de 1 s chamando `refresh()` nas telas Alunos e Treinos | Custo baixo: 0,19 ms (30) a 0,56 ms (150) por tick, ou ~0,06% de um núcleo. **A hipótese de que era a causa principal não se sustenta.** | 0,2–0,6 ms por segundo |
 
-**Correção (20/12/2026):** a versão anterior deste parágrafo dizia que o painel só era redesenhado uma vez por retomada. Está errado. Na 1.12.388, `resumeFinanceCountdown()` chama `updateClock()`, que chama `renderDashboard()` quando a tela é o Painel, e ela está ligada a `focus`, `pageshow` e `visibilitychange`. Somada ao `renderAll()` do `refreshAgendaState()`, a retomada no Painel desenha o painel **4 vezes** (medido, 150 alunos, com e sem quadros entre os eventos). A 1.12.389 (PR #336) reduziu para 1. `refresh()` também roda três vezes, mas é barato. O `renderAll()` continua repetido em cada `save()`.
+**Correção da análise de retomada (Codex, 18/12/2026).** Na 1.12.388, com o Painel aberto, `visibilitychange` ao voltar chama `refreshAgendaState` → `renderAll` → `renderDashboard` e depois `resumeFinanceCountdown` → `updateClock` → `renderDashboard`. Um `focus` acrescenta outra passagem pelo relógio. São três desenhos na sequência simulada em Chromium, mesmo com apenas uma chamada de `refreshAgendaState`. `pageshow` também atualiza o relógio e, se `persisted`, chama `refreshAgendaState`. A ordem real no Xiaomi ainda requer medição. O `refresh()` da linha 3 é outra rotina. Ver `professor.html` 5280, 6407 e 7039–7051.
 
 ---
 
@@ -144,8 +143,8 @@ Os HTMLs saem do pacote da referência (`files['professor.html']`). O candidato 
 | Painel: 146,15 → 91,35 ms (mediana de 10) com redesenhos bloqueados | **Origem do 143 → 91 citado.** O bloqueio foi feito só durante o teste, no Painel, com CPU 4× mais lenta e 30 alunos com 30 aulas por semana em 3 dias. Não é mudança entregue, e o 36% não é ganho do app. |
 | Histórico 3 × 100 registros sem efeito | **Plausível, não testado por mim.** É compatível com a conclusão de que o fator é a agenda, não o histórico. Testado só com 30 alunos. |
 | Alunos: 62,75 → 60,80 ms (pouco efeito) | **Consistente** com a análise: a tela de alunos continua desenhando a lista. |
-| "Até 100 registros por conta" na Conferência | **Não verificado.** Não encontrei o limite no Java nem no JavaScript lido. |
-| Conferência "não contém a versão para reinstalar" | **Não verificado.** |
+| "Até 100 registros por conta" na Conferência | **Confirmado no código da 1.12.388.** Em `index.html`, `ap-release-center` usa `slice(0,100)` na leitura e na gravação por conta. |
+| Conferência "não contém a versão para reinstalar" | O registro guarda metadados, como versão, sequência, notas e hash. A recuperação do pacote é separada. |
 | Limpeza por quantidade inexistente em correções individuais | **Não verificado.** |
 | SHA-256 `6e9b1df2…` do pacote assinado, e `7b08d724…` sem a assinatura | **Não verificado.** Exige baixar o artefato do Actions. A conferência é de integridade por hash, não criptográfica, como o documento diz. |
 | Lista de preservação (virada do dia, relógio, treino em andamento, posição da rolagem) | **Correta, e não coberta pelo meu teste de equivalência.** Qualquer mudança no Painel precisa desse teste antes de ser aceita. |
