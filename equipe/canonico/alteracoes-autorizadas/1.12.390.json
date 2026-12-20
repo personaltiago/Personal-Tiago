@@ -6,7 +6,7 @@
     "referencia": "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes",
     "impressao": "4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528"
   },
-  "pedido": "Tiago, 18/12/2026. Preparar a exclusão dos registros antigos da Conferência, mantendo apenas cinco, sem botão de histórico completo. Preservar a restauração anterior. Sem autorização para mesclar, assinar ou publicar esta versão.",
+  "pedido": "Tiago, 18/12/2026. Preparar a exclusão dos registros antigos da Conferência, mantendo apenas cinco, sem botão de histórico completo. Preservar a restauração anterior. Confirmado em 20/12/2026: exclusão definitiva e automática a cada instalação, no máximo cinco registros por conta, exclusão dos registros já acumulados, remoção do botão “Ver histórico completo”, preservação da versão ativa e da recuperação da versão anterior, nenhuma alteração visual desnecessária. Sem autorização para mesclar, assinar, publicar ou excluir arquivos físicos.",
   "aprovado_por": "Pendente de aprovação final do Tiago.",
   "gerador": "tools/gerar-390.cjs sobre a referência 1.12.389/495",
   "alteracoes": [
