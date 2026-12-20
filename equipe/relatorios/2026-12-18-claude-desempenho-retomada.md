@@ -33,12 +33,13 @@
 |---|---|---|---|
 | 1 | `professor.html` → `refreshAgendaState()`, ligado ao `visibilitychange` | Ao voltar ao app: `load()` (parse do estado, 0,6 ms), `renderAll()` (**62 ms**), `syncNativeAlarms()`. O `renderAll` redesenha **todas as telas**, mesmo as fechadas, e a lista de alunos (`renderStudents`) é sempre desenhada. | 43–64 ms por retomada |
 | 2 | `ap-waitlist` → handler de `visibilitychange` | Redesenha a lista de espera ao voltar, sem checar se mudou. Não faz parte do `renderAll`, então não é redundante lá. | 13–18 ms |
+| 3a | `professor.html`, `resumeFinanceCountdown()` → `updateClock()` → `renderDashboard()`, ligado a `focus`, `pageshow` e `visibilitychange` | No Painel, três redesenhos do painel além do `renderAll()`: **4 por retomada** na 1.12.388; 1 na 1.12.389. | ~22 ms cada |
 | 3 | `professor.html`, `refresh()` ligado a `focus`, `pageshow` e `visibilitychange` | Três chamadas por retomada, cada uma recalcula `scheduled()` (agenda de dois dias) e reordena a lista. | ~1,5 ms cada |
 | 4 | `MainActivity.onResume` + `refreshAgendaState` | `syncNativeAlarms()` roda **duas vezes** a cada retomada (JS e nativo). **Confirmado no código.** Protegido pelo `CLAUDE.md`: não alterado. | não medido (ponte nativa ausente no navegador) |
 | 5 | `save()` | Regrava o estado inteiro no `localStorage`, chama `renderAll()` e `syncNativeAlarms()` a cada alteração. **Cresce linearmente com os dados.** | 23 → 54 → 109 ms (30 → 60 → 150) |
 | 6 | `setInterval` de 1 s chamando `refresh()` nas telas Alunos e Treinos | Custo baixo: 0,19 ms (30) a 0,56 ms (150) por tick, ou ~0,06% de um núcleo. **A hipótese de que era a causa principal não se sustenta.** | 0,2–0,6 ms por segundo |
 
-**Sobre o "redesenho até três vezes":** confirmado parcialmente. `refresh()` roda três vezes, mas é barato. O custo caro é `renderAll()` uma vez por retomada, e ele é repetido em cada `save()`.
+**Correção (20/12/2026):** a versão anterior deste parágrafo dizia que o painel só era redesenhado uma vez por retomada. Está errado. Na 1.12.388, `resumeFinanceCountdown()` chama `updateClock()`, que chama `renderDashboard()` quando a tela é o Painel, e ela está ligada a `focus`, `pageshow` e `visibilitychange`. Somada ao `renderAll()` do `refreshAgendaState()`, a retomada no Painel desenha o painel **4 vezes** (medido, 150 alunos, com e sem quadros entre os eventos). A 1.12.389 (PR #336) reduziu para 1. `refresh()` também roda três vezes, mas é barato. O `renderAll()` continua repetido em cada `save()`.
 
 ---
 
