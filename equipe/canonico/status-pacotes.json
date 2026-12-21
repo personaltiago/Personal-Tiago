@@ -776,7 +776,15 @@
     },
     "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-ficha-busca-rapida (área professor, módulo exercicios) sobre a referência 1.12.390/496, instalada no Xiaomi (professor.html idêntico ao da 1.12.389; o arquivo não mudou ao trocar a base); instalada sobre a 1.12.390/496, o aparelho fica em 1.12.391/497; muda só ap-cardio-teacher em professor.html; SHA-256 ac5aee8e2ccc0d097c75fdf4504b7c355ddac0fd3f15c6e00abab53a63dda0fc; antes 9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc, depois d6493a7849d15ffdefc956c15628e8e49d684dedfc8e43074d680afd5e28ea3d.",
-      "aprovado": "não: o Tiago autorizou em 21/12/2026 só preparar em rascunho (\"Autorizo preparar a correção por área em rascunho\") e depois atualizar a base para a 1.12.390/496 (\"Mantenha o rascunho sem mesclar nem assinar até minha aprovação final\"); mesclagem e assinatura aguardam a aprovação final dele.",
+      "aprovado": "sim: Tiago, 21/12/2026: “Pode mesclar e assinar as duas correções” (a da ficha, PR #341, e a das áreas dos alunos, PR #344), depois da ordem proposta #334 → #341 → #344. Sem publicação para os alunos (as correções são só do professor).",
+      "assinado": "não",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
+    },
+    "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-video-apagado-libera 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.389/495 (professor.html idêntico ao da 1.12.390); muda só ap-workout-previous-series em professor.html, continuando a correção \"Apagar exercício do catálogo\"; SHA-256 38966a09ffca2fef490710ce92a01c5c311041abff991b603b329b7c21c209e5; antes cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee, depois dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405. Gerada por tools/video-apagado-libera/gerar.cjs.",
+      "aprovado": "não: pedido do Tiago em 21/12/2026 (\"eu apaguei ele, então ele teria que ficar disponível\"); mesclagem e assinatura aguardam a aprovação dele no PR.",
       "assinado": "não",
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "não",

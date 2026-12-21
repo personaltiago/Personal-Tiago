@@ -4,7 +4,7 @@
     "impressao": "4f543727aa8984e6f27f4ed8478c6fefaac154ce5048e9d828b66743693a2406"
   },
   "pedido": "Tiago, 21/12/2026: na ficha de treino, a rolagem e o botão Voltar ficam sem resposta depois do desbloqueio; investigar e preparar as correções separadas, com testes comparativos, preservando alarmes, descansos, notificações, históricos e dados. Depois da revisão cruzada com o #340: \"Autorizo preparar a correção por área em rascunho\". Base: a 1.12.390/496 instalada no Xiaomi (\"Meu Xiaomi já está na 1.12.390/496\"); instalada sobre ela, a correção leva o aparelho à 1.12.391/497.",
-  "aprovado_por": "Autorização do Tiago (21/12/2026) só para preparar a correção por área em PR de rascunho; depois, no mesmo dia: \"Atualize a referência, o gerador e a autorização para essa versão [1.12.390/496], considerando que a instalação da correção resulta na 1.12.391/497… Mantenha o rascunho sem mesclar nem assinar até minha aprovação final.\" Mesclagem, assinatura, publicação e instalação aguardam a aprovação final dele.",
+  "aprovado_por": "Autorização do Tiago (21/12/2026) só para preparar a correção por área em PR de rascunho; depois, no mesmo dia: \"Atualize a referência, o gerador e a autorização para essa versão [1.12.390/496], considerando que a instalação da correção resulta na 1.12.391/497… Mantenha o rascunho sem mesclar nem assinar até minha aprovação final.\" Aprovação final: \"Pode mesclar e assinar as duas correções\" (21/12/2026). Publicação: nenhuma (só professor); instalação a cargo do Tiago.",
   "alteracoes": [
     {
       "pagina": "professor.html",
