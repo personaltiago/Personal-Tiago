@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-diagnostico-retorno",
+    "impressao": "1e3cf1efa709bb92dc89268669242f99e27e2a7d749d4571fb775be55b390774"
+  },
+  "pedido": "Tiago, 21/12/2026: com o relatório do diagnóstico colado no chat (4 desbloqueios na tela de alunos com a ficha do dia aberta), o Claude propôs cortar o trabalho repetido a cada desbloqueio (atualizar 2x, desenhar 2x, alarmes 3x, ~300 ms) e o Tiago escolheu essa opção (\"Pode fazer\" → \"Correção por área: cortar o trabalho repetido\").",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (21/12/2026). Só preparo em PR de rascunho; mesclagem, assinatura, publicação e instalação aguardam aprovação dele.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-appearance",
+      "antes": "6e51760833f1cc9f4be0e52b5e9abfaef92bcbb0437422b1a3a1b5dfa0166a66",
+      "depois": "9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771",
+      "motivo": "Acrescenta ao fim do bloco de aparência (código atual intacto) um embrulho de refreshAgendaState que dispensa a segunda passada idêntica do desbloqueio (anterior há menos de 5 s, nenhum evento de armazenamento no meio, sem argumentos). A função original continua sendo chamada com os mesmos argumentos e devolve o mesmo; erro, chamada depois de 5 s, depois de gravação de outra tela ou com argumentos rodam por inteiro. Não grava nada, não toca em alarmes (syncNativeAlarms só deixa de ser chamado de dentro da passada dispensada; a chamada do app nativo no onResume continua), descanso, cronômetros, notificações, Firebase, dados de alunos nem financeiro."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

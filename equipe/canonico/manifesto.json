@@ -135,6 +135,7 @@
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
   "AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json",
   "AgendaPersonal-Sininho-Cadastro-Professor-para-assinar.agenda.json",
   "AgendaPersonal-Testar-Enviar-Sons-Treino-para-assinar.agenda.json",
   "AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json"
@@ -10247,6 +10248,26 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-volta-sem-repeticao",
+   "arquivo": "AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json",
+   "sha256": "114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b",
+   "titulo": "Volta ao app sem repetição",
+   "area": "professor",
+   "modulo": "aparencia",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-appearance",
+     "area": "professor",
+     "antes": "6e51760833f1cc9f4be0e52b5e9abfaef92bcbb0437422b1a3a1b5dfa0166a66",
+     "depois": "9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

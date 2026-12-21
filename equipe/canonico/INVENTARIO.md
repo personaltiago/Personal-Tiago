@@ -225,6 +225,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `correcao-professor-video-apagado-libera` | Professor-Video-Apagado-Libera-Para-Revisar | professor/exercicios | professor:ap-workout-previous-series | aplicável | aplicável | aplicável | aplicável | aplicável |
 | `correcao-professor-foco-no-treino` | Professor-Foco-No-Treino-Para-Revisar | professor/alunos | professor:ap-student-archive | aplicável | aplicável | aplicável | presente | presente |
 | `correcao-professor-diagnostico-retorno` | Professor-Diagnostico-Retorno-Para-Revisar | professor/painel | professor:ap-more-organization | aplicável | aplicável | aplicável | aplicável | presente |
+| `correcao-professor-volta-sem-repeticao` | Professor-Volta-Sem-Repeticao-Para-Revisar | professor/aparencia | professor:ap-teacher-appearance | aplicável | aplicável | aplicável | aplicável | aplicável |
 | `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída | evoluída | evoluída | evoluída |
 | `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | presente | presente | presente | presente | presente |
 | `correcao-professor-catalogo-exercicios-duplicatas` | 03-Corrigir-Duplicatas-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-corrections | evoluída | evoluída | evoluída | evoluída | evoluída |

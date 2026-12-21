@@ -194,6 +194,10 @@ const CORRECOES = [
   // que SÓ MEDE a volta ao app (etapas, publicação das fichas com e sem a C, travadas) e mostra um relatório na tela Mais. Só
   // ap-more-organization (o trecho entra no fim). Gerada por tools/diagnostico-desbloqueio-393/gerar.cjs. Substitui o rascunho #345 (389).
   ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', 'b1b02a95b683f83c1696bf0aa47ae78a1947a8bec3b390387ed88905d5358cc0'],
+  // Proposta em 21/12/2026 sobre a referência 1.12.394/500: dispensa a segunda passada de refreshAgendaState que o desbloqueio dispara
+  // logo depois da primeira (medida pelo diagnóstico no Xiaomi). Só ap-teacher-appearance (o trecho entra no fim). Gerada por
+  // tools/volta-sem-repeticao/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada e instalada.
+  ['AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json', '114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],

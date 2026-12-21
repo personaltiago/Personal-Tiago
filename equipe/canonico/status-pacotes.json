@@ -813,6 +813,14 @@
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "sim: Tiago, 21/12/2026, instalada; \"Instalei, tá na 1.12.394\" (mensagem do Tiago). Relatório do diagnóstico ainda não enviado.",
       "validado": "não: Chromium e mecanismo real passaram; Xiaomi não testado."
+    },
+    "AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-volta-sem-repeticao 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.394/500; muda só ap-teacher-appearance em professor.html (trecho no fim, código do bloco intacto); SHA-256 114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b; antes 6e51760833f1cc9f4be0e52b5e9abfaef92bcbb0437422b1a3a1b5dfa0166a66, depois 9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771. Gerada por tools/volta-sem-repeticao/gerar.cjs. Sobre a 1.12.394/500 do manifesto leva a 1.12.395/501 (no aparelho, a versão instalada + 1).",
+      "aprovado": "não: rascunho pedido pelo Tiago (21/12/2026: \"Pode fazer\" → \"Correção por área: cortar o trabalho repetido\"); mesclagem e assinatura aguardam a aprovação dele.",
+      "assinado": "não",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: Chromium e mecanismo real passaram; Xiaomi não testado."
     }
   },
   "pendencias": [
