@@ -1,0 +1,20 @@
+Controle negativo confirmado. Uma lista mantida entre desenhos exibiu instruções antigas.
+Correção A em memória, SHA-256 do professor.html dbf1b22577bf3b6b4487fa21d83037b18985d3ca46dc87548a4bf78aae09d9ef
+OK 1 inicial
+OK 2 renomear apenas o catálogo
+OK 3 trocar vínculo
+OK 4 editar séries e carga
+OK 5 substituir vídeo e instruções
+OK 6 remover vídeo
+OK 7 trocar aluno
+OK 8 voltar ao primeiro aluno
+OK 9 substituir base local com os mesmos IDs
+OK 10 apelidos equivalentes e item removido da vitrine
+OK 11 homônimos sem vínculo
+OK 12 vínculo desambigua homônimos
+OK 13 instruções e vídeo próprios prevalecem
+OK 14 cronômetro de treino ativo
+OK 15 cronômetro de série ativo
+OK 16 descanso ativo
+OK 17 virada de dia com relógio ativo
+Total de estados equivalentes: 17

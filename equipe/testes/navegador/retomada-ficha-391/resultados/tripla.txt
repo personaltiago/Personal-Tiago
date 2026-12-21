@@ -1,0 +1,8 @@
+Correção A em memória, SHA-256 do professor.html dbf1b22577bf3b6b4487fa21d83037b18985d3ca46dc87548a4bf78aae09d9ef
+Proposta em memória, SHA-256 do professor.html 7dbbda8deb61079cac321167a729897e9df885279108be2f6e0fb3f0fc1d7305
+{"mode":"treino-livre","contagens":[{"nomes":68976,"listas":24,"unicos":743,"tamanho":714},{"nomes":68976,"listas":24,"unicos":743,"tamanho":714},{"nomes":2183,"listas":1,"unicos":743,"tamanho":714}]}
+{"mode":"treino-livre","rate":4,"tempos":[{"mediana":875.2,"amostras":[952.9,900.9,872.6,877.7,860.5,843.9]},{"mediana":327.2,"amostras":[342.7,311.7,458.7,348.3,307.6,310.7]},{"mediana":335.3,"amostras":[337.6,332.9,372.3,303.8,291,356.9]}]}
+{"mode":"treino-livre","rate":1,"tempos":[{"mediana":188,"amostras":[184.8,185.6,212.8,222.3,189.1,186.9]},{"mediana":82.2,"amostras":[87.9,76.4,89.2,89.3,75.3,70.8]},{"mediana":72,"amostras":[70.2,69.2,82.9,73.5,77.9,70.4]}]}
+{"mode":"treino-catalogo","contagens":[{"nomes":51680,"listas":24,"unicos":731,"tamanho":714},{"nomes":51680,"listas":24,"unicos":731,"tamanho":714},{"nomes":2231,"listas":1,"unicos":731,"tamanho":714}]}
+{"mode":"treino-catalogo","rate":4,"tempos":[{"mediana":808.8,"amostras":[854.5,826.3,763.5,793.4,824.1,772.3]},{"mediana":375.7,"amostras":[406.2,533.3,395.8,331.9,355.6,340.7]},{"mediana":388.4,"amostras":[407.5,411.4,372,382.3,336.3,394.5]}]}
+{"mode":"treino-catalogo","rate":1,"tempos":[{"mediana":160.8,"amostras":[158.2,168.4,163.5,170.9,157.2,156.3]},{"mediana":78.3,"amostras":[95.7,79,77.5,70.9,74,84.2]},{"mediana":81.7,"amostras":[82.9,69.2,84.7,80.5,73.3,83.1]}]}

@@ -96,21 +96,40 @@ function resumo(valores) {
     amostras: valores,
   };
 }
-async function medir(browser, mode, html, prototipo) {
+async function medir(browser, mode, html, prototipo, tripla) {
   const original = await prepararCenario(browser, mode, base['professor.html'], false);
-  const proposta = await prepararCenario(browser, mode, html, prototipo);
+  const paginas = [original];
   try {
-    console.log(JSON.stringify({ mode, original: original.contagem, proposta: proposta.contagem }));
-    assert.equal(proposta.contagem.listas, 1);
-    assert.ok(proposta.contagem.nomes < original.contagem.nomes);
-    for (const rate of [1, 4]) {
-      for (const x of [original, proposta]) await x.cdp.send('Emulation.setCPUThrottlingRate', { rate });
-      const tempos = [[], []],
-        pares = rate === 1 ? 10 : 5;
-      for (let i = 0; i < pares; i++) {
+    if (tripla) paginas.push(await prepararCenario(browser, mode, tripla, false));
+    const proposta = await prepararCenario(browser, mode, html, prototipo);
+    paginas.push(proposta);
+    if (tripla) console.log(JSON.stringify({ mode, contagens: paginas.map((x) => x.contagem) }));
+    else console.log(JSON.stringify({ mode, original: original.contagem, proposta: proposta.contagem }));
+    // A memoriza os textos sem retirar as chamadas. L deve fazer uma só montagem.
+    if (tripla || process.argv[2] === '--correcao-a')
+      assert.deepEqual(paginas[1].contagem, original.contagem);
+    if (process.argv[2] !== '--correcao-a') {
+      assert.equal(proposta.contagem.listas, 1);
+      assert.ok(proposta.contagem.nomes < original.contagem.nomes);
+    }
+    for (const rate of tripla ? [4, 1] : [1, 4]) {
+      for (const x of paginas) await x.cdp.send('Emulation.setCPUThrottlingRate', { rate });
+      const tempos = paginas.map(() => []);
+      // Todas as seis permutações das três páginas, com duas passagens por posição.
+      const ordens = tripla
+        ? [
+            [0, 1, 2],
+            [2, 1, 0],
+            [1, 2, 0],
+            [0, 2, 1],
+            [2, 0, 1],
+            [1, 0, 2],
+          ]
+        : Array.from({ length: rate === 1 ? 10 : 5 }, (_, i) => (i % 2 ? [1, 0] : [0, 1]));
+      for (const [i, ordem] of ordens.entries()) {
         const telas = [];
-        for (const j of i % 2 ? [1, 0] : [0, 1]) {
-          const { p } = j ? proposta : original;
+        for (const j of ordem) {
+          const { p } = paginas[j];
           const resultado = await p.evaluate(async () => {
             await new Promise((r) => requestAnimationFrame(r));
             const t = performance.now(),
@@ -123,25 +142,38 @@ async function medir(browser, mode, html, prototipo) {
           tempos[j].push(+resultado.ms.toFixed(1));
           telas[j] = sha256(resultado.html);
         }
-        assert.equal(telas[0], telas[1], 'A ficha mudou: ' + mode + ', par ' + (i + 1));
+        for (const outra of telas.slice(1))
+          assert.equal(telas[0], outra, 'A ficha mudou: ' + mode + ', rodada ' + (i + 1));
       }
-      console.log(
-        JSON.stringify({ mode, rate, pares, original: resumo(tempos[0]), proposta: resumo(tempos[1]) }),
-      );
+      if (tripla) console.log(JSON.stringify({ mode, rate, tempos: tempos.map(resumo) }));
+      else
+        console.log(
+          JSON.stringify({
+            mode,
+            rate,
+            pares: ordens.length,
+            original: resumo(tempos[0]),
+            proposta: resumo(tempos[1]),
+          }),
+        );
     }
-    assert.deepEqual([...original.errors, ...proposta.errors], []);
+    assert.deepEqual(
+      paginas.flatMap((x) => x.errors),
+      [],
+    );
   } finally {
-    await original.p.close();
-    await proposta.p.close();
+    for (const x of paginas) await x.p.close();
   }
 }
 (async () => {
   const prototipo = process.argv[2] === '--prototipo';
-  const html = prototipo ? base['professor.html'] : candidato(process.argv[2]);
+  const tripla = process.argv[2] === '--tripla' ? candidato('--correcao-a') : null;
+  const html = prototipo ? base['professor.html'] : candidato(tripla ? undefined : process.argv[2]);
   if (prototipo) console.log('Protótipo do ZIP, substituição temporária em memória');
   const browser = await abrir();
   try {
-    for (const mode of ['treino-livre', 'treino-catalogo']) await medir(browser, mode, html, prototipo);
+    for (const mode of ['treino-livre', 'treino-catalogo'])
+      await medir(browser, mode, html, prototipo, tripla);
   } finally {
     await browser.close();
   }
