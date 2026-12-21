@@ -768,10 +768,10 @@
     },
     "1.12.390": {
       "proposto": "sim: ChatGPT (PR #337) e Claude, 18–20/12/2026, rascunho sobre 1.12.389/495. Conferência limitada a cinco registros por conta, com exclusão definitiva dos excedentes e sem o botão de histórico completo. Gerador tools/gerar-390.cjs.",
-      "aprovado": "não",
-      "assinado": "não",
-      "publicado": "não",
-      "instalado": "não",
+      "aprovado": "sim: Tiago, 20/12/2026: “Autorizo a mesclagem do #338 utilizando exclusivamente a opção Create a merge commit… autorizo a mesclagem do #339 e a assinatura automática da 1.12.390/496 para teste no meu Xiaomi.” PR #339 (head 00da56d) mesclado em 0142485, após o #338 (merge commit 35e8cf4).",
+      "assinado": "sim: execução 50698140466, pré-lançamento conteudo-50698140466-1, AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar-Assinado.agenda.json, 21.882.685 bytes, SHA-256 897d3cd3e9b9b492cda4866e992fb831ec0cf4e83aa04becf6029a3a829c9d96. Assinatura RSA conferida com o certificado do APK 1.216 (SHA-256 do certificado 1166c0b2…739e6c11); sem o campo de assinatura, igual ao pacote da raiz eb897904…6d84f.",
+      "publicado": "não: sem autorização de distribuição aos alunos. O pré-lançamento do GitHub é público e não é “latest”.",
+      "instalado": "não: aguardando instalação e confirmação do Tiago no Xiaomi.",
       "validado": "não"
     }
   },

@@ -7,7 +7,7 @@
     "impressao": "4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528"
   },
   "pedido": "Tiago, 18/12/2026. Preparar a exclusão dos registros antigos da Conferência, mantendo apenas cinco, sem botão de histórico completo. Preservar a restauração anterior. Confirmado em 20/12/2026: exclusão definitiva e automática a cada instalação, no máximo cinco registros por conta, exclusão dos registros já acumulados, remoção do botão “Ver histórico completo”, preservação da versão ativa e da recuperação da versão anterior, nenhuma alteração visual desnecessária. Sem autorização para mesclar, assinar, publicar ou excluir arquivos físicos.",
-  "aprovado_por": "Pendente de aprovação final do Tiago.",
+  "aprovado_por": "Tiago, 20/12/2026, nesta conversa com o Claude: mesclagem do #338 por merge commit, depois mesclagem do #339 e assinatura automática da 1.12.390/496 para teste no Xiaomi. Sem publicação para os alunos, sem alteração do Firebase e sem APK novo. A 1.12.389 continua canônica até a confirmação do Tiago.",
   "gerador": "tools/gerar-390.cjs sobre a referência 1.12.389/495",
   "alteracoes": [
     {
