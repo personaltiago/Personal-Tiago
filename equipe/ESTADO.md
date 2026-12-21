@@ -12,6 +12,8 @@ Conclusão (confiança ~70%): a maior parte da espera está fora do JavaScript, 
 
 Também medido: `refreshAgendaState` roda **2×** por volta, a segunda de 1,0 a 2,6 s depois da primeira. Pela leitura do código, a origem não foi identificada: as únicas chamadas são a volta ao app, `pageshow` e o retorno das avaliações.
 
+**Aprovada pelo Tiago (21/12): “Pode mesclar e assinar” (#349).** A mesclagem na main dispara a assinatura automática (depois de `conferir-antes-de-assinar.sh`). Instalação: a cargo do Tiago.
+
 **Correção `professor-volta-sem-repeticao`** — pedido do Tiago: “Pode fazer” → “Correção por área: cortar o trabalho repetido”. Sem mesclar, assinar ou publicar.
 - **Arquivo:** `AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json`, 5.913 bytes, SHA-256 `114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b`, gerado por `tools/volta-sem-repeticao/gerar.cjs` sobre a referência 1.12.394/500.
 - **Bloco:** só `professor.html / ap-teacher-appearance` (`6e517608…` → `9140e4b1…`). É o bloco de aparência, sem dono entre as correções; o código fica intacto e o embrulho entra no fim. Autorização: `canonico/alteracoes-autorizadas/professor-volta-sem-repeticao.json`.

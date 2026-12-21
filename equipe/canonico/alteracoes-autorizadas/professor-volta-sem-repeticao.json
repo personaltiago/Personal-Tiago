@@ -4,7 +4,7 @@
     "impressao": "1e3cf1efa709bb92dc89268669242f99e27e2a7d749d4571fb775be55b390774"
   },
   "pedido": "Tiago, 21/12/2026: com o relatório do diagnóstico colado no chat (4 desbloqueios na tela de alunos com a ficha do dia aberta), o Claude propôs cortar o trabalho repetido a cada desbloqueio (atualizar 2x, desenhar 2x, alarmes 3x, ~300 ms) e o Tiago escolheu essa opção (\"Pode fazer\" → \"Correção por área: cortar o trabalho repetido\").",
-  "aprovado_por": "Pedido de desenvolvimento do Tiago (21/12/2026). Só preparo em PR de rascunho; mesclagem, assinatura, publicação e instalação aguardam aprovação dele.",
+  "aprovado_por": "Tiago, 21/12/2026: \"Pode mesclar e assinar\" (PR #349), depois de escolher a correção (\"Pode fazer\" → \"Correção por área: cortar o trabalho repetido\"). Sem publicação para os alunos (correção só do professor).",
   "alteracoes": [
     {
       "pagina": "professor.html",
