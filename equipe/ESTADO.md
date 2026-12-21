@@ -1,6 +1,8 @@
 # Agenda Personal — ESTADO
 
-## 21/12/2026 (Claude) · Correção por área “Diagnóstico da volta ao app” (rascunho, só mede)
+## 21/12/2026 (Claude) · Correção por área “Diagnóstico da volta ao app” (#347, só mede)
+
+- **Aprovada pelo Tiago (21/12):** “Pode mesclar e assinar”. A mesclagem na main dispara a assinatura automática deste arquivo (depois de `conferir-antes-de-assinar.sh`). Instalação: a cargo do Tiago.
 
 - Pedido do Tiago (21/12): com a 1.12.393 instalada (“Instalei, tá na 1.12.393”: 390 + A #341 + B #344 + C #346), “Aparelho tá a mesma coisa”; depois, “Pode fazer a correção de diagnóstico em rascunho”. Sem mesclar, assinar ou publicar. [Relatório](relatorios/2026-12-21-claude-diagnostico-retorno.md).
 - Arquivo `AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json` (20.937 bytes, SHA-256 `b1b02a95b683f83c1696bf0aa47ae78a1947a8bec3b390387ed88905d5358cc0`), gerado por `tools/diagnostico-desbloqueio-393/gerar.cjs` sobre a referência 1.12.390/496. Só `professor.html / ap-more-organization` (`445aea0e…` → `f9ee20d4…`; A, B e C não tocam esse bloco). Autorização: `canonico/alteracoes-autorizadas/professor-diagnostico-retorno.json`. Substitui o rascunho #345 (feito sobre a 389, sem medir a publicação das fichas nem a C): id e chave próprios.

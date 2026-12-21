@@ -808,7 +808,7 @@
     },
     "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-diagnostico-retorno 1.0.0 (área professor, módulo painel) sobre a referência 1.12.390/496; muda só ap-more-organization em professor.html (trecho no fim, código do bloco intacto); SHA-256 b1b02a95b683f83c1696bf0aa47ae78a1947a8bec3b390387ed88905d5358cc0; antes 445aea0e7b0672c7d58932dd5b28f8f4b5ff350cb38b31c3a3d81d69927d15fc, depois f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811. Gerada por tools/diagnostico-desbloqueio-393/gerar.cjs. Só mede (temporária); A, B e C não tocam o bloco; no Xiaomi (1.12.393/499) leva a 1.12.394/500. Substitui o rascunho #345 (feito sobre a 389).",
-      "aprovado": "não: rascunho pedido pelo Tiago (21/12/2026: \"Pode fazer a correção de diagnóstico em rascunho\"); mesclagem e assinatura aguardam a aprovação dele.",
+      "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar e assinar\" (PR #347), depois de pedir o rascunho (\"Pode fazer a correção de diagnóstico em rascunho\"). Sem publicação para os alunos (correção só do professor).",
       "assinado": "não",
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "não",
