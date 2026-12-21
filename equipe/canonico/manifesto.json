@@ -132,6 +132,7 @@
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
+  "AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
   "AgendaPersonal-Sininho-Cadastro-Professor-para-assinar.agenda.json",
   "AgendaPersonal-Testar-Enviar-Sons-Treino-para-assinar.agenda.json",
@@ -10029,6 +10030,26 @@
      "area": "professor",
      "antes": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
      "depois": "dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
+  {
+   "id": "correcao-professor-foco-no-treino",
+   "arquivo": "AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json",
+   "sha256": "80d86b3f2d5975a307d9c7fbb32739d43c7b5f06567f37af7b4fcd3718d2ee94",
+   "titulo": "Foco no treino presencial",
+   "area": "professor",
+   "modulo": "alunos",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-archive",
+     "area": "professor",
+     "antes": "d1bfed0b8ce15556fcf427f073057337b3c9b5a17b41e446d177dc0b168feb4d",
+     "depois": "28a0ee0760518caa3867cb7ff3afbd7d20c6a5f0a05a4f8a380f21c9a080fdc6",
      "situacao_no_canonico": "aplicavel"
     }
    ],
