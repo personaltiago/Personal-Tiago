@@ -172,6 +172,16 @@ const CORRECOES = [
   // Proposta em 16/12/2026 sobre a referência 1.12.374/480: treinos do aluno online na Evolução do professor (só leitura).
   // Gerada por tools/evolucao-treinos-online/gerar.cjs.
   ['AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json', '1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f'],
+  // Proposta em 21/12/2026 sobre a referência 1.12.390/496, instalada no Xiaomi (o professor.html é idêntico ao da 1.12.389): a ficha de
+  // treino do professor responde logo ao voltar ao app (memoriza workoutSearchKey). Só ap-cardio-teacher. Gerada por
+  // tools/ficha-busca-rapida/gerar.cjs. Instalada sobre a 1.12.390/496, o aparelho fica em 1.12.391/497; só entra em COMPLEMENTOS depois de
+  // assinada e instalada (aí a próxima versão livre passa a 1.12.392/498).
+  ['AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json', 'ac5aee8e2ccc0d097c75fdf4504b7c355ddac0fd3f15c6e00abab53a63dda0fc'],
+  // Proposta em 21/12/2026 sobre a referência 1.12.390/496: o catálogo de exercícios é montado uma vez por área online de aluno
+  // (APStudentModel.makeArea), em vez de duas vezes por exercício. Só ap-workout-timed-series (o trecho entra no fim; o código das séries
+  // por tempo fica igual). Independente da correção da ficha (outro bloco); o ganho grande vem das duas juntas. Gerada por
+  // tools/areas-alunos-rapidas/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada e instalada.
+  ['AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json', 'fdfcac623ab455177fe9ca3072760d30543aafdc94b45d5a91756c9091ff56d7'],
   // Proposta em 21/12/2026 sobre a referência 1.12.389/495 (professor.html idêntico ao da 1.12.390): exercício apagado do catálogo libera
   // o vídeo para outro exercício. Só ap-workout-previous-series. Gerada por tools/video-apagado-libera/gerar.cjs.
   ['AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json', '38966a09ffca2fef490710ce92a01c5c311041abff991b603b329b7c21c209e5'],

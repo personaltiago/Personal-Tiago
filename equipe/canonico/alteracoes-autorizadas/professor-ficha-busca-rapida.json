@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-390-historico-de-cinco-instalacoes",
+    "impressao": "4f543727aa8984e6f27f4ed8478c6fefaac154ce5048e9d828b66743693a2406"
+  },
+  "pedido": "Tiago, 21/12/2026: na ficha de treino, a rolagem e o botão Voltar ficam sem resposta depois do desbloqueio; investigar e preparar as correções separadas, com testes comparativos, preservando alarmes, descansos, notificações, históricos e dados. Depois da revisão cruzada com o #340: \"Autorizo preparar a correção por área em rascunho\". Base: a 1.12.390/496 instalada no Xiaomi (\"Meu Xiaomi já está na 1.12.390/496\"); instalada sobre ela, a correção leva o aparelho à 1.12.391/497.",
+  "aprovado_por": "Autorização do Tiago (21/12/2026) só para preparar a correção por área em PR de rascunho; depois, no mesmo dia: \"Atualize a referência, o gerador e a autorização para essa versão [1.12.390/496], considerando que a instalação da correção resulta na 1.12.391/497… Mantenha o rascunho sem mesclar nem assinar até minha aprovação final.\" Aprovação final: \"Pode mesclar e assinar as duas correções\" (21/12/2026). Publicação: nenhuma (só professor); instalação a cargo do Tiago.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-cardio-teacher",
+      "antes": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc",
+      "depois": "d6493a7849d15ffdefc956c15628e8e49d684dedfc8e43074d680afd5e28ea3d",
+      "motivo": "Acrescenta ao fim do bloco a memorização de workoutSearchKey (até 20.000 textos), que todas as buscas do catálogo usam pelo nome global. O código do cardio fica intacto no início. Não grava nada; não altera dados, alarmes, descanso, cronômetros, notificações nem Firebase."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

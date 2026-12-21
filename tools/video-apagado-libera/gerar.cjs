@@ -14,11 +14,12 @@ process.chdir(L.RAIZ);
 
 const m = L.lerJson('equipe/canonico/manifesto.json'), ref = m.referencia;
 // Fixa a base: se a referência mudar, o arquivo precisa ser refeito (e a autorização junto), nunca em silêncio.
-// O professor.html da 1.12.389 e o da 1.12.390 são idênticos byte a byte, então o "antes" é o mesmo nas duas.
-assert.equal(ref.id, 'pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes');
-assert.equal(ref.impressao, '4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528');
+// Proposta sobre a 1.12.389/495 e assinada (#342); a referência passou à 1.12.390/496 (#334), com professor.html idêntico
+// byte a byte, então o arquivo gerado (e o assinado) é o mesmo: o hash do bloco é conferido abaixo.
+assert.equal(ref.id, 'pacote-1-12-390-historico-de-cinco-instalacoes');
+assert.equal(ref.impressao, '4f543727aa8984e6f27f4ed8478c6fefaac154ce5048e9d828b66743693a2406');
 const base = L.referenciaEfetiva(m);
-assert.equal(`${base.version}/${base.sequence}`, '1.12.389/495');
+assert.equal(`${base.version}/${base.sequence}`, '1.12.390/496');
 
 const page = 'professor.html', id = 'ap-workout-previous-series';
 const trecho = fs.readFileSync(path.join(__dirname, 'trecho.js'), 'utf8').trim();
@@ -26,6 +27,9 @@ assert(!/<\/script/i.test(trecho));
 const html = base.files[page], b = L.blocos(html).get(id);
 assert.equal(b.vezes, 1, id + ' precisa existir uma única vez');
 const content = html.slice(b.inicio, b.fim) + '\n' + trecho + '\n';
+// Os mesmos hashes do arquivo assinado (conteudo-50803468934-1).
+assert.equal(b.hash, 'cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee');
+assert.equal(L.sha256(content), 'dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405');
 const changes = [{page, id, before: b.hash, after: L.sha256(content), content}];
 const patch = {format: 'agenda-patch/2', appId: base.appId, bridgeVersion: 3, dataSchema: 4, id: 'professor-video-apagado-libera',
   area: 'professor', module: 'exercicios', version: '1.0.0', title: 'Exercício apagado libera o vídeo',
