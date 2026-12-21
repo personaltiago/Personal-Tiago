@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · App presencial: despertador do fim da aula
+
+- Pedido do Tiago, depois de uma aula real: "Deu tudo certo, foi rápido, só teve um problema e quando finalizou a aula não despertou".
+- Causa: no APK quem desperta é o alarme do Android. Na página havia só um bipe de 0,3 s, e ele podia ser engolido pelo aviso de um descanso já terminado (`descanso-presencial.js`).
+- Agora: 20 s de despertador no fim da aula, também com um descanso correndo. Sem descanso, o cartão do tocador mostra o tempo restante da aula. "Encerrar aviso", finalizar ou parar o treino calam. Áudio em trechos de até 5 min.
+- Só muda `tools/professor-presencial/descanso-presencial.js`; nenhum bloco `ap-*`, APK, conta ou site dos alunos. Página: SHA-256 `f51390fc…1e66`, sobre 1.12.395/501.
+- Testes: `conta-chrome.cjs` 93/93 (parte nova `aula`, 19; a versão anterior reprova nela); `presencial-chrome.cjs` 14/14. **Falta no Xiaomi:** aula inteira com a tela bloqueada.
+- Limites: usa o volume de mídia, e o áudio pode pausar a música do próprio celular ao iniciar a aula ou o descanso. Se o Android fechar o navegador, não toca.
+- Reverter: voltar `descanso-presencial.js` e `PUBLICAR.txt` ao commit `5418eff`.
+
 ## 21/12/2026 (Claude) · App presencial com endereço fixo
 
 - Pedido do Tiago: “Já pode fazer o endereço fixo, tudo certinho igual do aluno”; sobre a versão em uso: “está perfeito”.

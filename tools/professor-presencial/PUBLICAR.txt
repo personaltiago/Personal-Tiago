@@ -1,1 +1,1 @@
-3025538dda01dbd9a2eff050337be4afd9bdd2b2128f6fc2add70657cc277017  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, feedbacks + cronômetro + Google, sobre 1.12.395/501, 21/12/2026)
+f51390fc865a43665a8b0c25cc31f91c221b8aeef5bc9995371970cfc0281e66  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, despertador do fim da aula, sobre 1.12.395/501, 21/12/2026)

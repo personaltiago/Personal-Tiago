@@ -1,7 +1,7 @@
 'use strict';
 // Teste da página publicada do app presencial, LIGADA À CONTA (montar-site.cjs), no Chromium, com o emulador oficial do Firestore, as
 // regras reais e dados FICTÍCIOS (nuvem-falsa.cjs). O ponto central: a agenda da conta só pode mudar no que o treino presencial faz.
-// Uso (da raiz): node equipe/testes/professor-presencial/conta-chrome.cjs [--parte entrada|treino|feedback|juncao|voltar] [--controle] [--telas pasta]
+// Uso (da raiz): node equipe/testes/professor-presencial/conta-chrome.cjs [--parte entrada|treino|aula|feedback|juncao|voltar] [--controle] [--telas pasta]
 //   Sem --parte roda todas. --controle: tira a proteção "compor" da página; as partes de treino e junção TÊM de reprovar.
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http');
 const {execFileSync} = require('node:child_process');
@@ -79,9 +79,9 @@ const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { 
       ok(/^0:0[56]$/.test(r.m?.t) && /^Aluno · ./.test(r.m?.a), 'cartão da tela bloqueada: ' + r.m?.t + ' | ' + r.m?.a);
       const conta = []; for (let i = 0; i < 6; i++) { conta.push(await p.evaluate(() => navigator.mediaSession.metadata?.title)); await p.waitForTimeout(500); } ok(new Set(conta).size >= 3 && conta.join() === [...conta].sort().reverse().join(), 'cronômetro do cartão em contagem regressiva: ' + [...new Set(conta)].join(' ')); await foto(p, '7-descanso');
       await p.evaluate(() => { window.__bipes = 0; const A = window.AudioContext; window.AudioContext = class extends A { constructor() { super(); window.__bipes++; } }; });
-      await p.waitForTimeout(4600); ok(await p.evaluate(() => window.__bipes === 0 && !APPresencialDescanso.estado() && !navigator.mediaSession.metadata), 'fim do descanso: um aviso só, e o cartão some');
+      await p.waitForTimeout(4600); ok(await p.evaluate(() => window.__bipes === 0 && APPresencialDescanso.estado()?.tipo === 'aula' && /^(60:00|59:\d\d)$/.test(navigator.mediaSession.metadata?.title)), 'fim do descanso: um aviso só, e o cartão volta ao tempo da aula');
       await p.evaluate(() => openWorkoutRest(currentWorkoutDay().exercises[0].id)); await p.fill('#workoutRestSeconds', '60'); await p.locator('#workoutRestDialog button[type=submit]').tap(); await p.waitForTimeout(500);
-      await p.evaluate(() => stopWorkoutRest()); ok(await p.evaluate(() => !APPresencialDescanso.estado()), 'cancelar o descanso cancela o aviso');
+      await p.evaluate(() => stopWorkoutRest()); ok(await p.evaluate(() => APPresencialDescanso.estado()?.tipo !== 'descanso'), 'cancelar o descanso cancela o aviso');
       const lidas = s.c.agendaLida; ok(s.c.agendaGravada === 0, 'nada enviado durante o treino');
       // O APK muda a conta no meio do treino.
       const apk = structuredClone(antes); apk.agenda.students[2].phone = '65888880000'; apk.agenda.payments.push({id: 'pg2', studentId: 's1', amount: '310'}); await nuvem.gravar(apk);
@@ -102,6 +102,41 @@ const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { 
       ok(await espera(async () => (await nuvem.ler()).snapshot.agenda.workoutExecutions.length === 4) && await p.evaluate(() => APTeacherSync.status().conflicts === 0), 'segundo treino do dia chega à conta, sem conflito');
       const d2 = (await nuvem.ler()).snapshot; ok(igual(resto(d2), resto(apk2)) && d2.agenda.workoutFeedbackRequests.length === 2, 'e o resto da conta continua igual');
       ok(!s.c.fora.length && !s.erros.length, 'sem outros endereços e sem erros ' + [...s.c.fora, ...s.erros].slice(0, 2)); await s.ctx.close();
+    },
+    async aula() { // despertador do fim da aula
+      await nuvem.limpar(); await nuvem.gravar(N.agenda({fichas: 2, dias: 2})); const s = await novo(), p = await abrir(s); await entrar(p); await pronto(p);
+      await p.evaluate(() => { window.__bipes = 0; const A = window.AudioContext; window.AudioContext = class extends A { constructor() { super(); window.__bipes++; } };
+        window.__maior = 0; window.__feitos = 0; const Au = window.Audio; window.Audio = function (...a) { return window.__el = new Au(...a); }; const u = URL.createObjectURL; URL.createObjectURL = b => { if (b?.type === 'audio/wav') { window.__wav = b; window.__feitos++; window.__maior = Math.max(window.__maior, b.size); } return u.call(URL, b); };
+        // Volume (rms) do áudio armado entre dois instantes, em segundos.
+        window.__rms = async (a, b) => { const x = new Int16Array(await __wav.slice(44).arrayBuffer()).subarray(a * 16000 | 0, b * 16000 | 0); return Math.sqrt(x.reduce((t, v) => t + v * v, 0) / x.length) / 32768; }; });
+      const est = () => p.evaluate(() => APPresencialDescanso.estado()), titulo = () => p.evaluate(() => navigator.mediaSession.metadata?.title), fimEm = ms => p.evaluate(ms => { const t = Object.values(state.lessonTimers)[0]; t.endAt = Date.now() + ms; t.notified = false; }, ms);
+      const descansar = async n => { await p.evaluate(() => openWorkoutRest(currentWorkoutDay().exercises[0].id)); await p.fill('#workoutRestSeconds', String(n)); await p.locator('#workoutRestDialog button[type=submit]').tap(); };
+      await p.locator('.workout-student-choice').first().tap(); await p.locator('#workoutStudentDialog button:has-text("Abrir treino"):visible').first().tap(); await p.locator('button:has-text("Iniciar treino presencial"):visible').tap(); await p.waitForTimeout(1300);
+      let e = await est(); ok(e?.tipo === 'aula' && e.ok && e.tocando && /^(60:00|59:5\d)$/.test(await titulo()), 'aula iniciada: cartão com o tempo da aula (' + await titulo() + ')');
+      ok(await p.evaluate(() => __maior < 10e6), 'áudio em trechos de até 5 min, sem pesar'); ok(await p.locator('text=O despertador toca mesmo com a tela bloqueada').count() > 0, 'o treino diz que o despertador toca bloqueado');
+      const feitos = () => p.evaluate(() => __feitos), n0 = await feitos(); await p.evaluate(() => { window.__sumiu = 0; window.__v = setInterval(() => { if (!navigator.mediaSession.metadata) window.__sumiu++; }, 5); __el.currentTime = __el.duration - .5; }); await p.waitForTimeout(1500); e = await est();
+      ok(e?.ok && e.tocando && e.posicao < 3 && await feitos() === n0 + 1 && await p.evaluate(() => (clearInterval(__v), __sumiu)) === 0, 'fim de um trecho: o seguinte emenda sem o cartão sumir');
+      await p.evaluate(() => __el.pause()); await fimEm(1200); await p.waitForTimeout(2600); e = await est(); ok(e?.tocando && await titulo() === 'Fim da aula', 'música pausou o áudio no começo da aula: o despertador toca assim mesmo no fim');
+      await p.evaluate(() => { __el.pause(); }); await fimEm(-65000); await p.waitForTimeout(1200); ok((await est())?.tocando, 'relógio da página atrasado em 1 min: ainda desperta');
+      await fimEm(3600000); await p.waitForTimeout(900);
+      const n1 = await feitos(); await p.evaluate(() => { state.workoutRest = {studentId: 's0', planId: 'p0', dayId: 'd0-0', exerciseId: 'x', exercise: 'X', student: 'Aluno', endAt: Date.now() + 700000, notified: false}; }); await p.waitForTimeout(1800);
+      ok(await feitos() - n1 <= 1, 'descanso acima de 10 min não refaz o áudio sem parar'); await p.evaluate(() => { state.workoutRest = null; });
+      await fimEm(3000); await p.waitForTimeout(900); e = await est(); ok(e?.aula === e?.fim && Math.abs(e.duracao - 23) < 1, 'últimos minutos: despertador já dentro do áudio');
+      ok(await p.evaluate(async () => await __rms(0, 1.5) < .001 && await __rms(4, 20) > .2), 'silêncio antes, despertador forte por 20 s'); await p.waitForTimeout(3200);
+      e = await est(); ok(e?.tocando && await titulo() === 'Fim da aula' && await p.evaluate(() => __bipes) === 0, 'fim da aula: despertador tocando, cartão "Fim da aula"'); await foto(p, '12-fim-da-aula');
+      await p.locator('button:has-text("Encerrar aviso"):visible').first().tap(); await p.waitForTimeout(900); ok(!await est() && await p.evaluate(() => Object.keys(state.lessonTimers).length === 0), 'Encerrar aviso cala na hora');
+      // O caso do Tiago: a aula acaba no meio de um descanso, e outro descanso já tinha terminado antes.
+      const nova = ms => p.evaluate(ms => { const d = Object.values(state.workoutDrafts)[0]; state.lessonTimers = {[d.timerKey || 'k']: {lessonId: 'x', studentId: 's0', planId: 'p0', dayId: 'd0-0', standalone: true, startedAt: Date.now() - 3600000, endAt: Date.now() + ms, duration: 60, native: false, notified: false}}; }, ms);
+      await descansar(2); await p.waitForTimeout(3800); await nova(4000); await descansar(30); await p.waitForTimeout(700); e = await est();
+      ok(e?.tipo === 'descanso' && e.aula > 0 && e.aula < e.fim, 'aula acaba no meio do descanso: despertador vai no áudio do descanso'); await p.waitForTimeout(4200); ok((await est())?.tocando && await titulo() === 'Fim da aula' && await p.evaluate(async () => await __rms(5, 20) > .2), 'e toca na hora, com o descanso correndo');
+      await p.evaluate(() => { state.lessonTimers = {}; }); await p.waitForTimeout(900); e = await est(); ok(e?.tipo === 'descanso' && !e.aula && /^0:\d\d$/.test(await titulo()), 'encerrar a aula não derruba o descanso: ' + await titulo());
+      await p.evaluate(() => stopWorkoutRest()); await nova(60000); await p.waitForTimeout(900); await p.evaluate(() => { __el.pause(); }); await fimEm(1500); await p.waitForTimeout(2900);
+      e = await est(); ok(e?.tocando && await titulo() === 'Fim da aula', 'outro som tinha pausado o áudio: o despertador toca assim mesmo');
+      await p.evaluate(() => { const a = Object.values(state.lessonTimers)[0], fim = Date.now() + 1200; state.lessonTimers = {...state.lessonTimers, [Object.keys(state.lessonTimers)[0]]: {...a, endAt: fim}, outra: {...a, endAt: fim + 300}}; }); await p.waitForTimeout(2600);
+      const n2 = await feitos(); for (let i = 0; i < 2; i++) { await p.evaluate(() => { if (APPresencialDescanso.estado()) __el.currentTime = __el.duration - .3; }); await p.waitForTimeout(1300); } await p.waitForTimeout(1500);
+      ok(!await est() && await feitos() - n2 <= 1, 'duas aulas acabando juntas: cada uma avisa uma vez e para'); await p.evaluate(() => { delete state.lessonTimers.outra; }); await fimEm(1000);
+      await p.locator('#workoutDayContent input[data-series-field="load"]').first().fill('40'); await p.locator('#workoutDayContent input[aria-label^="Concluir série 1"]').first().check({force: true}); await p.evaluate(() => stopWorkoutRest()); await p.waitForTimeout(1800); ok((await est())?.tocando, 'despertador tocando antes de finalizar');
+      await finalizar(p); await p.waitForTimeout(1200); ok(!await est(), 'finalizar o treino cala o despertador e tira o cartão'); ok(!s.erros.length, 'sem erros ' + s.erros.slice(0, 2)); await s.ctx.close();
     },
     async feedback() {
       const antes = N.agenda({fichas: 3, dias: 2}); await nuvem.limpar(); antes.agenda.students[0].firebaseUid = 'contaS0'; antes.agenda.students.find(x => x.id === 'on1').firebaseUid = 'contaOn1'; antes.appearance.profile = {name: 'Professor Exemplo', feedbackName: 'Marca Exemplo'};
