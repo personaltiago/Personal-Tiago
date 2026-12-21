@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-390-historico-de-cinco-instalacoes",
+    "impressao": "4f543727aa8984e6f27f4ed8478c6fefaac154ce5048e9d828b66743693a2406"
+  },
+  "pedido": "Tiago, 21/12/2026: com a 1.12.393 instalada (390 + correções A, B e C), \"Aparelho tá a mesma coisa\": a travadinha ao voltar ao treino presencial do aluno depois de bloquear e desbloquear continua. Pediu \"Pode fazer a correção de diagnóstico em rascunho\" para medir no aparelho cada etapa da volta (redesenho, alarmes, publicação das fichas), se a correção C entrou em ação e as travadas.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (21/12/2026). Só preparo em PR de rascunho; mesclagem, assinatura, publicação e instalação aguardam aprovação dele.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-more-organization",
+      "antes": "445aea0e7b0672c7d58932dd5b28f8f4b5ff350cb38b31c3a3d81d69927d15fc",
+      "depois": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
+      "motivo": "Acrescenta ao fim do bloco da tela Mais (código atual intacto) um trecho de medição: embrulha refreshAgendaState, renderAll, syncNativeAlarms, updateClock e APStudentModel.makeArea (por fora da correção C, sem mudar argumentos, retorno nem erros), observa travadas (longtask) e quadros da tela e mostra um cartão com o relatório. syncNativeAlarms e makeArea são só cronometradas: nenhum alarme, descanso, cronômetro ou notificação é criado, alterado ou cancelado, e a ficha enviada aos alunos é a mesma. Lê a versão instalada (getUpdateStatus) só ao copiar o relatório. Grava apenas números e nomes de telas na chave separada ap-diag-retorno-v2 (não é o banco, não entra nos backups). Não toca em Firebase, dados de alunos nem financeiro."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

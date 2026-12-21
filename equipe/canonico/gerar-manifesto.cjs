@@ -190,6 +190,10 @@ const CORRECOES = [
   // remontar a de todos a cada desbloqueio. Só ap-student-archive (o trecho entra no fim). Gerada por tools/foco-no-treino/gerar.cjs.
   // Só entra em COMPLEMENTOS depois de assinada e instalada.
   ['AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json', '80d86b3f2d5975a307d9c7fbb32739d43c7b5f06567f37af7b4fcd3718d2ee94'],
+  // Proposta em 21/12/2026 sobre a referência 1.12.390/496 (no Xiaomi: 1.12.393/499, com A, B e C → 1.12.394/500): diagnóstico temporário
+  // que SÓ MEDE a volta ao app (etapas, publicação das fichas com e sem a C, travadas) e mostra um relatório na tela Mais. Só
+  // ap-more-organization (o trecho entra no fim). Gerada por tools/diagnostico-desbloqueio-393/gerar.cjs. Substitui o rascunho #345 (389).
+  ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', 'b1b02a95b683f83c1696bf0aa47ae78a1947a8bec3b390387ed88905d5358cc0'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],

@@ -130,6 +130,7 @@
   "AgendaPersonal-Pets-Raposinha.agenda.json",
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
   "AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json",
@@ -10050,6 +10051,26 @@
      "area": "professor",
      "antes": "d1bfed0b8ce15556fcf427f073057337b3c9b5a17b41e446d177dc0b168feb4d",
      "depois": "28a0ee0760518caa3867cb7ff3afbd7d20c6a5f0a05a4f8a380f21c9a080fdc6",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
+  {
+   "id": "correcao-professor-diagnostico-retorno",
+   "arquivo": "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json",
+   "sha256": "b1b02a95b683f83c1696bf0aa47ae78a1947a8bec3b390387ed88905d5358cc0",
+   "titulo": "Diagnóstico da volta ao app (temporário)",
+   "area": "professor",
+   "modulo": "painel",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-more-organization",
+     "area": "professor",
+     "antes": "445aea0e7b0672c7d58932dd5b28f8f4b5ff350cb38b31c3a3d81d69927d15fc",
+     "depois": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
      "situacao_no_canonico": "aplicavel"
     }
    ],
