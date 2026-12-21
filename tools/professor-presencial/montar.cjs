@@ -10,8 +10,8 @@ const RAIZ = path.resolve(__dirname, '../..');
 const sha = x => crypto.createHash('sha256').update(x).digest('hex');
 const TRECHO = path.join(__dirname, 'modo-presencial.js');
 
-function bloco(html, id) {
-  const tag = `<script id="${id}">`, i = html.indexOf(tag);
+function bloco(html, id, atributos = '') {
+  const tag = `<script id="${id}"${atributos}>`, i = html.indexOf(tag);
   if (i < 0 || html.indexOf(tag, i + 1) >= 0) throw new Error(`bloco ${id} ausente ou repetido`);
   const ini = i + tag.length, fim = html.indexOf('</script', ini);
   return {ini, fim, texto: html.slice(ini, fim)};
@@ -60,11 +60,11 @@ function montar(trecho = fs.readFileSync(TRECHO, 'utf8')) {
   const fim = html.lastIndexOf('</body>');
   if (fim < 0) throw new Error('</body> ausente');
   html = html.slice(0, fim) + '<script id="ap-app-symbol-presencial">' + bloco(pacote.files['index.html'], 'ap-app-symbol-enforce').texto + '</script>' + html.slice(fim);
-  return {html, referencia, passos: passos.map(p => `${p.versao}/${p.sequencia} ${p.arquivo}`),
+  return {html, referencia, inicio: pacote.files['index.html'], passos: passos.map(p => `${p.versao}/${p.sequencia} ${p.arquivo}`),
     versao: manifesto.referencia.versao_efetiva + '/' + manifesto.referencia.sequencia_efetiva};
 }
 
-module.exports = {montar, cadeia, aplicar};
+module.exports = {montar, bloco, cadeia, aplicar};
 
 if (require.main === module) {
   const args = process.argv.slice(2), k = args.indexOf('--saida');

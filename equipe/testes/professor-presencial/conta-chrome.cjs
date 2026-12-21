@@ -1,0 +1,148 @@
+'use strict';
+// Teste da página publicada do app presencial, LIGADA À CONTA (montar-site.cjs), no Chromium, com o emulador oficial do Firestore, as
+// regras reais e dados FICTÍCIOS (nuvem-falsa.cjs). O ponto central: a agenda da conta só pode mudar no que o treino presencial faz.
+// Uso (da raiz): node equipe/testes/professor-presencial/conta-chrome.cjs [--parte entrada|treino|juncao|voltar] [--controle] [--telas pasta]
+//   Sem --parte roda todas. --controle: tira a proteção "compor" da página; as partes de treino e junção TÊM de reprovar.
+const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http');
+const {execFileSync} = require('node:child_process');
+const {chromium} = require('playwright');
+const N = require('./nuvem-falsa.cjs');
+const RAIZ = path.resolve(__dirname, '../../..'), arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : ''; };
+const TELAS = arg('--telas'), PARTE = arg('--parte'), CONTROLE = process.argv.includes('--controle');
+const DB = 'agendaPersonalTL_v1', pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'presencial-'));
+let falhas = 0; const ok = (c, t) => { if (!c) falhas++; console.log((c ? '  ok    ' : '  FALHA ') + t); };
+const estavel = x => Array.isArray(x) ? x.map(estavel) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, estavel(x[k])])) : x;
+const igual = (a, b) => JSON.stringify(estavel(a)) === JSON.stringify(estavel(b));
+const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { if (await f()) return true; if (Date.now() > fim) return false; await new Promise(r => setTimeout(r, 200)); } };
+
+(async () => {
+  execFileSync('node', [path.join(RAIZ, 'tools/professor-presencial/montar-site.cjs'), pasta]);
+  let pagina = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
+  if (CONTROLE) { const t = 'snapshot = compor(base.snapshot, corpo.snapshot)'; if (pagina.split(t).length !== 2) throw Error('controle'); pagina = pagina.replace(t, 'snapshot = corpo.snapshot'); }
+  const srv = http.createServer((q, s) => { const f = path.basename(q.url.split('?')[0]) || 'index.html'; if (f === 'index.html') { s.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'}); return s.end(pagina); }
+    if (f === 'vazia') { s.writeHead(200, {'Content-Type': 'text/html'}); return s.end('<title>vazia</title>'); }
+    const p = path.join(pasta, f); if (!fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, {'Content-Type': f.endsWith('.png') ? 'image/png' : 'text/plain'}); s.end(fs.readFileSync(p)); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + srv.address().port + '/', nuvem = await N.abrir(8100 + process.pid % 800), b = await chromium.launch({args: ['--autoplay-policy=user-gesture-required']});
+  const novo = async op => { const ctx = await b.newContext({viewport: {width: 393, height: 852}, deviceScaleFactor: TELAS ? 2 : 1, isMobile: true, hasTouch: true, locale: 'pt-BR', timezoneId: 'America/Cuiaba'}), c = await nuvem.ligar(ctx, base, op), erros = []; ctx.erros = erros; return {ctx, c, erros}; };
+  const abrir = async ({ctx, erros}) => { const p = await ctx.newPage(); p.on('pageerror', e => erros.push(e.message)); p.on('dialog', d => d.accept()); await p.goto(base); return p; };
+  const entrar = async (p, senha = 'senha-de-teste') => { await p.locator('#apPresEmail').waitFor({timeout: 15000}); await p.fill('#apPresEmail', 'professor@exemplo.test'); await p.fill('#apPresSenha', senha); await p.locator('#apPresPorta [type=submit]').tap(); };
+  const pronto = p => p.waitForFunction(() => document.getElementById('apPresPorta')?.hidden && document.querySelector('.ap-pres-situacao')?.dataset.apSituacao === 'ok' && !APTeacherSync.status().busy, null, {timeout: 20000});
+  const foto = async (p, n) => { if (TELAS) { await p.waitForTimeout(350); await p.screenshot({path: path.join(TELAS, n + '.png')}); } };
+  const treinar = async p => { // pela tela, como o professor faz
+    await p.locator('.workout-student-choice').first().tap(); await p.locator('#workoutStudentDialog button:has-text("Abrir treino"):visible').first().tap();
+    await p.locator('button:has-text("Iniciar treino presencial"):visible').tap(); await p.waitForTimeout(400);
+    for (let j = 0; j < 3; j++) await p.locator('#workoutDayContent input[data-series-field="load"]').nth(j).fill('42,5');
+    for (let j = 1; j <= 3; j++) await p.locator(`#workoutDayContent input[aria-label^="Concluir série ${j}"]`).first().check({force: true});
+  };
+  const finalizar = p => p.evaluate(() => { openWorkoutExecution(); document.getElementById('workoutExecutionForm').requestSubmit(); });
+  // Tudo da conta que o presencial não pode mudar.
+  const resto = s => { const {agenda: {workoutExecutions, workoutPlans, history, workoutFeedbackRequests, ...a}, ...r} = s; return {...r, a, exec: workoutExecutions.filter(e => ['ex-on', 'ex-s1'].includes(e.id)), planos: workoutPlans.map(({days, ...p}) => ({...p, days: days.map(({exercises, ...d}) => ({...d, ex: exercises.map(({load, loadsUpdatedAt, loadsSource, ...e}) => e)}))}))}; };
+
+  const partes = {
+    async entrada() {
+      await nuvem.limpar(); const antes = N.agenda(), rev = await nuvem.gravar(antes), s = await novo();
+      const p0 = await s.ctx.newPage(); await p0.goto(base + 'vazia'); // aparelho que tinha a versão anterior, com alunos de exemplo
+      await p0.evaluate(k => localStorage.setItem(k, JSON.stringify({students: [{id: 'ex-s0', name: 'Exemplo 01', studentType: 'presencial'}], workoutPlans: [], workoutExecutions: [{id: 'velho', studentId: 'ex-s0'}]})), DB); await p0.close();
+      const p = await abrir(s); await entrar(p, 'errada');
+      ok(await espera(() => p.locator('[data-aviso]:has-text("E-mail ou senha incorretos")').count()), 'senha errada: avisa e não entra'); await foto(p, '1-entrada');
+      await entrar(p); await pronto(p); await foto(p, '2-lista');
+      const v = await p.evaluate(async () => { const t = JSON.stringify(localStorage), dbs = (await indexedDB.databases()).map(d => d.name); let base = ''; await new Promise(k => { const r = indexedDB.open('agenda-teacher-sync-R2EmnDVcvMWt7TjPxOP6DjW1VOn1'); r.onsuccess = () => { const q = r.result.transaction('sync').objectStore('sync').get('base'); q.onsuccess = () => { base = JSON.stringify(q.result); r.result.close(); k(); }; }; }); return {n: state.students.length, vis: document.querySelectorAll('.workout-student-choice').length, t: t + base, dbs}; });
+      ok(v.n === 15 && v.vis === 15, 'só os 15 presenciais da conta (' + v.vis + ')');
+      ok(!/ex-s0|velho/.test(v.t), 'alunos de exemplo da versão anterior apagados');
+      ok(!/Online Exemplo|pg1|Espera Exemplo|laudo\.pdf|"300"|Avaliação Exemplo|Verde do APK/.test(v.t), 'online, financeiro, documentos, avaliações e visual não ficam neste celular');
+      await p.waitForTimeout(1500); const d = await nuvem.ler();
+      ok(d.revision === rev && s.c.agendaGravada === 0, 'abrir não grava nada na conta');
+      const lidas = s.c.agendaLida; await p.evaluate(() => { APPresencialConta.agora(); }); await p.waitForTimeout(1500);
+      ok(s.c.agendaLida === lidas && s.c.ponteiro >= 1, 'sem novidade: consulta só o ponteiro, sem baixar a agenda');
+      await p.locator('#headerProfileButton').tap(); await foto(p, '3-ajustes'); await p.locator('[data-acao=cores]').tap(); await foto(p, '4-cores');
+      const topo = await p.locator('#colorPresetGrid').boundingBox(); ok(topo.y < 300 && await p.evaluate(() => innerHeight - document.querySelector('.color-panel-footer').getBoundingClientRect().bottom < 4), 'cores prontas aparecem logo ao abrir o painel');
+      await p.locator('#colorCustomTab').tap(); const campo = await p.locator('#colorPrimaryHex').boundingBox(); ok(campo.y < 450, 'Personalizar mostra os campos de cor sem rolar'); await foto(p, '5-personalizar');
+      await p.fill('#colorPrimaryHex', '#3561ff'); await p.locator('#colorPrimaryHex').blur(); await p.locator('button:has-text("Salvar cores"):visible').tap(); await p.waitForTimeout(1500);
+      await p.goto(base); await pronto(p); ok(await p.evaluate(() => AgendaColors.get().primary.toLowerCase()) === '#3561ff', 'cor salva continua ao reabrir, sem pedir senha de novo');
+      ok(igual((await nuvem.ler()).snapshot, antes), 'a cor não vai para a conta nem muda o visual do APK');
+      await p.locator('#headerProfileButton').tap(); await p.locator('[data-acao=sair]').tap(); await p.locator('#apPresEmail').waitFor({timeout: 15000});
+      ok(await p.evaluate(async k => !/Aluno Exemplo/.test(localStorage.getItem(k) || '') && !(await indexedDB.databases()).some(d => d.name.startsWith('agenda-teacher-sync')), DB), 'sair apaga os alunos deste celular');
+      const o = await novo({uid: 'outraContaQualquer0000000000'}), q = await abrir(o); await entrar(q); ok(await espera(() => q.locator('[data-aviso]:has-text("Use a conta do professor")').count()), 'conta que não é do professor é recusada');
+      ok(!s.c.fora.length && !o.c.fora.length, 'nenhum outro endereço chamado ' + s.c.fora.slice(0, 2)); ok(!s.erros.length && !o.erros.length, 'sem erros de JavaScript ' + s.erros.slice(0, 2));
+      await s.ctx.close(); await o.ctx.close();
+    },
+    async treino() {
+      await nuvem.limpar(); const antes = N.agenda(); await nuvem.gravar(antes); const s = await novo(), p = await abrir(s); await entrar(p); await pronto(p);
+      await treinar(p); await foto(p, '6-treino');
+      ok(await p.evaluate(() => { const e = APPresencialDescanso.estado(); return !!e?.ok && e.fim === state.workoutRest?.endAt && e.duracao > 60; }), 'marcar a série inicia o descanso e já arma o aviso da tela bloqueada');
+      await p.evaluate(() => openWorkoutRest(currentWorkoutDay().exercises[0].id)); await p.fill('#workoutRestSeconds', '6'); await p.locator('#workoutRestDialog button[type=submit]').tap(); await p.waitForTimeout(700);
+      const r = await p.evaluate(() => ({e: APPresencialDescanso.estado(), m: navigator.mediaSession.metadata && {t: navigator.mediaSession.metadata.title, a: navigator.mediaSession.metadata.artist}}));
+      ok(r.e?.ok && r.e.posicao > 0 && Math.abs(r.e.duracao - 6.9) < .3, 'descanso: áudio tocando com a duração do descanso + aviso (' + r.e?.duracao?.toFixed(1) + ' s)');
+      ok(/^Descanso até \d\d:\d\d:\d\d$/.test(r.m?.t) && /Aluno Exemplo 01/.test(r.m?.a), 'cartão da tela bloqueada: ' + r.m?.t + ' | ' + r.m?.a); await foto(p, '7-descanso');
+      await p.evaluate(() => { window.__bipes = 0; const A = window.AudioContext; window.AudioContext = class extends A { constructor() { super(); window.__bipes++; } }; });
+      await p.waitForTimeout(7500); ok(await p.evaluate(() => window.__bipes === 0 && !APPresencialDescanso.estado() && !navigator.mediaSession.metadata), 'fim do descanso: um aviso só, e o cartão some');
+      await p.evaluate(() => openWorkoutRest(currentWorkoutDay().exercises[0].id)); await p.fill('#workoutRestSeconds', '60'); await p.locator('#workoutRestDialog button[type=submit]').tap(); await p.waitForTimeout(500);
+      await p.evaluate(() => stopWorkoutRest()); ok(await p.evaluate(() => !APPresencialDescanso.estado()), 'cancelar o descanso cancela o aviso');
+      const lidas = s.c.agendaLida; ok(s.c.agendaGravada === 0, 'nada enviado durante o treino');
+      // O APK muda a conta no meio do treino.
+      const apk = structuredClone(antes); apk.agenda.students[2].phone = '65888880000'; apk.agenda.payments.push({id: 'pg2', studentId: 's1', amount: '310'}); await nuvem.gravar(apk);
+      await p.evaluate(() => APPresencialConta.agora()); await p.waitForTimeout(1500); ok(s.c.agendaLida === lidas && await p.evaluate(() => state.students.find(x => x.id === 's2').phone) === '65999990000', 'mudança do APK durante o treino: espera, sem baixar nada');
+      await finalizar(p); ok(await espera(async () => (await nuvem.ler()).snapshot.agenda.workoutExecutions.length === 3), 'treino finalizado chega à conta'); await p.waitForTimeout(3500);
+      const d = (await nuvem.ler()).snapshot, n = d.agenda.workoutExecutions[0];
+      ok(n.studentId === 's0' && n.exercises[0].performedSets.every(x => /42[,.]5/.test(String(x.load))), 'com as cargas feitas (42,5 nas 3 séries)');
+      ok(/42,5/.test(d.agenda.workoutPlans[0].days[0].exercises[0].load), 'carga da ficha atualizada, como no APK');
+      ok(d.agenda.history.some(h => h.id === 'h1') && d.agenda.history.some(h => /^Treino executado/.test(h.text)), 'histórico somado ao da conta');
+      ok(igual(resto(d), resto(apk)), 'todo o resto da conta igual: online, financeiro, documentos, avaliações, visual e a mudança do APK');
+      ok(await espera(() => p.evaluate(() => state.students.find(x => x.id === 's2').phone === '65888880000')), 'depois do treino, a mudança do APK entra aqui');
+      const g = s.c.agendaGravada; await p.evaluate(() => APPresencialConta.agora()); await p.waitForTimeout(2500); ok(s.c.agendaGravada === g && g === 1, 'um envio só, sem repetição (' + s.c.agendaGravada + ')');
+      ok(d.agenda.workoutFeedbackRequests?.length === 1 && d.agenda.workoutFeedbackRequests[0].studentId === 's0', 'feedback do treino chega à conta, como no APK');
+      // Segundo treino do dia, com outra mudança do APK no meio.
+      const apk2 = (await nuvem.ler()).snapshot; apk2.agenda.students[3].phone = '65777770000'; await p.goto(base); await pronto(p); await nuvem.gravar(apk2);
+      await p.locator('.workout-student-choice').nth(1).tap(); await p.locator('#workoutStudentDialog button:has-text("Abrir treino"):visible').first().tap(); await p.locator('button:has-text("Iniciar treino presencial"):visible').tap(); await p.waitForTimeout(300);
+      await p.locator('#workoutDayContent input[aria-label^="Concluir série 1"]').first().check({force: true}); await finalizar(p);
+      ok(await espera(async () => (await nuvem.ler()).snapshot.agenda.workoutExecutions.length === 4) && await p.evaluate(() => APTeacherSync.status().conflicts === 0), 'segundo treino do dia chega à conta, sem conflito');
+      const d2 = (await nuvem.ler()).snapshot; ok(igual(resto(d2), resto(apk2)) && d2.agenda.workoutFeedbackRequests.length === 2, 'e o resto da conta continua igual');
+      ok(!s.c.fora.length && !s.erros.length, 'sem outros endereços e sem erros ' + [...s.c.fora, ...s.erros].slice(0, 2)); await s.ctx.close();
+    },
+    async juncao() {
+      await nuvem.limpar(); const antes = N.agenda({fichas: 3, dias: 2}); await nuvem.gravar(antes); const s = await novo(), p = await abrir(s); await entrar(p); await pronto(p);
+      // Sem internet ao finalizar.
+      await treinar(p); s.c.semRede = true; await finalizar(p); await p.waitForTimeout(2500);
+      ok(await p.evaluate(() => state.workoutExecutions.length === 2 && document.querySelector('.ap-pres-situacao').dataset.apSituacao === 'alerta'), 'sem internet: treino guardado e aviso na tela'); await foto(p, '8-sem-internet');
+      ok((await nuvem.ler()).snapshot.agenda.workoutExecutions.length === 2, 'sem internet: nada na conta ainda');
+      // Enquanto isso o APK mudou a conta.
+      const apk = structuredClone(antes); apk.agenda.students.push({...antes.agenda.students[0], id: 'novo', name: 'Aluno Novo Exemplo'}); await nuvem.gravar(apk);
+      s.c.semRede = false; await p.evaluate(() => dispatchEvent(new Event('online')));
+      ok(await espera(async () => (await nuvem.ler()).snapshot.agenda.workoutExecutions.length === 3), 'internet voltou: treino enviado'); await p.waitForTimeout(3000);
+      let d = (await nuvem.ler()).snapshot; ok(igual(resto(d), resto(apk)), 'aluno criado no APK nesse meio-tempo continua na conta');
+      // O APK grava no mesmo instante em que este app envia: o envio é recusado, reunido e refeito.
+      const apk2 = structuredClone(d); apk2.agenda.payments.push({id: 'pg9', studentId: 's2', amount: '280'}); let correu = false;
+      s.c.antesDePonteiro = async () => { correu = true; await nuvem.gravar(apk2); };
+      await p.evaluate(() => { const r = structuredClone(state.workoutExecutions[0]); r.id = 'ex-corrida'; commitWorkoutChange({workoutExecutions: [r, ...state.workoutExecutions]}); });
+      await espera(() => correu); await p.waitForTimeout(1500); await p.evaluate(() => APPresencialConta.agora());
+      ok(await espera(async () => (await nuvem.ler()).snapshot.agenda.workoutExecutions.some(e => e.id === 'ex-corrida')) && igual(resto((await nuvem.ler()).snapshot), resto(apk2)), 'APK gravando no mesmo instante: os dois lados são mantidos'); await p.waitForTimeout(2500); d = (await nuvem.ler()).snapshot;
+      // O navegador perde a agenda local, mas não a cópia de referência da sincronização: não pode virar "apagou tudo".
+      await p.evaluate(k => localStorage.removeItem(k), DB); await p.goto(base); await pronto(p); await p.waitForTimeout(2500);
+      ok(igual((await nuvem.ler()).snapshot, d) && await p.evaluate(() => state.students.length === 16), 'memória do navegador limpa: a conta fica igual e os alunos voltam');
+      await p.evaluate(() => { state.students = []; state.workoutPlans = []; state.workoutExecutions = []; save(); }); await p.waitForTimeout(4000);
+      ok(igual((await nuvem.ler()).snapshot, d), 'agenda local esvaziada por erro: nada é apagado da conta');
+      // Conta sem agenda: este app nunca cria uma.
+      await nuvem.limpar(); const v = await novo(), q = await abrir(v); await entrar(q); ok(await espera(() => q.locator('[data-aviso]:has-text("ainda não tem a agenda")').count()) && !(await nuvem.ler()), 'conta sem agenda: explica e não grava');
+      ok(!s.c.fora.length && !s.erros.length && !v.erros.length, 'sem outros endereços e sem erros ' + [...s.c.fora, ...s.erros].slice(0, 2)); await s.ctx.close(); await v.ctx.close();
+    },
+    async voltar() {
+      await nuvem.limpar(); await nuvem.gravar(N.agenda({fichas: 2, dias: 2})); const s = await novo(), p = await ctxVoltar(s); await entrar(p); await pronto(p);
+      const pilha = () => p.evaluate(() => dialogStack.map(d => d.id).join('>')), volta = async () => { await p.evaluate(() => history.back()); await p.waitForTimeout(350); };
+      await p.locator('.workout-student-choice').first().tap(); await p.locator('#workoutStudentDialog button:has-text("Abrir treino"):visible').first().tap(); await p.waitForTimeout(300);
+      ok(await pilha() === 'workoutStudentDialog>workoutDayDialog', 'aluno e treino abertos'); await volta(); ok(await pilha() === 'workoutStudentDialog', 'voltar: do treino para a ficha'); await volta();
+      ok(await pilha() === '' && await p.evaluate(() => currentScreen === 'workouts' && location.pathname === '/'), 'voltar: da ficha para a lista, com o app aberto');
+      await p.locator('.workout-student-choice').first().tap(); await p.waitForTimeout(200); await p.locator('#workoutStudentDialog .close').first().tap(); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => history.state.apNivel === 0), 'fechar pelo × também acerta o histórico');
+      await p.evaluate(() => { openWorkoutStudent('s0'); closeDialog('workoutStudentDialog'); openWorkoutStudent('s1'); }); await p.waitForTimeout(400); ok(await p.evaluate(() => history.state.apNivel === 1), 'trocar de janela em seguida não acumula entradas');
+      await p.goto(base); await pronto(p); await p.locator('#headerProfileButton').tap(); await p.waitForTimeout(300); await volta(); ok(await pilha() === '' && p.url() === base, 'voltar fecha os ajustes');
+      await p.evaluate(() => showScreen('dashboard')); ok(await p.evaluate(() => currentScreen) === 'workouts', 'nada leva ao painel escondido');
+      for (let i = 0; i < 3 && p.url() === base; i++) await volta().catch(() => {}); await p.waitForTimeout(500); ok(!p.url().startsWith(base) || p.url().endsWith('vazia'), 'na lista, voltar sai do app'); ok(!s.erros.length, 'sem erros ' + s.erros.slice(0, 2)); await s.ctx.close();
+    }
+  };
+  const ctxVoltar = async s => { const p = await s.ctx.newPage(); p.on('pageerror', e => s.erros.push(e.message)); await p.goto(base + 'vazia'); await p.goto(base); return p; };
+  try { for (const [n, f] of Object.entries(partes)) if (!PARTE || PARTE === n) { console.log(n); await f(); } }
+  catch (e) { falhas++; console.log('  FALHA parou: ' + String(e.stack || e).slice(0, 700)); }
+  finally { nuvem.fechar(); await b.close(); srv.close(); fs.rmSync(pasta, {recursive: true}); }
+  console.log(falhas ? `REPROVADO (${falhas})` : 'APROVADO'); process.exit(falhas ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

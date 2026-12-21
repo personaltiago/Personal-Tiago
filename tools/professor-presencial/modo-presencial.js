@@ -3,8 +3,8 @@
 // presenciais. SÓ PROTÓTIPO: não é assinado, não é publicado, não entra no APK e não fala com o Firebase.
 //
 // O que este trecho faz (entra no começo do <head>, antes de qualquer outro script da página):
-//  0. Versão de teste publicada (montar-site.cjs define __AP_PRESENCIAL_SITE com alunos de exemplo): os dados ficam no navegador,
-//     só no endereço do teste, para o treino não se perder se o celular fechar a página bloqueada. Nada vai para a nuvem.
+//  0. Página publicada (montar-site.cjs define __AP_PRESENCIAL_SITE): ligada à conta do professor por conta-presencial.js. Os dados
+//     ficam no navegador, só neste endereço, para o treino não se perder se o celular fechar a página bloqueada.
 //  1. Sem a versão de teste, nada é gravado. Toda escrita no localStorage fica só na memória da aba e some ao recarregar. A agenda é lida do que já está
 //     no aparelho (no protótipo, dados fictícios postos pelo teste); no produto, viria da cópia da conta na nuvem.
 //  2. Só a tela de treinos, só alunos presenciais. Navegação, cadastros, financeiro, agenda e Mais ficam escondidos.
@@ -21,12 +21,15 @@
   global.__AP_PRESENCIAL = {versao: 'prototipo-1', bloqueados: 0, escritasNaMemoria: 0};
   doc.documentElement.setAttribute('data-ap-presencial', '1');
 
-  // ---------- 0. Versão de teste: alunos de exemplo ----------
-  const SITE = global.__AP_PRESENCIAL_SITE || null, DB = 'agendaPersonalTL_v1', RECOMECAR = 'apPresencialRecomecar';
+  // ---------- 0. Página publicada: só vale agenda recebida da conta ----------
+  // Sem a marca de "recebido", o que houver aqui são os alunos de exemplo da versão anterior: são apagados antes de o app ler, para
+  // nunca chegarem à conta. Marca sem agenda (armazenamento limpo pelo sistema): a marca também cai e tudo é recebido de novo.
+  const SITE = global.__AP_PRESENCIAL_SITE || null, DB = 'agendaPersonalTL_v1', RECEBIDO = 'apPresencialRecebido_v1';
   if (SITE) {
     try {
-      if (!global.localStorage.getItem(DB) || global.sessionStorage.getItem(RECOMECAR)) global.localStorage.setItem(DB, JSON.stringify(SITE.dados));
-      global.sessionStorage.removeItem(RECOMECAR);
+      const l = global.localStorage; let valida = false;
+      try { valida = Array.isArray(JSON.parse(l.getItem(DB)).students); } catch (_) {}
+      if (l.getItem(RECEBIDO) !== '1' || !valida) { l.removeItem(DB); l.removeItem(RECEBIDO); }
     } catch (_) {}
   }
 
@@ -65,7 +68,19 @@
     // Navegação e atalhos de outras áreas.
     '[data-ap-presencial] .bottom-navigation,[data-ap-presencial] #panelReturnBar,[data-ap-presencial] .more-header-back,',
     '[data-ap-presencial] .header-notifications{display:none!important}',
-    '[data-ap-presencial] #headerProfileButton{pointer-events:none}',
+    SITE ? '' : '[data-ap-presencial] #headerProfileButton{pointer-events:none}',
+    // O título recebe o foco por código ao abrir a tela; o contorno branco não indica nada ali.
+    '[data-ap-presencial] #screen-workouts h2:focus{outline:none}',
+    // Sem a barra de navegação embaixo, as janelas não precisam reservar o espaço dela.
+    '[data-ap-presencial] body .dialog{padding-bottom:0}[data-ap-presencial] body .dialog>.sheet{max-height:calc(100dvh - 16px)!important}',
+    '[data-ap-presencial] body #workoutStudentDialog>.sheet{max-height:calc(100dvh - var(--workout-sheet-top,80px))!important}',
+    '[data-ap-presencial] #colorPanelScroll>#colorCustomPanel{margin-bottom:24px}[data-ap-presencial] #colorPanelScroll>#colorPresetPanel{margin-bottom:24px}',
+    // (:is com id só para vencer a regra do aplicativo, que também usa id)
+    '[data-ap-presencial] body :is(#ap#ap,.dialog)>.sheet{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}',
+    '[data-ap-presencial] body #colorPanelDialog#colorPanelDialog#colorPanelDialog>.sheet{padding-bottom:env(safe-area-inset-bottom)!important}',
+    // Cartão do aluno na largura toda: WhatsApp fica no aplicativo.
+    '[data-ap-presencial] .workout-roster-row{grid-template-columns:minmax(0,1fr)!important}',
+    '[data-ap-presencial] .workout-roster-row>.iconbtn{display:none!important}',
     // Tela de treinos: sem cadastro, importação, cópia, contadores gerais e filtro de tipo (fica preso em Presencial).
     '[data-ap-presencial] #screen-workouts .workout-summary,[data-ap-presencial] #screen-workouts .workout-actions,',
     '[data-ap-presencial] #apCopyFull,[data-ap-presencial] #apCopyBanner,[data-ap-presencial] #workoutStudentCount,',
@@ -78,11 +93,33 @@
     // Treino do dia: sem reordenar, + exercício, editar exercício e técnica.
     '[data-ap-presencial] [onclick^="toggleWorkoutExerciseOrdering"],[data-ap-presencial] [onclick="openWorkoutExerciseEditor()"],',
     '[data-ap-presencial] .exercise-edit,[data-ap-presencial] [onclick^="openWorkoutTechniquesForExercise"]{display:none!important}',
-    // Faixa que avisa que é protótipo, com os atalhos do teste.
+    // Faixa do protótipo (só fora da página publicada).
     '.ap-presencial-faixa{margin:0 0 10px;padding:9px 14px;border-radius:12px;',
     'background:var(--panel2,#1b1325);border:1px solid var(--line,#3a2a4d);font-size:calc(.8125rem * var(--ap-ts,1));line-height:1.45}',
     '.ap-presencial-faixa strong{display:block;font-size:calc(.875rem * var(--ap-ts,1))}',
-    '.ap-presencial-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.ap-presencial-acoes .btn{flex:1 1 auto;min-height:44px;padding:8px 12px}'
+    // Situação da conta, abaixo do título.
+    '.ap-pres-situacao{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--ac-muted,var(--muted,#b8afc0));font:inherit;font-size:calc(.875rem * var(--ap-ts,1));text-align:left}',
+    '.ap-pres-situacao i{flex:none;width:8px;height:8px;border-radius:50%;background:#4fbf86}',
+    '.ap-pres-situacao[data-ap-situacao=andamento] i{background:var(--ac-accent,#a12cff)}',
+    '.ap-pres-situacao[data-ap-situacao=alerta] i,.ap-pres-situacao[data-ap-situacao=conflito] i{background:#e0a33a}',
+    '.ap-pres-situacao[data-ap-situacao=conflito]{color:var(--ac-text,#fff)}',
+    // Ajustes (botão TL).
+    '#apPresAjustes .ap-pres-lista{display:grid;margin:4px 0 0}',
+    '#apPresAjustes .ap-pres-lista button{display:block;width:100%;min-height:60px;padding:11px 2px;border:0;border-bottom:1px solid var(--ac-line,var(--line,#3a2a4d));background:none;color:var(--ac-text,var(--ink,#fff));font:inherit;font-weight:600;text-align:left}',
+    '#apPresAjustes .ap-pres-lista button:last-child{border-bottom:0}',
+    '#apPresAjustes .ap-pres-lista small{display:block;margin-top:3px;font-weight:400;font-size:calc(.8125rem * var(--ap-ts,1));color:var(--ac-muted,var(--muted,#b8afc0))}',
+    '#apTeacherSyncDialog [data-copy-appearance]{display:none!important}',
+    // Entrada.
+    '#apPresPorta{position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-items:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));background:var(--ac-bg,#08070c);color:var(--ac-text,#fff)}',
+    '#apPresPorta[hidden],#apPresPorta [hidden]{display:none!important}[data-ap-porta] body{overflow:hidden}',
+    '#apPresPorta form{width:min(360px,100%);margin:0}#apPresPorta img{display:block;margin:0 0 20px;border-radius:20px}',
+    '#apPresPorta h1{margin:0;font-size:1.75rem;line-height:1.2;letter-spacing:-.02em}',
+    '#apPresPorta p{margin:8px 0 0;line-height:1.5;color:var(--ac-muted,#b8afc0)}#apPresPorta [data-aviso]{min-height:1.5em;margin:14px 0}#apPresPorta [data-tipo=erro]{color:#ff9b9b}',
+    '#apPresPorta label{display:block;margin:18px 0 7px;font-size:.875rem;font-weight:600}',
+    '#apPresPorta input{box-sizing:border-box;width:100%;min-height:52px;padding:0 14px;border:1px solid var(--ac-line,#3a2a4d);border-radius:12px;background:var(--ac-surface,#141119);color:inherit;font:inherit;font-size:1rem}',
+    '#apPresPorta input:focus-visible{outline:2px solid var(--ac-accent,#a12cff);outline-offset:1px}',
+    '.ap-pres-senha{position:relative}.ap-pres-senha input{padding-right:92px!important}.ap-pres-senha button{position:absolute;right:4px;top:4px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ac-accent,#b45cff);font:inherit;font-size:.875rem;font-weight:600}',
+    '#apPresPorta .ap-pres-link{display:block;width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:var(--ac-muted,#b8afc0);font:inherit;font-size:.9375rem}'
   ].join('');
   (doc.head || doc.documentElement).appendChild(css);
 
@@ -115,38 +152,37 @@
     if (tela) {
       const h2 = tela.querySelector('.module-heading h2'), p = tela.querySelector('.module-heading p'), nota = tela.querySelector(':scope > p.note');
       if (h2) h2.textContent = 'Treino presencial';
-      if (p) p.textContent = 'Escolha o aluno e abra o treino do dia.';
-      if (nota) nota.textContent = 'Só alunos presenciais. A ficha é montada e editada no aplicativo do professor.';
       const h3 = tela.querySelector('.section-title h3');
-      if (h3) h3.textContent = 'Alunos presenciais';
-      const faixa = doc.createElement('div');
-      faixa.className = 'ap-presencial-faixa';
-      faixa.setAttribute('role', 'note');
-      faixa.innerHTML = SITE
-        ? '<strong>Versão de teste, com alunos de exemplo</strong>Separada da sua agenda e do aplicativo. O que você fizer aqui fica só neste teste.'
-        : '<strong>Protótipo do modo presencial</strong>Nada é salvo: ao recarregar a página, o treino feito aqui some.';
-      const acoes = doc.createElement('div');
-      acoes.className = 'ap-presencial-acoes';
-      const botao = (texto, acao) => { const b = doc.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = texto; b.addEventListener('click', acao); acoes.append(b); return b; };
-      // O painel de cores é o do próprio aplicativo; a escolha vale só para este endereço.
-      botao('Cores', () => global.openColorPanel?.());
+      if (h3) h3.textContent = SITE ? 'Alunos' : 'Alunos presenciais';
       if (SITE) {
-        // O mesmo diagnóstico da 1.12.394 (Mais → Copiar relatório), trazido para esta tela: compara o navegador com o APK.
-        const medir = botao('Relatório', () => {
-          const d = doc.getElementById('apDiagRetorno');
-          if (!d) return global.toast?.('O relatório ainda não está pronto. Tente de novo em instantes.');
-          if (d.parentNode !== tela) { d.hidden = true; faixa.after(d); }
-          d.hidden = !d.hidden; medir.setAttribute('aria-expanded', String(!d.hidden));
-        });
-        medir.setAttribute('aria-expanded', 'false');
-        botao('Recomeçar', () => {
-          if (!global.confirm('Apagar o que foi feito neste teste e voltar aos alunos de exemplo?')) return;
-          global.sessionStorage.setItem(RECOMECAR, '1'); global.location.reload();
-        });
+        if (nota) nota.hidden = true;
+        const b = doc.createElement('button');
+        b.type = 'button'; b.className = 'ap-pres-situacao'; b.dataset.apSituacao = 'andamento'; b.setAttribute('aria-live', 'polite');
+        b.innerHTML = '<i aria-hidden="true"></i><span>Abrindo…</span>';
+        b.addEventListener('click', () => { const c = global.APPresencialConta; if (b.dataset.apSituacao === 'conflito') c?.abrirConflito(); else c?.agora(); });
+        if (p) p.replaceWith(b); else h2?.after(b);
+        ajustes(tela);
+      } else {
+        if (p) p.textContent = 'Escolha o aluno e abra o treino do dia.';
+        if (nota) nota.textContent = 'Só alunos presenciais. A ficha é montada e editada no aplicativo do professor.';
+        const faixa = doc.createElement('div');
+        faixa.className = 'ap-presencial-faixa'; faixa.setAttribute('role', 'note');
+        faixa.innerHTML = '<strong>Protótipo do modo presencial</strong>Nada é salvo: ao recarregar a página, o treino feito aqui some.';
+        tela.insertBefore(faixa, tela.firstChild);
       }
-      faixa.append(acoes);
-      tela.insertBefore(faixa, tela.firstChild);
     }
+    cores();
+    voltar();
+
+    // Aqui todos são presenciais: o cartão não repete isso.
+    const desenhar = global.renderWorkouts;
+    if (typeof desenhar === 'function') global.renderWorkouts = function () {
+      const r = desenhar.apply(this, arguments);
+      for (const e of doc.querySelectorAll('#workoutStudentList .copy>small:first-of-type')) e.textContent = e.textContent.replace(/^Presencial · /, '');
+      return r;
+    };
+    const sub = doc.querySelector('#workoutStudentDialog .sheet p');
+    if (sub && /^Gerencie os treinos/.test(sub.textContent.trim())) sub.textContent = 'Escolha o treino de hoje ou veja a evolução.';
 
     // "Ocultar do aluno" não tem atributo próprio: marca pelo texto, a cada desenho da ficha.
     const marcar = () => {
@@ -160,6 +196,70 @@
 
     if (typeof global.showScreen === 'function') global.showScreen('workouts');
     if (typeof global.renderWorkouts === 'function') global.renderWorkouts();
+  }
+
+  // Botão TL: sincronizar, cores, relatório de desempenho e sair.
+  function ajustes(tela) {
+    const d = doc.createElement('div');
+    d.id = 'apPresAjustes'; d.className = 'dialog';
+    for (const [k, v] of [['role', 'dialog'], ['aria-modal', 'true'], ['aria-labelledby', 'apPresAjustesTitulo'], ['aria-hidden', 'true']]) d.setAttribute(k, v);
+    d.innerHTML = '<div class="sheet"><div class="sheet-head"><h3 id="apPresAjustesTitulo">Ajustes</h3><button class="close" type="button" data-fechar aria-label="Fechar ajustes">×</button></div>'
+      + '<div class="ap-pres-lista"><button type="button" data-acao="sincronizar">Sincronizar agora<small>Buscar mudanças feitas no aplicativo e enviar os treinos daqui</small></button>'
+      + '<button type="button" data-acao="cores">Cores<small>Só deste app. O aplicativo principal não muda</small></button>'
+      + '<button type="button" data-acao="relatorio" aria-expanded="false">Relatório de desempenho<small>Tempos da volta ao app, para conferir travamentos</small></button>'
+      + '<button type="button" data-acao="sair">Sair da conta<small>Apaga os alunos deste celular. A conta continua igual</small></button></div></div>';
+    doc.body.append(d);
+    const fechar = () => global.closeDialog('apPresAjustes');
+    d.querySelector('[data-fechar]').onclick = fechar;
+    d.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-acao]'); if (!b) return;
+      if (b.dataset.acao === 'sincronizar') { fechar(); global.APPresencialConta?.agora(); }
+      if (b.dataset.acao === 'cores') { fechar(); global.openColorPanel?.(); }
+      if (b.dataset.acao === 'sair') { fechar(); global.APPresencialConta?.sair(); }
+      if (b.dataset.acao === 'relatorio') {
+        const r = doc.getElementById('apDiagRetorno'); if (!r) return global.toast?.('O relatório ainda não está pronto. Tente de novo em instantes.');
+        if (r.parentNode !== b.parentNode) { r.hidden = true; b.after(r); }
+        r.hidden = !r.hidden; b.setAttribute('aria-expanded', String(!r.hidden));
+      }
+    });
+    const perfil = doc.getElementById('headerProfileButton');
+    if (perfil) { perfil.removeAttribute('onclick'); perfil.onclick = () => global.openDialog('apPresAjustes'); perfil.setAttribute('aria-label', 'Abrir ajustes'); }
+  }
+
+  // Painel de cores: as cores vinham depois de "Acabamento dos ícones" e "Cor dos cartões", fora da tela. Aqui vêm primeiro.
+  function cores() {
+    const rolagem = doc.getElementById('colorPanelScroll'), prontas = doc.getElementById('colorPresetPanel'), minhas = doc.getElementById('colorCustomPanel');
+    if (!rolagem || !prontas || !minhas) return;
+    rolagem.prepend(prontas, minhas);
+    const grade = doc.getElementById('colorPresetGrid'), modo = prontas.querySelector('.teacher-appearance');
+    if (grade && modo) grade.after(modo);
+    const aba = global.setColorPanelTab;
+    if (typeof aba === 'function') global.setColorPanelTab = function () { const r = aba.apply(this, arguments); rolagem.scrollTop = 0; return r; };
+  }
+
+  // Voltar do celular: cada janela aberta é uma entrada do histórico do navegador; voltar fecha a de cima e, na lista, sai do app.
+  function voltar() {
+    if (typeof global.openDialog !== 'function' || !global.history?.pushState) return;
+    const nivel = () => dialogStack.length;
+    let entrada = 0, andando = false, agendado = false;
+    global.history.replaceState({apNivel: 0}, '');
+    const acertar = () => {
+      agendado = false; if (andando) return;
+      const alvo = nivel();
+      while (entrada < alvo) global.history.pushState({apNivel: ++entrada}, '');
+      if (entrada > alvo) { andando = true; global.history.go(alvo - entrada); }
+    };
+    const pedir = () => { if (!agendado) { agendado = true; setTimeout(acertar, 0); } };
+    for (const nome of ['openDialog', 'closeDialog']) { const f = global[nome]; global[nome] = function () { const r = f.apply(this, arguments); pedir(); return r; }; }
+    global.addEventListener('popstate', ev => {
+      entrada = Number(ev.state?.apNivel) || 0;
+      if (andando) { andando = false; return pedir(); }
+      for (let i = 0; i < 12 && nivel() > entrada; i++) { const antes = nivel(); global.handleAgendaSystemBack(); if (nivel() >= antes) break; }
+      pedir();
+    });
+    // A única tela é a de treinos: nada aqui leva ao painel escondido.
+    const tela = global.showScreen;
+    global.showScreen = function (nome, ...resto) { return tela.call(this, 'workouts', ...resto); };
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', instalar, {once: true});

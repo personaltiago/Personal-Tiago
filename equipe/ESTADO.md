@@ -1,5 +1,18 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · App presencial ligado à conta do professor (canal `presencial`)
+
+- Tiago, depois de testar no Xiaomi: “não travou, pode ligar na minha conta”. Também pediu: contador com a tela bloqueada, cores que não conseguia configurar, visual organizado e o voltar do celular, que fechava o app.
+- **Conta** (`tools/professor-presencial/conta-presencial.js`): entrada por e-mail e senha, só o UID do professor. Usa `ap-teacher-sync-core` e `ap-servidor-firebase` da referência; `montar-site.cjs` liga 4 pontos na cópia publicada (nenhum bloco do pacote muda).
+  - Recebe só presenciais, fichas, treinos, feedbacks, aulas e catálogo. Financeiro, online, avaliações, documentos e visual não ficam no celular.
+  - Envia só treino finalizado, observação/feedback, carga da ficha e histórico; o resto vai como está na conta. O que falta aqui nunca apaga nada.
+  - Sem novidade, consulta só o ponteiro. Durante o treino não baixa nada. A área do aluno continua sendo publicada só pelo APK.
+- **Descanso** (`descanso-presencial.js`): áudio com a duração do descanso; o Android mostra o cartão do tocador na tela bloqueada e o som toca no fim. Mesma técnica de `site-aluno/descanso-alarme.cjs`. Descanso até 10 min. **Falta conferir no Xiaomi.**
+- **Voltar** fecha a janela de cima; **Cores** vêm primeiro no painel; ajustes no botão TL; sem faixa, sem WhatsApp no cartão e sem o espaço da barra escondida.
+- Regras do Firestore, login, APK e site dos alunos: sem mudança. Os alunos de exemplo da versão anterior são apagados antes da entrada.
+- Testes: `conta-chrome.cjs` 50/50 no emulador com as regras reais (sem internet, gravação simultânea do APK, memória do navegador perdida, agenda local vazia); com `--controle`, treino e junção reprovam. `presencial-chrome.cjs` 14/14. Nenhum teste com a conta real nem no aparelho.
+- Reverter: voltar `PUBLICAR.txt` e os arquivos de `tools/professor-presencial/` ao commit `a5df5a2`, ou apagar o canal. Treinos já enviados ficam na conta.
+
 ## 21/12/2026 (Claude) · Versão de teste do app presencial num canal separado (Firebase Hosting)
 
 - Pedido do Tiago (21/12): “Pode publicar o protótipo para eu testar no Xiaomi”, com ícone roxo para diferenciar e escolha de cor dentro do app.

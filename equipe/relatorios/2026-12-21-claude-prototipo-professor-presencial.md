@@ -83,3 +83,6 @@ Combinado: protótipo de leitura, testado só no Chromium com dados fictícios; 
 
 ## Reverter
 Nada foi instalado, assinado nem publicado. Apagar `tools/professor-presencial/` e `equipe/testes/professor-presencial/`.
+
+## Depois deste relatório
+O protótipo foi publicado num canal separado, testado pelo Tiago no Xiaomi (“não travou”) e ligado à conta. Ver `equipe/ESTADO.md`, 21/12/2026.

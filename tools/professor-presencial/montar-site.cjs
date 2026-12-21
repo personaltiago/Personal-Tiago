@@ -1,21 +1,26 @@
 'use strict';
-// Monta a VERSÃO DE TESTE publicada do modo presencial (autorizada pelo Tiago: "Pode publicar o protótipo para eu testar no Xiaomi"):
-// a página de montar.cjs + alunos FICTÍCIOS + manifesto e ícone roxo próprios, para instalar na tela inicial ao lado do APK.
+// Monta a página publicada do app do professor presencial: a página de montar.cjs + conta do professor (conta-presencial.js,
+// autorizada pelo Tiago em 21/12/2026: "não travou, pode ligar na minha conta") + descanso na tela bloqueada
+// (descanso-presencial.js) + manifesto e ícone roxo próprios, para instalar na tela inicial ao lado do APK.
 // Vai para um CANAL SEPARADO do Firebase Hosting (.github/workflows/publicar-prototipo-presencial.yml); o site dos alunos não muda.
-// Sem conta, sem Firestore, sem dados de alunos.
+// A página publicada não tem dado de aluno nenhum: eles só chegam depois da entrada com a conta do professor.
 // Uso (da raiz): node tools/professor-presencial/montar-site.cjs <pasta de saída>
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const {montar} = require('./montar.cjs');
-const EXERCICIOS = require('./exercicios-exemplo.json');
-const ALUNOS = 15, FICHAS = 10, DIAS = 10, POR_TREINO = 7; // o formato medido no relatório: 10 alunos com ficha de 10 treinos
+const {montar, bloco} = require('./montar.cjs');
+const ler = n => fs.readFileSync(path.join(__dirname, n), 'utf8');
 
-function dados() {
-  const students = Array.from({length: ALUNOS}, (_, a) => ({id: 'ex-s' + a, name: 'Exemplo ' + String(a + 1).padStart(2, '0'), studentType: 'presencial', phone: ''}));
-  const workoutPlans = Array.from({length: FICHAS}, (_, a) => ({id: 'ex-p' + a, studentId: 'ex-s' + a, name: 'Ficha de exemplo', organization: 'week', visibility: 'always', startDate: '2026-12-01',
-    days: Array.from({length: DIAS}, (_, d) => ({id: `ex-d${a}-${d}`, name: 'Treino ' + String.fromCharCode(65 + d), weekday: d % 7,
-      exercises: Array.from({length: POR_TREINO}, (_, j) => { const e = EXERCICIOS[(a * 11 + d * POR_TREINO + j) % EXERCICIOS.length];
-        return {id: `ex-x${a}-${d}-${j}`, name: e.name, catalogId: e.id, sets: '3', reps: '12', load: '20', rest: '60s'}; })}))}));
-  return {students, lessons: [], occurrenceStatus: {}, payments: [], history: [], workoutExecutions: [], workoutDrafts: {}, workoutPlans};
+// Pontos da sincronização do app avisam conta-presencial.js, e receber da conta deixa de esperar que a ficha e o treino
+// (aqui só de leitura) sejam fechados: só treino em andamento e janela de edição adiam. Cada trecho tem de existir uma única vez.
+const GANCHOS = [
+  ['async function I(o=null){if(d||l||!r())return;', 'if(!o&&window.APPresencialConta?.pular())return;', 'depois'],
+  ['S=(e,a="info")=>{', 'window.APPresencialConta?.aviso(e,a);', 'depois'],
+  ['document.querySelector(".dialog.open', ':not(#workoutStudentDialog):not(#workoutDayDialog)', 'depois'],
+  ['o.oncomplete=()=>{c=e,', 'window.APPresencialConta?.sincronizou(e.revision),', 'depois']
+];
+function ganchos(html) {
+  const b = bloco(html, 'ap-teacher-sync-core'); let t = b.texto;
+  for (const [onde, texto] of GANCHOS) { if (t.split(onde).length !== 2) throw new Error('A sincronização mudou: ' + onde); t = t.replace(onde, () => onde + texto); }
+  return html.slice(0, b.ini) + t + html.slice(b.fim);
 }
 
 const MANIFESTO = {
@@ -27,15 +32,21 @@ const MANIFESTO = {
 };
 
 function pagina() {
-  const {html, versao} = montar();
+  const {html, versao, inicio} = montar();
   const cabeca = '<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="/manifest.webmanifest">'
     + '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">'
-    + '<script id="ap-presencial-exemplo">window.__AP_PRESENCIAL_SITE=' + JSON.stringify({dados: dados()}).replace(/</g, '\\u003c') + '</script>';
-  const i = html.indexOf('<head>') + 6;
-  return {versao, html: (html.slice(0, i) + cabeca + html.slice(i)).replace(/<title>[^<]*<\/title>/, '<title>Agenda Personal Presencial</title>')};
+    + '<script id="ap-presencial-site">window.__AP_PRESENCIAL_SITE={conta:true}</script>';
+  // O mesmo SDK do Firebase que o aplicativo leva dentro dele (nada baixado de fora).
+  const sdk = '<script id="ap-firebase-packed" type="application/octet-stream">' + bloco(inicio, 'ap-firebase-packed', ' type="application/octet-stream"').texto + '</script>'
+    + '<script id="ap-firebase-loader">' + bloco(inicio, 'ap-firebase-loader').texto + '</script>';
+  const trechos = [['ap-presencial-descanso', 'descanso-presencial.js'], ['ap-presencial-conta', 'conta-presencial.js']].map(([id, n]) => {
+    const t = ler(n); if (t.includes('</script')) throw new Error(n + ' não pode conter </script'); return `<script id="${id}">${t}</script>`; }).join('');
+  let p = ganchos(html); const i = p.indexOf('<head>') + 6; p = p.slice(0, i) + cabeca + p.slice(i);
+  const fim = p.lastIndexOf('</body>'); p = p.slice(0, fim) + sdk + trechos + p.slice(fim);
+  return {versao, html: p.replace(/<title>[^<]*<\/title>/, '<title>Agenda Personal Presencial</title>')};
 }
 
-module.exports = {pagina, dados, MANIFESTO};
+module.exports = {pagina, MANIFESTO};
 
 if (require.main === module) {
   const saida = process.argv[2] && path.resolve(process.argv[2]);
