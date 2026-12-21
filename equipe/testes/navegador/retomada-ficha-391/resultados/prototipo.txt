@@ -1,0 +1,7 @@
+Protótipo do ZIP, substituição temporária em memória
+{"mode":"treino-livre","original":{"nomes":68976,"listas":24,"unicos":743,"tamanho":714},"proposta":{"nomes":743,"listas":1,"unicos":743,"tamanho":714}}
+{"mode":"treino-livre","rate":1,"pares":10,"original":{"mediana":197.5,"amostras":[198.5,205.1,212.4,190.4,185,186,188.6,196.5,223.5,217.8]},"proposta":{"mediana":77.7,"amostras":[98.2,90.2,81,69.3,69.4,66,74.4,72.2,80.9,107]}}
+{"mode":"treino-livre","rate":4,"pares":5,"original":{"mediana":906.6,"amostras":[853.3,899.2,976.8,907.9,906.6]},"proposta":{"mediana":326.1,"amostras":[329.1,326.1,296.3,347.3,320.4]}}
+{"mode":"treino-catalogo","original":{"nomes":51680,"listas":24,"unicos":731,"tamanho":714},"proposta":{"nomes":731,"listas":1,"unicos":731,"tamanho":714}}
+{"mode":"treino-catalogo","rate":1,"pares":10,"original":{"mediana":170.6,"amostras":[181.4,172.5,167.3,164.2,168.7,180.4,186,163.3,163.5,178.2]},"proposta":{"mediana":73.7,"amostras":[73.2,73.5,85,73.8,71.8,72.9,73.8,71,78.2,90.2]}}
+{"mode":"treino-catalogo","rate":4,"pares":5,"original":{"mediana":785.7,"amostras":[804.8,777.3,839.7,785.7,754.2]},"proposta":{"mediana":343.7,"amostras":[409.1,333.1,343.7,347.6,306.5]}}

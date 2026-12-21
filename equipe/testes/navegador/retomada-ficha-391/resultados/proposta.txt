@@ -1,0 +1,7 @@
+Proposta em memória, SHA-256 do professor.html 7dbbda8deb61079cac321167a729897e9df885279108be2f6e0fb3f0fc1d7305
+{"mode":"treino-livre","original":{"nomes":68976,"listas":24,"unicos":743,"tamanho":714},"proposta":{"nomes":2183,"listas":1,"unicos":743,"tamanho":714}}
+{"mode":"treino-livre","rate":1,"pares":10,"original":{"mediana":197.3,"amostras":[192.6,207.1,200.3,196.8,194.5,191.9,190.3,215.4,210,197.8]},"proposta":{"mediana":75.2,"amostras":[81.7,77.3,92.3,70.4,96.5,74.2,73.6,74.2,76.2,72.6]}}
+{"mode":"treino-livre","rate":4,"pares":5,"original":{"mediana":919.8,"amostras":[887.9,952.9,959.6,919.8,900.6]},"proposta":{"mediana":338,"amostras":[328.1,312.4,369.8,359.7,338]}}
+{"mode":"treino-catalogo","original":{"nomes":51680,"listas":24,"unicos":731,"tamanho":714},"proposta":{"nomes":2231,"listas":1,"unicos":731,"tamanho":714}}
+{"mode":"treino-catalogo","rate":1,"pares":10,"original":{"mediana":169.3,"amostras":[196.3,159,179.2,160.1,179.5,200.4,170.2,168.4,168.4,167.5]},"proposta":{"mediana":75.7,"amostras":[84.6,77,86.3,68,74.3,76.1,75.2,71.3,76.3,69.4]}}
+{"mode":"treino-catalogo","rate":4,"pares":5,"original":{"mediana":768.5,"amostras":[752.8,768.5,819.5,804.7,755.1]},"proposta":{"mediana":380.2,"amostras":[400.6,320,380.2,393.5,358.9]}}
