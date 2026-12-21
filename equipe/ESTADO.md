@@ -1,5 +1,25 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · Registro: “Volta ao app sem repetição” assinada e instalada (aparelho em 1.12.396/502)
+
+- Pedido do Tiago: “Pode registrar a 1.12.396 em rascunho”. Só registro: nenhum arquivo do app muda.
+- **Assinada:** execução 50877743548, `conteudo-50877743548-1`, 6.330 bytes, SHA-256 `d1b6d337…47d6`, conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura.
+- **Instalada:** captura do histórico de instalações (1.12.396 “Em uso”) e relatório do diagnóstico (1.12.396/502).
+- **Cadeia:** entra em `COMPLEMENTOS`. A referência passa a **1.12.395/501**; o canônico continua 1.12.390/496.
+- **Pendência: a 1.12.395 do aparelho não foi identificada.** Nada foi assinado entre a 394 e a 396. A hipótese é a #342 (“Exercício apagado libera o vídeo”), sem prova; ela continua como não instalada. Por isso o aparelho está um número à frente da referência. Até esclarecer, não montar pacote completo; quando houver um, o mínimo é **1.12.397/503**, porque a “próxima livre” do manifesto (1.12.396/502) já está usada no aparelho.
+- **Relatórios do Xiaomi com o treino em andamento** (medianas):
+
+  | | Antes (1.12.395, 3 voltas) | Depois (1.12.396, 5 voltas) |
+  |---|---|---|
+  | atualizar | 8,9 ms, 2× | 5,3 ms, 1× |
+  | desenhar | 177 ms, 2× | 54 ms, 1× |
+  | alarmes | 154 ms, 3× | 41 ms, 1× |
+  | primeiro quadro | 1,5 a 2,8 s | cerca de 0,2 s em 3 voltas; 1,1 s em uma; sem registro em outra |
+  | maior intervalo entre quadros | 1,9 s | cerca de 1,0 s |
+  | total travado | 165 ms | 547 ms |
+
+  O ganho não pode ser atribuído com certeza à correção: o relógio também caiu de 2× para 1×, e ela não mexe nele. O total travado subiu e é quase todo “não medido”; a origem não foi investigada. Tiago: “bem mais rápido agora leve trombadinha”.
+
 ## 21/12/2026 (Claude) · Relatório do diagnóstico no Xiaomi e correção “Volta ao app sem repetição” (rascunho)
 
 **Relatório do diagnóstico** (colado pelo Tiago em 21/12; o cabeçalho diz versão instalada 1.12.395/501, e não 1.12.394/500; perguntado ao Tiago). Foram 4 desbloqueios na tela de alunos com a ficha do dia aberta: 3 com o treino em andamento e 1 sem.

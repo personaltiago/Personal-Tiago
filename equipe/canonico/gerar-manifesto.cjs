@@ -233,7 +233,9 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json', '1.12.390'],
   ['AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json', '1.12.390'],
   ['AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json', '1.12.390'],
-  ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', '1.12.390'],  // PR #349, assinada (execução 50877743548) e instalada pelo Tiago em 21/12/2026. ATENÇÃO: o aparelho está em 1.12.396/502, um número à
+  // frente da referência (1.12.395/501), porque uma mudança não identificada gerou a 1.12.395 dele (ver "pendencias" em status-pacotes.json).
+  ['AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json', '1.12.390'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
