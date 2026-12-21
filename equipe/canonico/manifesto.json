@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.389",
-  "sequencia": 495,
-  "arquivo": "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
-  "sha256": "2bea3389da7e8b023705927362fca0a1746b4a130fe8c158804a0fccf0d822b3",
+  "versao": "1.12.390",
+  "sequencia": 496,
+  "arquivo": "AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json",
+  "sha256": "eb897904a8a26f04e75d8a910600beae9c9ec2cc36cc7f787f3d4e0ca5e6d84f",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.389/495, assinada no pré-lançamento conteudo-50422895294-1 e exibida como “Em uso” na Conferência do Xiaomi do professor em 18/12/2026. A instalação está documentada. A validação física de desempenho permanece pendente."
+  "motivo": "1.12.390/496, assinada no pré-lançamento conteudo-50698140466-1 (SHA-256 897d3cd3…829c9d96) e confirmada pelo Tiago em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT; o Claude não viu o print). Anterior: 1.12.389/495, “Em uso” em 18/12/2026. A validação física de desempenho e do histórico de cinco registros permanece pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes",
+  "id": "pacote-1-12-390-historico-de-cinco-instalacoes",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
-  "sha256": "2bea3389da7e8b023705927362fca0a1746b4a130fe8c158804a0fccf0d822b3",
-  "versao_efetiva": "1.12.389",
-  "sequencia_efetiva": 495,
-  "proxima_versao_livre": "1.12.390",
-  "proxima_sequencia_livre": 496,
-  "impressao": "4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528"
+  "arquivo": "AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json",
+  "sha256": "eb897904a8a26f04e75d8a910600beae9c9ec2cc36cc7f787f3d4e0ca5e6d84f",
+  "versao_efetiva": "1.12.390",
+  "sequencia_efetiva": 496,
+  "proxima_versao_livre": "1.12.391",
+  "proxima_sequencia_livre": 497,
+  "impressao": "4f543727aa8984e6f27f4ed8478c6fefaac154ce5048e9d828b66743693a2406"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -1729,10 +1729,10 @@
    "titulo": "Histórico de cinco instalações",
    "status": {
     "proposto": "sim: ChatGPT (PR #337) e Claude, 18–20/12/2026, rascunho sobre 1.12.389/495. Conferência limitada a cinco registros por conta, com exclusão definitiva dos excedentes e sem o botão de histórico completo. Gerador tools/gerar-390.cjs.",
-    "aprovado": "não",
-    "assinado": "não",
-    "publicado": "não",
-    "instalado": "não",
+    "aprovado": "sim: Tiago, 20/12/2026: “Autorizo a mesclagem do #338 utilizando exclusivamente a opção Create a merge commit… autorizo a mesclagem do #339 e a assinatura automática da 1.12.390/496 para teste no meu Xiaomi.” PR #339 (head 00da56d) mesclado em 0142485, após o #338 (merge commit 35e8cf4).",
+    "assinado": "sim: execução 50698140466, pré-lançamento conteudo-50698140466-1, AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar-Assinado.agenda.json, 21.882.685 bytes, SHA-256 897d3cd3e9b9b492cda4866e992fb831ec0cf4e83aa04becf6029a3a829c9d96. Assinatura RSA conferida com o certificado do APK 1.216 (SHA-256 do certificado 1166c0b2…739e6c11); sem o campo de assinatura, igual ao pacote da raiz eb897904…6d84f.",
+    "publicado": "não: sem autorização de distribuição aos alunos. O pré-lançamento do GitHub é público e não é “latest”.",
+    "instalado": "sim: Tiago confirmou em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT do PR #341; o Claude não viu o print).",
     "validado": "não"
    }
   }
@@ -2370,7 +2370,7 @@
     "vezes": 1
    },
    "ap-release-center": {
-    "hash": "cd62049f87426e385ce3bc9a1f681a9c10268125a528408f0170d18e1a8e9651",
+    "hash": "5855bb28d38e6397c64d9d66da41a5e9ad9876598a9542ead617a28c6c16c25b",
     "area": "geral",
     "vezes": 1
    },
@@ -4406,6 +4406,10 @@
    {
     "hash": "cd62049f87426e385ce3bc9a1f681a9c10268125a528408f0170d18e1a8e9651",
     "desde": "1.12.389"
+   },
+   {
+    "hash": "5855bb28d38e6397c64d9d66da41a5e9ad9876598a9542ead617a28c6c16c25b",
+    "desde": "1.12.390"
    }
   ],
   "index.html|ap-modular-packed": [
