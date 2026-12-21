@@ -1,5 +1,13 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · Protótipo do app do professor presencial (etapa 2, só protótipo)
+
+- Pedido do Tiago (21/12): app do professor **separado, pela internet** (como o site dos alunos), só para o treino dos presenciais; o APK continua com tudo. "Pode fazer a etapa 1 de verificação" e depois "Pode montar o protótipo do app do professor". Sem publicar, sem mexer no APK, sem o Firebase real. [Relatório](relatorios/2026-12-21-claude-prototipo-professor-presencial.md).
+- Novo: `tools/professor-presencial/montar.cjs` (monta o `professor.html` da referência 1.12.394/500 pela cadeia do manifesto, SHA-256 conferidos; `d4456b4c…c5c`) e `tools/professor-presencial/modo-presencial.js` (no começo do `<head>`: localStorage só na memória, só treinos e presenciais, montagem da ficha escondida e bloqueada, telas escondidas sem redesenho). Testes em `equipe/testes/professor-presencial/`. **Nenhum pacote, nenhum bloco `ap-*` alterado, nada assinado nem publicado.**
+- Testes (Chromium, dados fictícios): `presencial-chrome.cjs` 14/14, controle reprovado nos 8 itens esperados; `medir-presencial.cjs` (CPU 4×, 15 presenciais, 10 fichas 10 × 7), duas rodadas: volta com treino ativo 261–271 ms (APK) → 233–245 ms (protótipo); ficha aberta 607–626 → 251–253 ms; iniciar treino 307–313 → 142–144 ms. No caso que o Tiago sente, o JavaScript é só ~10% mais leve; como a 1.12.393 "tá a mesma coisa", a suspeita é custo fora do JavaScript no APK (confiança média). `conferir-raiz` 108/108.
+- Falta (cada um com autorização): relatório do diagnóstico #347; testar o protótipo no Chrome do Xiaomi (exige publicar a página); etapa 3 (login, leitura da conta e gravação do treino pela sincronização existente, com teste no emulador).
+- Reverter: apagar `tools/professor-presencial/` e `equipe/testes/professor-presencial/`.
+
 ## 21/12/2026 (Claude) · Registro: correções por área 1.12.390 → 1.12.394 assinadas e instaladas
 
 - Pedido do Tiago (21/12): “Instalei, tá na 1.12.394”. Depois da 1.12.393 (A #341, B #344, C #346), instalou o diagnóstico #347.
