@@ -12,11 +12,16 @@ process.chdir(L.RAIZ);
 
 const m = L.lerJson('equipe/canonico/manifesto.json'), ref = m.referencia;
 // Fixa a base: se a referência mudar, o arquivo precisa ser refeito (e a autorização junto), nunca em silêncio.
-// O professor.html da 1.12.389 e o da 1.12.390 são idênticos byte a byte, então o "antes" é o mesmo nas duas.
-assert.equal(ref.id, 'pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes');
-assert.equal(ref.impressao, '4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528');
+// Base: 1.12.390/496, a referência assinada e o canônico instalado no Xiaomi do Tiago (confirmação de 21/12/2026). O professor.html
+// da 1.12.389 e o da 1.12.390 são idênticos byte a byte, então o "antes" e o arquivo da correção não mudaram ao trocar a base.
+// No aparelho, UpdateAreaPatch.apply soma 1 à compilação e à sequência: instalar sobre a 1.12.390/496 dá 1.12.391/497; desinstalar
+// dá 1.12.392/498; reinstalar, 1.12.393/499. Depois de instalada, o próximo pacote completo precisa de número maior que o do aparelho
+// e de conter este trecho (senão a Central o mostra como "numeração igual" ou "versão anterior" e ele retira a correção).
+assert.equal(ref.id, 'pacote-1-12-390-historico-de-cinco-instalacoes');
+assert.equal(ref.impressao, '4f543727aa8984e6f27f4ed8478c6fefaac154ce5048e9d828b66743693a2406');
 const base = L.referenciaEfetiva(m);
-assert.equal(`${base.version}/${base.sequence}`, '1.12.389/495');
+assert.equal(`${base.version}/${base.sequence}`, '1.12.390/496');
+assert.equal(m.canonico.versao, '1.12.390');
 
 const page = 'professor.html', id = 'ap-cardio-teacher';
 const prototipo = fs.readFileSync('equipe/testes/desempenho-treino/prototipos/a-chave-de-busca.js', 'utf8')
@@ -25,7 +30,7 @@ assert(!/<\/script/i.test(prototipo));
 const html = base.files[page], b = L.blocos(html).get(id);
 assert.equal(b.vezes, 1, id + ' precisa existir uma única vez');
 const content = html.slice(b.inicio, b.fim) + '\n' + prototipo + '\n';
-// Os mesmos hashes medidos e testados nos PRs #334 e #340.
+// Os mesmos hashes medidos e testados nos PRs #334, #340 e #341 (iguais na 1.12.389 e na 1.12.390).
 assert.equal(b.hash, '9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc');
 assert.equal(L.sha256(content), 'd6493a7849d15ffdefc956c15628e8e49d684dedfc8e43074d680afd5e28ea3d');
 const changes = [{page, id, before: b.hash, after: L.sha256(content), content}];
@@ -45,8 +50,8 @@ if (process.argv.includes('--conferir')) {
 } else {
   fs.writeFileSync(nome, bytes);
   const aut = {base: {referencia: ref.id, impressao: ref.impressao},
-    pedido: 'Tiago, 21/12/2026: na ficha de treino, a rolagem e o botão Voltar ficam sem resposta depois do desbloqueio; investigar e preparar as correções separadas, com testes comparativos, preservando alarmes, descansos, notificações, históricos e dados. Depois da revisão cruzada com o #340: "Autorizo preparar a correção por área em rascunho".',
-    aprovado_por: 'Autorização do Tiago (21/12/2026) só para preparar a correção por área em PR de rascunho. Mesclagem, assinatura, publicação e instalação aguardam aprovação dele.',
+    pedido: 'Tiago, 21/12/2026: na ficha de treino, a rolagem e o botão Voltar ficam sem resposta depois do desbloqueio; investigar e preparar as correções separadas, com testes comparativos, preservando alarmes, descansos, notificações, históricos e dados. Depois da revisão cruzada com o #340: "Autorizo preparar a correção por área em rascunho". Base: a 1.12.390/496 instalada no Xiaomi ("Meu Xiaomi já está na 1.12.390/496"); instalada sobre ela, a correção leva o aparelho à 1.12.391/497.',
+    aprovado_por: 'Autorização do Tiago (21/12/2026) só para preparar a correção por área em PR de rascunho; depois, no mesmo dia: "Atualize a referência, o gerador e a autorização para essa versão [1.12.390/496], considerando que a instalação da correção resulta na 1.12.391/497… Mantenha o rascunho sem mesclar nem assinar até minha aprovação final." Mesclagem, assinatura, publicação e instalação aguardam a aprovação final dele.',
     alteracoes: changes.map(c => ({pagina: page, id: c.id, antes: c.before, depois: c.after,
       motivo: 'Acrescenta ao fim do bloco a memorização de workoutSearchKey (até 20.000 textos), que todas as buscas do catálogo usam pelo nome global. O código do cardio fica intacto no início. Não grava nada; não altera dados, alarmes, descanso, cronômetros, notificações nem Firebase.'})),
     remocoes: [], reversoes: []};

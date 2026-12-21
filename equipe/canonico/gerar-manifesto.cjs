@@ -172,8 +172,10 @@ const CORRECOES = [
   // Proposta em 16/12/2026 sobre a referência 1.12.374/480: treinos do aluno online na Evolução do professor (só leitura).
   // Gerada por tools/evolucao-treinos-online/gerar.cjs.
   ['AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json', '1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f'],
-  // Proposta em 21/12/2026 sobre a referência 1.12.389/495 (professor.html idêntico ao da 1.12.390): a ficha de treino do professor responde
-  // logo ao voltar ao app (memoriza workoutSearchKey). Só ap-cardio-teacher. Gerada por tools/ficha-busca-rapida/gerar.cjs.
+  // Proposta em 21/12/2026 sobre a referência 1.12.390/496, instalada no Xiaomi (o professor.html é idêntico ao da 1.12.389): a ficha de
+  // treino do professor responde logo ao voltar ao app (memoriza workoutSearchKey). Só ap-cardio-teacher. Gerada por
+  // tools/ficha-busca-rapida/gerar.cjs. Instalada sobre a 1.12.390/496, o aparelho fica em 1.12.391/497; só entra em COMPLEMENTOS depois de
+  // assinada e instalada (aí a próxima versão livre passa a 1.12.392/498).
   ['AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json', 'ac5aee8e2ccc0d097c75fdf4504b7c355ddac0fd3f15c6e00abab53a63dda0fc'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
