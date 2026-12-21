@@ -1,0 +1,20 @@
+[
+  [ 'window.teste', 29, 116 ],
+  [ 'workoutSearchKey', 5493, 60 ],
+  [ 'workoutSearchKey', 5493, 59 ],
+  [ 'workoutSearchKey', 5493, 58 ],
+  [ 'workoutSearchKey', 5493, 55 ],
+  [ 'workoutSearchKey', 5493, 54 ],
+  [ 'workoutSearchKey', 5493, 53 ],
+  [ 'workoutSearchKey', 5493, 51 ],
+  [ 'workoutSearchKey', 5493, 47 ],
+  [ 'getBoundingClientRect', 0, 44 ],
+  [ '(program)', 0, 14 ],
+  [ '(garbage collector)', 0, 13 ]
+]
+{"mode":"treino","rate":1,"result":{"base":{"ciclos":12,"ms":194.7,"syncNativeAlarms":0.2,"renderDashboard":0,"renderWorkouts":4.9,"renderWorkoutStudent":12.7,"renderWorkoutDay":133.35,"renderAll":155.45,"refreshAgendaState":155.8,"alarmes":2,"dom":1238},"isolar":{"ciclos":12,"ms":40.05,"syncNativeAlarms":0.1,"renderDashboard":0,"renderWorkouts":4.9,"renderWorkoutStudent":12.95,"renderAll":21.05,"refreshAgendaState":21.35,"alarmes":2,"dom":1238}},"errors":[]}
+{"mode":"treino","rate":4,"result":{"base":{"ciclos":6,"ms":906.25,"syncNativeAlarms":0.95,"renderDashboard":0,"renderWorkouts":21.9,"renderWorkoutStudent":60.15,"renderWorkoutDay":608.05,"renderAll":702.5,"refreshAgendaState":703.45,"alarmes":2,"dom":1238},"isolar":{"ciclos":6,"ms":207.55,"syncNativeAlarms":0.85,"renderDashboard":0,"renderWorkouts":23.05,"renderWorkoutStudent":62.55,"renderAll":101.05,"refreshAgendaState":103.1,"alarmes":2,"dom":1238}},"errors":[]}
+{"mode":"more","rate":1,"result":{"base":{"ciclos":12,"ms":18.95,"syncNativeAlarms":0.1,"renderDashboard":5.5,"renderWorkouts":0,"renderAll":8.3,"refreshAgendaState":8.5,"alarmes":2,"dom":0}},"errors":[]}
+{"mode":"more","rate":4,"result":{"base":{"ciclos":6,"ms":83.95,"syncNativeAlarms":0.8,"renderDashboard":25.9,"renderWorkouts":0,"renderAll":36.5,"refreshAgendaState":37.6,"alarmes":2,"dom":0}},"errors":[]}
+{"mode":"dashboard","rate":1,"result":{"base":{"ciclos":12,"ms":18.8,"syncNativeAlarms":0.1,"renderDashboard":5.75,"renderWorkouts":0,"renderAll":8.6,"refreshAgendaState":8.95,"alarmes":2,"dom":0}},"errors":[]}
+{"mode":"dashboard","rate":4,"result":{"base":{"ciclos":6,"ms":85.15,"syncNativeAlarms":0.6,"renderDashboard":27.35,"renderWorkouts":0,"renderAll":40.6,"refreshAgendaState":41.6,"alarmes":2,"dom":0}},"errors":[]}
