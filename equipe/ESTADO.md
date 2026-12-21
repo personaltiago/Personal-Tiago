@@ -1,9 +1,10 @@
 # Agenda Personal — ESTADO
 
-## 21/12/2026 (Claude) · Diagnóstico do app com pausa e anotações (rascunho)
+## 21/12/2026 (Claude) · Diagnóstico do app com pausa e anotações
 
-- **Pedido do Tiago:** botão de pausa no diagnóstico, avaliar o programa todo e um lugar para dizer o que precisa e ficar registrado. **Sem mesclar, assinar ou publicar.**
-- **Arquivo:** `AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json`, 31.841 bytes, SHA-256 `ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166`, gerado por `tools/diagnostico-app/gerar.cjs` sobre a referência 1.12.395/501. **Depende do PR #351** (registro).
+- **Pedido do Tiago:** botão de pausa no diagnóstico, avaliar o programa todo e um lugar para dizer o que precisa e ficar registrado.
+- **Aprovada pelo Tiago (21/12): “Pode mesclar o registro e mesclar e assinar o diagnóstico” (#351 e #352).** A mesclagem na main dispara a assinatura automática (depois de `conferir-antes-de-assinar.sh`). Instalação: a cargo do Tiago.
+- **Arquivo:** `AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json`, 31.841 bytes, SHA-256 `ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166`, gerado por `tools/diagnostico-app/gerar.cjs` sobre a referência 1.12.395/501. O registro (#351) já está na main.
 - **Bloco:** só `professor.html / ap-more-organization`. Troca o trecho do diagnóstico #347; o código da tela Mais fica intacto. É outra identificação porque o app recusa a mesma identificação com outro conteúdo.
 - **O que faz (só mede):**
   - volta ao app, como antes (mesma chave `ap-diag-retorno-v2`);
