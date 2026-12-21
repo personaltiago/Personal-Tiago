@@ -19,7 +19,10 @@ const FICHAS = Number(opt('--fichas', 1)), JANELA = Number(opt('--janela', 2500)
 const DIAS = Number(opt('--dias', 3)), EXS = Number(opt('--exercicios', 10)), PERFIL = args.includes('--dias');
 const CORRECAO = args.includes('--correcao'); // serve a página com a correção por área A aplicada (sem injetar script)
 const original = JSON.parse(fs.readFileSync(path.resolve(RAIZ, PACOTE), 'utf8')).files['professor.html'];
-const html = CORRECAO ? (m => m.aplicar(original, m.montar(PACOTE)))(require('./correcao-a.cjs')) : original;
+const comA = CORRECAO ? (m => m.aplicar(original, m.montar(PACOTE)))(require('./correcao-a.cjs')) : original;
+// --correcao-b: aplica também a correção B (catálogo montado uma vez por área de aluno; tools/areas-alunos-rapidas), com ou sem a A.
+const CORRECAO_B = args.includes('--correcao-b');
+const html = CORRECAO_B ? (m => m.aplicar(comA, m.montar(PACOTE, comA)))(require('./correcao-b.cjs')) : comA;
 const extra = PROTOTIPO ? fs.readFileSync(path.resolve(PROTOTIPO), 'utf8') : '';
 
 function estado(nomes, vinculo, catalogo = []) {
@@ -131,7 +134,7 @@ async function medir(navegador, base, cenario) {
   const base = 'http://127.0.0.1:' + servidor.address().port;
   const navegador = await chromium.launch();
   const cenarios = [{tela: 'more', vinculo: false}, {tela: 'dashboard', vinculo: false}, {tela: 'treino', vinculo: false}, {tela: 'treino', vinculo: true}, {tela: 'sessao', vinculo: false}];
-  const saida = {pacote: PACOTE, alunos: ALUNOS, cpu: CPU, rep: REP, prototipo: PROTOTIPO || null, fichas: FICHAS, dias: DIAS, exercicios: EXS, janela: JANELA, correcao: CORRECAO ? 'ap-cardio-teacher' : null, resultados: []};
+  const saida = {pacote: PACOTE, alunos: ALUNOS, cpu: CPU, rep: REP, prototipo: PROTOTIPO || null, fichas: FICHAS, dias: DIAS, exercicios: EXS, janela: JANELA, correcao: [CORRECAO && 'ap-cardio-teacher', CORRECAO_B && 'ap-workout-timed-series'].filter(Boolean).join(',') || null, resultados: []};
   const TELAS = opt('--telas', '');
   for (const c of cenarios.filter(c => !TELAS || TELAS.split(',').includes(c.tela + (c.vinculo ? '-vinculo' : '')))) { const r = await medir(navegador, base, c); saida.resultados.push(r);
     console.log(`${c.tela}${c.vinculo ? ' (vinculado)' : ''}: síncrono ${r.sincronoMs} ms · tarefas longas ${r.bloqueioMs} ms · maior tarefa ${r.maiorTarefaMs} ms · ` + JSON.stringify(r.contagem) + ' ponte ' + JSON.stringify(r.ponte) + (r.erros.length ? ' ERROS ' + r.erros.join(' | ') : ''));

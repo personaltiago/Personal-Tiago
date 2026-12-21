@@ -129,6 +129,7 @@
   "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
   "AgendaPersonal-Pets-Raposinha.agenda.json",
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
+  "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
   "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
@@ -9988,6 +9989,26 @@
      "area": "professor",
      "antes": "9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc",
      "depois": "d6493a7849d15ffdefc956c15628e8e49d684dedfc8e43074d680afd5e28ea3d",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
+  {
+   "id": "correcao-professor-areas-alunos-rapidas",
+   "arquivo": "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
+   "sha256": "fdfcac623ab455177fe9ca3072760d30543aafdc94b45d5a91756c9091ff56d7",
+   "titulo": "Volta ao app mais rápida com vários alunos",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-timed-series",
+     "area": "professor",
+     "antes": "80985fe13aa7e4a5dbc9370c23ed4bfb8f29d1e53bf3d1a8ce686530be3803c8",
+     "depois": "4026e232eed7ff5139b5e38a4fcc8ee26555b5d50f90412df0d5ce64eb3898ab",
      "situacao_no_canonico": "aplicavel"
     }
    ],
