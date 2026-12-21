@@ -1,5 +1,7 @@
 # Agenda Personal — ESTADO
 
+**21/12/2026 (Claude) · “Exercício apagado libera o vídeo”: PR #342 mesclado e arquivo assinado; instalação não confirmada.** Pedido do Tiago (21/12: "pode mesclar o 342 e assinar"). Mesclado em `863ca41`. **Arquivo assinado:** `AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar-Assinado.agenda.json`, execução 50803468934, pré-lançamento `conteudo-50803468934-1`, 10 697 bytes, SHA-256 `4f05f2ecfea600bc7f0cf5ddbe0bacd4cf554994b474a6fee346413f909a154a`. Conferido: sem `agendaSignature`, idêntico ao arquivo da raiz (SHA `38966a09…`). **Instalado:** não (aguarda o Tiago). **Validado:** não. **Cadeia:** referência e canônico não mudam. Ela foi feita sobre a 1.12.389/495; o `professor.html` da 1.12.390/496 (canônico atual) é idêntico, e #341/#344 mudam outros blocos (`ap-cardio-teacher`, `ap-workout-timed-series`), então ela continua aplicável e convive com as duas.
+
 ## 21/12/2026 (Claude) · Correção por área B “Volta ao app mais rápida com vários alunos” (#344, depois do #341)
 
 - **Aprovada pelo Tiago (21/12):** “Pode mesclar e assinar as duas correções”. A mesclagem na main, depois da do #341, dispara a assinatura automática deste arquivo (depois de `conferir-antes-de-assinar.sh`).

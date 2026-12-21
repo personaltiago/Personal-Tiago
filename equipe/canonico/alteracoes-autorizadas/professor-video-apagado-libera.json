@@ -1,7 +1,7 @@
 {
   "base": {
-    "referencia": "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes",
-    "impressao": "4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528"
+    "referencia": "pacote-1-12-390-historico-de-cinco-instalacoes",
+    "impressao": "4f543727aa8984e6f27f4ed8478c6fefaac154ce5048e9d828b66743693a2406"
   },
   "pedido": "Tiago, 21/12/2026: tinha dois exercícios semelhantes com nomes diferentes; apagou o antigo, que tinha o link, para usar o de nome mais técnico, e ao pôr o link no novo o app dizia que já estava em uso no outro. \"Teoricamente eu já apaguei, então ele teria que ficar disponível.\"",
   "aprovado_por": "Pedido de desenvolvimento do Tiago (21/12/2026). Só preparo em PR de rascunho; mesclagem, assinatura, publicação e instalação aguardam aprovação dele.",
