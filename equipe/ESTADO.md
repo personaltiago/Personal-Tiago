@@ -1,5 +1,20 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · Diagnóstico do app com pausa e anotações (rascunho)
+
+- **Pedido do Tiago:** botão de pausa no diagnóstico, avaliar o programa todo e um lugar para dizer o que precisa e ficar registrado. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json`, 31.841 bytes, SHA-256 `ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166`, gerado por `tools/diagnostico-app/gerar.cjs` sobre a referência 1.12.395/501. **Depende do PR #351** (registro).
+- **Bloco:** só `professor.html / ap-more-organization`. Troca o trecho do diagnóstico #347; o código da tela Mais fica intacto. É outra identificação porque o app recusa a mesma identificação com outro conteúdo.
+- **O que faz (só mede):**
+  - volta ao app, como antes (mesma chave `ap-diag-retorno-v2`);
+  - em todas as telas do professor: tempo para abrir, toques a partir de 200 ms, travadas a partir de 50 ms e erros de JavaScript;
+  - Pausar/Retomar, que vale também depois de fechar o app;
+  - anotações do Tiago (até 30), cada uma com os últimos 20 passos.
+- **Privacidade:** guarda números, nomes de telas e de funções e o texto que o Tiago escrever, na chave `ap-diag-app-v1`, fora do banco e dos backups. Nada é enviado: só sai por “Copiar relatório”.
+- **Limites:** não mede o trabalho nativo do Android, a tela de avaliações nem o app do aluno. Uma anotação não chega sozinha a ninguém.
+- **Testes:** Chromium `navegador/diagnostico-app/diagnostico-app-chrome.cjs` 52/52 (com o diagnóstico ligado e pausado, fichas enviadas, alarmes e banco iguais aos do app sem diagnóstico; controle errado reprovado); `mecanismo/rodar.py` aprovado; ZIP 167; verificar-pacote aprovado; autoteste 45/45; mecanismo real 132; oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); raiz 110/110; conferir-antes-de-assinar aprovado. Xiaomi não testado.
+- **Instalar (depois de aprovada e assinada):** Central → importar; vai para a versão instalada + 1. **Reverter:** desinstalar só esta correção devolve o diagnóstico anterior; para tirar tudo, desinstalar depois a #347. A #347 não sai enquanto esta estiver instalada.
+
 ## 21/12/2026 (Claude) · Registro: “Volta ao app sem repetição” assinada e instalada (aparelho em 1.12.396/502)
 
 - Pedido do Tiago: “Pode registrar a 1.12.396 em rascunho”. Só registro: nenhum arquivo do app muda.

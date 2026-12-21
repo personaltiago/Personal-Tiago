@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-volta-sem-repeticao",
+    "impressao": "8280df2948b31fea95cbe796f712ede3ea161e954d958d5386db6071114dd817"
+  },
+  "pedido": "Tiago, 21/12/2026, sobre o cartão do diagnóstico: \"tem como botar um botão de pausa porque eu quero que poder pousar ou não tiver usando mas eu quero que esse aqui também avalie todo o meu programa quando precisar de alguma coisa eu digo aqui e faça e ele vai registrar\".",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (21/12/2026). Só preparo em PR de rascunho; mesclagem, assinatura, publicação e instalação aguardam aprovação dele.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-more-organization",
+      "antes": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
+      "depois": "487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a",
+      "motivo": "Continuação da correção professor-diagnostico-retorno: troca o trecho de medição no fim do bloco da tela Mais (o código da tela fica intacto). Mantém a medição da volta ao app e acrescenta, em todas as telas do professor, tempo de abertura (embrulho de showScreen que repassa argumentos, retorno e erros), toques lentos, travadas e erros de JavaScript; botão Pausar/Retomar; e um campo de anotação com os últimos passos. syncNativeAlarms e makeArea seguem só cronometradas: nenhum alarme, descanso, cronômetro ou notificação é criado, alterado ou cancelado, e a ficha enviada aos alunos é a mesma. Guarda números, nomes de telas e funções e o texto escrito pelo Tiago na chave ap-diag-app-v1 (mais a já existente ap-diag-retorno-v2), fora do banco e dos backups. Não toca em Firebase, dados de alunos nem financeiro."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
