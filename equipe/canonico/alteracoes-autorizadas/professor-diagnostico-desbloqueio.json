@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes",
+    "impressao": "4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528"
+  },
+  "pedido": "Tiago, 21/12/2026: \"Tá travando muito, ficou lento quando eu bloqueio e desbloqueio, só no do professor (APK)\". Depois de a análise apontar o recarregamento do banco e dos alarmes a cada desbloqueio como suspeito, sem medição em aparelho, autorizou (\"S\") a correção só de diagnóstico: medir o tempo de carregar o banco, redesenhar as telas e reagendar os alarmes ao desbloquear.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (21/12/2026). Só preparo em PR de rascunho; mesclagem, assinatura, publicação e instalação aguardam aprovação dele.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-more-organization",
+      "antes": "445aea0e7b0672c7d58932dd5b28f8f4b5ff350cb38b31c3a3d81d69927d15fc",
+      "depois": "21bd2e1b40aff4c6dd62d2b77b38e9231581a66ec0876180ad1016ff30cd7348",
+      "motivo": "Acrescenta ao fim do bloco da tela Mais (código atual intacto) um trecho de medição: embrulha refreshAgendaState, renderAll, syncNativeAlarms e updateClock sem mudar argumentos, retorno nem erros, observa travadas (longtask) e mostra um cartão com o relatório. syncNativeAlarms é só cronometrada (o pedido do Tiago cita reagendar os alarmes); nenhum alarme, descanso, cronômetro ou notificação é criado, alterado ou cancelado. Grava apenas números na chave separada ap-diag-desbloqueio-v1 (não é o banco, não entra nos backups). Não toca em Firebase, dados de alunos nem financeiro."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

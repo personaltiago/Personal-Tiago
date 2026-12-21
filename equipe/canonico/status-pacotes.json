@@ -781,6 +781,14 @@
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "não",
       "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
+    },
+    "AgendaPersonal-Professor-Diagnostico-Desbloqueio-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-diagnostico-desbloqueio 1.0.0 (área professor, módulo painel) sobre a referência 1.12.389/495; muda só ap-more-organization em professor.html (a tela Mais), código atual intacto e trecho de medição no fim; SHA-256 cd8b0bed3c441f04e2daafd2ea23868c6734325941d51eb8ef3938cf96b0f257; antes 445aea0e7b0672c7d58932dd5b28f8f4b5ff350cb38b31c3a3d81d69927d15fc, depois 21bd2e1b40aff4c6dd62d2b77b38e9231581a66ec0876180ad1016ff30cd7348. Gerada por tools/diagnostico-desbloqueio/gerar.cjs. Só mede o desbloqueio: não altera dados, telas, alarmes, descansos, cronômetros, notificações nem Firebase.",
+      "aprovado": "não: pedido do Tiago em 21/12/2026 (lentidão ao bloquear e desbloquear só no professor) e autorização de preparar o diagnóstico (\"S\"); mesclagem e assinatura aguardam a aprovação dele no PR.",
+      "assinado": "não",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
     }
   },
   "pendencias": [

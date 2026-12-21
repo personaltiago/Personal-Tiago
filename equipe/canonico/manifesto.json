@@ -129,6 +129,7 @@
   "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
   "AgendaPersonal-Pets-Raposinha.agenda.json",
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
+  "AgendaPersonal-Professor-Diagnostico-Desbloqueio-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
   "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
   "AgendaPersonal-Sininho-Cadastro-Professor-para-assinar.agenda.json",
@@ -9983,6 +9984,26 @@
      "area": "professor",
      "antes": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
      "depois": "dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
+  {
+   "id": "correcao-professor-diagnostico-desbloqueio",
+   "arquivo": "AgendaPersonal-Professor-Diagnostico-Desbloqueio-Para-Revisar.agenda.json",
+   "sha256": "cd8b0bed3c441f04e2daafd2ea23868c6734325941d51eb8ef3938cf96b0f257",
+   "titulo": "Diagnóstico do desbloqueio (temporário)",
+   "area": "professor",
+   "modulo": "painel",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-more-organization",
+     "area": "professor",
+     "antes": "445aea0e7b0672c7d58932dd5b28f8f4b5ff350cb38b31c3a3d81d69927d15fc",
+     "depois": "21bd2e1b40aff4c6dd62d2b77b38e9231581a66ec0876180ad1016ff30cd7348",
      "situacao_no_canonico": "aplicavel"
     }
    ],
