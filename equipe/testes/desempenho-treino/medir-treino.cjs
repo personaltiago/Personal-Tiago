@@ -11,9 +11,12 @@ const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n);
 const PACOTE = args.find(a => a.endsWith('.agenda.json')) || 'AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json';
 const ALUNOS = Number(opt('--alunos', 30)), CPU = Number(opt('--cpu', 4)), REP = Number(opt('--rep', 5));
 const PROTOTIPO = opt('--trocar', '');
-// --fichas F: além da ficha aberta (aluno s0), os alunos s1…s(F-1) têm uma ficha de 3 treinos × 10 exercícios, como numa agenda real.
+// --fichas F: além da ficha aberta (aluno s0), os alunos s1…s(F-1) têm uma ficha (padrão 3 treinos × 10 exercícios; veja --dias).
 // A área online de cada aluno é remontada 350 ms depois de cada renderAll (bloco data-ap-student-area), então isso pesa na volta ao app.
 const FICHAS = Number(opt('--fichas', 1)), JANELA = Number(opt('--janela', 2500));
+// --dias D --exercicios E: tamanho de cada ficha (padrão 3 × 10). Com --dias, a ficha aberta (s0) também passa a ter D treinos,
+// com E exercícios no treino aberto (até 12, os nomes fixos do catálogo); sem --dias, tudo fica como nas medições anteriores.
+const DIAS = Number(opt('--dias', 3)), EXS = Number(opt('--exercicios', 10)), PERFIL = args.includes('--dias');
 const CORRECAO = args.includes('--correcao'); // serve a página com a correção por área A aplicada (sem injetar script)
 const original = JSON.parse(fs.readFileSync(path.resolve(RAIZ, PACOTE), 'utf8')).files['professor.html'];
 const html = CORRECAO ? (m => m.aplicar(original, m.montar(PACOTE)))(require('./correcao-a.cjs')) : original;
@@ -27,12 +30,16 @@ function estado(nomes, vinculo, catalogo = []) {
     students.push({id, name: 'Aluno Fictício ' + i, studentType: 'presencial', phone: '', financeEnabled: true, dueDate: '2027-01-10', paymentReminderDays: 3});
     lessons.push({id: 'l' + i, studentId: id, date: '2026-12-01', time: String(6 + i % 14).padStart(2, '0') + ':00', duration: 60, type: 'presencial', repeat: 'weekly', repeatDays: [1 + i % 5, 1 + (i + 2) % 5]});
   }
-  const exercises = nomes.map((n, k) => ({id: 'e' + k, name: n.name, ...(vinculo ? {catalogId: n.id} : {}), sets: '3', reps: '12', load: '20', rest: '60s', muscle: 'Glúteo', category: 'Musculação'}));
+  const exercises = (PERFIL ? nomes.slice(0, EXS) : nomes).map((n, k) => ({id: 'e' + k, name: n.name, ...(vinculo ? {catalogId: n.id} : {}), sets: '3', reps: '12', load: '20', rest: '60s', muscle: 'Glúteo', category: 'Musculação'}));
   return {students, lessons, occurrenceStatus: {}, payments: [], history: [], workoutExecutions: [], workoutDrafts: {},
-    workoutPlans: [{id: 'p1', studentId: 's0', name: 'Ficha A', organization: 'week', visibility: 'always', startDate: '2026-11-01', days: [{id: 'd1', name: 'Treino A', weekday: 1, exercises}]},
+    workoutPlans: [{id: 'p1', studentId: 's0', name: 'Ficha A', organization: 'week', visibility: 'always', startDate: '2026-11-01', days: [{id: 'd1', name: 'Treino A', weekday: 1, exercises},
+      ...(PERFIL ? Array.from({length: DIAS - 1}, (_, k) => dia(0, k + 1)) : [])]},
       ...Array.from({length: Math.max(0, Math.min(FICHAS, ALUNOS) - 1)}, (_, k) => { const a = k + 1; return {id: 'p' + (a + 1), studentId: 's' + a, name: 'Ficha', organization: 'week', visibility: 'always', startDate: '2026-11-01',
-        days: [0, 1, 2].map(d => ({id: 'd' + a + '-' + d, name: 'Treino ' + 'ABC'[d], weekday: 1 + d * 2, exercises: Array.from({length: 10}, (_, j) => { const c = catalogo[(a * 31 + d * 10 + j * 7) % catalogo.length] || {name: 'Exercício ' + j};
-          return {id: 'x' + a + d + j, name: c.name, ...(vinculo && c.id ? {catalogId: c.id} : {}), sets: '3', reps: '12', load: '20', rest: '60s'}; })})) }; })]};
+        days: Array.from({length: DIAS}, (_, d) => dia(a, d)) }; })]};
+  function dia(a, d) {
+    return {id: 'd' + a + '-' + d, name: 'Treino ' + String.fromCharCode(65 + d), weekday: DIAS === 3 ? 1 + d * 2 : d % 7, exercises: Array.from({length: EXS}, (_, j) => { const c = catalogo[(a * 31 + d * EXS + j * 7) % catalogo.length] || {name: 'Exercício ' + j};
+      return {id: 'x' + a + '-' + d + '-' + j, name: c.name, ...(vinculo && c.id ? {catalogId: c.id} : {}), sets: '3', reps: '12', load: '20', rest: '60s'}; })};
+  }
 }
 
 const ponte = () => {
@@ -124,7 +131,7 @@ async function medir(navegador, base, cenario) {
   const base = 'http://127.0.0.1:' + servidor.address().port;
   const navegador = await chromium.launch();
   const cenarios = [{tela: 'more', vinculo: false}, {tela: 'dashboard', vinculo: false}, {tela: 'treino', vinculo: false}, {tela: 'treino', vinculo: true}, {tela: 'sessao', vinculo: false}];
-  const saida = {pacote: PACOTE, alunos: ALUNOS, cpu: CPU, rep: REP, prototipo: PROTOTIPO || null, fichas: FICHAS, janela: JANELA, correcao: CORRECAO ? 'ap-cardio-teacher' : null, resultados: []};
+  const saida = {pacote: PACOTE, alunos: ALUNOS, cpu: CPU, rep: REP, prototipo: PROTOTIPO || null, fichas: FICHAS, dias: DIAS, exercicios: EXS, janela: JANELA, correcao: CORRECAO ? 'ap-cardio-teacher' : null, resultados: []};
   const TELAS = opt('--telas', '');
   for (const c of cenarios.filter(c => !TELAS || TELAS.split(',').includes(c.tela + (c.vinculo ? '-vinculo' : '')))) { const r = await medir(navegador, base, c); saida.resultados.push(r);
     console.log(`${c.tela}${c.vinculo ? ' (vinculado)' : ''}: síncrono ${r.sincronoMs} ms · tarefas longas ${r.bloqueioMs} ms · maior tarefa ${r.maiorTarefaMs} ms · ` + JSON.stringify(r.contagem) + ' ponte ' + JSON.stringify(r.ponte) + (r.erros.length ? ' ERROS ' + r.erros.join(' | ') : ''));
