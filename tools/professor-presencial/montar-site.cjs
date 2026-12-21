@@ -2,7 +2,8 @@
 // Monta a página publicada do app do professor presencial: a página de montar.cjs + conta do professor (conta-presencial.js,
 // autorizada pelo Tiago em 21/12/2026: "não travou, pode ligar na minha conta") + descanso na tela bloqueada
 // (descanso-presencial.js) + manifesto e ícone roxo próprios, para instalar na tela inicial ao lado do APK.
-// Vai para um CANAL SEPARADO do Firebase Hosting (.github/workflows/publicar-prototipo-presencial.yml); o site dos alunos não muda.
+// Vai para um SITE PRÓPRIO do Firebase Hosting, agenda-personal-presencial.web.app (.github/workflows/publicar-site-presencial.yml);
+// o site dos alunos não muda.
 // A página publicada não tem dado de aluno nenhum: eles só chegam depois da entrada com a conta do professor.
 // Uso (da raiz): node tools/professor-presencial/montar-site.cjs <pasta de saída>
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
