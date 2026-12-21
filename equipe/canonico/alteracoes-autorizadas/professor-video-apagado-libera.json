@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes",
+    "impressao": "4cfa79a32e8ccc0e044a35d800ba1f095bcc2eeea77539deb1dba624a6763528"
+  },
+  "pedido": "Tiago, 21/12/2026: tinha dois exercícios semelhantes com nomes diferentes; apagou o antigo, que tinha o link, para usar o de nome mais técnico, e ao pôr o link no novo o app dizia que já estava em uso no outro. \"Teoricamente eu já apaguei, então ele teria que ficar disponível.\"",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (21/12/2026). Só preparo em PR de rascunho; mesclagem, assinatura, publicação e instalação aguardam aprovação dele.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-previous-series",
+      "antes": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
+      "depois": "dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405",
+      "motivo": "Continua a correção protegida \"Apagar exercício do catálogo\" (dona deste bloco e do catalogRemoved): acrescenta ao fim do bloco, intacto no início, um embrulho de APVideoDuplicates.find, instalado no DOMContentLoaded (o modelo carrega depois deste bloco), que tira da busca de vídeo repetido os exercícios apagados do catálogo e as cópias deles nas fichas. O aviso do 1.12.202 e o bloqueio do 1.12.381 (ap-video-duplicates-ui) não mudam e passam a usar a busca nova pelo nome global. Não grava nada; não altera dados, alarmes, descanso, cronômetros, notificações nem Firebase."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

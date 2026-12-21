@@ -773,6 +773,14 @@
       "publicado": "não",
       "instalado": "não",
       "validado": "não"
+    },
+    "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-video-apagado-libera 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.389/495 (professor.html idêntico ao da 1.12.390); muda só ap-workout-previous-series em professor.html, continuando a correção \"Apagar exercício do catálogo\"; SHA-256 38966a09ffca2fef490710ce92a01c5c311041abff991b603b329b7c21c209e5; antes cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee, depois dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405. Gerada por tools/video-apagado-libera/gerar.cjs.",
+      "aprovado": "não: pedido do Tiago em 21/12/2026 (\"eu apaguei ele, então ele teria que ficar disponível\"); mesclagem e assinatura aguardam a aprovação dele no PR.",
+      "assinado": "não",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
     }
   },
   "pendencias": [
