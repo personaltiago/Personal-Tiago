@@ -185,6 +185,11 @@ const CORRECOES = [
   // Proposta em 21/12/2026 sobre a referência 1.12.389/495 (professor.html idêntico ao da 1.12.390): exercício apagado do catálogo libera
   // o vídeo para outro exercício. Só ap-workout-previous-series. Gerada por tools/video-apagado-libera/gerar.cjs.
   ['AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json', '38966a09ffca2fef490710ce92a01c5c311041abff991b603b329b7c21c209e5'],
+  // Proposta em 21/12/2026 sobre a referência 1.12.390/496 (no Xiaomi: 1.12.392/498, com as do #341 e #344 → 1.12.393/499): com o treino
+  // presencial ativo e a ficha do dia aberta, a publicação das áreas dos alunos reaproveita a última área que ela mesma montou, em vez de
+  // remontar a de todos a cada desbloqueio. Só ap-student-archive (o trecho entra no fim). Gerada por tools/foco-no-treino/gerar.cjs.
+  // Só entra em COMPLEMENTOS depois de assinada e instalada.
+  ['AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json', '80d86b3f2d5975a307d9c7fbb32739d43c7b5f06567f37af7b4fcd3718d2ee94'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],

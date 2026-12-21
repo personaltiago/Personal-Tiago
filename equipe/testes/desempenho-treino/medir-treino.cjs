@@ -22,7 +22,10 @@ const original = JSON.parse(fs.readFileSync(path.resolve(RAIZ, PACOTE), 'utf8'))
 const comA = CORRECAO ? (m => m.aplicar(original, m.montar(PACOTE)))(require('./correcao-a.cjs')) : original;
 // --correcao-b: aplica também a correção B (catálogo montado uma vez por área de aluno; tools/areas-alunos-rapidas), com ou sem a A.
 const CORRECAO_B = args.includes('--correcao-b');
-const html = CORRECAO_B ? (m => m.aplicar(comA, m.montar(PACOTE, comA)))(require('./correcao-b.cjs')) : comA;
+const comB = CORRECAO_B ? (m => m.aplicar(comA, m.montar(PACOTE, comA)))(require('./correcao-b.cjs')) : comA;
+// --correcao-c: aplica também a correção C (foco no treino presencial; tools/foco-no-treino), sobre o que vier antes.
+const CORRECAO_C = args.includes('--correcao-c');
+const html = CORRECAO_C ? (m => m.aplicar(comB, m.montar(PACOTE, comB)))(require('./correcao-c.cjs')) : comB;
 const extra = PROTOTIPO ? fs.readFileSync(path.resolve(PROTOTIPO), 'utf8') : '';
 
 function estado(nomes, vinculo, catalogo = []) {
@@ -134,7 +137,7 @@ async function medir(navegador, base, cenario) {
   const base = 'http://127.0.0.1:' + servidor.address().port;
   const navegador = await chromium.launch();
   const cenarios = [{tela: 'more', vinculo: false}, {tela: 'dashboard', vinculo: false}, {tela: 'treino', vinculo: false}, {tela: 'treino', vinculo: true}, {tela: 'sessao', vinculo: false}];
-  const saida = {pacote: PACOTE, alunos: ALUNOS, cpu: CPU, rep: REP, prototipo: PROTOTIPO || null, fichas: FICHAS, dias: DIAS, exercicios: EXS, janela: JANELA, correcao: [CORRECAO && 'ap-cardio-teacher', CORRECAO_B && 'ap-workout-timed-series'].filter(Boolean).join(',') || null, resultados: []};
+  const saida = {pacote: PACOTE, alunos: ALUNOS, cpu: CPU, rep: REP, prototipo: PROTOTIPO || null, fichas: FICHAS, dias: DIAS, exercicios: EXS, janela: JANELA, correcao: [CORRECAO && 'ap-cardio-teacher', CORRECAO_B && 'ap-workout-timed-series', CORRECAO_C && 'ap-student-archive'].filter(Boolean).join(',') || null, resultados: []};
   const TELAS = opt('--telas', '');
   for (const c of cenarios.filter(c => !TELAS || TELAS.split(',').includes(c.tela + (c.vinculo ? '-vinculo' : '')))) { const r = await medir(navegador, base, c); saida.resultados.push(r);
     console.log(`${c.tela}${c.vinculo ? ' (vinculado)' : ''}: síncrono ${r.sincronoMs} ms · tarefas longas ${r.bloqueioMs} ms · maior tarefa ${r.maiorTarefaMs} ms · ` + JSON.stringify(r.contagem) + ' ponte ' + JSON.stringify(r.ponte) + (r.erros.length ? ' ERROS ' + r.erros.join(' | ') : ''));
