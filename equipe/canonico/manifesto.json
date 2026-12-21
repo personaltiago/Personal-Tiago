@@ -130,6 +130,7 @@
   "AgendaPersonal-Pets-Raposinha.agenda.json",
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
@@ -10311,6 +10312,26 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-diagnostico-app",
+   "arquivo": "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
+   "sha256": "ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166",
+   "titulo": "Diagnóstico do app com pausa e anotações (temporário)",
+   "area": "professor",
+   "modulo": "painel",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-more-organization",
+     "area": "professor",
+     "antes": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
+     "depois": "487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

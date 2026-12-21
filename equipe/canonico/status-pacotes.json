@@ -821,6 +821,14 @@
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "sim: Tiago, 21/12/2026; captura do histórico de instalações com 1.12.396 \"Em uso\" e relatório do diagnóstico com versão instalada 1.12.396/502.",
       "validado": "parcial: no Xiaomi, segundo o Tiago, \"bem mais rápido\", com \"leve trombadinha\"; o relatório mostra atualizar 1× por volta (antes 2×), mas não prova que o ganho vem só desta correção."
+    },
+    "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-diagnostico-app 1.0.0 (área professor, módulo painel) sobre a referência 1.12.395/501; muda só ap-more-organization em professor.html (troca o trecho do diagnóstico #347; código da tela intacto); SHA-256 ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166; antes f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811, depois 487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a. Gerada por tools/diagnostico-app/gerar.cjs. No aparelho leva à versão instalada + 1.",
+      "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar o registro e mesclar e assinar o diagnóstico\" (PRs #351 e #352). Sem publicação para os alunos (correção só do professor).",
+      "assinado": "não",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
     }
   },
   "pendencias": [
