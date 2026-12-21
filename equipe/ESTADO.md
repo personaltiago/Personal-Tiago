@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · App presencial com endereço fixo
+
+- Pedido do Tiago: “Já pode fazer o endereço fixo, tudo certinho igual do aluno”; sobre a versão em uso: “está perfeito”.
+- **Endereço fixo: https://agenda-personal-presencial.web.app**, site próprio no mesmo projeto do Firebase, sem validade. Página idêntica à do canal de teste (SHA-256 `3025538d…7017`, sobre 1.12.395/501). A execução 50904036266 conferiu a página no ar e que o site dos alunos ficou igual.
+- Publicação: `.github/workflows/publicar-site-presencial.yml` (substitui `publicar-prototipo-presencial.yml`), quando `tools/professor-presencial/PUBLICAR.txt` muda na branch do #350. Para se a configuração não apontar para o site próprio.
+- O canal de teste não foi mexido: continua até 20/01/2027, mas não recebe mais versões. Os dados de um endereço não aparecem no outro; os treinos já enviados estão na conta.
+- **Google:** o domínio a autorizar no console passa a ser `agenda-personal-presencial.web.app` (e não o do canal).
+- Ainda na branch, sem mesclar na `main`.
+- Reverter: apagar o site no console do Firebase (Hosting) e o fluxo.
+
 ## 21/12/2026 (Claude) · App presencial: feedbacks, cronômetro na tela bloqueada e Google
 
 - Tiago confirmou no Xiaomi a versão ligada à conta: entrada com e-mail e senha, cartão do descanso na tela bloqueada e “o treino chegou certo no APK”. Pediu: só o cronômetro no cartão, entrar com o Google e os feedbacks, inclusive dos alunos online.
