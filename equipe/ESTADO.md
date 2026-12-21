@@ -1,5 +1,11 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · Revisão cruzada do #340 e causa maior do travamento (nada entregue)
+
+- [Relatório](relatorios/2026-12-21-claude-revisao-cruzada-ficha.md). Depois de cada `renderAll`/`save`/`commitWorkoutChange` (o desbloqueio inclui), o bloco `data-ap-student-area` remonta em 350 ms a área online de **todos** os alunos, com a busca do catálogo em cada exercício de cada ficha, em qualquer tela. Cresce com os alunos que têm ficha. Medido (CPU 4×, fichas de 3 × 10): 10 alunos com ficha 13,8 s → 0,86 s com a correção A; 30 alunos 42,7–56,3 s → 2,4 s. A proposta do #340 (consulta por desenho) é equivalente, mas não alcança essa remontagem (14,0 s) e não soma ganho a A; recomendado não incluí-la.
+- Testes: equivalência agora compara também as áreas online de 3 alunos (A: 52 verificações; #340: 51), `mudancas.cjs` do #340 com A 17/17. Próximo passo proposto (P, remontar só as áreas que mudaram) toca a publicação para o Firebase: só com autorização específica.
+- Corrigido: o “trabalho periódico” do relatório anterior é essa remontagem; o professor roda dentro do `index.html`, que cuida do login e do Firebase.
+
 ## 21/12/2026 (Claude) · Travamento da ficha de treino: investigação e testes isolados (nada entregue)
 
 - Pedido do Tiago (21/12): investigar juntos a reprogramação dos alarmes, a reconstrução do catálogo e da ficha no desbloqueio e o processamento ao iniciar os cronômetros; separar o que cabe em `.agenda.json` do que exige APK; só investigação, documentação e testes isolados. Teste físico dele: a Mais responde na hora; na ficha, rolagem e Voltar travam. [Relatório](relatorios/2026-12-21-claude-travamento-ficha-treino.md), [testes](testes/desempenho-treino/LEIA-ME.md).

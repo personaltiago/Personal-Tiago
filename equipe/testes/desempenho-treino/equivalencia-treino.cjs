@@ -6,11 +6,14 @@
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http');
 const {chromium} = require('playwright');
 const RAIZ = path.resolve(__dirname, '../../..');
-const PACOTE = process.argv.find(a => a.endsWith('.agenda.json')) || 'AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json';
+const PACOTE = process.argv.find((a, i) => a.endsWith('.agenda.json') && process.argv[i - 1] !== '--pagina') || 'AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json';
 const html = JSON.parse(fs.readFileSync(path.resolve(RAIZ, PACOTE), 'utf8')).files['professor.html'];
 // --correcao: o "depois" é a página com a correção por área aplicada (como o app faria), sem script injetado.
-const CORRECAO = process.argv.includes('--correcao');
-const corrigida = CORRECAO ? (m => m.aplicar(html, m.montar(PACOTE)))(require('./correcao-a.cjs')) : '';
+// --pagina <pacote.agenda.json>: o "depois" é o professor.html desse pacote (por exemplo, outra proposta), sem script injetado.
+const PAGINA = (i => i > 0 ? process.argv[i + 1] : '')(process.argv.indexOf('--pagina'));
+const CORRECAO = process.argv.includes('--correcao') || !!PAGINA;
+const corrigida = PAGINA ? JSON.parse(fs.readFileSync(path.resolve(RAIZ, PAGINA), 'utf8')).files['professor.html']
+  : CORRECAO ? (m => m.aplicar(html, m.montar(PACOTE)))(require('./correcao-a.cjs')) : '';
 const A = fs.readFileSync(path.join(__dirname, 'prototipos/a-chave-de-busca.js'), 'utf8');
 const ERRADO = "(function(){const o=window.workoutSearchKey,c=new Map();window.workoutSearchKey=function(v){const t=String(v||'');if(!c.has(t))c.set(t,t.toLocaleLowerCase('pt-BR').trim());return c.get(t)}})();";
 let falhas = 0;
@@ -22,7 +25,9 @@ async function roteiro(navegador, base, prototipo, pagina = '/p.html') {
   const pg = await ctx.newPage(), erros = [];
   pg.on('pageerror', e => erros.push(e.message)); pg.on('dialog', d => d.accept());
   await pg.addInitScript(() => {
-    window.APaccounts = {isTeacher: () => true, teacherUid: () => '', stage() {}, refreshPreview() {}, knownAreas: () => [], status: () => null, retry() {}};
+    // stage() recebe a área online de cada aluno (o que vai para o celular dele): guardamos a última de cada um para comparar.
+    window.__areas = {};
+    window.APaccounts = {isTeacher: () => true, teacherUid: () => '', stage(p) { window.__areas[p.studentId] = JSON.stringify(p); }, refreshPreview() {}, knownAreas: () => [], status: () => null, retry() {}};
     window.Android = {syncLessonAlarms: () => true, getTimerOverlayStatus: () => '{}', startLessonTimer: () => true, cancelLessonTimer: () => true, startWorkoutRest: () => true, cancelWorkoutRest: () => true};
   });
   await pg.clock.install({time: new Date('2026-12-07T09:00:00-04:00')});
@@ -35,9 +40,15 @@ async function roteiro(navegador, base, prototipo, pagina = '/p.html') {
       ex(3, {name: pick(111).name.normalize('NFD')}), ex(4, {name: 'Exercício inventado sem catálogo'}), ex(5, {name: pick(148).name, catalogId: 'id-que-nao-existe'}),
       ex(6, {name: (pick(185).aliases || [pick(185).name])[0]}), ex(7, {name: pick(222).name, notes: 'Orientação escrita pelo professor.'}),
       ex(8, {name: pick(259).name, catalogId: pick(296).id}), ex(9, {name: ''}), ex(10, {name: 'Supino Reto'}), ex(11, {name: 'supino   reto'})];
-    localStorage.setItem('agendaPersonalTL_v1', JSON.stringify({students: [{id: 's0', name: 'Aluna Fictícia', studentType: 'presencial'}], lessons: [], occurrenceStatus: {}, payments: [], history: [],
+    localStorage.setItem('agendaPersonalTL_v1', JSON.stringify({students: [{id: 's0', name: 'Aluna Fictícia', studentType: 'presencial'}, {id: 's1', name: 'Aluno Online', studentType: 'online', firebaseUid: 'uidTeste1'}, {id: 's2', name: 'Aluna Dois', studentType: 'online', firebaseUid: 'uidTeste2'}], lessons: [], occurrenceStatus: {}, payments: [], history: [],
       workoutExecutions: [], workoutDrafts: {}, exerciseCatalog: [{id: 'mine-1', source: 'mine', name: 'Exercício inventado sem catálogo', notes: 'Do meu catálogo.'}], exerciseCatalogOverrides: {},
-      workoutPlans: [{id: 'p1', studentId: 's0', name: 'Ficha A', organization: 'week', visibility: 'always', startDate: '2026-11-01', days: [{id: 'd1', name: 'Treino A', weekday: 1, exercises}]}]}));
+      workoutPlans: [{id: 'p1', studentId: 's0', name: 'Ficha A', organization: 'week', visibility: 'always', startDate: '2026-11-01', days: [{id: 'd1', name: 'Treino A', weekday: 1, exercises}]},
+        // Outros alunos com ficha: a área online deles é remontada a cada desenho geral e precisa sair idêntica.
+        {id: 'p2', studentId: 's1', name: 'Ficha Online', organization: 'week', visibility: 'always', startDate: '2026-11-01', days: [
+          {id: 'd2', name: 'Treino A', weekday: 2, exercises: [ex(20, {name: pick(37).name}), ex(21, {name: pick(400).name, catalogId: pick(400).id}), ex(22, {name: ((pick(185).aliases || [])[0] || pick(185).name).toUpperCase()}), ex(23, {name: 'Exercício inventado sem catálogo'})]},
+          {id: 'd3', name: 'Treino B', weekday: 4, exercises: [ex(24, {name: pick(500).name.normalize('NFD')}), ex(25, {name: pick(600).name, video: 'https://www.youtube.com/watch?v=aaaaaaaaaaa'}), ex(26, {name: 'Supino Reto'})]}]},
+        {id: 'p3', studentId: 's2', name: 'Ficha Dois', organization: 'week', visibility: 'always', startDate: '2026-11-01', days: [
+          {id: 'd4', name: 'Treino Único', weekday: 3, exercises: [ex(30, {name: pick(37).name, notes: 'Própria.'}), ex(31, {name: pick(296).name, catalogId: pick(259).id})]}]}]}));
   });
   await pg.reload(); await pg.clock.runFor(1500);
   if (prototipo) await pg.addScriptTag({content: prototipo});
@@ -49,6 +60,7 @@ async function roteiro(navegador, base, prototipo, pagina = '/p.html') {
       ficha: (document.getElementById('workoutDayContent')?.innerHTML || '').replace(/(role="timer"[^>]*>)([^<]*)/g, (_, a, b) => a + b.replace(/\d/g, '#'))
         .replace(/(onclick="retryLessonTimer\([^"]*\)")( hidden="")?/g, '$1'),
       orientacoes: JSON.stringify(dia.exercises.map(e => withWorkoutGuidance(e))),
+      areas_online: JSON.stringify(window.__areas),
       catalogo: JSON.stringify(workoutCatalogItems().map(i => [i.id, i.name, i.notes, i.observations])),
       buscas: JSON.stringify(['agachamento', 'SUPINO', 'remada  curvada', 'elevação pélvica', ''].map(q => workoutSearchKey(q))),
     };
@@ -85,11 +97,13 @@ async function roteiro(navegador, base, prototipo, pagina = '/p.html') {
   await navegador.close(); servidor.close();
   const ruido = Object.keys(antes.passos).filter(p => Object.keys(antes.passos[p]).some(c => antes.passos[p][c] !== antes2.passos[p][c]));
   conferir('roteiro estável: duas execuções sem protótipo são idênticas', !ruido.length, ruido.join(', '));
-  conferir('a memorização está ativa no "depois" e ausente no "antes"', depois.memo && !antes.memo);
+  if (!PAGINA) conferir('a memorização está ativa no "depois" e ausente no "antes"', depois.memo && !antes.memo);
   conferir('sem erros de página (antes, depois)', !antes.erros.length && !depois.erros.length, [...antes.erros, ...depois.erros].join(' | '));
   for (const passo of Object.keys(antes.passos)) for (const campo of Object.keys(antes.passos[passo]))
     conferir(`${passo} · ${campo} idêntico com ${CORRECAO ? 'a correção aplicada' : 'o protótipo A'}`, antes.passos[passo][campo] === depois.passos[passo][campo], `${antes.passos[passo][campo].length} vs ${depois.passos[passo][campo].length} caracteres`);
   const ficha = antes.passos.a_aberta.ficha;
+  const areas = JSON.parse(antes.passos.a_aberta.areas_online || '{}');
+  conferir('as áreas online dos 3 alunos foram montadas, com exercícios', ['s0', 's1', 's2'].every(k => areas[k] && /"exercises"/.test(areas[k])), Object.keys(areas).join(','));
   conferir('a ficha foi de fato desenhada (12 cartões)', (ficha.match(/data-exercise-id=/g) || []).length >= 12, (ficha.match(/data-exercise-id=/g) || []).length + ' marcas');
   conferir('os passos mudam de fato o que aparece (c ≠ a, d ≠ c)', antes.passos.c_catalogo_ajustado.orientacoes !== antes.passos.a_aberta.orientacoes && antes.passos.d_renomeado_mesmo_instante.ficha !== antes.passos.c_catalogo_ajustado.ficha);
   const diferencas = Object.keys(antes.passos).filter(p => Object.keys(antes.passos[p]).some(c => antes.passos[p][c] !== errado.passos[p][c])).length;

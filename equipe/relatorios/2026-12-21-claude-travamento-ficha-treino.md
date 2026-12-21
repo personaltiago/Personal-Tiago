@@ -10,6 +10,11 @@ publicação.** Nada foi apagado.
 **Confiança:** alta nos fatos de código (citados com a função e o arquivo). Alta na equivalência da correção A (testes abaixo). Média nos números
 absolutos (Chromium em computador com CPU 4× mais lenta, não o Xiaomi). Baixa para o custo nativo dos alarmes, que não dá para medir fora do aparelho.
 
+> **Atualização (21/12, revisão cruzada com o #340):** o maior custo é a remontagem das áreas online de todos os alunos com ficha, depois de
+> cada desbloqueio e em qualquer tela. Com 10 alunos com ficha, 13,8 s → 0,86 s com a correção A; com 30, 42,7–56,3 s → 2,4 s. Os números
+> abaixo foram medidos com ficha para um aluno só. Detalhes em
+> [`2026-12-21-claude-revisao-cruzada-ficha.md`](2026-12-21-claude-revisao-cruzada-ficha.md).
+
 ---
 
 ## 1. Resposta direta
@@ -53,7 +58,9 @@ Ao desbloquear com a ficha aberta, na ordem:
    (`WORKOUT_STARTER_EXERCISES.map(workoutAppCatalogExercise)` + catálogo próprio), e compara o exercício com cada item por
    `workoutCatalogSameName`, que chama `workoutSearchKey` no nome e nos apelidos dos dois lados. São cerca de 4,3 mil (exercício vinculado ao catálogo) a 5,7 mil normalizações **por cartão**.
 4. `MainActivity.onResume` chama `syncNativeAlarms()` de novo (segunda sincronização).
-5. Uma tarefa periódica do painel (`makeArea`) chama `withWorkoutGuidance` 12 vezes a cada poucos segundos, em qualquer tela. Ela explica as
+5. **[Corrigido em 21/12, revisão cruzada]** Não é uma tarefa periódica: 350 ms depois de cada `renderAll`, `save` ou `commitWorkoutChange`,
+   o bloco `data-ap-student-area` remonta a área online de **todos** os alunos (`makeArea`), com `withWorkoutGuidance` em cada exercício de
+   cada ficha. Aqui só um aluno tinha ficha, por isso eram 12 chamadas. Ela explica as
    “tarefas longas” da Mais e do Painel (≈ 700 ms em 2,5 s) mesmo sem a ficha aberta. Na Mais e no Painel, essas 12 chamadas dão
    24 remontagens e 68.974 normalizações em 2,5 s: os mesmos números que o ChatGPT encontrou.
 
