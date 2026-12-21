@@ -1,5 +1,19 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · Registro: correções por área 1.12.390 → 1.12.394 assinadas e instaladas
+
+- Pedido do Tiago (21/12): “Instalei, tá na 1.12.394”. Depois da 1.12.393 (A #341, B #344, C #346), instalou o diagnóstico #347.
+- **Assinadas** (execuções e SHA-256 do arquivo assinado, conferidos com o certificado do APK 1.216; cada um igual ao da raiz sem a assinatura):
+  - #341 ficha: `conteudo-50823702888-1`, `9e28d95b…bff23`
+  - #344 áreas dos alunos: `conteudo-50824072153-1`, `6188b912…e214`
+  - #346 foco no treino: `conteudo-50855404251-1`, `42bffa00…29d4`
+  - #347 diagnóstico: `conteudo-50867209835-1`, `cc313176…0a11`
+- **Instaladas:** Tiago confirmou (captura da 1.12.392; mensagens da 1.12.393 e da 1.12.394).
+- **Cadeia:** as quatro entram em `COMPLEMENTOS`, na ordem de instalação, sobre a 1.12.390/496. A referência passa a **1.12.394/500**; a próxima versão livre de pacote completo é **1.12.395/501**.
+- **Canônico não muda** (continua 1.12.390/496): correções por área não substituem o pacote completo. Só o Tiago confirma mudanças no canônico.
+- Testes: `gerar-manifesto.cjs --conferir` e `relatorio.cjs` sem erro (o gerador aplica as quatro na ordem e recusa se alguma não casar); `conferir-raiz` 108/108; autoteste 45/45; oficiais 18/18. O teste com o UpdateAreaPatch real (`navegador/diagnostico-retorno/mecanismo/rodar.py`) já tinha passado para A+B+C+diagnóstico.
+- Ainda não tem relatório do diagnóstico. Quando o Tiago colar “Copiar relatório”, os números entram aqui e decidimos o próximo passo.
+
 ## 21/12/2026 (Claude) · Correção por área “Diagnóstico da volta ao app” (#347, só mede)
 
 - **Aprovada pelo Tiago (21/12):** “Pode mesclar e assinar”. A mesclagem na main dispara a assinatura automática deste arquivo (depois de `conferir-antes-de-assinar.sh`). Instalação: a cargo do Tiago.

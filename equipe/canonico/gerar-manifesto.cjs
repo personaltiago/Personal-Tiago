@@ -224,6 +224,12 @@ const COMPLEMENTOS = [
   // PR #291 (Claude, 16/12/2026), assinado na execução 49793270443 e instalado pelo Tiago no aparelho do professor (16/12/2026:
   // "instalei e funcionou"). Sobre o 1.12.373 + cópia de ficha: muda só ap-teacher-student-progress (a cópia não toca esse bloco).
   ['AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json', '1.12.373'],
+  // Correções por área sobre a 1.12.390/496, na ordem em que o Tiago as instalou (ficha #341, áreas dos alunos #344, foco no treino #346,
+  // diagnóstico #347). Assinadas (execuções 50823702888, 50824072153, 50855404251 e 50867209835) e instaladas pelo Tiago: 1.12.394/500 no aparelho.
+  ['AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', '1.12.390'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [

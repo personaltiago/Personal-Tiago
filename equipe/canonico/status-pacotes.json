@@ -777,9 +777,9 @@
     "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-ficha-busca-rapida (área professor, módulo exercicios) sobre a referência 1.12.390/496, instalada no Xiaomi (professor.html idêntico ao da 1.12.389; o arquivo não mudou ao trocar a base); instalada sobre a 1.12.390/496, o aparelho fica em 1.12.391/497; muda só ap-cardio-teacher em professor.html; SHA-256 ac5aee8e2ccc0d097c75fdf4504b7c355ddac0fd3f15c6e00abab53a63dda0fc; antes 9f732c18c892a0e2cae6ff0937912ff0b843ee9143f75640e59449150a379ccc, depois d6493a7849d15ffdefc956c15628e8e49d684dedfc8e43074d680afd5e28ea3d.",
       "aprovado": "sim: Tiago, 21/12/2026: “Pode mesclar e assinar as duas correções” (a da ficha, PR #341, e a das áreas dos alunos, PR #344), depois da ordem proposta #334 → #341 → #344. Sem publicação para os alunos (as correções são só do professor).",
-      "assinado": "não",
+      "assinado": "sim: execução 50823702888, pré-lançamento conteudo-50823702888-1, arquivo assinado SHA-256 9e28d95b3c53d460627f47f5fad19bb59c5f15e041670105586db42e548bff23; assinatura conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura (PR #341).",
       "publicado": "não: só professor; não vai para o site do aluno.",
-      "instalado": "não",
+      "instalado": "sim: Tiago, 21/12/2026, instalada; o aparelho mostrou 1.12.392 em captura de tela enviada por ele (com #344).",
       "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
     },
     "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json": {
@@ -793,25 +793,25 @@
     "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-areas-alunos-rapidas (área professor, módulo exercicios) sobre a referência 1.12.390/496, instalada no Xiaomi; muda só ap-workout-timed-series em professor.html; SHA-256 fdfcac623ab455177fe9ca3072760d30543aafdc94b45d5a91756c9091ff56d7; antes 80985fe13aa7e4a5dbc9370c23ed4bfb8f29d1e53bf3d1a8ce686530be3803c8, depois 4026e232eed7ff5139b5e38a4fcc8ee26555b5d50f90412df0d5ce64eb3898ab. Independente da correção professor-ficha-busca-rapida (outro bloco); recomendada depois dela.",
       "aprovado": "sim: Tiago, 21/12/2026: “Pode mesclar e assinar as duas correções” (a da ficha, PR #341, e a das áreas dos alunos, PR #344), depois da ordem proposta #334 → #341 → #344. Sem publicação para os alunos (as correções são só do professor).",
-      "assinado": "não",
+      "assinado": "sim: execução 50824072153, pré-lançamento conteudo-50824072153-1, arquivo assinado SHA-256 6188b912306da1ee705117fe118d9a8a8898c26ca6027b24d8677774b043e214; assinatura conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura (PR #344).",
       "publicado": "não: só professor; não vai para o site do aluno.",
-      "instalado": "não",
+      "instalado": "sim: Tiago, 21/12/2026, instalada; o aparelho mostrou 1.12.392 em captura de tela enviada por ele (com #341).",
       "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
     },
     "AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-foco-no-treino 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.390/496; muda só ap-student-archive em professor.html (trecho no fim, código do bloco intacto); SHA-256 80d86b3f2d5975a307d9c7fbb32739d43c7b5f06567f37af7b4fcd3718d2ee94; antes d1bfed0b8ce15556fcf427f073057337b3c9b5a17b41e446d177dc0b168feb4d, depois 28a0ee0760518caa3867cb7ff3afbd7d20c6a5f0a05a4f8a380f21c9a080fdc6. Gerada por tools/foco-no-treino/gerar.cjs. Independente das correções do #341, #342 e #344 (outros blocos); no Xiaomi (1.12.392/498) leva a 1.12.393/499.",
       "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar\" (PR #346), depois de autorizar o rascunho (\"Pode fazer a correção C em rascunho\"). Sem publicação para os alunos (correção só do professor).",
-      "assinado": "não",
+      "assinado": "sim: execução 50855404251, pré-lançamento conteudo-50855404251-1, arquivo assinado SHA-256 42bffa00ff91dd3509a8579fcf673a35e079f296b98a5f9d6994ab03e38f29d4; assinatura conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura (PR #346).",
       "publicado": "não: só professor; não vai para o site do aluno.",
-      "instalado": "não",
+      "instalado": "sim: Tiago, 21/12/2026, instalada; \"Instalei, tá na 1.12.393\" (mensagem do Tiago). Sem efeito perceptível no aparelho, segundo ele.",
       "validado": "não: testes automáticos, mecanismo real e Chromium passaram; Xiaomi não testado."
     },
     "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-diagnostico-retorno 1.0.0 (área professor, módulo painel) sobre a referência 1.12.390/496; muda só ap-more-organization em professor.html (trecho no fim, código do bloco intacto); SHA-256 b1b02a95b683f83c1696bf0aa47ae78a1947a8bec3b390387ed88905d5358cc0; antes 445aea0e7b0672c7d58932dd5b28f8f4b5ff350cb38b31c3a3d81d69927d15fc, depois f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811. Gerada por tools/diagnostico-desbloqueio-393/gerar.cjs. Só mede (temporária); A, B e C não tocam o bloco; no Xiaomi (1.12.393/499) leva a 1.12.394/500. Substitui o rascunho #345 (feito sobre a 389).",
       "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar e assinar\" (PR #347), depois de pedir o rascunho (\"Pode fazer a correção de diagnóstico em rascunho\"). Sem publicação para os alunos (correção só do professor).",
-      "assinado": "não",
+      "assinado": "sim: execução 50867209835, pré-lançamento conteudo-50867209835-1, arquivo assinado SHA-256 cc313176e597b861853bab300d872db5652d425cd2913f7ba3378cf260e91a11; assinatura conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura (PR #347).",
       "publicado": "não: só professor; não vai para o site do aluno.",
-      "instalado": "não",
+      "instalado": "sim: Tiago, 21/12/2026, instalada; \"Instalei, tá na 1.12.394\" (mensagem do Tiago). Relatório do diagnóstico ainda não enviado.",
       "validado": "não: Chromium e mecanismo real passaram; Xiaomi não testado."
     }
   },
