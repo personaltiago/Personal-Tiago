@@ -1,0 +1,1 @@
+a039297f5ef80b4bbfe1699fb7af7814bc4c923e65e9e02580c9f2dd3b49ea8e  index.html testado em site-chrome.cjs (canal "presencial", 21/12/2026)

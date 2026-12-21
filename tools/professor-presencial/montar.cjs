@@ -48,13 +48,18 @@ function lerConferido(passo) {
 function montar(trecho = fs.readFileSync(TRECHO, 'utf8')) {
   const manifesto = JSON.parse(fs.readFileSync(path.join(RAIZ, 'equipe/canonico/manifesto.json'), 'utf8'));
   const passos = cadeia(manifesto);
-  let html = lerConferido(passos[0]).files['professor.html'];
+  const pacote = lerConferido(passos[0]);
+  let html = pacote.files['professor.html'];
   for (const p of passos.slice(1)) html = aplicar(html, lerConferido(p), 'professor.html');
   const referencia = html;
   const i = html.indexOf('<head>');
   if (i < 0 || html.indexOf('<head>', i + 1) >= 0) throw new Error('<head> ausente ou repetido');
   if (trecho.includes('</script')) throw new Error('o trecho não pode conter </script');
   html = html.slice(0, i + 6) + '<script id="ap-modo-presencial">' + trecho + '</script>' + html.slice(i + 6);
+  // O emblema do topo segue a cor do tema: a mesma rotina (ap-app-symbol-enforce) que o index.html do pacote usa no aplicativo.
+  const fim = html.lastIndexOf('</body>');
+  if (fim < 0) throw new Error('</body> ausente');
+  html = html.slice(0, fim) + '<script id="ap-app-symbol-presencial">' + bloco(pacote.files['index.html'], 'ap-app-symbol-enforce').texto + '</script>' + html.slice(fim);
   return {html, referencia, passos: passos.map(p => `${p.versao}/${p.sequencia} ${p.arquivo}`),
     versao: manifesto.referencia.versao_efetiva + '/' + manifesto.referencia.sequencia_efetiva};
 }

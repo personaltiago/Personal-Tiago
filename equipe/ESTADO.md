@@ -1,5 +1,13 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · Versão de teste do app presencial num canal separado (Firebase Hosting)
+
+- Pedido do Tiago (21/12): “Pode publicar o protótipo para eu testar no Xiaomi”, com ícone roxo para diferenciar e escolha de cor dentro do app.
+- `tools/professor-presencial/montar-site.cjs`: a página do protótipo + 15 alunos de exemplo (10 com ficha de 10 × 7), nome “Presencial”, ícone roxo (`gerar-icones.py`, a partir do `icon-512.png`), botões Cores (o painel do próprio app), Relatório (o diagnóstico da 1.12.394) e Recomeçar. Aqui os dados ficam no navegador, só nesse endereço.
+- Publicação: `.github/workflows/publicar-prototipo-presencial.yml`, canal `presencial` (30 dias), só quando `PUBLICAR.txt` muda na branch, com o SHA-256 da página testada. **Não toca** no site dos alunos (`live`), APK, Firestore, regras ou login. Usa o segredo de hospedagem que já existia.
+- Testes: `site-chrome.cjs` aprovado (11 itens); `presencial-chrome.cjs` 14/14. Xiaomi: a cargo do Tiago.
+- Reverter: `firebase hosting:channel:delete presencial` (ou esperar a validade) e apagar o workflow.
+
 ## 21/12/2026 (Claude) · Protótipo do app do professor presencial (etapa 2, só protótipo)
 
 - Pedido do Tiago (21/12): app do professor **separado, pela internet** (como o site dos alunos), só para o treino dos presenciais; o APK continua com tudo. "Pode fazer a etapa 1 de verificação" e depois "Pode montar o protótipo do app do professor". Sem publicar, sem mexer no APK, sem o Firebase real. [Relatório](relatorios/2026-12-21-claude-prototipo-professor-presencial.md).
