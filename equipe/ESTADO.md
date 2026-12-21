@@ -1,5 +1,49 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · Relatório do diagnóstico no Xiaomi e correção “Volta ao app sem repetição” (rascunho)
+
+**Relatório do diagnóstico** (colado pelo Tiago em 21/12; o cabeçalho diz versão instalada 1.12.395/501, e não 1.12.394/500; perguntado ao Tiago). Foram 4 desbloqueios na tela de alunos com a ficha do dia aberta: 3 com o treino em andamento e 1 sem.
+- **A correção C age:** montar as 10 fichas leva 0,3 a 0,6 ms com foco, contra 50,8 ms sem.
+- **JavaScript por volta:** 350 a 450 ms no total; o redesenho leva de 160 a 197 ms em 2 passadas, e os alarmes de 146 a 191 ms em 3 chamadas.
+- **Travadas:** de 54 a 245 ms no total, quase todas “não medido”.
+- **Primeiro quadro:** aparece de +1.348 a +2.846 ms depois do desbloqueio, sempre de 265 a 291 ms depois da chamada nativa de alarmes do `onResume` (que chega de +1.082 a +2.558 ms).
+
+Conclusão (confiança ~70%): a maior parte da espera está fora do JavaScript, no retorno nativo do Android ou do WebView. Isso fica para depois e só com autorização do Tiago, porque é APK.
+
+Também medido: `refreshAgendaState` roda **2×** por volta, a segunda de 1,0 a 2,6 s depois da primeira. Pela leitura do código, a origem não foi identificada: as únicas chamadas são a volta ao app, `pageshow` e o retorno das avaliações.
+
+**Aprovada pelo Tiago (21/12): “Pode mesclar e assinar” (#349).** A mesclagem na main dispara a assinatura automática (depois de `conferir-antes-de-assinar.sh`). Instalação: a cargo do Tiago.
+
+**Correção `professor-volta-sem-repeticao`** — pedido do Tiago: “Pode fazer” → “Correção por área: cortar o trabalho repetido”. Sem mesclar, assinar ou publicar.
+- **Arquivo:** `AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json`, 5.913 bytes, SHA-256 `114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b`, gerado por `tools/volta-sem-repeticao/gerar.cjs` sobre a referência 1.12.394/500.
+- **Bloco:** só `professor.html / ap-teacher-appearance` (`6e517608…` → `9140e4b1…`). É o bloco de aparência, sem dono entre as correções; o código fica intacto e o embrulho entra no fim. Autorização: `canonico/alteracoes-autorizadas/professor-volta-sem-repeticao.json`.
+- **O que faz:** dispensa uma passada de `refreshAgendaState` quando todas as condições abaixo valem:
+  - a passada anterior terminou há menos de 5 s;
+  - não houve evento `storage` no meio (gravação de outra tela do app);
+  - a chamada é sem argumentos.
+
+  Em todos os outros casos roda por inteiro, inclusive depois de erro. Ela não grava nada. Os alarmes continuam sendo reagendados a cada volta pelo `onResume` nativo.
+- **Limite conhecido:** uma gravação no armazenamento pela própria tela, sem atualizar a memória, seguida de atualização em menos de 5 s, não é relida. Nenhum código encontrado faz isso.
+- **Risco sem prova no aparelho:** se o índice gravar algo no armazenamento a cada volta (por exemplo, a fila de envio das fichas), o evento `storage` impede a dispensa. Nesse caso não há dano, só não há ganho. O diagnóstico instalado mostra isso: com a correção agindo, “atualizar” cai de 2× para 1×.
+- **Testes:**
+
+  | Teste | Resultado |
+  |---|---|
+  | `navegador/volta-sem-repeticao/volta-sem-repeticao-chrome.cjs` | 43/43 |
+  | `navegador/volta-sem-repeticao/mecanismo/rodar.py` (UpdateAreaPatch real) | aprovado |
+  | ZIP | 167 |
+  | verificar-pacote | aprovado (alterado, autorizado) |
+  | autoteste | 45/45 |
+  | mecanismo real | 131 |
+  | oficiais | 18/18 |
+  | funcionalidades | aprovado (2 avisos já existentes) |
+  | raiz | 109/109 |
+  | conferir-antes-de-assinar | aprovado |
+
+  - **Chromium:** em 10 passos o banco, as fichas enviadas a cada aluno, as telas e o último reagendamento ficam iguais, só com menos passadas. O controle errado foi reprovado. Com CPU 4×, as passadas por volta caem de 70 para 33 ms.
+  - **Mecanismo real:** 394/500 → 395/501; 4 ordens dão o mesmo resultado; a reimportação é recusada; desinstalar volta às páginas da 394.
+- **Instalar (depois de aprovada e assinada):** Central → importar; o aparelho vai para a versão instalada + 1. **Reverter:** desinstalar só esta correção.
+
 ## 21/12/2026 (Claude) · Registro: correções por área 1.12.390 → 1.12.394 assinadas e instaladas
 
 - Pedido do Tiago (21/12): “Instalei, tá na 1.12.394”. Depois da 1.12.393 (A #341, B #344, C #346), instalou o diagnóstico #347.
