@@ -1,0 +1,120 @@
+{
+ "pacote": "AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json",
+ "alunos": 30,
+ "cpu": 4,
+ "rep": 3,
+ "prototipo": null,
+ "fichas": 10,
+ "dias": 10,
+ "exercicios": 5,
+ "janela": 6000,
+ "correcao": "ap-cardio-teacher",
+ "resultados": [
+  {
+   "cenario": {
+    "tela": "more",
+    "vinculo": false
+   },
+   "sincronoMs": 230,
+   "bloqueioMs": 3351,
+   "maiorTarefaMs": 3102,
+   "contagem": {
+    "renderAll": 1,
+    "renderWorkouts": 1,
+    "renderWorkoutDay": 0,
+    "workoutCatalogItems": 1000,
+    "workoutSearchKey": 2873970,
+    "withWorkoutGuidance": 500,
+    "syncNativeAlarms": 2,
+    "save": 0,
+    "renderDashboard": 1,
+    "setItem": 0,
+    "setItemBytes": 0
+   },
+   "ponte": {
+    "sync": 2,
+    "syncBytes": 49856,
+    "rest": 0,
+    "timer": 0
+   },
+   "acoes": null,
+   "erros": []
+  },
+  {
+   "cenario": {
+    "tela": "treino",
+    "vinculo": false
+   },
+   "sincronoMs": 264,
+   "bloqueioMs": 3095,
+   "maiorTarefaMs": 2428,
+   "contagem": {
+    "renderAll": 1,
+    "renderWorkouts": 1,
+    "renderWorkoutDay": 1,
+    "workoutCatalogItems": 1010,
+    "workoutSearchKey": 2902708,
+    "withWorkoutGuidance": 505,
+    "syncNativeAlarms": 2,
+    "save": 0,
+    "renderDashboard": 1,
+    "setItem": 0,
+    "setItemBytes": 0
+   },
+   "ponte": {
+    "sync": 2,
+    "syncBytes": 49856,
+    "rest": 0,
+    "timer": 0
+   },
+   "acoes": {
+    "inicio": {
+     "ms": 782.1999999997206,
+     "contagem": {
+      "renderAll": 0,
+      "renderWorkouts": 1,
+      "renderWorkoutDay": 3,
+      "workoutCatalogItems": 30,
+      "workoutSearchKey": 86214,
+      "withWorkoutGuidance": 15,
+      "syncNativeAlarms": 1,
+      "save": 0,
+      "renderDashboard": 0,
+      "setItem": 2,
+      "setItemBytes": 144089
+     },
+     "ponte": {
+      "sync": 1,
+      "syncBytes": 24928,
+      "rest": 0,
+      "timer": 1
+     }
+    },
+    "intervalo": {
+     "achou": true,
+     "ms": 76.79999999981374,
+     "contagem": {
+      "renderAll": 0,
+      "renderWorkouts": 0,
+      "renderWorkoutDay": 0,
+      "workoutCatalogItems": 0,
+      "workoutSearchKey": 0,
+      "withWorkoutGuidance": 0,
+      "syncNativeAlarms": 0,
+      "save": 0,
+      "renderDashboard": 0,
+      "setItem": 2,
+      "setItemBytes": 144509
+     },
+     "ponte": {
+      "sync": 0,
+      "syncBytes": 0,
+      "rest": 1,
+      "timer": 0
+     }
+    }
+   },
+   "erros": []
+  }
+ ]
+}

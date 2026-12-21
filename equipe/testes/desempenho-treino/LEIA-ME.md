@@ -11,9 +11,15 @@ gravado no repositório além dos resultados, nenhum `.agenda.json` é criado aq
 | `correcao-a.cjs` | Monta a correção por área (`ap-cardio-teacher`) **fora do repositório** e a aplica como o `UpdateAreaPatch` (confere antes/depois). |
 | `testar-chave-de-busca.cjs` | Teste rápido, sem navegador: chave idêntica em 4.376 entradas, só o bloco do cardio muda, idempotência. |
 | `equivalencia-treino.cjs` | Chromium: 9 passos com mudanças nos dados; ficha, orientações, catálogo, chaves e **áreas online de 3 alunos** idênticos. `--correcao` usa a página corrigida; `--pagina <pacote>` usa o professor de outro pacote (ex.: a proposta do #340). |
-| `medir-treino.cjs` | Chromium com CPU 4× mais lenta: volta ao app em cada tela, início do treino e intervalo. `--correcao` ou `--trocar <js>`; `--fichas N` dá ficha (3 × 10 exercícios) a N alunos; `--janela ms`; `--telas more,treino`. |
+| `medir-treino.cjs` | Chromium com CPU 4× mais lenta: volta ao app em cada tela, início do treino e intervalo. `--correcao` ou `--trocar <js>`; `--fichas N` dá ficha a N alunos (3 × 10 exercícios, ou `--dias D --exercicios E`); `--correcao-b` aplica também a B; `--janela ms`; `--telas more,treino`. |
+| `prototipos/b-catalogo-por-area.js` | Correção B: durante cada `APStudentModel.makeArea`, monta os itens do catálogo e as chaves de nome uma vez só (memória descartada no fim da montagem). |
+| `correcao-b.cjs` | Monta a correção B (`ap-workout-timed-series`) fora do repositório, como a `correcao-a.cjs`; o oficial sai de `tools/areas-alunos-rapidas/gerar.cjs`. |
+| `equivalencia-areas.cjs` | Chromium: as áreas online de 7 alunos (bi-set, técnica, cardio, vídeo, cobrança, arquivado, inativo) idênticas com e sem B, aplicada e injetada, sobre a 1.12.390 e sobre a 1.12.390 + #341, em 10 passos com mudanças; itens congelados; controle errado reprovado; trecho sem armazenamento, alarmes, cronômetros ou rede. |
+| `duas-correcoes/rodar.py` | Mecanismo Java real: A e B nas duas ordens, numeração (1.12.392/498 com as duas), reimportação recusada, desinstalação de cada uma. Precisa do ZIP de `tools/montar-zip-android.py`. |
 | `modelo-alarmes/ModeloPreferenciasAlarmes.java` | Modelo do custo das leituras de preferências por sincronização de alarmes (proposta D, só APK). |
 | `resultados/rodada-1`, `rodada-2` | Saídas das medições antes e depois (30 e 150 alunos, ficha para um aluno). |
 | `resultados/fichas` | 10 e 30 alunos com ficha: 1.12.390, correção A, proposta do #340 e as duas juntas. |
+| `resultados/perfil-tiago` | Fichas do formato do Tiago (10 treinos × 5 e × 7 exercícios), 1, 5 e 10 alunos com ficha, sem e com a A. |
+| `resultados/areas` | 10 treinos × 7 exercícios, 1 e 10 alunos com ficha: 1.12.390, só A, só B, A + B (aplicadas). |
 
 Rode da raiz do repositório. Não rode dois testes de Chromium ao mesmo tempo: os números se contaminam.

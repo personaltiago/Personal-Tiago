@@ -1,0 +1,41 @@
+=== 10x7 fichas=1 base
+more: síncrono 168 ms · tarefas longas 5464 ms · maior tarefa 5281 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutC
+treino: síncrono 862 ms · tarefas longas 6508 ms · maior tarefa 5318 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workou
+   iniciar treino: {"ms":2275.3000000002794,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"work
+   intervalo da série: {"achou":true,"ms":113.89999999990687,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCata
+=== 10x7 fichas=1 a
+more: síncrono 167 ms · tarefas longas 490 ms · maior tarefa 307 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCat
+treino: síncrono 307 ms · tarefas longas 1089 ms · maior tarefa 343 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workout
+   iniciar treino: {"ms":695,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"workoutSearchKey":1
+   intervalo da série: {"achou":true,"ms":81.39999999990687,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatal
+=== 10x7 fichas=1 b
+more: síncrono 162 ms · tarefas longas 1360 ms · maior tarefa 1173 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutC
+treino: síncrono 852 ms · tarefas longas 3227 ms · maior tarefa 1464 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workou
+   iniciar treino: {"ms":2217.899999999907,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"worko
+   intervalo da série: {"achou":true,"ms":92.8000000002794,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalo
+=== 10x7 fichas=1 ab
+more: síncrono 188 ms · tarefas longas 292 ms · maior tarefa 204 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCat
+treino: síncrono 292 ms · tarefas longas 1257 ms · maior tarefa 314 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workout
+   iniciar treino: {"ms":937.3999999999069,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"worko
+   intervalo da série: {"achou":true,"ms":54.700000000186265,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCata
+=== 10x7 fichas=10 base
+more: síncrono 180 ms · tarefas longas 53581 ms · maior tarefa 53430 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workou
+treino: síncrono 751 ms · tarefas longas 55511 ms · maior tarefa 54472 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"work
+   iniciar treino: {"ms":2008.9000000003725,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"work
+   intervalo da série: {"achou":true,"ms":94.29999999981374,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatal
+=== 10x7 fichas=10 a
+more: síncrono 153 ms · tarefas longas 2846 ms · maior tarefa 2688 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutC
+treino: síncrono 363 ms · tarefas longas 3264 ms · maior tarefa 2618 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workou
+   iniciar treino: {"ms":610.9000000003725,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"worko
+   intervalo da série: {"achou":true,"ms":129.8999999994412,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatal
+=== 10x7 fichas=10 b
+more: síncrono 161 ms · tarefas longas 12129 ms · maior tarefa 11952 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workou
+treino: síncrono 775 ms · tarefas longas 12983 ms · maior tarefa 11944 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"work
+   iniciar treino: {"ms":2005.0999999996275,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"work
+   intervalo da série: {"achou":true,"ms":86.20000000018626,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatal
+=== 10x7 fichas=10 ab
+more: síncrono 157 ms · tarefas longas 941 ms · maior tarefa 771 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCat
+treino: síncrono 288 ms · tarefas longas 1342 ms · maior tarefa 810 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workout
+   iniciar treino: {"ms":591.9000000003725,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"worko
+   intervalo da série: {"achou":true,"ms":91.5,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"w
+FIM

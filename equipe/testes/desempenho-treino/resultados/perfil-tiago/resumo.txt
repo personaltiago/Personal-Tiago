@@ -1,0 +1,61 @@
+=== exercicios=7 fichas=1 base
+more: síncrono 169 ms · tarefas longas 5429 ms · maior tarefa 5245 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":140,"workoutSearchKey":402350,"withWorkoutGuidance":70,"syncNativeA
+treino: síncrono 782 ms · tarefas longas 5947 ms · maior tarefa 5022 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":154,"workoutSearchKey":442584,"withWorkoutGuidance":77,"syncNativ
+   iniciar treino: {"ms":1983.4000000000233,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"workoutSearchKey":120702,"withWorkoutGuidance":21,"syncNativeAlarms":1,"save":0,"ren
+   intervalo da série: {"achou":true,"ms":87.09999999997672,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"sa
+=== exercicios=7 fichas=1 correcao
+more: síncrono 174 ms · tarefas longas 510 ms · maior tarefa 322 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":140,"workoutSearchKey":402350,"withWorkoutGuidance":70,"syncNativeAla
+treino: síncrono 311 ms · tarefas longas 1044 ms · maior tarefa 332 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":154,"workoutSearchKey":442584,"withWorkoutGuidance":77,"syncNative
+   iniciar treino: {"ms":771.2000000000116,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"workoutSearchKey":120702,"withWorkoutGuidance":21,"syncNativeAlarms":1,"save":0,"rend
+   intervalo da série: {"achou":true,"ms":80,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"save":0,"renderDa
+=== exercicios=7 fichas=5 base
+more: síncrono 247 ms · tarefas longas 29061 ms · maior tarefa 28792 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":700,"workoutSearchKey":2011786,"withWorkoutGuidance":350,"syncNat
+treino: síncrono 785 ms · tarefas longas 26888 ms · maior tarefa 25803 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":714,"workoutSearchKey":2052020,"withWorkoutGuidance":357,"syncN
+   iniciar treino: {"ms":2101.1999999999534,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"workoutSearchKey":120702,"withWorkoutGuidance":21,"syncNativeAlarms":1,"save":0,"ren
+   intervalo da série: {"achou":true,"ms":117,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"save":0,"renderD
+=== exercicios=7 fichas=5 correcao
+more: síncrono 163 ms · tarefas longas 1729 ms · maior tarefa 1489 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":700,"workoutSearchKey":2011786,"withWorkoutGuidance":350,"syncNativ
+treino: síncrono 303 ms · tarefas longas 2425 ms · maior tarefa 1422 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":714,"workoutSearchKey":2052020,"withWorkoutGuidance":357,"syncNat
+   iniciar treino: {"ms":718.7000000000698,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"workoutSearchKey":120702,"withWorkoutGuidance":21,"syncNativeAlarms":1,"save":0,"rend
+   intervalo da série: {"achou":true,"ms":123.69999999995343,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"s
+=== exercicios=7 fichas=10 base
+more: síncrono 210 ms · tarefas longas 64323 ms · maior tarefa 63950 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":1400,"workoutSearchKey":4023586,"withWorkoutGuidance":700,"syncNa
+treino: síncrono 905 ms · tarefas longas 66027 ms · maior tarefa 64592 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":1414,"workoutSearchKey":4063820,"withWorkoutGuidance":707,"sync
+   iniciar treino: {"ms":2232.600000000093,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"workoutSearchKey":120702,"withWorkoutGuidance":21,"syncNativeAlarms":1,"save":0,"rend
+   intervalo da série: {"achou":true,"ms":100.20000000018626,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"s
+=== exercicios=7 fichas=10 correcao
+more: síncrono 184 ms · tarefas longas 3107 ms · maior tarefa 2859 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":1400,"workoutSearchKey":4023586,"withWorkoutGuidance":700,"syncNati
+treino: síncrono 326 ms · tarefas longas 3570 ms · maior tarefa 2859 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":1414,"workoutSearchKey":4063820,"withWorkoutGuidance":707,"syncNa
+   iniciar treino: {"ms":660,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":42,"workoutSearchKey":120702,"withWorkoutGuidance":21,"syncNativeAlarms":1,"save":0,"renderDashboard":0
+   intervalo da série: {"achou":true,"ms":93.60000000009313,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"sa
+=== exercicios=5 fichas=1 base
+more: síncrono 214 ms · tarefas longas 4347 ms · maior tarefa 4112 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":100,"workoutSearchKey":287376,"withWorkoutGuidance":50,"syncNativeA
+treino: síncrono 700 ms · tarefas longas 4797 ms · maior tarefa 3907 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":110,"workoutSearchKey":316114,"withWorkoutGuidance":55,"syncNativ
+   iniciar treino: {"ms":1678.1999999999534,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":30,"workoutSearchKey":86214,"withWorkoutGuidance":15,"syncNativeAlarms":1,"save":0,"rend
+   intervalo da série: {"achou":true,"ms":149.60000000009313,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"s
+=== exercicios=5 fichas=1 correcao
+more: síncrono 181 ms · tarefas longas 576 ms · maior tarefa 388 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":100,"workoutSearchKey":287376,"withWorkoutGuidance":50,"syncNativeAla
+treino: síncrono 289 ms · tarefas longas 1340 ms · maior tarefa 311 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":110,"workoutSearchKey":316114,"withWorkoutGuidance":55,"syncNative
+   iniciar treino: {"ms":653.6999999999534,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":30,"workoutSearchKey":86214,"withWorkoutGuidance":15,"syncNativeAlarms":1,"save":0,"rende
+   intervalo da série: {"achou":true,"ms":84.9000000001397,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"sav
+=== exercicios=5 fichas=5 base
+more: síncrono 215 ms · tarefas longas 20833 ms · maior tarefa 20576 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":500,"workoutSearchKey":1436970,"withWorkoutGuidance":250,"syncNat
+treino: síncrono 665 ms · tarefas longas 20169 ms · maior tarefa 19320 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":510,"workoutSearchKey":1465708,"withWorkoutGuidance":255,"syncN
+   iniciar treino: {"ms":1640,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":30,"workoutSearchKey":86214,"withWorkoutGuidance":15,"syncNativeAlarms":1,"save":0,"renderDashboard":0
+   intervalo da série: {"achou":true,"ms":71.69999999995343,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"sa
+=== exercicios=5 fichas=5 correcao
+more: síncrono 172 ms · tarefas longas 1183 ms · maior tarefa 995 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":500,"workoutSearchKey":1436970,"withWorkoutGuidance":250,"syncNative
+treino: síncrono 316 ms · tarefas longas 1461 ms · maior tarefa 954 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":510,"workoutSearchKey":1465708,"withWorkoutGuidance":255,"syncNati
+   iniciar treino: {"ms":580.6999999999534,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":30,"workoutSearchKey":86214,"withWorkoutGuidance":15,"syncNativeAlarms":1,"save":0,"rende
+   intervalo da série: {"achou":true,"ms":85.89999999990687,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"sa
+=== exercicios=5 fichas=10 base
+more: síncrono 197 ms · tarefas longas 40456 ms · maior tarefa 40252 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":1000,"workoutSearchKey":2873970,"withWorkoutGuidance":500,"syncNa
+treino: síncrono 700 ms · tarefas longas 49589 ms · maior tarefa 48590 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":1010,"workoutSearchKey":2902708,"withWorkoutGuidance":505,"sync
+   iniciar treino: {"ms":2260.1999999999534,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":30,"workoutSearchKey":86214,"withWorkoutGuidance":15,"syncNativeAlarms":1,"save":0,"rend
+   intervalo da série: {"achou":true,"ms":41.39999999990687,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"sa
+=== exercicios=5 fichas=10 correcao
+more: síncrono 230 ms · tarefas longas 3351 ms · maior tarefa 3102 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":0,"workoutCatalogItems":1000,"workoutSearchKey":2873970,"withWorkoutGuidance":500,"syncNati
+treino: síncrono 264 ms · tarefas longas 3095 ms · maior tarefa 2428 ms · {"renderAll":1,"renderWorkouts":1,"renderWorkoutDay":1,"workoutCatalogItems":1010,"workoutSearchKey":2902708,"withWorkoutGuidance":505,"syncNa
+   iniciar treino: {"ms":782.1999999997206,"contagem":{"renderAll":0,"renderWorkouts":1,"renderWorkoutDay":3,"workoutCatalogItems":30,"workoutSearchKey":86214,"withWorkoutGuidance":15,"syncNativeAlarms":1,"save":0,"rende
+   intervalo da série: {"achou":true,"ms":76.79999999981374,"contagem":{"renderAll":0,"renderWorkouts":0,"renderWorkoutDay":0,"workoutCatalogItems":0,"workoutSearchKey":0,"withWorkoutGuidance":0,"syncNativeAlarms":0,"sa
+FIM

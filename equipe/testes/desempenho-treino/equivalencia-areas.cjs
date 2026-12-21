@@ -98,6 +98,12 @@ async function roteiro(navegador, base, pagina, prototipo) {
 }
 
 (async () => {
+  // O trecho da correção não grava, não agenda nada, não fala com a rede nem com o envio: só lembra resultados durante a montagem.
+  const codigo = cb.prototipo();
+  const proibidos = ['localStorage', 'sessionStorage', 'indexedDB', 'setItem', 'Android', 'alarm', 'Alarm', 'setTimeout', 'setInterval',
+    'fetch', 'XMLHttpRequest', 'firebase', 'Firebase', 'APaccounts', 'stage', 'save(', 'commitWorkoutChange', 'renderAll', 'workoutRest', 'Timer'];
+  const achados = proibidos.filter(x => codigo.includes(x));
+  conferir('o trecho da correção não cita armazenamento, alarmes, cronômetros, rede nem o envio', !achados.length, achados.join(', '));
   const servidor = http.createServer((q, s) => { s.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'}); s.end(paginas[q.url.split('?')[0]] || pura); });
   await new Promise(r => servidor.listen(0, '127.0.0.1', r));
   const base = 'http://127.0.0.1:' + servidor.address().port;

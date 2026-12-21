@@ -781,6 +781,14 @@
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "não",
       "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
+    },
+    "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-areas-alunos-rapidas (área professor, módulo exercicios) sobre a referência 1.12.390/496, instalada no Xiaomi; muda só ap-workout-timed-series em professor.html; SHA-256 fdfcac623ab455177fe9ca3072760d30543aafdc94b45d5a91756c9091ff56d7; antes 80985fe13aa7e4a5dbc9370c23ed4bfb8f29d1e53bf3d1a8ce686530be3803c8, depois 4026e232eed7ff5139b5e38a4fcc8ee26555b5d50f90412df0d5ce64eb3898ab. Independente da correção professor-ficha-busca-rapida (outro bloco); recomendada depois dela.",
+      "aprovado": "não: o Tiago autorizou em 21/12/2026 só preparar em rascunho (\"Em faz arrumar\", sobre o passo seguinte ao #341); mesclagem e assinatura aguardam a aprovação final dele.",
+      "assinado": "não",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
     }
   },
   "pendencias": [
