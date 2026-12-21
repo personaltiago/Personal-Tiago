@@ -118,6 +118,7 @@
   "AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1715,6 +1716,23 @@
     "publicado": "não: sem autorização de distribuição aos alunos. O pré-lançamento do GitHub é público. Em 18/12/2026, o manifesto de atualização e o site dos alunos ofereciam 1.12.382/488.",
     "instalado": "sim: captura da Conferência enviada pelo Tiago em 18/12/2026 mostra 1.12.389 em uso.",
     "validado": "não: a captura confirma instalação e exibição da Conferência. Desbloqueio, resposta ao toque, edição de aluno e cronômetro ainda precisam de validação no Xiaomi."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.390",
+   "sequencia": 496,
+   "arquivo": "AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json",
+   "sha256": "eb897904a8a26f04e75d8a910600beae9c9ec2cc36cc7f787f3d4e0ca5e6d84f",
+   "origem": "main",
+   "titulo": "Histórico de cinco instalações",
+   "status": {
+    "proposto": "sim: ChatGPT (PR #337) e Claude, 18–20/12/2026, rascunho sobre 1.12.389/495. Conferência limitada a cinco registros por conta, com exclusão definitiva dos excedentes e sem o botão de histórico completo. Gerador tools/gerar-390.cjs.",
+    "aprovado": "não",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não"
    }
   }
  ],
@@ -9801,6 +9819,26 @@
     "base-1.12.273",
     "pacote-1-12-347-salvar-ainda-mais-rapido-com-muitos-alunos",
     "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
+   ]
+  },
+  {
+   "id": "pacote-1-12-390-historico-de-cinco-instalacoes",
+   "titulo": "Histórico de cinco instalações",
+   "tipo": "pacote-completo",
+   "versao": "1.12.390",
+   "sequencia": 496,
+   "arquivo": "AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-release-center",
+     "area": "geral",
+     "antes": "cd62049f87426e385ce3bc9a1f681a9c10268125a528408f0170d18e1a8e9651",
+     "depois": "5855bb28d38e6397c64d9d66da41a5e9ad9876598a9542ead617a28c6c16c25b"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes"
    ]
   }
  ],

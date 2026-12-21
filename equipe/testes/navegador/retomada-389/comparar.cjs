@@ -3,8 +3,9 @@
 // Somente respostas locais, sem conta real, Android, Firebase ou rede externa.
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
-const {gerar, referencia, ARQUIVO} = require('../../../../tools/gerar-389.cjs');
-const base = referencia(), nova = require('../../../../' + ARQUIVO);
+const {gerar, ARQUIVO} = require('../../../../tools/gerar-389.cjs');
+// Este teste histórico compara a 389 à 388 mesmo após a referência do manifesto avançar.
+const base = require('../../../../AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json'), nova = require('../../../../' + ARQUIVO);
 assert.equal(JSON.stringify(gerar(base)) === JSON.stringify(nova), true, 'pacote não reproduzível');
 const erros = [];
 async function pagina(browser, html) {

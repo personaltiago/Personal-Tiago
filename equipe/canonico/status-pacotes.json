@@ -765,6 +765,14 @@
       "publicado": "não: sem autorização de distribuição aos alunos. O pré-lançamento do GitHub é público. Em 18/12/2026, o manifesto de atualização e o site dos alunos ofereciam 1.12.382/488.",
       "instalado": "sim: captura da Conferência enviada pelo Tiago em 18/12/2026 mostra 1.12.389 em uso.",
       "validado": "não: a captura confirma instalação e exibição da Conferência. Desbloqueio, resposta ao toque, edição de aluno e cronômetro ainda precisam de validação no Xiaomi."
+    },
+    "1.12.390": {
+      "proposto": "sim: ChatGPT (PR #337) e Claude, 18–20/12/2026, rascunho sobre 1.12.389/495. Conferência limitada a cinco registros por conta, com exclusão definitiva dos excedentes e sem o botão de histórico completo. Gerador tools/gerar-390.cjs.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não"
     }
   },
   "pendencias": [
