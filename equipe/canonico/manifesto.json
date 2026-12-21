@@ -132,6 +132,7 @@
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
+  "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
   "AgendaPersonal-Sininho-Cadastro-Professor-para-assinar.agenda.json",
   "AgendaPersonal-Testar-Enviar-Sons-Treino-para-assinar.agenda.json",
   "AgendaPersonal-Treino-Abrir-Em-Andamento-Para-Revisar.agenda.json"
@@ -10008,6 +10009,26 @@
      "area": "professor",
      "antes": "80985fe13aa7e4a5dbc9370c23ed4bfb8f29d1e53bf3d1a8ce686530be3803c8",
      "depois": "4026e232eed7ff5139b5e38a4fcc8ee26555b5d50f90412df0d5ce64eb3898ab",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
+  {
+   "id": "correcao-professor-video-apagado-libera",
+   "arquivo": "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
+   "sha256": "38966a09ffca2fef490710ce92a01c5c311041abff991b603b329b7c21c209e5",
+   "titulo": "Exercício apagado libera o vídeo",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-previous-series",
+     "area": "professor",
+     "antes": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
+     "depois": "dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405",
      "situacao_no_canonico": "aplicavel"
     }
    ],

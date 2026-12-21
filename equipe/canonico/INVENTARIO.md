@@ -214,6 +214,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `correcao-evolucao-treinos-online` | Evolucao-Treinos-Online-Para-Revisar | evolucao/progresso | professor:ap-teacher-student-progress | evoluída |
 | `correcao-professor-ficha-busca-rapida` | Professor-Ficha-Busca-Rapida-Para-Revisar | professor/exercicios | professor:ap-cardio-teacher | aplicável |
 | `correcao-professor-areas-alunos-rapidas` | Professor-Areas-Alunos-Rapidas-Para-Revisar | professor/exercicios | professor:ap-workout-timed-series | aplicável |
+| `correcao-professor-video-apagado-libera` | Professor-Video-Apagado-Libera-Para-Revisar | professor/exercicios | professor:ap-workout-previous-series | aplicável |
 | `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída |
 | `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | presente |
 | `correcao-professor-catalogo-exercicios-duplicatas` | 03-Corrigir-Duplicatas-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-corrections | evoluída |

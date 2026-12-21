@@ -47,7 +47,7 @@ if (process.argv.includes('--conferir')) {
   fs.writeFileSync(nome, bytes);
   const aut = {base: {referencia: ref.id, impressao: ref.impressao},
     pedido: 'Tiago, 21/12/2026: com cerca de 10 alunos com ficha (10 treinos de 5 a 7 exercícios), a ficha trava depois do desbloqueio. Depois da medição, sobre o passo seguinte ao #341 (não remontar sem necessidade as áreas online dos alunos): "Em faz arrumar". Sem mesclar, assinar ou publicar.',
-    aprovado_por: 'Autorização do Tiago (21/12/2026) para preparar o passo seguinte ao #341 em PR de rascunho. Mesclagem, assinatura, publicação e instalação aguardam a aprovação final dele.',
+    aprovado_por: 'Autorização do Tiago (21/12/2026) para preparar o passo seguinte ao #341 em PR de rascunho. Aprovação final: "Pode mesclar e assinar as duas correções" (21/12/2026). Publicação: nenhuma (só professor); instalação a cargo do Tiago.',
     alteracoes: changes.map(c => ({pagina: page, id: c.id, antes: c.before, depois: c.after,
       motivo: 'Acrescenta ao fim do bloco a montagem única do catálogo durante cada APStudentModel.makeArea (workoutAppCatalogExercise e workoutCatalogSameName lembram o resultado só enquanto a área de um aluno é montada). O código das séries por tempo fica intacto no início. A área enviada a cada aluno sai idêntica; não grava nada; não altera dados, alarmes, descanso, cronômetros, notificações nem Firebase.'})),
     remocoes: [], reversoes: []};
