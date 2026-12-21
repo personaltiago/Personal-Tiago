@@ -1,5 +1,44 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · Feedbacks sem pressa (rascunho)
+
+- **Pedido do Tiago:** a busca de feedbacks a cada 30 s pesa; conferir, medir e corrigir por área. **Sem mesclar, assinar ou publicar.**
+- **Confirmado no código** (`ap-feedback-teacher`, função `E`): relia todos os feedbacks e sessões de todas as contas a cada 30 s e 0,8 s depois de desbloquear, também no treino.
+- **Arquivo:** `AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json`, 21.819 bytes, SHA-256 `7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0`, gerado por `tools/feedback-sem-pressa/gerar.cjs` sobre a referência 1.12.395/501. Só `professor.html / ap-feedback-teacher` (`ca063db7…`). Independente do diagnóstico #352 e da #342.
+
+**Regras**
+- Busca automática: nunca com treino ou descanso ativo; 10 s depois de voltar ao app; no máximo a cada 15 min com o painel fechado e a cada 2 min com ele aberto.
+- “Atualizar” busca na hora, inclusive durante o treino, porque é um pedido explícito.
+- Pedido de feedback: sai em menos de 1 s ao finalizar, mesmo com outro treino ativo. Se falhar, tenta em 30 s, 1, 2, 4, 8 e 15 min, e logo que a internet volta.
+- Busca interrompida por um treino é refeita depois dele.
+- Treino marcado como ativo há mais de 6 h conta como esquecido aberto e não segura a busca.
+- Para saber se algo mudou, compara só os campos de feedback, não a agenda inteira.
+
+**Medição** (`navegador/feedback-sem-pressa/medir.cjs`)
+
+| Bancada: 10 contas, 20 feedbacks cada | Antes | Depois |
+|---|---|---|
+| Leituras por hora, 20 treinos online por aluno | 48.000 | 1.600 |
+| Leituras por hora, 60 treinos | 96.000 | 3.200 |
+| Leituras por hora, 120 treinos | 168.000 | 5.600 |
+| Baixado por hora, 60 treinos | 117,7 MB | 3,9 MB |
+| Leituras por hora com treino ativo, 60 treinos | 96.000 | 0 |
+| Processador nos 2,5 s da volta ao app (20 / 60 / 120 treinos) | 1.269 / 1.197 / 2.014 ms | 1.087 / 795 / 1.102 ms |
+| Tarefas longas nesses 2,5 s (20 / 60 / 120 treinos) | 842 / 599 / 997 ms | 864 / 619 / 878 ms |
+
+**Limites**
+- **O congelamento ao desbloquear quase não muda:** as tarefas longas ficam praticamente iguais. A correção tira trabalho e rede desse momento, mas não resolve a demora.
+- A bancada usa dados fictícios, com a CPU 4× mais lenta para o processador. A quantidade real de contas e treinos do Tiago não foi lida. Xiaomi não testado.
+- A trava de 15 min fica na memória: se o Android fechar o app, a próxima abertura busca de novo, 10 s depois.
+- As fotos dos alunos têm temporizador próprio de 60 s em `ap-photo-sync` e não mudam aqui.
+- `ap-central-sync` só dispara depois de publicar uma atualização; não é uma sincronização periódica.
+
+**Testes:** Chromium `navegador/feedback-sem-pressa/feedback-sem-pressa-chrome.cjs` 49/49 (o app de antes, como controle, quebra as regras); `mecanismo/rodar.py` aprovado; ZIP 167; verificar-pacote aprovado; autoteste 45/45; mecanismo real 133; oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); raiz 111/111; conferir-antes-de-assinar aprovado.
+
+**Instalar (depois de aprovada e assinada):** Central → importar; vai para a versão instalada + 1. **Reverter:** desinstalar só esta correção.
+
+**Também registrado:** o diagnóstico do app (#352) está assinado (execução 50895788871, SHA-256 `b53e10fc…13fc`); instalação ainda não confirmada.
+
 ## 21/12/2026 (Claude) · Diagnóstico do app com pausa e anotações
 
 - **Pedido do Tiago:** botão de pausa no diagnóstico, avaliar o programa todo e um lugar para dizer o que precisa e ficar registrado.
