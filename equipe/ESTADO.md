@@ -10,6 +10,7 @@
   - Buscas: nunca durante o treino; a cada 15 min com o painel fechado, 2 min com ele aberto, na hora em “Atualizar”.
 - **Google:** botão na entrada. **Ainda não funciona:** o endereço do canal precisa entrar nos domínios autorizados do login. A credencial do fluxo tentou e não tem permissão; falta o Tiago acrescentar `agenda-personal-bdb58--presencial-yybrakrn.web.app` em Firebase → Authentication → Configurações → Domínios autorizados. Só entra o UID do professor.
 - **Achado no APK (por leitura, sem medir):** com o app na frente, `ap-feedback-teacher` relê a cada 30 s todos os feedbacks e todos os treinos online de todos os alunos com conta. É candidato a parte do travamento e gasta leituras do Firestore. Não foi alterado.
+- Página publicada montada sobre a referência 1.12.395/501 (inclui “Volta ao app sem repetição”).
 - Testes: `conta-chrome.cjs` 74/74; `presencial-chrome.cjs` 14/14. O login com Google de verdade não dá para testar aqui.
 - Reverter: voltar `tools/professor-presencial/` ao commit `393661c`. Se o Tiago tiver acrescentado o endereço autorizado, ele sai no mesmo lugar do console.
 
@@ -41,6 +42,42 @@
 - Testes (Chromium, dados fictícios): `presencial-chrome.cjs` 14/14, controle reprovado nos 8 itens esperados; `medir-presencial.cjs` (CPU 4×, 15 presenciais, 10 fichas 10 × 7), duas rodadas: volta com treino ativo 261–271 ms (APK) → 233–245 ms (protótipo); ficha aberta 607–626 → 251–253 ms; iniciar treino 307–313 → 142–144 ms. No caso que o Tiago sente, o JavaScript é só ~10% mais leve; como a 1.12.393 "tá a mesma coisa", a suspeita é custo fora do JavaScript no APK (confiança média). `conferir-raiz` 108/108.
 - Falta (cada um com autorização): relatório do diagnóstico #347; testar o protótipo no Chrome do Xiaomi (exige publicar a página); etapa 3 (login, leitura da conta e gravação do treino pela sincronização existente, com teste no emulador).
 - Reverter: apagar `tools/professor-presencial/` e `equipe/testes/professor-presencial/`.
+
+## 21/12/2026 (Claude) · Diagnóstico do app com pausa e anotações
+
+- **Pedido do Tiago:** botão de pausa no diagnóstico, avaliar o programa todo e um lugar para dizer o que precisa e ficar registrado.
+- **Aprovada pelo Tiago (21/12): “Pode mesclar o registro e mesclar e assinar o diagnóstico” (#351 e #352).** A mesclagem na main dispara a assinatura automática (depois de `conferir-antes-de-assinar.sh`). Instalação: a cargo do Tiago.
+- **Arquivo:** `AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json`, 31.841 bytes, SHA-256 `ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166`, gerado por `tools/diagnostico-app/gerar.cjs` sobre a referência 1.12.395/501. O registro (#351) já está na main.
+- **Bloco:** só `professor.html / ap-more-organization`. Troca o trecho do diagnóstico #347; o código da tela Mais fica intacto. É outra identificação porque o app recusa a mesma identificação com outro conteúdo.
+- **O que faz (só mede):**
+  - volta ao app, como antes (mesma chave `ap-diag-retorno-v2`);
+  - em todas as telas do professor: tempo para abrir, toques a partir de 200 ms, travadas a partir de 50 ms e erros de JavaScript;
+  - Pausar/Retomar, que vale também depois de fechar o app;
+  - anotações do Tiago (até 30), cada uma com os últimos 20 passos.
+- **Privacidade:** guarda números, nomes de telas e de funções e o texto que o Tiago escrever, na chave `ap-diag-app-v1`, fora do banco e dos backups. Nada é enviado: só sai por “Copiar relatório”.
+- **Limites:** não mede o trabalho nativo do Android, a tela de avaliações nem o app do aluno. Uma anotação não chega sozinha a ninguém.
+- **Testes:** Chromium `navegador/diagnostico-app/diagnostico-app-chrome.cjs` 52/52 (com o diagnóstico ligado e pausado, fichas enviadas, alarmes e banco iguais aos do app sem diagnóstico; controle errado reprovado); `mecanismo/rodar.py` aprovado; ZIP 167; verificar-pacote aprovado; autoteste 45/45; mecanismo real 132; oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); raiz 110/110; conferir-antes-de-assinar aprovado. Xiaomi não testado.
+- **Instalar (depois de aprovada e assinada):** Central → importar; vai para a versão instalada + 1. **Reverter:** desinstalar só esta correção devolve o diagnóstico anterior; para tirar tudo, desinstalar depois a #347. A #347 não sai enquanto esta estiver instalada.
+
+## 21/12/2026 (Claude) · Registro: “Volta ao app sem repetição” assinada e instalada (aparelho em 1.12.396/502)
+
+- Pedido do Tiago: “Pode registrar a 1.12.396 em rascunho”. Só registro: nenhum arquivo do app muda.
+- **Assinada:** execução 50877743548, `conteudo-50877743548-1`, 6.330 bytes, SHA-256 `d1b6d337…47d6`, conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura.
+- **Instalada:** captura do histórico de instalações (1.12.396 “Em uso”) e relatório do diagnóstico (1.12.396/502).
+- **Cadeia:** entra em `COMPLEMENTOS`. A referência passa a **1.12.395/501**; o canônico continua 1.12.390/496.
+- **Pendência: a 1.12.395 do aparelho não foi identificada.** Nada foi assinado entre a 394 e a 396. A hipótese é a #342 (“Exercício apagado libera o vídeo”), sem prova; ela continua como não instalada. Por isso o aparelho está um número à frente da referência. Até esclarecer, não montar pacote completo; quando houver um, o mínimo é **1.12.397/503**, porque a “próxima livre” do manifesto (1.12.396/502) já está usada no aparelho.
+- **Relatórios do Xiaomi com o treino em andamento** (medianas):
+
+  | | Antes (1.12.395, 3 voltas) | Depois (1.12.396, 5 voltas) |
+  |---|---|---|
+  | atualizar | 8,9 ms, 2× | 5,3 ms, 1× |
+  | desenhar | 177 ms, 2× | 54 ms, 1× |
+  | alarmes | 154 ms, 3× | 41 ms, 1× |
+  | primeiro quadro | 1,5 a 2,8 s | cerca de 0,2 s em 3 voltas; 1,1 s em uma; sem registro em outra |
+  | maior intervalo entre quadros | 1,9 s | cerca de 1,0 s |
+  | total travado | 165 ms | 547 ms |
+
+  O ganho não pode ser atribuído com certeza à correção: o relógio também caiu de 2× para 1×, e ela não mexe nele. O total travado subiu e é quase todo “não medido”; a origem não foi investigada. Tiago: “bem mais rápido agora leve trombadinha”.
 
 ## 21/12/2026 (Claude) · Relatório do diagnóstico no Xiaomi e correção “Volta ao app sem repetição” (rascunho)
 

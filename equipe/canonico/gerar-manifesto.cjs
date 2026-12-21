@@ -198,6 +198,9 @@ const CORRECOES = [
   // logo depois da primeira (medida pelo diagnóstico no Xiaomi). Só ap-teacher-appearance (o trecho entra no fim). Gerada por
   // tools/volta-sem-repeticao/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada e instalada.
   ['AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json', '114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b'],
+  // Proposta em 21/12/2026 sobre a referência 1.12.395/501: troca o cartão do diagnóstico por um que mede o app do professor todo, com
+  // Pausar/Retomar e anotações do Tiago. SÓ MEDE. Só ap-more-organization. Gerada por tools/diagnostico-app/gerar.cjs.
+  ['AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json', 'ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
@@ -233,7 +236,9 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json', '1.12.390'],
   ['AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json', '1.12.390'],
   ['AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json', '1.12.390'],
-  ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', '1.12.390'],  // PR #349, assinada (execução 50877743548) e instalada pelo Tiago em 21/12/2026. ATENÇÃO: o aparelho está em 1.12.396/502, um número à
+  // frente da referência (1.12.395/501), porque uma mudança não identificada gerou a 1.12.395 dele (ver "pendencias" em status-pacotes.json).
+  ['AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json', '1.12.390'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [

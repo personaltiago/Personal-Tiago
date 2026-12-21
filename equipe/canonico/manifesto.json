@@ -11,15 +11,15 @@
   "motivo": "1.12.390/496, assinada no pré-lançamento conteudo-50698140466-1 (SHA-256 897d3cd3…829c9d96) e confirmada pelo Tiago em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT; o Claude não viu o print). Anterior: 1.12.389/495, “Em uso” em 18/12/2026. A validação física de desempenho e do histórico de cinco registros permanece pendente."
  },
  "referencia": {
-  "id": "complemento-professor-diagnostico-retorno",
+  "id": "complemento-professor-volta-sem-repeticao",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json",
-  "sha256": "b1b02a95b683f83c1696bf0aa47ae78a1947a8bec3b390387ed88905d5358cc0",
-  "versao_efetiva": "1.12.394",
-  "sequencia_efetiva": 500,
-  "proxima_versao_livre": "1.12.395",
-  "proxima_sequencia_livre": 501,
-  "impressao": "1e3cf1efa709bb92dc89268669242f99e27e2a7d749d4571fb775be55b390774"
+  "arquivo": "AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json",
+  "sha256": "114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b",
+  "versao_efetiva": "1.12.395",
+  "sequencia_efetiva": 501,
+  "proxima_versao_livre": "1.12.396",
+  "proxima_sequencia_livre": 502,
+  "impressao": "8280df2948b31fea95cbe796f712ede3ea161e954d958d5386db6071114dd817"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -130,6 +130,7 @@
   "AgendaPersonal-Pets-Raposinha.agenda.json",
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
@@ -1816,6 +1817,25 @@
     "instalado": "sim: Tiago, 21/12/2026, instalada; \"Instalei, tá na 1.12.394\" (mensagem do Tiago). Relatório do diagnóstico ainda não enviado.",
     "validado": "não: Chromium e mecanismo real passaram; Xiaomi não testado."
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.395",
+   "sequencia": 501,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.390 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json",
+   "sha256": "114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b",
+   "origem": "main",
+   "base": "1.12.390",
+   "titulo": "Volta ao app sem repetição",
+   "status": {
+    "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-volta-sem-repeticao 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.394/500; muda só ap-teacher-appearance em professor.html (trecho no fim, código do bloco intacto); SHA-256 114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b; antes 6e51760833f1cc9f4be0e52b5e9abfaef92bcbb0437422b1a3a1b5dfa0166a66, depois 9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771. Gerada por tools/volta-sem-repeticao/gerar.cjs. Sobre a 1.12.394/500 do manifesto leva a 1.12.395/501 (no aparelho, a versão instalada + 1).",
+    "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar e assinar\" (PR #349). Sem publicação para os alunos (correção só do professor).",
+    "assinado": "sim: execução 50877743548, pré-lançamento conteudo-50877743548-1, arquivo assinado SHA-256 d1b6d337f4fad7e916f244b470971f8049b6330e9b4fbb5c2d156f8e3e9447d6; assinatura conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura (PR #349).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "sim: Tiago, 21/12/2026; captura do histórico de instalações com 1.12.396 \"Em uso\" e relatório do diagnóstico com versão instalada 1.12.396/502.",
+    "validado": "parcial: no Xiaomi, segundo o Tiago, \"bem mais rápido\", com \"leve trombadinha\"; o relatório mostra atualizar 1× por volta (antes 2×), mas não prova que o ganho vem só desta correção."
+   }
   }
  ],
  "blocos": {
@@ -3028,7 +3048,7 @@
     "vezes": 1
    },
    "ap-teacher-appearance": {
-    "hash": "6e51760833f1cc9f4be0e52b5e9abfaef92bcbb0437422b1a3a1b5dfa0166a66",
+    "hash": "9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771",
     "area": "professor",
     "vezes": 1
    },
@@ -5239,6 +5259,10 @@
    {
     "hash": "6e51760833f1cc9f4be0e52b5e9abfaef92bcbb0437422b1a3a1b5dfa0166a66",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771",
+    "desde": "Professor-Volta-Sem-Repeticao-Para-Revisar"
    }
   ],
   "professor.html|ap-sound-preview-js": [
@@ -10022,6 +10046,26 @@
    "depende_de": [
     "pacote-1-12-310-sons-e-alertas-no-mais"
    ]
+  },
+  {
+   "id": "complemento-professor-volta-sem-repeticao",
+   "titulo": "Volta ao app sem repetição",
+   "tipo": "complemento",
+   "versao": "1.12.395",
+   "sequencia": 501,
+   "arquivo": "AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-appearance",
+     "area": "professor",
+     "antes": "6e51760833f1cc9f4be0e52b5e9abfaef92bcbb0437422b1a3a1b5dfa0166a66",
+     "depois": "9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
+   ]
   }
  ],
  "correcoes": [
@@ -10264,6 +10308,26 @@
      "area": "professor",
      "antes": "6e51760833f1cc9f4be0e52b5e9abfaef92bcbb0437422b1a3a1b5dfa0166a66",
      "depois": "9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771",
+     "situacao_no_canonico": "presente"
+    }
+   ],
+   "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-diagnostico-app",
+   "arquivo": "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
+   "sha256": "ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166",
+   "titulo": "Diagnóstico do app com pausa e anotações (temporário)",
+   "area": "professor",
+   "modulo": "painel",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-more-organization",
+     "area": "professor",
+     "antes": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
+     "depois": "487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a",
      "situacao_no_canonico": "aplicavel"
     }
    ],
