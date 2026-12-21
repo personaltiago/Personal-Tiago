@@ -1,0 +1,14 @@
+[
+  {"nome": "388", "densa": false, "separados": false, "n": 30, "desenhos": {"4": 30}, "eventosMs": [188.95, 215.1, 235.7], "decorridoMs": [188.95, 215.2, 235.7]},
+  {"nome": "389-inicial", "densa": false, "separados": false, "n": 30, "desenhos": {"1": 29, "4": 1}, "eventosMs": [83.2, 95.6, 162.4], "decorridoMs": [83.25, 95.6, 162.4]},
+  {"nome": "389-revista", "densa": false, "separados": false, "n": 30, "desenhos": {"1": 30}, "eventosMs": [84.55, 90.6, 97.9], "decorridoMs": [84.65, 90.7, 97.9]},
+  {"nome": "388", "densa": false, "separados": true, "n": 30, "desenhos": {"4": 30}, "eventosMs": [191.8, 215.7, 240.1], "decorridoMs": [217.95, 253.1, 266.2]},
+  {"nome": "389-inicial", "densa": false, "separados": true, "n": 30, "desenhos": {"3": 27, "4": 3}, "eventosMs": [134.25, 168.6, 172.8], "decorridoMs": [156.1, 192.3, 193.5]},
+  {"nome": "389-revista", "densa": false, "separados": true, "n": 30, "desenhos": {"1": 30}, "eventosMs": [86.1, 113.9, 120.4], "decorridoMs": [103.1, 131.6, 140.1]},
+  {"nome": "388", "densa": true, "separados": false, "n": 30, "desenhos": {"4": 30}, "eventosMs": [289, 322.1, 326.3], "decorridoMs": [289, 322.1, 326.3]},
+  {"nome": "389-inicial", "densa": true, "separados": false, "n": 30, "desenhos": {"1": 28, "4": 2}, "eventosMs": [132.3, 230.8, 262.9], "decorridoMs": [132.35, 230.8, 262.9]},
+  {"nome": "389-revista", "densa": true, "separados": false, "n": 30, "desenhos": {"1": 30}, "eventosMs": [129.05, 168.1, 224.6], "decorridoMs": [129.1, 168.2, 224.7]},
+  {"nome": "388", "densa": true, "separados": true, "n": 30, "desenhos": {"4": 30}, "eventosMs": [292.25, 350.5, 356.8], "decorridoMs": [324.15, 380.8, 401.9]},
+  {"nome": "389-inicial", "densa": true, "separados": true, "n": 30, "desenhos": {"3": 26, "4": 4}, "eventosMs": [211.3, 284.6, 294.1], "decorridoMs": [239.7, 321.8, 323.3]},
+  {"nome": "389-revista", "densa": true, "separados": true, "n": 30, "desenhos": {"1": 30}, "eventosMs": [127.95, 165.9, 174.3], "decorridoMs": [146.25, 183.7, 196.8]}
+]

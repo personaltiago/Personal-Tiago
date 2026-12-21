@@ -1,0 +1,42 @@
+Páginas do pacote 1.12.389 (sequência 495) no lugar das do APK, em assets/ e em web/native-release.agenda.json (4 de 4 páginas diferentes do APK).
+Ajuste conhecido aplicado em verify_update_center.cjs (ver AJUSTES no executor)
+Ajuste conhecido aplicado em verify_shell_back.cjs (ver AJUSTES no executor)
+OK    verify_agenda.cjs
+OK    verify_app_symbol.cjs
+OK    verify_availability.cjs
+OK    verify_drag_reorder.cjs
+OK    verify_finance.cjs
+OK    verify_history_limit.cjs
+OK    verify_native_mirror.cjs
+OK    verify_native_store.cjs
+OK    verify_panel_link.cjs
+OK    verify_pdf_roundtrip.cjs
+OK    verify_pets_removed.cjs
+OK    verify_registration_link.cjs
+OK    verify_reps_by_series.cjs
+OK    verify_save_guard.cjs
+OK    verify_shell_back.cjs
+OK    verify_size_reductions.cjs
+OK    verify_storage_meter.cjs
+OK    verify_update_center.cjs
+
+18 de 18 testes oficiais passaram
+20 comparações com a referência aprovadas
+Referência: pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series (efetiva 1.12.388/494); canônico instalado: 1.12.382; modo pr
+
+== AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json (2bea3389da7e)  pacote completo 1.12.389 (seq 495) contra a referência pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series
+   área agenda      10 igual
+   área alunos      14 igual
+   área avaliacoes  8 igual
+   área cadastro    5 igual
+   área evolucao    15 igual
+   área geral       221 igual, 3 alterado (autorizado)
+   área pagamentos  14 igual
+   área pets        25 igual
+   área professor   22 igual
+   área relogio     7 igual
+   área sons        12 igual
+   alterado (autorizado)    index.html ap-release-center
+   alterado (autorizado)    professor.html ap-render-leve
+   alterado (autorizado)    professor.html #fora-dos-blocos
+   RESULTADO: aprovado

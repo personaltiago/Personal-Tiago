@@ -1,0 +1,368 @@
+{
+  "chromium": "158.0.8127.0",
+  "versoes": [
+    "1.12.388",
+    "1.12.389"
+  ],
+  "equivalentes": true,
+  "resultado": [
+    {
+      "todos": true,
+      "evento": "focus",
+      "antes": "2026-12-18",
+      "depois": "2026-12-19",
+      "a": {
+        "dia": "2026-12-18",
+        "data": "18 de dezembro de 2026",
+        "aulas": [
+          [
+            "l0",
+            "2026-12-18"
+          ],
+          [
+            "l2",
+            "2026-12-18"
+          ],
+          [
+            "l4",
+            "2026-12-18"
+          ]
+        ],
+        "vence": 10,
+        "atraso": 0,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSexta-feira\n18 de dezembro de 2026\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n18 de dezembro de 2026\n\n5 aulas\n10:00\nTeste 0\nPresencial\nAgendada\n12:00\nTeste 2\nPresencial\nAgendada\n14:00\nTeste 4\nPresencial\nAgendada\nPróximas aulas\n45 próximas\nAmanhã · 19/12\n11:00\nTeste 1\nPresencial\nAmanhã · 19/12\n13:00\nTeste 3\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n10\nem dia\n10\nvencem hoje\n0\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "d": {
+        "dia": "2026-12-19",
+        "data": "19 de dezembro de 2026",
+        "aulas": [],
+        "vence": 0,
+        "atraso": 10,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSábado\n19 de dezembro de 2026\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n19 de dezembro de 2026\n\n0 aulas\nNenhuma aula hoje.\nUse Nova aula para agendar.\nPróximas aulas\n0 próximas\nNenhuma próxima aula.\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n0\nem dia\n0\nvencem hoje\n10\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "repetido": {
+        "dia": "2026-12-19",
+        "data": "19 de dezembro de 2026",
+        "aulas": [],
+        "vence": 0,
+        "atraso": 10,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSábado\n19 de dezembro de 2026\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n19 de dezembro de 2026\n\n0 aulas\nNenhuma aula hoje.\nUse Nova aula para agendar.\nPróximas aulas\n0 próximas\nNenhuma próxima aula.\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n0\nem dia\n0\nvencem hoje\n10\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      }
+    },
+    {
+      "todos": true,
+      "evento": "visibilitychange",
+      "antes": "2026-12-31",
+      "depois": "2027-01-01",
+      "a": {
+        "dia": "2026-12-31",
+        "data": "31 de dezembro de 2026",
+        "aulas": [
+          [
+            "l0",
+            "2026-12-31"
+          ],
+          [
+            "l2",
+            "2026-12-31"
+          ],
+          [
+            "l4",
+            "2026-12-31"
+          ]
+        ],
+        "vence": 10,
+        "atraso": 0,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nQuinta-feira\n31 de dezembro de 2026\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n31 de dezembro de 2026\n\n5 aulas\n10:00\nTeste 0\nPresencial\nAgendada\n12:00\nTeste 2\nPresencial\nAgendada\n14:00\nTeste 4\nPresencial\nAgendada\nPróximas aulas\n45 próximas\nAmanhã · 01/01\n11:00\nTeste 1\nPresencial\nAmanhã · 01/01\n13:00\nTeste 3\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n10\nem dia\n10\nvencem hoje\n0\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "d": {
+        "dia": "2027-01-01",
+        "data": "01 de janeiro de 2027",
+        "aulas": [],
+        "vence": 0,
+        "atraso": 10,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSexta-feira\n01 de janeiro de 2027\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n01 de janeiro de 2027\n\n0 aulas\nNenhuma aula hoje.\nUse Nova aula para agendar.\nPróximas aulas\n0 próximas\nNenhuma próxima aula.\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n0\nem dia\n0\nvencem hoje\n10\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "repetido": {
+        "dia": "2027-01-01",
+        "data": "01 de janeiro de 2027",
+        "aulas": [],
+        "vence": 0,
+        "atraso": 10,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSexta-feira\n01 de janeiro de 2027\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n01 de janeiro de 2027\n\n0 aulas\nNenhuma aula hoje.\nUse Nova aula para agendar.\nPróximas aulas\n0 próximas\nNenhuma próxima aula.\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n0\nem dia\n0\nvencem hoje\n10\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      }
+    },
+    {
+      "todos": true,
+      "evento": "pageshow",
+      "antes": "2028-02-28",
+      "depois": "2028-02-29",
+      "a": {
+        "dia": "2028-02-28",
+        "data": "28 de fevereiro de 2028",
+        "aulas": [
+          [
+            "l0",
+            "2028-02-28"
+          ],
+          [
+            "l2",
+            "2028-02-28"
+          ],
+          [
+            "l4",
+            "2028-02-28"
+          ]
+        ],
+        "vence": 10,
+        "atraso": 0,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSegunda-feira\n28 de fevereiro de 2028\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n28 de fevereiro de 2028\n\n5 aulas\n10:00\nTeste 0\nPresencial\nAgendada\n12:00\nTeste 2\nPresencial\nAgendada\n14:00\nTeste 4\nPresencial\nAgendada\nPróximas aulas\n45 próximas\nAmanhã · 29/02\n11:00\nTeste 1\nPresencial\nAmanhã · 29/02\n13:00\nTeste 3\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n10\nem dia\n10\nvencem hoje\n0\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "d": {
+        "dia": "2028-02-29",
+        "data": "29 de fevereiro de 2028",
+        "aulas": [],
+        "vence": 0,
+        "atraso": 10,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nTerça-feira\n29 de fevereiro de 2028\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n29 de fevereiro de 2028\n\n0 aulas\nNenhuma aula hoje.\nUse Nova aula para agendar.\nPróximas aulas\n0 próximas\nNenhuma próxima aula.\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n0\nem dia\n0\nvencem hoje\n10\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "repetido": {
+        "dia": "2028-02-29",
+        "data": "29 de fevereiro de 2028",
+        "aulas": [],
+        "vence": 0,
+        "atraso": 10,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nTerça-feira\n29 de fevereiro de 2028\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n29 de fevereiro de 2028\n\n0 aulas\nNenhuma aula hoje.\nUse Nova aula para agendar.\nPróximas aulas\n0 próximas\nNenhuma próxima aula.\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n0\nem dia\n0\nvencem hoje\n10\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      }
+    },
+    {
+      "todos": false,
+      "evento": "focus",
+      "antes": "2026-12-18",
+      "depois": "2026-12-19",
+      "a": {
+        "dia": "2026-12-18",
+        "data": "18 de dezembro de 2026",
+        "aulas": [
+          [
+            "l0",
+            "2026-12-18"
+          ],
+          [
+            "l2",
+            "2026-12-18"
+          ],
+          [
+            "l4",
+            "2026-12-18"
+          ]
+        ],
+        "vence": 4,
+        "atraso": 0,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSexta-feira\n18 de dezembro de 2026\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n18 de dezembro de 2026\n\n5 aulas\n10:00\nTeste 0\nPresencial\nAgendada\n12:00\nTeste 2\nPresencial\nAgendada\n14:00\nTeste 4\nPresencial\nAgendada\nPróximas aulas\n45 próximas\nAmanhã · 19/12\n11:00\nTeste 1\nPresencial\nAmanhã · 19/12\n13:00\nTeste 3\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n10\nem dia\n4\nvencem hoje\n0\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "d": {
+        "dia": "2026-12-19",
+        "data": "19 de dezembro de 2026",
+        "aulas": [
+          [
+            "l5",
+            "2026-12-19"
+          ],
+          [
+            "l7",
+            "2026-12-19"
+          ],
+          [
+            "l9",
+            "2026-12-19"
+          ]
+        ],
+        "vence": 0,
+        "atraso": 4,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSábado\n19 de dezembro de 2026\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n19 de dezembro de 2026\n\n3 aulas\n15:00\nTeste 5\nPresencial\nAgendada\n17:00\nTeste 7\nPresencial\nAgendada\n19:00\nTeste 9\nPresencial\nAgendada\nPróximas aulas\n24 próximas\nSexta · 25/12\n14:00\nTeste 4\nPresencial\nSexta · 25/12\n16:00\nTeste 6\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n6\nem dia\n0\nvencem hoje\n4\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "repetido": {
+        "dia": "2026-12-19",
+        "data": "19 de dezembro de 2026",
+        "aulas": [
+          [
+            "l5",
+            "2026-12-19"
+          ],
+          [
+            "l7",
+            "2026-12-19"
+          ],
+          [
+            "l9",
+            "2026-12-19"
+          ]
+        ],
+        "vence": 0,
+        "atraso": 4,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSábado\n19 de dezembro de 2026\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n19 de dezembro de 2026\n\n3 aulas\n15:00\nTeste 5\nPresencial\nAgendada\n17:00\nTeste 7\nPresencial\nAgendada\n19:00\nTeste 9\nPresencial\nAgendada\nPróximas aulas\n24 próximas\nSexta · 25/12\n14:00\nTeste 4\nPresencial\nSexta · 25/12\n16:00\nTeste 6\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n6\nem dia\n0\nvencem hoje\n4\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      }
+    },
+    {
+      "todos": false,
+      "evento": "visibilitychange",
+      "antes": "2026-12-31",
+      "depois": "2027-01-01",
+      "a": {
+        "dia": "2026-12-31",
+        "data": "31 de dezembro de 2026",
+        "aulas": [
+          [
+            "l0",
+            "2026-12-31"
+          ],
+          [
+            "l2",
+            "2026-12-31"
+          ],
+          [
+            "l4",
+            "2026-12-31"
+          ]
+        ],
+        "vence": 4,
+        "atraso": 0,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nQuinta-feira\n31 de dezembro de 2026\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n31 de dezembro de 2026\n\n5 aulas\n10:00\nTeste 0\nPresencial\nAgendada\n12:00\nTeste 2\nPresencial\nAgendada\n14:00\nTeste 4\nPresencial\nAgendada\nPróximas aulas\n45 próximas\nAmanhã · 01/01\n11:00\nTeste 1\nPresencial\nAmanhã · 01/01\n13:00\nTeste 3\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n10\nem dia\n4\nvencem hoje\n0\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "d": {
+        "dia": "2027-01-01",
+        "data": "01 de janeiro de 2027",
+        "aulas": [
+          [
+            "l5",
+            "2027-01-01"
+          ],
+          [
+            "l7",
+            "2027-01-01"
+          ],
+          [
+            "l9",
+            "2027-01-01"
+          ]
+        ],
+        "vence": 0,
+        "atraso": 4,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSexta-feira\n01 de janeiro de 2027\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n01 de janeiro de 2027\n\n3 aulas\n15:00\nTeste 5\nPresencial\nAgendada\n17:00\nTeste 7\nPresencial\nAgendada\n19:00\nTeste 9\nPresencial\nAgendada\nPróximas aulas\n24 próximas\nQuinta · 07/01\n14:00\nTeste 4\nPresencial\nQuinta · 07/01\n16:00\nTeste 6\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n6\nem dia\n0\nvencem hoje\n4\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "repetido": {
+        "dia": "2027-01-01",
+        "data": "01 de janeiro de 2027",
+        "aulas": [
+          [
+            "l5",
+            "2027-01-01"
+          ],
+          [
+            "l7",
+            "2027-01-01"
+          ],
+          [
+            "l9",
+            "2027-01-01"
+          ]
+        ],
+        "vence": 0,
+        "atraso": 4,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSexta-feira\n01 de janeiro de 2027\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n01 de janeiro de 2027\n\n3 aulas\n15:00\nTeste 5\nPresencial\nAgendada\n17:00\nTeste 7\nPresencial\nAgendada\n19:00\nTeste 9\nPresencial\nAgendada\nPróximas aulas\n24 próximas\nQuinta · 07/01\n14:00\nTeste 4\nPresencial\nQuinta · 07/01\n16:00\nTeste 6\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n6\nem dia\n0\nvencem hoje\n4\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      }
+    },
+    {
+      "todos": false,
+      "evento": "pageshow",
+      "antes": "2028-02-28",
+      "depois": "2028-02-29",
+      "a": {
+        "dia": "2028-02-28",
+        "data": "28 de fevereiro de 2028",
+        "aulas": [
+          [
+            "l0",
+            "2028-02-28"
+          ],
+          [
+            "l2",
+            "2028-02-28"
+          ],
+          [
+            "l4",
+            "2028-02-28"
+          ]
+        ],
+        "vence": 4,
+        "atraso": 0,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nSegunda-feira\n28 de fevereiro de 2028\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n28 de fevereiro de 2028\n\n5 aulas\n10:00\nTeste 0\nPresencial\nAgendada\n12:00\nTeste 2\nPresencial\nAgendada\n14:00\nTeste 4\nPresencial\nAgendada\nPróximas aulas\n45 próximas\nAmanhã · 29/02\n11:00\nTeste 1\nPresencial\nAmanhã · 29/02\n13:00\nTeste 3\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n10\nem dia\n4\nvencem hoje\n0\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "d": {
+        "dia": "2028-02-29",
+        "data": "29 de fevereiro de 2028",
+        "aulas": [
+          [
+            "l5",
+            "2028-02-29"
+          ],
+          [
+            "l7",
+            "2028-02-29"
+          ],
+          [
+            "l9",
+            "2028-02-29"
+          ]
+        ],
+        "vence": 0,
+        "atraso": 4,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nTerça-feira\n29 de fevereiro de 2028\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n29 de fevereiro de 2028\n\n3 aulas\n15:00\nTeste 5\nPresencial\nAgendada\n17:00\nTeste 7\nPresencial\nAgendada\n19:00\nTeste 9\nPresencial\nAgendada\nPróximas aulas\n24 próximas\nSegunda · 06/03\n14:00\nTeste 4\nPresencial\nSegunda · 06/03\n16:00\nTeste 6\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n6\nem dia\n0\nvencem hoje\n4\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      },
+      "repetido": {
+        "dia": "2028-02-29",
+        "data": "29 de fevereiro de 2028",
+        "aulas": [
+          [
+            "l5",
+            "2028-02-29"
+          ],
+          [
+            "l7",
+            "2028-02-29"
+          ],
+          [
+            "l9",
+            "2028-02-29"
+          ]
+        ],
+        "vence": 0,
+        "atraso": 4,
+        "painel": "Olá, Tiago!\n\nAqui está o resumo do seu dia.\n\nTerça-feira\n29 de fevereiro de 2028\nEstou por aqui para acompanhar seu dia.\nCasa\nNova aula\nAgendar treino\nNovo aluno\nCadastrar\nCobrar\nEnviar no WhatsApp\nVer agenda\nSemana completa\nAcompanhamento dos alunos\nTreinos, reavaliações e envios em um lugar.\nHoje\n\n29 de fevereiro de 2028\n\n3 aulas\n15:00\nTeste 5\nPresencial\nAgendada\n17:00\nTeste 7\nPresencial\nAgendada\n19:00\nTeste 9\nPresencial\nAgendada\nPróximas aulas\n24 próximas\nSegunda · 06/03\n14:00\nTeste 4\nPresencial\nSegunda · 06/03\n16:00\nTeste 6\nPresencial\nAlunos\n10 no total\nPresencial\n10\nalunos\nOnline\n0\nalunos\nFinanceiro\nVisão geral\n6\nem dia\n0\nvencem hoje\n4\nem atraso\nReposições pendentes\nNenhuma reposição pendente.\nAvisos e atualizações\nVer todos\ni\nDica da semana\n\nMantenha suas avaliações físicas em dia para acompanhar melhor a evolução dos seus alunos.\n\n×"
+      }
+    }
+  ],
+  "fotos": [
+    {
+      "etapa": "leitura",
+      "ok": true
+    },
+    {
+      "etapa": "troca sem mudar nome",
+      "ok": true
+    },
+    {
+      "etapa": "volta às iniciais",
+      "ok": true
+    },
+    {
+      "etapa": "releitura",
+      "ok": true
+    },
+    {
+      "etapa": "nova foto gravada",
+      "ok": true
+    }
+  ]
+}
