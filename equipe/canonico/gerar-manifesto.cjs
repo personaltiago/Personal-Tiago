@@ -172,6 +172,9 @@ const CORRECOES = [
   // Proposta em 16/12/2026 sobre a referência 1.12.374/480: treinos do aluno online na Evolução do professor (só leitura).
   // Gerada por tools/evolucao-treinos-online/gerar.cjs.
   ['AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json', '1e00d02736468cf08609e9d494cec373e4e0ef424d534f7c302f955df61ec38f'],
+  // Proposta em 21/12/2026 sobre a referência 1.12.389/495 (professor.html idêntico ao da 1.12.390): exercício apagado do catálogo libera
+  // o vídeo para outro exercício. Só ap-workout-previous-series. Gerada por tools/video-apagado-libera/gerar.cjs.
+  ['AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json', '38966a09ffca2fef490710ce92a01c5c311041abff991b603b329b7c21c209e5'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
