@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · 1.12.390/496 instalada no Xiaomi (canônico)
+
+- Confirmação do Tiago (21/12): “Meu Xiaomi já está na 1.12.390/496” (o print foi citado na revisão do ChatGPT do #341; o Claude não viu o print). `status-pacotes.json`: `canonico` 1.12.389 → **1.12.390**, `instalado` da 1.12.390 = sim; `validado` continua “não” (desempenho e histórico de cinco registros sem validação física registrada).
+- Referência continua a 1.12.390/496 (`pacote-1-12-390-historico-de-cinco-instalacoes`, impressão `4f543727…a2406`); referência e canônico agora coincidem. Próxima versão livre de pacote completo: 1.12.391/497 (veja a entrada do #341 sobre a numeração que a correção por área produz no aparelho).
+- Manifesto regenerado (SHA-256 `75a48d37acb591bf0d0f8d7ee7c43787d34573ca59952dbcb909c4f226934789`) e INVENTARIO (a coluna 1.12.389 sai da tabela porque canônico e referência são a mesma versão). Nada mudou em conteúdo, alarmes, Firebase ou publicação: o site dos alunos segue só o que o servidor de distribuição publicar, e nada foi publicado.
+- Reverter este registro: voltar `canonico` e `instalado` em `status-pacotes.json` e regenerar. No aparelho, “Restaurar versão anterior” volta à 1.12.389.
+
 ## 21/12/2026 (Claude) · Revisão cruzada do #340 e causa maior do travamento (nada entregue)
 
 - [Relatório](relatorios/2026-12-21-claude-revisao-cruzada-ficha.md). Depois de cada `renderAll`/`save`/`commitWorkoutChange` (o desbloqueio inclui), o bloco `data-ap-student-area` remonta em 350 ms a área online de **todos** os alunos, com a busca do catálogo em cada exercício de cada ficha, em qualquer tela. Cresce com os alunos que têm ficha. Medido (CPU 4×, fichas de 3 × 10): 10 alunos com ficha 13,8 s → 0,86 s com a correção A; 30 alunos 42,7–56,3 s → 2,4 s. A proposta do #340 (consulta por desenho) é equivalente, mas não alcança essa remontagem (14,0 s) e não soma ganho a A; recomendado não incluí-la.
