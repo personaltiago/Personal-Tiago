@@ -1,5 +1,14 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · Travamento da ficha de treino: investigação e testes isolados (nada entregue)
+
+- Pedido do Tiago (21/12): investigar juntos a reprogramação dos alarmes, a reconstrução do catálogo e da ficha no desbloqueio e o processamento ao iniciar os cronômetros; separar o que cabe em `.agenda.json` do que exige APK; só investigação, documentação e testes isolados. Teste físico dele: a Mais responde na hora; na ficha, rolagem e Voltar travam. [Relatório](relatorios/2026-12-21-claude-travamento-ficha-treino.md), [testes](testes/desempenho-treino/LEIA-ME.md).
+- Causa principal: cada cartão da ficha remonta o catálogo de 714 exercícios e normaliza os nomes (137.948 normalizações na volta ao app, 206.922 ao iniciar o treino, com 12 exercícios). O Voltar do APK espera a página responder e ignora novos toques até lá. A sincronização dos alarmes roda 2 vezes por volta em qualquer tela (por isso não explica a ficha).
+- Correção A (memorizar `workoutSearchKey`, função pura): correção por área na Exercícios, bloco `ap-cardio-teacher` (sem dono; o `ap-workout-instructions` é da correção 01 e o mecanismo real recusa). Antes `9f732c18…` → depois `d6493a78…`. Mecanismo real aprovado (125 verificações); `verificar-pacote` reprova só por falta de autorização. Equivalência idêntica nos 9 passos, com controles; chave idêntica em 4.376 entradas. Medido (Chromium, CPU 4×, 30 alunos, 2 rodadas): volta à ficha 762–1.202 → 217–223 ms; início do treino 2.196–3.352 → 517–600 ms. **Não gerada na raiz, não assinada**: depende de autorização.
+- Exige APK (não feito): ler as preferências dos alarmes uma vez por sincronização (D; modelo: 22 ms por sincronização com 1 ano de uso e 50 ms com 2, no computador, contra ~1 ms). Não recomendados agora: não reprogramar alarme igual (E), sincronização assíncrona (F), tirar a sincronização duplicada (C, lógica de alarmes). Desenho triplo da ficha ao iniciar o treino (B) só por pacote completo, depois de medir A no Xiaomi.
+- Retirado: apagar marcas de aviso com mais de 60 dias (mensalidades antigas voltam a avisar). [Relatório de armazenamento](relatorios/2026-12-20-claude-armazenamento-atualizacoes.md) atualizado com essas marcas.
+- Instalar/reverter: nada a instalar. Se autorizada, A entra como correção por área (Central → importar; desinstalação individual pela Central).
+
 ## 21/12/2026 (Claude) · 1.12.390/496 mesclada e assinada para teste no Xiaomi
 
 - Autorização do Tiago (20/12): mesclar o [#338](https://github.com/personaltiago/Personal-Tiago/pull/338) só por merge commit, conferir o #339 e, estando idêntico, mesclar o [#339](https://github.com/personaltiago/Personal-Tiago/pull/339) e deixar a assinatura automática rodar. Sem publicação para os alunos, sem Firebase, sem APK novo. Registrada em [1.12.390.json](canonico/alteracoes-autorizadas/1.12.390.json).

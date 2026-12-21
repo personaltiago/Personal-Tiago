@@ -41,6 +41,19 @@ Cache (`cache/`, que o Android pode limpar sozinho quando falta espaço):
 | `shared/` | Arquivos para abrir ou compartilhar (PDF, comprovante) | Nenhuma; o mesmo nome é sobrescrito | Sim, um arquivo por nome diferente |
 | `receipt-ocr-*.tmp` | Leitura de comprovante | Apagado no fim | Não |
 
+Preferências dos alarmes (arquivo de `SharedPreferences` do `AlarmStore`, só o app acessa). **Acréscimo de 21/12/2026:**
+
+| Chave | O que guarda | Quando muda | Quando sai | Acumula? |
+|---|---|---|---|---|
+| `agenda_snapshot` | Retrato da agenda para reprogramar depois de reiniciar o telefone (~25 KB com 30 alunos) | A cada sincronização em que a agenda mudou | Sobrescrito | Não |
+| `plan_<chave>` | Cada alarme programado (aula, mensalidade, cronômetro, descanso) | Quando o horário do alarme muda | Ao cancelar o alarme | Não |
+| `delivered_<aula ou payment:aluno>\|<data>` e `delivered_signature_…` | Marca de “este aviso já foi entregue” | A cada aviso entregue | **Nunca** | **Sim**: ~120 chaves por semana com 30 alunos e 2 aulas por semana |
+
+Essas marcas pesam pouco em espaço (cerca de 1 MB em dois anos, ~14 mil chaves), mas pesam em tempo: cada sincronização copia o arquivo inteiro uma vez
+por aula e até três por aluno com mensalidade, e qualquer mudança regrava o arquivo inteiro. Detalhes e medidas no
+[relatório de 21/12](2026-12-21-claude-travamento-ficha-treino.md) (§3). **Não apagar:** sem a marca, o vencimento antigo parece nunca avisado e
+volta a ser programado (o ChatGPT reproduziu com 61, 90 e 365 dias). A correção segura é ler o arquivo uma vez por sincronização (APK novo).
+
 Dados de proteção da agenda, fora das atualizações (não mexer): `nstore/main.json`, `main.prev`, `reserve.json` (guardar a agenda no telefone)
 e `mirror/<chave>.json` e `.prev`. São cópias de segurança dos dados. Não crescem com o número de atualizações.
 
@@ -54,6 +67,8 @@ Fora do app: `Downloads/Agenda Personal` recebe só o que o professor exporta. O
    guardadas como texto dentro dos dados são o que mais aproxima desse limite. Este é o risco real de crescimento, maior que o das atualizações.
 2. **Cache da câmera sem limite.** Com uso diário de avaliações com foto, chega a centenas de MB ao longo de meses, até o Android limpar o cache.
 3. **APK de 59 MB esquecido no cache** depois de cada atualização do APK.
+4. **Marcas de aviso entregue sem limite** (acréscimo de 21/12). Não ocupam espaço relevante, mas deixam cada sincronização de alarmes mais lenta
+   com o tempo de uso. Não podem ser apagadas (as mensalidades antigas voltariam); a correção é na leitura, no APK (proposta D do relatório de 21/12).
 
 ## 4. Proposta de limpeza segura (não aplicada; precisa de APK novo e da sua autorização)
 
@@ -67,6 +82,7 @@ backups, Downloads, `nstore/` ou `mirror/`.
 | C | Limpar `cache/shared` ao abrir o app | Pequeno | Baixo: só serve para abrir ou compartilhar na hora | Fazer junto com A |
 | D | Apagar em `modular/` as correções que não constam do pacote em uso nem do anterior | Poucos MB | Médio: a reversão individual de uma correção depende do `.undo` | Adiar; o ganho não justifica |
 | E | Apagar `data-before-update.json` depois da abertura confirmada | Tamanho dos dados (desconhecido) | Médio: é a cópia usada se a nova versão não abrir; depois da confirmação o código não a usa mais, mas é uma cópia de dados pessoais | Só com a sua decisão explícita |
+| G | Apagar marcas de aviso entregue com mais de 60 dias | Pequeno em MB | **Alto**: mensalidades antigas voltam a avisar (reproduzido pelo ChatGPT) | **Retirado. Não fazer** |
 | F | Apagar `legacy-storage.json` | Tamanho dos dados antigos | É a cópia mais antiga dos seus dados | **Não fazer** sem você pedir |
 
 **Não recomendado:** guardar mais de dois pacotes completos ou reduzir para um. Dois são o mínimo para ter reversão; cinco seriam ~110 MB sem ganho de segurança.

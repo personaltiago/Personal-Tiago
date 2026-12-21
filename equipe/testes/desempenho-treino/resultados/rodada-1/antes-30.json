@@ -1,0 +1,247 @@
+{
+ "pacote": "AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json",
+ "alunos": 30,
+ "cpu": 4,
+ "rep": 5,
+ "prototipo": null,
+ "correcao": null,
+ "resultados": [
+  {
+   "cenario": {
+    "tela": "more",
+    "vinculo": false
+   },
+   "sincronoMs": 101,
+   "bloqueioMs": 703,
+   "contagem": {
+    "renderAll": 1,
+    "renderWorkouts": 1,
+    "renderWorkoutDay": 0,
+    "workoutCatalogItems": 24,
+    "workoutSearchKey": 68974,
+    "withWorkoutGuidance": 12,
+    "syncNativeAlarms": 2,
+    "save": 0,
+    "renderDashboard": 1,
+    "setItem": 0,
+    "setItemBytes": 0
+   },
+   "ponte": {
+    "sync": 2,
+    "syncBytes": 49856,
+    "rest": 0,
+    "timer": 0
+   },
+   "acoes": null,
+   "erros": []
+  },
+  {
+   "cenario": {
+    "tela": "dashboard",
+    "vinculo": false
+   },
+   "sincronoMs": 89,
+   "bloqueioMs": 662,
+   "contagem": {
+    "renderAll": 1,
+    "renderWorkouts": 1,
+    "renderWorkoutDay": 0,
+    "workoutCatalogItems": 24,
+    "workoutSearchKey": 68974,
+    "withWorkoutGuidance": 12,
+    "syncNativeAlarms": 2,
+    "save": 0,
+    "renderDashboard": 1,
+    "setItem": 0,
+    "setItemBytes": 0
+   },
+   "ponte": {
+    "sync": 2,
+    "syncBytes": 49856,
+    "rest": 0,
+    "timer": 0
+   },
+   "acoes": null,
+   "erros": []
+  },
+  {
+   "cenario": {
+    "tela": "treino",
+    "vinculo": false
+   },
+   "sincronoMs": 1202,
+   "bloqueioMs": 2528,
+   "contagem": {
+    "renderAll": 1,
+    "renderWorkouts": 1,
+    "renderWorkoutDay": 1,
+    "workoutCatalogItems": 48,
+    "workoutSearchKey": 137948,
+    "withWorkoutGuidance": 24,
+    "syncNativeAlarms": 2,
+    "save": 0,
+    "renderDashboard": 1,
+    "setItem": 0,
+    "setItemBytes": 0
+   },
+   "ponte": {
+    "sync": 2,
+    "syncBytes": 49856,
+    "rest": 0,
+    "timer": 0
+   },
+   "acoes": {
+    "inicio": {
+     "ms": 3352.5,
+     "contagem": {
+      "renderAll": 0,
+      "renderWorkouts": 1,
+      "renderWorkoutDay": 3,
+      "workoutCatalogItems": 72,
+      "workoutSearchKey": 206922,
+      "withWorkoutGuidance": 36,
+      "syncNativeAlarms": 1,
+      "save": 0,
+      "renderDashboard": 0,
+      "setItem": 2,
+      "setItemBytes": 28581
+     },
+     "ponte": {
+      "sync": 1,
+      "syncBytes": 24928,
+      "rest": 0,
+      "timer": 1
+     }
+    },
+    "intervalo": {
+     "achou": true,
+     "ms": 78.09999999962747,
+     "contagem": {
+      "renderAll": 0,
+      "renderWorkouts": 0,
+      "renderWorkoutDay": 0,
+      "workoutCatalogItems": 0,
+      "workoutSearchKey": 0,
+      "withWorkoutGuidance": 0,
+      "syncNativeAlarms": 0,
+      "save": 0,
+      "renderDashboard": 0,
+      "setItem": 2,
+      "setItemBytes": 29001
+     },
+     "ponte": {
+      "sync": 0,
+      "syncBytes": 0,
+      "rest": 1,
+      "timer": 0
+     }
+    }
+   },
+   "erros": []
+  },
+  {
+   "cenario": {
+    "tela": "treino",
+    "vinculo": true
+   },
+   "sincronoMs": 658,
+   "bloqueioMs": 1425,
+   "contagem": {
+    "renderAll": 1,
+    "renderWorkouts": 1,
+    "renderWorkoutDay": 1,
+    "workoutCatalogItems": 48,
+    "workoutSearchKey": 103366,
+    "withWorkoutGuidance": 24,
+    "syncNativeAlarms": 2,
+    "save": 0,
+    "renderDashboard": 1,
+    "setItem": 0,
+    "setItemBytes": 0
+   },
+   "ponte": {
+    "sync": 2,
+    "syncBytes": 49856,
+    "rest": 0,
+    "timer": 0
+   },
+   "acoes": {
+    "inicio": {
+     "ms": 1773.7999999998137,
+     "contagem": {
+      "renderAll": 0,
+      "renderWorkouts": 1,
+      "renderWorkoutDay": 3,
+      "workoutCatalogItems": 72,
+      "workoutSearchKey": 155049,
+      "withWorkoutGuidance": 36,
+      "syncNativeAlarms": 1,
+      "save": 0,
+      "renderDashboard": 0,
+      "setItem": 2,
+      "setItemBytes": 29401
+     },
+     "ponte": {
+      "sync": 1,
+      "syncBytes": 24928,
+      "rest": 0,
+      "timer": 1
+     }
+    },
+    "intervalo": {
+     "achou": true,
+     "ms": 43.1999999997206,
+     "contagem": {
+      "renderAll": 0,
+      "renderWorkouts": 0,
+      "renderWorkoutDay": 0,
+      "workoutCatalogItems": 0,
+      "workoutSearchKey": 0,
+      "withWorkoutGuidance": 0,
+      "syncNativeAlarms": 0,
+      "save": 0,
+      "renderDashboard": 0,
+      "setItem": 2,
+      "setItemBytes": 29821
+     },
+     "ponte": {
+      "sync": 0,
+      "syncBytes": 0,
+      "rest": 1,
+      "timer": 0
+     }
+    }
+   },
+   "erros": []
+  },
+  {
+   "cenario": {
+    "tela": "sessao",
+    "vinculo": false
+   },
+   "sincronoMs": 773,
+   "bloqueioMs": 1641,
+   "contagem": {
+    "renderAll": 1,
+    "renderWorkouts": 1,
+    "renderWorkoutDay": 1,
+    "workoutCatalogItems": 48,
+    "workoutSearchKey": 137948,
+    "withWorkoutGuidance": 24,
+    "syncNativeAlarms": 2,
+    "save": 0,
+    "renderDashboard": 1,
+    "setItem": 0,
+    "setItemBytes": 0
+   },
+   "ponte": {
+    "sync": 2,
+    "syncBytes": 49856,
+    "rest": 0,
+    "timer": 0
+   },
+   "acoes": null,
+   "erros": []
+  }
+ ]
+}
