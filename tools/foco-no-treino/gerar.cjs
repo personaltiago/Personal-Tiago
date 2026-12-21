@@ -51,7 +51,7 @@ if (process.argv.includes('--conferir')) {
   fs.writeFileSync(nome, bytes);
   const aut = {base: {referencia: ref.id, impressao: ref.impressao},
     pedido: 'Tiago, 21/12/2026: depois de instalar as correções do #341 e do #344 (1.12.392), ainda há uma travada pequena só ao voltar do bloqueio com o treino presencial do aluno aberto; "a lógica do aplicativo era se manter focado só ali no treino dele [...] finalizou o treino do aluno presencial aí beleza ele pode carregar as outras coisas". Depois da investigação e dos testes isolados ("pode fazer [...] faça todos os testes que precisar"): "Pode fazer a correção C em rascunho". Sem mesclar, assinar ou publicar.',
-    aprovado_por: 'Autorização do Tiago (21/12/2026) para preparar a correção C em PR de rascunho. Aprovação final, merge e assinatura: pendentes. Publicação: nenhuma (só professor).',
+    aprovado_por: 'Autorização do Tiago (21/12/2026) para preparar a correção C em PR de rascunho (#346). Aprovação final: "Pode mesclar" (21/12/2026). Publicação: nenhuma (só professor); instalação a cargo do Tiago.',
     alteracoes: changes.map(c => ({pagina: page, id: c.id, antes: c.before, depois: c.after,
       motivo: 'Acrescenta ao fim do bloco o embrulho de APStudentModel.makeArea (instalado no DOMContentLoaded, por fora de todos os outros embrulhos): com a ficha do dia aberta e a execução presencial ativa, a publicação reaproveita a última área que ela mesma montou para cada aluno (memória por objeto de ajudantes; outros chamadores nunca a recebem); fora disso monta de novo e guarda. O código de arquivamento de alunos fica intacto no início. Não grava nada; não altera dados, alarmes, descanso, cronômetros, notificações nem Firebase.'})),
     remocoes: [], reversoes: []};

@@ -800,7 +800,7 @@
     },
     "AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-foco-no-treino 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.390/496; muda só ap-student-archive em professor.html (trecho no fim, código do bloco intacto); SHA-256 80d86b3f2d5975a307d9c7fbb32739d43c7b5f06567f37af7b4fcd3718d2ee94; antes d1bfed0b8ce15556fcf427f073057337b3c9b5a17b41e446d177dc0b168feb4d, depois 28a0ee0760518caa3867cb7ff3afbd7d20c6a5f0a05a4f8a380f21c9a080fdc6. Gerada por tools/foco-no-treino/gerar.cjs. Independente das correções do #341, #342 e #344 (outros blocos); no Xiaomi (1.12.392/498) leva a 1.12.393/499.",
-      "aprovado": "não: Tiago autorizou preparar em rascunho (\"Pode fazer a correção C em rascunho\", 21/12/2026); falta a aprovação final.",
+      "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar\" (PR #346), depois de autorizar o rascunho (\"Pode fazer a correção C em rascunho\"). Sem publicação para os alunos (correção só do professor).",
       "assinado": "não",
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "não",

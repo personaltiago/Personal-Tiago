@@ -1,6 +1,8 @@
 # Agenda Personal — ESTADO
 
-## 21/12/2026 (Claude) · Correção por área C “Foco no treino presencial” — proposta em rascunho
+## 21/12/2026 (Claude) · Correção por área C “Foco no treino presencial” (#346)
+
+- **Aprovada pelo Tiago (21/12):** “Pode mesclar”. A mesclagem na main dispara a assinatura automática deste arquivo (depois de `conferir-antes-de-assinar.sh`). Instalação: a cargo do Tiago.
 
 - Pedido do Tiago (21/12): com o #341 e o #344 instalados (Xiaomi em 1.12.392/498, captura de tela), ainda trava um pouco só ao voltar do bloqueio com o treino presencial aberto; “se manter focado só ali no treino dele [...] finalizou [...] pode carregar as outras coisas”. Depois da investigação: “Pode fazer a correção C em rascunho”. Sem mesclar, assinar ou publicar. [Relatório](relatorios/2026-12-21-claude-foco-no-treino.md).
 - Arquivo `AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json` (6.255 bytes, SHA-256 `80d86b3f2d5975a307d9c7fbb32739d43c7b5f06567f37af7b4fcd3718d2ee94`), gerado por `tools/foco-no-treino/gerar.cjs` sobre a referência 1.12.390/496. Só `professor.html / ap-student-archive` (`d1bfed0b…` → `28a0ee07…`): o código do bloco fica intacto e no fim entra o embrulho de `APStudentModel.makeArea`. Autorização: `canonico/alteracoes-autorizadas/professor-foco-no-treino.json`.
