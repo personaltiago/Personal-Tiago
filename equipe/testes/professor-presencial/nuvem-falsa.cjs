@@ -34,8 +34,8 @@ async function abrir(porta = 8093) {
   const http = 'http://127.0.0.1:' + porta, EMU = `${http}/v1/projects/${PROJETO}/databases/(default)/documents`;
   for (let i = 0; ; i++) { try { await fetch(http); break; } catch (e) { if (i > 200 || p.exitCode !== null) throw Error('emulador não iniciou'); await new Promise(r => setTimeout(r, 150)); } }
   const dono = {Authorization: 'Bearer owner', 'Content-Type': 'application/json'};
-  const campos = o => ({fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Number.isInteger(v) ? {integerValue: String(v)} : {stringValue: String(v)}]))});
-  const doc = async c => { const r = await fetch(EMU + '/' + c, {headers: dono}); if (r.status === 404) return null; const f = (await r.json()).fields || {}; return Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.stringValue ?? Number(v.integerValue)])); };
+  const campos = o => ({fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'boolean' ? {booleanValue: v} : Number.isInteger(v) ? {integerValue: String(v)} : {stringValue: String(v)}]))});
+  const doc = async c => { const r = await fetch(EMU + '/' + c, {headers: dono}); if (r.status === 404) return null; const f = (await r.json()).fields || {}; return Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.stringValue ?? v.booleanValue ?? Number(v.integerValue)])); };
   const pôr = async (c, o) => { const r = await fetch(EMU + '/' + c, {method: 'PATCH', headers: dono, body: JSON.stringify(campos(o))}); if (!r.ok) throw Error(c + ' ' + await r.text()); };
   return {
     http, UID, fechar: () => p.kill('SIGKILL'),
@@ -53,9 +53,19 @@ async function abrir(porta = 8093) {
       for (let i = 0; i < a.partes; i++) t += (await doc(`professor/${UID}/revisoes/${a.revision}/partes/${i}`)).dado;
       return JSON.parse(t);
     },
+    // Contas de aluno: cadastro aprovado, treino online com comentário e resposta a um pedido de feedback (o que o app do aluno grava).
+    aluno: uid => pôr('usuarios/' + uid, {perfil: 'aluno', professorId: UID, ativo: true}),
+    feedback: (uid, id) => doc(`usuarios/${uid}/feedback/${id}`),
+    async treinoOnline(uid, comentario, intensidade = 'Intensa') {
+      const fim = Date.now() - 3600000, w = {id: 'w' + fim, startedAt: fim - 2400000, finishedAt: fim, incomplete: false, workoutName: 'Treino online A', intensity: intensidade, comment: comentario, exerciseRecords: [{exerciseId: 'e1', name: 'Agachamento', reps: '12', loads: [20], done: [true]}]}, recordKey = JSON.stringify([w.id, w.startedAt, w.finishedAt]);
+      await pôr(`usuarios/${uid}/sessoes/${sha(recordKey)}`, {uid, professorId: UID, recordKey, receivedAt: new Date().toISOString(), json: JSON.stringify({workout: w})});
+    },
+    async responder(uid, id, comment, intensity = 'Moderada') {
+      const d = await doc(`usuarios/${uid}/feedback/${id}`); await pôr(`usuarios/${uid}/feedback/${id}`, {...d, respondido: true, resposta: JSON.stringify({intensity, comment, publicationBasis: 'contract', mutationId: 'm-' + id, receivedAt: new Date().toISOString()})});
+    },
     // Liga o navegador à conta de mentira. Devolve os contadores.
     async ligar(ctx, base, {uid = UID, senha = 'senha-de-teste'} = {}) {
-      const c = {fora: [], agendaLida: 0, agendaGravada: 0, ponteiro: 0, bytes: 0, semRede: false};
+      const c = {fora: [], agendaLida: 0, agendaGravada: 0, ponteiro: 0, bytes: 0, semRede: false, caixa: 0};
       const json = (r, o, status = 200) => r.fulfill({status, contentType: 'application/json', headers: {'access-control-allow-origin': '*'}, body: JSON.stringify(o)});
       await ctx.route(u => !String(u).startsWith(base) && /^http/.test(String(u)), async r => {
         const q = r.request(), u = q.url();
@@ -69,6 +79,7 @@ async function abrir(porta = 8093) {
         if (u.startsWith(PROD)) {
           if (q.method() === 'OPTIONS') return r.fulfill({status: 204, headers: {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*'}});
           if (/\/agenda\/atual\?mask/.test(u)) c.ponteiro++; else if (/\/partes\/0/.test(u)) q.method() === 'GET' ? c.agendaLida++ : c.agendaGravada += q.method() === 'PATCH' ? 1 : 0;
+          if (/\/(feedback|sessoes)\?pageSize/.test(u)) c.caixa++;
           let alvo = EMU + u.slice(PROD.length), init = {method: q.method(), headers: {Authorization: q.headers().authorization || '', 'Content-Type': 'application/json'}, body: q.postData() || undefined};
           // O emulador 1.22.0 não entende currentDocument.updateTime na URL do PATCH: a mesma gravação condicional vai por :commit.
           const i = alvo.indexOf('?currentDocument.updateTime=');

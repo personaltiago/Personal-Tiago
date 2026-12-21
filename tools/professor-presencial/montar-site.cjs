@@ -11,16 +11,23 @@ const ler = n => fs.readFileSync(path.join(__dirname, n), 'utf8');
 
 // Pontos da sincronização do app avisam conta-presencial.js, e receber da conta deixa de esperar que a ficha e o treino
 // (aqui só de leitura) sejam fechados: só treino em andamento e janela de edição adiam. Cada trecho tem de existir uma única vez.
-const GANCHOS = [
+const GANCHOS = {'ap-teacher-sync-core': [
   ['async function I(o=null){if(d||l||!r())return;', 'if(!o&&window.APPresencialConta?.pular())return;', 'depois'],
   ['S=(e,a="info")=>{', 'window.APPresencialConta?.aviso(e,a);', 'depois'],
   ['document.querySelector(".dialog.open', ':not(#workoutStudentDialog):not(#workoutDayDialog)', 'depois'],
   ['o.oncomplete=()=>{c=e,', 'window.APPresencialConta?.sincronizou(e.revision),', 'depois']
-];
+],
+// Painel de feedbacks: a atualização automática pergunta antes, para não pesar no treino.
+'ap-feedback-teacher': [
+  ['async function E(t=!0){if(!n()||r||!o())return;', 'if(!t&&window.APPresencialConta?.adiarFeedback())return;', 'depois']
+]};
 function ganchos(html) {
-  const b = bloco(html, 'ap-teacher-sync-core'); let t = b.texto;
-  for (const [onde, texto] of GANCHOS) { if (t.split(onde).length !== 2) throw new Error('A sincronização mudou: ' + onde); t = t.replace(onde, () => onde + texto); }
-  return html.slice(0, b.ini) + t + html.slice(b.fim);
+  for (const [id, pontos] of Object.entries(GANCHOS)) {
+    const b = bloco(html, id); let t = b.texto;
+    for (const [onde, texto] of pontos) { if (t.split(onde).length !== 2) throw new Error(id + ' mudou: ' + onde); t = t.replace(onde, () => onde + texto); }
+    html = html.slice(0, b.ini) + t + html.slice(b.fim);
+  }
+  return html;
 }
 
 const MANIFESTO = {

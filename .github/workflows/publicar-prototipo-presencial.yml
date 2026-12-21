@@ -1,7 +1,7 @@
 # Publica a VERSÃO DE TESTE do app do professor presencial num CANAL SEPARADO do Firebase Hosting ("presencial"), com endereço
 # próprio e validade de 30 dias. Pedido do Tiago (21/12/2026): "Pode publicar o protótipo para eu testar no Xiaomi".
 # Desde a segunda versão, a página entra na conta do professor (Tiago, 21/12/2026: "não travou, pode ligar na minha conta"). A página
-# publicada não contém dados. Este fluxo NÃO muda o site dos alunos (canal "live"), o APK, as regras do Firestore nem o login.
+# publicada não contém dados. Este fluxo NÃO muda o site dos alunos (canal "live"), o APK nem as regras do Firestore.
 # Só roda quando PUBLICAR.txt muda nesta branch (um pedido = uma mudança), e só publica a página com o SHA-256 escrito nele.
 name: Publicar protótipo presencial (canal de teste)
 on:
@@ -44,5 +44,6 @@ jobs:
           printf '%s' "$FIREBASE_HOSTING_SA" > "$GOOGLE_APPLICATION_CREDENTIALS"
           unset FIREBASE_HOSTING_SA
           cd "$RUNNER_TEMP/site"
-          # --no-authorized-domains: não mexe na lista de domínios do login.
-          npx --yes firebase-tools@14 hosting:channel:deploy presencial --expires 30d --no-authorized-domains --project agenda-personal-bdb58 --non-interactive
+          # Acrescenta só o endereço deste canal aos domínios autorizados do login, para entrar com o Google (pedido do Tiago, 21/12/2026).
+          # Se a credencial não tiver essa permissão, a publicação segue e o firebase-tools avisa.
+          npx --yes firebase-tools@14 hosting:channel:deploy presencial --expires 30d --project agenda-personal-bdb58 --non-interactive

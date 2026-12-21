@@ -1,5 +1,18 @@
 # Agenda Personal — ESTADO
 
+## 21/12/2026 (Claude) · App presencial: feedbacks, cronômetro na tela bloqueada e Google
+
+- Tiago confirmou no Xiaomi a versão ligada à conta: entrada com e-mail e senha, cartão do descanso na tela bloqueada e “o treino chegou certo no APK”. Pediu: só o cronômetro no cartão, entrar com o Google e os feedbacks, inclusive dos alunos online.
+- **Cronômetro:** o título do cartão passa a ser a contagem regressiva (0:45); embaixo, primeiro nome e exercício. Falta conferir no Xiaomi se ela corre com a tela bloqueada.
+- **Feedbacks:** entrada na lista de alunos, com o painel do APK (`ap-feedback-teacher`): receber, preparar imagem, compartilhar, copiar, marcar como lido, apagar. O pedido ao aluno sai daqui ao finalizar o treino. Nome e símbolo do cartão vêm do APK.
+  - Dos alunos online ficam no celular só nome, foto e número da conta; a lista de treinos continua só com presenciais.
+  - O feedback online não é enviado daqui à conta, porque o APK busca o dele. A marca de lido de um feedback online só vai à conta junto com o próximo envio, e só se o APK já tiver esse feedback. `juntarFeedbacks` evita conflito de ordem e de hora de leitura entre os dois.
+  - Buscas: nunca durante o treino; a cada 15 min com o painel fechado, 2 min com ele aberto, na hora em “Atualizar”.
+- **Google:** botão na entrada. O fluxo de publicação passou a pedir que o endereço deste canal entre nos domínios autorizados do login (antes, `--no-authorized-domains`). Só entra o UID do professor.
+- **Achado no APK (por leitura, sem medir):** com o app na frente, `ap-feedback-teacher` relê a cada 30 s todos os feedbacks e todos os treinos online de todos os alunos com conta. É candidato a parte do travamento e gasta leituras do Firestore. Não foi alterado.
+- Testes: `conta-chrome.cjs` 74/74; `presencial-chrome.cjs` 14/14. O login com Google de verdade não dá para testar aqui.
+- Reverter: voltar `tools/professor-presencial/` e o fluxo ao commit `393661c`. O endereço autorizado sai em Firebase → Authentication → Configurações → Domínios autorizados.
+
 ## 21/12/2026 (Claude) · App presencial ligado à conta do professor (canal `presencial`)
 
 - Tiago, depois de testar no Xiaomi: “não travou, pode ligar na minha conta”. Também pediu: contador com a tela bloqueada, cores que não conseguia configurar, visual organizado e o voltar do celular, que fechava o app.

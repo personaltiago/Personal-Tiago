@@ -1,7 +1,7 @@
 'use strict';
 // Teste da página publicada do app presencial, LIGADA À CONTA (montar-site.cjs), no Chromium, com o emulador oficial do Firestore, as
 // regras reais e dados FICTÍCIOS (nuvem-falsa.cjs). O ponto central: a agenda da conta só pode mudar no que o treino presencial faz.
-// Uso (da raiz): node equipe/testes/professor-presencial/conta-chrome.cjs [--parte entrada|treino|juncao|voltar] [--controle] [--telas pasta]
+// Uso (da raiz): node equipe/testes/professor-presencial/conta-chrome.cjs [--parte entrada|treino|feedback|juncao|voltar] [--controle] [--telas pasta]
 //   Sem --parte roda todas. --controle: tira a proteção "compor" da página; as partes de treino e junção TÊM de reprovar.
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http');
 const {execFileSync} = require('node:child_process');
@@ -46,7 +46,9 @@ const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { 
       await p0.evaluate(k => localStorage.setItem(k, JSON.stringify({students: [{id: 'ex-s0', name: 'Exemplo 01', studentType: 'presencial'}], workoutPlans: [], workoutExecutions: [{id: 'velho', studentId: 'ex-s0'}]})), DB); await p0.close();
       const p = await abrir(s); await entrar(p, 'errada');
       ok(await espera(() => p.locator('[data-aviso]:has-text("E-mail ou senha incorretos")').count()), 'senha errada: avisa e não entra'); await foto(p, '1-entrada');
+      const gg = p.locator('[data-google]'); ok(await gg.isVisible(), 'botão Entrar com o Google na entrada'); await gg.tap(); ok(await espera(async () => await gg.isEnabled() && await p.locator('[data-aviso][data-tipo=erro]').count() > 0), 'Google fora do ar: avisa e deixa tentar de novo ou usar a senha'); s.c.fora.length = 0;
       await entrar(p); await pronto(p); await foto(p, '2-lista');
+      ok(await p.locator('#apFeedbackTeacherEntry').isVisible() && (await p.locator('#apFeedbackTeacherEntry').boundingBox()).y < 260 && Math.abs((await p.locator('#apFeedbackTeacherEntry').boundingBox()).width - (await p.locator('.workout-student-choice').first().boundingBox()).width) < 4, 'botão Feedbacks logo na entrada');
       const v = await p.evaluate(async () => { const t = JSON.stringify(localStorage), dbs = (await indexedDB.databases()).map(d => d.name); let base = ''; await new Promise(k => { const r = indexedDB.open('agenda-teacher-sync-R2EmnDVcvMWt7TjPxOP6DjW1VOn1'); r.onsuccess = () => { const q = r.result.transaction('sync').objectStore('sync').get('base'); q.onsuccess = () => { base = JSON.stringify(q.result); r.result.close(); k(); }; }; }); return {n: state.students.length, vis: document.querySelectorAll('.workout-student-choice').length, t: t + base, dbs}; });
       ok(v.n === 15 && v.vis === 15, 'só os 15 presenciais da conta (' + v.vis + ')');
       ok(!/ex-s0|velho/.test(v.t), 'alunos de exemplo da versão anterior apagados');
@@ -74,9 +76,10 @@ const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { 
       await p.evaluate(() => openWorkoutRest(currentWorkoutDay().exercises[0].id)); await p.fill('#workoutRestSeconds', '6'); await p.locator('#workoutRestDialog button[type=submit]').tap(); await p.waitForTimeout(700);
       const r = await p.evaluate(() => ({e: APPresencialDescanso.estado(), m: navigator.mediaSession.metadata && {t: navigator.mediaSession.metadata.title, a: navigator.mediaSession.metadata.artist}}));
       ok(r.e?.ok && r.e.posicao > 0 && Math.abs(r.e.duracao - 6.9) < .3, 'descanso: áudio tocando com a duração do descanso + aviso (' + r.e?.duracao?.toFixed(1) + ' s)');
-      ok(/^Descanso até \d\d:\d\d:\d\d$/.test(r.m?.t) && /Aluno Exemplo 01/.test(r.m?.a), 'cartão da tela bloqueada: ' + r.m?.t + ' | ' + r.m?.a); await foto(p, '7-descanso');
+      ok(/^0:0[56]$/.test(r.m?.t) && /^Aluno · ./.test(r.m?.a), 'cartão da tela bloqueada: ' + r.m?.t + ' | ' + r.m?.a);
+      const conta = []; for (let i = 0; i < 6; i++) { conta.push(await p.evaluate(() => navigator.mediaSession.metadata?.title)); await p.waitForTimeout(500); } ok(new Set(conta).size >= 3 && conta.join() === [...conta].sort().reverse().join(), 'cronômetro do cartão em contagem regressiva: ' + [...new Set(conta)].join(' ')); await foto(p, '7-descanso');
       await p.evaluate(() => { window.__bipes = 0; const A = window.AudioContext; window.AudioContext = class extends A { constructor() { super(); window.__bipes++; } }; });
-      await p.waitForTimeout(7500); ok(await p.evaluate(() => window.__bipes === 0 && !APPresencialDescanso.estado() && !navigator.mediaSession.metadata), 'fim do descanso: um aviso só, e o cartão some');
+      await p.waitForTimeout(4600); ok(await p.evaluate(() => window.__bipes === 0 && !APPresencialDescanso.estado() && !navigator.mediaSession.metadata), 'fim do descanso: um aviso só, e o cartão some');
       await p.evaluate(() => openWorkoutRest(currentWorkoutDay().exercises[0].id)); await p.fill('#workoutRestSeconds', '60'); await p.locator('#workoutRestDialog button[type=submit]').tap(); await p.waitForTimeout(500);
       await p.evaluate(() => stopWorkoutRest()); ok(await p.evaluate(() => !APPresencialDescanso.estado()), 'cancelar o descanso cancela o aviso');
       const lidas = s.c.agendaLida; ok(s.c.agendaGravada === 0, 'nada enviado durante o treino');
@@ -98,6 +101,39 @@ const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { 
       await p.locator('#workoutDayContent input[aria-label^="Concluir série 1"]').first().check({force: true}); await finalizar(p);
       ok(await espera(async () => (await nuvem.ler()).snapshot.agenda.workoutExecutions.length === 4) && await p.evaluate(() => APTeacherSync.status().conflicts === 0), 'segundo treino do dia chega à conta, sem conflito');
       const d2 = (await nuvem.ler()).snapshot; ok(igual(resto(d2), resto(apk2)) && d2.agenda.workoutFeedbackRequests.length === 2, 'e o resto da conta continua igual');
+      ok(!s.c.fora.length && !s.erros.length, 'sem outros endereços e sem erros ' + [...s.c.fora, ...s.erros].slice(0, 2)); await s.ctx.close();
+    },
+    async feedback() {
+      const antes = N.agenda({fichas: 3, dias: 2}); await nuvem.limpar(); antes.agenda.students[0].firebaseUid = 'contaS0'; antes.agenda.students.find(x => x.id === 'on1').firebaseUid = 'contaOn1'; antes.appearance.profile = {name: 'Professor Exemplo', feedbackName: 'Marca Exemplo'};
+      await nuvem.gravar(antes); await nuvem.aluno('contaS0'); await nuvem.aluno('contaOn1'); await nuvem.treinoOnline('contaOn1', 'Comentário online');
+      const s = await novo(), p = await ctxVoltar(s); await entrar(p); await pronto(p);
+      const conta = () => p.locator('#apFeedbackTeacherCount').textContent();
+      ok(await espera(async () => await conta() === '1 novo'), 'feedback de aluno online chega sozinho: ' + await conta()); ok(await p.locator('.workout-student-choice').count() === 15, 'a lista continua só com presenciais'); await foto(p, '9-feedback-lista');
+      await p.waitForTimeout(1500); ok(s.c.agendaGravada === 0, 'receber feedback não grava na conta');
+      // Treino finalizado: o pedido sai na hora para o aluno.
+      await treinar(p); const lidas = s.c.caixa; await p.evaluate(() => APFeedbackTeacher.refresh(false)); await p.waitForTimeout(800); ok(s.c.caixa === lidas, 'durante o treino nenhum feedback é buscado');
+      await finalizar(p); let f; await espera(async () => { f = (await nuvem.ler()).snapshot.agenda.workoutFeedbackRequests?.[0]; return f && await nuvem.feedback('contaS0', f.id); }); ok(!!await nuvem.feedback('contaS0', f?.id), 'treino finalizado: pedido de feedback entregue ao aluno');
+      await p.waitForTimeout(2500); await nuvem.responder('contaS0', f.id, 'Senti bem o peito hoje'); await p.goto(base); await pronto(p);
+      ok(await espera(async () => await conta() === '2 novos'), 'resposta do presencial chega: ' + await conta());
+      await p.locator('#apFeedbackTeacherEntry').tap(); await p.waitForTimeout(700); const t = await p.locator('#apFeedbackTeacherList').textContent();
+      ok(/Senti bem o peito hoje/.test(t) && /Comentário online/.test(t) && /Online Exemplo/.test(t), 'painel mostra presencial e online'); ok(!await p.locator('[data-feedback-action=profile]:visible').count(), 'sem atalho para o perfil do aluno'); await foto(p, '10-feedback-painel');
+      await p.evaluate(() => { window.__envio = null; navigator.canShare = () => true; navigator.share = async d => { window.__envio = {tipo: d.files[0].type, n: d.files.length, bytes: d.files[0].size}; }; });
+      await p.locator('#apFeedbackTeacherList article:has-text("Senti bem") [data-feedback-action=image]').tap(); await p.locator('[data-share-feedback]').tap(); await p.waitForTimeout(600); const e = await p.evaluate(() => window.__envio);
+      ok(e?.tipo === 'image/png' && e.bytes > 20000, 'Compartilhar abre o menu do celular com a imagem (' + e?.bytes + ' bytes)'); ok(await p.evaluate(() => APFeedbackName()) === 'Marca Exemplo', 'cartão com o nome escolhido no APK'); await foto(p, '11-feedback-imagem');
+      const abertas = () => p.evaluate(() => [...document.querySelectorAll('dialog[open]')].map(d => d.id).join('>')), volta = async () => { await p.evaluate(() => history.back()); await p.waitForTimeout(400); };
+      await volta(); ok(await abertas() === 'apFeedbackTeacher', 'voltar: da imagem para os feedbacks'); 
+      const n = s.c.agendaGravada; for (const x of ['Senti bem', 'Comentário online']) await p.locator(`#apFeedbackTeacherList article:has-text("${x}") [data-feedback-action=read]`).tap();
+      await volta(); ok(await abertas() === '' && p.url() === base, 'voltar: dos feedbacks para a lista'); ok(await conta() === '0 novos', 'marcados como lidos');
+      ok(await espera(async () => s.c.agendaGravada > n && !!(await nuvem.ler()).snapshot.agenda.workoutFeedbackRequests.find(x => x.id === f.id)?.seenAt), 'a marca de lido chega à conta'); await p.waitForTimeout(1500);
+      const d = (await nuvem.ler()).snapshot; ok(igual(resto(d), resto(antes)) && !d.agenda.workoutFeedbackRequests.some(x => x.source === 'online'), 'resto da conta igual; o online fica para o APK buscar');
+      // O APK recebeu as mesmas respostas por conta própria, com outra ordem e sem a marca de lido.
+      const r = await p.evaluate(({antes, d, id}) => { const M = APTeacherSyncModel, base = M.snapshot(antes.agenda, antes.assessments), on = state.workoutFeedbackRequests.find(x => x.source === 'online'), local = structuredClone(base); local.agenda.workoutFeedbackRequests = [{...on, seenAt: null}]; const m = M.merge(base, local, M.snapshot(d.agenda, d.assessments)); return {c: m.conflicts.length, ids: m.data.agenda.workoutFeedbackRequests.map(x => x.id).length}; }, {antes, d, id: f.id});
+      ok(r.c === 0 && r.ids === 2, 'no APK a reunião não tem conflito');
+      const apk = structuredClone(d), on = await p.evaluate(() => state.workoutFeedbackRequests.find(x => x.source === 'online')); apk.agenda.workoutFeedbackRequests = [{...on, seenAt: '2026-12-21T10:00:00.000Z'}, ...apk.agenda.workoutFeedbackRequests.map(x => ({...x, seenAt: '2026-12-21T11:00:00.000Z'}))]; await nuvem.gravar(apk);
+      await p.goto(base); await pronto(p); await p.waitForTimeout(3000); ok(await p.evaluate(() => APTeacherSync.status().conflicts === 0) && await conta() === '0 novos' && igual((await nuvem.ler()).snapshot, apk), 'APK com outra ordem e outra hora de leitura: sem conflito e sem regravar');
+      // Apagar aqui vale na conta, sem ressuscitar.
+      await p.locator('#apFeedbackTeacherEntry').tap(); await p.waitForTimeout(400); await p.locator('#apFeedbackTeacherList article:has-text("Comentário online") [data-feedback-action=delete]').tap(); await p.locator('#apFeedbackDeleteConfirm').tap(); await p.waitForTimeout(300); await volta();
+      ok(await espera(async () => { const a = (await nuvem.ler()).snapshot.agenda; return a.workoutFeedbackDeleted?.[on.id] === true && a.workoutFeedbackRequests.length === 1; }), 'feedback apagado aqui sai da conta'); await p.goto(base); await pronto(p); await p.waitForTimeout(3000); ok(await p.evaluate(() => APFeedbackTeacher.rows().length) === 1, 'e não volta');
       ok(!s.c.fora.length && !s.erros.length, 'sem outros endereços e sem erros ' + [...s.c.fora, ...s.erros].slice(0, 2)); await s.ctx.close();
     },
     async juncao() {

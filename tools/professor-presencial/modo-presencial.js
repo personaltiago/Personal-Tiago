@@ -119,6 +119,14 @@
     '#apPresPorta input{box-sizing:border-box;width:100%;min-height:52px;padding:0 14px;border:1px solid var(--ac-line,#3a2a4d);border-radius:12px;background:var(--ac-surface,#141119);color:inherit;font:inherit;font-size:1rem}',
     '#apPresPorta input:focus-visible{outline:2px solid var(--ac-accent,#a12cff);outline-offset:1px}',
     '.ap-pres-senha{position:relative}.ap-pres-senha input{padding-right:92px!important}.ap-pres-senha button{position:absolute;right:4px;top:4px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ac-accent,#b45cff);font:inherit;font-size:.875rem;font-weight:600}',
+    '.ap-pres-ou{display:flex;align-items:center;gap:14px;margin:10px 0 18px!important;font-size:.875rem}.ap-pres-ou:before,.ap-pres-ou:after{content:"";flex:1;height:1px;background:var(--ac-line,#3a2a4d)}',
+    '#apPresPorta .ap-pres-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;border:1px solid var(--ac-line,#3a2a4d);border-radius:12px;background:var(--ac-surface,#141119);color:inherit;font:inherit;font-weight:600}#apPresPorta .ap-pres-google:disabled{opacity:.6}',
+    // Feedbacks: a entrada do painel do aplicativo, trazida para a lista de alunos.
+    '[data-ap-presencial] #screen-workouts #apFeedbackTeacherEntry{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:6px 0 4px;padding:0 18px 0 16px;border:1px solid var(--ac-line,var(--line,#3a2a4d));border-radius:18px;background:var(--ac-surface,var(--panel,#141119));color:var(--ac-text,var(--ink,#fff));font:inherit;font-weight:700;text-align:left}',
+    '#screen-workouts #apFeedbackTeacherEntry svg{flex:none;width:24px;height:24px;color:var(--ac-accent,#a12cff)}#screen-workouts #apFeedbackTeacherEntry>span{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px}',
+    '#screen-workouts #apFeedbackTeacherEntry small{font-weight:500;font-size:calc(.8125rem * var(--ap-ts,1));color:var(--ac-muted,var(--muted,#b8afc0))}#screen-workouts #apFeedbackTeacherEntry.has-unread small{padding:4px 10px;border-radius:99px;background:var(--ac-primary-fill,var(--ac-accent,#a12cff));color:var(--ac-on-primary,#fff);font-weight:700}',
+    '#screen-workouts #apFeedbackTeacherEntry:after{content:"›";color:var(--ac-accent,#a12cff);font-size:1.5rem;font-weight:400;line-height:1}',
+    '[data-ap-presencial] #apFeedbackTeacher [data-feedback-action=profile]{display:none!important}',
     '#apPresPorta .ap-pres-link{display:block;width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:var(--ac-muted,#b8afc0);font:inherit;font-size:.9375rem}'
   ].join('');
   (doc.head || doc.documentElement).appendChild(css);
@@ -161,6 +169,7 @@
         b.innerHTML = '<i aria-hidden="true"></i><span>Abrindo…</span>';
         b.addEventListener('click', () => { const c = global.APPresencialConta; if (b.dataset.apSituacao === 'conflito') c?.abrirConflito(); else c?.agora(); });
         if (p) p.replaceWith(b); else h2?.after(b);
+        const fb = doc.getElementById('apFeedbackTeacherEntry'); if (fb) (b.closest('.module-heading') || b).after(fb);
         ajustes(tela);
       } else {
         if (p) p.textContent = 'Escolha o aluno e abra o treino do dia.';
@@ -240,7 +249,8 @@
   // Voltar do celular: cada janela aberta é uma entrada do histórico do navegador; voltar fecha a de cima e, na lista, sai do app.
   function voltar() {
     if (typeof global.openDialog !== 'function' || !global.history?.pushState) return;
-    const nivel = () => dialogStack.length;
+    // Conta as janelas do aplicativo e as do navegador (<dialog>: feedbacks, imagem, sincronização), que ficam por cima.
+    const nativas = () => [...doc.querySelectorAll('dialog[open]')], nivel = () => dialogStack.length + nativas().length;
     let entrada = 0, andando = false, agendado = false;
     global.history.replaceState({apNivel: 0}, '');
     const acertar = () => {
@@ -251,10 +261,12 @@
     };
     const pedir = () => { if (!agendado) { agendado = true; setTimeout(acertar, 0); } };
     for (const nome of ['openDialog', 'closeDialog']) { const f = global[nome]; global[nome] = function () { const r = f.apply(this, arguments); pedir(); return r; }; }
+    const mostrar = global.HTMLDialogElement?.prototype.showModal;
+    if (mostrar) { global.HTMLDialogElement.prototype.showModal = function () { const r = mostrar.apply(this, arguments); pedir(); return r; }; doc.addEventListener('close', pedir, true); }
     global.addEventListener('popstate', ev => {
       entrada = Number(ev.state?.apNivel) || 0;
       if (andando) { andando = false; return pedir(); }
-      for (let i = 0; i < 12 && nivel() > entrada; i++) { const antes = nivel(); global.handleAgendaSystemBack(); if (nivel() >= antes) break; }
+      for (let i = 0; i < 12 && nivel() > entrada; i++) { const antes = nivel(), topo = nativas().pop(); if (topo && !/^apFeedback/.test(topo.id)) topo.close(); else global.handleAgendaSystemBack(); if (nivel() >= antes) break; }
       pedir();
     });
     // A única tela é a de treinos: nada aqui leva ao painel escondido.

@@ -2,8 +2,9 @@
 // Entra só na página do canal de teste (montar-site.cjs). Usa a sincronização que o APK já usa (ap-teacher-sync-core e
 // ap-servidor-firebase), com três limites:
 //  1. RECEBE só o que o treino presencial precisa: alunos presenciais, fichas e treinos deles, aulas e catálogo. Financeiro,
-//     alunos online, avaliações, documentos e visual do APK não são guardados neste endereço.
-//  2. ENVIA só treino finalizado, observação e feedback do treino, carga dos exercícios da ficha e o histórico disso. Todo o resto vai
+//     avaliações, documentos e visual do APK não são guardados neste endereço. Dos alunos online vêm só nome, foto e o número da
+//     conta, para os feedbacks deles (Tiago, 21/12/2026: "os feedback das pessoas do online também").
+//  2. ENVIA só treino finalizado, observação, pedido de feedback e a marca de lido ou apagado, carga dos exercícios da ficha e o histórico disso. Todo o resto vai
 //     exatamente como está na conta (compor). O que falta aqui nunca é entendido como apagado.
 //  3. Só conversa com a conta quando há novidade: um ponteiro pequeno diz se a agenda mudou. Nada é baixado no meio do treino.
 // Não publica fichas na área do aluno (quem publica é o APK), não muda regras, índices ou dados de login.
@@ -15,15 +16,35 @@
   const lista = v => Array.isArray(v) ? v : [];
   const igual = (a, b) => global.APTeacherSyncModel.same(a, b);
 
-  // ---------- Recorte e composição (puras; testadas em conta-composicao.cjs) ----------
+  // ---------- Feedbacks (pura) ----------
+  // O APK e este app recebem as mesmas respostas do servidor, cada um por si. Sem cuidado, isso viraria "alteração diferente nos dois
+  // aparelhos". Regra: vale o registro mais adiantado; a ordem daqui é mantida; feedback online que a conta ainda não tem fica só aqui
+  // (o APK busca o dele). Devolve a lista deste celular e a lista da conta como a reunião deve vê-la.
+  const online = f => f?.source === 'online';
+  const adiantado = (l, r) => l.response && !r.response || !r.response && l.status === 'sent' && r.status !== 'sent' ? l : r;
+  function juntarFeedbacks(daConta, locais) {
+    const c = new Map(lista(daConta).map(f => [f.id, f])), l = new Set(lista(locais).map(f => f.id)), novos = lista(daConta).filter(f => !l.has(f.id));
+    const aqui = [], eco = [];
+    for (const f of lista(locais)) {
+      const r = c.get(f.id); if (!r) { aqui.push(f); if (online(f)) eco.push(f); continue; }
+      const m = adiantado(f, r), visto = r.seenAt || f.seenAt || null;
+      aqui.push({...m, seenAt: visto}); eco.push({...m, seenAt: online(f) ? visto : r.seenAt || null});
+    }
+    return {local: [...novos, ...aqui], conta: [...novos, ...eco]};
+  }
+
+  // ---------- Recorte e composição (puras) ----------
   // local: a agenda deste celular. Campo que a conta ainda não tem volta como está aqui, para não parecer apagado por outro aparelho.
   function recorte(snapshot, local = {}) {
     const a = snapshot.agenda, presenciais = lista(a.students).filter(s => s && s.studentType === 'presencial'), ids = new Set(presenciais.map(s => s.id));
+    const semDados = {financeEnabled: false, startDate: '', dueDate: '', monthlyValue: '', trainingDocuments: [], importedTrainingProfile: null};
+    const outros = lista(a.students).filter(s => s && s.studentType !== 'presencial' && s.archived !== true && /^[A-Za-z0-9_-]{1,128}$/.test(s.firebaseUid || ''))
+      .map(s => ({id: s.id, name: s.name, studentType: s.studentType || 'online', firebaseUid: s.firebaseUid, photoDataUrl: s.photoDataUrl || '', paymentReminderDays: 3, ...semDados}));
     const agenda = {...a, payments: [], financeExpenses: [], waitlist: [], history: [], dismissedMakeups: {},
-      students: presenciais.map(s => ({...s, financeEnabled: false, startDate: '', dueDate: '', monthlyValue: '', trainingDocuments: [], importedTrainingProfile: null})),
+      students: [...presenciais.map(s => ({...s, ...semDados})), ...outros],
       workoutPlans: lista(a.workoutPlans).filter(p => ids.has(p.studentId)),
       workoutExecutions: lista(a.workoutExecutions).filter(r => ids.has(r.studentId))};
-    if (a.workoutFeedbackRequests) agenda.workoutFeedbackRequests = lista(a.workoutFeedbackRequests).filter(f => ids.has(f.studentId));
+    if (a.workoutFeedbackRequests || local.workoutFeedbackRequests) agenda.workoutFeedbackRequests = juntarFeedbacks(a.workoutFeedbackRequests, local.workoutFeedbackRequests).conta;
     for (const k of Object.keys(local)) if (!Object.hasOwn(a, k) && !['workoutRest', 'lessonTimers', 'workoutDrafts', 'trainerProfile'].includes(k)) agenda[k] = local[k];
     return {agenda, assessments: {clients: []}};
   }
@@ -47,14 +68,14 @@
     // Feedback do treino: o app cria um ao finalizar.
     const feedbacks = new Map(lista(l.workoutFeedbackRequests).map(f => [f.id, f])), tem = new Set(lista(a.workoutFeedbackRequests).map(f => f.id));
     const fora = {...(a.workoutFeedbackDeleted || {}), ...(l.workoutFeedbackDeleted || {})};
-    const pedidos = [...[...feedbacks.values()].filter(f => f.id && !tem.has(f.id) && alunos.has(f.studentId)), ...lista(a.workoutFeedbackRequests).map(f => feedbacks.get(f.id) || f)].filter(f => fora[f.id] !== true);
+    const pedidos = [...[...feedbacks.values()].filter(f => f.id && !online(f) && !tem.has(f.id) && alunos.has(f.studentId)), ...lista(a.workoutFeedbackRequests).map(f => { const l = feedbacks.get(f.id); return l ? {...(online(f) ? f : adiantado(l, f)), seenAt: f.seenAt || l.seenAt || null} : f; })].filter(f => fora[f.id] !== true);
     if (pedidos.length || a.workoutFeedbackRequests) agenda.workoutFeedbackRequests = pedidos;
     if (Object.keys(fora).length) agenda.workoutFeedbackDeleted = fora;
     if (Object.keys(marcas).length) agenda.deletedMarks = {...(a.deletedMarks || {}), workoutExecutions: marcas};
     const {appearance, ...resto} = conta;
     return {...resto, agenda};
   }
-  if (typeof module === 'object' && module.exports) { module.exports = {recorte, compor}; return; }
+  if (typeof module === 'object' && module.exports) { module.exports = {recorte, compor, juntarFeedbacks}; return; }
   if (!global.__AP_PRESENCIAL_SITE || global.APPresencialConta) return;
 
   const doc = global.document, $ = id => doc.getElementById(id);
@@ -80,12 +101,21 @@
   };
   async function agenda(url, init) {
     if ((init.method || 'GET').toUpperCase() === 'GET') {
-      assinaturaInicio = assinatura();
-      const r = await rede(url, init); if (!r.ok) return r;
+      const r = await rede(url + '?format=2', init); if (!r.ok) return r;
       const c = await r.json();
       if (!c.available) { conta = null; return resposta({error: 'Sua conta ainda não tem a agenda. No aplicativo do professor, abra Mais → Sincronizar e tente de novo aqui.'}, 422); }
-      conta = {revision: c.revision, snapshot: c.snapshot};
-      return resposta({available: true, revision: c.revision, updatedAt: c.updatedAt, snapshot: recorte(c.snapshot, JSON.parse(JSON.stringify(state)))});
+      const {appearance, ...semVisual} = c.snapshot;
+      conta = {revision: c.revision, snapshot: semVisual};
+      // Do visual do APK, só o que assina o cartão de feedback: nome e símbolo.
+      const p = appearance?.profile || {}, perfil = {...(state.trainerProfile || {})};
+      for (const k of ['name', 'feedbackName', 'feedbackSymbol']) if (typeof p[k] === 'string') perfil[k] = p[k]; else if (k !== 'name') delete perfil[k];
+      const pedidos = juntarFeedbacks(semVisual.agenda.workoutFeedbackRequests, state.workoutFeedbackRequests).local;
+      if (!igual(perfil, state.trainerProfile || {}) || !igual(pedidos, lista(state.workoutFeedbackRequests))) {
+        state.trainerProfile = perfil; if (pedidos.length || state.workoutFeedbackRequests) state.workoutFeedbackRequests = pedidos;
+        global.localStorage.setItem(DB, JSON.stringify(state));
+      }
+      assinaturaInicio = assinatura();
+      return resposta({available: true, revision: c.revision, updatedAt: c.updatedAt, snapshot: recorte(semVisual, JSON.parse(JSON.stringify(state)))});
     }
     const corpo = JSON.parse(init.body);
     if (!conta || corpo.baseRevision !== conta.revision) return resposta({error: 'Outro aparelho enviou mudanças. Sincronize de novo.'}, 409);
@@ -96,7 +126,7 @@
     if (r.ok) { const s = await r.clone().json(); conta = {revision: s.revision, snapshot}; }
     return r;
   }
-  const assinatura = () => JSON.stringify([state.workoutExecutions, state.workoutPlans, state.deletedMarks || null, state.workoutFeedbackRequests || null, state.workoutFeedbackDeleted || null]);
+  const assinatura = () => JSON.stringify([state.workoutExecutions, state.workoutPlans, state.deletedMarks || null, lista(state.workoutFeedbackRequests).filter(f => !online(f)).map(f => [f.id, f.seenAt || null]).sort(), Object.keys(state.workoutFeedbackDeleted || {}).sort()]);
   const treinando = () => state.workoutRest?.endAt > Date.now() || Object.values(state.workoutDrafts || {}).some(d => d?.active === true);
   const pendente = () => !!assinada && assinatura() !== assinada;
   async function conferir() {
@@ -126,6 +156,7 @@
     if (!assinada) setTimeout(() => global.APTeacherSync?.sync(), 1200);
     try { global.localStorage.setItem('apPresencialRecebido_v1', '1'); } catch (_) {}
     situacao('ok', 'Atualizado às ' + hora()); portao(false); redesenhar();
+    setTimeout(() => global.APFeedbackTeacher?.refresh(false), 1500);
   }
   // A ficha pode estar aberta quando chega novidade: mostra a versão nova, ou fecha se ela não existe mais.
   function redesenhar() {
@@ -144,6 +175,49 @@
     situacao('alerta', texto);
   }
 
+  // ---------- Feedbacks dos alunos ----------
+  // O painel é o do APK (ap-feedback-teacher); aqui fica a ligação dele com a conta. No APK ele relê tudo de todos os alunos a cada
+  // 30 s; aqui, nunca durante o treino, a cada 15 min com o painel fechado e a cada 2 min com ele aberto. "Atualizar" busca na hora.
+  const SERVIDOR = 'https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site', MIN = 60000, lidos = new Map();
+  const painelAberto = () => $('apFeedbackTeacher')?.open === true;
+  let ultimaBusca = 0;
+  async function pedirFeedback(rota, corpo) {
+    const dono = usuario, r = await rede(SERVIDOR + rota, {method: 'POST', headers: {Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json'}, body: JSON.stringify(corpo), cache: 'no-store', signal: AbortSignal.timeout?.(20000)});
+    const d = await r.json().catch(() => { throw Error('O serviço não respondeu. Tente novamente com conexão.'); });
+    if (usuario !== dono) throw Error('A conta foi alterada.');
+    if (!r.ok) throw Error(d.error || 'Não foi possível atualizar o feedback.');
+    return d;
+  }
+  const modelo = global.APFeedbackModel;
+  global.APFeedbackSync = Object.freeze({
+    async create(sessao) {
+      const r = await pedirFeedback('/api/feedback-request', {session: sessao}), i = modelo.normalize(r.item, sessao.uid);
+      if (!r.saved || !i || i.id !== sessao.id || i.studentId !== sessao.studentId) throw Error('O pedido não foi confirmado.');
+      return i;
+    },
+    async inbox(uid) {
+      const antes = lidos.get(uid); if (antes && Date.now() - antes.em < (painelAberto() ? 2 : 15) * MIN) return antes.itens;
+      const itens = new Map(); let cursor = null, n = 0;
+      do {
+        const r = await pedirFeedback('/api/feedback-inbox', {uid, cursor, includeOnline: true});
+        if (r.uid !== uid || !Array.isArray(r.items)) throw Error('O feedback recebido não corresponde à conta.');
+        for (const x of r.items) { const i = modelo.normalize(x, uid); if (!i) throw Error('O pedido de feedback está incompleto.'); itens.set(i.id, i); }
+        cursor = r.cursor;
+      } while (cursor && ++n < 100);
+      if (cursor) throw Error('Histórico extenso. Tente novamente.');
+      const v = {em: Date.now(), itens: [...itens.values()]}; lidos.set(uid, v); return v.itens;
+    }
+  });
+  // Chamado pelo painel antes de cada atualização automática (montar-site.cjs).
+  function adiarFeedback() {
+    if (treinando() || !recebido()) return true;
+    if (lista(state.workoutFeedbackRequests).some(f => modelo.uid(f.uid) && f.status !== 'sent' && !f.response)) return false;
+    if (Date.now() - ultimaBusca < 15 * MIN) return true;
+    ultimaBusca = Date.now(); return false;
+  }
+  $('apFeedbackTeacherRefresh')?.addEventListener('click', () => lidos.clear(), true);
+  $('apFeedbackTeacher')?.addEventListener('close', () => { if (novidade || pendente()) global.APTeacherSync?.sync(); });
+
   // ---------- Situação na tela ----------
   const hora = () => new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
   const recebido = () => { try { return global.localStorage.getItem('apPresencialRecebido_v1') === '1'; } catch (_) { return false; } };
@@ -159,19 +233,21 @@
     + '<div data-campos><label for="apPresEmail">E-mail</label><input id="apPresEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>'
     + '<label for="apPresSenha">Senha</label><div class="ap-pres-senha"><input id="apPresSenha" type="password" autocomplete="current-password" required><button type="button" data-ver aria-pressed="false">Mostrar</button></div></div>'
     + '<p data-aviso role="status" aria-live="polite"></p><button class="btn primary full" type="submit">Entrar</button>'
-    + '<button class="ap-pres-link" type="button" data-esqueci>Esqueci a senha</button></form>';
+    + '<button class="ap-pres-link" type="button" data-esqueci>Esqueci a senha</button>'
+    + '<div data-google-area><p class="ap-pres-ou"><span>ou</span></p><button class="ap-pres-google" type="button" data-google><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Entrar com o Google</button></div></form>';
   doc.body.append(porta);
-  const f = porta.querySelector('form'), msg = porta.querySelector('[data-aviso]'), enviar = f.querySelector('[type=submit]'), campos = porta.querySelector('[data-campos]'), esqueci = porta.querySelector('[data-esqueci]'), ajuda = porta.querySelector('.ap-pres-ajuda');
+  const f = porta.querySelector('form'), msg = porta.querySelector('[data-aviso]'), enviar = f.querySelector('[type=submit]'), campos = porta.querySelector('[data-campos]'), esqueci = porta.querySelector('[data-esqueci]'), ajuda = porta.querySelector('.ap-pres-ajuda'), google = porta.querySelector('[data-google]');
   let modo = '';
   function portao(m, texto = '') {
     modo = m; porta.hidden = m === false; doc.documentElement.toggleAttribute('data-ap-porta', m !== false); if (m === false) return;
     const entrar = m === 'entrar';
-    campos.hidden = esqueci.hidden = !entrar; ajuda.hidden = !entrar;
+    campos.hidden = esqueci.hidden = google.parentNode.hidden = !entrar; google.disabled = false; ajuda.hidden = !entrar;
     enviar.hidden = m === 'espera'; enviar.disabled = false; enviar.textContent = entrar ? 'Entrar' : 'Tentar de novo';
     msg.textContent = texto; msg.dataset.tipo = m === 'erro' ? 'erro' : '';
   }
   const falha = e => ({'auth/invalid-credential': 'E-mail ou senha incorretos.', 'auth/wrong-password': 'E-mail ou senha incorretos.', 'auth/user-not-found': 'E-mail ou senha incorretos.',
-    'auth/invalid-email': 'Informe um e-mail válido.', 'auth/network-request-failed': 'Sem internet. Confira a conexão.', 'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns minutos.'}[e?.code] || e?.message || 'Não foi possível entrar.');
+    'auth/invalid-email': 'Informe um e-mail válido.', 'auth/popup-closed-by-user': 'Entrada pelo Google cancelada.', 'auth/cancelled-popup-request': 'Entrada pelo Google cancelada.',
+    'auth/popup-blocked': 'O navegador bloqueou a janela do Google. Permita janelas neste endereço e toque de novo.', 'auth/unauthorized-domain': 'O Google ainda não foi liberado neste endereço. Entre com e-mail e senha.', 'auth/network-request-failed': 'Sem internet. Confira a conexão.', 'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns minutos.'}[e?.code] || e?.message || 'Não foi possível entrar.');
   f.addEventListener('submit', async ev => {
     ev.preventDefault();
     if (modo === 'erro') { portao('espera', 'Carregando seus alunos…'); if (!usuario) return iniciar(); global.APTeacherSync?.sync(); return; }
@@ -180,6 +256,14 @@
     enviar.disabled = true; msg.dataset.tipo = ''; msg.textContent = 'Entrando…';
     try { await carregar(); await sdk.signInWithEmailAndPassword(auth, email, senha); $('apPresSenha').value = ''; }
     catch (e) { enviar.disabled = false; msg.dataset.tipo = 'erro'; msg.textContent = falha(e); }
+  });
+  google.addEventListener('click', async () => {
+    google.disabled = enviar.disabled = true; msg.dataset.tipo = ''; msg.textContent = 'Abrindo o Google…';
+    try {
+      if (!auth) await carregar();
+      const p = new sdk.GoogleAuthProvider(); p.setCustomParameters({prompt: 'select_account'});
+      await sdk.signInWithPopup(auth, p, sdk.browserPopupRedirectResolver);
+    } catch (e) { google.disabled = enviar.disabled = false; msg.dataset.tipo = 'erro'; msg.textContent = falha(e); }
   });
   porta.querySelector('[data-ver]').addEventListener('click', ev => { const s = $('apPresSenha'), ver = s.type === 'password'; s.type = ver ? 'text' : 'password'; ev.target.textContent = ver ? 'Ocultar' : 'Mostrar'; ev.target.setAttribute('aria-pressed', String(ver)); });
   esqueci.addEventListener('click', async () => {
@@ -223,7 +307,7 @@
   async function iniciar() { try { if (!recebido()) await apagarBanco('agenda-teacher-sync-' + PROFESSOR); await carregar(); } catch (e) { if (!recebido()) portao('erro', falha(e)); else situacao('alerta', 'Sem conexão. O treino continua salvo neste celular.'); } }
   global.addEventListener('online', () => { ultimaConferencia = 0; if (!auth) iniciar(); });
 
-  global.APPresencialConta = Object.freeze({pular, sincronizou, aviso, sair, pendente,
+  global.APPresencialConta = Object.freeze({pular, sincronizou, aviso, sair, pendente, adiarFeedback,
     abrirConflito: () => global.APTeacherSync?.open(),
     agora: () => { ultimaConferencia = 0; if (assinada && !pendente()) conferir(); else global.APTeacherSync?.sync(); }});
   if (recebido()) portao(false); else portao('espera', '');

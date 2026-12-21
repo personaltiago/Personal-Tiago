@@ -1,1 +1,1 @@
-17e0a5d273bd2b229966d749be78abbbd176d872a580eb6d34bdd07d695cc5c3  index.html testado em conta-chrome.cjs (canal "presencial", ligado à conta, 21/12/2026)
+64c70eadc589662acb5fba7d99981f616bb799ea308f3a7d27dadbbdb5c6596b  index.html testado em conta-chrome.cjs (canal "presencial", feedbacks + cronômetro + Google, 21/12/2026)
