@@ -909,6 +909,14 @@
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "sim: Tiago, 22/12/2026: respondeu \"Sim\" à pergunta se a mensagem saiu certa e se o teste do aviso chegou. Sem print; o número da versão no aparelho não foi informado.",
       "validado": "em parte, no aparelho do Tiago (22/12/2026, com o APK 1.217): a mensagem da lista e o aviso de teste, segundo ele. A bateria do app está em \"Nenhuma restrição\" (print dele, 15:58). Falta o aviso de verdade, às 9h com o app fechado. iPhone não se aplica (só o app do professor)."
+    },
+    "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 agenda-horario-ocupado-pagamento 1.0.0 (área agenda, módulo prioridade) sobre a referência 1.12.408/514 (não depende de nenhuma outra correção: os dois blocos são os mesmos da 1.12.390 até a referência); muda só professor.html (ap-student-lesson-priority-css: antes 801340ce2461c2011b09089d7063d7258308cc8a55f0986b3ee30bca79bc114b, depois 69213df4ba2dbd7a02a4f959ee54db5f1661f8a95f2e9eb123ea5dc556b1f6c1; ap-student-lesson-priority: antes 1fc5dc5223f6fdf4b33ecea8ae2288a5c2e6c0c7ca65014a7b7ebf10d667edd0, depois ad691e382da0f89c47922d36e98fbb8aec101cbabb937ea83c048656e6cf17e1); SHA-256 42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50.",
+      "aprovado": "não: em 22/12/2026 o Tiago autorizou só preparar o PR em rascunho. Mesclar, assinar e publicar dependem da autorização final dele.",
+      "assinado": "não",
+      "publicado": "não se aplica: só o app do professor.",
+      "instalado": "não",
+      "validado": "não: testes automáticos, mecanismo real e Chromium (ver PR); Xiaomi não testado."
     }
   },
   "pendencias": [

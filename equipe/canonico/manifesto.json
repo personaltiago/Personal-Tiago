@@ -120,6 +120,7 @@
   "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json",
+  "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -11138,6 +11139,34 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-agenda-horario-ocupado-pagamento",
+   "arquivo": "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
+   "sha256": "42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50",
+   "titulo": "Horário ocupado quando o aluno paga",
+   "area": "agenda",
+   "modulo": "prioridade",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-lesson-priority-css",
+     "area": "agenda",
+     "antes": "801340ce2461c2011b09089d7063d7258308cc8a55f0986b3ee30bca79bc114b",
+     "depois": "69213df4ba2dbd7a02a4f959ee54db5f1661f8a95f2e9eb123ea5dc556b1f6c1",
+     "situacao_no_canonico": "aplicavel"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-lesson-priority",
+     "area": "agenda",
+     "antes": "1fc5dc5223f6fdf4b33ecea8ae2288a5c2e6c0c7ca65014a7b7ebf10d667edd0",
+     "depois": "ad691e382da0f89c47922d36e98fbb8aec101cbabb937ea83c048656e6cf17e1",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",
