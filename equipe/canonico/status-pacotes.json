@@ -872,17 +872,25 @@
     },
     "AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-padrao 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.403/509 (exige a #359 instalada); muda só professor.html (ap-student-archive-css: antes c2afd63651db2873ec1439b6d79e1769df648271ffd9ed16a5e0d7e5761d2d8f, depois c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304; ap-student-archive: antes 2959692d7f474c431d9afc987e9fe585c0c04cf463d8238c0f93491735e202eb, depois fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9); SHA-256 a36359be7f4c11178a3c96450fb70c255b0a19d9ed26f642cc444e25fafc343e.",
-      "aprovado": "não",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 22/12/2026 (\"pode mesclar o 360 e me mandar o arquivo\"); PR #360, merge cf7e857.",
+      "assinado": "sim: execução 51092941299, pré-lançamento conteudo-51092941299-1, 25.825 bytes, SHA-256 daf949c387c71ff45932ca4efcb36b5022a47796d2d889acc12a984652aa06d3.",
       "publicado": "não se aplica: só o app do professor.",
-      "instalado": "não",
-      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+      "instalado": "sim: print do Tiago de 22/12/2026 12:40, com a lista \"Ver todos\" aberta no aparelho dele.",
+      "validado": "em parte: no print, a lista e as cinco datas visíveis estão certas (inclusive 30/11 + 3 meses = 28/02). Mudar o prazo e abrir o WhatsApp não foram confirmados no aparelho."
     },
     "AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-icones-sem-releitura 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.403/509; muda só professor.html (ap-teacher-appearance: antes 9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771, depois 8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0); SHA-256 38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff.",
+      "aprovado": "sim: PR #361 mesclado na main em 22/12/2026 (16003c1), em outra sessão.",
+      "assinado": "sim: execução 51099851135, pré-lançamento conteudo-51099851135-1, 7919 bytes, SHA-256 20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f.",
+      "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+    },
+    "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-whatsapp 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.405/511 (exige a #360 instalada); muda só professor.html (ap-student-archive-css: antes c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304, depois 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2; ap-student-archive: antes fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9, depois 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7); SHA-256 d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea.",
       "aprovado": "não",
       "assinado": "não",
-      "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
+      "publicado": "não se aplica: só o app do professor.",
       "instalado": "não",
       "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
     }

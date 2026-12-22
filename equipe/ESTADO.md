@@ -1,5 +1,17 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Troca de treino: WhatsApp em cada aluno da lista (rascunho)
+
+- **Pedido do Tiago (com print da lista no aparelho):** ter o ícone do WhatsApp no aluno para mandar a mensagem quando chegar o prazo, e receber uma notificação no celular. Esta correção faz **só o ícone**. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json`, 26.437 bytes, SHA-256 `d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea`, gerado por `tools/troca-treino-whatsapp/gerar.cjs` sobre a referência 1.12.405/511. **Depende da #360** (mesmos dois blocos de `professor.html`): sem ela, o app recusa. Independe da #361.
+- **O que muda:** em “Ver todos”, cada aluno tem o botão do WhatsApp. No prazo, a conversa abre com a mensagem de troca; fora dele, sem ficha ou com “Não lembrar”, abre com “Olá, nome.”. Sem telefone, abre o cadastro do telefone. O botão do Painel ganha o mesmo ícone. “Ficha iniciada em” virou “Ficha de”, para caber na linha. Nenhum dado novo é gravado.
+- **Testes:** Chromium `navegador/troca-treino-whatsapp/troca-treino-whatsapp-chrome.cjs` 21/21; `mecanismo/rodar.py` aprovado (1.12.402 → 1.12.403; com a #361, 1.12.404; mesmas páginas nas duas ordens); demais resultados no PR. Xiaomi não testado.
+- **Instalar (depois de aprovada e assinada):** sobre a #360. **Reverter:** desinstalar só esta.
+
+**Notificação no celular: não cabe em correção de conteúdo.** O APK 1.216 só agenda aulas, mensalidades e descanso; o aviso do relógio (`AvisosRelogio`) aceita no máximo 2 horas e some em 2 minutos. Avisar com o app fechado exige código nativo e APK novo, que dependem da aprovação do Tiago.
+
+**Também registrado:** #360 aprovada, mesclada (`cf7e857`), assinada (execução 51092941299, SHA-256 `daf949c3…06d3`) e instalada (print de 12:40 com a lista aberta; as cinco datas visíveis conferem). #361 mesclada (`16003c1`) e assinada (execução 51099851135, SHA-256 `20159027…c06f`), instalação não confirmada. As duas entram em `COMPLEMENTOS`; a referência passa a 1.12.405/511.
+
 ## 22/12/2026 (Claude) · Ícones sem travar a tela (rascunho)
 
 - **Pedido do Tiago:** com o relatório do diagnóstico v3 (1.12.400/506), "o meu APK tá travando muito e cada vez que eu coloco uma pessoa mais [...] travar agarrar mais ainda". **Sem mesclar, assinar ou publicar.**
