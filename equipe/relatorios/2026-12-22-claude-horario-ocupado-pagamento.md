@@ -93,7 +93,7 @@ No celular não foi medido.
   passa (13 de 13) com `MARCAS_CONTROLE` apontando para uma versão sem as marcas; sem isso, reprova 1 de 13 porque o controle padrão virou a referência atual.
 
 ## Instalar e reverter (depois de aprovada e assinada)
-- Mais → Atualizações → Importar atualização. Não precisa de APK novo e não depende de nenhuma outra correção.
+- Mais → Atualizações → “Importar pacote completo” (o botão “Atualizações por área” não aceita este arquivo). Não precisa de APK novo e não depende de nenhuma outra correção.
 - **Reverter:** desinstalar só esta. As páginas voltam exatamente ao que eram. **Resolver antes os horários pendentes:** sem a correção, uma aula ainda
   pendente volta por cima da outra, como hoje. Aulas mudadas por "Outro horário" continuam no horário novo; as datas antigas do dia que mudou deixam de
   aparecer na agenda passada, mas os dados ficam guardados e voltam se a correção for reinstalada.
