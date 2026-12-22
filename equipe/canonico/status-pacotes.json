@@ -880,11 +880,11 @@
     },
     "AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-icones-sem-releitura 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.403/509; muda só professor.html (ap-teacher-appearance: antes 9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771, depois 8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0); SHA-256 38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff.",
-      "aprovado": "sim: PR #361 mesclado na main em 22/12/2026 (16003c1), em outra sessão.",
-      "assinado": "sim: execução 51099851135, pré-lançamento conteudo-51099851135-1, 7919 bytes, SHA-256 20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f.",
+      "aprovado": "sim: Tiago, 22/12/2026: \"Pode mesclar o #361 e me manda o link\" (PR #361, merge 16003c1).",
+      "assinado": "sim: execução 51099851135, pré-lançamento conteudo-51099851135-1, 7.919 bytes, SHA-256 20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f; igual ao arquivo da raiz sem a assinatura.",
       "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
-      "instalado": "não",
-      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+      "instalado": "sim: Tiago, 22/12/2026: \"Testei no Roxo Profundo 3D, pode registrar como instalada e fosco ainda\". Sem print; o número da versão no aparelho não foi informado.",
+      "validado": "parcial: no Xiaomi, o Tiago relatou \"aparentemente deu certo não tá travando mesmo\" (22/12/2026), no Roxo Profundo 3D com ícones foscos. Falta o relatório do diagnóstico depois de um dia de uso. iPhone não se aplica (só o app do professor)."
     },
     "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-whatsapp 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.405/511 (exige a #360 instalada); muda só professor.html (ap-student-archive-css: antes c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304, depois 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2; ap-student-archive: antes fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9, depois 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7); SHA-256 d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea.",
@@ -894,8 +894,16 @@
       "instalado": "não confirmado: arquivo entregue ao Tiago em 22/12/2026.",
       "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
     },
+    "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-dois-temas 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.405/511; muda só professor.html (ap-teacher-appearance-css: antes 89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28, depois 78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f; ap-teacher-appearance: antes 8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0, depois 2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502); SHA-256 d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e.",
+      "aprovado": "sim: Tiago, 22/12/2026: \"pode mesclar e me manda o arquivo assinado\" (PR #364, merge 564c811).",
+      "assinado": "sim: execução 51121240765, pré-lançamento conteudo-51121240765-1, 14.861 bytes, SHA-256 97993a35ab9cc3b103ff62bb963c4b3aca124e6ade272637cd5a451ebcea2510.",
+      "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
+      "instalado": "não confirmado.",
+      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+    },
     "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json": {
-      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-aviso 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.406/512 (exige a #363 instalada; o aviso só aparece com o APK 1.217); muda só professor.html (ap-student-archive-css: antes 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2, depois c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b; ap-student-archive: antes 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7, depois e24da6092bd04122d5f78d9bdf770ea8868a34bdc6c75782bc583a8883f314bb); SHA-256 16e53e33f997ee1f133d15ac8db8eec387635c99f25f34d5a3efe9e916b94ef8.",
+      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-aviso 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.407/513 (exige a #363 instalada; o aviso só aparece com o APK 1.217); muda só professor.html (ap-student-archive-css: antes 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2, depois c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b; ap-student-archive: antes 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7, depois e24da6092bd04122d5f78d9bdf770ea8868a34bdc6c75782bc583a8883f314bb); SHA-256 16e53e33f997ee1f133d15ac8db8eec387635c99f25f34d5a3efe9e916b94ef8.",
       "aprovado": "não",
       "assinado": "não",
       "publicado": "não se aplica: só o app do professor.",

@@ -1,5 +1,5 @@
 """Instala a correção professor-troca-treino-aviso com o UpdateAreaPatch REAL do ZIP do app, sobre a 1.12.402 com a #359, a #360 e a #363 e sobre o aparelho
-do Tiago (1.12.390 + as dez correções + a #359 + a #360 + a #363 = 1.12.403), com e sem a #361: recusa sem a #363, numeração, só professor.html muda, reimportação recusada e desinstalação. Sem rede, sem aparelho.
+do Tiago (1.12.390 + as dez correções + a #359 + a #360 + a #363 = 1.12.403), com e sem a #361 e a #364: recusa sem a #363, numeração, só professor.html muda, reimportação recusada e desinstalação. Sem rede, sem aparelho.
 Uso (da raiz, depois de python3 -I tools/montar-zip-android.py): python3 -I equipe/testes/navegador/troca-treino-aviso/mecanismo/rodar.py
 """
 import runpy, subprocess, sys, tempfile, zipfile
@@ -26,6 +26,7 @@ ARQUIVOS = ['AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.ag
             'AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json',
             'AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json',
             'AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json',
+            'AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json',
             'AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json']
 with tempfile.TemporaryDirectory() as t:
     t = Path(t)

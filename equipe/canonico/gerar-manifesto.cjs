@@ -217,6 +217,9 @@ const CORRECOES = [
   // Proposta em 22/12/2026 sobre a referência 1.12.403/509: tira o recálculo da página por ícone no acabamento fosco e no tema Deep (travamento
   // ao abrir telas e voltar ao app). Só ap-teacher-appearance (o trecho entra no fim). Gerada por tools/icones-sem-releitura/gerar.cjs.
   ['AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json', '38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff'],
+  // Proposta em 22/12/2026 sobre a referência 1.12.405/511: só os temas Metal 3D TL e Roxo Profundo 3D, sem "Cor dos cartões". Acréscimo no
+  // fim de ap-teacher-appearance e ap-teacher-appearance-css. Gerada por tools/dois-temas/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json', 'd9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e'],
   // Proposta em 22/12/2026 sobre a #359 (mesmos dois blocos). Só entra em COMPLEMENTOS depois de assinada.
   ['AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json', 'a36359be7f4c11178a3c96450fb70c255b0a19d9ed26f642cc444e25fafc343e'],
   // Proposta em 22/12/2026 sobre a #360 (mesmos dois blocos): WhatsApp em cada aluno da lista. Só entra em COMPLEMENTOS depois de assinada.
@@ -274,7 +277,8 @@ const COMPLEMENTOS = [
   // PRs #361 e #360, assinadas (execuções 51099851135 e 51092941299), em blocos diferentes. A #360 está instalada (print do Tiago, 22/12/2026 12:40).
   ['AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json', '1.12.402'],
   ['AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json', '1.12.402'],
-  // PR #363, assinada (execução 51118519382) em 22/12/2026. Instalação não confirmada.
+  // PRs #364 e #363, assinadas (execuções 51121240765 e 51118519382), em blocos diferentes. Instalação não confirmada.
+  ['AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json', '1.12.402'],
   ['AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json', '1.12.402'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).

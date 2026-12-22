@@ -7,7 +7,7 @@ import java.security.MessageDigest;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-// Aviso de troca de treino, sobre a 1.12.402 + #359 + #360 + #363 e sobre o aparelho do Tiago (1.12.403/509), com e sem a #361, com o UpdateAreaPatch REAL. Ver rodar.py.
+// Aviso de troca de treino, sobre a 1.12.402 + #359 + #360 + #363 e sobre o aparelho do Tiago (1.12.403/509), com e sem a #361 e a #364, com o UpdateAreaPatch REAL. Ver rodar.py.
 public final class TrocaTreinoAviso {
     static final String APP = "com.tiagolima.agendapersonal";
     static final int LIMIT = 32 * 1024 * 1024;
@@ -33,14 +33,14 @@ public final class TrocaTreinoAviso {
     public static void main(String[] a) throws Exception {
         JSONObject[] f = new JSONObject[a.length];
         for (int i = 0; i < a.length; i++) f[i] = new JSONObject(Files.readString(Path.of(a[i])));
-        JSONObject lembrete = f[12], padrao = f[13], icones = f[14], zap = f[15], novo = f[16], aparelho = f[0];
+        JSONObject lembrete = f[12], padrao = f[13], icones = f[14], zap = f[15], temas = f[16], novo = f[17], aparelho = f[0];
         for (int i = 1; i <= 10; i++) aparelho = UpdateAreaPatch.apply(aparelho, f[i], APP, LIMIT);
         aparelho = seq(aparelho, lembrete, padrao);
         try { seq(aparelho, novo); ok("sem a #363: recusada", false); }
         catch (Exception e) { ok("sem a #363: recusada: " + e.getMessage(), true); }
         aparelho = seq(aparelho, zap); JSONObject completo = seq(f[11], lembrete, padrao, zap);
         ok("aparelho do Tiago = 1.12.403/509", num(aparelho).equals("1.12.403/509") && paginas(aparelho).equals(paginas(completo)));
-        for (JSONObject antes : new JSONObject[]{completo, aparelho, seq(aparelho, icones)}) {
+        for (JSONObject antes : new JSONObject[]{completo, aparelho, seq(aparelho, icones), seq(aparelho, icones, temas)}) {
             JSONObject com = seq(antes, novo);
             boolean so = com.getInt("sequence") == antes.getInt("sequence") + 1;
             for (String p : new String[]{"index.html", "avaliacoes.html", "cadastro.html"}) so &= com.getJSONObject("files").getString(p).equals(antes.getJSONObject("files").getString(p));
@@ -50,7 +50,7 @@ public final class TrocaTreinoAviso {
             try { seq(com, novo); ok("reimportar recusado", false); }
             catch (Exception e) { ok("reimportar recusado: " + e.getMessage(), e.getMessage().contains("já está presente")); }
         }
-        ok("com a #361 antes ou depois: mesmas páginas", paginas(seq(aparelho, icones, novo)).equals(paginas(seq(aparelho, novo, icones))));
+        ok("com a #361 e a #364 antes ou depois: mesmas páginas", paginas(seq(aparelho, icones, temas, novo)).equals(paginas(seq(aparelho, novo, icones, temas))));
         if (falhas > 0) { System.out.println("REPROVADO " + falhas); System.exit(1); }
         System.out.println("APROVADO");
     }

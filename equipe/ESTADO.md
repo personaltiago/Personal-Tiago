@@ -3,14 +3,25 @@
 ## 22/12/2026 (Claude) · Troca de treino: aviso no celular às 9h (rascunho, precisa de APK novo)
 
 - **Pedido do Tiago:** ser avisado no celular quando o aluno completa o prazo, com o WhatsApp no aviso. Aprovou começar em rascunho, **sem gerar o APK**. **Sem mesclar, assinar, publicar ou gerar APK.**
-- **Duas partes, que só funcionam juntas:** o projeto Android 1.217 (`app-fonte/`) e a correção `AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json`, 30.134 bytes, SHA-256 `16e53e33f997ee1f133d15ac8db8eec387635c99f25f34d5a3efe9e916b94ef8`, gerada por `tools/troca-treino-aviso/gerar.cjs` sobre a referência 1.12.406/512. A correção **depende da #363** (mesmos dois blocos de `professor.html`). Sem o APK 1.217, nada muda na tela.
+- **Duas partes, que só funcionam juntas:** o projeto Android 1.217 (`app-fonte/`) e a correção `AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json`, 30.134 bytes, SHA-256 `16e53e33f997ee1f133d15ac8db8eec387635c99f25f34d5a3efe9e916b94ef8`, gerada por `tools/troca-treino-aviso/gerar.cjs` sobre a referência 1.12.407/513. A correção **depende da #363** (mesmos dois blocos de `professor.html`). Sem o APK 1.217, nada muda na tela.
 - **Android:** classes novas `AvisosTroca` e `AvisoTrocaReceiver`, canal “Troca de treino”, ícone e seis funções novas na ponte (`MainActivity`). Um único alarme, às 9h do próximo prazo. Alarmes de aula, mensalidade, descanso, relógio e cadastro **não mudam** (hashes conferidos em `verify_avisos_relogio.py`).
 - **Regras:** vários alunos no mesmo dia viram um aviso só, que abre a lista; um aluno só traz “Chamar no WhatsApp” com a mensagem pronta. Na tela bloqueada, sem o nome. “Já falei” ou ficha nova tira o aviso da barra. Celular desligado às 9h: sai um minuto depois de ligar, até as 21h. Notificação bloqueada: tenta de novo no dia seguinte, e a lista mostra “Liberar”. Quem já foi avisado não repete no mesmo prazo.
 - **Dados:** nome, telefone, data e mensagem ficam só no aparelho, na área privada do app. Nada vai ao Firebase nem ao aluno.
 - **Testes:** `tests/verify_avisos_troca.py` 64 verificações em três fusos; Chromium `navegador/troca-treino-aviso/troca-treino-aviso-chrome.cjs` 28/28; `mecanismo/rodar.py` aprovado (1.12.403 → 1.12.404); emulador Android 14 em `emulador-aviso-troca.yml`; demais resultados no PR. **Xiaomi não testado:** a economia de bateria pode segurar o aviso.
 - **Ordem para instalar (depois de aprovado):** APK 1.217 por cima do atual, depois a correção assinada; então “Ver todos → Testar”. **Reverter:** desinstalar só a correção; o APK 1.217 sozinho não avisa nada novo.
 
-**Também registrado:** #363 aprovada (“Pode”), mesclada (`4953ae8`) e assinada (execução 51118519382, SHA-256 `68fc3d76…072c`), instalação não confirmada. Entra em `COMPLEMENTOS`; a referência passa a 1.12.406/512.
+**Também registrado:** #363 aprovada (“Pode”), mesclada (`4953ae8`) e assinada (execução 51118519382, SHA-256 `68fc3d76…072c`), instalação não confirmada. #364 mesclada (`564c811`) e assinada (execução 51121240765, SHA-256 `97993a35…2510`), instalação não confirmada. As duas entram em `COMPLEMENTOS`; a referência passa a 1.12.407/513.
+
+## 22/12/2026 (Claude) · Só os temas Metal 3D e Roxo Profundo (rascunho)
+
+- **Pedido do Tiago:** deixar só os temas Metal 3D TL e Roxo Profundo 3D e tirar a opção "Todos os cartões coloridos". Mescla e assinatura aprovadas em 22/12/2026 ("pode mesclar e me manda o arquivo assinado"), PR #364.
+- **Arquivo:** `AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json`, 14.496 bytes, SHA-256 `d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e`, gerado por `tools/dois-temas/gerar.cjs` sobre a referência 1.12.405/511. **Depende da #361** (mesmo bloco `ap-teacher-appearance`) e do registro #362. Independe da #363 (blocos diferentes).
+- **Blocos:** só `professor.html / ap-teacher-appearance` e `ap-teacher-appearance-css` (área Professor, módulo Aparência), com acréscimo no fim. Nenhuma página do aluno muda.
+- **O que muda:** o Painel de cores e a tela "Personalizar" mostram só os dois temas; a seção "Cor dos cartões" sai inteira (sobraria uma opção só). Quem estiver em outro tema, ou nunca tiver escolhido, passa ao Roxo Profundo 3D; "colorido" salvo volta ao fundo do tema. As cores guardadas de cada tema e o acabamento dos ícones continuam.
+- **Código dos três temas retirados:** continua no app, só sai das telas. É compartilhado com os dois que ficam e não pesa na travada.
+- **Limite:** a tela "Personalizar" fica no `index.html`, que a correção por área não alcança nesse ponto; o painel esconde as opções lá quando abre. No primeiro cadastro de um professor novo, antes de abrir o painel, os cinco temas ainda aparecem. Só um pacote completo resolve.
+- **Testes:** Chromium `navegador/dois-temas/dois-temas-chrome.cjs` 36/36 (320 e 393 px); verificar-pacote, mecanismo real (133) e conferir-antes-de-assinar aprovados; autoteste 45/45; oficiais 18/18 com a correção aplicada; funcionalidades aprovado (2 avisos já existentes); raiz 119/119; com a #363 aplicada junto, as duas ordens dão as mesmas páginas. Xiaomi não testado.
+- **Instalar (depois de assinada):** Mais → Atualizações → Importar atualização. **Reverter:** desinstalar só esta; as opções voltam, mas o tema anterior precisa ser escolhido de novo. Enquanto ela estiver instalada, a #361 e a "Volta ao app sem repetição" não saem.
 
 ## 22/12/2026 (Claude) · Troca de treino: WhatsApp em cada aluno da lista (rascunho)
 
@@ -23,6 +34,16 @@
 **Notificação no celular: não cabe em correção de conteúdo.** O APK 1.216 só agenda aulas, mensalidades e descanso; o aviso do relógio (`AvisosRelogio`) aceita no máximo 2 horas e some em 2 minutos. Avisar com o app fechado exige código nativo e APK novo, que dependem da aprovação do Tiago.
 
 **Também registrado:** #360 aprovada, mesclada (`cf7e857`), assinada (execução 51092941299, SHA-256 `daf949c3…06d3`) e instalada (print de 12:40 com a lista aberta; as cinco datas visíveis conferem). #361 mesclada (`16003c1`) e assinada (execução 51099851135, SHA-256 `20159027…c06f`), instalação não confirmada. As duas entram em `COMPLEMENTOS`; a referência passa a 1.12.405/511.
+
+## 22/12/2026 (Claude) · Registro: ícones sem travar (#361) assinada e instalada
+
+- **#361:** aprovada pelo Tiago (“Pode mesclar o #361 e me manda o link”), mesclada (`16003c1`), assinada (execução 51099851135, SHA-256 `20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f`) e **instalada**: “Testei no Roxo Profundo 3D, pode registrar como instalada e fosco ainda”.
+- **Resultado no Xiaomi, relatado pelo Tiago:** “aparentemente deu certo não tá travando mesmo”. Sem medição ainda: falta o relatório do diagnóstico depois de um dia de uso. Sem print, e o número da versão no aparelho não foi informado.
+- **#360 (troca de treino):** mesclada (`cf7e857`) e assinada (execução 51092941299, SHA-256 `daf949c387c71ff45932ca4efcb36b5022a47796d2d889acc12a984652aa06d3`). Instalação confirmada depois, pelo print de 12:40 (seção acima).
+- As duas entram em `COMPLEMENTOS`: a referência passa a **1.12.405/511**, e a próxima livre é 1.12.406/512. O próximo pacote completo parte dela; sem a #361, o travamento volta.
+- Só registro: nenhum arquivo de conteúdo muda. O canônico continua 1.12.390.
+- Os geradores e testes da #360 e da #361 ficam presos à base em que foram feitos (1.12.403/509).
+- **Testes:** oficiais 18/18 na referência 1.12.405; mecanismo real aprovado; autoteste 45/45; raiz 117/117; funcionalidades aprovado (2 avisos já existentes); manifesto e inventário conferem.
 
 ## 22/12/2026 (Claude) · Ícones sem travar a tela (rascunho)
 

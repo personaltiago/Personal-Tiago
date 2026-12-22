@@ -15,11 +15,11 @@
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
   "arquivo": "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json",
   "sha256": "d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea",
-  "versao_efetiva": "1.12.406",
-  "sequencia_efetiva": 512,
-  "proxima_versao_livre": "1.12.407",
-  "proxima_sequencia_livre": 513,
-  "impressao": "b916f2a08feac727ef188fa7493b9619847344e0f4188c1aa85f1cf49699b15f"
+  "versao_efetiva": "1.12.407",
+  "sequencia_efetiva": 513,
+  "proxima_versao_livre": "1.12.408",
+  "proxima_sequencia_livre": 514,
+  "impressao": "25d5e620c895cf7135e55bff0659d015b77707654198aedb6de0b8d17dc09fb1"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -135,6 +135,7 @@
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
@@ -1989,11 +1990,11 @@
    "titulo": "Ícones sem travar a tela",
    "status": {
     "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-icones-sem-releitura 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.403/509; muda só professor.html (ap-teacher-appearance: antes 9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771, depois 8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0); SHA-256 38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff.",
-    "aprovado": "sim: PR #361 mesclado na main em 22/12/2026 (16003c1), em outra sessão.",
-    "assinado": "sim: execução 51099851135, pré-lançamento conteudo-51099851135-1, 7919 bytes, SHA-256 20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f.",
+    "aprovado": "sim: Tiago, 22/12/2026: \"Pode mesclar o #361 e me manda o link\" (PR #361, merge 16003c1).",
+    "assinado": "sim: execução 51099851135, pré-lançamento conteudo-51099851135-1, 7.919 bytes, SHA-256 20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f; igual ao arquivo da raiz sem a assinatura.",
     "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
-    "instalado": "não",
-    "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+    "instalado": "sim: Tiago, 22/12/2026: \"Testei no Roxo Profundo 3D, pode registrar como instalada e fosco ainda\". Sem print; o número da versão no aparelho não foi informado.",
+    "validado": "parcial: no Xiaomi, o Tiago relatou \"aparentemente deu certo não tá travando mesmo\" (22/12/2026), no Roxo Profundo 3D com ícones foscos. Falta o relatório do diagnóstico depois de um dia de uso. iPhone não se aplica (só o app do professor)."
    }
   },
   {
@@ -2019,6 +2020,25 @@
    "tipo": "complemento",
    "versao": "1.12.406",
    "sequencia": 512,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.402 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json",
+   "sha256": "d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e",
+   "origem": "main",
+   "base": "1.12.402",
+   "titulo": "Só os temas Metal 3D e Roxo Profundo",
+   "status": {
+    "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-dois-temas 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.405/511; muda só professor.html (ap-teacher-appearance-css: antes 89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28, depois 78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f; ap-teacher-appearance: antes 8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0, depois 2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502); SHA-256 d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e.",
+    "aprovado": "sim: Tiago, 22/12/2026: \"pode mesclar e me manda o arquivo assinado\" (PR #364, merge 564c811).",
+    "assinado": "sim: execução 51121240765, pré-lançamento conteudo-51121240765-1, 14.861 bytes, SHA-256 97993a35ab9cc3b103ff62bb963c4b3aca124e6ade272637cd5a451ebcea2510.",
+    "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
+    "instalado": "não confirmado.",
+    "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.407",
+   "sequencia": 513,
    "numeracao": "a do app ao instalar a correção sobre o 1.12.402 (instalada + 1)",
    "arquivo": "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json",
    "sha256": "d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea",
@@ -2970,7 +2990,7 @@
     "vezes": 1
    },
    "ap-teacher-appearance-css": {
-    "hash": "89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28",
+    "hash": "78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f",
     "area": "professor",
     "vezes": 1
    },
@@ -3245,7 +3265,7 @@
     "vezes": 1
    },
    "ap-teacher-appearance": {
-    "hash": "8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0",
+    "hash": "2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502",
     "area": "professor",
     "vezes": 1
    },
@@ -5108,6 +5128,10 @@
    {
     "hash": "89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f",
+    "desde": "Professor-Dois-Temas-Para-Revisar"
    }
   ],
   "professor.html|ap-registration-link-editor-css": [
@@ -5500,6 +5524,10 @@
    {
     "hash": "8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0",
     "desde": "Professor-Icones-Sem-Travar-Para-Revisar"
+   },
+   {
+    "hash": "2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502",
+    "desde": "Professor-Dois-Temas-Para-Revisar"
    }
   ],
   "professor.html|ap-sound-preview-js": [
@@ -10509,11 +10537,39 @@
    ]
   },
   {
-   "id": "complemento-professor-troca-treino-whatsapp",
-   "titulo": "Troca de treino: WhatsApp em cada aluno",
+   "id": "complemento-professor-dois-temas",
+   "titulo": "Só os temas Metal 3D e Roxo Profundo",
    "tipo": "complemento",
    "versao": "1.12.406",
    "sequencia": 512,
+   "arquivo": "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-appearance-css",
+     "area": "professor",
+     "antes": "89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28",
+     "depois": "78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-appearance",
+     "area": "professor",
+     "antes": "8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0",
+     "depois": "2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "complemento-professor-icones-sem-releitura"
+   ]
+  },
+  {
+   "id": "complemento-professor-troca-treino-whatsapp",
+   "titulo": "Troca de treino: WhatsApp em cada aluno",
+   "tipo": "complemento",
+   "versao": "1.12.407",
+   "sequencia": 513,
    "arquivo": "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json",
    "blocos": [
     {
@@ -10912,6 +10968,34 @@
      "area": "professor",
      "antes": "9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771",
      "depois": "8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0",
+     "situacao_no_canonico": "evoluida"
+    }
+   ],
+   "situacao_no_canonico": "evoluida"
+  },
+  {
+   "id": "correcao-professor-dois-temas",
+   "arquivo": "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json",
+   "sha256": "d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e",
+   "titulo": "Só os temas Metal 3D e Roxo Profundo",
+   "area": "professor",
+   "modulo": "aparencia",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-appearance-css",
+     "area": "professor",
+     "antes": "89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28",
+     "depois": "78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f",
+     "situacao_no_canonico": "presente"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-appearance",
+     "area": "professor",
+     "antes": "8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0",
+     "depois": "2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502",
      "situacao_no_canonico": "presente"
     }
    ],

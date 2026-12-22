@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "complemento-professor-troca-treino-padrao",
+    "impressao": "21e39b55844c2ef59a3926bfd004ad62e5bafe8da91faaf82aafe19a7cae6831"
+  },
+  "pedido": "Tiago, 22/12/2026: \"eu só uso esses dois temas aqui são só esses dois que eu quero\" (Metal 3D TL e Roxo Profundo 3D) e, sobre \"Todos os cartões coloridos\", \"eu quero que você remove ela\".",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026). Mesclagem e assinatura aprovadas por ele em 22/12/2026: \"pode mesclar e me manda o arquivo assinado\" (PR #364).",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-appearance-css",
+      "antes": "89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28",
+      "depois": "78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f",
+      "motivo": "Só acréscimo no fim do bloco (código atual intacto): esconde os temas Atual, Roxo Neon TL e Performance Pro e a \"Cor dos cartões\"."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-appearance",
+      "antes": "8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0",
+      "depois": "2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502",
+      "motivo": "Só acréscimo no fim do bloco (código atual intacto): esconde os temas Atual, Roxo Neon TL e Performance Pro e a \"Cor dos cartões\"."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
