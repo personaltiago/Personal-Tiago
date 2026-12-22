@@ -1,10 +1,10 @@
 {
   "base": {
-    "referencia": "complemento-professor-icones-sem-releitura",
+    "referencia": "complemento-professor-troca-treino-padrao",
     "impressao": "21e39b55844c2ef59a3926bfd004ad62e5bafe8da91faaf82aafe19a7cae6831"
   },
   "pedido": "Tiago, 22/12/2026: \"eu só uso esses dois temas aqui são só esses dois que eu quero\" (Metal 3D TL e Roxo Profundo 3D) e, sobre \"Todos os cartões coloridos\", \"eu quero que você remove ela\".",
-  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026). Só preparo em branch; mesclagem, assinatura e instalação aguardam aprovação dele.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026). Mesclagem e assinatura aprovadas por ele em 22/12/2026: \"pode mesclar e me manda o arquivo assinado\" (PR #364).",
   "alteracoes": [
     {
       "pagina": "professor.html",

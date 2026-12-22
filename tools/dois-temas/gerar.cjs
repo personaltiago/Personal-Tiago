@@ -35,7 +35,7 @@ if (process.argv.includes('--conferir')) {
   const motivo = 'Só acréscimo no fim do bloco (código atual intacto): esconde os temas Atual, Roxo Neon TL e Performance Pro e a "Cor dos cartões".';
   fs.writeFileSync('equipe/canonico/alteracoes-autorizadas/' + patch.id + '.json', JSON.stringify({base: {referencia: ref.id, impressao: ref.impressao},
     pedido: 'Tiago, 22/12/2026: "eu só uso esses dois temas aqui são só esses dois que eu quero" (Metal 3D TL e Roxo Profundo 3D) e, sobre "Todos os cartões coloridos", "eu quero que você remove ela".',
-    aprovado_por: 'Pedido de desenvolvimento do Tiago (22/12/2026). Só preparo em branch; mesclagem, assinatura e instalação aguardam aprovação dele.',
+    aprovado_por: 'Pedido de desenvolvimento do Tiago (22/12/2026). Mesclagem e assinatura aprovadas por ele em 22/12/2026: "pode mesclar e me manda o arquivo assinado" (PR #364).',
     alteracoes: changes.map(c => ({pagina: page, id: c.id, antes: c.before, depois: c.after, motivo})), remocoes: [], reversoes: []}, null, 2) + '\n');
   console.log(nome, L.sha256(bytes), Buffer.byteLength(bytes), 'bytes');
 }

@@ -220,8 +220,10 @@ const CORRECOES = [
   // Proposta em 22/12/2026 sobre a referência 1.12.405/511: só os temas Metal 3D TL e Roxo Profundo 3D, sem "Cor dos cartões". Acréscimo no
   // fim de ap-teacher-appearance e ap-teacher-appearance-css. Gerada por tools/dois-temas/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
   ['AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json', 'd9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e'],
-  // Proposta em 22/12/2026 sobre a #359 (mesmos dois blocos). Assinada: está em COMPLEMENTOS.
+  // Proposta em 22/12/2026 sobre a #359 (mesmos dois blocos). Só entra em COMPLEMENTOS depois de assinada.
   ['AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json', 'a36359be7f4c11178a3c96450fb70c255b0a19d9ed26f642cc444e25fafc343e'],
+  // Proposta em 22/12/2026 sobre a #360 (mesmos dois blocos): WhatsApp em cada aluno da lista. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json', 'd4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
@@ -270,10 +272,9 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json', '1.12.390'],
   // PR #359, assinada (execução 51084475569) e instalada pelo Tiago em 22/12/2026 (print: 1.12.401 em uso).
   ['AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json', '1.12.402'],
-  // PR #360, assinada (execução 51092941299), instalação não confirmada. Entra para o próximo pacote completo não perder o que já foi assinado.
-  ['AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json', '1.12.402'],
-  // PR #361, assinada (execução 51099851135) e instalada, segundo o Tiago (22/12/2026). Não depende da #360 (blocos diferentes).
+  // PRs #361 e #360, assinadas (execuções 51099851135 e 51092941299), em blocos diferentes. A #360 está instalada (print do Tiago, 22/12/2026 12:40).
   ['AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json', '1.12.402'],
+  ['AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json', '1.12.402'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
