@@ -1,1 +1,1 @@
-932d9032bad4a8d65efef74503e609aa93615359ab787f00d6aa57921761838c  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, abertura sem o painel do APK, sobre 1.12.395/501, 22/12/2026)
+5b666c2217269d20fa728560ebbada1ff816dde15953114dce8f5191a7d6e35b  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, logo da abertura sem salto, sobre 1.12.395/501, 22/12/2026)

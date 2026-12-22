@@ -40,14 +40,15 @@ const MANIFESTO = {
 };
 
 // Cortina de abertura: vale desde a primeira linha da página, antes de qualquer conteúdo. Mesmo fundo do manifesto e mesmo logo, no
-// tamanho e no lugar medidos na abertura do Android (288 px, no centro da tela inteira; a página começa abaixo da barra de status, daí
-// os 10 px). abertura-presencial.js a retira; se ele não rodar, ela some sozinha em 30 s.
-const CORTINA = '<style id="ap-presencial-cortina">html[data-ap-abrindo]{background:#08070c;overflow:hidden}'
+// tamanho e no lugar medidos no vídeo do Xiaomi do Tiago (imagem de 274 px, círculo de 222 px, no centro da tela inteira; a página
+// começa abaixo da barra de status, daí os 10 px). Ao sair, o logo cresce de leve enquanto a tela de treino aparece. abertura-presencial.js a retira; se ele não rodar, ela some sozinha em 30 s.
+const CORTINA = '<style id="ap-presencial-cortina">html[data-ap-abrindo]{background:#08070c;overflow:hidden!important;scrollbar-width:none}html[data-ap-abrindo]::-webkit-scrollbar{display:none}'
   + 'html[data-ap-abrindo]::before,html[data-ap-abrindo]::after{content:"";position:fixed;z-index:2147483647;animation:ap-cortina 1ms linear 30s forwards}'
   + 'html[data-ap-abrindo]::before{inset:0;background:#08070c}'
-  + 'html[data-ap-abrindo]::after{left:50%;top:calc(50% - 10px);width:288px;height:288px;margin:-144px 0 0 -144px;clip-path:circle(120px);background:url(data:image/webp;base64,'
+  + 'html[data-ap-abrindo]::after{left:50%;top:calc(50% - 10px);width:274px;height:274px;margin:-137px 0 0 -137px;clip-path:circle(111px);background:url(data:image/webp;base64,'
   + fs.readFileSync(path.join(__dirname, 'abertura.webp')).toString('base64') + ') center/100% 100%}'
-  + 'html[data-ap-abrindo=saindo]::before,html[data-ap-abrindo=saindo]::after{opacity:0;transition:opacity .2s ease-out;pointer-events:none}'
+  + 'html[data-ap-abrindo=saindo]::before,html[data-ap-abrindo=saindo]::after{opacity:0;transition:opacity .28s ease-out,transform .28s ease-out;pointer-events:none}'
+  + '@media (prefers-reduced-motion:no-preference){html[data-ap-abrindo=saindo]::after{transform:scale(1.18)}}'
   + '@keyframes ap-cortina{to{visibility:hidden}}</style><script>document.documentElement.setAttribute("data-ap-abrindo","")</script>';
 
 function pagina() {

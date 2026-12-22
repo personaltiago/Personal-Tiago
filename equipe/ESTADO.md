@@ -1,5 +1,13 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · App presencial: logo da abertura sem salto
+
+- Relato do Tiago, com vídeo: na entrada o logo dá "uma expandido numa piscada para o lado"; pediu que ele aumente e já abra a tela.
+- Causa: o logo da página era 5% maior que o da abertura do Android. Medido no vídeo e corrigido: imagem de 274 px, círculo de 222 px (diferença menor que 1 px).
+- Ao sair, o logo cresce de leve enquanto a tela de treino aparece (0,28 s). A barra de rolagem não aparece mais durante a abertura.
+- Página: SHA-256 `5b666c22…e35b`, sobre 1.12.395/501. Testes: `conta-chrome.cjs` 116/116; `presencial-chrome.cjs` 14/14. **Falta no Xiaomi.** O tamanho foi medido só nesse aparelho.
+- Reverter: voltar `tools/professor-presencial/` ao commit `0478c65`.
+
 ## 22/12/2026 (Claude) · App presencial: abertura sem mostrar o painel do APK
 
 - Relato do Tiago, com vídeo: "ele entra e ele tipo mostra uma coisa e depois vai pra outra".
@@ -15,7 +23,7 @@
 - Causa: o som de fim da aula do APK fica só no armazenamento do Android (`AudioSettings`, tipo `timer`); não vai para a conta, então o site não tem como recebê-lo.
 - Agora: Ajustes (botão TL) → **Toque do fim da aula**: escolher o áudio uma vez (até 8 MB), ouvir, trocar ou voltar ao padrão. Fica só neste celular (IndexedDB `ap-presencial-toque`), inclusive depois de sair da conta. Repete até encerrar, por no máximo 2 min, como a notificação do APK. O áudio gerado passou de 16 para 32 kHz.
 - Mudam `descanso-presencial.js` e `modo-presencial.js`; nenhum bloco `ap-*`, APK, conta ou site dos alunos. Página: SHA-256 `f1387e6e…79ea`, sobre 1.12.395/501.
-- Testes: `conta-chrome.cjs` 107/107 (parte nova `toque`, 14); `presencial-chrome.cjs` 14/14. **Falta no Xiaomi:** o toque escolhido.
+- Testes: `conta-chrome.cjs` 107/107 (parte nova `toque`, 14); `presencial-chrome.cjs` 14/14. Xiaomi: o Tiago confirmou o toque escolhido no fim da aula (22/12/2026).
 - Reverter: voltar `tools/professor-presencial/` ao commit `bc0ec1b`.
 
 ## 21/12/2026 (Claude) · App presencial: despertador do fim da aula

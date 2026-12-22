@@ -7,7 +7,7 @@
   const emblema = () => { const e = doc.querySelector('.brand .ap-app-symbol'); return !e || !!e.style.getPropertyValue('--ap-sym-img'); };
   function sair() {
     raiz.setAttribute('data-ap-abrindo', 'saindo');
-    setTimeout(() => raiz.removeAttribute('data-ap-abrindo'), 220);
+    setTimeout(() => raiz.removeAttribute('data-ap-abrindo'), 300);
   }
   function esperar() {
     const limite = Date.now() + 1200; // o emblema nunca segura a entrada por mais que isso
