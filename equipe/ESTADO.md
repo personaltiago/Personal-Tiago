@@ -1,5 +1,16 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Só os temas Metal 3D e Roxo Profundo (rascunho)
+
+- **Pedido do Tiago:** deixar só os temas Metal 3D TL e Roxo Profundo 3D e tirar a opção "Todos os cartões coloridos". Mescla e assinatura aprovadas em 22/12/2026 ("pode mesclar e me manda o arquivo assinado"), PR #364.
+- **Arquivo:** `AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json`, 14.496 bytes, SHA-256 `d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e`, gerado por `tools/dois-temas/gerar.cjs` sobre a referência 1.12.405/511. **Depende da #361** (mesmo bloco `ap-teacher-appearance`) e do registro #362. Independe da #363 (blocos diferentes).
+- **Blocos:** só `professor.html / ap-teacher-appearance` e `ap-teacher-appearance-css` (área Professor, módulo Aparência), com acréscimo no fim. Nenhuma página do aluno muda.
+- **O que muda:** o Painel de cores e a tela "Personalizar" mostram só os dois temas; a seção "Cor dos cartões" sai inteira (sobraria uma opção só). Quem estiver em outro tema, ou nunca tiver escolhido, passa ao Roxo Profundo 3D; "colorido" salvo volta ao fundo do tema. As cores guardadas de cada tema e o acabamento dos ícones continuam.
+- **Código dos três temas retirados:** continua no app, só sai das telas. É compartilhado com os dois que ficam e não pesa na travada.
+- **Limite:** a tela "Personalizar" fica no `index.html`, que a correção por área não alcança nesse ponto; o painel esconde as opções lá quando abre. No primeiro cadastro de um professor novo, antes de abrir o painel, os cinco temas ainda aparecem. Só um pacote completo resolve.
+- **Testes:** Chromium `navegador/dois-temas/dois-temas-chrome.cjs` 36/36 (320 e 393 px); verificar-pacote, mecanismo real (133) e conferir-antes-de-assinar aprovados; autoteste 45/45; oficiais 18/18 com a correção aplicada; funcionalidades aprovado (2 avisos já existentes); raiz 119/119; com a #363 aplicada junto, as duas ordens dão as mesmas páginas. Xiaomi não testado.
+- **Instalar (depois de assinada):** Mais → Atualizações → Importar atualização. **Reverter:** desinstalar só esta; as opções voltam, mas o tema anterior precisa ser escolhido de novo. Enquanto ela estiver instalada, a #361 e a "Volta ao app sem repetição" não saem.
+
 ## 22/12/2026 (Claude) · Troca de treino: WhatsApp em cada aluno da lista (rascunho)
 
 - **Pedido do Tiago (com print da lista no aparelho):** ter o ícone do WhatsApp no aluno para mandar a mensagem quando chegar o prazo, e receber uma notificação no celular. Esta correção faz **só o ícone**. **Sem mesclar, assinar ou publicar.**
@@ -11,6 +22,16 @@
 **Notificação no celular: não cabe em correção de conteúdo.** O APK 1.216 só agenda aulas, mensalidades e descanso; o aviso do relógio (`AvisosRelogio`) aceita no máximo 2 horas e some em 2 minutos. Avisar com o app fechado exige código nativo e APK novo, que dependem da aprovação do Tiago.
 
 **Também registrado:** #360 aprovada, mesclada (`cf7e857`), assinada (execução 51092941299, SHA-256 `daf949c3…06d3`) e instalada (print de 12:40 com a lista aberta; as cinco datas visíveis conferem). #361 mesclada (`16003c1`) e assinada (execução 51099851135, SHA-256 `20159027…c06f`), instalação não confirmada. As duas entram em `COMPLEMENTOS`; a referência passa a 1.12.405/511.
+
+## 22/12/2026 (Claude) · Registro: ícones sem travar (#361) assinada e instalada
+
+- **#361:** aprovada pelo Tiago (“Pode mesclar o #361 e me manda o link”), mesclada (`16003c1`), assinada (execução 51099851135, SHA-256 `20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f`) e **instalada**: “Testei no Roxo Profundo 3D, pode registrar como instalada e fosco ainda”.
+- **Resultado no Xiaomi, relatado pelo Tiago:** “aparentemente deu certo não tá travando mesmo”. Sem medição ainda: falta o relatório do diagnóstico depois de um dia de uso. Sem print, e o número da versão no aparelho não foi informado.
+- **#360 (troca de treino):** mesclada (`cf7e857`) e assinada (execução 51092941299, SHA-256 `daf949c387c71ff45932ca4efcb36b5022a47796d2d889acc12a984652aa06d3`). Instalação confirmada depois, pelo print de 12:40 (seção acima).
+- As duas entram em `COMPLEMENTOS`: a referência passa a **1.12.405/511**, e a próxima livre é 1.12.406/512. O próximo pacote completo parte dela; sem a #361, o travamento volta.
+- Só registro: nenhum arquivo de conteúdo muda. O canônico continua 1.12.390.
+- Os geradores e testes da #360 e da #361 ficam presos à base em que foram feitos (1.12.403/509).
+- **Testes:** oficiais 18/18 na referência 1.12.405; mecanismo real aprovado; autoteste 45/45; raiz 117/117; funcionalidades aprovado (2 avisos já existentes); manifesto e inventário conferem.
 
 ## 22/12/2026 (Claude) · Ícones sem travar a tela (rascunho)
 
