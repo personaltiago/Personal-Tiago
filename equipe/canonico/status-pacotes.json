@@ -825,6 +825,14 @@
     "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-diagnostico-app 1.0.0 (área professor, módulo painel) sobre a referência 1.12.395/501; muda só ap-more-organization em professor.html (troca o trecho do diagnóstico #347; código da tela intacto); SHA-256 ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166; antes f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811, depois 487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a. Gerada por tools/diagnostico-app/gerar.cjs. No aparelho leva à versão instalada + 1.",
       "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar o registro e mesclar e assinar o diagnóstico\" (PRs #351 e #352). Sem publicação para os alunos (correção só do professor).",
+      "assinado": "sim: execução 50895788871, pré-lançamento conteudo-50895788871-1, arquivo assinado SHA-256 b53e10fcc2e985cf5f20839a08efca923ec848e6aa0d7a433642ce5b1ef713fc; assinatura conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura (PR #352).",
+      "publicado": "não: só professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+    },
+    "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-feedback-sem-pressa 1.0.0 (área evolucao, módulo feedback) sobre a referência 1.12.395/501; muda só ap-feedback-teacher em professor.html; SHA-256 7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0; antes ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1, depois 4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87. Gerada por tools/feedback-sem-pressa/gerar.cjs. No aparelho leva à versão instalada + 1.",
+      "aprovado": "não: rascunho pedido pelo Tiago (21/12/2026): \"Não assine nem publique\".",
       "assinado": "não",
       "publicado": "não: só professor; não vai para o site do aluno.",
       "instalado": "não",
