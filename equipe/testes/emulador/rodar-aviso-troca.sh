@@ -3,7 +3,9 @@
 set -u
 P=com.tiagolima.agendapersonal; R=$P.test/androidx.test.runner.AndroidJUnitRunner; FALHAS=0
 ok() { if [ "$2" = 1 ]; then echo "OK     $1"; else echo "FALHOU $1"; FALHAS=$((FALHAS + 1)); fi; }
-alarme() { adb shell dumpsys alarm | grep -c "AVISO_TROCA" || true; }
+# Horário do alarme PENDENTE, ou nada. O dumpsys também lista alarmes cancelados e estatísticas; só os pendentes têm "origWhen" logo abaixo.
+alarme() { adb shell dumpsys alarm | tr -d '\r' | grep -A1 "^ *tag=\*walarm\*:$P.AVISO_TROCA" | grep -o "origWhen=[0-9-]* [0-9:]*" | cut -d= -f2 | sort -u; }
+conferir_alarme() { local a; a="$(alarme)"; echo "       pendente: ${a:-nenhum}"; [ "$a" = "$2" ]; ok "$1" $((1 - $?)); }
 na_barra() { adb shell dumpsys notification --noredact | grep -A60 "pkg=$P" | grep -F "$1" | head -1; }
 esperar() { for _ in $(seq 1 "$2"); do [ -n "$(na_barra "$1")" ] && return 0; sleep 2; done; return 1; }
 
@@ -14,12 +16,19 @@ adb shell appops set $P SCHEDULE_EXACT_ALARM allow
 adb shell settings put global auto_time 0
 adb logcat -c
 adb shell am instrument -w -r -e class "$P.AvisoTrocaSimulation" "$R" | tee /tmp/troca.txt
-grep -q "^OK (4 tests)" /tmp/troca.txt; ok "instrumentação: teste, WhatsApp, ponte, toque e marcação (4)" $((1 - $?))
+grep -q "^OK (5 tests)" /tmp/troca.txt; ok "instrumentação: teste, WhatsApp, ponte, toque, recentes e marcação (5)" $((1 - $?))
+NOVE="$(adb shell "date -d @\$((\$(date +%s) + 86400)) +%Y-%m-%d" | tr -d '\r') 09:00:00"
 
 echo "===== Atualizar o app por cima, com ele fechado"
-ok "alarme marcado para amanhã" $(( $(alarme) > 0 ))
+conferir_alarme "CONTROLE: a instrumentação para o app à força, e o Android apaga os alarmes" ""
 adb install -r -g "$APP_APK"; sleep 8
-ok "depois de atualizar o app, o alarme continua marcado" $(( $(alarme) > 0 ))
+conferir_alarme "depois de atualizar o app, o alarme volta sozinho para as 9h" "$NOVE"
+
+echo "===== Ligar o celular: o Android esquece os alarmes e avisa o app"
+adb shell am force-stop $P; sleep 2
+conferir_alarme "CONTROLE: parado, sem alarme" ""
+adb shell am broadcast --include-stopped-packages -a android.intent.action.BOOT_COMPLETED -p $P >/dev/null; sleep 6
+conferir_alarme "ao ligar, o alarme volta sozinho" "$NOVE"
 
 echo "===== 9h de amanhã, com o app fechado"
 adb shell am kill $P; adb shell input keyevent KEYCODE_HOME; adb shell input keyevent KEYCODE_SLEEP; sleep 2

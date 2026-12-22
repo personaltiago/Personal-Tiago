@@ -6,6 +6,7 @@ import android.app.Notification;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.os.PowerManager;
 import android.service.notification.StatusBarNotification;
@@ -120,7 +121,38 @@ public class AvisoTrocaSimulation {
             assertEquals("o sinal do toque não chegou à página", "1", avaliar(web.get(), "window.__sinal"));
             assertEquals("o toque não chegou à ponte", "true", avaliar(web.get(), "window.Android.takeSwapNoticeOpen()"));
             assertEquals("o toque precisa valer uma vez só", "false", avaliar(web.get(), "window.Android.takeSwapNoticeOpen()"));
+            devolverIntent(scenario, launch);
         }
+    }
+
+    /** App fechado: o toque no aviso abre a lista; sair com "voltar" e reabrir pelos recentes (o Android reenvia o mesmo pedido) não. */
+    @Test public void d_abrirFechadoERecentes() throws Exception {
+        assertEquals("toque com o app fechado", "true", abrirPeloAviso(0));
+        assertEquals("reaberto pelos recentes", "false", abrirPeloAviso(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY));
+    }
+
+    private String abrirPeloAviso(int marca) throws Exception {
+        Intent toque = new Intent().setClassName(PKG, PKG + ".MainActivity").setData(Uri.parse("agenda-personal://troca/teste"))
+                .putExtra("agenda_troca_abrir", "lista").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK | marca);
+        try (ActivityScenario<Activity> scenario = ActivityScenario.launch(toque)) {
+            AtomicReference<WebView> web = new AtomicReference<>();
+            AtomicReference<Integer> marcas = new AtomicReference<>(0);
+            for (int i = 0; i < 40; i++) {
+                scenario.onActivity(activity -> { web.set(findWebView(activity)); marcas.set(activity.getIntent().getFlags()); });
+                if (web.get() != null && "true".equals(avaliar(web.get(), "!!(window.Android&&Android.takeSwapNoticeOpen)"))) break;
+                Thread.sleep(500);
+            }
+            assertEquals("o Android precisa entregar a marca dos recentes", marca, marcas.get() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY);
+            return avaliar(web.get(), "window.Android.takeSwapNoticeOpen()");
+        }
+    }
+
+    /**
+     * O toque troca o Intent da tela (onNewIntent + setIntent), e o ActivityScenario só acompanha a tela que ele abriu pelo Intent dela.
+     * Sem devolver o original, ele não vê a tela fechar e reprova por engano.
+     */
+    private static void devolverIntent(ActivityScenario<Activity> scenario, Intent original) {
+        scenario.onActivity(activity -> activity.setIntent(new Intent(original)));
     }
 
     /** Deixa um prazo de amanhã marcado para o rodar-aviso-troca.sh conferir com o app fechado. */

@@ -142,6 +142,7 @@ public static void main(String[] a)throws Exception{
 
  // 10. Toque, estado e configurações.
  Intent abrir=new Intent("x").putExtra("agenda_troca_abrir","lista");check(AvisosTroca.abertura(abrir)&&!AvisosTroca.abertura(abrir)&&!AvisosTroca.abertura(null),"o toque vale uma vez");
+ Intent recentes=new Intent("x").putExtra("agenda_troca_abrir","lista").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY);check(!AvisosTroca.abertura(recentes),"reabrir pelos recentes não repete o toque");
  JSONObject e=new JSONObject(AvisosTroca.status(t));check(e.getInt("versao")==1&&e.optBoolean("liberado")&&e.getLong("quando")==as(f,9,0)&&e.getInt("alunos")==1,"estado");
  check(AvisosTroca.numero("+55 69 90000-0000").equals("5569900000000")&&AvisosTroca.numero("69 3000-0000").equals("556930000000")&&AvisosTroca.numero(null).isEmpty(),"telefone");
  Activity act=new Activity();AvisosTroca.abrirConfiguracoes(act);check(act.started.get(0).action.equals("android.settings.APP_NOTIFICATION_SETTINGS"),"abre as notificações do app");
@@ -162,7 +163,7 @@ def stubs():
         'public static String encode(String t){return java.net.URLEncoder.encode(t,java.nio.charset.StandardCharsets.UTF_8).replace("+","%20").replace("%21","!");}public String toString()')
     s['android/content/Intent.java'] = trocar(s['android/content/Intent.java'], 'public String action;', '''public static final String ACTION_VIEW="android.intent.action.VIEW",ACTION_BOOT_COMPLETED="android.intent.action.BOOT_COMPLETED",
 ACTION_MY_PACKAGE_REPLACED="android.intent.action.MY_PACKAGE_REPLACED",ACTION_TIME_CHANGED="android.intent.action.TIME_SET",ACTION_TIMEZONE_CHANGED="android.intent.action.TIMEZONE_CHANGED";
-public Intent(String a,android.net.Uri d){this(a);data=d;}public void removeExtra(String k){extras.remove(k);}public String action;''')
+public Intent(String a,android.net.Uri d){this(a);data=d;}public void removeExtra(String k){extras.remove(k);}public static final int FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY=0x00100000;public int getFlags(){return flags;}public String action;''')
     s['android/graphics/drawable/Icon.java'] = 'package android.graphics.drawable;public class Icon{}'
     n = trocar(s['android/app/Notification.java'], 'public String channel,', '''public final java.util.List<Action> actions=new java.util.ArrayList<>();
 public static class Action{public String title;public PendingIntent intent;public static class Builder{private final Action a=new Action();public Builder(android.graphics.drawable.Icon i,CharSequence t,PendingIntent p){a.title=String.valueOf(t);a.intent=p;}public Action build(){return a;}}}

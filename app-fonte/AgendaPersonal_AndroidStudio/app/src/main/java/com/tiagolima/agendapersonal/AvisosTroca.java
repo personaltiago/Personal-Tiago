@@ -353,9 +353,13 @@ final class AvisosTroca {
         return digitos.length() == 10 || digitos.length() == 11 ? "55" + digitos : digitos;
     }
 
-    /** Verdadeiro quando o app foi aberto pelo toque neste aviso. Tira o extra para não repetir. */
+    /**
+     * Verdadeiro quando o app foi aberto pelo toque neste aviso. Tira o extra para não repetir. Quem sai com "voltar" e reabre pelos
+     * aplicativos recentes recebe do Android o mesmo pedido de antes: isso não é um toque novo.
+     */
     static boolean abertura(Intent intent) {
         if (intent == null || !"lista".equals(intent.getStringExtra(EXTRA_ABRIR))) return false;
+        if ((intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return false;
         intent.removeExtra(EXTRA_ABRIR);
         return true;
     }
