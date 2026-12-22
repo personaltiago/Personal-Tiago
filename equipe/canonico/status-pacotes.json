@@ -869,6 +869,14 @@
       "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
       "instalado": "não",
       "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+    },
+    "AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-icones-sem-releitura 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.402/508; muda só professor.html (ap-teacher-appearance: antes 9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771, depois 8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0); SHA-256 38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
     }
   },
   "pendencias": [
