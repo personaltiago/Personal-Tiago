@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Registro: 1.12.402 publicada no site do aluno
+
+- Fluxo “Publicar site do aluno”, execução 51052325994: sucesso, “Deploy complete”. Autorizada pelo Tiago (“pode fazer”). Não validada em aparelho de aluno.
+- **Voltar atrás:** o mesmo fluxo com `1.12.382`.
+- Cinco minutos antes, uma execução pela conta do Tiago (51051318651) pediu a **1.12.400** e falhou sem mudar o site: esse número é o das correções por área somadas, não um pacote completo. O print de 08:12 confirma o aparelho em 1.12.400.
+- **Conteúdo do aparelho conferido (print de 08:13):** ao importar a 1.12.402, o app respondeu que o conteúdo já está instalado. O aparelho tem as dez correções, e a pendência da 1.12.395 está resolvida: por eliminação, foi a #342.
+
 ## 22/12/2026 (Claude) · Registro: 1.12.402/508 aprovada e assinada
 
 - **Aprovada pelo Tiago (22/12):** mesclar o #356, mesclar este registro e publicar para todos os alunos (“pode fazer”); se der problema, voltar à anterior.
