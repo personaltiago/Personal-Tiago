@@ -204,6 +204,9 @@ const CORRECOES = [
   // Proposta em 21/12/2026 sobre a referência 1.12.395/501: a busca automática de feedbacks deixa de rodar a cada 30 s (15 min com o painel
   // fechado, 2 min aberto), no treino, no descanso e logo ao desbloquear. Só ap-feedback-teacher. Gerada por tools/feedback-sem-pressa/gerar.cjs.
   ['AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json', '7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0'],
+  // Proposta em 22/12/2026 sobre a referência 1.12.395/501: exercício trocado pelo Editar (mesmo id, outro nome) tem evolução própria, no
+  // professor e no aluno. ap-progress-sync-source (index) e ap-teacher-student-progress (professor). Gerada por tools/evolucao-separa-troca/gerar.cjs.
+  ['AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json', '1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
