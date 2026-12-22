@@ -3,8 +3,8 @@
     "referencia": "complemento-professor-troca-treino-whatsapp",
     "impressao": "25d5e620c895cf7135e55bff0659d015b77707654198aedb6de0b8d17dc09fb1"
   },
-  "pedido": "Tiago, 22/12/2026: ser avisado no celular quando o aluno completa o prazo com a mesma ficha, com o WhatsApp no aviso. Aprovou começar a notificação das 9h em rascunho, sem gerar o APK.",
-  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem publicar.",
+  "pedido": "Tiago, 22/12/2026: ser avisado no celular quando o aluno completa o prazo com a mesma ficha, com o WhatsApp no aviso. Com um vídeo da lista instalada: \"Não tá evoluindo a mensagem certa\" (o WhatsApp de quem ainda não está no prazo abria com \"Olá, nome.\", não com a mensagem de troca).",
+  "aprovado_por": "Tiago, 22/12/2026: \"se passar tudo, pode mesclar o 365 e gerar o APK\". A mensagem da lista foi pedida por ele depois disso, no mesmo dia.",
   "alteracoes": [
     {
       "pagina": "professor.html",
@@ -17,7 +17,7 @@
       "pagina": "professor.html",
       "id": "ap-student-archive",
       "antes": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7",
-      "depois": "e24da6092bd04122d5f78d9bdf770ea8868a34bdc6c75782bc583a8883f314bb",
+      "depois": "a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030",
       "motivo": "Só a parte do lembrete de troca de treino (#363), no fim do bloco. O resto do bloco fica igual."
     }
   ],

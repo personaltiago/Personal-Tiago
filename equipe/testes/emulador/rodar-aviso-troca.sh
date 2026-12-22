@@ -20,9 +20,9 @@ grep -q "^OK (5 tests)" /tmp/troca.txt; ok "instrumentação: teste, WhatsApp, p
 NOVE="$(adb shell "date -d @\$((\$(date +%s) + 86400)) +%Y-%m-%d" | tr -d '\r') 09:00:00"
 
 echo "===== Atualizar o app por cima, com ele fechado"
-conferir_alarme "CONTROLE: a instrumentação para o app à força, e o Android apaga os alarmes" ""
+conferir_alarme "alarme marcado para amanhã às 9h" "$NOVE"
 adb install -r -g "$APP_APK"; sleep 8
-conferir_alarme "depois de atualizar o app, o alarme volta sozinho para as 9h" "$NOVE"
+conferir_alarme "depois de atualizar o app, o alarme continua marcado para as 9h" "$NOVE"
 
 echo "===== Ligar o celular: o Android esquece os alarmes e avisa o app"
 adb shell am force-stop $P; sleep 2

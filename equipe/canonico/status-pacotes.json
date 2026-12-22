@@ -891,8 +891,8 @@
       "aprovado": "sim: Tiago, 22/12/2026 (\"Pode\"); PR #363, merge 4953ae8.",
       "assinado": "sim: execução 51118519382, pré-lançamento conteudo-51118519382-1, 26.802 bytes, SHA-256 68fc3d76e6a6ff40f768f93e032db3a7f8dd201a7ba9cd141ecf8aa15192072c.",
       "publicado": "não se aplica: só o app do professor.",
-      "instalado": "não confirmado: arquivo entregue ao Tiago em 22/12/2026.",
-      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+      "instalado": "sim: vídeo do Tiago de 22/12/2026, 13:31, com o ícone do WhatsApp em cada aluno da lista.",
+      "validado": "em parte: no vídeo, o ícone abre a conversa do aluno, mas quem ainda não está no prazo recebe só \"Olá, nome.\" O Tiago esperava a mensagem de troca; corrigido na professor-troca-treino-aviso (PR #365)."
     },
     "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-dois-temas 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.405/511; muda só professor.html (ap-teacher-appearance-css: antes 89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28, depois 78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f; ap-teacher-appearance: antes 8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0, depois 2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502); SHA-256 d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e.",
@@ -903,8 +903,8 @@
       "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
     },
     "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json": {
-      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-aviso 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.407/513 (exige a #363 instalada; o aviso só aparece com o APK 1.217); muda só professor.html (ap-student-archive-css: antes 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2, depois c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b; ap-student-archive: antes 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7, depois e24da6092bd04122d5f78d9bdf770ea8868a34bdc6c75782bc583a8883f314bb); SHA-256 16e53e33f997ee1f133d15ac8db8eec387635c99f25f34d5a3efe9e916b94ef8.",
-      "aprovado": "não",
+      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-aviso 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.407/513 (exige a #363 instalada; a mensagem da lista funciona em qualquer APK, o aviso só aparece com o 1.217); muda só professor.html (ap-student-archive-css: antes 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2, depois c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b; ap-student-archive: antes 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7, depois a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030); SHA-256 2cb011d3746346f2c84b444b903f6344c14de0b2e29a395ff07ca5bf814fa6da.",
+      "aprovado": "sim: Tiago, 22/12/2026: \"se passar tudo, pode mesclar o 365 e gerar o APK\" (PR #365). A mensagem da lista entrou depois, a pedido dele (vídeo de 13:31).",
       "assinado": "não",
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "não",

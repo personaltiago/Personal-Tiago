@@ -2050,8 +2050,8 @@
     "aprovado": "sim: Tiago, 22/12/2026 (\"Pode\"); PR #363, merge 4953ae8.",
     "assinado": "sim: execução 51118519382, pré-lançamento conteudo-51118519382-1, 26.802 bytes, SHA-256 68fc3d76e6a6ff40f768f93e032db3a7f8dd201a7ba9cd141ecf8aa15192072c.",
     "publicado": "não se aplica: só o app do professor.",
-    "instalado": "não confirmado: arquivo entregue ao Tiago em 22/12/2026.",
-    "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+    "instalado": "sim: vídeo do Tiago de 22/12/2026, 13:31, com o ícone do WhatsApp em cada aluno da lista.",
+    "validado": "em parte: no vídeo, o ícone abre a conversa do aluno, mas quem ainda não está no prazo recebe só \"Olá, nome.\" O Tiago esperava a mensagem de troca; corrigido na professor-troca-treino-aviso (PR #365)."
    }
   }
  ],
@@ -11060,8 +11060,8 @@
   {
    "id": "correcao-professor-troca-treino-aviso",
    "arquivo": "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json",
-   "sha256": "16e53e33f997ee1f133d15ac8db8eec387635c99f25f34d5a3efe9e916b94ef8",
-   "titulo": "Troca de treino: aviso no celular às 9h",
+   "sha256": "2cb011d3746346f2c84b444b903f6344c14de0b2e29a395ff07ca5bf814fa6da",
+   "titulo": "Troca de treino: mensagem certa e aviso às 9h",
    "area": "professor",
    "modulo": "alunos",
    "assinada_no_arquivo": false,
@@ -11079,7 +11079,7 @@
      "id": "ap-student-archive",
      "area": "professor",
      "antes": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7",
-     "depois": "e24da6092bd04122d5f78d9bdf770ea8868a34bdc6c75782bc583a8883f314bb",
+     "depois": "a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030",
      "situacao_no_canonico": "aplicavel"
     }
    ],

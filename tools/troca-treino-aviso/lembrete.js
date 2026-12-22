@@ -46,8 +46,14 @@
   }
   const modelo = () => String(state.trainerProfile?.workoutSwapMessage || '').trim() || PADRAO;
   function mensagem(aluno, s) {
-    const valores = {nome: String(aluno.name || '').trim().split(/\s+/)[0], tempo: tempo(s.passados)};
+    const valores = {nome: String(aluno.name || '').trim().split(/\s+/)[0], tempo: s.tempo || tempo(s.passados)};
     return modelo().replace(/\{(nome|tempo)\}/g, (_, campo) => valores[campo]);
+  }
+  // Há quanto tempo o aluno está com a ficha: em meses completos ou, no primeiro mês, em dias. Vazio se não há ficha já iniciada.
+  function haQuanto(inicio, hoje = iso(new Date())) {
+    if (!inicio || inicio >= hoje) return '';
+    const meses = mesesCompletos(inicio, hoje), dias = Math.round((Date.parse(hoje) - Date.parse(inicio)) / 864e5);
+    return meses ? tempo(meses) : dias === 1 ? '1 dia' : dias + ' dias';
   }
   function gravarAluno(sid, campos, texto) {
     return commitWorkoutChange({students: state.students.map(s => s.id === sid ? {...s, ...campos} : s)}, texto);
@@ -60,16 +66,19 @@
   function chamar(sid) {
     const aluno = studentById(sid), s = aluno && situacao(aluno); if (!s?.ficha) return;
     if (!String(aluno.phone || '').trim()) { openStudentProfile(sid); openStudentPhoneEditor(); return; }
-    const texto = mensagem(aluno, s);
+    abrirWhatsApp(aluno, mensagem(aluno, s));
+  }
+  function abrirWhatsApp(aluno, texto) {
     try { if (window.Android && Android.openWhatsAppMessage) { Android.openWhatsAppMessage(aluno.phone, texto); return; } } catch (_) {}
     let numero = aluno.phone.replace(/\D/g, ''); if (numero.length === 10 || numero.length === 11) numero = '55' + numero;
     window.open('https://wa.me/' + numero + '?text=' + encodeURIComponent(texto), '_blank');
   }
-  // Ícone da lista: no prazo leva a mensagem de troca; antes dele, só abre a conversa ("faz 3 meses" ainda não seria verdade).
+  // Ícone da lista: sempre a mensagem de troca, com o tempo que o aluno tem hoje, no prazo ou não. Sem ficha iniciada não há tempo para
+  // contar: só abre a conversa.
   function conversar(sid) {
     const aluno = studentById(sid); if (!aluno) return;
     if (!String(aluno.phone || '').trim()) { closeDialog('apTrocaTodos'); openStudentProfile(sid); openStudentPhoneEditor(); return; }
-    if (situacao(aluno)?.devido) chamar(sid); else openWhatsFor(sid);
+    const ha = haQuanto(fichaAtual(sid)?.startDate); if (ha) abrirWhatsApp(aluno, mensagem(aluno, {tempo: ha})); else openWhatsFor(sid);
   }
   function jaFalei(sid) {
     const aluno = studentById(sid), s = aluno && situacao(aluno); if (!s?.devido) return;
@@ -141,7 +150,7 @@
       janela = document.createElement('div'); janela.id = 'apTrocaTodos'; janela.className = 'dialog';
       janela.setAttribute('role', 'dialog'); janela.setAttribute('aria-modal', 'true'); janela.setAttribute('aria-labelledby', 'apTrocaTodosTitulo');
       janela.innerHTML = '<div class="sheet"><div class="sheet-head"><h3 id="apTrocaTodosTitulo">Troca de treino</h3><button class="close" type="button" aria-label="Fechar">×</button></div>' +
-        '<div class="note">O prazo conta do início da ficha atual. Todos começam com 3 meses; mude o de cada aluno aqui. No WhatsApp de quem está no prazo, a mensagem de troca já vai pronta.</div>' +
+        '<div class="note">O prazo conta do início da ficha atual. Todos começam com 3 meses; mude o de cada aluno aqui. O WhatsApp de cada aluno já abre com a mensagem de troca pronta.</div>' +
         '<button class="btn full ap-troca-editar" type="button">Editar mensagem do WhatsApp</button><div id="apTrocaAviso" class="ap-troca-aviso" hidden><span></span><button type="button"></button></div><div id="apTrocaLista"></div></div>';
       document.body.append(janela);
       janela.querySelector('.close').onclick = () => closeDialog('apTrocaTodos');
@@ -219,7 +228,7 @@
   };
   const painelOriginal = window.renderDashboard;
   window.renderDashboard = function () { const r = painelOriginal.apply(this, arguments); try { desenharPainel(); } catch (e) { console.warn('Lembrete de troca de treino', e); } return r; };
-  window.APTrocaTreino = Object.freeze({somarMeses, situacao, mensagem, PADRAO});
+  window.APTrocaTreino = Object.freeze({somarMeses, situacao, mensagem, haQuanto, PADRAO});
   if (currentScreen === 'dashboard') { try { desenharPainel(); } catch (_) {} }
   // Os prazos vão ao abrir (depois da partida, para não pesar) e ao sair do app, quando as mudanças já estão salvas.
   setTimeout(() => { mandarPrazos(); abrirPeloAviso(); }, 3000);

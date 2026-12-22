@@ -99,6 +99,28 @@ const ESTADO = {
   await foto(p4, '2-bloqueado'); await p4.locator('#apTrocaAviso button').tap(); conferir('Liberar abre os ajustes do Android', await p4.evaluate(() => [__troca.ajustes, __troca.testes]), [1, 0]);
   await sair(p4); await p4.evaluate(() => { __troca.liberado = true; }); await voltar(p4); conferir('ao voltar liberado, o estado se atualiza', await p4.locator('#apTrocaAviso button').innerText(), 'Testar');
 
+  // Ícone do WhatsApp na lista (vídeo do Tiago, 22/12/2026): a mensagem de troca, no prazo ou não, com o tempo real de ficha
+  const TROCA = (nome, t) => `Oi, ${nome}! Tudo bem? Já faz ${t} que você está com o mesmo treino. Quer que eu monte um treino novo para você?`;
+  const ultimo = p => p.evaluate(() => __zap.at(-1)), tocar = async (p, id) => { await p.locator(`.ap-troca-item[data-troca-aluno="${id}"] .iconbtn`).tap(); return (await ultimo(p))[1]; };
+  const video = await abrir(sem); await abrirLista(video); conferir('CONTROLE (vídeo): na versão instalada, antes do prazo sai só "Olá"', await tocar(video, 'bia'), 'Olá, Bia Teste.');
+  const z = await abrir(com); await abrirLista(z);
+  conferir('a lista diz o que o WhatsApp leva', await z.locator('#apTrocaTodos .note').first().innerText().then(t => t.endsWith('O WhatsApp de cada aluno já abre com a mensagem de troca pronta.')));
+  for (const [id, nome, t, caso] of [['bia', 'Bia', '2 meses', 'antes do prazo'], ['ana', 'Ana', '3 meses', 'no prazo'], ['hugo', 'Hugo', '1 mês', 'prazo de 1 mês'], ['duda', 'Duda', '11 meses', 'atrasada'], ['iara', 'Iara', '6 dias', 'ficha com menos de um mês'], ['nina', 'Nina', '11 meses', '"Não lembrar"']])
+    conferir('mensagem de troca: ' + caso, await tocar(z, id), TROCA(nome, t));
+  conferir('sem ficha ativa: não há tempo para contar, só abre a conversa', await tocar(z, 'gil'), 'Olá, Gil Teste.');
+  conferir('uma conversa por toque, sem mudar nada no cadastro', [await z.evaluate(() => __zap.length), (await guardado(z, 'bia')).workoutSwapMonths, 'workoutSwapAck' in (await guardado(z, 'bia'))], [7, 3, false]);
+  await z.locator('.ap-troca-editar').tap(); await z.clock.runFor(300); await z.locator('#apTrocaTexto').fill('Oi {nome}, {tempo}!'); await z.locator('#apTrocaMensagem [type=submit]').tap(); await z.clock.runFor(300);
+  conferir('mensagem editada: vale na hora, também antes do prazo', await tocar(z, 'bia'), 'Oi Bia, 2 meses!');
+  await z.locator('.ap-troca-item[data-troca-aluno="caio"] .iconbtn').tap(); await z.clock.runFor(400);
+  conferir('sem telefone: abre o cadastro do telefone, sem WhatsApp', await z.evaluate(() => [document.getElementById('apTrocaTodos').classList.contains('open'), currentProfileStudentId, __zap.length]), [false, 'caio', 8]);
+  for (const [inicio, esperado] of [['2026-12-21', TROCA('Iara', '1 dia')], ['2026-12-22', 'Olá, Iara Teste.'], ['2027-01-05', 'Olá, Iara Teste.']]) {
+    const p = await abrir(com, {estado: {...ESTADO, workoutPlans: ESTADO.workoutPlans.map(f => f.id === 'i1' ? {...f, startDate: inicio} : f)}}); await abrirLista(p);
+    conferir('ficha de ' + inicio.split('-').reverse().join('/') + ', hoje 22/12/2026', await tocar(p, 'iara'), esperado);
+  }
+  const dias = await abrir(com); conferir('viradas de mês', await dias.evaluate(() => [['2026-11-30', '2026-12-29'], ['2026-11-30', '2026-12-30'], ['2026-01-31', '2026-02-27'], ['2026-01-31', '2026-02-28'], ['2026-11-30', '2027-02-28'], ['2024-02-29', '2024-03-28']].map(([i, h]) => APTrocaTreino.haQuanto(i, h))), ['29 dias', '1 mês', '27 dias', '1 mês', '3 meses', '28 dias']);
+  const web = await abrir(com, {apk: 216, ponte: false}); await web.evaluate(() => { delete window.Android; }); await abrirLista(web); await web.locator('.ap-troca-item[data-troca-aluno="bia"] .iconbtn').tap();
+  conferir('fora do aplicativo: abre o wa.me com a mesma mensagem', decodeURIComponent(await ultimo(web)), 'https://wa.me/5569900000000?text=' + TROCA('Bia', '2 meses'));
+
   // APK antigo e fora do aplicativo: tudo como na versão anterior
   for (const [nome, op, apagar] of [['APK 1.216', {apk: 216}, false], ['fora do aplicativo', {apk: 216, ponte: false}, true]]) {
     const p = await abrir(com, op); if (apagar) await p.evaluate(() => { delete window.Android; }); await p.clock.runFor(3500); await sair(p); await voltar(p); await abrirLista(p);
