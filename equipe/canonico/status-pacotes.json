@@ -861,6 +861,14 @@
       "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 51052325994 (sucesso, \"Deploy complete\"), 22/12/2026, a pedido do Tiago (\"pode fazer\"). Registro #357 mesclado antes (0a04afd).",
       "instalado": "conteúdo já presente no aparelho do Tiago (print de 22/12/2026, 08:13): ao importar, o app respondeu \"O conteúdo deste arquivo já está instalado neste aparelho. Nenhuma alteração foi feita.\" O número no aparelho continua 1.12.400.",
       "validado": "não: testes automáticos e Chromium; Xiaomi e iPhone não testados."
+    },
+    "AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-lembrete-troca-treino 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.402/508; muda só professor.html (ap-student-archive-css: antes c1cc9acd1740b65bf14e9b7a80b2e90f5818cd892d975b5dc146a90646434fe3, depois c2afd63651db2873ec1439b6d79e1769df648271ffd9ed16a5e0d7e5761d2d8f; ap-student-archive: antes 28a0ee0760518caa3867cb7ff3afbd7d20c6a5f0a05a4f8a380f21c9a080fdc6, depois 2959692d7f474c431d9afc987e9fe585c0c04cf463d8238c0f93491735e202eb); SHA-256 2e9e9e9dab5175dfbe437033051acdaa99483b28375826f979d8866fda337796. Pedido do Tiago: lembrete a cada 3 meses para trocar o treino, com WhatsApp pronto, só no app do professor.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
+      "instalado": "não",
+      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
     }
   },
   "pendencias": [
