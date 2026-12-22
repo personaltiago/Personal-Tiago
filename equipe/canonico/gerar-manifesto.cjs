@@ -228,7 +228,7 @@ const CORRECOES = [
   ['AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json', '2cb011d3746346f2c84b444b903f6344c14de0b2e29a395ff07ca5bf814fa6da'],
   // Proposta em 22/12/2026 sobre a referência 1.12.408/514: quando o aluno paga e o horário dele já foi dado a outro, a aula em choque fica fora
   // da agenda e um aviso pede a decisão (outro horário ou manter os dois). Só ap-student-lesson-priority e ap-student-lesson-priority-css (o
-  // trecho entra no fim). Gerada por tools/horario-ocupado/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  // trecho entra no fim). Gerada por tools/horario-ocupado/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
@@ -287,6 +287,8 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json', '1.12.402'],
   // PR #365, assinada (execução 51134762818) e instalada, segundo o Tiago (22/12/2026: "Sim", com o APK 1.217). Muda os mesmos dois blocos da #363.
   ['AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json', '1.12.402'],
+  // PR #368, assinada (execução 51178501715), instalação ainda não confirmada. Muda dois blocos que nenhuma outra correção toca.
+  ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '1.12.402'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
