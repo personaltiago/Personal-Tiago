@@ -830,6 +830,14 @@
       "instalado": "não",
       "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
     },
+    "AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 evolucao-separa-troca 1.0.0 (área evolucao, módulo geral) sobre a referência 1.12.395/501; SHA-256 1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77; index.html ap-progress-sync-source: antes 3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091, depois 66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198; professor.html ap-teacher-student-progress: antes 5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645, depois d5b012e8a5d3b24aa66508bfca211c7e53bd12138d736c333f25b6918a3b6fbe. Gerada por tools/evolucao-separa-troca/gerar.cjs. No aparelho leva à versão instalada + 1.",
+      "aprovado": "não: rascunho pedido pelo Tiago (22/12/2026: \"pode preparar a correção da troca de exercício em rascunho\").",
+      "assinado": "não",
+      "publicado": "não: a parte do aluno só chega aos alunos se o Tiago publicar.",
+      "instalado": "não",
+      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi e iPhone não testados."
+    },
     "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-feedback-sem-pressa 1.0.0 (área evolucao, módulo feedback) sobre a referência 1.12.395/501; muda só ap-feedback-teacher em professor.html; SHA-256 7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0; antes ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1, depois 4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87. Gerada por tools/feedback-sem-pressa/gerar.cjs. No aparelho leva à versão instalada + 1.",
       "aprovado": "não: rascunho pedido pelo Tiago (21/12/2026): \"Não assine nem publique\".",

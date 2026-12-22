@@ -123,6 +123,7 @@
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
+  "AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json",
   "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
@@ -10349,6 +10350,34 @@
      "area": "evolucao",
      "antes": "ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1",
      "depois": "4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
+  {
+   "id": "correcao-evolucao-separa-troca",
+   "arquivo": "AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json",
+   "sha256": "1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77",
+   "titulo": "Evolução separa o exercício trocado",
+   "area": "evolucao",
+   "modulo": "geral",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
+     "depois": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
+     "situacao_no_canonico": "aplicavel"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
+     "depois": "d5b012e8a5d3b24aa66508bfca211c7e53bd12138d736c333f25b6918a3b6fbe",
      "situacao_no_canonico": "aplicavel"
     }
    ],

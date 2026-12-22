@@ -1,5 +1,22 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Evolução separa o exercício trocado (rascunho)
+
+- **Pedido do Tiago:** ao trocar elevação pélvica por chute na polia pelo Editar, o chute entra na evolução como exercício novo e a elevação fica guardada. **Sem mesclar, assinar ou publicar.**
+- **Causa:** o Editar mantém o id da linha e muda só o nome; a evolução agrupava só pelo id.
+- **Arquivo:** `AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json`, 80.884 bytes, SHA-256 `1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77`, gerado por `tools/evolucao-separa-troca/gerar.cjs` sobre a referência 1.12.395/501.
+- **Blocos:** `index.html / ap-progress-sync-source` (aluno) e `professor.html / ap-teacher-student-progress`. Independente da #353.
+- **Regra:** mesmo id e mesmo nome = mesmo exercício. Ignora maiúsculas, acentos, pontuação e “de/do/da/no/na/em”. Letra diferente separa (abdutora × adutora).
+- **Só leitura:** nenhum treino, ficha ou envio muda; por isso também separa as trocas já feitas.
+
+**Muda uma regra do PR #331:** exercício **renomeado** (Bike → Bicicleta ergométrica) antes seguia na mesma linha; agora abre uma nova e o histórico fica na do nome antigo. Sem um registro da intenção, o app não distingue renomear de trocar. O caso “foi renomeado” de `tempos-realizados-chrome.cjs` reprova se rodado com esta correção (os demais passam); ele fica como está porque testa o pacote 1.12.388. O tempo não se perde (conferido no teste novo).
+
+**Fora desta correção:** “Último treino” das séries por tempo (aluno), a sugestão de tempo do cardio e a “série anterior” (professor) ainda procuram só pelo id. São blocos de outras áreas.
+
+**Testes:** Chromium `navegador/evolucao-separa-troca/evolucao-separa-troca-chrome.cjs` 18/18 (sem a correção, 9 reprovam, todas do defeito); `mecanismo/rodar.py` aprovado (também com #342, #352 e #353); verificar-pacote aprovado; autoteste 45/45; mecanismo real 133; oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); raiz 112/112; conferir-antes-de-assinar aprovado; evolução dos treinos online e inicialização do aluno aprovadas. Xiaomi e iPhone não testados.
+
+**Instalar (depois de aprovada e assinada):** Central → importar; vai para a versão instalada + 1. A tela do aluno só muda quando o Tiago publicar para os alunos. **Reverter:** desinstalar só esta correção.
+
 ## 21/12/2026 (Claude) · Feedbacks sem pressa (rascunho)
 
 - **Pedido do Tiago:** a busca de feedbacks a cada 30 s pesa; conferir, medir e corrigir por área. **Sem mesclar, assinar ou publicar.**
