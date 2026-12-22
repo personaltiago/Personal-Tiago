@@ -896,11 +896,11 @@
     },
     "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-dois-temas 1.0.0 (área professor, módulo aparencia) sobre a referência 1.12.405/511; muda só professor.html (ap-teacher-appearance-css: antes 89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28, depois 78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f; ap-teacher-appearance: antes 8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0, depois 2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502); SHA-256 d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e.",
-      "aprovado": "sim: Tiago, 22/12/2026: \"pode mesclar e me manda o arquivo assinado\" (PR #364).",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 22/12/2026: \"pode mesclar e me manda o arquivo assinado\" (PR #364, merge 564c811).",
+      "assinado": "sim: execução 51121240765, pré-lançamento conteudo-51121240765-1, 14.861 bytes, SHA-256 97993a35ab9cc3b103ff62bb963c4b3aca124e6ade272637cd5a451ebcea2510; igual ao arquivo da raiz sem a assinatura; assinatura conferida com o certificado do APK 1.216.",
       "publicado": "não se aplica: só o app do professor; não vai para o site do aluno.",
-      "instalado": "não",
-      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+      "instalado": "sim: Tiago, 22/12/2026: \"instalei e funcionou, pode registrar como instalada\". Sem print; o número da versão no aparelho não foi informado.",
+      "validado": "parcial: o Tiago relatou \"instalei e funcionou\" (22/12/2026), depois do pedido para conferir se só os dois temas aparecem. Sem print e sem detalhe por tela: a troca entre os dois temas, as Avaliações e o modo claro não foram relatados no aparelho. iPhone não se aplica (só o app do professor)."
     }
   },
   "pendencias": [

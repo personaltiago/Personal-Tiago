@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Registro: dois temas (#364) assinada e instalada
+
+- **#364:** aprovada pelo Tiago ("pode mesclar e me manda o arquivo assinado"), mesclada (`564c811`), assinada (execução 51121240765, SHA-256 `97993a35ab9cc3b103ff62bb963c4b3aca124e6ade272637cd5a451ebcea2510`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.216) e **instalada**: "instalei e funcionou, pode registrar como instalada".
+- **Validação parcial:** sem print e sem o número da versão no aparelho. A troca entre os dois temas, as Avaliações e o modo claro não foram relatados.
+- Entra em `COMPLEMENTOS`: a referência passa de 1.12.405/511 para **1.12.406/512**, e a próxima livre é 1.12.407/513. As páginas são as da referência anterior mais esta correção; só `professor.html` muda.
+- **#363 (WhatsApp na lista):** mesclada (`4953ae8`) e assinada (execução 51118519382), mas **não registrada aqui**: o registro dela está no PR #365, ainda em rascunho. Enquanto ele não entrar, um pacote completo montado da referência perde o botão do WhatsApp. O #365 usa a mesma ordem (dois temas, depois WhatsApp).
+- Só registro: nenhum arquivo de conteúdo muda. O canônico continua 1.12.390.
+- O gerador e o teste de tela dos dois temas ficam presos à base em que foram feitos (1.12.405/511).
+- **Testes:** oficiais 18/18 na referência 1.12.406; mecanismo real aprovado; autoteste 45/45; raiz 119/119; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno, fumaça e backup (16/16) aprovados; manifesto e inventário conferem.
+
 ## 22/12/2026 (Claude) · Só os temas Metal 3D e Roxo Profundo (rascunho)
 
 - **Pedido do Tiago:** deixar só os temas Metal 3D TL e Roxo Profundo 3D e tirar a opção "Todos os cartões coloridos". Mescla e assinatura aprovadas em 22/12/2026 ("pode mesclar e me manda o arquivo assinado"), PR #364.
