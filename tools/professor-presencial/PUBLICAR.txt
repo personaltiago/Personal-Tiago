@@ -1,1 +1,1 @@
-f1387e6e312a8ada78efc1a22c60bbc2764d9ec525f4093a9bdf92d5449e79ea  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, toque próprio do fim da aula, sobre 1.12.395/501, 22/12/2026)
+932d9032bad4a8d65efef74503e609aa93615359ab787f00d6aa57921761838c  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, abertura sem o painel do APK, sobre 1.12.395/501, 22/12/2026)

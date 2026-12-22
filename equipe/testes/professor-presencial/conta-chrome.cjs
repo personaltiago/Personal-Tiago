@@ -1,7 +1,7 @@
 'use strict';
 // Teste da página publicada do app presencial, LIGADA À CONTA (montar-site.cjs), no Chromium, com o emulador oficial do Firestore, as
 // regras reais e dados FICTÍCIOS (nuvem-falsa.cjs). O ponto central: a agenda da conta só pode mudar no que o treino presencial faz.
-// Uso (da raiz): node equipe/testes/professor-presencial/conta-chrome.cjs [--parte entrada|treino|aula|toque|feedback|juncao|voltar] [--controle] [--telas pasta]
+// Uso (da raiz): node equipe/testes/professor-presencial/conta-chrome.cjs [--parte entrada|treino|aula|toque|feedback|juncao|abertura|voltar] [--controle] [--telas pasta]
 //   Sem --parte roda todas. --controle: tira a proteção "compor" da página; as partes de treino e junção TÊM de reprovar.
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http');
 const {execFileSync} = require('node:child_process');
@@ -19,7 +19,10 @@ const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { 
   execFileSync('node', [path.join(RAIZ, 'tools/professor-presencial/montar-site.cjs'), pasta]);
   let pagina = fs.readFileSync(path.join(pasta, 'index.html'), 'utf8');
   if (CONTROLE) { const t = 'snapshot = compor(base.snapshot, corpo.snapshot)'; if (pagina.split(t).length !== 2) throw Error('controle'); pagina = pagina.replace(t, 'snapshot = corpo.snapshot'); }
-  const srv = http.createServer((q, s) => { const f = path.basename(q.url.split('?')[0]) || 'index.html'; if (f === 'index.html') { s.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'}); return s.end(pagina); }
+  let lenta = false;
+  const srv = http.createServer((q, s) => { const f = path.basename(q.url.split('?')[0]) || 'index.html'; if (f === 'index.html') { s.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'});
+      if (!lenta) return s.end(pagina); // lenta: em pedaços, para a página aparecer pela metade, como na internet do celular
+      const bytes = Buffer.from(pagina), n = 12; let i = 0; const manda = () => { s.write(bytes.subarray(i * bytes.length / n | 0, (i + 1) * bytes.length / n | 0)); if (++i < n) setTimeout(manda, 150); else s.end(); }; return manda(); }
     if (f === 'vazia') { s.writeHead(200, {'Content-Type': 'text/html'}); return s.end('<title>vazia</title>'); }
     const p = path.join(pasta, f); if (!fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, {'Content-Type': f.endsWith('.png') ? 'image/png' : 'text/plain'}); s.end(fs.readFileSync(p)); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
@@ -220,6 +223,20 @@ const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { 
       // Conta sem agenda: este app nunca cria uma.
       await nuvem.limpar(); const v = await novo(), q = await abrir(v); await entrar(q); ok(await espera(() => q.locator('[data-aviso]:has-text("ainda não tem a agenda")').count()) && !(await nuvem.ler()), 'conta sem agenda: explica e não grava');
       ok(!s.c.fora.length && !s.erros.length && !v.erros.length, 'sem outros endereços e sem erros ' + [...s.c.fora, ...s.erros].slice(0, 2)); await s.ctx.close(); await v.ctx.close();
+    },
+    async abertura() { // nada do painel do APK aparece ao entrar
+      await nuvem.limpar(); await nuvem.gravar(N.agenda({fichas: 2, dias: 2})); const s = await novo(), p = await s.ctx.newPage(); p.on('pageerror', e => s.erros.push(e.message));
+      await p.addInitScript(() => { const v = window.__v = {quadros: 0, cobertos: 0, painel: 0, verde: 0, saiu: 0, fim: ''};
+        const ver = () => { const r = document.documentElement; if (r && document.body) { v.quadros++; const a = r.getAttribute('data-ap-abrindo'), c = getComputedStyle(r, '::before');
+          if (a === '' && c.position === 'fixed' && c.opacity === '1' && c.visibility === 'visible' && parseFloat(c.height) >= innerHeight) v.cobertos++;
+          else { v.saiu ||= performance.now(); if (typeof currentScreen === 'undefined' || currentScreen !== 'workouts') v.painel++; const e = document.querySelector('.brand .ap-app-symbol'); if (!e?.style.getPropertyValue('--ap-sym-img')) v.verde++; } } requestAnimationFrame(ver); }; requestAnimationFrame(ver); });
+      const medir = async (n, volta) => { lenta = true; const ida = p.goto(base); ida.catch(() => {}); await p.waitForTimeout(1300); const meio = await p.screenshot(); if (TELAS) fs.writeFileSync(path.join(TELAS, '14-abrindo-' + n + '.png'), meio);
+        const temPainel = await p.evaluate(() => !!document.querySelector('.topbar')); await ida; lenta = false; await espera(() => p.evaluate(() => !document.documentElement.hasAttribute('data-ap-abrindo'))); const v = await p.evaluate(() => ({...__v, pronto: performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd}));
+        ok(temPainel && v.cobertos > 10, n + ': coberta enquanto a página carrega (' + v.cobertos + ' quadros)'); ok(v.painel === 0 && v.verde === 0, n + ': nenhum quadro com o painel ou o emblema verde');
+        ok(v.saiu - v.pronto < 1000, n + ': entra logo que fica pronta (' + Math.round(v.saiu - v.pronto) + ' ms)'); await foto(p, '15-aberta-' + n); };
+      await medir('primeira vez'); ok(await p.locator('#apPresEmail').isVisible(), 'primeira vez: mostra a entrada'); await entrar(p); await pronto(p);
+      await medir('de volta'); ok(await p.locator('.workout-student-choice').first().isVisible() && await p.evaluate(() => document.elementFromPoint(196, 60) !== document.documentElement), 'de volta: lista de alunos, sem nada por cima'); await pronto(p);
+      ok(!s.erros.length, 'sem erros ' + s.erros.slice(0, 2)); await s.ctx.close();
     },
     async voltar() {
       await nuvem.limpar(); await nuvem.gravar(N.agenda({fichas: 2, dias: 2})); const s = await novo(), p = await ctxVoltar(s); await entrar(p); await pronto(p);

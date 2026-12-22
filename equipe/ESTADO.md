@@ -1,5 +1,14 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · App presencial: abertura sem mostrar o painel do APK
+
+- Relato do Tiago, com vídeo: "ele entra e ele tipo mostra uma coisa e depois vai pra outra".
+- Causa: a página publicada é a do professor do APK; o painel dele aparecia por menos de meio segundo, até os trechos do fim da página montarem a tela de treino.
+- Agora: cortina na primeira linha da página (`montar-site.cjs`), com o fundo e o logo da abertura do Android, no mesmo lugar. `abertura-presencial.js` a retira quando a tela de treino e o emblema roxo estão prontos; se ele falhar, ela some sozinha em 30 s.
+- Nenhum bloco `ap-*`, APK, conta ou site dos alunos. Página: SHA-256 `932d9032…838c`, sobre 1.12.395/501.
+- Testes: `conta-chrome.cjs` 116/116 (parte nova `abertura`, 9; sem a cortina ela reprova); `presencial-chrome.cjs` 14/14. **Falta no Xiaomi.**
+- Reverter: voltar `tools/professor-presencial/` ao commit `edc1b6c`.
+
 ## 22/12/2026 (Claude) · App presencial: toque próprio do fim da aula
 
 - Pedido do Tiago: despertou, "mas foi um toque normal [...] não foi [...] aquele toque personalizado que tem no APK".

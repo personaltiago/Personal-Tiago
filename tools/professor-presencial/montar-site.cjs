@@ -39,15 +39,26 @@ const MANIFESTO = {
     {src: `/icon-maskable-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'maskable'}])
 };
 
+// Cortina de abertura: vale desde a primeira linha da página, antes de qualquer conteúdo. Mesmo fundo do manifesto e mesmo logo, no
+// tamanho e no lugar medidos na abertura do Android (288 px, no centro da tela inteira; a página começa abaixo da barra de status, daí
+// os 10 px). abertura-presencial.js a retira; se ele não rodar, ela some sozinha em 30 s.
+const CORTINA = '<style id="ap-presencial-cortina">html[data-ap-abrindo]{background:#08070c;overflow:hidden}'
+  + 'html[data-ap-abrindo]::before,html[data-ap-abrindo]::after{content:"";position:fixed;z-index:2147483647;animation:ap-cortina 1ms linear 30s forwards}'
+  + 'html[data-ap-abrindo]::before{inset:0;background:#08070c}'
+  + 'html[data-ap-abrindo]::after{left:50%;top:calc(50% - 10px);width:288px;height:288px;margin:-144px 0 0 -144px;clip-path:circle(120px);background:url(data:image/webp;base64,'
+  + fs.readFileSync(path.join(__dirname, 'abertura.webp')).toString('base64') + ') center/100% 100%}'
+  + 'html[data-ap-abrindo=saindo]::before,html[data-ap-abrindo=saindo]::after{opacity:0;transition:opacity .2s ease-out;pointer-events:none}'
+  + '@keyframes ap-cortina{to{visibility:hidden}}</style><script>document.documentElement.setAttribute("data-ap-abrindo","")</script>';
+
 function pagina() {
   const {html, versao, inicio} = montar();
-  const cabeca = '<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="/manifest.webmanifest">'
+  const cabeca = CORTINA + '<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="/manifest.webmanifest">'
     + '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">'
     + '<script id="ap-presencial-site">window.__AP_PRESENCIAL_SITE={conta:true}</script>';
   // O mesmo SDK do Firebase que o aplicativo leva dentro dele (nada baixado de fora).
   const sdk = '<script id="ap-firebase-packed" type="application/octet-stream">' + bloco(inicio, 'ap-firebase-packed', ' type="application/octet-stream"').texto + '</script>'
     + '<script id="ap-firebase-loader">' + bloco(inicio, 'ap-firebase-loader').texto + '</script>';
-  const trechos = [['ap-presencial-descanso', 'descanso-presencial.js'], ['ap-presencial-conta', 'conta-presencial.js']].map(([id, n]) => {
+  const trechos = [['ap-presencial-descanso', 'descanso-presencial.js'], ['ap-presencial-conta', 'conta-presencial.js'], ['ap-presencial-abertura', 'abertura-presencial.js']].map(([id, n]) => {
     const t = ler(n); if (t.includes('</script')) throw new Error(n + ' não pode conter </script'); return `<script id="${id}">${t}</script>`; }).join('');
   let p = ganchos(html); const i = p.indexOf('<head>') + 6; p = p.slice(0, i) + cabeca + p.slice(i);
   const fim = p.lastIndexOf('</body>'); p = p.slice(0, fim) + sdk + trechos + p.slice(fim);
