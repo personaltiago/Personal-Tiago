@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "complemento-professor-troca-treino-whatsapp",
+    "impressao": "b916f2a08feac727ef188fa7493b9619847344e0f4188c1aa85f1cf49699b15f"
+  },
+  "pedido": "Tiago, 22/12/2026: ser avisado no celular quando o aluno completa o prazo com a mesma ficha, com o WhatsApp no aviso. Aprovou começar a notificação das 9h em rascunho, sem gerar o APK.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem publicar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive-css",
+      "antes": "7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2",
+      "depois": "c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b",
+      "motivo": "Só a parte do lembrete de troca de treino (#363), no fim do bloco. O resto do bloco fica igual."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive",
+      "antes": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7",
+      "depois": "e24da6092bd04122d5f78d9bdf770ea8868a34bdc6c75782bc583a8883f314bb",
+      "motivo": "Só a parte do lembrete de troca de treino (#363), no fim do bloco. O resto do bloco fica igual."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

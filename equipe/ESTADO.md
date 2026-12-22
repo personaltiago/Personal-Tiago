@@ -1,5 +1,17 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Troca de treino: aviso no celular às 9h (rascunho, precisa de APK novo)
+
+- **Pedido do Tiago:** ser avisado no celular quando o aluno completa o prazo, com o WhatsApp no aviso. Aprovou começar em rascunho, **sem gerar o APK**. **Sem mesclar, assinar, publicar ou gerar APK.**
+- **Duas partes, que só funcionam juntas:** o projeto Android 1.217 (`app-fonte/`) e a correção `AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json`, 30.134 bytes, SHA-256 `16e53e33f997ee1f133d15ac8db8eec387635c99f25f34d5a3efe9e916b94ef8`, gerada por `tools/troca-treino-aviso/gerar.cjs` sobre a referência 1.12.406/512. A correção **depende da #363** (mesmos dois blocos de `professor.html`). Sem o APK 1.217, nada muda na tela.
+- **Android:** classes novas `AvisosTroca` e `AvisoTrocaReceiver`, canal “Troca de treino”, ícone e seis funções novas na ponte (`MainActivity`). Um único alarme, às 9h do próximo prazo. Alarmes de aula, mensalidade, descanso, relógio e cadastro **não mudam** (hashes conferidos em `verify_avisos_relogio.py`).
+- **Regras:** vários alunos no mesmo dia viram um aviso só, que abre a lista; um aluno só traz “Chamar no WhatsApp” com a mensagem pronta. Na tela bloqueada, sem o nome. “Já falei” ou ficha nova tira o aviso da barra. Celular desligado às 9h: sai um minuto depois de ligar, até as 21h. Notificação bloqueada: tenta de novo no dia seguinte, e a lista mostra “Liberar”. Quem já foi avisado não repete no mesmo prazo.
+- **Dados:** nome, telefone, data e mensagem ficam só no aparelho, na área privada do app. Nada vai ao Firebase nem ao aluno.
+- **Testes:** `tests/verify_avisos_troca.py` 64 verificações em três fusos; Chromium `navegador/troca-treino-aviso/troca-treino-aviso-chrome.cjs` 28/28; `mecanismo/rodar.py` aprovado (1.12.403 → 1.12.404); emulador Android 14 em `emulador-aviso-troca.yml`; demais resultados no PR. **Xiaomi não testado:** a economia de bateria pode segurar o aviso.
+- **Ordem para instalar (depois de aprovado):** APK 1.217 por cima do atual, depois a correção assinada; então “Ver todos → Testar”. **Reverter:** desinstalar só a correção; o APK 1.217 sozinho não avisa nada novo.
+
+**Também registrado:** #363 aprovada (“Pode”), mesclada (`4953ae8`) e assinada (execução 51118519382, SHA-256 `68fc3d76…072c`), instalação não confirmada. Entra em `COMPLEMENTOS`; a referência passa a 1.12.406/512.
+
 ## 22/12/2026 (Claude) · Troca de treino: WhatsApp em cada aluno da lista (rascunho)
 
 - **Pedido do Tiago (com print da lista no aparelho):** ter o ícone do WhatsApp no aluno para mandar a mensagem quando chegar o prazo, e receber uma notificação no celular. Esta correção faz **só o ícone**. **Sem mesclar, assinar ou publicar.**

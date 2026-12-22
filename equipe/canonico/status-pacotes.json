@@ -888,11 +888,19 @@
     },
     "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-whatsapp 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.405/511 (exige a #360 instalada); muda só professor.html (ap-student-archive-css: antes c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304, depois 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2; ap-student-archive: antes fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9, depois 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7); SHA-256 d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea.",
+      "aprovado": "sim: Tiago, 22/12/2026 (\"Pode\"); PR #363, merge 4953ae8.",
+      "assinado": "sim: execução 51118519382, pré-lançamento conteudo-51118519382-1, 26.802 bytes, SHA-256 68fc3d76e6a6ff40f768f93e032db3a7f8dd201a7ba9cd141ecf8aa15192072c.",
+      "publicado": "não se aplica: só o app do professor.",
+      "instalado": "não confirmado: arquivo entregue ao Tiago em 22/12/2026.",
+      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+    },
+    "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-aviso 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.406/512 (exige a #363 instalada; o aviso só aparece com o APK 1.217); muda só professor.html (ap-student-archive-css: antes 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2, depois c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b; ap-student-archive: antes 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7, depois e24da6092bd04122d5f78d9bdf770ea8868a34bdc6c75782bc583a8883f314bb); SHA-256 16e53e33f997ee1f133d15ac8db8eec387635c99f25f34d5a3efe9e916b94ef8.",
       "aprovado": "não",
       "assinado": "não",
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "não",
-      "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+      "validado": "não: testes automáticos, mecanismo real, Chromium e emulador (ver PR); Xiaomi não testado."
     }
   },
   "pendencias": [
