@@ -132,6 +132,7 @@
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
   "AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json",
@@ -10328,6 +10329,26 @@
      "area": "professor",
      "antes": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
      "depois": "487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
+  },
+  {
+   "id": "correcao-professor-feedback-sem-pressa",
+   "arquivo": "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json",
+   "sha256": "7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0",
+   "titulo": "Feedbacks sem pressa",
+   "area": "evolucao",
+   "modulo": "feedback",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-feedback-teacher",
+     "area": "evolucao",
+     "antes": "ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1",
+     "depois": "4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87",
      "situacao_no_canonico": "aplicavel"
     }
    ],

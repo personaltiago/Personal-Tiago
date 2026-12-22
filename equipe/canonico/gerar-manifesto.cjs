@@ -201,6 +201,9 @@ const CORRECOES = [
   // Proposta em 21/12/2026 sobre a referência 1.12.395/501: troca o cartão do diagnóstico por um que mede o app do professor todo, com
   // Pausar/Retomar e anotações do Tiago. SÓ MEDE. Só ap-more-organization. Gerada por tools/diagnostico-app/gerar.cjs.
   ['AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json', 'ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166'],
+  // Proposta em 21/12/2026 sobre a referência 1.12.395/501: a busca automática de feedbacks deixa de rodar a cada 30 s (15 min com o painel
+  // fechado, 2 min aberto), no treino, no descanso e logo ao desbloquear. Só ap-feedback-teacher. Gerada por tools/feedback-sem-pressa/gerar.cjs.
+  ['AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json', '7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],

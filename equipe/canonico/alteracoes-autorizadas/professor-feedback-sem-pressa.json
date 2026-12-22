@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-volta-sem-repeticao",
+    "impressao": "8280df2948b31fea95cbe796f712ede3ea161e954d958d5386db6071114dd817"
+  },
+  "pedido": "Tiago, 21/12/2026: \"Nenhuma busca de feedback com treino ou descanso ativo. Não buscar logo ao desbloquear; esperar o app terminar de voltar. Painel fechado: no máximo a cada 15 min. Painel aberto: a cada 2 min. Botão Atualizar: na hora. O pedido de feedback continua saindo na hora ao finalizar o treino. Se falhar, tenta de novo. Nenhum feedback pode sumir, repetir ou voltar depois de apagado. Não mexer em descanso, cronômetro, alarmes, notificações nem login.\"",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (21/12/2026): correção por área em rascunho para ele aprovar, sem assinar nem publicar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-feedback-teacher",
+      "antes": "ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1",
+      "depois": "4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87",
+      "motivo": "Separa o envio de pedidos (na hora ao finalizar, com novas tentativas espaçadas) da busca de feedbacks (com intervalo mínimo, fora do treino e do descanso, 10 s depois de voltar ao app) e compara só os campos de feedback em vez da agenda inteira. Lê workoutDrafts e workoutRest só para saber se há treino ou descanso; não os altera. O que é gravado, enviado e exibido de cada feedback continua igual."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
