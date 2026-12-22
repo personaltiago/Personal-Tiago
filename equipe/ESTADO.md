@@ -11,7 +11,17 @@
 - **Testes:** `tests/verify_avisos_troca.py` 65 verificações em três fusos; Chromium `navegador/troca-treino-aviso/troca-treino-aviso-chrome.cjs` 45/45, com o vídeo reproduzido na versão instalada; `mecanismo/rodar.py` aprovado (1.12.403 → 1.12.404); emulador Android 14 em `emulador-aviso-troca.yml` (aviso com a tela apagada, às 9h com o app fechado, depois de atualizar o app e de ligar o celular, e toque sem repetir pelos aplicativos recentes); demais resultados no PR. **Xiaomi não testado:** a economia de bateria pode segurar o aviso.
 - **Ordem para instalar:** APK 1.217 por cima do atual, depois a correção assinada; então “Ver todos → Testar”. **Reverter:** desinstalar só a correção; o APK 1.217 sozinho não avisa nada novo.
 
-**Também registrado:** #363 aprovada (“Pode”), mesclada (`4953ae8`) e assinada (execução 51118519382, SHA-256 `68fc3d76…072c`) e **instalada** (vídeo do Tiago de 13:31). #364 mesclada (`564c811`) e assinada (execução 51121240765, SHA-256 `97993a35…2510`), instalação não confirmada. As duas entram em `COMPLEMENTOS`; a referência passa a 1.12.407/513.
+**Também registrado:** #363 aprovada (“Pode”), mesclada (`4953ae8`), assinada (execução 51118519382, SHA-256 `68fc3d76…072c`) e **instalada** (vídeo do Tiago de 13:31). Entra em `COMPLEMENTOS` depois da #364; a referência passa a 1.12.407/513.
+
+## 22/12/2026 (Claude) · Registro: dois temas (#364) assinada e instalada
+
+- **#364:** aprovada pelo Tiago ("pode mesclar e me manda o arquivo assinado"), mesclada (`564c811`), assinada (execução 51121240765, SHA-256 `97993a35ab9cc3b103ff62bb963c4b3aca124e6ade272637cd5a451ebcea2510`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.216) e **instalada**: "instalei e funcionou, pode registrar como instalada".
+- **Validação parcial:** sem print e sem o número da versão no aparelho. A troca entre os dois temas, as Avaliações e o modo claro não foram relatados.
+- Entra em `COMPLEMENTOS`: a referência passa de 1.12.405/511 para **1.12.406/512**, e a próxima livre é 1.12.407/513. As páginas são as da referência anterior mais esta correção; só `professor.html` muda.
+- **#363 (WhatsApp na lista):** mesclada (`4953ae8`) e assinada (execução 51118519382), mas **não registrada aqui**: o registro dela está no PR #365, ainda em rascunho. Enquanto ele não entrar, um pacote completo montado da referência perde o botão do WhatsApp. O #365 usa a mesma ordem (dois temas, depois WhatsApp).
+- Só registro: nenhum arquivo de conteúdo muda. O canônico continua 1.12.390.
+- O gerador e o teste de tela dos dois temas ficam presos à base em que foram feitos (1.12.405/511).
+- **Testes:** oficiais 18/18 na referência 1.12.406; mecanismo real aprovado; autoteste 45/45; raiz 119/119; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno, fumaça e backup (16/16) aprovados; manifesto e inventário conferem.
 
 ## 22/12/2026 (Claude) · Só os temas Metal 3D e Roxo Profundo (rascunho)
 
