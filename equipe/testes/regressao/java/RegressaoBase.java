@@ -131,12 +131,19 @@ public final class RegressaoBase {
         /** Seleciona o arquivo e confere que o aplicativo NÃO abre revisão nem recarrega a página (conteúdo idêntico ao instalado). */
         void importIsIgnored(JSONObject value) throws Exception {
             JSONObject before = active();
-            int loads = view.loads;
+            int loads = view.loads, seen = UpdateProgress.events.size();
             Files.writeString(file, value.toString());
             manager.importUri(Uri.parse(file.toUri().toString()));
             waitFor(manager, false);
             check(field(manager, "reviewDialog") == null, "O aplicativo ofereceu instalar um conteúdo que já está instalado");
             check(active() == before && view.loads == loads, "O aplicativo mexeu em um conteúdo que já está instalado");
+            // A recusa aparece na barra de progresso, logo depois de liberar "busy"; só valem os eventos desta importação.
+            java.util.List<String> events = java.util.List.of();
+            for (long until = System.currentTimeMillis() + 5000; System.currentTimeMillis() < until; Thread.sleep(5)) {
+                synchronized (UpdateProgress.events) { events = new java.util.ArrayList<>(UpdateProgress.events.subList(seen, UpdateProgress.events.size())); }
+                if (events.toString().contains("já está instalado")) break;
+            }
+            check(events.toString().contains("já está instalado"), "O aplicativo não avisou que o conteúdo já está instalado: " + events);
         }
     }
 

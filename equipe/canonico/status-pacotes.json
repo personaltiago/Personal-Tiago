@@ -835,7 +835,7 @@
       "aprovado": "sim: Tiago, 22/12/2026: \"é isso mesmo, pode mesclar o 354\" (PR #354, merge 53c486b).",
       "assinado": "sim: execução 51026911737, pré-lançamento conteudo-51026911737-1, arquivo assinado de 81.249 bytes, SHA-256 3cfe5561965932ebb0eeb3a9b49beb1d41f834c3a8ae0c3b23266389ac3f41a8; igual ao arquivo da raiz sem a assinatura.",
       "publicado": "não: a parte do aluno só chega aos alunos se o Tiago publicar.",
-      "instalado": "não",
+      "instalado": "sim: Tiago, 22/12/2026: \"já instalei as duas\" (#354 e #355), sem print; número da versão no aparelho não informado.",
       "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi e iPhone não testados."
     },
     "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json": {
@@ -848,16 +848,24 @@
     },
     "AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 evolucao-seletor-treino 1.0.0 (área evolucao, módulo geral) sobre a referência 1.12.396/502 (exige a #354 instalada); muda só ap-progress-sync-source em index.html; SHA-256 1aa1c91b36a0873ac01c8b55785fee74b6afdb8c669e212b764858b5cc96e6cd; antes 66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198, depois 87a830f9a71fd8e9b5bfe480a0ae41ef31c7010d67bddd54ed0e16d382bcec37. Gerada por tools/evolucao-seletor-treino/gerar.cjs. No aparelho leva à versão instalada + 1.",
-      "aprovado": "não: rascunho; o Tiago confirmou o desenho do protótipo (22/12/2026: \"é isso mesmo\").",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 22/12/2026: \"pode mesclar o 355\" (PR #355, merge deeeca6).",
+      "assinado": "sim: execução 51034602780, pré-lançamento conteudo-51034602780-1, arquivo assinado de 60.021 bytes, SHA-256 6109a6fb5003cd6827fff461c199c6b844b276da2411898bb13275cda9ce84e4; igual ao arquivo da raiz sem a assinatura.",
       "publicado": "não: só chega aos alunos num pacote completo publicado pelo Tiago.",
-      "instalado": "não",
+      "instalado": "sim: Tiago, 22/12/2026: \"já instalei as duas\" (#354 e #355), sem print; número da versão no aparelho não informado.",
       "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi e iPhone não testados."
+    },
+    "1.12.402": {
+      "proposto": "sim: Claude, 22/12/2026, pacote completo 1.12.402/508 montado da referência 1.12.400/506 (1.12.390 + as dez correções por área assinadas depois dela), sem mudar nenhum bloco. Pedido do Tiago: \"já instalei as duas, pode montar o pacote dos alunos\". SHA-256 138f83085a77c8bfb8bce48eee6bd203b25b0093f82c704b0ad85713489b5f44. Gerador tools/gerar-402.cjs.",
+      "aprovado": "não: rascunho para o Tiago aprovar.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: testes automáticos e Chromium; Xiaomi e iPhone não testados."
     }
   },
   "pendencias": [
     "1.12.318 (fotos de referência dos pontos de dobra) é citado como base do 1.12.319/1.12.320 (autorização do 1.12.320, item 'ap-fotos-medidas'), mas não existe nesta árvore: sem arquivo .agenda.json, sem gerador em tools/ e sem entrada nesta lista antes de 28/11/2026. O Tiago confirmou (28/11, ~08:13) que era trabalho dele mesmo fora deste repositório, que foi crescendo, e que nunca subiu aqui porque ele não publicou essa atualização intermediária; não é um pacote perdido nem um erro de outra sessão.",
     "O 1.12.320 foi assinado (execução 46143991725) sem o teste no Chrome da tela de protocolo 3/7 dobras, que não existe em equipe/testes/navegador/ — decisão explícita do Tiago (\"Mesclar e assinar já\", 28/11 ~08:14), depois de eu apontar essa lacuna. Vale escrever esse teste antes de publicar/instalar, já que os outros testes automáticos cobrem regressão e integridade do pacote, não o comportamento visual da tela nova.",
-    "A 1.12.395 do aparelho do Tiago (registrada em 21/12/2026 às 14:21:19, horário do aparelho) não foi identificada. Nada foi assinado entre o diagnóstico #347 (1.12.394) e a volta sem repetição #349 (1.12.396). Hipótese, sem prova: a correção #342 (professor-video-apagado-libera), a única assinada em 21/12 sem instalação confirmada. Desinstalar uma correção também soma 1. Até a lista de Atualizações por área esclarecer: (1) não montar pacote completo, que poderia tirar o que entrou ali; (2) o aparelho está em 1.12.396/502, um número à frente da referência (1.12.395/501), então a \"próxima livre\" do manifesto (1.12.396/502) já está usada nele: um pacote completo precisa ser no mínimo 1.12.397/503."
+    "A 1.12.395 do aparelho do Tiago (registrada em 21/12/2026 às 14:21:19, horário do aparelho) não foi identificada. Nada foi assinado entre o diagnóstico #347 (1.12.394) e a volta sem repetição #349 (1.12.396). Hipótese, sem prova: a correção #342 (professor-video-apagado-libera), a única assinada em 21/12 sem instalação confirmada. Desinstalar uma correção também soma 1. Até a lista de Atualizações por área esclarecer: (1) não montar pacote completo, que poderia tirar o que entrou ali; (2) o aparelho está em 1.12.396/502, um número à frente da referência (1.12.395/501), então a \"próxima livre\" do manifesto (1.12.396/502) já está usada nele: um pacote completo precisa ser no mínimo 1.12.397/503. Atualização de 22/12/2026: a mudança continua sem identificação, mas o pacote completo 1.12.402/508 leva TODAS as correções por área assinadas depois da 1.12.390 (#341, #342, #344, #346, #347, #349, #352, #353, #354 e #355), então nenhuma assinada se perde, seja qual for a 1.12.395; o número fica acima do maior possível no aparelho (1.12.401)."
   ]
 }
