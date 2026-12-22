@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-lembrete-troca-treino",
+    "impressao": "7efbe8d6963bdf64bb552d1f6b7071a633b60ff478b71b84c9bef1b9e5fcb9bc"
+  },
+  "pedido": "Tiago, 22/12/2026, com o relatório do diagnóstico v3 (1.12.400/506) colado no chat: \"tô tendo uns problemas com travamento [...] o meu APK tá travando muito e cada vez que eu coloco uma pessoa mais [...] travar agarrar mais ainda\".",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026). Só preparo em branch; mesclagem, assinatura, publicação e instalação aguardam aprovação dele.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-appearance",
+      "antes": "9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771",
+      "depois": "8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0",
+      "motivo": "Só acréscimo no fim do bloco (código atual intacto): SVGSVGElement.getClientRects lê de uma vez a visibilidade de todos os ícones ainda não decorados e reaproveita essa leitura só na mesma execução. Tira um recálculo da página por ícone do decorador data-agenda-deep-icons, que não tem id e não pode ser trocado por correção de área. O desenho final dos ícones é o mesmo. Não grava nada; não toca em alarmes, descanso, cronômetros, notificações, Firebase, dados de alunos nem financeiro."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

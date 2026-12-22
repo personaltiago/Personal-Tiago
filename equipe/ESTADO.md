@@ -1,5 +1,32 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Ícones sem travar a tela (rascunho)
+
+- **Pedido do Tiago:** com o relatório do diagnóstico v3 (1.12.400/506), "o meu APK tá travando muito e cada vez que eu coloco uma pessoa mais [...] travar agarrar mais ainda". **Sem mesclar, assinar ou publicar.**
+- **Causa:** no acabamento fosco dos ícones e no tema Deep, o decorador (`data-agenda-deep-icons`) pergunta a cada ícone se ele está visível e em seguida o redesenha. Cada pergunta obriga o navegador a recalcular a página: um recálculo por ícone, numa tarefa só. Roda ao abrir telas e a cada volta ao app, fora das funções que o diagnóstico mede: é o tipo de trabalho que aparece lá como "não medido".
+- **Confirmado (print de 11:02):** o aparelho do Tiago usava o estilo Roxo Profundo 3D (`deep-tl`) com “Ícones do tema”, que liga o decorador. Fora do Deep e do fosco, esta correção não muda nada.
+- **Arquivo:** `AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json`, 7.472 bytes, SHA-256 `38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff`, gerado por `tools/icones-sem-releitura/gerar.cjs` sobre a referência 1.12.403/509. Independe da #360 (blocos diferentes).
+- **Bloco:** só `professor.html / ap-teacher-appearance` (área Professor, módulo Aparência), com acréscimo no fim. O decorador não tem id e não pode ser trocado por correção de área; por isso a correção age na pergunta que ele faz (`getClientRects` de `<svg>`), lendo todos os ícones de uma vez. No professor, só ele faz essa pergunta.
+
+**Medição** (Chromium, CPU 4× mais lenta, acabamento fosco, volta ao app com a ficha do dia aberta)
+
+| Alunos | Decorador antes | Depois | Recálculos antes | Depois |
+|---|---|---|---|---|
+| 4 | 2.514 ms | 195 ms | 75 | 12 |
+| 12 | 3.751 ms | 212 ms | 69 | 12 |
+| 24 | 5.409 ms | 247 ms | 69 | 12 |
+
+Com o `index.html` real junto (12 alunos), a maior tarefa da volta ao app cai de 3,7–3,9 s para cerca de 0,5 s. Na combinação do Tiago (Deep, escuro, ícones do tema, 12 alunos): abrir a ficha 6,5 → 0,75 s; voltar ao app 6,1–6,2 → 0,66–0,69 s.
+
+**O que sobra, fora desta correção**
+- A montagem das fichas online, 0,35 s depois da volta (cerca de 0,5 s na bancada; 50 a 90 ms no relatório do Xiaomi).
+- Os seletores `:has(.ws-time-cell)` de `ap-workout-timed-series-css` (1.12.388): com a ficha aberta e o app parado, cerca de 350 elementos são recalculados umas 3 vezes por segundo (583 → 77 ms a cada 3 s, CPU 4×, sem eles; só reescrever o CSS chega a 454). Resolver exige mexer na área do cronômetro das séries: depende de pedido específico do Tiago.
+- `avaliacoes.html` tem o mesmo decorador, sem bloco permitido para correção de área; só num pacote completo.
+
+**Testes:** Chromium `navegador/icones-sem-releitura/icones-chrome.cjs` 36/36 (ícones idênticos em 9 passos e 3 aparências; controle errado reprovado); `mecanismo/rodar.py` aprovado (1.12.401 → 1.12.402; com a #360, 1.12.403 nas duas ordens); ZIP 167; verificar-pacote aprovado; autoteste 45/45; mecanismo real 131; oficiais 18/18 com esta e a #360 aplicadas; funcionalidades aprovado (2 avisos já existentes); raiz 117/117; conferir-antes-de-assinar aprovado. Xiaomi não testado.
+
+**Instalar (depois de aprovada e assinada):** Mais → Atualizações → Importar atualização; soma 1 à versão instalada. **Reverter:** desinstalar só esta. A "Volta ao app sem repetição" usa o mesmo bloco e não sai enquanto esta estiver instalada.
+
 ## 22/12/2026 (Claude) · Troca de treino: 3 meses para todos e lista de acompanhamento (rascunho)
 
 - **Pedido do Tiago:** 3 meses fixos para todos, inclusive quem já está cadastrado, com opção de mudar a quantidade de meses, e um lugar para acompanhar. **Sem mesclar, assinar ou publicar.**

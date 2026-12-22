@@ -139,6 +139,7 @@
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
   "AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
@@ -10742,6 +10743,26 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-icones-sem-releitura",
+   "arquivo": "AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json",
+   "sha256": "38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff",
+   "titulo": "Ícones sem travar a tela",
+   "area": "professor",
+   "modulo": "aparencia",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-appearance",
+     "area": "professor",
+     "antes": "9140e4b17aa4d74b36ef55538bcf0b72e109a6fedc50d28de7979b8253be4771",
+     "depois": "8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-troca-treino-padrao",
