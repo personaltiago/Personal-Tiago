@@ -904,11 +904,11 @@
     },
     "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-aviso 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.407/513 (exige a #363 instalada; a mensagem da lista funciona em qualquer APK, o aviso só aparece com o 1.217); muda só professor.html (ap-student-archive-css: antes 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2, depois c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b; ap-student-archive: antes 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7, depois a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030); SHA-256 2cb011d3746346f2c84b444b903f6344c14de0b2e29a395ff07ca5bf814fa6da.",
-      "aprovado": "sim: Tiago, 22/12/2026: \"se passar tudo, pode mesclar o 365 e gerar o APK\" (PR #365). A mensagem da lista entrou depois, a pedido dele (vídeo de 13:31).",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 22/12/2026: \"se passar tudo, pode mesclar o 365 e gerar o APK\" (PR #365, merge fa10637). A mensagem da lista entrou depois, a pedido dele (vídeo de 13:31).",
+      "assinado": "sim: execução 51134762818, pré-lançamento conteudo-51134762818-1, 31.173 bytes, SHA-256 bb2d71c63c52ad37e393d06338bfac0a6b0cee7d5a4290a279e3651b1a41705e; igual ao arquivo da raiz sem a assinatura; assinatura conferida com o certificado do APK 1.217.",
       "publicado": "não se aplica: só o app do professor.",
-      "instalado": "não",
-      "validado": "não: testes automáticos, mecanismo real, Chromium e emulador (ver PR); Xiaomi não testado."
+      "instalado": "sim: Tiago, 22/12/2026: respondeu \"Sim\" à pergunta se a mensagem saiu certa e se o teste do aviso chegou. Sem print; o número da versão no aparelho não foi informado.",
+      "validado": "em parte, no aparelho do Tiago (22/12/2026, com o APK 1.217): a mensagem da lista e o aviso de teste, segundo ele. A bateria do app está em \"Nenhuma restrição\" (print dele, 15:58). Falta o aviso de verdade, às 9h com o app fechado. iPhone não se aplica (só o app do professor)."
     }
   },
   "pendencias": [

@@ -1,5 +1,17 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Registro: troca de treino (#365) assinada e instalada, com o APK 1.217
+
+- **#365:** aprovada pelo Tiago (“se passar tudo, pode mesclar o 365 e gerar o APK”), mesclada (`fa10637`) com as 15 verificações do CI aprovadas, incluindo as três repetições da simulação do descanso, e assinada (execução 51134762818, `conteudo-51134762818-1`, 31.173 bytes, SHA-256 `bb2d71c63c52ad37e393d06338bfac0a6b0cee7d5a4290a279e3651b1a41705e`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217).
+- **APK oficial 1.217:** execução 51135142876 (nº 98, commit `fa10637`), release `android-1.217-conteudo-1.12.269-51135142876`, `AgendaPersonal-Android.apk`, 59.118.218 bytes, SHA-256 `4dfd487fdb77ff0df086040b148f648bbd1c67c85466a373ca055ce6f108686a`, versionCode 1098. Mesmo certificado do 1.216 (`1166c0b2…6e11`), então instala por cima. É a release mais recente, usada pelo botão “Baixar para Android”. Diferença para o 1.216: entra o ícone do aviso; mudam o código, o manifesto, os recursos e a identidade; 513 de 526 arquivos são iguais.
+- **Instaladas as duas partes:** Tiago, 22/12/2026, “Sim”, à pergunta se a mensagem da lista saiu certa e se o aviso de teste chegou. Sem print e sem o número da versão no aparelho.
+- **Falta validar no aparelho dele:** o aviso de verdade, às 9h com o app fechado. A bateria do app já está em “Nenhuma restrição” (print dele, 15:58); o início automático não foi conferido. O primeiro prazo é em janeiro. Para provar antes: escolher para um aluno um prazo já vencido, sair do app, esperar as 9h do dia seguinte e depois voltar ao prazo de antes.
+- Entra em `COMPLEMENTOS`: a referência passa de 1.12.407/513 para **1.12.408/514**, e a próxima livre é 1.12.409/515. As páginas são as da referência anterior mais esta correção; só `professor.html` muda.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda. O canônico continua 1.12.390.
+- O gerador e o teste de tela ficam presos à base em que foram feitos (1.12.407/513).
+- **Reverter:** desinstalar só a correção; o APK 1.217 sozinho não avisa nada novo. Voltar ao APK 1.216 exige desinstalar o app (número interno menor), o que apaga os dados dele no celular.
+- **Testes:** oficiais 18/18 na referência 1.12.408; mecanismo real aprovado; autoteste 45/45; raiz 120/120; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno, fumaça e backup (16/16) aprovados; tela da troca de treino no Chromium 45/45 e instalação com o mecanismo do app aprovada; manifesto e inventário conferem.
+
 ## 22/12/2026 (Claude) · Troca de treino: mensagem certa na lista e aviso no celular às 9h (o aviso precisa de APK novo)
 
 - **Pedido do Tiago:** ser avisado no celular quando o aluno completa o prazo, com o WhatsApp no aviso. Aprovação: “se passar tudo, pode mesclar o 365 e gerar o APK”.
