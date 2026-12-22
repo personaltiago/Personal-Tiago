@@ -1,5 +1,20 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Lembrete para trocar o treino do aluno (rascunho)
+
+- **Pedido do Tiago:** depois de 3 meses, lembrar de trocar o treino do aluno, com um toque que abre o WhatsApp dele com a mensagem pronta. Contar da data da ficha atual. Só no app do professor. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json`, 20.366 bytes, SHA-256 `2e9e9e9dab5175dfbe437033051acdaa99483b28375826f979d8866fda337796`, gerado por `tools/lembrete-troca-treino/gerar.cjs` sobre a referência 1.12.402/508.
+- **Blocos:** só `professor.html / ap-student-archive` e `ap-student-archive-css` (área Professor, módulo Alunos), com acréscimo no fim; o texto anterior não muda. Nenhuma página do aluno muda.
+- **Onde aparece:** Editar aluno (não lembrar, 1, 2 ou 3 meses; começa desligado), perfil do aluno e cartão “Trocar treino” no Painel, só quando há alguém no prazo.
+- **Regras:** ficha atual = a não arquivada de início mais recente; ficha oculta só conta se não houver liberada. “Já falei” guarda o lembrete até o próximo prazo. Ficha nova recomeça a contagem. Aluno arquivado ou inativo nos treinos não aparece.
+- **Dados novos:** `workoutSwapMonths` e `workoutSwapAck` no aluno; `workoutSwapMessage` em `trainerProfile` (fica só no aparelho e no backup, como o resto desse perfil). Nada disso vai na área do aluno.
+
+**Limites:** o lembrete aparece ao abrir o app; não há notificação no celular. Quem copia o treino dia a dia cria uma ficha por dia, e a mais nova recomeça a contagem.
+
+**Testes:** Chromium `navegador/lembrete-troca-treino/lembrete-troca-treino-chrome.cjs` 32/32; `mecanismo/rodar.py` aprovado (1.12.400 → 1.12.401, desinstalar devolve as páginas de antes); verificar-pacote aprovado; autoteste 45/45; mecanismo real aprovado; oficiais 18/18 com a correção aplicada; funcionalidades aprovado (2 avisos já existentes); raiz 115/115; conferir-antes-de-assinar aprovado. Xiaomi não testado.
+
+**Instalar (depois de aprovada e assinada):** Mais → Atualizações → Importar atualização; soma 1 à versão instalada. **Reverter:** desinstalar só esta; os campos gravados ficam sem efeito.
+
 ## 22/12/2026 (Claude) · Registro: 1.12.402 publicada no site do aluno
 
 - Fluxo “Publicar site do aluno”, execução 51052325994: sucesso, “Deploy complete”. Autorizada pelo Tiago (“pode fazer”). Não validada em aparelho de aluno.
