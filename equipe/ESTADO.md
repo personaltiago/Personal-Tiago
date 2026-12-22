@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Registro: ícones sem travar (#361) assinada e instalada
+
+- **#361:** aprovada pelo Tiago (“Pode mesclar o #361 e me manda o link”), mesclada (`16003c1`), assinada (execução 51099851135, SHA-256 `20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f`) e **instalada**: “Testei no Roxo Profundo 3D, pode registrar como instalada e fosco ainda”.
+- **Resultado no Xiaomi, relatado pelo Tiago:** “aparentemente deu certo não tá travando mesmo”. Sem medição ainda: falta o relatório do diagnóstico depois de um dia de uso. Sem print, e o número da versão no aparelho não foi informado.
+- **#360 (troca de treino):** mesclada (`cf7e857`) e assinada (execução 51092941299, SHA-256 `daf949c387c71ff45932ca4efcb36b5022a47796d2d889acc12a984652aa06d3`). **Instalação não confirmada.**
+- As duas entram em `COMPLEMENTOS`: a referência passa a **1.12.405/511**, e a próxima livre é 1.12.406/512. O próximo pacote completo parte dela; sem a #361, o travamento volta.
+- Só registro: nenhum arquivo de conteúdo muda. O canônico continua 1.12.390.
+- Os geradores e testes da #360 e da #361 ficam presos à base em que foram feitos (1.12.403/509).
+- **Testes:** oficiais 18/18 na referência 1.12.405; mecanismo real aprovado; autoteste 45/45; raiz 117/117; funcionalidades aprovado (2 avisos já existentes); manifesto e inventário conferem.
+
 ## 22/12/2026 (Claude) · Ícones sem travar a tela (rascunho)
 
 - **Pedido do Tiago:** com o relatório do diagnóstico v3 (1.12.400/506), "o meu APK tá travando muito e cada vez que eu coloco uma pessoa mais [...] travar agarrar mais ainda". **Sem mesclar, assinar ou publicar.**
