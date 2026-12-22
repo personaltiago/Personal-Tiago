@@ -1,12 +1,21 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · App presencial: toque próprio do fim da aula
+
+- Pedido do Tiago: despertou, "mas foi um toque normal [...] não foi [...] aquele toque personalizado que tem no APK".
+- Causa: o som de fim da aula do APK fica só no armazenamento do Android (`AudioSettings`, tipo `timer`); não vai para a conta, então o site não tem como recebê-lo.
+- Agora: Ajustes (botão TL) → **Toque do fim da aula**: escolher o áudio uma vez (até 8 MB), ouvir, trocar ou voltar ao padrão. Fica só neste celular (IndexedDB `ap-presencial-toque`), inclusive depois de sair da conta. Repete até encerrar, por no máximo 2 min, como a notificação do APK. O áudio gerado passou de 16 para 32 kHz.
+- Mudam `descanso-presencial.js` e `modo-presencial.js`; nenhum bloco `ap-*`, APK, conta ou site dos alunos. Página: SHA-256 `f1387e6e…79ea`, sobre 1.12.395/501.
+- Testes: `conta-chrome.cjs` 107/107 (parte nova `toque`, 14); `presencial-chrome.cjs` 14/14. **Falta no Xiaomi:** o toque escolhido.
+- Reverter: voltar `tools/professor-presencial/` ao commit `bc0ec1b`.
+
 ## 21/12/2026 (Claude) · App presencial: despertador do fim da aula
 
 - Pedido do Tiago, depois de uma aula real: "Deu tudo certo, foi rápido, só teve um problema e quando finalizou a aula não despertou".
 - Causa: no APK quem desperta é o alarme do Android. Na página havia só um bipe de 0,3 s, e ele podia ser engolido pelo aviso de um descanso já terminado (`descanso-presencial.js`).
 - Agora: 20 s de despertador no fim da aula, também com um descanso correndo. Sem descanso, o cartão do tocador mostra o tempo restante da aula. "Encerrar aviso", finalizar ou parar o treino calam. Áudio em trechos de até 5 min.
 - Só muda `tools/professor-presencial/descanso-presencial.js`; nenhum bloco `ap-*`, APK, conta ou site dos alunos. Página: SHA-256 `f51390fc…1e66`, sobre 1.12.395/501.
-- Testes: `conta-chrome.cjs` 93/93 (parte nova `aula`, 19; a versão anterior reprova nela); `presencial-chrome.cjs` 14/14. **Falta no Xiaomi:** aula inteira com a tela bloqueada.
+- Testes: `conta-chrome.cjs` 93/93 (parte nova `aula`, 19; a versão anterior reprova nela); `presencial-chrome.cjs` 14/14. Xiaomi: o Tiago testou com 6 minutos e despertou com a tela bloqueada (22/12/2026). Falta uma aula inteira.
 - Limites: usa o volume de mídia, e o áudio pode pausar a música do próprio celular ao iniciar a aula ou o descanso. Se o Android fechar o navegador, não toca.
 - Reverter: voltar `descanso-presencial.js` e `PUBLICAR.txt` ao commit `5418eff`.
 

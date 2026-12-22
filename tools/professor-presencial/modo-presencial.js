@@ -105,8 +105,11 @@
     '.ap-pres-situacao[data-ap-situacao=conflito]{color:var(--ac-text,#fff)}',
     // Ajustes (botão TL).
     '#apPresAjustes .ap-pres-lista{display:grid;margin:4px 0 0}',
-    '#apPresAjustes .ap-pres-lista button{display:block;width:100%;min-height:60px;padding:11px 2px;border:0;border-bottom:1px solid var(--ac-line,var(--line,#3a2a4d));background:none;color:var(--ac-text,var(--ink,#fff));font:inherit;font-weight:600;text-align:left}',
-    '#apPresAjustes .ap-pres-lista button:last-child{border-bottom:0}',
+    '#apPresAjustes .ap-pres-toque{display:flex;gap:8px;padding:2px 0 14px;border-bottom:1px solid var(--ac-line,var(--line,#3a2a4d))}#apPresAjustes .ap-pres-toque[hidden],#apPresAjustes .ap-pres-toque [hidden]{display:none}',
+    '#apPresAjustes .ap-pres-toque button{flex:1 1 0;min-height:48px;padding:8px 6px;border:1px solid var(--ac-line,var(--line,#3a2a4d));border-radius:12px;background:none;color:var(--ac-text,var(--ink,#fff));font:inherit;font-weight:600;font-size:calc(.875rem * var(--ap-ts,1));text-align:center}',
+    '#apPresAjustes .ap-pres-lista>button{display:block;width:100%;min-height:60px;padding:11px 2px;border:0;border-bottom:1px solid var(--ac-line,var(--line,#3a2a4d));background:none;color:var(--ac-text,var(--ink,#fff));font:inherit;font-weight:600;text-align:left}',
+    '#apPresAjustes .ap-pres-lista>button[data-acao=toque][aria-expanded=true]{border-bottom:0}',
+    '#apPresAjustes .ap-pres-lista>button:last-child{border-bottom:0}',
     '#apPresAjustes .ap-pres-lista small{display:block;margin-top:3px;font-weight:400;font-size:calc(.8125rem * var(--ap-ts,1));color:var(--ac-muted,var(--muted,#b8afc0))}',
     '#apTeacherSyncDialog [data-copy-appearance]{display:none!important}',
     // Entrada.
@@ -215,16 +218,42 @@
     d.innerHTML = '<div class="sheet"><div class="sheet-head"><h3 id="apPresAjustesTitulo">Ajustes</h3><button class="close" type="button" data-fechar aria-label="Fechar ajustes">×</button></div>'
       + '<div class="ap-pres-lista"><button type="button" data-acao="sincronizar">Sincronizar agora<small>Buscar mudanças feitas no aplicativo e enviar os treinos daqui</small></button>'
       + '<button type="button" data-acao="cores">Cores<small>Só deste app. O aplicativo principal não muda</small></button>'
+      + '<button type="button" data-acao="toque" aria-expanded="false" aria-controls="apPresToque">Toque do fim da aula<small data-toque-nome></small></button>'
+      + '<div id="apPresToque" class="ap-pres-toque" hidden><button type="button" data-toque="ouvir">Ouvir</button><button type="button" data-toque="trocar">Escolher áudio</button><button type="button" data-toque="padrao">Usar o padrão</button><input type="file" accept="audio/*" hidden aria-label="Áudio do fim da aula"></div>'
       + '<button type="button" data-acao="relatorio" aria-expanded="false">Relatório de desempenho<small>Tempos da volta ao app, para conferir travamentos</small></button>'
       + '<button type="button" data-acao="sair">Sair da conta<small>Apaga os alunos deste celular. A conta continua igual</small></button></div></div>';
     doc.body.append(d);
     const fechar = () => global.closeDialog('apPresAjustes');
     d.querySelector('[data-fechar]').onclick = fechar;
+    // Toque do fim da aula (descanso-presencial.js): fica só neste celular.
+    const caixa = d.querySelector('#apPresToque'), arquivo = caixa.querySelector('input'), botao = k => caixa.querySelector('[data-toque=' + k + ']');
+    const mostrar = () => {
+      const T = global.APPresencialToque, nome = T?.nome();
+      d.querySelector('[data-toque-nome]').textContent = nome || 'Sinal padrão. Escolha o mesmo áudio do aplicativo';
+      botao('ouvir').textContent = T?.tocando() ? 'Parar' : 'Ouvir'; botao('trocar').textContent = nome ? 'Trocar áudio' : 'Escolher áudio'; botao('padrao').hidden = !nome;
+    };
+    caixa.addEventListener('click', async ev => {
+      const T = global.APPresencialToque, k = ev.target.closest('[data-toque]')?.dataset.toque; if (!T || !k) return;
+      if (k === 'ouvir') { if (T.tocando()) T.parar(); else T.ouvir(mostrar); }
+      else T.parar();
+      if (k === 'trocar') { arquivo.value = ''; arquivo.click(); }
+      if (k === 'padrao') try { await T.usarPadrao(); global.toast?.('Sinal padrão no fim da aula.'); } catch (_) { global.toast?.('Não foi possível mudar o toque agora.'); }
+      mostrar();
+    });
+    arquivo.addEventListener('change', async () => {
+      const f = arquivo.files?.[0]; if (!f) return;
+      botao('trocar').disabled = true; botao('trocar').textContent = 'Preparando…';
+      try { await global.APPresencialToque.escolher(f); global.toast?.('Toque do fim da aula salvo neste celular.'); } catch (e) { global.toast?.(e.message, 5500); }
+      botao('trocar').disabled = false; mostrar();
+    });
+    const abrir = () => { mostrar(); global.openDialog('apPresAjustes'); };
+    new MutationObserver(() => { if (!d.classList.contains('open')) global.APPresencialToque?.parar(); }).observe(d, {attributes: true, attributeFilter: ['class']});
     d.addEventListener('click', ev => {
       const b = ev.target.closest('[data-acao]'); if (!b) return;
       if (b.dataset.acao === 'sincronizar') { fechar(); global.APPresencialConta?.agora(); }
       if (b.dataset.acao === 'cores') { fechar(); global.openColorPanel?.(); }
       if (b.dataset.acao === 'sair') { fechar(); global.APPresencialConta?.sair(); }
+      if (b.dataset.acao === 'toque') { caixa.hidden = !caixa.hidden; b.setAttribute('aria-expanded', String(!caixa.hidden)); mostrar(); }
       if (b.dataset.acao === 'relatorio') {
         const r = doc.getElementById('apDiagRetorno'); if (!r) return global.toast?.('O relatório ainda não está pronto. Tente de novo em instantes.');
         if (r.parentNode !== b.parentNode) { r.hidden = true; b.after(r); }
@@ -232,7 +261,7 @@
       }
     });
     const perfil = doc.getElementById('headerProfileButton');
-    if (perfil) { perfil.removeAttribute('onclick'); perfil.onclick = () => global.openDialog('apPresAjustes'); perfil.setAttribute('aria-label', 'Abrir ajustes'); }
+    if (perfil) { perfil.removeAttribute('onclick'); perfil.onclick = abrir; perfil.setAttribute('aria-label', 'Abrir ajustes'); }
   }
 
   // Painel de cores: as cores vinham depois de "Acabamento dos ícones" e "Cor dos cartões", fora da tela. Aqui vêm primeiro.

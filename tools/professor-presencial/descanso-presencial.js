@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
   if (!global.__AP_PRESENCIAL_SITE || global.APPresencialDescanso) return;
-  const TAXA = 16000, MAX = 600, TRECHO = 300, ALARME = 20, ATRASO = 180, doc = global.document;
+  const TAXA = 32000, MAX = 600, TRECHO = 300, ALARME = 20, REPETE = 120, ATRASO = 180, doc = global.document;
   // 40 Hz a -66 dB: inaudível no celular e no fone, mas o Chrome conta como som tocando e não segura o relógio da página bloqueada.
   const FUNDO = 16;
   let el = null, armado = null, som = null, chaveSom = '', alarme = null, chaveAlarme = -1;
@@ -25,8 +25,43 @@
     return s;
   }
   const volume = () => { const v = global.APWorkoutAudio?.status?.().volume; return Number.isFinite(v) ? v / 100 : 1; };
-  function despertador() { // dois tons alternados, por 20 s: diferente do aviso do descanso
+  // Toque próprio do fim da aula (Tiago, 22/12/2026: "não foi [...] aquele toque personalizado que tem no APK"). O do APK fica só no
+  // armazenamento do Android e não vai para a conta; aqui o arquivo é escolhido uma vez e fica neste celular, já convertido. Repete até
+  // encerrar, por no máximo 2 min, como a notificação do APK. Sem toque escolhido: dois tons alternados, por 20 s.
+  let toque = null; // {nome, pcm: Int16Array}
+  const guardar = (modo, f) => new Promise((ok, erro) => {
+    const r = indexedDB.open('ap-presencial-toque', 1); r.onupgradeneeded = () => r.result.createObjectStore('t'); r.onerror = () => erro(r.error);
+    r.onsuccess = () => { const db = r.result, tx = db.transaction('t', modo), q = f(tx.objectStore('t')); tx.oncomplete = () => { db.close(); ok(q.result); }; tx.onerror = tx.onabort = () => { db.close(); erro(tx.error); }; };
+  });
+  function trocar(novo) { toque = novo; alarme = null; if (armado?.aula) { limpar(); observar(); } }
+  async function escolher(arquivo) {
+    if (!arquivo?.size || arquivo.size > 8 * 1024 * 1024) throw Error('Escolha um áudio de até 8 MB.');
+    let b; try { b = await new OfflineAudioContext(1, TAXA, TAXA).decodeAudioData(await arquivo.arrayBuffer()); } catch (_) { throw Error('Não foi possível ler esse áudio. Escolha outro arquivo.'); }
+    const n = Math.min(b.length, TAXA * REPETE), x = new Float32Array(n); let pico = 0;
+    for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) x[i] += d[i] / b.numberOfChannels; }
+    for (let i = 0; i < n; i++) pico = Math.max(pico, Math.abs(x[i]));
+    if (n < TAXA / 10 || pico < .005) throw Error('Esse áudio está sem som. Escolha outro arquivo.');
+    const novo = {nome: String(arquivo.name || 'Áudio').replace(/\.[a-z0-9]{2,5}$/i, '').slice(0, 80), pcm: Int16Array.from(x, v => v * Math.min(8, .95 / pico) * 32767)};
+    try { await guardar('readwrite', t => t.put(novo, 'aula')); } catch (_) { throw Error('Não foi possível salvar o toque neste celular.'); }
+    try { navigator.storage?.persist?.(); } catch (_) {}
+    trocar(novo); return novo.nome;
+  }
+  async function usarPadrao() { await guardar('readwrite', t => t.delete('aula')); trocar(null); }
+  // Amostra de até 10 s, em outro elemento: não mexe no áudio da aula.
+  let amostra = null;
+  function pararAmostra() { const a = amostra; amostra = null; if (a) { a.el.pause(); URL.revokeObjectURL(a.url); a.fim(); } }
+  function ouvir(fim) {
+    pararAmostra(); const url = URL.createObjectURL(wav(Math.min(10, toque ? Math.max(1, toque.pcm.length / TAXA) : 10), [[0, despertador()]])), meu = amostra = {el: new Audio(url), url, fim};
+    meu.el.onended = () => { if (amostra === meu) pararAmostra(); }; meu.el.play().catch(() => { if (amostra === meu) pararAmostra(); });
+  }
+  const duracao = () => toque ? REPETE : ALARME;
+  function despertador() {
     const v = volume(); if (alarme && chaveAlarme === v) return alarme;
+    if (toque) {
+      const p = toque.pcm, passo = Math.max(p.length, TAXA), s = new Float32Array(REPETE * TAXA);
+      for (let o = 0; o < s.length; o += passo) for (let i = 0; i < p.length && o + i < s.length; i++) s[o + i] = p[i] / 32768 * v;
+      chaveAlarme = v; return alarme = s;
+    }
     const s = new Float32Array(ALARME * TAXA), n = Math.round(.2 * TAXA);
     for (let c = 0; c < ALARME; c++) [[0, 988], [.24, 1319], [.48, 988], [.72, 1319]].forEach(([t, hz]) => {
       const ini = Math.round((c + t) * TAXA); for (let i = 0; i < n; i++) s[ini + i] = .8 * v * Math.min(1, i / 160, (n - i) / 500) * Math.sin(2 * Math.PI * hz * i / TAXA);
@@ -90,13 +125,13 @@
     limpar();
     const agora = Date.now(), s = (r.endAt - agora) / 1000; if (s < 1.5 || s > MAX) return false;
     const aviso = som || sinal(volume()), janela = r.endAt + aviso.length / TAXA * 1000, t = aulaAtual(), junto = t && t.endAt <= janela, em = junto ? Math.max(0, (t.endAt - agora) / 1000) : 0;
-    tocar({tipo: 'descanso', fim: r.endAt, s, janela, em, aula: junto ? t.endAt : 0}, Math.max(s + aviso.length / TAXA, junto ? em + ALARME : 0), junto ? [[s, aviso], [em, despertador()]] : [[s, aviso]], () => cartao(r.endAt, r.student, r.exercise));
+    tocar({tipo: 'descanso', fim: r.endAt, s, janela, em, aula: junto ? t.endAt : 0}, Math.max(s + aviso.length / TAXA, junto ? em + duracao() : 0), junto ? [[s, aviso], [em, despertador()]] : [[s, aviso]], () => cartao(r.endAt, r.student, r.exercise));
     return true;
   }
   function armarAula(t) {
     limpar();
     const falta = (t.endAt - Date.now()) / 1000, em = Math.max(0, falta), final = em <= TRECHO, inicio = Number(t.startedAt), total = Math.max(1, em, inicio > 0 ? (t.endAt - inicio) / 1000 : (Number(t.duration) || 0) * 60);
-    tocar({tipo: 'aula', fim: t.endAt, s: em, em, aula: final ? t.endAt : 0}, final ? em + ALARME : TRECHO, final ? [[em, despertador()]] : [], () => cartao(t.endAt, studentById(t.studentId)?.name, 'Aula', {total}));
+    tocar({tipo: 'aula', fim: t.endAt, s: em, em, aula: final ? t.endAt : 0}, final ? em + duracao() : TRECHO, final ? [[em, despertador()]] : [], () => cartao(t.endAt, studentById(t.studentId)?.name, 'Aula', {total}));
   }
   // O áudio armado ainda é o certo?
   function vale(a) {
@@ -144,5 +179,7 @@
   doc.addEventListener('pointerdown', () => { esperar = 0; }, true);
   try { global.APWorkoutAudio?.subscribe(() => setTimeout(preparar, 0)); } catch (_) {}
   setTimeout(preparar, 3000);
+  guardar('readonly', t => t.get('aula')).then(t => { if (!toque && t?.pcm?.length) trocar(t); }, () => {});
+  global.APPresencialToque = Object.freeze({nome: () => toque?.nome || '', escolher, usarPadrao, ouvir, parar: pararAmostra, tocando: () => !!amostra});
   global.APPresencialDescanso = Object.freeze({estado: () => armado && {tipo: armado.tipo, fim: armado.fim, aula: armado.aula, ok: armado.ok, tocando: !el.paused, duracao: el.duration, posicao: el.currentTime}});
 })(globalThis);
