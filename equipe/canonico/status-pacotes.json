@@ -858,7 +858,7 @@
       "proposto": "sim: Claude, 22/12/2026, pacote completo 1.12.402/508 montado da referência 1.12.400/506 (1.12.390 + as dez correções por área assinadas depois dela), sem mudar nenhum bloco. Pedido do Tiago: \"já instalei as duas, pode montar o pacote dos alunos\". SHA-256 138f83085a77c8bfb8bce48eee6bd203b25b0093f82c704b0ad85713489b5f44. Gerador tools/gerar-402.cjs.",
       "aprovado": "sim: Tiago, 22/12/2026: \"pode fazer\", em resposta ao pedido de mesclar o #356, mesclar o registro da assinatura e publicar a 1.12.402 para todos os alunos; se der problema, voltar à anterior. PR #356 (head 8e7247e), merge 6a75182.",
       "assinado": "sim: execução 51050799721, pré-lançamento conteudo-51050799721-1, AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar-Assinado.agenda.json, 21.925.409 bytes, SHA-256 be3645fa8185f66747406a7da564f2f69bb5fe55e444071f2daefdff9453ffda; sem a assinatura, idêntico ao proposto.",
-      "publicado": "não",
+      "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 51052325994 (sucesso, \"Deploy complete\"), 22/12/2026, a pedido do Tiago (\"pode fazer\"). Registro #357 mesclado antes (0a04afd).",
       "instalado": "não",
       "validado": "não: testes automáticos e Chromium; Xiaomi e iPhone não testados."
     }
