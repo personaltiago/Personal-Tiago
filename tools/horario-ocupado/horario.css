@@ -1,0 +1,39 @@
+/* Horário ocupado na volta do aluno: aviso no formato do "Mensalidade vencida", cartão do Painel no formato do "Trocar treino". */
+#apHorarioVolta>.sheet{max-width:560px}
+#apHorarioVolta [hidden]{display:none!important}
+.ap-hv-pago{display:flex;gap:10px;margin:0 0 10px;font-size:calc(.95rem * var(--ap-ts,1));line-height:1.45}
+.ap-hv-pago svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--ac-good,var(--green))}
+.ap-hv-pago span span{display:inline-block}
+.ap-hv-texto,.ap-hv-nota{text-wrap:pretty}
+.ap-hv-texto{margin:0 0 14px;color:var(--muted);font-size:calc(.92rem * var(--ap-ts,1));line-height:1.45}
+.ap-hv-texto b{color:var(--text);font-weight:650}
+.ap-hv-nota{margin:0 0 12px;color:var(--muted);font-size:calc(.82rem * var(--ap-ts,1));line-height:1.45}
+.ap-hv-lista,.ap-hv-lista ul{list-style:none;margin:0;padding:0}
+.ap-hv-lista{display:grid;gap:10px;margin-bottom:14px}
+.ap-hv-lista>li{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.ap-hv-lista strong{display:block;font-size:calc(1rem * var(--ap-ts,1));line-height:1.3}
+.ap-hv-lista small{display:block;margin-top:3px;color:var(--muted);font-size:calc(.8rem * var(--ap-ts,1));line-height:1.35}
+.ap-hv-lista ul{margin-top:12px;border-top:1px solid var(--line)}
+.ap-hv-lista ul li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:calc(.9rem * var(--ap-ts,1));line-height:1.35}
+.ap-hv-lista ul li span:first-child{min-width:0;overflow-wrap:anywhere}
+.ap-hv-lista ul li span:last-child{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.ap-hv-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ap-hv-acoes .btn{flex:1 1 110px;min-height:46px;padding:0 8px;font-size:calc(.85rem * var(--ap-ts,1))}
+.ap-hv-campos{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;margin-top:14px}
+#apHorarioVolta .ap-hv-campos :is(input,select){height:48px;padding-block:0;padding-inline:12px 8px}
+.ap-hv-estado{min-height:1.4em;margin:10px 0 0;color:var(--muted);font-size:calc(.85rem * var(--ap-ts,1));line-height:1.4}
+.ap-hv-estado.livre{color:var(--ac-good,var(--green))}
+.ap-hv-estado.ocupado{color:var(--red)}
+.ap-hv-livres{margin-top:12px}
+.ap-hv-livres>span{color:var(--muted);font-size:calc(.8rem * var(--ap-ts,1))}
+.ap-hv-livres>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.ap-hv-livres .btn{min-height:44px;padding:0 6px;font-size:calc(.85rem * var(--ap-ts,1));font-variant-numeric:tabular-nums}
+#apHorarioVolta .ap-hv-livres .btn[aria-pressed=true]{border-color:var(--ac-accent,var(--purple2));box-shadow:inset 0 0 0 1px var(--ac-accent,var(--purple2))}
+#apHorarioPendente h3{margin:0;padding:10px 0 12px;font-size:calc(1rem * var(--ap-ts,1))}
+.ap-hv-linha{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--ac-line,#33243e)}
+.ap-hv-linha>div{min-width:0}
+.ap-hv-linha strong{display:block;font-size:calc(.95rem * var(--ap-ts,1));font-weight:650;overflow-wrap:anywhere}
+.ap-hv-linha span{display:block;margin-top:3px;color:var(--ac-muted,var(--muted,#beaccb));font-size:calc(.8rem * var(--ap-ts,1));line-height:1.4}
+.ap-hv-linha .btn{flex:none;min-height:44px;padding:0 16px}
+.student-lesson-choice small.ap-hv-fora{color:var(--red)}
+@media(hover:none),(pointer:coarse){#apHorarioVolta.dialog.open{padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)!important}#apHorarioVolta.dialog.open>.sheet{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;border-width:0!important;border-radius:0!important;box-shadow:none!important;padding-top:calc(18px + env(safe-area-inset-top))!important;padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}}
