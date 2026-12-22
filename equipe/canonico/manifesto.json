@@ -135,6 +135,7 @@
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Busca-Rapida-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Ficha-Recolhivel-253.agenda.json",
@@ -10860,6 +10861,34 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-dois-temas",
+   "arquivo": "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json",
+   "sha256": "d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e",
+   "titulo": "Só os temas Metal 3D e Roxo Profundo",
+   "area": "professor",
+   "modulo": "aparencia",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-appearance-css",
+     "area": "professor",
+     "antes": "89cf28ecf9483e64feeac22acb40aea885b7f3519fed64feb1399bf487eb7e28",
+     "depois": "78364504dc02fbb75978e89a6ce379a1984c8ae3c4a547f5e4d22db821bf864f",
+     "situacao_no_canonico": "aplicavel"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-appearance",
+     "area": "professor",
+     "antes": "8198720e4d91494e1309d68091efaa7583d22b33b95185bb52a327846613dbd0",
+     "depois": "2ebdb21ff9aaf488129a70f68bf7a01d540092fc54959a406f7e94dfb2066502",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-troca-treino-padrao",

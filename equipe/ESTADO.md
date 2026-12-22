@@ -1,5 +1,16 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Só os temas Metal 3D e Roxo Profundo (rascunho)
+
+- **Pedido do Tiago:** deixar só os temas Metal 3D TL e Roxo Profundo 3D e tirar a opção "Todos os cartões coloridos". **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json`, 14.496 bytes, SHA-256 `d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e`, gerado por `tools/dois-temas/gerar.cjs` sobre a referência 1.12.405/511. **Depende da #361** (mesmo bloco `ap-teacher-appearance`) e do registro #362. Independe da #363 (blocos diferentes).
+- **Blocos:** só `professor.html / ap-teacher-appearance` e `ap-teacher-appearance-css` (área Professor, módulo Aparência), com acréscimo no fim. Nenhuma página do aluno muda.
+- **O que muda:** o Painel de cores e a tela "Personalizar" mostram só os dois temas; a seção "Cor dos cartões" sai inteira (sobraria uma opção só). Quem estiver em outro tema, ou nunca tiver escolhido, passa ao Roxo Profundo 3D; "colorido" salvo volta ao fundo do tema. As cores guardadas de cada tema e o acabamento dos ícones continuam.
+- **Código dos três temas retirados:** continua no app, só sai das telas. É compartilhado com os dois que ficam e não pesa na travada.
+- **Limite:** a tela "Personalizar" fica no `index.html`, que a correção por área não alcança nesse ponto; o painel esconde as opções lá quando abre. No primeiro cadastro de um professor novo, antes de abrir o painel, os cinco temas ainda aparecem. Só um pacote completo resolve.
+- **Testes:** Chromium `navegador/dois-temas/dois-temas-chrome.cjs` 36/36 (320 e 393 px); verificar-pacote, mecanismo real (133) e conferir-antes-de-assinar aprovados; autoteste 45/45; oficiais 18/18 com a correção aplicada; funcionalidades aprovado (2 avisos já existentes); raiz 118/118. Xiaomi não testado.
+- **Instalar (depois de aprovada e assinada):** Mais → Atualizações → Importar atualização. **Reverter:** desinstalar só esta; as opções voltam, mas o tema anterior precisa ser escolhido de novo. Enquanto ela estiver instalada, a #361 e a "Volta ao app sem repetição" não saem.
+
 ## 22/12/2026 (Claude) · Registro: ícones sem travar (#361) assinada e instalada
 
 - **#361:** aprovada pelo Tiago (“Pode mesclar o #361 e me manda o link”), mesclada (`16003c1`), assinada (execução 51099851135, SHA-256 `20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f`) e **instalada**: “Testei no Roxo Profundo 3D, pode registrar como instalada e fosco ainda”.
