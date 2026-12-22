@@ -11,15 +11,15 @@
   "motivo": "1.12.390/496, assinada no pré-lançamento conteudo-50698140466-1 (SHA-256 897d3cd3…829c9d96) e confirmada pelo Tiago em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT; o Claude não viu o print). Anterior: 1.12.389/495, “Em uso” em 18/12/2026. A validação física de desempenho e do histórico de cinco registros permanece pendente."
  },
  "referencia": {
-  "id": "complemento-professor-volta-sem-repeticao",
+  "id": "complemento-evolucao-separa-troca",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json",
-  "sha256": "114320b053059b46a08ee37d9fcdb651c6ec8b179a3909ca906d0bad8e12767b",
-  "versao_efetiva": "1.12.395",
-  "sequencia_efetiva": 501,
-  "proxima_versao_livre": "1.12.396",
-  "proxima_sequencia_livre": 502,
-  "impressao": "8280df2948b31fea95cbe796f712ede3ea161e954d958d5386db6071114dd817"
+  "arquivo": "AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json",
+  "sha256": "1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77",
+  "versao_efetiva": "1.12.396",
+  "sequencia_efetiva": 502,
+  "proxima_versao_livre": "1.12.397",
+  "proxima_sequencia_livre": 503,
+  "impressao": "1c91014aaff6d7878eaa9711fdc6d5addf130915ab9af0e53e3a88782706165c"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -123,6 +123,7 @@
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json",
+  "AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json",
   "AgendaPersonal-Evolucao-Treinos-Online-Para-Revisar.agenda.json",
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
@@ -1838,6 +1839,25 @@
     "instalado": "sim: Tiago, 21/12/2026; captura do histórico de instalações com 1.12.396 \"Em uso\" e relatório do diagnóstico com versão instalada 1.12.396/502.",
     "validado": "parcial: no Xiaomi, segundo o Tiago, \"bem mais rápido\", com \"leve trombadinha\"; o relatório mostra atualizar 1× por volta (antes 2×), mas não prova que o ganho vem só desta correção."
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.396",
+   "sequencia": 502,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.390 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json",
+   "sha256": "1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77",
+   "origem": "main",
+   "base": "1.12.390",
+   "titulo": "Evolução separa o exercício trocado",
+   "status": {
+    "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 evolucao-separa-troca 1.0.0 (área evolucao, módulo geral) sobre a referência 1.12.395/501; SHA-256 1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77; index.html ap-progress-sync-source: antes 3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091, depois 66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198; professor.html ap-teacher-student-progress: antes 5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645, depois d5b012e8a5d3b24aa66508bfca211c7e53bd12138d736c333f25b6918a3b6fbe. Gerada por tools/evolucao-separa-troca/gerar.cjs. No aparelho leva à versão instalada + 1.",
+    "aprovado": "sim: Tiago, 22/12/2026: \"é isso mesmo, pode mesclar o 354\" (PR #354, merge 53c486b).",
+    "assinado": "sim: execução 51026911737, pré-lançamento conteudo-51026911737-1, arquivo assinado de 81.249 bytes, SHA-256 3cfe5561965932ebb0eeb3a9b49beb1d41f834c3a8ae0c3b23266389ac3f41a8; igual ao arquivo da raiz sem a assinatura.",
+    "publicado": "não: a parte do aluno só chega aos alunos se o Tiago publicar.",
+    "instalado": "não",
+    "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi e iPhone não testados."
+   }
   }
  ],
  "blocos": {
@@ -2438,7 +2458,7 @@
     "vezes": 1
    },
    "ap-progress-sync-source": {
-    "hash": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
+    "hash": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
     "area": "evolucao",
     "vezes": 1
    },
@@ -3130,7 +3150,7 @@
     "vezes": 1
    },
    "ap-teacher-student-progress": {
-    "hash": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
+    "hash": "d5b012e8a5d3b24aa66508bfca211c7e53bd12138d736c333f25b6918a3b6fbe",
     "area": "evolucao",
     "vezes": 1
    },
@@ -4433,6 +4453,10 @@
    {
     "hash": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
     "desde": "1.12.388"
+   },
+   {
+    "hash": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
+    "desde": "Evolucao-Separa-Troca-Para-Revisar"
    }
   ],
   "index.html|ap-progress-sync-loader": [
@@ -5403,6 +5427,10 @@
    {
     "hash": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
     "desde": "1.12.388"
+   },
+   {
+    "hash": "d5b012e8a5d3b24aa66508bfca211c7e53bd12138d736c333f25b6918a3b6fbe",
+    "desde": "Evolucao-Separa-Troca-Para-Revisar"
    }
   ],
   "professor.html|ap-colored-cards-css": [
@@ -10068,6 +10096,33 @@
    "depende_de": [
     "base-1.12.273"
    ]
+  },
+  {
+   "id": "complemento-evolucao-separa-troca",
+   "titulo": "Evolução separa o exercício trocado",
+   "tipo": "complemento",
+   "versao": "1.12.396",
+   "sequencia": 502,
+   "arquivo": "AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
+     "depois": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-student-progress",
+     "area": "evolucao",
+     "antes": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
+     "depois": "d5b012e8a5d3b24aa66508bfca211c7e53bd12138d736c333f25b6918a3b6fbe"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
+   ]
   }
  ],
  "correcoes": [
@@ -10370,7 +10425,7 @@
      "area": "evolucao",
      "antes": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
      "depois": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     },
     {
      "pagina": "professor.html",
@@ -10378,6 +10433,26 @@
      "area": "evolucao",
      "antes": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
      "depois": "d5b012e8a5d3b24aa66508bfca211c7e53bd12138d736c333f25b6918a3b6fbe",
+     "situacao_no_canonico": "presente"
+    }
+   ],
+   "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-evolucao-seletor-treino",
+   "arquivo": "AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json",
+   "sha256": "1aa1c91b36a0873ac01c8b55785fee74b6afdb8c669e212b764858b5cc96e6cd",
+   "titulo": "Evolução: escolher Treino 1, Treino 2 e o dia",
+   "area": "evolucao",
+   "modulo": "geral",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
+     "depois": "87a830f9a71fd8e9b5bfe480a0ae41ef31c7010d67bddd54ed0e16d382bcec37",
      "situacao_no_canonico": "aplicavel"
     }
    ],

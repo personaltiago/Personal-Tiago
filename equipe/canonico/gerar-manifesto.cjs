@@ -207,6 +207,9 @@ const CORRECOES = [
   // Proposta em 22/12/2026 sobre a referência 1.12.395/501: exercício trocado pelo Editar (mesmo id, outro nome) tem evolução própria, no
   // professor e no aluno. ap-progress-sync-source (index) e ap-teacher-student-progress (professor). Gerada por tools/evolucao-separa-troca/gerar.cjs.
   ['AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json', '1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77'],
+  // Proposta em 22/12/2026 sobre a referência 1.12.396/502 (com a #354): seletor de treino (cada ficha) acima do seletor do dia na Evolução do
+  // aluno. Só ap-progress-sync-source (index). Gerada por tools/evolucao-seletor-treino/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json', '1aa1c91b36a0873ac01c8b55785fee74b6afdb8c669e212b764858b5cc96e6cd'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
@@ -245,6 +248,9 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', '1.12.390'],  // PR #349, assinada (execução 50877743548) e instalada pelo Tiago em 21/12/2026. ATENÇÃO: o aparelho está em 1.12.396/502, um número à
   // frente da referência (1.12.395/501), porque uma mudança não identificada gerou a 1.12.395 dele (ver "pendencias" em status-pacotes.json).
   ['AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json', '1.12.390'],
+  // PR #354, assinada (execução 51026911737). Instalação ainda não confirmada: entra na cadeia porque a correção do seletor de treino
+  // (evolucao-seletor-treino) muda o mesmo bloco e parte dela; nenhuma atualização nova pode perdê-la.
+  ['AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json', '1.12.390'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
