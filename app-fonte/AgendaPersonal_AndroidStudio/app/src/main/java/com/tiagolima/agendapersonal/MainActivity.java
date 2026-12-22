@@ -65,6 +65,8 @@ public class MainActivity extends Activity {
     private boolean openUpdatesAfterBoot;
     // Aviso tocado ("cadastro" ou "teste") à espera do conteúdo: ele busca com takeNoticeOpen() quando a conta estiver pronta.
     private final java.util.concurrent.atomic.AtomicReference<String> noticeOpen = new java.util.concurrent.atomic.AtomicReference<>("");
+    // Toque no aviso de troca de treino, à espera da tela do professor: ela busca com takeSwapNoticeOpen().
+    private final java.util.concurrent.atomic.AtomicBoolean swapOpen = new java.util.concurrent.atomic.AtomicBoolean();
     private boolean floatingTimerPermissionDialog;
     private boolean floatingTimerPermissionPending;
 
@@ -83,11 +85,13 @@ public class MainActivity extends Activity {
         });
         openUpdatesAfterBoot=getIntent().getBooleanExtra("agenda_open_updates",false);
         if (savedInstanceState == null) noticeOpen.set(AvisosCadastro.abertura(getIntent()));
+        if (savedInstanceState == null) swapOpen.set(AvisosTroca.abertura(getIntent()));
         UpdatePoller.schedule(this);
 
         NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         AlarmReceiver.createChannel(this);
         AvisosCadastro.criarCanal(this);
+        AvisosTroca.criarCanal(this);
 
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1001);
@@ -242,6 +246,12 @@ public class MainActivity extends Activity {
         if (webView != null) webView.evaluateJavascript("window.dispatchEvent(new Event('ap-notice-open'));", null);
     }
 
+    /** A tela do professor fica num quadro dentro da página principal; o sinal vai direto para ela. */
+    private void notifySwapOpen() {
+        if (webView != null) webView.evaluateJavascript("(function(){try{var f=document.getElementById('apPreviewTeacher');"
+                + "((f&&f.contentWindow)||window).dispatchEvent(new Event('ap-swap-open'))}catch(e){}})();", null);
+    }
+
     public void showBootError(String code) {
         final String safe = code == null ? "AP-BOOT" : code.replaceAll("[^A-Za-z0-9:_-]", "");
         runOnUiThread(() -> {
@@ -394,6 +404,7 @@ public class MainActivity extends Activity {
         }
         String notice=AvisosCadastro.abertura(intent);
         if(!notice.isEmpty()){noticeOpen.set(notice);if(bootPanel!=null&&bootPanel.getVisibility()==View.GONE)notifyNoticeOpen();}
+        if(AvisosTroca.abertura(intent)){swapOpen.set(true);notifySwapOpen();}
     }
 
     @Override
@@ -511,6 +522,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void cancelWatchNotice(String key) { AvisosRelogio.cancelar(activity, key); }
         @JavascriptInterface public boolean testWatchNotice() { return AvisosRelogio.testar(activity); }
         @JavascriptInterface public void openWatchNoticeSettings() { activity.runOnUiThread(() -> AvisosRelogio.abrirConfiguracoes(activity)); }
+        // Aviso de troca de treino (1.217): o conteúdo manda o prazo de cada aluno e o aviso sai às 9h, mesmo com o app fechado.
+        @JavascriptInterface public int getSwapNoticeVersion() { return AvisosTroca.VERSAO; }
+        @JavascriptInterface public String getSwapNoticeStatus() { return AvisosTroca.status(activity); }
+        @JavascriptInterface public boolean syncSwapNotices(String json) { return AvisosTroca.sincronizar(activity, json); }
+        @JavascriptInterface public boolean testSwapNotice() { return AvisosTroca.testar(activity); }
+        @JavascriptInterface public void openSwapNoticeSettings() { activity.runOnUiThread(() -> AvisosTroca.abrirConfiguracoes(activity)); }
+        @JavascriptInterface public boolean takeSwapNoticeOpen() { return ((MainActivity) activity).swapOpen.getAndSet(false); }
 
         @JavascriptInterface
         public boolean openYouTubeVideo(String videoJson) {

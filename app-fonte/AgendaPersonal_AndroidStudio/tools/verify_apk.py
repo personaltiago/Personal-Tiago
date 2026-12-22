@@ -80,6 +80,10 @@ def verify(apk, sdk, release, expected_code, expected_assets=None):
         for classe in [b'AvisosRelogio', b'AvisoRelogioReceiver']:
             if classe not in dex:
                 raise RuntimeError('O APK está sem o aviso no relógio: ' + classe.decode('utf-8'))
+        # Aviso de troca de treino (1.217): o conteúdo manda os prazos pela ponte syncSwapNotices.
+        for classe in [b'AvisosTroca', b'AvisoTrocaReceiver']:
+            if classe not in dex:
+                raise RuntimeError('O APK está sem o aviso de troca de treino: ' + classe.decode('utf-8'))
     signer = Path(aapt).with_name('apksigner')
     if signer.is_file() and os.access(signer, os.X_OK):
         subprocess.run([str(signer), 'verify', str(apk)], check=True)

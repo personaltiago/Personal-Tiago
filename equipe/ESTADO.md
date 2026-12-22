@@ -1,5 +1,18 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Troca de treino: mensagem certa na lista e aviso no celular às 9h (o aviso precisa de APK novo)
+
+- **Pedido do Tiago:** ser avisado no celular quando o aluno completa o prazo, com o WhatsApp no aviso. Aprovação: “se passar tudo, pode mesclar o 365 e gerar o APK”.
+- **Mensagem da lista (vídeo dele, 13:31, com a #363 instalada):** “Não tá evoluindo a mensagem certa”. O WhatsApp de quem ainda não está no prazo abria com “Olá, nome.”, e o primeiro prazo dele é só em janeiro. Agora abre sempre com a mensagem de troca, no prazo ou não, com o tempo real de ficha: meses completos ou, no primeiro mês, dias. Vale também para “Não lembrar”. Sem ficha ativa, ou com ficha que ainda não começou, não há tempo para contar: continua “Olá, nome.”. **Entrou nesta correção** porque muda o mesmo bloco, que ainda não estava assinado; separada, seria mais um arquivo para instalar, em ordem obrigatória.
+- **Duas partes:** o projeto Android 1.217 (`app-fonte/`) e a correção `AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json`, 30.808 bytes, SHA-256 `2cb011d3746346f2c84b444b903f6344c14de0b2e29a395ff07ca5bf814fa6da`, gerada por `tools/troca-treino-aviso/gerar.cjs` sobre a referência 1.12.407/513. A correção **depende da #363** (mesmos dois blocos de `professor.html`). Sem o APK 1.217, a mensagem da lista já funciona e nada fala do aviso.
+- **Android:** classes novas `AvisosTroca` e `AvisoTrocaReceiver`, canal “Troca de treino”, ícone e seis funções novas na ponte (`MainActivity`). Um único alarme, às 9h do próximo prazo. Alarmes de aula, mensalidade, descanso, relógio e cadastro **não mudam** (hashes conferidos em `verify_avisos_relogio.py`).
+- **Regras:** vários alunos no mesmo dia viram um aviso só, que abre a lista; um aluno só traz “Chamar no WhatsApp” com a mensagem pronta. Na tela bloqueada, sem o nome. “Já falei” ou ficha nova tira o aviso da barra. Celular desligado às 9h: sai um minuto depois de ligar, até as 21h. Notificação bloqueada: tenta de novo no dia seguinte, e a lista mostra “Liberar”. Quem já foi avisado não repete no mesmo prazo.
+- **Dados:** nome, telefone, data e mensagem ficam só no aparelho, na área privada do app. Nada vai ao Firebase nem ao aluno.
+- **Testes:** `tests/verify_avisos_troca.py` 65 verificações em três fusos; Chromium `navegador/troca-treino-aviso/troca-treino-aviso-chrome.cjs` 45/45, com o vídeo reproduzido na versão instalada; `mecanismo/rodar.py` aprovado (1.12.403 → 1.12.404); emulador Android 14 em `emulador-aviso-troca.yml` (aviso com a tela apagada, às 9h com o app fechado, depois de atualizar o app e de ligar o celular, e toque sem repetir pelos aplicativos recentes); demais resultados no PR. **Xiaomi não testado:** a economia de bateria pode segurar o aviso.
+- **Ordem para instalar:** APK 1.217 por cima do atual, depois a correção assinada; então “Ver todos → Testar”. **Reverter:** desinstalar só a correção; o APK 1.217 sozinho não avisa nada novo.
+
+**Também registrado:** #363 aprovada (“Pode”), mesclada (`4953ae8`), assinada (execução 51118519382, SHA-256 `68fc3d76…072c`) e **instalada** (vídeo do Tiago de 13:31). Entra em `COMPLEMENTOS` depois da #364; a referência passa a 1.12.407/513.
+
 ## 22/12/2026 (Claude) · Registro: dois temas (#364) assinada e instalada
 
 - **#364:** aprovada pelo Tiago ("pode mesclar e me manda o arquivo assinado"), mesclada (`564c811`), assinada (execução 51121240765, SHA-256 `97993a35ab9cc3b103ff62bb963c4b3aca124e6ade272637cd5a451ebcea2510`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.216) e **instalada**: "instalei e funcionou, pode registrar como instalada".

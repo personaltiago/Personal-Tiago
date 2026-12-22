@@ -11,15 +11,15 @@
   "motivo": "1.12.390/496, assinada no pré-lançamento conteudo-50698140466-1 (SHA-256 897d3cd3…829c9d96) e confirmada pelo Tiago em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT; o Claude não viu o print). Anterior: 1.12.389/495, “Em uso” em 18/12/2026. A validação física de desempenho e do histórico de cinco registros permanece pendente."
  },
  "referencia": {
-  "id": "complemento-professor-dois-temas",
+  "id": "complemento-professor-troca-treino-whatsapp",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json",
-  "sha256": "d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e",
-  "versao_efetiva": "1.12.406",
-  "sequencia_efetiva": 512,
-  "proxima_versao_livre": "1.12.407",
-  "proxima_sequencia_livre": 513,
-  "impressao": "b9325ea667e8102ed10146aacf84943037ca500eaabb172cc1e2503a956dfacd"
+  "arquivo": "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json",
+  "sha256": "d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea",
+  "versao_efetiva": "1.12.407",
+  "sequencia_efetiva": 513,
+  "proxima_versao_livre": "1.12.408",
+  "proxima_sequencia_livre": 514,
+  "impressao": "25d5e620c895cf7135e55bff0659d015b77707654198aedb6de0b8d17dc09fb1"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -142,6 +142,7 @@
   "AgendaPersonal-Professor-Foco-No-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
@@ -2033,6 +2034,25 @@
     "instalado": "sim: Tiago, 22/12/2026: \"instalei e funcionou, pode registrar como instalada\". Sem print; o número da versão no aparelho não foi informado.",
     "validado": "parcial: o Tiago relatou \"instalei e funcionou\" (22/12/2026), depois do pedido para conferir se só os dois temas aparecem. Sem print e sem detalhe por tela: a troca entre os dois temas, as Avaliações e o modo claro não foram relatados no aparelho. iPhone não se aplica (só o app do professor)."
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.407",
+   "sequencia": 513,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.402 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json",
+   "sha256": "d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea",
+   "origem": "main",
+   "base": "1.12.402",
+   "titulo": "Troca de treino: WhatsApp em cada aluno",
+   "status": {
+    "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 professor-troca-treino-whatsapp 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.405/511 (exige a #360 instalada); muda só professor.html (ap-student-archive-css: antes c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304, depois 7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2; ap-student-archive: antes fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9, depois 4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7); SHA-256 d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea.",
+    "aprovado": "sim: Tiago, 22/12/2026 (\"Pode\"); PR #363, merge 4953ae8.",
+    "assinado": "sim: execução 51118519382, pré-lançamento conteudo-51118519382-1, 26.802 bytes, SHA-256 68fc3d76e6a6ff40f768f93e032db3a7f8dd201a7ba9cd141ecf8aa15192072c.",
+    "publicado": "não se aplica: só o app do professor.",
+    "instalado": "sim: vídeo do Tiago de 22/12/2026, 13:31, com o ícone do WhatsApp em cada aluno da lista.",
+    "validado": "em parte: no vídeo, o ícone abre a conversa do aluno, mas quem ainda não está no prazo recebe só \"Olá, nome.\" O Tiago esperava a mensagem de troca; corrigido na professor-troca-treino-aviso (PR #365)."
+   }
   }
  ],
  "blocos": {
@@ -2965,7 +2985,7 @@
     "vezes": 1
    },
    "ap-student-archive-css": {
-    "hash": "c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304",
+    "hash": "7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2",
     "area": "professor",
     "vezes": 1
    },
@@ -3240,7 +3260,7 @@
     "vezes": 1
    },
    "ap-student-archive": {
-    "hash": "fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9",
+    "hash": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7",
     "area": "professor",
     "vezes": 1
    },
@@ -5098,6 +5118,10 @@
    {
     "hash": "c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304",
     "desde": "Professor-Troca-Treino-Padrao-Para-Revisar"
+   },
+   {
+    "hash": "7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2",
+    "desde": "Professor-Troca-Treino-WhatsApp-Para-Revisar"
    }
   ],
   "professor.html|ap-teacher-appearance-css": [
@@ -5482,6 +5506,10 @@
    {
     "hash": "fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9",
     "desde": "Professor-Troca-Treino-Padrao-Para-Revisar"
+   },
+   {
+    "hash": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7",
+    "desde": "Professor-Troca-Treino-WhatsApp-Para-Revisar"
    }
   ],
   "professor.html|ap-teacher-appearance": [
@@ -10535,6 +10563,33 @@
     "base-1.12.273",
     "complemento-professor-icones-sem-releitura"
    ]
+  },
+  {
+   "id": "complemento-professor-troca-treino-whatsapp",
+   "titulo": "Troca de treino: WhatsApp em cada aluno",
+   "tipo": "complemento",
+   "versao": "1.12.407",
+   "sequencia": 513,
+   "arquivo": "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-archive-css",
+     "area": "professor",
+     "antes": "c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304",
+     "depois": "7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-archive",
+     "area": "professor",
+     "antes": "fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9",
+     "depois": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7"
+    }
+   ],
+   "depende_de": [
+    "complemento-professor-troca-treino-padrao"
+   ]
   }
  ],
  "correcoes": [
@@ -10961,7 +11016,7 @@
      "area": "professor",
      "antes": "c2afd63651db2873ec1439b6d79e1769df648271ffd9ed16a5e0d7e5761d2d8f",
      "depois": "c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     },
     {
      "pagina": "professor.html",
@@ -10969,10 +11024,10 @@
      "area": "professor",
      "antes": "2959692d7f474c431d9afc987e9fe585c0c04cf463d8238c0f93491735e202eb",
      "depois": "fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-troca-treino-whatsapp",
@@ -10989,7 +11044,7 @@
      "area": "professor",
      "antes": "c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304",
      "depois": "7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     },
     {
      "pagina": "professor.html",
@@ -10997,6 +11052,34 @@
      "area": "professor",
      "antes": "fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9",
      "depois": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7",
+     "situacao_no_canonico": "presente"
+    }
+   ],
+   "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-troca-treino-aviso",
+   "arquivo": "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json",
+   "sha256": "2cb011d3746346f2c84b444b903f6344c14de0b2e29a395ff07ca5bf814fa6da",
+   "titulo": "Troca de treino: mensagem certa e aviso às 9h",
+   "area": "professor",
+   "modulo": "alunos",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-archive-css",
+     "area": "professor",
+     "antes": "7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2",
+     "depois": "c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b",
+     "situacao_no_canonico": "aplicavel"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-archive",
+     "area": "professor",
+     "antes": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7",
+     "depois": "a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030",
      "situacao_no_canonico": "aplicavel"
     }
    ],
