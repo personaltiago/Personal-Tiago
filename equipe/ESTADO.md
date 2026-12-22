@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Registro: 1.12.402/508 aprovada e assinada
+
+- **Aprovada pelo Tiago (22/12):** mesclar o #356, mesclar este registro e publicar para todos os alunos (“pode fazer”); se der problema, voltar à anterior.
+- **Mesclada** (#356, `6a75182`) e **assinada** (execução 51050799721, pré-lançamento `conteudo-51050799721-1`, 21.925.409 bytes, SHA-256 `be3645fa8185f66747406a7da564f2f69bb5fe55e444071f2daefdff9453ffda`; sem a assinatura, idêntica ao proposto). Passa a ser a referência.
+- **A seguir:** “Publicar site do aluno” com `1.12.402`. **Voltar atrás:** o mesmo fluxo com `1.12.382`.
+- Não instalada no aparelho do Tiago e não validada em Xiaomi ou iPhone.
+
 ## 22/12/2026 (Claude) · Pacote 1.12.402/508 para os alunos: evolução por treino (rascunho)
 
 - **Pedido do Tiago:** “já instalei as duas, pode montar o pacote dos alunos”. **Sem mesclar, assinar ou publicar.**
