@@ -787,7 +787,7 @@
       "aprovado": "sim: Tiago pediu \"pode mesclar o 342 e assinar\" (21/12/2026); PR #342 mesclado (863ca41).",
       "assinado": "sim: execução 50803468934 do workflow de assinatura (sucesso), pré-lançamento conteudo-50803468934-1: AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar-Assinado.agenda.json, 10697 bytes, SHA-256 4f05f2ecfea600bc7f0cf5ddbe0bacd4cf554994b474a6fee346413f909a154a; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 21/12/2026).",
       "publicado": "não: só professor; não vai para o site do aluno.",
-      "instalado": "não",
+      "instalado": "sim: print do Tiago de 22/12/2026, 08:13: o app reconheceu o conteúdo da 1.12.402, que inclui esta correção, como já instalado.",
       "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
     },
     "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json": {
@@ -827,7 +827,7 @@
       "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar o registro e mesclar e assinar o diagnóstico\" (PRs #351 e #352). Sem publicação para os alunos (correção só do professor).",
       "assinado": "sim: execução 50895788871, pré-lançamento conteudo-50895788871-1, arquivo assinado SHA-256 b53e10fcc2e985cf5f20839a08efca923ec848e6aa0d7a433642ce5b1ef713fc; assinatura conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura (PR #352).",
       "publicado": "não: só professor; não vai para o site do aluno.",
-      "instalado": "não",
+      "instalado": "sim: print do Tiago de 22/12/2026, 08:13: o app reconheceu o conteúdo da 1.12.402, que inclui esta correção, como já instalado.",
       "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
     },
     "AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json": {
@@ -843,7 +843,7 @@
       "aprovado": "não: rascunho pedido pelo Tiago (21/12/2026): \"Não assine nem publique\".",
       "assinado": "sim: execução 50953167649, pré-lançamento conteudo-50953167649-1, arquivo assinado SHA-256 22aff5662f33484c0056de1270cd43b1478b596e19487f2970b489308f8f1f30 (PR #353, merge 81e0df8).",
       "publicado": "não: só professor; não vai para o site do aluno.",
-      "instalado": "não",
+      "instalado": "sim: print do Tiago de 22/12/2026, 08:13: o app reconheceu o conteúdo da 1.12.402, que inclui esta correção, como já instalado.",
       "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
     },
     "AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json": {
@@ -859,13 +859,13 @@
       "aprovado": "sim: Tiago, 22/12/2026: \"pode fazer\", em resposta ao pedido de mesclar o #356, mesclar o registro da assinatura e publicar a 1.12.402 para todos os alunos; se der problema, voltar à anterior. PR #356 (head 8e7247e), merge 6a75182.",
       "assinado": "sim: execução 51050799721, pré-lançamento conteudo-51050799721-1, AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar-Assinado.agenda.json, 21.925.409 bytes, SHA-256 be3645fa8185f66747406a7da564f2f69bb5fe55e444071f2daefdff9453ffda; sem a assinatura, idêntico ao proposto.",
       "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 51052325994 (sucesso, \"Deploy complete\"), 22/12/2026, a pedido do Tiago (\"pode fazer\"). Registro #357 mesclado antes (0a04afd).",
-      "instalado": "não",
+      "instalado": "conteúdo já presente no aparelho do Tiago (print de 22/12/2026, 08:13): ao importar, o app respondeu \"O conteúdo deste arquivo já está instalado neste aparelho. Nenhuma alteração foi feita.\" O número no aparelho continua 1.12.400.",
       "validado": "não: testes automáticos e Chromium; Xiaomi e iPhone não testados."
     }
   },
   "pendencias": [
     "1.12.318 (fotos de referência dos pontos de dobra) é citado como base do 1.12.319/1.12.320 (autorização do 1.12.320, item 'ap-fotos-medidas'), mas não existe nesta árvore: sem arquivo .agenda.json, sem gerador em tools/ e sem entrada nesta lista antes de 28/11/2026. O Tiago confirmou (28/11, ~08:13) que era trabalho dele mesmo fora deste repositório, que foi crescendo, e que nunca subiu aqui porque ele não publicou essa atualização intermediária; não é um pacote perdido nem um erro de outra sessão.",
     "O 1.12.320 foi assinado (execução 46143991725) sem o teste no Chrome da tela de protocolo 3/7 dobras, que não existe em equipe/testes/navegador/ — decisão explícita do Tiago (\"Mesclar e assinar já\", 28/11 ~08:14), depois de eu apontar essa lacuna. Vale escrever esse teste antes de publicar/instalar, já que os outros testes automáticos cobrem regressão e integridade do pacote, não o comportamento visual da tela nova.",
-    "A 1.12.395 do aparelho do Tiago (registrada em 21/12/2026 às 14:21:19, horário do aparelho) não foi identificada. Nada foi assinado entre o diagnóstico #347 (1.12.394) e a volta sem repetição #349 (1.12.396). Hipótese, sem prova: a correção #342 (professor-video-apagado-libera), a única assinada em 21/12 sem instalação confirmada. Desinstalar uma correção também soma 1. Até a lista de Atualizações por área esclarecer: (1) não montar pacote completo, que poderia tirar o que entrou ali; (2) o aparelho está em 1.12.396/502, um número à frente da referência (1.12.395/501), então a \"próxima livre\" do manifesto (1.12.396/502) já está usada nele: um pacote completo precisa ser no mínimo 1.12.397/503. Atualização de 22/12/2026: a mudança continua sem identificação, mas o pacote completo 1.12.402/508 leva TODAS as correções por área assinadas depois da 1.12.390 (#341, #342, #344, #346, #347, #349, #352, #353, #354 e #355), então nenhuma assinada se perde, seja qual for a 1.12.395; o número fica acima do maior possível no aparelho (1.12.401)."
+    "A 1.12.395 do aparelho do Tiago (registrada em 21/12/2026 às 14:21:19, horário do aparelho) não foi identificada. Nada foi assinado entre o diagnóstico #347 (1.12.394) e a volta sem repetição #349 (1.12.396). Hipótese, sem prova: a correção #342 (professor-video-apagado-libera), a única assinada em 21/12 sem instalação confirmada. Desinstalar uma correção também soma 1. Até a lista de Atualizações por área esclarecer: (1) não montar pacote completo, que poderia tirar o que entrou ali; (2) o aparelho está em 1.12.396/502, um número à frente da referência (1.12.395/501), então a \"próxima livre\" do manifesto (1.12.396/502) já está usada nele: um pacote completo precisa ser no mínimo 1.12.397/503. Atualização de 22/12/2026: a mudança continua sem identificação, mas o pacote completo 1.12.402/508 leva TODAS as correções por área assinadas depois da 1.12.390 (#341, #342, #344, #346, #347, #349, #352, #353, #354 e #355), então nenhuma assinada se perde, seja qual for a 1.12.395; o número fica acima do maior possível no aparelho (1.12.401). RESOLVIDA em 22/12/2026: o aparelho está em 1.12.400 com conteúdo idêntico ao da 1.12.402 (prints de 08:12 e 08:13). São as dez correções sobre a 1.12.390, uma por número; por eliminação, a 1.12.395 foi a #342."
   ]
 }

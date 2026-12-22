@@ -1894,7 +1894,7 @@
     "aprovado": "sim: Tiago pediu \"pode mesclar o 342 e assinar\" (21/12/2026); PR #342 mesclado (863ca41).",
     "assinado": "sim: execução 50803468934 do workflow de assinatura (sucesso), pré-lançamento conteudo-50803468934-1: AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar-Assinado.agenda.json, 10697 bytes, SHA-256 4f05f2ecfea600bc7f0cf5ddbe0bacd4cf554994b474a6fee346413f909a154a; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 21/12/2026).",
     "publicado": "não: só professor; não vai para o site do aluno.",
-    "instalado": "não",
+    "instalado": "sim: print do Tiago de 22/12/2026, 08:13: o app reconheceu o conteúdo da 1.12.402, que inclui esta correção, como já instalado.",
     "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
    }
   },
@@ -1913,7 +1913,7 @@
     "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar o registro e mesclar e assinar o diagnóstico\" (PRs #351 e #352). Sem publicação para os alunos (correção só do professor).",
     "assinado": "sim: execução 50895788871, pré-lançamento conteudo-50895788871-1, arquivo assinado SHA-256 b53e10fcc2e985cf5f20839a08efca923ec848e6aa0d7a433642ce5b1ef713fc; assinatura conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura (PR #352).",
     "publicado": "não: só professor; não vai para o site do aluno.",
-    "instalado": "não",
+    "instalado": "sim: print do Tiago de 22/12/2026, 08:13: o app reconheceu o conteúdo da 1.12.402, que inclui esta correção, como já instalado.",
     "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
    }
   },
@@ -1932,7 +1932,7 @@
     "aprovado": "não: rascunho pedido pelo Tiago (21/12/2026): \"Não assine nem publique\".",
     "assinado": "sim: execução 50953167649, pré-lançamento conteudo-50953167649-1, arquivo assinado SHA-256 22aff5662f33484c0056de1270cd43b1478b596e19487f2970b489308f8f1f30 (PR #353, merge 81e0df8).",
     "publicado": "não: só professor; não vai para o site do aluno.",
-    "instalado": "não",
+    "instalado": "sim: print do Tiago de 22/12/2026, 08:13: o app reconheceu o conteúdo da 1.12.402, que inclui esta correção, como já instalado.",
     "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
    }
   },
@@ -1949,7 +1949,7 @@
     "aprovado": "sim: Tiago, 22/12/2026: \"pode fazer\", em resposta ao pedido de mesclar o #356, mesclar o registro da assinatura e publicar a 1.12.402 para todos os alunos; se der problema, voltar à anterior. PR #356 (head 8e7247e), merge 6a75182.",
     "assinado": "sim: execução 51050799721, pré-lançamento conteudo-51050799721-1, AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar-Assinado.agenda.json, 21.925.409 bytes, SHA-256 be3645fa8185f66747406a7da564f2f69bb5fe55e444071f2daefdff9453ffda; sem a assinatura, idêntico ao proposto.",
     "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 51052325994 (sucesso, \"Deploy complete\"), 22/12/2026, a pedido do Tiago (\"pode fazer\"). Registro #357 mesclado antes (0a04afd).",
-    "instalado": "não",
+    "instalado": "conteúdo já presente no aparelho do Tiago (print de 22/12/2026, 08:13): ao importar, o app respondeu \"O conteúdo deste arquivo já está instalado neste aparelho. Nenhuma alteração foi feita.\" O número no aparelho continua 1.12.400.",
     "validado": "não: testes automáticos e Chromium; Xiaomi e iPhone não testados."
    }
   }
