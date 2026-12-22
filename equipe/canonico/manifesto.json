@@ -11,15 +11,15 @@
   "motivo": "1.12.390/496, assinada no pré-lançamento conteudo-50698140466-1 (SHA-256 897d3cd3…829c9d96) e confirmada pelo Tiago em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT; o Claude não viu o print). Anterior: 1.12.389/495, “Em uso” em 18/12/2026. A validação física de desempenho e do histórico de cinco registros permanece pendente."
  },
  "referencia": {
-  "id": "complemento-evolucao-separa-troca",
+  "id": "complemento-professor-feedback-sem-pressa",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json",
-  "sha256": "1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77",
-  "versao_efetiva": "1.12.396",
-  "sequencia_efetiva": 502,
-  "proxima_versao_livre": "1.12.397",
-  "proxima_sequencia_livre": 503,
-  "impressao": "1c91014aaff6d7878eaa9711fdc6d5addf130915ab9af0e53e3a88782706165c"
+  "arquivo": "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json",
+  "sha256": "7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0",
+  "versao_efetiva": "1.12.400",
+  "sequencia_efetiva": 506,
+  "proxima_versao_livre": "1.12.401",
+  "proxima_sequencia_livre": 507,
+  "impressao": "72d062fa51dc7aeb414ff0d74712844abfc08b78e9135b803ae1501d7bd5b06e"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -119,6 +119,7 @@
   "AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
   "AgendaPersonal-Copiar-Ficha-E-Treino-Para-Revisar.agenda.json",
@@ -1855,8 +1856,101 @@
     "aprovado": "sim: Tiago, 22/12/2026: \"é isso mesmo, pode mesclar o 354\" (PR #354, merge 53c486b).",
     "assinado": "sim: execução 51026911737, pré-lançamento conteudo-51026911737-1, arquivo assinado de 81.249 bytes, SHA-256 3cfe5561965932ebb0eeb3a9b49beb1d41f834c3a8ae0c3b23266389ac3f41a8; igual ao arquivo da raiz sem a assinatura.",
     "publicado": "não: a parte do aluno só chega aos alunos se o Tiago publicar.",
-    "instalado": "não",
+    "instalado": "sim: Tiago, 22/12/2026: \"já instalei as duas\" (#354 e #355), sem print; número da versão no aparelho não informado.",
     "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi e iPhone não testados."
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.397",
+   "sequencia": 503,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.390 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json",
+   "sha256": "1aa1c91b36a0873ac01c8b55785fee74b6afdb8c669e212b764858b5cc96e6cd",
+   "origem": "main",
+   "base": "1.12.390",
+   "titulo": "Evolução: escolher Treino 1, Treino 2 e o dia",
+   "status": {
+    "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 evolucao-seletor-treino 1.0.0 (área evolucao, módulo geral) sobre a referência 1.12.396/502 (exige a #354 instalada); muda só ap-progress-sync-source em index.html; SHA-256 1aa1c91b36a0873ac01c8b55785fee74b6afdb8c669e212b764858b5cc96e6cd; antes 66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198, depois 87a830f9a71fd8e9b5bfe480a0ae41ef31c7010d67bddd54ed0e16d382bcec37. Gerada por tools/evolucao-seletor-treino/gerar.cjs. No aparelho leva à versão instalada + 1.",
+    "aprovado": "sim: Tiago, 22/12/2026: \"pode mesclar o 355\" (PR #355, merge deeeca6).",
+    "assinado": "sim: execução 51034602780, pré-lançamento conteudo-51034602780-1, arquivo assinado de 60.021 bytes, SHA-256 6109a6fb5003cd6827fff461c199c6b844b276da2411898bb13275cda9ce84e4; igual ao arquivo da raiz sem a assinatura.",
+    "publicado": "não: só chega aos alunos num pacote completo publicado pelo Tiago.",
+    "instalado": "sim: Tiago, 22/12/2026: \"já instalei as duas\" (#354 e #355), sem print; número da versão no aparelho não informado.",
+    "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi e iPhone não testados."
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.398",
+   "sequencia": 504,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.390 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
+   "sha256": "38966a09ffca2fef490710ce92a01c5c311041abff991b603b329b7c21c209e5",
+   "origem": "main",
+   "base": "1.12.390",
+   "titulo": "Exercício apagado libera o vídeo",
+   "status": {
+    "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-video-apagado-libera 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.389/495 (professor.html idêntico ao da 1.12.390); muda só ap-workout-previous-series em professor.html, continuando a correção \"Apagar exercício do catálogo\"; SHA-256 38966a09ffca2fef490710ce92a01c5c311041abff991b603b329b7c21c209e5; antes cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee, depois dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405. Gerada por tools/video-apagado-libera/gerar.cjs.",
+    "aprovado": "sim: Tiago pediu \"pode mesclar o 342 e assinar\" (21/12/2026); PR #342 mesclado (863ca41).",
+    "assinado": "sim: execução 50803468934 do workflow de assinatura (sucesso), pré-lançamento conteudo-50803468934-1: AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar-Assinado.agenda.json, 10697 bytes, SHA-256 4f05f2ecfea600bc7f0cf5ddbe0bacd4cf554994b474a6fee346413f909a154a; sem a assinatura, idêntico ao proposto (conferido pelo Claude em 21/12/2026).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "não",
+    "validado": "não: testes automáticos e de Chromium passaram; Xiaomi não testado."
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.399",
+   "sequencia": 505,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.390 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
+   "sha256": "ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166",
+   "origem": "main",
+   "base": "1.12.390",
+   "titulo": "Diagnóstico do app com pausa e anotações (temporário)",
+   "status": {
+    "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-diagnostico-app 1.0.0 (área professor, módulo painel) sobre a referência 1.12.395/501; muda só ap-more-organization em professor.html (troca o trecho do diagnóstico #347; código da tela intacto); SHA-256 ea106d521e647377ce7428498d1097dd28b6640a0658dd002427c3353eace166; antes f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811, depois 487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a. Gerada por tools/diagnostico-app/gerar.cjs. No aparelho leva à versão instalada + 1.",
+    "aprovado": "sim: Tiago, 21/12/2026: \"Pode mesclar o registro e mesclar e assinar o diagnóstico\" (PRs #351 e #352). Sem publicação para os alunos (correção só do professor).",
+    "assinado": "sim: execução 50895788871, pré-lançamento conteudo-50895788871-1, arquivo assinado SHA-256 b53e10fcc2e985cf5f20839a08efca923ec848e6aa0d7a433642ce5b1ef713fc; assinatura conferida com o certificado do APK 1.216 e igual ao arquivo da raiz sem a assinatura (PR #352).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "não",
+    "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.400",
+   "sequencia": 506,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.390 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json",
+   "sha256": "7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0",
+   "origem": "main",
+   "base": "1.12.390",
+   "titulo": "Feedbacks sem pressa",
+   "status": {
+    "proposto": "sim: Claude, 21/12/2026, correção por área agenda-patch/2 professor-feedback-sem-pressa 1.0.0 (área evolucao, módulo feedback) sobre a referência 1.12.395/501; muda só ap-feedback-teacher em professor.html; SHA-256 7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0; antes ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1, depois 4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87. Gerada por tools/feedback-sem-pressa/gerar.cjs. No aparelho leva à versão instalada + 1.",
+    "aprovado": "não: rascunho pedido pelo Tiago (21/12/2026): \"Não assine nem publique\".",
+    "assinado": "sim: execução 50953167649, pré-lançamento conteudo-50953167649-1, arquivo assinado SHA-256 22aff5662f33484c0056de1270cd43b1478b596e19487f2970b489308f8f1f30 (PR #353, merge 81e0df8).",
+    "publicado": "não: só professor; não vai para o site do aluno.",
+    "instalado": "não",
+    "validado": "não: testes automáticos, mecanismo real e Chromium; Xiaomi não testado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.402",
+   "sequencia": 508,
+   "arquivo": "AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json",
+   "sha256": "138f83085a77c8bfb8bce48eee6bd203b25b0093f82c704b0ad85713489b5f44",
+   "origem": "main",
+   "titulo": "Evolução por treino",
+   "status": {
+    "proposto": "sim: Claude, 22/12/2026, pacote completo 1.12.402/508 montado da referência 1.12.400/506 (1.12.390 + as dez correções por área assinadas depois dela), sem mudar nenhum bloco. Pedido do Tiago: \"já instalei as duas, pode montar o pacote dos alunos\". SHA-256 138f83085a77c8bfb8bce48eee6bd203b25b0093f82c704b0ad85713489b5f44. Gerador tools/gerar-402.cjs.",
+    "aprovado": "não: rascunho para o Tiago aprovar.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: testes automáticos e Chromium; Xiaomi e iPhone não testados."
    }
   }
  ],
@@ -2458,7 +2552,7 @@
     "vezes": 1
    },
    "ap-progress-sync-source": {
-    "hash": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
+    "hash": "87a830f9a71fd8e9b5bfe480a0ae41ef31c7010d67bddd54ed0e16d382bcec37",
     "area": "evolucao",
     "vezes": 1
    },
@@ -3045,7 +3139,7 @@
     "vezes": 1
    },
    "ap-workout-previous-series": {
-    "hash": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
+    "hash": "dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405",
     "area": "professor",
     "vezes": 1
    },
@@ -3250,7 +3344,7 @@
     "vezes": 1
    },
    "ap-feedback-teacher": {
-    "hash": "ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1",
+    "hash": "4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87",
     "area": "evolucao",
     "vezes": 1
    },
@@ -3270,7 +3364,7 @@
     "vezes": 1
    },
    "ap-more-organization": {
-    "hash": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
+    "hash": "487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a",
     "area": "professor",
     "vezes": 1
    },
@@ -4457,6 +4551,10 @@
    {
     "hash": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
     "desde": "Evolucao-Separa-Troca-Para-Revisar"
+   },
+   {
+    "hash": "87a830f9a71fd8e9b5bfe480a0ae41ef31c7010d67bddd54ed0e16d382bcec37",
+    "desde": "Evolucao-Seletor-Treino-Para-Revisar"
    }
   ],
   "index.html|ap-progress-sync-loader": [
@@ -5245,6 +5343,10 @@
    {
     "hash": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
     "desde": "1.12.388"
+   },
+   {
+    "hash": "dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405",
+    "desde": "Professor-Video-Apagado-Libera-Para-Revisar"
    }
   ],
   "professor.html|ap-shared-pdf-assets": [
@@ -5575,6 +5677,10 @@
    {
     "hash": "ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1",
     "desde": "1.12.302"
+   },
+   {
+    "hash": "4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87",
+    "desde": "Professor-Feedback-Sem-Pressa-Para-Revisar"
    }
   ],
   "professor.html|ap-more-menu-glyphs": [
@@ -5639,6 +5745,10 @@
    {
     "hash": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
     "desde": "Professor-Diagnostico-Retorno-Para-Revisar"
+   },
+   {
+    "hash": "487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a",
+    "desde": "Professor-Diagnostico-App-Para-Revisar"
    }
   ],
   "professor.html|ap-workout-export-model": [
@@ -10123,6 +10233,96 @@
    "depende_de": [
     "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
    ]
+  },
+  {
+   "id": "complemento-evolucao-seletor-treino",
+   "titulo": "Evolução: escolher Treino 1, Treino 2 e o dia",
+   "tipo": "complemento",
+   "versao": "1.12.397",
+   "sequencia": 503,
+   "arquivo": "AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-progress-sync-source",
+     "area": "evolucao",
+     "antes": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
+     "depois": "87a830f9a71fd8e9b5bfe480a0ae41ef31c7010d67bddd54ed0e16d382bcec37"
+    }
+   ],
+   "depende_de": [
+    "complemento-evolucao-separa-troca"
+   ]
+  },
+  {
+   "id": "complemento-professor-video-apagado-libera",
+   "titulo": "Exercício apagado libera o vídeo",
+   "tipo": "complemento",
+   "versao": "1.12.398",
+   "sequencia": 504,
+   "arquivo": "AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-previous-series",
+     "area": "professor",
+     "antes": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
+     "depois": "dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
+   ]
+  },
+  {
+   "id": "complemento-professor-diagnostico-app",
+   "titulo": "Diagnóstico do app com pausa e anotações (temporário)",
+   "tipo": "complemento",
+   "versao": "1.12.399",
+   "sequencia": 505,
+   "arquivo": "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-more-organization",
+     "area": "professor",
+     "antes": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
+     "depois": "487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a"
+    }
+   ],
+   "depende_de": [
+    "complemento-professor-diagnostico-retorno"
+   ]
+  },
+  {
+   "id": "complemento-professor-feedback-sem-pressa",
+   "titulo": "Feedbacks sem pressa",
+   "tipo": "complemento",
+   "versao": "1.12.400",
+   "sequencia": 506,
+   "arquivo": "AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-feedback-teacher",
+     "area": "evolucao",
+     "antes": "ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1",
+     "depois": "4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-302-nome-nos-feedbacks"
+   ]
+  },
+  {
+   "id": "pacote-1-12-402-evolucao-por-treino",
+   "titulo": "Evolução por treino",
+   "tipo": "pacote-completo",
+   "versao": "1.12.402",
+   "sequencia": 508,
+   "arquivo": "AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json",
+   "blocos": [],
+   "depende_de": []
   }
  ],
  "correcoes": [
@@ -10305,10 +10505,10 @@
      "area": "professor",
      "antes": "cca5ca30dd6e3ae18799796babbb5804e998fc3c2b6b05cfcc30140708cae8ee",
      "depois": "dae0f9907dfe2bc94afffe044a677ae44673ae25a9eeeb290c4abfe702ecb405",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-foco-no-treino",
@@ -10345,10 +10545,10 @@
      "area": "professor",
      "antes": "445aea0e7b0672c7d58932dd5b28f8f4b5ff350cb38b31c3a3d81d69927d15fc",
      "depois": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-volta-sem-repeticao",
@@ -10385,10 +10585,10 @@
      "area": "professor",
      "antes": "f9ee20d4bb1d5e917857b508505400f6123d188df2732a726821ab1168c0d811",
      "depois": "487f3dd872336bac8c141769f0df921351306c24d0a8a8905420a4cd487d4e7a",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-feedback-sem-pressa",
@@ -10405,10 +10605,10 @@
      "area": "evolucao",
      "antes": "ca063db7f4b0f01a715ed29d6bdf16fce9c4b1505968c51b7e98d0d2eb1b2ed1",
      "depois": "4ff24a7d36631a203a070aab794a955e2f7a0967075b12a46820af415688ac87",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-evolucao-separa-troca",
@@ -10425,7 +10625,7 @@
      "area": "evolucao",
      "antes": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
      "depois": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     },
     {
      "pagina": "professor.html",
@@ -10436,7 +10636,7 @@
      "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-evolucao-seletor-treino",
@@ -10453,10 +10653,10 @@
      "area": "evolucao",
      "antes": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
      "depois": "87a830f9a71fd8e9b5bfe480a0ae41ef31c7010d67bddd54ed0e16d382bcec37",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

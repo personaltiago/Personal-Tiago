@@ -234,7 +234,8 @@ public final class RegressaoHarness {
             boolean identical = true;
             for (String page : RegressaoBase.PAGES) identical &= dev.active().getJSONObject("files").getString(page).equals(cand.getJSONObject("files").getString(page));
             String title;
-            if (identical && dev.active().getInt("sequence") == cand.getInt("sequence")) { dev.importIsIgnored(cand); title = "já instalado"; }
+            // O app compara o conteúdo (contentIdentity), não o número: um pacote que só reúne o que já está instalado é recusado, sem mudar nada.
+            if (identical) { dev.importIsIgnored(cand); title = "já instalado"; }
             else { title = dev.install(cand); check(title.equals("Revisar atualização"), label + ": o candidato apareceu como " + title); }
             RegressaoBase.samePages(dev.active(), cand, label + ": depois de instalar o candidato");
             lost(String.format("C. %-36s %-20s", label, title), dev.active(), names, patches, onRef, exercicios, true);

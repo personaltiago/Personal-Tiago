@@ -161,6 +161,9 @@ const CADEIA = [
   ['1.12.388', 'AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json', '7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3', 'main'],
   ['1.12.389', 'AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json', '2bea3389da7e8b023705927362fca0a1746b4a130fe8c158804a0fccf0d822b3', 'main'],
   ['1.12.390', 'AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json', 'eb897904a8a26f04e75d8a910600beae9c9ec2cc36cc7f787f3d4e0ca5e6d84f', 'main'],
+  // Gerado pelo Claude (22/12/2026, tools/gerar-402.cjs): a 1.12.390 + todas as correções por área assinadas depois dela, sem mudar nenhum bloco,
+  // para levar aos alunos a evolução por treino. Pula 1.12.400 e 1.12.401 (o aparelho do Tiago pode estar em até 1.12.401).
+  ['1.12.402', 'AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json', '138f83085a77c8bfb8bce48eee6bd203b25b0093f82c704b0ad85713489b5f44', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
@@ -248,9 +251,14 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', '1.12.390'],  // PR #349, assinada (execução 50877743548) e instalada pelo Tiago em 21/12/2026. ATENÇÃO: o aparelho está em 1.12.396/502, um número à
   // frente da referência (1.12.395/501), porque uma mudança não identificada gerou a 1.12.395 dele (ver "pendencias" em status-pacotes.json).
   ['AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json', '1.12.390'],
-  // PR #354, assinada (execução 51026911737). Instalação ainda não confirmada: entra na cadeia porque a correção do seletor de treino
-  // (evolucao-seletor-treino) muda o mesmo bloco e parte dela; nenhuma atualização nova pode perdê-la.
+  // PRs #354 e #355, assinadas (execuções 51026911737 e 51034602780) e instaladas pelo Tiago em 22/12/2026. A #355 muda o mesmo bloco da #354.
   ['AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json', '1.12.390'],
+  // PRs #342, #352 e #353, assinadas, instalação não confirmada. Entram para o pacote completo 1.12.402 não tirar nenhuma delas do aparelho
+  // (a 1.12.395 dele não foi identificada; ver "pendencias" em status-pacotes.json).
+  ['AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json', '1.12.390'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [

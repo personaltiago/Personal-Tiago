@@ -1,5 +1,22 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Pacote 1.12.402/508 para os alunos: evolução por treino (rascunho)
+
+- **Pedido do Tiago:** “já instalei as duas, pode montar o pacote dos alunos”. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json`, 21.925.044 bytes, SHA-256 `138f83085a77c8bfb8bce48eee6bd203b25b0093f82c704b0ad85713489b5f44`, gerado por `tools/gerar-402.cjs`.
+- **Conteúdo:** a referência (1.12.390 + as dez correções por área assinadas depois dela: #341, #342, #344, #346, #347, #349, #352, #353, #354 e #355). **Nenhum bloco muda.** É pacote completo porque o site do aluno só publica esse formato.
+- **Número:** pula 1.12.400 e 1.12.401, porque o aparelho do Tiago pode estar em até 1.12.401. A 1.12.395 dele continua sem identificação, mas nenhuma correção assinada fica de fora.
+
+**O que chega aos alunos** (o último publicado registrado é a 1.12.382): Treino 1/2/3 e dia na Evolução; exercício trocado com evolução própria; cronômetro por série nos exercícios por tempo (1.12.388) e “Duração do treino” no lugar de “Tempo”. As regras do Firestore não mudaram desde a 1.12.382.
+
+**Mudança num teste oficial:** `mecanismo-real.py` esperava a janela de instalação ao importar um pacote de número novo com conteúdo igual ao instalado. O app recusa por comparar o conteúdo (“já está instalado”). O teste passou a exigir essa recusa, a mensagem e que nada mude. Nenhuma verificação foi retirada.
+
+**Testes:** `navegador/pacote-402/atualizar-site-chrome.cjs` 8/8 (site montado, aluno passa da 1.12.382 para a 1.12.402 sem perder treinos); seletor 14/14; histórico de tempo, integração, treino em andamento, treino longo e cardio aprovados; distribuição do site 13; verificar-pacote aprovado; autoteste 46/46; mecanismo real aprovado; oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno aprovada; raiz 114/114. `tempos-realizados-chrome.cjs` reprova só o caso “foi renomeado”, consequência conhecida da #354. Xiaomi e iPhone não testados.
+
+**Publicar (só com pedido do Tiago):** mesclar e assinar → registrar o assinado na main → “Publicar site do aluno” com `1.12.402`. **Reverter:** publicar de novo a 1.12.382. No aparelho do professor, se todas as correções já estiverem instaladas, o app responde que o conteúdo já está instalado; se faltar alguma, ele instala.
+
+**Também registrado:** #354 e #355 instaladas (Tiago, sem print); #355 assinada (execução 51034602780, SHA-256 `6109a6fb…84e4`). Entram na cadeia #355, #342, #352 e #353; a referência passa a 1.12.400/506.
+
 ## 22/12/2026 (Claude) · Evolução: escolher Treino 1, Treino 2 e o dia (rascunho)
 
 - **Pedido do Tiago:** na Evolução do aluno, um seletor de treino em cima (cada ficha passada) e os dias daquele treino no de baixo. Protótipo confirmado: “é isso mesmo”. **Sem mesclar, assinar ou publicar.**
