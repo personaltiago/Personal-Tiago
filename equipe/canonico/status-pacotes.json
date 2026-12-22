@@ -909,6 +909,14 @@
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "sim: Tiago, 22/12/2026: respondeu \"Sim\" à pergunta se a mensagem saiu certa e se o teste do aviso chegou. Sem print; o número da versão no aparelho não foi informado.",
       "validado": "em parte, no aparelho do Tiago (22/12/2026, com o APK 1.217): a mensagem da lista e o aviso de teste, segundo ele. A bateria do app está em \"Nenhuma restrição\" (print dele, 15:58). Falta o aviso de verdade, às 9h com o app fechado. iPhone não se aplica (só o app do professor)."
+    },
+    "1.12.409": {
+      "proposto": "sim: Claude, 22/12/2026, pacote completo 1.12.409/515 montado da referência 1.12.408/514. Só muda professor.html, blocos ap-servidor-firebase e ap-teacher-sync-core (sincronização leve, etapa 1). Pedido do Tiago: \"pode mesclar o 367 e começar a correção da sincronização\". 21.957.966 bytes, SHA-256 0826ce6a01e338d90a75ec4b8332e0a834becfb0bf0e36d63e0a99b3e213c837. Gerador tools/gerar-409.cjs.",
+      "aprovado": "não: rascunho para o Tiago aprovar.",
+      "assinado": "não",
+      "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
     }
   },
   "pendencias": [
