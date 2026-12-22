@@ -7,7 +7,7 @@ import java.security.MessageDigest;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-// Ícones sem travar a tela, sobre a 1.12.402/508 e sobre o aparelho do Tiago (1.12.400/506), com o UpdateAreaPatch REAL. Ver rodar.py.
+// Ícones sem travar a tela, sobre a referência (1.12.403/509) e sobre o aparelho do Tiago (1.12.401/507), com o UpdateAreaPatch REAL. Ver rodar.py.
 public final class IconesSemReleitura {
     static final String APP = "com.tiagolima.agendapersonal";
     static final int LIMIT = 32 * 1024 * 1024;
@@ -35,8 +35,9 @@ public final class IconesSemReleitura {
         for (int i = 0; i < a.length; i++) f[i] = new JSONObject(Files.readString(Path.of(a[i])));
         JSONObject novo = f[12], aparelho = f[0];
         for (int i = 1; i <= 10; i++) aparelho = UpdateAreaPatch.apply(aparelho, f[i], APP, LIMIT);
-        ok("aparelho do Tiago = 1.12.400/506, com o conteúdo da 1.12.402", num(aparelho).equals("1.12.400/506") && paginas(aparelho).equals(paginas(f[11])));
-        for (JSONObject antes : new JSONObject[]{f[11], aparelho}) {
+        JSONObject referencia = seq(f[11], f[13]); aparelho = seq(aparelho, f[13]);
+        ok("aparelho do Tiago = 1.12.401/507, com o conteúdo da referência 1.12.403/509", num(aparelho).equals("1.12.401/507") && num(referencia).equals("1.12.403/509") && paginas(aparelho).equals(paginas(referencia)));
+        for (JSONObject antes : new JSONObject[]{referencia, aparelho, seq(aparelho, f[14])}) {
             JSONObject com = seq(antes, novo);
             boolean so = com.getInt("sequence") == antes.getInt("sequence") + 1;
             for (String p : new String[]{"index.html", "avaliacoes.html", "cadastro.html"}) so &= com.getJSONObject("files").getString(p).equals(antes.getJSONObject("files").getString(p));
@@ -46,8 +47,8 @@ public final class IconesSemReleitura {
             try { seq(com, novo); ok("reimportar recusado", false); }
             catch (Exception e) { ok("reimportar recusado: " + e.getMessage(), e.getMessage().contains("já está presente")); }
         }
-        JSONObject lembrete = f[13], x = seq(aparelho, novo, lembrete), y = seq(aparelho, lembrete, novo);
-        ok("com o lembrete de troca de treino, as duas ordens dão as mesmas páginas (" + num(x) + ")", paginas(x).equals(paginas(y)) && num(x).equals(num(y)) && num(x).equals("1.12.402/508"));
+        JSONObject troca = f[14], x = seq(aparelho, novo, troca), y = seq(aparelho, troca, novo);
+        ok("com a troca de treino padrão, as duas ordens dão as mesmas páginas (" + num(x) + ")", paginas(x).equals(paginas(y)) && num(x).equals(num(y)) && num(x).equals("1.12.403/509"));
         if (falhas > 0) { System.out.println("REPROVADO " + falhas); System.exit(1); }
         System.out.println("APROVADO");
     }

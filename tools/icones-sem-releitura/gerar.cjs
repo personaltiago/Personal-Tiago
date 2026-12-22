@@ -1,6 +1,6 @@
 'use strict';
 // Gera a correção por área "professor-icones-sem-releitura" (agenda-patch/2, área professor, módulo aparencia) sobre a REFERÊNCIA do
-// manifesto (1.12.402/508). O defeito está em data-agenda-deep-icons, um <script> sem id, que o UpdateAreaPatch não consegue trocar; por
+// manifesto (1.12.403/509). O defeito está em data-agenda-deep-icons, um <script> sem id, que o UpdateAreaPatch não consegue trocar; por
 // isso a correção entra no fim de ap-teacher-appearance (código atual intacto, inclusive o "volta sem repetição") e age na única pergunta
 // que o decorador faz ao navegador. Ver trecho.js.
 // Uso: node tools/icones-sem-releitura/gerar.cjs            → grava o .agenda.json na raiz e a autorização
@@ -11,10 +11,10 @@ process.chdir(L.RAIZ);
 
 const m = L.lerJson('equipe/canonico/manifesto.json'), ref = m.referencia;
 // Fixa a base: se a referência mudar, o arquivo precisa ser refeito (e a autorização junto), nunca em silêncio.
-assert.equal(ref.id, 'pacote-1-12-402-evolucao-por-treino');
-assert.equal(ref.impressao, '72d062fa51dc7aeb414ff0d74712844abfc08b78e9135b803ae1501d7bd5b06e');
+assert.equal(ref.id, 'complemento-professor-lembrete-troca-treino');
+assert.equal(ref.impressao, '7efbe8d6963bdf64bb552d1f6b7071a633b60ff478b71b84c9bef1b9e5fcb9bc');
 const base = L.referenciaEfetiva(m);
-assert.equal(`${base.version}/${base.sequence}`, '1.12.402/508');
+assert.equal(`${base.version}/${base.sequence}`, '1.12.403/509');
 
 const page = 'professor.html', id = 'ap-teacher-appearance';
 const trecho = fs.readFileSync(path.join(__dirname, 'trecho.js'), 'utf8').trim();

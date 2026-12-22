@@ -214,9 +214,11 @@ const CORRECOES = [
   // aluno. Só ap-progress-sync-source (index). Gerada por tools/evolucao-seletor-treino/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
   ['AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json', '1aa1c91b36a0873ac01c8b55785fee74b6afdb8c669e212b764858b5cc96e6cd'],
   ['AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json', '2e9e9e9dab5175dfbe437033051acdaa99483b28375826f979d8866fda337796'],
-  // Proposta em 22/12/2026 sobre a referência 1.12.402/508: tira o recálculo da página por ícone no acabamento fosco e no tema Deep (travamento
+  // Proposta em 22/12/2026 sobre a referência 1.12.403/509: tira o recálculo da página por ícone no acabamento fosco e no tema Deep (travamento
   // ao abrir telas e voltar ao app). Só ap-teacher-appearance (o trecho entra no fim). Gerada por tools/icones-sem-releitura/gerar.cjs.
   ['AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json', '38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff'],
+  // Proposta em 22/12/2026 sobre a #359 (mesmos dois blocos). Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json', 'a36359be7f4c11178a3c96450fb70c255b0a19d9ed26f642cc444e25fafc343e'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
@@ -263,6 +265,8 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json', '1.12.390'],
   ['AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json', '1.12.390'],
   ['AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json', '1.12.390'],
+  // PR #359, assinada (execução 51084475569) e instalada pelo Tiago em 22/12/2026 (print: 1.12.401 em uso).
+  ['AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json', '1.12.402'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [

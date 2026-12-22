@@ -1,6 +1,6 @@
-"""Instala a correção professor-icones-sem-releitura com o UpdateAreaPatch REAL do ZIP do app, sobre a 1.12.402 e sobre o aparelho do Tiago
-(1.12.390 + as dez correções = 1.12.400): numeração, só professor.html muda, reimportação recusada,
-desinstalação e as duas ordens com o lembrete de troca de treino (#359, já na main). Sem rede, sem aparelho.
+"""Instala a correção professor-icones-sem-releitura com o UpdateAreaPatch REAL do ZIP do app, sobre a referência (1.12.402 + #359) e sobre o aparelho do Tiago
+(1.12.390 + as dez correções + a #359 = 1.12.401): numeração, só professor.html muda, reimportação recusada,
+desinstalação e as duas ordens com a troca de treino padrão (#360, já na main). Sem rede, sem aparelho.
 Uso (da raiz, depois de python3 -I tools/montar-zip-android.py): python3 -I equipe/testes/navegador/icones-sem-releitura/mecanismo/rodar.py
 """
 import runpy, subprocess, sys, tempfile, zipfile
@@ -24,7 +24,8 @@ ARQUIVOS = ['AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.ag
             'AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json',
             'AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json',
             'AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json',
-            'AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json']
+            'AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json',
+            'AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json']
 with tempfile.TemporaryDirectory() as t:
     t = Path(t)
     with zipfile.ZipFile(RAIZ / 'AgendaPersonal_AndroidStudio_v1.65_contas_convites.zip') as z:
