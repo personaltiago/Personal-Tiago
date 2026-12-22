@@ -9,6 +9,9 @@ const root = path.resolve(__dirname, '../../../..');
 const L = require(path.join(root, 'equipe/canonico/lib.cjs'));
 const args = process.argv.slice(2), controle = args.includes('--controle'), telas = args.includes('--telas') ? args[args.indexOf('--telas') + 1] : null;
 const M = L.lerJson(path.join(root, 'equipe/canonico/manifesto.json'));
+// Base fixa: o passo anterior a esta correção (ela já faz parte da referência atual).
+const passo = M.pacotes.find(p => p.arquivo === 'AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json');
+M.referencia = {arquivo: passo.arquivo, sha256: passo.sha256, versao_efetiva: passo.versao, sequencia_efetiva: passo.sequencia};
 const base = L.referenciaEfetiva(M);
 const files = (controle ? base : L.aplicarCorrecao(base, L.lerJson(path.join(root, 'AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json')))).files;
 let total = 0; const falhas = [];

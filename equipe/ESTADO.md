@@ -1,5 +1,23 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Evolução: escolher Treino 1, Treino 2 e o dia (rascunho)
+
+- **Pedido do Tiago:** na Evolução do aluno, um seletor de treino em cima (cada ficha passada) e os dias daquele treino no de baixo. Protótipo confirmado: “é isso mesmo”. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json`, 59.656 bytes, SHA-256 `1aa1c91b36a0873ac01c8b55785fee74b6afdb8c669e212b764858b5cc96e6cd`, gerado por `tools/evolucao-seletor-treino/gerar.cjs` sobre a referência 1.12.396/502.
+- **Bloco:** só `index.html / ap-progress-sync-source` (`66e0974d…` → `87a830f9…`), módulo APEvolutionSelection. **Depende da #354** (mesmo bloco): sem ela, o app recusa a instalação.
+- **Regras:** Treino 1, 2, 3 na ordem do primeiro treino feito; ficha sem treino feito vai por último. Trocar de treino mantém o dia da semana. Fichas atuais seguidas, de um dia só, com o mesmo nome e dias diferentes (o que “Copiar treino” cria a cada dia) contam como um Treino.
+
+**Limites**
+- Ficha arquivada **sem nenhum treino feito** não aparece: ela não é enviada ao aluno e não tem evolução.
+- Treino registrado **pelo professor** em ficha arquivada aparece pelo nome do dia, sem o dia da semana, que não vai no registro. Resolver exige mudar o envio ao Firebase.
+- Fichas de um dia só, depois de arquivadas, voltam a contar uma a uma.
+
+**Testes:** Chromium `navegador/evolucao-seletor-treino/evolucao-seletor-treino-chrome.cjs` 14/14; `mecanismo/rodar.py` aprovado (com #342, #352, #353 e #354); teste da #354 18/18; verificar-pacote aprovado; autoteste 45/45; mecanismo real 133; oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); raiz 113/113; conferir-antes-de-assinar aprovado; cardio na evolução aprovado. Xiaomi e iPhone não testados.
+
+**Instalar (depois de aprovada e assinada):** primeiro a #354, depois esta; cada uma soma 1 à versão instalada. Os alunos só recebem num pacote completo publicado. **Reverter:** desinstalar só esta.
+
+**Também registrado:** a #354 foi aprovada (“é isso mesmo, pode mesclar o 354”), mesclada (`53c486b`) e assinada (execução 51026911737, SHA-256 `3cfe5561…41a8`), e passa a ser a referência (1.12.396/502). A #353 foi assinada (execução 50953167649). Instalação das duas **não confirmada**. O número da referência coincide com o do aparelho (1.12.396/502), mas o conteúdo é outro: ver a pendência da 1.12.395.
+
 ## 22/12/2026 (Claude) · Evolução separa o exercício trocado (rascunho)
 
 - **Pedido do Tiago:** ao trocar elevação pélvica por chute na polia pelo Editar, o chute entra na evolução como exercício novo e a elevação fica guardada. **Sem mesclar, assinar ou publicar.**

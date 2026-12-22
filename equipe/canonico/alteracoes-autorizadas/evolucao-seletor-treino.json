@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-evolucao-separa-troca",
+    "impressao": "1c91014aaff6d7878eaa9711fdc6d5addf130915ab9af0e53e3a88782706165c"
+  },
+  "pedido": "Tiago, 22/12/2026: na Evolução do aluno, um seletor de treino em cima (Treino 1, Treino 2: cada ficha passada) e, no de baixo, os dias daquele treino; protótipo confirmado com \"é isso mesmo\".",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem publicar.",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-progress-sync-source",
+      "antes": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
+      "depois": "87a830f9a71fd8e9b5bfe480a0ae41ef31c7010d67bddd54ed0e16d382bcec37",
+      "motivo": "Só o módulo APEvolutionSelection (controles da tela): seletor de treino acima do seletor do dia. Continua a evolucao-separa-troca (#354), cujo código fica igual. Só leitura."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
