@@ -917,6 +917,14 @@
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "não: ainda sem confirmação do Tiago.",
       "validado": "não: testes automáticos, mecanismo real e Chromium (ver PR #368); Xiaomi não testado."
+    },
+    "1.12.410": {
+      "proposto": "sim: Claude, 22/12/2026, pacote completo 1.12.410/516 montado da referência 1.12.409/515 (com a #368). Só muda professor.html, blocos ap-servidor-firebase e ap-teacher-sync-core (sincronização leve, etapa 1). Pedido do Tiago: \"pode mesclar o 367 e começar a correção da sincronização\". 22.000.260 bytes, SHA-256 d18ead05c2935f4f657cee683358280962d06697ab7877b71e9c94242990768d. Gerador tools/gerar-410.cjs.",
+      "aprovado": "não: rascunho para o Tiago aprovar.",
+      "assinado": "não",
+      "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
     }
   },
   "pendencias": [

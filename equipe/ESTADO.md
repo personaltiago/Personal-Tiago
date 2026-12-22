@@ -1,5 +1,37 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Sincronização mais leve do professor, etapa 1: pacote 1.12.410/516 (rascunho)
+
+- **Pedido do Tiago:** “pode mesclar o 367 e começar a correção da sincronização”. **Sem mesclar, assinar ou instalar:** depende da aprovação dele.
+- **Arquivo:** `AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json`, 22.000.260 bytes, SHA-256 `d18ead05c2935f4f657cee683358280962d06697ab7877b71e9c94242990768d`, gerado por `tools/gerar-410.cjs` sobre a referência 1.12.409/515 (já com o horário ocupado, #368). É pacote completo porque os dois blocos não pertencem a nenhuma área do `UpdateAreaPatch`.
+- **Blocos:** só `professor.html / ap-servidor-firebase` e `ap-teacher-sync-core`. `index.html`, `cadastro.html` e `avaliacoes.html` ficam iguais, byte a byte; o site dos alunos não muda e não precisa ser publicado. As cópias da ponte em `index.html` e `cadastro.html` ficam como estão (não atendem a agenda do professor), por isso passam a ser diferentes da do professor.
+
+**O que muda:** com o app aberto, a cada 30 s (e a cada teclado aberto, volta ao app ou alteração) o professor baixava a agenda inteira da conta e a comparava por completo, mesmo sem nada novo. Agora diz à conta qual cópia já tem; se nada mudou, a resposta é só “não mudou”. Se só o aparelho mudou, usa a própria cópia da última sincronização, depois de conferir a impressão digital gravada na conta. Ao enviar, não recebe de volta o que acabou de mandar. Uma leitura inteira a cada 6 h continua, para conferir a evolução dos alunos.
+
+**Dois defeitos da versão atual, achados pelos testes e corrigidos nos mesmos blocos:**
+1. **Excluir aluno que tinha pagamento registrado.** O filtro de excluídos carimbava no pagamento guardado a hora de cada consulta. A exclusão não terminava, aparecia um conflito falso, o aluno continuava na conta e outro aparelho aberto sincronizava sem parar, a cada segundo. Não se sabe se aconteceu no aparelho do Tiago.
+2. **Registro salvo no instante da sincronização** (por exemplo, um pagamento entre a leitura da agenda e a das avaliações): sumia da tela e da conta.
+
+**Medição** (dados fictícios: 20 alunos, 300 treinos, agenda de 1,5 MB; Chromium com processador 4 vezes mais lento; não é o aparelho dele):
+
+| Situação | Recebido antes | Recebido agora | Travadas somadas antes | Travadas somadas agora |
+|---|---|---|---|---|
+| App aberto e parado, 62 s | 1.490 KB | 2 KB | 2.107 ms (a maior, 803) | 120 ms (a maior, 63) |
+| Registrar um pagamento | 1.525 KB | 38 KB | 2.367 ms | 1.333 ms |
+| Mudar o nome de um aluno | 1.525 KB | 38 KB | 2.069 ms | 1.267 ms |
+| Abrir o teclado | 745 KB | 1 KB | 916 ms | nenhuma |
+| Voltar ao app | 745 KB | 1 KB | 1.362 ms | 528 ms |
+
+**O que é enviado não diminui** (2.102 KB por alteração, antes e agora): é a etapa 2, que muda a forma de gravar e pede aprovação própria.
+
+**Testes:** próprios em `equipe/testes/sincronizacao-leve/` (modelo 5/5; ponte 14/14; dois aparelhos, um deles com duas janelas, 510 roteiros sorteados em cada uma das duas combinações, iguais à versão anterior passo a passo; 8 defeitos propositais acusados) e `navegador/sincronizacao-leve/` (página real, cinco roteiros, versão anterior e nova lado a lado). Obrigatórios: verificar-pacote aprovado nos modos PR e assinatura (2 blocos autorizados, o resto igual); autoteste 46/46; mecanismo real aprovado (292 verificações); oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno e fumaça aprovadas; raiz 122/122; manifesto e inventário conferem. Horário ocupado (#368) dentro deste pacote, com a sincronização nova: dois aparelhos 65/65 (262 das 356 consultas à conta respondidas com “não mudou”) e telas 126/126. Já existentes, com este pacote: regras reais do Firestore no emulador 70/70; ponte 31/31; evolução (formato 9/9, concorrência 8/8, desempenho); marcas de exclusão 13/13; backup restaurado, com senha e completo (16 casos); integração 60/60; trava entre janelas 24/24 e, em 36 repetições, 36/36; exclusão de aluno 53 verificações (as outras cinco comparam com a 1.12.359 e já reprovam na versão atual).
+
+**Limites:** Xiaomi não testado. Dois testes antigos da trava (`trava-chrome.cjs` e `w3-confiabilidade.cjs`) supõem que a segunda janela abre antes de a primeira sincronizar sozinha (0,9 s). Com a máquina ocupada, reprovam nas duas versões: em 30 repetições alternadas, 16 falhas na 1.12.408 e 13 com esta mudança, todas por essa corrida. As 36 repetições acima foram feitas com o início automático adiado, só no teste. `evolucao-tamanho.cjs` já não roda na referência atual (preso à 1.12.382).
+
+**Depende do #369** (registro do horário ocupado, #368): este PR parte dele e só deve ser mesclado depois. Quem instalar este pacote já recebe o horário ocupado, mesmo sem instalar o arquivo do #368. Se outra correção for assinada antes deste, ele precisa ser refeito com ela dentro, com número novo: pacote completo substitui tudo, sem avisar.
+
+**Instalar (depois de aprovado e assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. Nos dois aparelhos do professor, se houver dois: versões diferentes convivem, mas a exclusão de aluno com pagamento só fica certa onde esta estiver. As correções instaladas uma a uma continuam funcionando, mas passam a fazer parte do pacote e deixam de aparecer para desinstalar separadamente. **Reverter:** “Restaurar versão anterior”. Nenhum dado muda de formato.
+
 ## 22/12/2026 (Claude) · Registro: horário ocupado quando o aluno paga (#368) assinado
 
 - **#368:** aprovada pelo Tiago (“se passar tudo, pode mesclar o 368”), mesclada (`66541fe`) com as quatro verificações do CI aprovadas e assinada (execução 51178501715, `conteudo-51178501715-1`, 48.284 bytes, SHA-256 `0af733f39263bd02c3d25b87756af4670d8236e1d88893dde9a704c7141e6402`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo.
