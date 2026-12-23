@@ -153,10 +153,10 @@
     finally { conferindo = false; }
   }
   // Voltou para este app: confere a conta na hora e aos 5, 10 e 15 s, porque o APK pode ainda estar enviando. É o caminho de quem marca o
-  // pagamento ou o atraso no APK e vem para cá. Cada consulta lê só o ponteiro, e com treino em andamento nada é baixado.
+  // pagamento ou o atraso no APK e vem para cá. Cada consulta lê só o ponteiro. Desbloquear o celular no meio do treino não conta.
   let vigia = 0, vezes = 0;
   doc.addEventListener('visibilitychange', () => {
-    clearInterval(vigia); if (doc.hidden) return;
+    clearInterval(vigia); if (doc.hidden || treinando()) return;
     ultimaConferencia = vezes = 0;
     vigia = setInterval(() => { ultimaConferencia = 0; conferir(); if (++vezes === 3) clearInterval(vigia); }, 5000);
   });

@@ -12,7 +12,7 @@ Nada aqui é pacote nem é assinado. Os testes não usam o Firebase real: emulad
 | `../../../tools/professor-presencial/montar-site.cjs` | Página publicada (canal `presencial`): ligada à conta, ícone roxo. |
 | `../../../tools/professor-presencial/conta-presencial.js` | Entrada, recorte do que é recebido, quem não pagou fora da lista e limite do que é enviado à conta. |
 | `../../../tools/professor-presencial/descanso-presencial.js` | Cartão e aviso do descanso na tela bloqueada. |
-| `conta-chrome.cjs` | Chromium + emulador: 128 conferências (entrada, pagamento, treino, aula, toque, feedback, junção, abertura, voltar). `--controle` tira o limite de envio e o dia pago: treino, junção e pagamento têm de reprovar. |
+| `conta-chrome.cjs` | Chromium + emulador: 129 conferências (entrada, pagamento, treino, aula, toque, feedback, junção, abertura, voltar). `--controle` tira o limite de envio e o dia pago: treino, junção e pagamento têm de reprovar. |
 | `nuvem-falsa.cjs` | A conta de mentira (login simulado, agenda fictícia). O emulador é baixado por `firebase/security/run-emulator.cjs`. |
 | `medir-presencial.cjs` | Chromium com CPU 4×: abertura, volta do bloqueio (ficha aberta e treino ativo), iniciar treino e marcar série, no APK (ponte e conta falsas), na referência no navegador e no protótipo. `--json` grava o resultado. |
 | `resultados/rodada-1.json`, `rodada-2.json` | Duas rodadas da medição (21/12/2026). |

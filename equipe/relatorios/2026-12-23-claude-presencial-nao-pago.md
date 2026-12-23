@@ -1,6 +1,6 @@
 # App presencial: quem não pagou sai da lista — Claude — 23/12/2026
 
-**Branch / commit / versão:** `claude/presencial-nao-pago`, sobre `claude/eloquent-pasteur-ja1s4t` em `9f753ff` (#350). Página SHA-256 `ed1d8c2faf2cd1b1b92a9c573d71f59b91baa9b4009a92a19ea1f688c119f39d`, sobre a 1.12.410/516. Nenhum pacote.
+**Branch / commit / versão:** `claude/presencial-nao-pago`, sobre `claude/eloquent-pasteur-ja1s4t` em `9f753ff` (#350). Página SHA-256 `4e9c9d4b4da9e8007d27e1dbdd797ebb1f15b862fe5d73e03755c83f6f64990a`, sobre a 1.12.410/516. Nenhum pacote.
 
 **Pedido do Tiago (23/12/2026):** "se a pessoa não me pagar e eu sempre vou dar o OK lá no APK [...] quando ele entra e não pago lá na parte verde ele simplesmente some daqui".
 
@@ -22,9 +22,9 @@
 - **A regra é a do APK, conferida contra o código dele** (`financeStatus` e `paymentPaused`), para as duas listas nunca discordarem.
 - **Só a data entra no celular.** Um sim ou não calculado ao receber ficaria velho na virada do dia, sem internet. O valor continua de fora.
 - **A pausa das aulas do APK não foi trazida.** Ela abriria neste app o aviso de mensalidade vencida e poderia alterar as aulas. Aqui só a lista muda.
-- **Três consultas nos primeiros 15 s depois de voltar para a página.** Com internet lenta, o APK ainda está enviando quando esta tela abre. Uma consulta só aos 5 s não bastou: o aluno continuava na lista por 35 s.
+- **Três consultas nos primeiros 15 s depois de voltar para a página.** Com internet lenta, o APK ainda está enviando quando esta tela abre. Uma consulta só aos 5 s não bastou: o aluno continuava na lista por 35 s. Com treino em andamento elas não acontecem: desbloquear o celular na aula não gera trabalho a mais.
 
-**Verificado [V]:** testes e medição na entrada de 23/12 do `equipe/ESTADO.md`. Em resumo: 128 conferências na página real, com o emulador e as regras reais, e os controles reprovando onde devem.
+**Verificado [V]:** testes e medição na entrada de 23/12 do `equipe/ESTADO.md`. Em resumo: 129 conferências na página real, com o emulador e as regras reais, e os controles reprovando onde devem.
 
 **Aprovado [A]:** nada ainda. O pedido é o comportamento; publicar espera a aprovação.
 

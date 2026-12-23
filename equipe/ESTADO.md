@@ -6,12 +6,12 @@
 - **Causa:** no dia seguinte ao vencimento o APK passa o aluno para "Pagamento pendente" (1.12.363), sem arquivar. O presencial não recebia nada do financeiro e só escondia arquivado: sumia quem tinha o atraso marcado (que arquiva), mas não quem apenas venceu.
 - **Agora, a mesma regra do APK:** some no dia seguinte ao vencimento ou com o atraso marcado, e volta quando o pagamento é registrado lá. Vence hoje, sem controle financeiro ou sem vencimento: continua na lista. Com treino em andamento, só some depois de finalizar. Ficha, treinos e histórico ficam guardados, e nada muda na conta.
 - **Dado novo neste celular:** só a data até quando o aluno está pago (`pagoAte`). Valor, pagamentos e despesas continuam de fora, e a data nunca é enviada.
-- **Vindo do APK:** a página confere a conta ao abrir na tela e aos 5, 10 e 15 s (uma leitura pequena por vez). Antes era uma vez só, e a seguinte podia demorar 30 s ou mais.
+- **Vindo do APK:** a página confere a conta ao abrir na tela e aos 5, 10 e 15 s (uma leitura pequena por vez), menos com treino em andamento. Antes era uma vez só, e a seguinte podia demorar 30 s ou mais.
 - **Medição** (Chromium, alunos fictícios: marcar o atraso no APK com a 1.12.411, sair e abrir o presencial): com 150 ms de rede por pedido, some em 2,1 s, igual à página no ar; com 700 ms por pedido, 15 s contra 35 s.
 - **Depende do APK em um caso:** na 1.12.410, instalada hoje, "Marcar atraso" só vai para a conta quando o professor volta ao APK. A 1.12.411 (#378) envia ao sair. Quem apenas venceu some sem depender disso.
 - **Arquivos:** `conta-presencial.js`, `montar-site.cjs` (um ponto novo em `renderWorkouts`, só na cópia publicada) e os testes. Nenhum bloco `ap-*`, pacote, regra, site dos alunos, descanso, cronômetro ou alarme.
-- **Página:** SHA-256 `ed1d8c2faf2cd1b1b92a9c573d71f59b91baa9b4009a92a19ea1f688c119f39d`, sobre a 1.12.410/516.
-- **Testes:** `conta-chrome.cjs` 128/128 (parte nova `pagamento`, 12; `--controle` reprova em pagamento, treino e junção, como deve); `presencial-chrome.cjs` 14/14; `nada-se-perde-presencial.cjs` 4/4 com o APK na 1.12.410 e na 1.12.411; `sincronizacao-leve-chrome.cjs --so=presencial` aprovado. **Falta no Xiaomi.**
+- **Página:** SHA-256 `4e9c9d4b4da9e8007d27e1dbdd797ebb1f15b862fe5d73e03755c83f6f64990a`, sobre a 1.12.410/516.
+- **Testes:** `conta-chrome.cjs` 129/129 (parte nova `pagamento`, 12, e uma no treino; `--controle` reprova em pagamento, treino e junção, como deve); `presencial-chrome.cjs` 14/14; `nada-se-perde-presencial.cjs` 4/4 com o APK na 1.12.410 e na 1.12.411; `sincronizacao-leve-chrome.cjs --so=presencial` aprovado. **Falta no Xiaomi.**
 - As mensalidades dos dados fictícios (`nuvem-falsa.cjs`) passaram a vencer 20 dias à frente: com a data fixa de 28/12, os alunos do teste sumiriam da lista.
 - **Publicar (só com aprovação):** SHA-256 acima em `tools/professor-presencial/PUBLICAR.txt`, na branch do #350. **Reverter:** voltar `tools/professor-presencial/` ao commit `9f753ff` e publicar do mesmo jeito.
 

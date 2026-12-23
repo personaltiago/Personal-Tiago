@@ -112,6 +112,7 @@ const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { 
       // O APK muda a conta no meio do treino.
       const apk = structuredClone(antes); apk.agenda.students[2].phone = '65888880000'; apk.agenda.payments.push({id: 'pg2', studentId: 's1', amount: '310'}); await nuvem.gravar(apk);
       await p.evaluate(() => APPresencialConta.agora()); await p.waitForTimeout(1500); ok(s.c.agendaLida === lidas && await p.evaluate(() => state.students.find(x => x.id === 's2').phone) === '65999990000', 'mudança do APK durante o treino: espera, sem baixar nada');
+      const olhou = s.c.ponteiro; for (let i = 0; i < 3; i++) { await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(2200); } ok(s.c.ponteiro === olhou, 'desbloquear o celular três vezes no meio do treino: nenhuma consulta a mais à conta');
       await finalizar(p); ok(await espera(async () => (await nuvem.ler()).snapshot.agenda.workoutExecutions.length === 3), 'treino finalizado chega à conta'); await p.waitForTimeout(3500);
       const d = (await nuvem.ler()).snapshot, n = d.agenda.workoutExecutions[0];
       ok(n.studentId === 's0' && n.exercises[0].performedSets.every(x => /42[,.]5/.test(String(x.load))), 'com as cargas feitas (42,5 nas 3 séries)');
