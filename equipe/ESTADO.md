@@ -2,7 +2,7 @@
 
 ## 23/12/2026 (Claude) · Registro: “Marcar pago” e Inativos validados no Xiaomi do Tiago
 
-- **Evidência:** quatro prints do Tiago, sem texto, de 23/12/2026 às 17:19 e 17:20. Não entram no repositório, porque mostram alunos.
+- **Evidência:** quatro prints do Tiago, de 23/12/2026 às 17:19 e 17:20, e a confirmação dele em seguida: “ele pagou foi desbloqueado na hora tá tudo certo perfeito”. Os prints não entram no repositório, porque mostram alunos.
   - App presencial em Inativos: o aluno que venceu com “Pagamento pendente”, “Venceu em 22/12/2026 · 1 dia” e o cadeado. Tocar nele mostra “Treino bloqueado até você marcar pago no aplicativo do professor.” e não abre a ficha.
   - APK, Financeiro, às 17:20: o mesmo aluno com vencimento em 22/01/2027, depois de “Marcar pago”.
   - App presencial, “Atualizado às 17:20”: o aluno de volta em Ativos, com a ficha.
