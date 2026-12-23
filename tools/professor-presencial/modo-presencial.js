@@ -85,6 +85,9 @@
     '[data-ap-presencial] #screen-workouts .workout-summary,[data-ap-presencial] #screen-workouts .workout-actions,',
     '[data-ap-presencial] #apCopyFull,[data-ap-presencial] #apCopyBanner,[data-ap-presencial] #workoutStudentCount,',
     '[data-ap-presencial] #screen-workouts .field:has(#workoutTypeFilter){display:none!important}',
+    // Quem não pagou, em Inativos: o motivo na cor de atraso do APK e o cadeado dele no lugar da seta.
+    '[data-ap-presencial] .ap-pres-pendente .copy>small:first-of-type{color:var(--ac-danger,var(--red,#ff7d92))}[data-ap-presencial] .ap-pres-pendente .student-avatar{opacity:.55}',
+    '[data-ap-presencial] .ap-pres-pendente .arrow{flex:none;color:var(--ac-muted,var(--muted,#b8afc0))}[data-ap-presencial] .ap-pres-pendente .arrow svg{display:block;width:22px;height:22px}',
     // Ficha do aluno: sem montagem da ficha.
     '[data-ap-presencial] [onclick^="openWorkoutStudentOptions"],[data-ap-presencial] [onclick^="openWorkoutDayEditor"],',
     '[data-ap-presencial] #workoutStudentContent .workout-sheet-actions,[data-ap-presencial] [data-ap-presencial-oculto],',
@@ -142,6 +145,7 @@
   const SEM_DESENHO = ['renderDashboard', 'renderToday', 'renderWeek', 'renderStudents', 'renderFinance', 'renderMakeup',
     'renderHistory', 'renderStudentSelect', 'renderAvailability', 'renderStudentLessons'];
   const AVISO = 'No modo presencial a ficha não é alterada. Monte e edite a ficha no aplicativo do professor.';
+  const CADEADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 
   function instalar() {
     for (const nome of BLOQUEAR) {
@@ -157,6 +161,17 @@
     // Filtro de tipo preso em Presencial.
     const tipo = doc.getElementById('workoutTypeFilter');
     if (tipo) { tipo.value = 'presencial'; tipo.addEventListener('change', () => { tipo.value = 'presencial'; }); }
+
+    // Abre em Ativos: em Todos, quem está em Inativos apareceria na primeira lista.
+    const situacao = doc.getElementById('workoutStatusFilter'), busca = doc.getElementById('workoutSearch');
+    if (situacao) situacao.value = 'active';
+    // Quem não pagou não abre a ficha, por nenhum caminho.
+    const motivo = id => { const s = global.studentById?.(id); return s && global.APPresencialConta?.motivo(s) || null; };
+    const abrir = global.openWorkoutStudent;
+    if (typeof abrir === 'function') global.openWorkoutStudent = function (id) {
+      const m = motivo(id); if (!m) return abrir.apply(this, arguments);
+      global.toast?.('Treino bloqueado até você ' + m.falta + ' no aplicativo do professor.', 5000); return false;
+    };
 
     // Títulos da tela.
     const tela = doc.getElementById('screen-workouts');
@@ -191,6 +206,15 @@
     if (typeof desenhar === 'function') global.renderWorkouts = function () {
       const r = desenhar.apply(this, arguments);
       for (const e of doc.querySelectorAll('#workoutStudentList .copy>small:first-of-type')) e.textContent = e.textContent.replace(/^Presencial · /, '');
+      for (const b of doc.querySelectorAll('#workoutStudentList .workout-student-choice')) {
+        const m = motivo(b.dataset.studentId); if (!m) continue;
+        const linha = b.querySelector('.copy>small'), detalhe = doc.createElement('small');
+        b.classList.add('ap-pres-pendente'); linha.textContent = m.titulo; detalhe.textContent = m.detalhe; linha.after(detalhe); b.querySelector('.arrow').innerHTML = CADEADO;
+      }
+      // O aviso de lista vazia do aplicativo fala do filtro de tipo, que não existe aqui.
+      const vazio = doc.querySelector('#workoutStudentList .workout-empty'), nome = !!busca?.value.trim(), qual = situacao?.value;
+      if (vazio && /filtro de tipo/.test(vazio.textContent)) vazio.innerHTML = nome ? '<strong>Nenhum aluno encontrado.</strong>' + (qual ? 'Confira o nome ou mude para Todos.' : 'Confira o nome ou o telefone.')
+        : '<strong>Nenhum aluno ' + ({active: 'ativo', inactive: 'inativo'}[qual] || 'presencial') + '.</strong>' + (qual === 'active' && state.students.some(s => motivo(s.id)) ? 'Quem não pagou está em Inativos.' : '');
       return r;
     };
     const sub = doc.querySelector('#workoutStudentDialog .sheet p');

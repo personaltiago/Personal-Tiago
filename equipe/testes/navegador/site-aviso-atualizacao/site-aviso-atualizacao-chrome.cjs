@@ -25,6 +25,8 @@ const conferir = (nome, cond, detalhe = '') => { if (cond) ok++; else falhas++; 
   const URL = 'http://localhost:' + srv.address().port + '/';
   const nav = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox']});
   const c = await nav.newContext({viewport: {width: 412, height: 915}, isMobile: true, hasTouch: true, locale: 'pt-BR'});
+  // Aberto pelo ícone: no navegador comum só existe a tela de instalar, sem o app por trás (site-instalar-direto/sem-piscar-chrome.cjs).
+  await c.addInitScript(() => Object.defineProperty(navigator, 'standalone', {get: () => true}));
   const pg = await c.newPage(); const erros = []; pg.on('pageerror', e => erros.push(e.message)); await pg.route('https://**', r => r.abort());
   const entrar = async () => { await pg.waitForTimeout(700); await pg.evaluate(() => { window.__AP_STUDENT_CONTEXT = {role: 'student', storageId: 'aluno-teste', profile: {name: 'Aluna Teste'}, area: {version: 2, enabled: true, plans: [], trainer: {name: 'Tiago Teste'}}}; window.dispatchEvent(new Event('ap-student-ready')); APstudentUI.repaint(); route('home'); }); await pg.waitForTimeout(400); };
   const estado = () => pg.evaluate(() => ({aviso: !!document.getElementById('apSiteAtualiza'), sino: APnotifications.unread(), site: window.__AP_SITE_VERSAO, flag: window.__AP_SITE_ALUNO}));

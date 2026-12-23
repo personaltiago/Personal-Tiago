@@ -5,9 +5,10 @@
 // O aparelhos.test.cjs compara a versão nova com a anterior e não acusava: as duas tinham o mesmo defeito. Este teste NÃO compara
 // versões: acompanha cada registro pelo id (registros.cjs) e exige o que o professor espera. Os CONTROLES rodam o mesmo pacote sem a
 // correção e têm de reprovar.
-// Sobra conhecida, também já existente na 1.12.409: se a conta aceita o envio e o aparelho não chega a guardar a base dele (o Android
-// encerra o app, ou um treino ou uma tela de edição abre bem naquele momento), nada se perde, mas um registro apagado logo depois pode
-// voltar e um campo mudado outra vez pode pedir uma escolha. Só nesses roteiros isso é tolerado, e o teste mostra quantos foram.
+// Sobra conhecida: a conta aceita o envio e o aparelho não chega a saber (o Android encerra o app, ou a internet cai na resposta). Nada se
+// perde, mas um registro apagado logo depois pode voltar e um campo mudado outra vez pode pedir uma escolha. Até a 1.12.410 isso valia para
+// qualquer envio assim. Da 1.12.411 em diante o aparelho reconhece o próprio envio na volta, e só sobra o caso em que OUTRO aparelho já
+// enviou por cima antes de ele voltar. Só nesses roteiros isso é tolerado, e o teste mostra quantos foram.
 // Dados FICTÍCIOS, sem rede e sem navegador.
 // Uso: PACOTE=<arquivo.agenda.json> [ROTEIROS=n] [SEMENTE=n] node --test equipe/testes/sincronizacao-leve/nada-se-perde.test.cjs
 const {test} = require('node:test'), assert = require('node:assert/strict');

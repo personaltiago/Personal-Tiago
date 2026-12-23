@@ -22,17 +22,25 @@ const GANCHOS = {'ap-teacher-sync-core': [
 'ap-feedback-teacher': [
   // Desde a 1.12.400 a E tem uma linha própria para quando já está buscando (repetir); o adiamento entra depois dela.
   ['async function E(t=!0){if(!n()||!o())return;if(r)return void(repetir=repetir||t);', 'if(!t&&window.APPresencialConta?.adiarFeedback())return;', 'depois']
+],
+// Etiqueta e ordem pela aula de hoje: as aulas de quem não pagou estão em pausa, como no APK.
+'ap-student-lesson-priority': [
+  ['if(!student||student.archived===true||', 'window.APPresencialConta?.naoPagou(student)||', 'depois']
 ]};
-// Lista de alunos: quem não pagou não aparece, como na lista do APK (conta-presencial.js). É o código principal da página, sem id.
-const LISTA = ['const students=state.students.filter(s=>s.archived!==true&&', '!window.APPresencialConta?.naoPagou(s)&&'];
+// Lista de alunos: quem não pagou conta como inativo (conta-presencial.js), no ponto em que a lista separa quem foi desativado nos
+// treinos; e o arquivado por atraso não fica escondido. É o código principal da página, sem id.
+const LISTA = [
+  ['const students=state.students.filter(s=>s.archived!==true&&', 'const students=state.students.filter(s=>(s.archived!==true||window.APPresencialConta?.porAtraso(s)===true)&&'],
+  ["(!status||(status==='inactive')===(s.workoutInactive===true", "(!status||(status==='inactive')===(s.workoutInactive===true||window.APPresencialConta?.naoPagou(s)===true"]
+];
 function ganchos(html) {
   for (const [id, pontos] of Object.entries(GANCHOS)) {
     const b = bloco(html, id); let t = b.texto;
     for (const [onde, texto] of pontos) { if (t.split(onde).length !== 2) throw new Error(id + ' mudou: ' + onde); t = t.replace(onde, () => onde + texto); }
     html = html.slice(0, b.ini) + t + html.slice(b.fim);
   }
-  if (html.split(LISTA[0]).length !== 2) throw new Error('renderWorkouts mudou: ' + LISTA[0]);
-  return html.replace(LISTA[0], () => LISTA.join(''));
+  for (const [de, para] of LISTA) { if (html.split(de).length !== 2) throw new Error('renderWorkouts mudou: ' + de); html = html.replace(de, () => para); }
+  return html;
 }
 
 const MANIFESTO = {

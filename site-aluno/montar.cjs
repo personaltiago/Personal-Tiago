@@ -8,6 +8,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const { aplicarMargemSuperior } = require('./ajuste-tela.cjs');
 const { aplicarAlarmeDescanso } = require('./descanso-alarme.cjs');
+const { GUIA_IPHONE } = require('./instalar-iphone.cjs');
 
 // O servidor dos dados do aluno (registros do professor, treinos enviados, feedback, fotos e áudios) continua sendo o do site de
 // distribuição. No site do Firebase, os endereços relativos /api/… do aluno são levados para lá. O servidor precisa aceitar a origem
@@ -76,27 +77,41 @@ const INSTALAVEL = '<link rel="manifest" href="/manifest.webmanifest">'
 // Instalar direto ao abrir o link (pedido do Tiago, 02/12/2026 10:40 e 10:48): fora do app instalado, aparece uma tela com um
 // botão "Instalar". No Chrome do Android o botão abre a pergunta do próprio sistema (beforeinstallprompt); nenhum site instala sem
 // esse toque. Dentro do WhatsApp (janela de navegador do app, onde o Android não oferece instalação) o botão abre o link no Chrome
-// (intent), e lá a pergunta aparece. No iPhone a Apple não deixa o site abrir a instalação: a tela mostra os toques do Safari.
+// (intent), e lá a pergunta aparece. No iPhone a Apple não deixa o site abrir a instalação: a tela ensina os toques, com figuras
+// (instalar-iphone.cjs).
 // Aberto pelo ícone (já instalado): nada aparece. Pedido de 11:11: no navegador ninguém usa o app, só instala — a tela não tem
 // "continuar". Reserva só para o Tiago (suporte): o endereço com ?navegador=1 deixa usar no navegador.
+// Sem piscar (vídeo do Tiago no iPhone, 23/12/2026): este bloco ficava no fim do arquivo de 4 MB, e o app solta a tela de entrada
+// na metade dele, assim que o login responde que não há ninguém conectado. Entre um ponto e outro aparecia "Como deseja acessar?",
+// com o cartão Professor e os botões funcionando: 0,2 s no vídeo, segundos em internet lenta. Agora o bloco fica no <head>, decide
+// antes do primeiro desenho e, quando é para instalar, o resto do arquivo entra como texto escondido (<plaintext>): o app não
+// carrega por trás, então não há o que piscar. Continuam carregando o app como antes: aberto pelo ícone, ?navegador=1 e o cadastro
+// público (?cadastro=1, que abre por cima desta tela).
 const BLOCO_INSTALAR = `<script id="ap-site-aluno-instalar">(function(){
 'use strict';
-var solto=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-if(solto)return;
+var modo=window.matchMedia?window.matchMedia('(display-mode: standalone)'):null;
+function instalado(){return !!modo&&modo.matches||window.navigator.standalone===true}
+if(instalado())return;
 if(/[?&]navegador=1(&|$)/.test(location.search))return;
 var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),andr=/Android/i.test(ua);
 var veioDoIntent=/[?&]instalar=1(&|$)/.test(location.search);
-var pedido=null,tela=null,VERDE='#a8f03c';
+var pedido=null,ofereceu=false,tela=null,carregou=false,VERDE='#a8f03c';
+// Fim do carregamento: só depois dele o navegador pode oferecer a instalação.
+function aoCarregar(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f,{once:true});else f()}
 function navegar(u){if(typeof window.__apNavegar==='function')return window.__apNavegar(u);location.href=u}
-function base(conteudo,pular){
+function abrir(html,estilo,classe){
   if(tela&&tela.isConnected)tela.remove();
-  tela=document.createElement('div');tela.id='apSiteInstalar';tela.setAttribute('role','dialog');tela.setAttribute('aria-modal','true');tela.setAttribute('aria-labelledby','apSiteInstalarT');
-  tela.style.cssText='position:fixed;inset:0;z-index:2147482980;display:flex;align-items:center;justify-content:center;padding:28px 22px;background:radial-gradient(120% 60% at 50% 0%,rgba(168,240,60,.16),transparent 60%),#07080a;color:#f3f5f0;font-family:Roboto,Arial,sans-serif;text-align:center;overflow:auto';
-  tela.innerHTML='<div style="width:100%;max-width:360px"><img src="/icon-192.png" alt="" width="112" height="112" style="display:block;margin:0 auto 22px;border-radius:26px;box-shadow:0 10px 40px rgba(168,240,60,.25)">'
-   +'<h1 id="apSiteInstalarT" style="margin:0 0 8px;font-size:26px;line-height:1.2">Agenda Personal</h1>'+conteudo
-   +(pular?'<button type="button" data-i="pular" style="margin-top:18px;border:0;background:transparent;color:#8d9188;font-size:14px;min-height:40px">'+pular+'</button>':'')+'</div>';
-  var b=tela.querySelector('[data-i="pular"]');if(b)b.onclick=fechar;
+  tela=document.createElement('div');tela.id='apSiteInstalar';tela.className=classe||'';tela.setAttribute('role','dialog');tela.setAttribute('aria-modal','true');tela.setAttribute('aria-labelledby','apSiteInstalarT');
+  tela.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482980;background:radial-gradient(120% 60% at 50% 0%,rgba(168,240,60,.16),transparent 60%),#07080a;color:#f3f5f0;overflow:auto;'+estilo;
+  tela.innerHTML=html;
   (document.body||document.documentElement).appendChild(tela);
+}
+function base(conteudo,pular){
+  abrir('<div style="width:100%;max-width:360px"><img src="/icon-192.png" alt="" width="112" height="112" style="display:block;margin:0 auto 22px;border-radius:26px;box-shadow:0 10px 40px rgba(168,240,60,.25)">'
+   +'<h1 id="apSiteInstalarT" style="margin:0 0 8px;font-size:26px;line-height:1.2">Agenda Personal</h1>'+conteudo
+   +(pular?'<button type="button" data-i="pular" style="margin-top:18px;border:0;background:transparent;color:#8d9188;font-size:14px;min-height:40px">'+pular+'</button>':'')+'</div>',
+   'display:flex;align-items:center;justify-content:center;padding:28px 22px;font-family:Roboto,Arial,sans-serif;text-align:center');
+  var b=tela.querySelector('[data-i="pular"]');if(b)b.onclick=fechar;
 }
 function fechar(){if(tela){tela.remove();tela=null}}
 var botao='<button type="button" data-i="instalar" style="display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:'+VERDE+';color:#0b0d08;font-size:18px;font-weight:800;box-shadow:0 8px 28px rgba(168,240,60,.35)">Instalar</button>';
@@ -107,7 +122,11 @@ function abrirNoChrome(){
 }
 function telaAndroid(){
   base('<p style="margin:0 0 26px;font-size:16px;line-height:1.45;color:#c4c8bf">Instale o app do aluno no seu celular.</p>'+botao);
-  tela.querySelector('[data-i="instalar"]').onclick=function(){
+  var b=tela.querySelector('[data-i="instalar"]');
+  // Tocar antes de o Chrome poder oferecer a instalação só reabriria a página do zero: o botão espera, apagado.
+  b.disabled=!carregou&&!pedido;
+  if(b.disabled)setTimeout(function(){if(b.disabled)b.textContent='Carregando…'},1200);
+  b.onclick=function(){
     var p=pedido;
     if(!p){abrirNoChrome();return}
     pedido=null;p.prompt();
@@ -133,37 +152,65 @@ function menuChrome(){
    +'<p style="margin:18px 0 0;font-size:14px;line-height:1.45;color:#8d9188">Já instalou? Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial. Não precisa apagar o app antigo.</p>');
 }
 function semOferta(){
-  if(pedido)return;
   var g=navigator.getInstalledRelatedApps;
   if(typeof g!=='function')return menuChrome();
-  Promise.resolve(g.call(navigator)).then(function(l){if(pedido)return;if(l&&l.length)jaInstalado();else menuChrome()}).catch(function(){if(!pedido)menuChrome()});
+  Promise.resolve(g.call(navigator)).then(function(l){if(ofereceu)return;if(l&&l.length)jaInstalado();else menuChrome()}).catch(function(){if(!ofereceu)menuChrome()});
 }
+${GUIA_IPHONE}
 function iphone(){
-  var seta='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-  var mais='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-5px"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
-  var passo=function(n,t){return '<div style="display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;margin-top:10px;border-radius:14px;background:#14161a;border:1px solid #2a2e27"><b style="flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:'+VERDE+';color:#0b0d08">'+n+'</b><span style="font-size:15.5px;line-height:1.4">'+t+'</span></div>'};
-  base('<p style="margin:0 0 14px;font-size:16px;line-height:1.45;color:#c4c8bf">Para instalar no iPhone:</p>'
-   +passo(1,'Se abriu dentro do WhatsApp, toque em <b>Abrir no Safari</b>')
-   +passo(2,'Toque em <b>Compartilhar</b> '+seta+' na barra do Safari')
-   +passo(3,'Toque em <b>Adicionar à Tela de Início</b> '+mais)
-   +'<p style="margin:18px 0 0;font-size:14px;line-height:1.45;color:#8d9188">Já instalou? Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial.</p>');
+  abrir(guiaIphone(ua,Math.min(screen.width,screen.height)).html,'','gi');
+  // As figuras e o balão parecem botões, e quem não conhece toca neles: o balão responde e leva ao botão de verdade.
+  var balao=tela.querySelector('.gi-balao'),volta=0;
+  if(balao)balao.onclick=tela.querySelector('ol').onclick=function(){
+    balao.classList.add('gi-tocou');clearTimeout(volta);volta=setTimeout(function(){balao.classList.remove('gi-tocou')},4500);
+  };
+  var copiar=tela.querySelector('[data-i="copiar"]');
+  if(copiar)copiar.onclick=function(){
+    copiarTexto(location.origin+'/?instalar=1').then(function(){copiar.textContent='Link copiado'},function(){copiar.textContent='Não deu para copiar'});
+  };
 }
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;if(andr||!ios)telaAndroid()});
+function copiarTexto(texto){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(texto);
+  var c=document.createElement('textarea');c.value=texto;c.setAttribute('readonly','');c.style.cssText='position:fixed;top:0;opacity:0';
+  tela.appendChild(c);c.select();c.setSelectionRange(0,texto.length);
+  var foi=false;try{foi=document.execCommand('copy')}catch(e){}c.remove();
+  return foi?Promise.resolve():Promise.reject();
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;ofereceu=true;if(andr||!ios)telaAndroid()});
 window.addEventListener('appinstalled',function(){pedido=null;pronto()});
-function computador(){
-  if(pedido)return;
-  base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf">O app do aluno é para o celular.<br>Abra este link no seu celular e instale.</p>');
+// Na espera pela oferta do Chrome, só o ícone e o nome: o lugar do texto fica guardado, para nada pular quando ele entrar.
+function computador(espera){
+  base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf'+(espera?';visibility:hidden':'')+'">O app do aluno é para o celular.<br>Abra este link no seu celular e instale.</p>');
 }
 function iniciar(){
   if(ios)return iphone();
-  if(!andr){setTimeout(computador,2500);return}
-  // Android: a tela aparece logo. Se em 2,5 s o navegador não oferecer a instalação, estamos numa janela sem instalação
+  // Android: a tela aparece logo. Se 2,5 s depois de carregar o navegador não oferecer a instalação, é uma janela sem instalação
   // (WhatsApp) e o botão abre o Chrome; se já viemos do Chrome e ele não oferece: "já instalado" só se o Chrome confirmar,
   // senão os passos pelo menu ⋮ do Chrome.
-  telaAndroid();
-  setTimeout(function(){if(!pedido&&veioDoIntent)semOferta()},2500);
+  if(andr)telaAndroid();else computador(true);
+  aoCarregar(function(){
+    carregou=true;
+    var b=tela.querySelector('[data-i="instalar"]');
+    if(b){b.disabled=false;b.textContent='Instalar'}
+    // "ofereceu", e não "pedido": quem toca em Instalar logo já gastou o pedido, e o "Pronto!" seria trocado pelos passos do menu.
+    setTimeout(function(){if(ofereceu)return;if(!andr)computador();else if(veioDoIntent)semOferta()},2500);
+  });
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
+// Aberto pelo ícone, mas o navegador só avisou depois desta decisão: o app não carregou, então abre de novo direto nele.
+function conferirInstalado(){if(instalado())location.replace(location.pathname+'?navegador=1')}
+// Os pontos, numa caixa de 1 px atrás da tela, são para o Safari: ele segura o primeiro desenho até a página passar de 200 letras à
+// vista ou acabar de baixar, e as do Android têm menos. Sem eles a tela só surgia no fim do arquivo (medido: 2 s, contra 0,04 s).
+if(new URL(location.href).searchParams.get('cadastro')!=='1')try{
+  document.write('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08070c"><title>Agenda Personal</title>'
+   +'<style>*{box-sizing:border-box}html,body{margin:0;background:#07060a;overscroll-behavior-y:none}button{font-family:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:default}</style>'
+   +'<body><div aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden">'+Array(301).join('.')+'</div><plaintext style="display:none">');
+}catch(e){}
+// Já existe <body>: o app ficou de fora e a tela entra agora. Senão (cadastro público), entra no fim, como antes.
+if(document.body){
+  iniciar();
+  if(modo&&modo.addEventListener)modo.addEventListener('change',conferirInstalado);
+  aoCarregar(conferirInstalado);
+}else aoCarregar(iniciar);
 window.APSiteInstalar=Object.freeze({android:telaAndroid,iphone:iphone});
 })();</script>`;
 const MANIFESTO = {
@@ -261,11 +308,12 @@ function montar(pacotePath, saida) {
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
   fs.mkdirSync(saida, {recursive: true});
   const indice = require('node:crypto').createHash('sha256').update(html).digest('hex');
-  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence, indice) + BLOCO_INSTALAR + html.slice(fim);
-  // O desvio dos endereços /api/ precisa vir antes de qualquer script da página.
+  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
+  // O desvio dos endereços /api/ precisa vir antes de qualquer script da página. A tela de instalar vem logo depois do manifesto e
+  // dos ícones: antes do primeiro desenho, e sem deixar de fora o que o celular lê para instalar.
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
   if (!head) throw new Error('index.html sem <head>');
-  saidaHtml = saidaHtml.replace(head[0], head[0] + BLOCO_API + INSTALAVEL);
+  saidaHtml = saidaHtml.replace(head[0], () => head[0] + BLOCO_API + INSTALAVEL + BLOCO_INSTALAR);
   fs.writeFileSync(path.join(saida, 'index.html'), saidaHtml);
   // O mascote do aluno (arte, casas, gestos) e a avaliação física são lidos de cadastro.html e avaliacoes.html ao lado do index
   // (APMascotArt.load busca new URL('cadastro.html', document.baseURI)). Sem eles, o site mostrava "Tentar carregar o pet"

@@ -63,9 +63,9 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebK
   await pg.goto(URL + '?navegador=1'); await pg.waitForTimeout(2800);
   conferir('reserva ?navegador=1: sem tela de instalar, login acessível', (await tela(pg)) === '' && await pg.evaluate(() => !!document.querySelector('input[type="email"], input[type="password"]')));
   await c.close();
-  // iPhone (Safari): instruções dos 2 toques.
+  // iPhone (Safari 18): o passo a passo, sem saída para usar no navegador. Os outros aparelhos estão em guia-iphone-chrome.cjs.
   ({c, pg} = await abrir({userAgent: IPHONE}));
-  conferir('iPhone: Abrir no Safari, 2 toques e "Já instalou? Abra pelo ícone", sem continuar', /Para instalar no iPhone: 1 Se abriu dentro do WhatsApp, toque em Abrir no Safari 2 Toque em Compartilhar na barra do Safari 3 Toque em Adicionar à Tela de Início Já instalou\? Abra pelo ícone AP na sua tela inicial\.$/.test(await tela(pg)) && !(await pg.$('#apSiteInstalar [data-i="pular"]')), await tela(pg));
+  conferir('iPhone: os 3 toques do iOS 18 e "Já instalou? Abra sempre por este ícone", sem continuar', /^Agenda Personal Instale em 3 toques 1 Compartilhar embaixo, no meio da tela 2 Adicionar à Tela de Início arraste a lista para cima 3 Adicionar Adicionar em cima, no canto direito Já instalou\? Abra sempre por este ícone, na tela do seu iPhone\. Não achou algum botão\?/.test(await tela(pg)) && !(await pg.$('#apSiteInstalar [data-i="pular"]')), await tela(pg));
   await pg.screenshot({path: SHOTS + '/iphone-instalar.png'});
   await c.close();
   // Já instalado (aberto pelo ícone): nada aparece.
