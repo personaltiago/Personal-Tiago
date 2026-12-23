@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · Registro: link de instalar sem a entrada do app (#376), publicado no site do aluno
+
+- **#376:** aprovada pelo Tiago (“Pode publicar”, à pergunta se podia juntar a correção no GitHub e colocar o site no ar para todos os alunos), mesclada (`dbd5e47`) com as cinco verificações do CI aprovadas e publicada com a mesma 1.12.402 (“Publicar site do aluno”, execução 51361427207, sucesso, 23/12 às 14:54 UTC).
+- **Conferido no endereço real:** `index.html` com SHA-256 `ec8210a3c387d6e56b51015aed15983399bc09cd5c42df7531e57e68389af8a6`, o mesmo dos testes. `versao.json`, manifesto de instalação, ícones, `cadastro.html` e `avaliacoes.html` não mudaram, então quem já instalou não recebe aviso de versão nova. Pelo link, a tela de instalar é a primeira e a única (Chromium como iPhone e como Android; WebKitGTK como iPhone). Aberto como app instalado, “Área do aluno”.
+- **Mudou junto, porque publicar refaz o site inteiro:** `/api/android-installer` passa a oferecer ao app do professor o APK 1.217, a release mais recente (antes, 1.216). O Tiago foi avisado antes de aprovar e já tem o 1.217.
+- **Para a próxima publicação:** as novidades de `/api/manifest` vêm da entrada “notas” do fluxo. Republicar sem ela trocaria o texto escrito no botão Publicar pelo resumo do pacote; desta vez foi repetido o texto que já estava no ar.
+- **Falta validar:** iPhone e Android físicos.
+- **Reverter:** desfazer o merge do #376 e publicar a `1.12.402` de novo, com o mesmo texto em “notas”.
+- Só registro: nenhum arquivo de conteúdo, do site nem do Android muda.
+
 ## 23/12/2026 (Claude) · Link de instalar sem mostrar a entrada do app (site do aluno, rascunho)
 
 - **Pedido do Tiago** (vídeo do iPhone e a última resposta de outro chat, que travou): “Vc pode arrumar pq o chat morreu”. O link de instalar mostra só as instruções; o app instalado mantém o login pelo Google; o endereço não muda. **Sem mesclar nem publicar:** depende da aprovação dele. O arquivo daquele chat não chegou ao GitHub; esta correção foi feita do zero.
