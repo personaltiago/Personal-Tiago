@@ -1,5 +1,18 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · CI: o teste das marcas de exclusão deixa de ser pulado e passa a impedir a mesclagem (proposto)
+
+- **Origem:** relatório de auditoria enviado pelo Tiago em 23/12/2026, item 3: o fluxo de backup fica verde sem conferir as exclusões. Nada mesclado; está no branch `claude/clever-albattani-ea2aod`.
+- **O defeito:** em `testar-backup-dados.yml`, o passo só rodava se a raiz tivesse, ao mesmo tempo, um 1.12.386 e um 1.12.388. O 1.12.386 não está na raiz da `main`. Das 80 execuções do fluxo, 68 chegaram a esse passo: 67 pularam em verde e 1 testou (18/12).
+- **Tirar só a condição não resolvia:** sem ela, o teste rodava sobre o 1.12.388, não sobre a referência, e usava como controle “sem marcas” a própria referência, que já as tem: 12 de 13. E o job `navegador` não é obrigatório na regra da `main` (só `regressao` e `fumaca` são): nem o vermelho impediria a mesclagem.
+- **O que muda:**
+  - `modelo-marcas.test.cjs` testa a referência do manifesto, com a 1.12.382 (último pacote assinado sem as marcas) de controle. Arquivo ausente ou controle que já tem as marcas reprova.
+  - `testar-backup-dados.yml`: o passo não tem mais condição.
+  - `verificar-regressao.yml` (job obrigatório): passo novo com `modelo-marcas`, `nada-se-perde` e `ponte`, na referência e em cada pacote completo do PR. São os três porque cada um acusa um defeito que os outros não acusam (provas abaixo). Correção por área fica de fora: não alcança `ap-teacher-sync-core`, `ap-servidor-firebase` nem `ap-exclusoes-marcas`. Custa cerca de 25 s por pacote.
+  - Com isso deixam de valer as anotações abaixo de que o CI pula as marcas e não roda a pasta `sincronizacao-leve`. `modelo` e `aparelhos` continuam fora: exigem resultado igual ao da 1.12.409 e reprovariam uma mudança legítima da sincronização.
+- **Provas (texto exato do passo, extraído do YAML):** referência e 1.12.410 aprovadas, 33/33 cada; correção por área ignorada com aviso. Reprovam: pacote sem o filtro das marcas (só `modelo-marcas` acusa) e, com um dos três defeitos da 1.12.410 de volta, o do aluno excluído com pagamento (só `ponte`), o do registro salvo durante a leitura e o da gravação durante o envio (só `nada-se-perde`); também a 1.12.382 e um arquivo truncado. O passo `#329` de `testar-integracao-388.yml`, que também estava em 12 de 13 por causa do controle, volta a 13/13 sem mudança nele.
+- **Não muda:** pacotes, páginas, regras do Firebase, fluxo de assinatura, referência e canônico. **Reverter:** desfazer o commit.
+
 ## 23/12/2026 (Claude) · Registro: sincronização mais leve (1.12.410/516) aprovada e assinada
 
 - **#370:** aprovada pelo Tiago (“Pode”, à pergunta se podia ser mesclada, o que dispara a assinatura), mesclada (`79cef60`) com as quatro verificações do CI aprovadas e assinada (execução 51245573787, `conteudo-51245573787-1`, 22.001.219 bytes, SHA-256 `f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.

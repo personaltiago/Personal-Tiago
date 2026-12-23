@@ -1,24 +1,21 @@
 'use strict';
 // Marcas de exclusão (1.12.386): o que foi apagado de propósito não volta ao restaurar um backup antigo e reunir com a conta.
 // DADOS FICTÍCIOS; conta simulada em memória (revisão com baseRevision, como a real); nenhuma rede.
-// Roda o código do PACOTE (modelo de reunião + bloco ap-exclusoes-marcas) e, como controle negativo, o do 1.12.383 (sem marcas).
-//   node --test equipe/testes/exclusoes-intencionais/modelo-marcas.test.cjs      (usa o pacote 1.12.386 da raiz)
+// Roda o código do PACOTE (modelo de reunião + bloco ap-exclusoes-marcas) e, como controle negativo, o do 1.12.382, o último pacote
+// assinado sem as marcas. Se faltar um dos dois, ou se o controle já tiver as marcas, REPROVA: não existe caminho que pule o teste.
+//   node --test equipe/testes/exclusoes-intencionais/modelo-marcas.test.cjs      (usa a referência do manifesto)
 //   MARCAS_PACOTE=<arquivo> MARCAS_CONTROLE=<arquivo> para outros pacotes.
-const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs'),path=require('node:path');
-const RAIZ=path.resolve(__dirname,'../../..');
-const ach=pre=>fs.readdirSync(RAIZ).find(f=>f.startsWith(pre)&&f.endsWith('.agenda.json'));
-// Pacote: MARCAS_PACOTE, senão o 1.12.386, senão o consolidado 1.12.388. Controle (sem marcas): MARCAS_CONTROLE, senão o 1.12.383,
-// senão a referência do manifesto.
-const PACOTE=path.resolve(RAIZ,process.env.MARCAS_PACOTE||ach('AgendaPersonal-1.12.386-')||ach('AgendaPersonal-1.12.388-'));
-const CONTROLE=process.env.MARCAS_CONTROLE?path.resolve(RAIZ,process.env.MARCAS_CONTROLE):ach('AgendaPersonal-1.12.383-')?path.join(RAIZ,ach('AgendaPersonal-1.12.383-')):null;
+const {test}=require('node:test');const assert=require('node:assert/strict');const path=require('node:path');
+const RAIZ=path.resolve(__dirname,'../../..'),L=require(path.join(RAIZ,'equipe/canonico/lib.cjs')),ler=arq=>L.lerJson(path.resolve(RAIZ,arq));
+const SEM_MARCAS='AgendaPersonal-1.12.382-Aluno-Corrige-Cadastro-Para-Revisar.agenda.json';
 function bloco(html,id){const a=html.indexOf('<script id="'+id+'">');assert.ok(a>=0,'bloco ausente: '+id);const i=a+id.length+14;return html.slice(i,html.indexOf('</script>',i));}
-function lerPacote(arq){if(arq)return JSON.parse(fs.readFileSync(arq,'utf8'));const L=require(path.join(RAIZ,'equipe/canonico/lib.cjs'));return L.referenciaEfetiva(JSON.parse(fs.readFileSync(path.join(RAIZ,'equipe/canonico/manifesto.json'),'utf8')));}
-function carregar(arq){const p=lerPacote(arq),h=p.files['professor.html'],sync=bloco(h,'ap-teacher-sync-core'),w={};
+function carregar(p){const h=p.files['professor.html'],sync=bloco(h,'ap-teacher-sync-core'),w={};
   new Function('window','globalThis',sync.slice(0,sync.indexOf('}(globalThis);')+14))(w,w);
   const a=sync.indexOf('const apRestFalta='),b=sync.indexOf('\nfunction apRestPreparar(');
   return {versao:p.version,M:w.APTeacherSyncModel,comum:a>=0&&b>a?new Function('e',sync.slice(a,b)+'\nreturn apRestComum;')(w.APTeacherSyncModel):null,bloco:h.includes('<script id="ap-exclusoes-marcas">')?bloco(h,'ap-exclusoes-marcas'):null};}
-const N=carregar(PACOTE),V=carregar(CONTROLE);
-assert.ok(N.bloco,'o pacote não tem ap-exclusoes-marcas');
+const N=carregar(process.env.MARCAS_PACOTE?ler(process.env.MARCAS_PACOTE):L.referenciaEfetiva(ler('equipe/canonico/manifesto.json'))),V=carregar(ler(process.env.MARCAS_CONTROLE||SEM_MARCAS));
+assert.ok(N.bloco,'o pacote não tem ap-exclusoes-marcas');assert.equal(V.bloco,null,'o controle precisa ser um pacote SEM as marcas; este já tem');
+console.log('pacote '+N.versao+' · controle sem as marcas '+V.versao);
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 // ---- conta simulada ----
@@ -61,7 +58,7 @@ test('controle positivo: o apagado antes da última sincronização NÃO volta a
   assert.deepEqual(ids(s,'workoutPlans'),['fi-2']);assert.deepEqual(ids(s,'workoutExecutions'),['ex-2','ex-3']);assert.deepEqual(ids(s,'payments'),['pg-1','pg-2','pg-3','pg-novo'],'pagamentos nunca são tocados');assert.deepEqual(ids(s,'assessments'),['av-1','av-3','av-novo']);
   assert.deepEqual(ids(a.local.agenda&&{agenda:a.local.agenda,assessments:a.local.assessments},'payments'),['pg-1','pg-2','pg-3','pg-novo'],'o aparelho recebe a agenda reunida');
 });
-test('controle negativo: sem as marcas (1.12.383) o mesmo roteiro traz de volta ficha, treino feito e avaliação apagados',()=>{
+test('controle negativo: sem as marcas ('+V.versao+') o mesmo roteiro traz de volta ficha, treino feito e avaliação apagados',()=>{
   const {c,a,backup}=comTudo(V.M,V);apagar(a);delete a.local.agenda.deletedMarks;assert.equal(sincronizar(a,c).status,201);
   restaurar(a,backup,c,V);sincronizar(a,c);const s=c.snap;
   assert.ok(ids(s,'workoutPlans').includes('fi-1')&&ids(s,'workoutExecutions').includes('ex-1')&&ids(s,'assessments').includes('av-2'),'o controle precisa reprovar: o defeito existe sem as marcas');
