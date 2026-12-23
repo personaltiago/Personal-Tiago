@@ -10,7 +10,9 @@
 //   (com aluno excluído que tinha pagamento, a cópia da conta parecia nova a cada consulta: sincronizava sem parar, a cada segundo, e
 //   quem excluiu recebia um conflito falso, que impedia a exclusão de terminar).
 //   ap-teacher-sync-core (núcleo): usa a própria cópia da última sincronização quando a conta não mudou; não refaz a comparação
-//   quando nada mudou também neste aparelho; compara direto, sem montar os textos inteiros.
+//   quando nada mudou também neste aparelho; compara direto, sem montar os textos inteiros; quando algo é salvo durante o envio, guarda
+//   como base o que o aparelho tinha ao enviar, e não a reunião enviada (pedido do Tiago, 22/12/2026: o que tinha vindo de outro
+//   aparelho era apagado da conta e de todos os aparelhos, sem conflito e sem aviso; o defeito já existia na 1.12.409).
 // Não muda: reunião das alterações, regra dos conflitos, envio, o que a exclusão de aluno apaga ou guarda, restauração de backup,
 // travas e formato dos dados na conta.
 // A página do aluno (index.html) não muda: a cópia da ponte que existe lá não atende a agenda do professor.
@@ -115,6 +117,9 @@ e=f(e),s=f(s),r=f(r);`],
 // - Se a conta não mudou e os dados deste aparelho são, letra por letra, os da última conferência (apChave), não há o que comparar.
 //   Cronômetros, rascunhos e perfil deste aparelho não entram, como já não entravam na cópia da conta.
 // - Lê primeiro as avaliações e por último a agenda: nada que o professor salve cabe entre a leitura e a comparação.
+// - Se algo foi salvo neste aparelho durante o envio, a base guardada é o que ele tinha ao enviar, não a reunião enviada: o que veio de
+//   outro aparelho ainda não foi aplicado aqui e, com a reunião como base, a falta dele pareceria exclusão. Essa base vai sem
+//   "exclusoes" de propósito: a consulta seguinte vem completa, mesmo se o aplicativo for fechado antes dela.
 let apConferido=null;
 async function apLer(){const w=await k(),t=E();return{t,w,x:function(){try{return!!window.parent.Android&&!window.parent.APWebPlatform}catch(e){return!1}}()||y||c?.snapshot?.appearance?{...a.capture(),profile:t.trainerProfile||{}}:null}}
 const apFoto=x=>e.snapshot(x.t,x.w,x.x);
@@ -141,7 +146,7 @@ const d=apFoto(x);let u;if(l.available){`],
     `f=null,u=t.data;const z=e.same(u,d)&&e.same(e.snapshot(state,{clients:[]}).agenda,d.agenda);if(!z&&!j())return void S("Há dados da conta para receber. Finalize o treino ativo, feche a edição ou volte das avaliações para sincronizar.");if(e.same(u,l.snapshot)){const e=apBase(l.revision,l.snapshot,l.exclusoes),a=apTexto(u);if(z){const t=l.exclusoes?apChave(x):null;ig||await P(e),apLembrar(l.revision,l.exclusoes,t,a)}else await D(u,e,n);return v=!0,void S(a)}}else{`],
   ['depois do envio',
     `const h=await O(),y={revision:m.revision,snapshot:u};if(!e.same(h,d)||e.same(u,h)&&e.same(e.snapshot(state,{clients:[]}).agenda,h.agenda))await P(y);else{if(!j())return void S("Agenda enviada. Finalize o treino ativo e feche a edição para receber as mudanças da conta.");await D(u,y,n)}v=!0,S("Agenda vinculada à conta. "+B(u)+(u.appearance?" · visual sincronizado.":". Para copiar também o visual, sincronize no telefone atualizado.")),e.same(h,u)||(g=!0)`,
-    `const b=await apLer(),h=apFoto(b),y=apBase(m.revision,u,m.exclusoes),z=e.same(u,h),k=z&&e.same(e.snapshot(state,{clients:[]}).agenda,h.agenda),q=apTexto(u);if(k||!e.same(h,d)){const e=k&&m.exclusoes?apChave(b):null;await P(y),apLembrar(m.revision,e&&m.exclusoes,e,q)}else{if(!j())return void S("Agenda enviada. Finalize o treino ativo e feche a edição para receber as mudanças da conta.");await D(u,y,n)}v=!0,S(q),z||(g=!0)`],
+    `const b=await apLer(),h=apFoto(b),y=apBase(m.revision,u,m.exclusoes),z=e.same(u,h),k=z&&e.same(e.snapshot(state,{clients:[]}).agenda,h.agenda),q=apTexto(u),bs=z||e.same(u,d)?y:apBase(m.revision,d);if(k||!e.same(h,d)){const e=k&&m.exclusoes?apChave(b):null;await P(bs),apLembrar(m.revision,e&&m.exclusoes,e,q)}else{if(!j())return void S("Agenda enviada. Finalize o treino ativo e feche a edição para receber as mudanças da conta.");await D(u,y,n)}v=!0,S(q),z||(g=!0)`],
 ];
 
 const aplicar = (texto, trocas) => trocas.reduce((t, [nome, de, para]) => trocar(t, de, para, nome), texto);

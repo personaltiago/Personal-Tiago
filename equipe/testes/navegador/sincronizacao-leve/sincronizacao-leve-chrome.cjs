@@ -4,10 +4,14 @@
 // Os mesmos roteiros rodam na versão anterior (1.12.409) e na nova, lado a lado: a cada passo a conta, a evolução publicada, os dados
 // gravados, os da tela, as avaliações e o texto da janela Sincronizar têm de ser IGUAIS; na nova, as leituras da agenda têm de sumir.
 // A consulta de 30 s é chamada pelo teste (mesma função que o relógio da página chamaria), para não depender de espera.
-// Uso: node equipe/testes/navegador/sincronizacao-leve/sincronizacao-leve-chrome.cjs [pacote.agenda.json] [--so=um|dois|janelas|exclusao|instante]
-const path = require('node:path'), {chromium} = require('playwright');
+// Os roteiros "envio" e "presencial" não comparam versões: conferem cada registro (gravação durante o envio). O "presencial" usa a página
+// REAL do app presencial (PR #350) como segundo aparelho; ela não está neste branch e só entra se for informada.
+// Uso: node equipe/testes/navegador/sincronizacao-leve/sincronizacao-leve-chrome.cjs [pacote.agenda.json]
+//      [--so=um|dois|janelas|exclusao|instante|envio|presencial] [--presencial=<index.html do app presencial>]
+const path = require('node:path'), fs = require('node:fs'), {chromium} = require('playwright');
 const arq = process.argv.slice(2).find(a => a.endsWith('.agenda.json')); if (arq) process.env.PACOTE = path.resolve(arq);
-const {T, ANTIGO, NOVO} = require('../../sincronizacao-leve/comum.cjs');
+const {T, ANTIGO, NOVO, bloco} = require('../../sincronizacao-leve/comum.cjs'), {CORRECAO} = require('../../sincronizacao-leve/registros.cjs');
+const PAGINA = process.argv.find(a => a.startsWith('--presencial='))?.slice(13), PRESENCIAL = PAGINA && fs.readFileSync(PAGINA, 'utf8');
 const DB_KEY = 'agendaPersonalTL_v1', AVAL = 'tiago-lima-avaliacoes-v1', ORIGEM = 'https://t.local/', BASE = 'https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents/';
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url'), TOKEN = b64({alg: 'none'}) + '.' + b64({user_id: T, sub: T}) + '.assinaturaficticia00000000', s = v => ({stringValue: v});
 let falhas = 0; const conferir = (nome, ok, detalhe = '') => { console.log((ok ? 'OK ' : 'FALHOU ') + nome + (ok || !detalhe ? '' : ' :: ' + String(detalhe).slice(0, 700))); if (!ok) falhas++; };
@@ -19,6 +23,7 @@ function conta() {
     const q = r.request(), m = q.method(), u = new URL(q.url()), p = decodeURIComponent(u.pathname.split('/documents/')[1] || ''), segs = p.split('/'), d = banco.get(p), H = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*'};
     if (m === 'OPTIONS') return r.fulfill({status: 204, headers: H}).catch(() => {}); if (c.fora) return r.abort('internetdisconnected').catch(() => {});
     c.pedidos++; if (/\/partes\//.test(p)) m === 'GET' ? c.leu++ : m === 'PATCH' && c.gravou++;
+    if (m === 'PATCH' && c.noMeio && p.endsWith(c.noMeio.fim)) { const {f} = c.noMeio; c.noMeio = null; await f(); } // o que acontece no aparelho enquanto a conta ainda não respondeu
     const doc = (k, v, campos) => ({name: 'projects/x/databases/(default)/documents/' + k, fields: campos.length ? Object.fromEntries(Object.entries(v.fields).filter(([f]) => campos.includes(f))) : v.fields, updateTime: v.updateTime}); let st = 200, b = {};
     if (m === 'POST' && u.pathname.endsWith('/documents:commit')) {
       const W = JSON.parse(q.postData()).writes.map(w => ({...w, k: (w.delete || w.update.name).split('/documents/')[1]})), falta = w => { const d = banco.get(w.k), x = w.currentDocument; return x?.exists === true && !d || x?.updateTime && d?.updateTime !== x.updateTime; };
@@ -44,8 +49,13 @@ function PG(id, i, valor) { return {id, studentId: 's' + i, studentName: 'Aluno 
 const AVALIACOES = {clients: [{id: 'c0', name: 'Aluno Fictício 0', agendaStudentId: 's0', assessments: [{id: 'av0', date: '2026-12-01', data: {weight: 70}, photos: [], createdAt: '2026-12-01T10:00:00.000Z'}]}]};
 
 // Um aparelho do professor: armazenamento próprio (contexto do navegador) na mesma conta.
-async function aparelho(browser, html, c, dados, login = false) {
+async function aparelho(browser, html, c, dados, login = false, presencial = false) {
   const ctx = await browser.newContext({viewport: {width: 393, height: 851}, timezoneId: 'America/Cuiaba', locale: 'pt-BR'}), x = {ctx, erros: []};
+  // O app presencial é a página inteira (não fica dentro do aplicativo) e entra pelo SDK do Firebase: aqui o SDK responde com o professor.
+  if (presencial) await ctx.addInitScript(({T, TOKEN}) => {
+    const u = {uid: T, getIdToken: async () => TOKEN}, sdk = [{getApps: () => [], initializeApp: () => ({})}, {getAuth: () => ({}), onAuthStateChanged: (_, f) => { f(u); }}]; Object.defineProperty(window, 'APloadFirebase', {get: () => async () => sdk, set() {}});
+    const si = window.setInterval; window.__cada30 = []; window.setInterval = (f, ms, ...a) => ms === 3e4 ? (window.__cada30.push(f), 0) : si(f, ms, ...a);
+  }, {T, TOKEN}); else
   await ctx.addInitScript(({T, TOKEN, login}) => {
     window.APaccounts = {isTeacher: () => true, teacherUid: () => T, getPublicationToken: () => Promise.resolve(TOKEN), getPhotoToken: async () => TOKEN, retry() {}, logout() {}, registrationSdk: () => login ? Promise.resolve({auth: {currentUser: {uid: T, getIdToken: async () => TOKEN}}}) : null, stage() {}, refreshPreview() {}, knownAreas: () => [], status: () => null};
     const si = window.setInterval; window.__cada30 = []; window.setInterval = (f, ms, ...a) => ms === 3e4 ? (window.__cada30.push(f), 0) : si(f, ms, ...a);
@@ -68,6 +78,31 @@ async function foto(c, ...paginas) {
   return ordenar(f);
 }
 const texto = p => p.evaluate(() => document.querySelector('#apTeacherSync p').textContent), tela = (p, f) => p.evaluate(f => new Function('state', 'return ' + f)(state), f);
+
+// ---------- Gravação durante o envio: confere cada registro, sem comparar versões ----------
+// O outro aparelho (q) mudou a conta; este (a) tem alteração, reúne e envia; no meio do envio entra mais uma gravação nele: do professor
+// (com o app aberto) ou do próprio app, um feedback que chega (com o app fechado logo depois). Devolve o que falta em cada lugar.
+const mexer = (p, js, d) => p.evaluate(({js, d}) => { new Function('state', 'a', js)(state, d); save(); }, {js, d}), agora = async p => { await p.evaluate(() => APPresencialConta.agora()); await calma(p); };
+async function gravarNoEnvio(c, a, p, q, fim, fecha, n, {doOutro, deste, noMeio, consultar = [trinta, trinta], recebe = () => true}) {
+  const m = noMeio(fecha); let entrou; const chegou = new Promise(r => { entrou = r; }); await mexer(q, doOutro.js, doOutro.dados(n)); await calma(q);
+  c.noMeio = {fim, f: async () => { await mexer(p, m.js, m.dados(n)); entrou(); }}; await mexer(p, deste.js, deste.dados(n)); await Promise.race([chegou, new Promise((_, no) => setTimeout(() => no(Error('o envio não passou por ' + fim)), 20000))]);
+  await p.waitForFunction(() => !APTeacherSync.status().busy, null, {timeout: 20000, polling: 20}); if (fecha) { await p.close(); p = await a.abrir(); } else await calma(p);
+  for (let i = 0; i < 2; i++) { await consultar[0](p); await consultar[1](q); }
+  const ler = z => z.evaluate(k => [JSON.parse(localStorage.getItem(k)), JSON.parse(JSON.stringify(state))], DB_KEY), [g1, t1] = await ler(p), [g2, t2] = await ler(q), faltam = [];
+  for (const [onde, ag] of [['conta', c.agenda().agenda], ['este, gravado', g1], ['este, na tela', t1], ['outro, gravado', g2], ['outro, na tela', t2]]) {
+    for (const [lista, id] of [doOutro, deste, m].flatMap(f => Object.entries(f.ids(n)))) if (recebe(onde, lista) && !(ag[lista] || []).some(x => x.id === id)) faltam.push(id + ' · ' + onde);
+    if (doOutro.carga && ag.workoutPlans.find(x => x.id === 'p0').days[0].exercises[0].load !== doOutro.carga(n)) faltam.push('carga · ' + onde); }
+  return {p, caso: fim.slice(1) + (fecha ? ' · feedback chega, app fechado logo depois' : ' · professor salva, app aberto'), faltam, conflitos: await p.evaluate(() => APTeacherSync.status().conflicts) + await q.evaluate(() => APTeacherSync.status().conflicts)};
+}
+const FEED = (id, i) => ({id, uid: 'conta' + i, studentId: 's' + i, status: 'sent', createdAt: '2026-12-20T10:00:00.000Z', planName: 'Ficha', dayName: 'Treino A'});
+const FEEDBACK = (id, i) => ({js: '(state.workoutFeedbackRequests||=[]).unshift(a)', dados: n => FEED(id + n, i), ids: n => ({workoutFeedbackRequests: id + n})}), PAGAMENTO = (id, i) => ({js: 'state.payments.unshift(a)', dados: n => PG(id + n, i, '10,00'), ids: n => ({payments: id + n})});
+// Treino finalizado, como o aplicativo grava: a execução, o pedido de feedback e a linha do histórico.
+const TREINO = id => ({js: 'state.workoutExecutions.unshift(a.x);(state.workoutFeedbackRequests||=[]).unshift(a.f);state.history.unshift(a.h)', ids: n => ({workoutExecutions: id + n, workoutFeedbackRequests: id + 'f' + n, history: id + 'h' + n}), dados: n => ({x: {...AGENDA().workoutExecutions[0], id: id + n}, f: FEED(id + 'f' + n, 0), h: {id: id + 'h' + n, at: '2026-12-20T10:00:00.000Z', text: 'Treino'}})});
+const CADASTRO = {js: "state.students.push(a.s);state.payments.unshift(a.g);state.workoutPlans.push(a.p);state.workoutPlans.find(p=>p.id==='p0').days[0].exercises[0].load=a.c", ids: n => ({students: 'sB' + n, payments: 'gB' + n, workoutPlans: 'pB' + n}), carga: n => String(50 + n),
+  dados: n => ({s: {id: 'sB' + n, name: 'Aluno Novo ' + n, phone: '', studentType: 'presencial'}, g: PG('gB' + n, 1, '99,00'), p: {id: 'pB' + n, studentId: 's0', name: 'Ficha nova ' + n, organization: 'week', visibility: 'always', startDate: '2026-12-01', days: [DIA(7, 0)]}, c: String(50 + n)})};
+const NO_ENVIO = {doOutro: CADASTRO, deste: PAGAMENTO('gA', 0), noMeio: fecha => fecha ? FEEDBACK('fA', 2) : PAGAMENTO('gM', 2)}, PONTOS = ['/partes/0', '/agenda/atual', '/evolucao/atual'];
+// O app presencial não recebe financeiro nem histórico, de propósito.
+const doPresencial = (quem, onde, lista) => !onde.startsWith(quem) || !['payments', 'history'].includes(lista);
 
 // ---------- Roteiros: devolvem as fotos (iguais nas duas versões), as leituras da agenda por passo e verificações próprias ----------
 const ROTEIROS = {
@@ -116,6 +151,21 @@ const ROTEIROS = {
     const R = novo(), c = conta(), a = await aparelho(browser, html, c, true), b = await aparelho(browser, html, c), p = await a.abrir(), q = await b.abrir(); await editar(q, "state.students[1].phone='65911112222'");
     await p.evaluate(a => { const g = IDBObjectStore.prototype.get; IDBObjectStore.prototype.get = function (k) { if (k === 'workspace') { IDBObjectStore.prototype.get = g; state.payments.unshift(a); save(); } return g.apply(this, arguments); }; }, PG('instante', 0, '33,00'));
     await trinta(p); await trinta(p); R.salvo = await tela(p, "state.payments.some(x=>x.id==='instante')") && c.agenda().agenda.payments.some(x => x.id === 'instante'); R.erros = [...a.erros, ...b.erros]; await a.ctx.close(); await b.ctx.close(); return R;
+  },
+  async envio(browser, html) { // gravação durante o envio, com mudança do outro aparelho para receber (3 pontos × app aberto ou fechado logo depois)
+    const R = novo(); R.casos = [];
+    await Promise.all([false, true].map(async fecha => { const c = conta(), a = await aparelho(browser, html, c, true), b = await aparelho(browser, html, c); let p = await a.abrir(), n = 0; const q = await b.abrir();
+      for (const fim of PONTOS) { const r = await gravarNoEnvio(c, a, p, q, fim, fecha, ++n, NO_ENVIO); p = r.p; R.casos.push(r); } R.erros.push(...a.erros, ...b.erros); await a.ctx.close(); await b.ctx.close(); }));
+    return R;
+  },
+  async presencial(browser, html) { // o segundo aparelho é o app presencial: um treino finalizado nele, com gravação durante o envio do APK, e o contrário
+    const R = novo(); R.casos = []; R.dele = [];
+    await Promise.all([false, true].map(async fecha => { const c = conta(), a = await aparelho(browser, html, c, true), b = await aparelho(browser, PRESENCIAL, c, false, false, true); let p = await a.abrir(), n = 0;
+      await editar(p, "for(const s of state.students)s.studentType='presencial';state.workoutFeedbackRequests=[a]", FEED('f0', 1)); let q = await b.abrir();
+      for (const fim of PONTOS) { const r = await gravarNoEnvio(c, a, p, q, fim, fecha, ++n, {...NO_ENVIO, doOutro: TREINO('tB'), consultar: [trinta, agora], recebe: (o, l) => doPresencial('outro', o, l)}); p = r.p; R.casos.push(r); }
+      const r = await gravarNoEnvio(c, b, q, p, PONTOS[fecha ? 1 : 0], fecha, 9, {doOutro: CADASTRO, deste: TREINO('tP'), noMeio: () => FEEDBACK('fP', 2), consultar: [agora, trinta], recebe: (o, l) => doPresencial('este', o, l)}); R.dele.push(r);
+      R.erros.push(...a.erros, ...b.erros); await a.ctx.close(); await b.ctx.close(); }));
+    return R;
   }
 };
 function novo() {
@@ -125,8 +175,8 @@ function novo() {
 function diferenca(a, b, onde = '') { if (JSON.stringify(a) === JSON.stringify(b)) return ''; if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return onde + ': ' + JSON.stringify(a)?.slice(0, 160) + ' × ' + JSON.stringify(b)?.slice(0, 160); for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = diferenca(a[k], b[k], onde + '/' + k); if (d) return d; } return onde; }
 
 (async () => {
-  const so = process.argv.find(a => a.startsWith('--so='))?.slice(5), nomes = Object.keys(ROTEIROS).filter(n => !so || so === n), t0 = Date.now(), abrir = () => chromium.launch({headless: true, args: ['--no-sandbox', '--proxy-server=http://127.0.0.1:9'], ...(process.env.CHROME ? {executablePath: process.env.CHROME} : {})});
-  const navegadores = await Promise.all([abrir(), abrir()]); console.log('Pacote ' + NOVO.version + ' × anterior ' + ANTIGO.version + ' com as correções');
+  const so = process.argv.find(a => a.startsWith('--so='))?.slice(5), nomes = Object.keys(ROTEIROS).filter(n => (!so || so === n) && (n !== 'presencial' || PRESENCIAL)), t0 = Date.now(), abrir = () => chromium.launch({headless: true, args: ['--no-sandbox', '--proxy-server=http://127.0.0.1:9'], ...(process.env.CHROME ? {executablePath: process.env.CHROME} : {})});
+  const navegadores = await Promise.all([abrir(), abrir()]); if (!nomes.length) throw Error('informe --presencial=<index.html do app presencial>'); console.log('Pacote ' + NOVO.version + ' × anterior ' + ANTIGO.version + (PRESENCIAL ? '' : ' · app presencial não conferido (informe --presencial=<index.html>)'));
   try {
     const rodar = nome => Promise.all([ANTIGO, NOVO].map((x, i) => ROTEIROS[nome](navegadores[i], x.files['professor.html']))), R = {}; await Promise.all(nomes.map(async n => { R[n] = await rodar(n); }));
     for (const n of nomes) { const [a, b] = R[n]; console.log('--- ' + n);
@@ -137,6 +187,12 @@ function diferenca(a, b, onde = '') { if (JSON.stringify(a) === JSON.stringify(b
       if (n === 'exclusao') { conferir('exclusão pelos botões: termina, sem conflito, sai da conta e o outro aparelho sossega', b.final.terminou && !b.final.conflitos && b.final.contaSemAluno && b.final.outroParou, b.status + ' ' + JSON.stringify(b.final));
         const [x, y, z] = b.pagamentos; conferir('exclusão: o pagamento fica guardado, igual na conta e nos dois aparelhos, com a data verdadeira', x.amount === '150,00' && x.studentDeleted === true && /^20/.test(x.studentDeletedAt) && JSON.stringify(ordenar(x)) === JSON.stringify(ordenar(y)) && JSON.stringify(ordenar(x)) === JSON.stringify(ordenar(z)), JSON.stringify(b.pagamentos));
         conferir('controle: na versão anterior a exclusão não termina (conflito falso) e o outro aparelho não para de sincronizar', !a.final.terminou && a.final.conflitos === 1 && !a.final.contaSemAluno && !a.final.outroParou, a.status + ' ' + JSON.stringify(a.final)); console.log('INFO leituras da agenda pelo outro aparelho em ~30 s: ' + a.outroLeu + ' → ' + b.outroLeu); }
+      if (n === 'envio') { for (const x of b.casos) conferir('gravação durante o envio (' + x.caso + '): nada se perde na conta nem nos dois aparelhos', !x.faltam.length && !x.conflitos, x.faltam.join('; '));
+        conferir('controle: na versão anterior o que veio do outro aparelho some da conta e dos dois, sem conflito, nos ' + a.casos.length + ' casos', a.casos.length === 6 && a.casos.every(x => !x.conflitos && ['sB', 'gB', 'pB', 'carga'].every(k => x.faltam.filter(f => f.startsWith(k)).length === 5)), JSON.stringify(a.casos.map(x => [x.caso, x.faltam.length, x.conflitos]))); }
+      if (n === 'presencial') { const corrigido = bloco({files: {'professor.html': PRESENCIAL}}, 'ap-teacher-sync-core').includes(CORRECAO);
+        for (const x of b.casos) conferir('o APK envia, com o app presencial de segundo aparelho (' + x.caso + '): o treino feito no presencial continua na conta e nos dois', !x.faltam.length && !x.conflitos, x.faltam.join('; '));
+        conferir('controle: com o APK na versão anterior, o treino feito no presencial some da conta e dos dois, sem conflito, nos ' + a.casos.length + ' casos', a.casos.length === 6 && a.casos.every(x => !x.conflitos && x.faltam.filter(f => /^tB\d/.test(f)).length === 5), JSON.stringify(a.casos.map(x => [x.caso, x.faltam.length, x.conflitos])));
+        for (const x of b.dele) corrigido ? conferir('o app presencial envia (' + x.caso + '): nada se perde', !x.faltam.length && !x.conflitos, x.faltam.join('; ')) : console.log('INFO o app presencial envia, com a cópia dele do núcleo ainda sem a correção (' + x.caso.split(' · ')[0] + '): faltam ' + (x.faltam.join('; ') || 'nada')); }
       if (n === 'instante') conferir('pagamento salvo no instante da leitura: fica na tela e na conta (na versão anterior se perdia)', b.salvo === true && a.salvo === false, 'nova ' + b.salvo + ', anterior ' + a.salvo);
       conferir('sem erro de JavaScript na página', b.erros.length === 0, b.erros.join(' | ')); }
   } finally { await Promise.all(navegadores.map(b => b.close())); }

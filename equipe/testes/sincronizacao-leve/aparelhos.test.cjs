@@ -2,72 +2,17 @@
 // Sincronização leve (1.12.410): núcleo (ap-teacher-sync-core) e ponte (ap-servidor-firebase) REAIS do pacote, em dois aparelhos do
 // professor (o primeiro com duas janelas) que dividem a mesma conta (Firestore falso em memória). Roteiros sorteados com semente fixa:
 // editar, apagar, sincronizar, conflitar e escolher, excluir aluno, mudar avaliação, fechar e reabrir, ficar sem internet, treino em
-// andamento, outra janela gravando direto, alteração feita no meio da sincronização. Cada roteiro roda na versão anterior (1.12.409, só
-// com a correção do filtro de excluídos, que tem teste próprio abaixo) e na nova: a cada passo a conta, a evolução
-// publicada para os alunos, os dados dos aparelhos, a cópia da última sincronização, os avisos e os conflitos têm de ser IGUAIS.
+// andamento, outra janela gravando direto, alteração feita no meio da sincronização. Cada roteiro roda na versão anterior (1.12.409 com
+// as três correções do pacote: ver ANTIGO_FILTRO em comum.cjs) e na nova: a cada passo a conta, a evolução publicada para os alunos, os
+// dados dos aparelhos, a cópia da última sincronização, os avisos e os conflitos têm de ser IGUAIS. Isto prova que o resto não mudou; um
+// defeito que as duas versões têm não aparece aqui: quem confere registro por registro, sem comparar versões, é nada-se-perde.test.cjs.
 // Dados FICTÍCIOS, sem rede e sem navegador (o DOM é o mínimo que o núcleo usa).
 // Uso: PACOTE=<arquivo.agenda.json> [ROTEIROS=n] [SEMENTE=n] node --test equipe/testes/sincronizacao-leve/aparelhos.test.cjs
 const {test} = require('node:test'), assert = require('node:assert/strict'), crypto = require('node:crypto');
 const {T, ANTIGO, ANTIGO_FILTRO, NOVO, bloco, comBloco} = require('./comum.cjs');
-const BASE = 'https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents', DB_KEY = 'agendaPersonalTL_v1';
-// Cada bloco roda com os nomes globais vindos do "window" do próprio aparelho, como na página.
-// O núcleo ganha só para o teste uma saída (__eu) com a função que o botão de escolha do conflito chama.
-const FONTES = new Map(), SAIDA = 'window.APTeacherSync=Object.freeze({';
-function rodarBloco(p, id, w) {
-  if (!FONTES.has(p)) FONTES.set(p, {}); const F = FONTES.get(p);
-  if (!F[id]) { let c = bloco(p, id); if (id === 'ap-teacher-sync-core') { assert.equal(c.split(SAIDA).length, 2); c = c.replace(SAIDA, 'window.__eu={I,conflito:()=>f},' + SAIDA); } F[id] = new Function('w', 'with(w){' + c + '\n}'); }
-  F[id](w);
-}
-const TOKEN = 'x.' + Buffer.from(JSON.stringify({user_id: T, sub: T})).toString('base64url') + '.assinatura-fake-0123456789', s = v => ({stringValue: v}), clone = x => JSON.parse(JSON.stringify(x));
-
-function conta() {
-  const banco = new Map(); let relogio = 0; const por = (p, fields) => banco.set(p, {fields, updateTime: 't' + (++relogio)});
-  const c = {banco, por, baixou: 0, enviou: 0, pedidos: 0,
-    async rede(url, init = {}) {
-      const u = new URL(url), p = decodeURIComponent(u.pathname.split('/documents/')[1]), m = init.method || 'GET', segs = p.split('/'), d = banco.get(p), r = (st, b) => ({status: st, ok: st === 200, json: async () => clone(b)}), doc = (q, v) => ({name: 'x/documents/' + q, fields: v.fields, updateTime: v.updateTime});
-      assert.ok(url.startsWith(BASE)); c.pedidos++; if (/\/partes\//.test(p)) m === 'GET' ? c.baixou++ : m === 'PATCH' && c.enviou++;
-      if (m === 'GET' && segs.length % 2 === 0) return d ? r(200, doc(p, d)) : r(404, {});
-      if (m === 'GET') { const f = [...banco].filter(([q]) => q.startsWith(p + '/') && q.split('/').length === segs.length + 1).sort(); return r(200, f.length ? {documents: f.map(([q, v]) => doc(q, v))} : {}); }
-      if (m === 'PATCH') { const ex = u.searchParams.get('currentDocument.exists'), ut = u.searchParams.get('currentDocument.updateTime'); if (ex === 'false' && d || ut && d?.updateTime !== ut) return r(400, {error: {status: 'FAILED_PRECONDITION'}}); por(p, JSON.parse(init.body).fields); return r(200, {}); }
-      banco.delete(p); return r(200, {});
-    },
-    agenda() { const a = banco.get('professor/' + T + '/agenda/atual'); if (!a) return null; let t = ''; for (let i = 0; i < Number(a.fields.partes.integerValue); i++) t += banco.get('professor/' + T + '/revisoes/' + a.fields.revision.stringValue + '/partes/' + i).fields.dado.stringValue; return JSON.parse(t).snapshot; },
-    evolucao() { return [...banco].filter(([k]) => k.endsWith('/evolucao/atual')).sort().map(([k, v]) => [k, v.fields.studentId.stringValue, v.fields.bloqueio.stringValue, v.fields.json.stringValue]); },
-    excluir(id, uid) { const k = 'professor/' + T + '/controle/exclusoes', n = Number(banco.get(k)?.fields.n.integerValue || 0) + 1; por(k, {n: {integerValue: String(n)}}); por('professor/' + T + '/excluidos/' + id, {studentId: s(id)}); if (uid) por('exclusoes/' + uid, {uid: s(uid), studentId: s(id), etapa: s('iniciada'), geracao: s('g')}); }};
-  return c;
-}
-// IndexedDB mínimo, com cópia dos valores (como o de verdade) e respostas assíncronas.
-function bancoLocal(dados, aoLer) {
-  const depois = f => queueMicrotask(f);
-  return {open(nome) { const q = {}; depois(() => { const novo = !dados.has(nome); if (novo) dados.set(nome, new Map()); const L = dados.get(nome);
-    q.result = {objectStoreNames: {contains: n => L.has(n)}, createObjectStore: n => L.set(n, new Map()), transaction(n) { const tx = {}; let pend = 0, fim = false; const talvez = () => { if (!pend && !fim) { fim = true; tx.oncomplete?.(); } };
-      tx.objectStore = () => { const M = L.get(n), op = f => { const r = {}; pend++; depois(() => { r.result = f(); r.onsuccess?.(); pend--; depois(talvez); }); return r; }; return {get: k => { aoLer(k); return op(() => M.has(k) ? structuredClone(M.get(k)) : undefined); }, put: (v, k) => { const x = structuredClone(v); return op(() => { M.set(k, x); }); }, delete: k => op(() => { M.delete(k); })}; }; return tx; }};
-    if (novo) q.onupgradeneeded?.(); q.onsuccess?.(); }); return q; }};
-}
-const vazio = () => ({students: [], lessons: [], occurrenceStatus: {}, payments: [], workoutPlans: [], workoutExecutions: [], lessonTimers: {}, workoutDrafts: {}, workoutRest: null});
-// "irmao": outra janela do mesmo aparelho (mesmo armazenamento, memória própria).
-function aparelho(c, pacote, irmao) {
-  const guardado = irmao?.guardado || new Map(), bancos = irmao?.bancos || new Map(), x = {rede: true};
-  const localStorage = {getItem: k => guardado.get(k) ?? null, setItem: (k, v) => guardado.set(k, String(v)), removeItem: k => guardado.delete(k)};
-  const idb = bancoLocal(bancos, k => { const f = x.aoLer; if (f && k === 'workspace') { x.aoLer = null; f(); } }), abas = () => { const L = bancos.get('tiago-lima-avaliacoes-v1'); if (!L) bancos.set('tiago-lima-avaliacoes-v1', new Map([['records', new Map()]])); return bancos.get('tiago-lima-avaliacoes-v1').get('records'); };
-  x.abrir = () => {
-    x.fechar?.(); const ouvintes = {}, avisos = [], aviso = {dataset: {}, querySelector: q => q === 'p' ? p : botao, querySelectorAll: () => [botao]}, p = {textContent: ''}, botao = {}, timers = new Map(); let nT = 0;
-    const doc = {hidden: false, readyState: 'complete', getElementById: id => id === 'apTeacherSync' ? aviso : null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, body: {appendChild() {}}};
-    const pai = {APaccounts: {isTeacher: () => true, teacherUid: () => T, getPublicationToken: async () => TOKEN}, document: {getElementById: () => null, querySelector: () => null}, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, ...(x.android ? {Android: {}} : {})};
-    const state = clone(JSON.parse(localStorage.getItem(DB_KEY) || JSON.stringify(vazio()))), sT = (f, ms) => { const id = ++nT; if (ms === 900) timers.set(id, f); return id; };
-    const save = () => { localStorage.setItem(DB_KEY, JSON.stringify(state)); return true; };
-    const w = {parent: pai, location: {origin: 'https://x.local'}, localStorage, indexedDB: idb, navigator: {}, document: doc, AbortSignal: undefined, state, save, DB_KEY, blankState: vazio, normalizeState: a => ({...vazio(), ...a}), commitWorkoutChange: () => true, renderAll() {},
-      fetch: async (u, i) => { if (!x.rede) throw Error('Failed to fetch'); const d = x.durante; if (d && d.metodo === (i.method || 'GET') && new URL(u).pathname.endsWith(d.fim)) { x.durante = null; d.f(); } return c.rede(u, i); }, addEventListener: (n, f) => (ouvintes[n] ||= []).push(f), dispatchEvent() {}, StorageEvent: class { constructor(t) { this.type = t; } }, setTimeout: sT, clearTimeout: id => timers.delete(id), setInterval: () => 0, clearInterval() {}, console: {error() {}, warn() {}}};
-    w.window = w.globalThis = w; for (const id of ['ap-exclusao-aluno', 'ap-servidor-firebase', 'ap-teacher-sync-core']) rodarBloco(pacote, id, w);
-    Object.assign(x, {state, save, w, aviso, texto: () => p.textContent, sync: () => w.APTeacherSync.sync(), fechar: () => { for (const f of ouvintes.pagehide || []) f(); timers.clear(); }, timers, doc, pai, conflitos: () => w.APTeacherSync.status().conflicts, escolher: async modo => { const f = w.__eu.conflito(); if (f) await w.__eu.I({revision: f.revision, local: f.local, mode: modo}); }});
-    return x;
-  };
-  x.guardado = guardado; x.bancos = bancos; x.agenda = () => JSON.parse(localStorage.getItem(DB_KEY)); x.aval = () => clone(abas().get('workspace') || {clients: []}); x.porAval = v => abas().set('workspace', clone(v)); x.base = () => bancos.get('agenda-teacher-sync-' + T)?.get('sync')?.get('base');
-  return x;
-}
+const {conta, aparelho, vazio, sorteio, clone, s, DB_KEY} = require('./aparelho.cjs');
 
 // ---------- Roteiros sorteados ----------
-function sorteio(semente) { let n = semente; const r = () => { n = (n * 1664525 + 1013904223) >>> 0; return n / 4294967296; }; r.um = l => l[Math.floor(r() * l.length)]; r.n = k => Math.floor(r() * k); return r; }
 // Pontos da sincronização em que o professor pode mexer na agenda: consulta, gravação do ponteiro, publicação da evolução.
 const PONTOS = [['GET', '/agenda/atual'], ['PATCH', '/agenda/atual'], ['PATCH', '/evolucao/atual']];
 function roteiro(semente) {

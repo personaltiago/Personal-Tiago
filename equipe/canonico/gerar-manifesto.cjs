@@ -166,7 +166,7 @@ const CADEIA = [
   ['1.12.402', 'AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json', '138f83085a77c8bfb8bce48eee6bd203b25b0093f82c704b0ad85713489b5f44', 'main'],
   // Gerado pelo Claude (22/12/2026, tools/gerar-410.cjs): a referência 1.12.409 (1.12.402 + sete correções) com a sincronização leve do professor.
   // Pacote completo porque ap-servidor-firebase e ap-teacher-sync-core não pertencem a nenhuma área do UpdateAreaPatch. Só professor.html muda.
-  ['1.12.410', 'AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json', 'd18ead05c2935f4f657cee683358280962d06697ab7877b71e9c94242990768d', 'main'],
+  ['1.12.410', 'AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json', 'c3eaebf262112c03b3d7532f40601240edb6c52369aa1b0b15bca0a21c825ce3', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
