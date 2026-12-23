@@ -1,1 +1,1 @@
-092384e893fd2a7fd2475e6257a32807557ceb0ee30a6af5f42efa8ce9e7a6f4  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, sincronização sem travar do #378, sobre 1.12.411/517, 23/12/2026)
+6f6d13e6b414eb0cba69a828ff26bbe8834aeababa17f72d23c10e7a9eb9ff79  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, quem não pagou fica em Inativos com o motivo, sobre 1.12.411/517, 23/12/2026)

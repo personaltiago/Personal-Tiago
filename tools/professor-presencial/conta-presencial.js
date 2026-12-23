@@ -36,10 +36,21 @@
 
   // ---------- Quem não pagou (pura) ----------
   // O APK tira o aluno da lista no dia seguinte ao vencimento, ou com o atraso marcado ("Pagamento pendente", 1.12.363), e ele volta quando o
-  // pagamento é registrado. Aqui é igual (Tiago, 23/12/2026: "quando ele entra e não pago lá na parte verde ele simplesmente some daqui").
-  // Sem controle financeiro ou sem vencimento, o aluno nunca some. É só a lista: ficha, treinos e histórico dele continuam guardados.
+  // pagamento é registrado. Aqui é igual (Tiago, 23/12/2026: "quando ele entra e não pago lá na parte verde ele simplesmente some daqui"):
+  // sai de Ativos e fica em Inativos, com o motivo e sem abrir a ficha ("ele poderia vir pra esse inativo"). Sem controle financeiro ou
+  // sem vencimento, o aluno nunca sai. É só a lista: ficha, treinos e histórico dele continuam guardados.
   const pagoAte = s => s.financeEnabled && /^\d{4}-\d\d-\d\d$/.test(s.dueDate || '') ? s.dueDate : '';
   const vencido = (s, hoje) => !!s.pagoAte && (s.pagoAte < hoje || s.paymentOverdue === true && s.overdueDueDate === s.pagoAte);
+  // "Marcar atraso" no APK também arquiva o aluno, e aí marcar pago não basta: falta reativar. É a mesma conta da lista "Pagamento
+  // pendente" de lá (paymentPending). Arquivado por outro motivo não aparece aqui.
+  const porAtraso = s => s.archived === true && ['payment-overdue', 'payment-auto'].includes(s.archiveReason);
+  // O que o cartão diz, com as palavras do APK, e o que falta fazer lá para o treino voltar.
+  function explicar(s, hoje) {
+    const deve = vencido(s, hoje), dias = Math.round((Date.parse(hoje) - Date.parse(s.pagoAte)) / 864e5);
+    return {titulo: deve ? 'Pagamento pendente' : 'Arquivado por atraso',
+      detalhe: dias > 0 ? 'Venceu em ' + s.pagoAte.split('-').reverse().join('/') + ' · ' + dias + (dias === 1 ? '\u00a0dia' : '\u00a0dias') : deve ? 'Atraso marcado' : 'Falta reativar o aluno',
+      falta: [deve && 'marcar pago', s.archived === true && 'reativar o aluno'].filter(Boolean).join(' e ')};
+  }
 
   // ---------- Recorte e composição (puras) ----------
   // local: a agenda deste celular. Campo que a conta ainda não tem volta como está aqui, para não parecer apagado por outro aparelho.
@@ -160,12 +171,13 @@
     ultimaConferencia = vezes = 0;
     vigia = setInterval(() => { ultimaConferencia = 0; conferir(); if (++vezes === 3) clearInterval(vigia); }, 5000);
   });
-  // Lista de alunos (montar-site.cjs liga este ponto em renderWorkouts). A data é conferida a cada desenho: quem vence some na virada do dia,
-  // mesmo sem nada novo na conta. Com treino em andamento, o aluno só some depois de finalizar.
+  // Lista de alunos (montar-site.cjs liga este ponto em renderWorkouts). A data é conferida a cada desenho: quem vence sai de Ativos na virada
+  // do dia, mesmo sem nada novo na conta. Com treino em andamento, o aluno só sai depois de finalizar.
   const hoje = () => { const d = new Date(), n = v => String(v).padStart(2, '0'); return d.getFullYear() + '-' + n(d.getMonth() + 1) + '-' + n(d.getDate()); }; // a data do celular, como no APK
-  const naoPagou = s => vencido(s, hoje()) && !lista(state.workoutPlans).some(p => p.studentId === s.id && lista(p.days).some(d => workoutRunning(p, d)));
+  const naoPagou = s => (porAtraso(s) || vencido(s, hoje())) && !lista(state.workoutPlans).some(p => p.studentId === s.id && lista(p.days).some(d => workoutRunning(p, d)));
+  const motivo = s => naoPagou(s) ? explicar(s, hoje()) : null;
   let dia = '';
-  function virada() { const antes = dia; dia = hoje(); if (antes && antes !== dia) global.renderWorkouts?.(); }
+  function virada() { const antes = dia; dia = hoje(); if (antes && antes !== dia) { global.renderWorkouts?.(); redesenhar(); } }
   // Chamados pela sincronização do app (montar-site.cjs liga estes três pontos em ap-teacher-sync-core).
   function pular() {
     virada();
@@ -181,11 +193,12 @@
     situacao('ok', 'Atualizado às ' + hora()); portao(false); redesenhar();
     setTimeout(() => global.APFeedbackTeacher?.refresh(false), 1500);
   }
-  // A ficha pode estar aberta quando chega novidade: mostra a versão nova, ou fecha se ela não existe mais.
+  // A ficha pode estar aberta quando chega novidade: mostra a versão nova, ou fecha se ela não existe mais ou se o aluno não pagou.
   function redesenhar() {
     const aberta = id => $(id)?.classList.contains('open');
     try {
-      if (aberta('workoutStudentDialog') && !state.students.some(s => s.id === workoutStudentId)) return closeDialog('workoutStudentDialog');
+      const aluno = state.students.find(s => s.id === workoutStudentId);
+      if (aberta('workoutStudentDialog') && (!aluno || naoPagou(aluno))) return closeDialog('workoutStudentDialog');
       if (aberta('workoutDayDialog')) { if (!currentWorkoutDay()) closeDialog('workoutDayDialog'); else if (!treinando()) renderWorkoutDay(); }
       if (aberta('workoutStudentDialog')) renderWorkoutStudent();
     } catch (_) {}
@@ -328,7 +341,7 @@
   async function iniciar() { try { if (!recebido()) await apagarBanco('agenda-teacher-sync-' + PROFESSOR); await carregar(); } catch (e) { if (!recebido()) portao('erro', falha(e)); else situacao('alerta', 'Sem conexão. O treino continua salvo neste celular.'); } }
   global.addEventListener('online', () => { ultimaConferencia = 0; if (!auth) iniciar(); });
 
-  global.APPresencialConta = Object.freeze({naoPagou, pular, sincronizou, aviso, sair, pendente, adiarFeedback,
+  global.APPresencialConta = Object.freeze({porAtraso, naoPagou, motivo, pular, sincronizou, aviso, sair, pendente, adiarFeedback,
     abrirConflito: () => global.APTeacherSync?.open(),
     agora: () => { ultimaConferencia = 0; if (assinada && !pendente()) conferir(); else global.APTeacherSync?.sync(); }});
   if (recebido()) portao(false); else portao('espera', '');
