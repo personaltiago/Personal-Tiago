@@ -1,1 +1,1 @@
-5b666c2217269d20fa728560ebbada1ff816dde15953114dce8f5191a7d6e35b  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, logo da abertura sem salto, sobre 1.12.395/501, 22/12/2026)
+4be33df72ac4b5acee4a8446bf2b5198ab834837ded54c0e1d7523e4945f3f35  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, sincronização corrigida do #370, sobre 1.12.410/516, 23/12/2026)
