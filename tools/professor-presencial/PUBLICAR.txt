@@ -1,1 +1,1 @@
-6f6d13e6b414eb0cba69a828ff26bbe8834aeababa17f72d23c10e7a9eb9ff79  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, quem não pagou fica em Inativos com o motivo, sobre 1.12.411/517, 23/12/2026)
+05cf62ac831fe941cae8095a5958a37d106a01a104551b95af91924ec9ef03ef  index.html testado em conta-chrome.cjs (site agenda-personal-presencial.web.app, quem não pagou fica em Inativos com o motivo, sobre 1.12.411/517, 23/12/2026)

@@ -176,8 +176,17 @@
   const hoje = () => { const d = new Date(), n = v => String(v).padStart(2, '0'); return d.getFullYear() + '-' + n(d.getMonth() + 1) + '-' + n(d.getDate()); }; // a data do celular, como no APK
   const naoPagou = s => (porAtraso(s) || vencido(s, hoje())) && !lista(state.workoutPlans).some(p => p.studentId === s.id && lista(p.days).some(d => workoutRunning(p, d)));
   const motivo = s => naoPagou(s) ? explicar(s, hoje()) : null;
+  const aberta = id => $(id)?.classList.contains('open');
+  // Ficha aberta de quem saiu da conta ou não pagou: fecha. Com treino em andamento ou outra janela por cima dela, espera a próxima conferida.
+  function fecharFicha() {
+    try {
+      const aluno = state.students.find(s => s.id === workoutStudentId);
+      if (!aberta('workoutStudentDialog') || aluno && !naoPagou(aluno) || doc.querySelector('.dialog.open:not(#workoutStudentDialog):not(#workoutDayDialog)')) return false;
+      closeDialog('workoutStudentDialog'); return true;
+    } catch (_) { return false; }
+  }
   let dia = '';
-  function virada() { const antes = dia; dia = hoje(); if (antes && antes !== dia) { global.renderWorkouts?.(); redesenhar(); } }
+  function virada() { const antes = dia; dia = hoje(); if (antes && antes !== dia) global.renderWorkouts?.(); fecharFicha(); }
   // Chamados pela sincronização do app (montar-site.cjs liga estes três pontos em ap-teacher-sync-core).
   function pular() {
     virada();
@@ -193,12 +202,10 @@
     situacao('ok', 'Atualizado às ' + hora()); portao(false); redesenhar();
     setTimeout(() => global.APFeedbackTeacher?.refresh(false), 1500);
   }
-  // A ficha pode estar aberta quando chega novidade: mostra a versão nova, ou fecha se ela não existe mais ou se o aluno não pagou.
+  // A ficha pode estar aberta quando chega novidade: mostra a versão nova, ou fecha.
   function redesenhar() {
-    const aberta = id => $(id)?.classList.contains('open');
+    if (fecharFicha()) return;
     try {
-      const aluno = state.students.find(s => s.id === workoutStudentId);
-      if (aberta('workoutStudentDialog') && (!aluno || naoPagou(aluno))) return closeDialog('workoutStudentDialog');
       if (aberta('workoutDayDialog')) { if (!currentWorkoutDay()) closeDialog('workoutDayDialog'); else if (!treinando()) renderWorkoutDay(); }
       if (aberta('workoutStudentDialog')) renderWorkoutStudent();
     } catch (_) {}
