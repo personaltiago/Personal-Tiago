@@ -69,6 +69,21 @@ jobs:
           args=()
           while read -r f; do [[ -n "$f" ]] && args+=(--candidato "$f"); done < pacotes.txt
           if [[ ${#args[@]} -gt 0 ]]; then python3 -I equipe/testes/regressao/mecanismo-real.py "${args[@]}"; fi
+      - name: Sincronização do professor (o apagado não volta com um backup antigo; nada se perde entre dois aparelhos)
+        # Na referência e em cada pacote completo do PR. Cada teste guarda um defeito que os outros dois não acusam: marcas, o apagado que
+        # volta com um backup; nada-se-perde, o registro salvo durante a leitura ou o envio; ponte, o aluno excluído que tinha pagamento.
+        # Correção por área fica de fora: ap-teacher-sync-core, ap-servidor-firebase e ap-exclusoes-marcas não pertencem a nenhuma área.
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          for f in "" $(cat pacotes.txt); do
+            if [[ -n "$f" ]] && node -e "process.exit(String(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).format).startsWith('agenda-patch/')?0:1)" "$f"; then echo "== $f: correção por área, não se aplica"; continue; fi
+            echo "== ${f:-referência do manifesto}"
+            MARCAS_PACOTE="$f" PACOTE="$f" node --test --test-reporter=tap equipe/testes/exclusoes-intencionais/modelo-marcas.test.cjs equipe/testes/sincronizacao-leve/{nada-se-perde,ponte}.test.cjs | tee "$RUNNER_TEMP/sincronizacao.txt"
+            # O node ignora, sem avisar, um arquivo de teste que não existe. A contagem reprova isso e também teste pulado (não conta como aprovado).
+            n=$(sed -n 's/^# pass //p' "$RUNNER_TEMP/sincronizacao.txt")
+            if (( ${n:-0} < 33 )); then echo "::error::Só ${n:-0} dos 33 testes da sincronização foram aprovados."; exit 1; fi
+          done
       - name: Playwright para os testes oficiais que abrem o Chromium
         if: success() || failure()
         run: |
