@@ -1,8 +1,8 @@
 # Sincronização sem travar — Claude — 23/12/2026
 
-**Branch / commit / versão:** `claude/sincronizacao-sem-travar`, sobre a `main` em `dbd5e47`; pacote completo 1.12.411/517, em rascunho. SHA-256 `e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e`.
+**Branch / commit / versão:** `claude/sincronizacao-sem-travar`, sobre a `main` em `dbd5e47`; pacote completo 1.12.411/517. SHA-256 `e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e`.
 
-**Pedido do Tiago:** depois da auditoria de 23/12, “nós tem que resolver tudo todos os bo que tá dando”. PR em rascunho, sem mesclar, assinar, publicar ou instalar.
+**Pedido do Tiago:** depois da auditoria de 23/12, “nós tem que resolver tudo todos os bo que tá dando”. Preparado em rascunho.
 
 **O Financeiro não muda.** A primeira versão deste rascunho (SHA-256 `de5a8cae…`) deixava um pagamento só quando a mesma mensalidade fosse paga em dois aparelhos (item 2 da auditoria). O Tiago explicou no mesmo dia que a baixa é sempre dada no APK: o caso não acontece no uso dele e a regra saiu.
 
@@ -35,7 +35,7 @@ _Capturas da página real no Chromium, com dados fictícios._
 
 **Verificado [V]:** testes, medições e controles na entrada de 23/12 do `equipe/ESTADO.md`. Em resumo: 123 verificações na página real, 4.500 roteiros sorteados com 113 mil registros sem perda, 15 defeitos de propósito acusados, os cinco testes obrigatórios e os vizinhos.
 
-**Aprovado [A]:** preparar em rascunho. Nada mais.
+**Aprovado [A]:** mesclar e assinar (Tiago, 23/12/2026: “Pode”).
 
 **Hipóteses [H]:**
 - No Xiaomi, o aplicativo continua rodando por alguns segundos fora da tela, tempo bastante para o envio. O código do APK não pausa a página; não foi medido no aparelho.

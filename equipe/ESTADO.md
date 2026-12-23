@@ -77,9 +77,9 @@
 - `instalar.html` do repositório `agenda-personal-distribuicao`: no iPhone, manda adicionar à Tela de Início antes do botão “Abrir site do aluno”. Quem segue na ordem salva a página errada.
 - Celular deitado ou tela baixa: o ícone fica cortado no alto da tela de instalar, sem como rolar até ele.
 
-## 23/12/2026 (Claude) · Sincronização sem travar: pacote 1.12.411/517 (rascunho, PR #378)
+## 23/12/2026 (Claude) · Sincronização sem travar: pacote 1.12.411/517 (aprovado, PR #378)
 
-- **Pedido do Tiago:** depois da auditoria de 23/12, “nós tem que resolver tudo todos os bo que tá dando”. **Sem mesclar, assinar ou instalar:** depende da aprovação dele.
+- **Pedido do Tiago:** depois da auditoria de 23/12, “nós tem que resolver tudo todos os bo que tá dando”. **Aprovado por ele em 23/12/2026** (“Pode”) para mesclar e assinar. Ainda não instalado nem testado no Xiaomi.
 - **O Financeiro não muda.** A primeira versão deste rascunho (SHA-256 `de5a8cae…`) deixava um pagamento só quando a mesma mensalidade fosse paga em dois aparelhos (item 2 da auditoria). O Tiago explicou no mesmo dia que a baixa é sempre dada no APK: o caso não acontece no uso dele e a regra saiu.
 - **Arquivo:** `AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json`, 22.014.894 bytes, SHA-256 `e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e`, gerado por `tools/gerar-411.cjs` sobre a referência 1.12.410/516.
 - **Blocos:** só `professor.html / ap-teacher-sync-core` e `panel-reference-layout`. `index.html`, `cadastro.html` e `avaliacoes.html` ficam iguais, byte a byte; o site dos alunos não muda. É pacote completo porque nenhum dos dois blocos pertence a uma área do `UpdateAreaPatch`, e as duas partes vão juntas pelo mesmo motivo: separadas, seriam dois pacotes de 22 MB, duas assinaturas e duas instalações.
