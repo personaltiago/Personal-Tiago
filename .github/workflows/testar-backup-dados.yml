@@ -40,9 +40,9 @@ jobs:
         run: |
           set -o pipefail
           node equipe/testes/backup-dados/backup-navegador.cjs --relatorio "$RUNNER_TEMP/relatorio.json" | tee "$RUNNER_TEMP/saida.txt"
-      - name: Marcas de exclusão (modelo e bloco; controle negativo sem as marcas)
-        run: |
-          if ls AgendaPersonal-1.12.386-*.agenda.json AgendaPersonal-1.12.388-*.agenda.json >/dev/null 2>&1; then node --test equipe/testes/exclusoes-intencionais/modelo-marcas.test.cjs; else echo "pacote com as marcas ausente: nada a testar"; fi
+      - name: Marcas de exclusão (referência do manifesto; controle negativo sem as marcas)
+        # sem condição de propósito: pacote ausente reprova. Quem impede a mesclagem é o job "regressao", que também roda este teste.
+        run: node --test equipe/testes/exclusoes-intencionais/modelo-marcas.test.cjs
       - name: Resumo
         if: always()
         run: |

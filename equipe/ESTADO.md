@@ -116,6 +116,153 @@
 - Testes (Chromium, dados fictícios): `presencial-chrome.cjs` 14/14, controle reprovado nos 8 itens esperados; `medir-presencial.cjs` (CPU 4×, 15 presenciais, 10 fichas 10 × 7), duas rodadas: volta com treino ativo 261–271 ms (APK) → 233–245 ms (protótipo); ficha aberta 607–626 → 251–253 ms; iniciar treino 307–313 → 142–144 ms. No caso que o Tiago sente, o JavaScript é só ~10% mais leve; como a 1.12.393 "tá a mesma coisa", a suspeita é custo fora do JavaScript no APK (confiança média). `conferir-raiz` 108/108.
 - Falta (cada um com autorização): relatório do diagnóstico #347; testar o protótipo no Chrome do Xiaomi (exige publicar a página); etapa 3 (login, leitura da conta e gravação do treino pela sincronização existente, com teste no emulador).
 - Reverter: apagar `tools/professor-presencial/` e `equipe/testes/professor-presencial/`.
+## 23/12/2026 (Claude) · Registro: sincronização sem travar (1.12.411/517) assinada e app presencial publicado
+
+- **#378:** aprovada pelo Tiago (“Pode”, à pergunta se a atualização do verde podia entrar no projeto principal, o que gera o arquivo assinado), mesclada (`bdd3dff`) com as quatro verificações do CI aprovadas e assinada (execução 51404840685, `conteudo-51404840685-1`, 22.015.259 bytes, SHA-256 `e2f77cb0761e2f845f88a0cfe59349bd63714249370f505bb6e5d49b91a47551`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
+- **Passa a ser a referência:** 1.12.411/517; a próxima livre é 1.12.412/518. Pacote montado da 1.12.410 perderia a sincronização sem travar e a etiqueta das próximas aulas.
+- **Instalação ainda não confirmada.** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.411. Em todos os aparelhos do professor.
+- **App presencial (#380):** publicação aprovada na mesma resposta. Mesclada na branch do #350 (`88fbbe8`) e publicada (execução 51404580083, sucesso, 23/12 às 18:17 UTC). O próprio fluxo conferiu a página no ar (SHA-256 `4e9c9d4b4da9e8007d27e1dbdd797ebb1f15b862fe5d73e03755c83f6f64990a`) e que o site dos alunos ficou igual. Quem venceu e não pagou some da lista e só volta quando o Tiago marca pago no APK.
+- **Falta no presencial:** a página no ar ainda é montada sobre a 1.12.410. Medido no Chromium, com dados fictícios: finalizar o treino com o app aberto chega à conta em 1,9 s nas duas montagens; finalizar e sair do app em seguida só chega quando ele volta (1.12.410) ou em até 0,4 s (1.12.411). Nada se perde em nenhuma, nem com o app morto pelo celular. Montar sobre a 1.12.411 e publicar depende da aprovação dele.
+- **#374** (o CI volta a testar as marcas de exclusão): aprovada na mesma resposta e mesclada (`43c4e4e`). **#375** (“Marcar pago” como correção por área): fechada sem mesclar, substituída pela 1.12.411.
+- **Aluno sem mensalidade é gratuito** (Tiago, 23/12/2026): continua no APK e no presencial, sem bloqueio. É o que os dois já fazem.
+- **Falta validar no aparelho:** marcar pago, atraso ou aula, sair do app e ver a mudança no outro; engasgos com o app parado. Xiaomi não testado.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda. O canônico continua 1.12.390.
+- **Testes com a referência nova:** manifesto, inventário e raiz (123 arquivos) conferem; autoteste do verificador 45/45 (um caso a menos: já não há pacote proposto à frente da referência); mecanismo real aprovado; sincronização e marcas de exclusão 33/33; oficiais 18/18; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno aprovada; backup e restauração 16 casos (os mesmos 4 achados).
+
+## 23/12/2026 (Claude) · Registro: passo a passo do iPhone publicado (site do aluno e página do link)
+
+- **Autorização do Tiago:** “Pode publicar primeiro o site do aluno e depois a página do link. Mantenha o Android intacto e confira os dois endereços após a publicação.”
+- **Site do aluno:** #377 mesclado (`e55a162`) e “Publicar site do aluno” com `1.12.402` (execução 51393321170, com sucesso). `index.html` no ar: SHA-256 `16b59dedb8725ce1a511a7fc30ee3ab3859dcadbdd326028875bb71026d8355c`, igual ao testado.
+- **Página do link:** `agenda-personal-distribuicao#7` mesclado (`f60eda9`). `instalar.html` no ar: SHA-256 `e5b1b9c6286b3cc772f4559f4896803c1005f6b269e3c5185f9f356c4d20de19`, igual ao testado.
+- **Conferido no ar, com navegador simulado:** no iPhone, o link abre direto em “Instale em 5 toques”; no Android, a página do link e a tela de instalar abrem com os textos de sempre. Android antes e depois: cinco telas do site e três da página do link iguais ponto a ponto. Numa das repetições, a tela `?cadastro=1` do iPhone saiu diferente uma vez; repetida seis vezes, igual em todas.
+- **Falta:** o Tiago conferir no iPhone. **Reverter:** como na entrada abaixo.
+
+## 23/12/2026 (Claude) · Passo a passo de instalar no iPhone (site do aluno e página do link, rascunho)
+
+- **Pedido do Tiago:** “Pode arrumar de um jeito q até msm um pessoal q não entendi conseguiria”, à pergunta se podia preparar a correção das instruções do iPhone na página do link e na tela de instalar. **Sem mesclar nem publicar:** depende da aprovação dele.
+- **O que estava errado** (vídeo do iPhone dele, iOS 26): a tela mandava tocar em Compartilhar “na barra do Safari”, mas ele fica dentro de “•••”, e “Adicionar à Tela de Início” só aparece depois de “Ver Mais”. São cinco toques; a tela citava dois. E a página do link (`instalar.html`, repositório `agenda-personal-distribuicao`) mandava adicionar à Tela de Início antes do botão verde: quem seguia a ordem salvava a página do link, não o app.
+- **Versão:** nenhuma nova. Não cria pacote, não muda o APK nem bloco do app. São dois PRs: este (site do aluno) e o `agenda-personal-distribuicao#7` (página do link). Este também leva o registro do #376, porque a sessão só pode usar uma branch.
+
+**O que muda (só no iPhone e no iPad):**
+1. `site-aluno/instalar-iphone.cjs` (novo), usado pelo bloco `ap-site-aluno-instalar` do `montar.cjs`: um passo por toque, com o desenho do botão, o nome e o lugar. Cada aluno vê só o caminho do aparelho dele: iOS 26 (“•••”), iOS 27 (três risquinhos), até o iOS 18 (Compartilhar na barra), iPad, Chrome e dentro de outro aplicativo (abrir no Safari ou copiar o link).
+2. A lista termina acima do menu do iPhone e continua à vista com ele aberto (no iPhone SE, só os três primeiros passos). A seta aponta para o botão de verdade. Quem toca nos desenhos ou no balão recebe a explicação de que o botão está embaixo. “Não achou algum botão?” traz as saídas para quem mudou a barra do Safari.
+3. `instalar.html`: no iPhone, o link pula direto para o passo a passo. Se o site não abrir em 4 s, a página aparece com o botão. Os textos da aba iPhone deixam de mandar salvar aquela página.
+
+**O que não muda:** Android, computador, app aberto pelo ícone, `?navegador=1` e `?cadastro=1`: nove telas comparadas com o site que está no ar, iguais ponto a ponto. Tirando o bloco, o `index.html` montado é idêntico. Página do link no Android e no computador, endereço e miniatura iguais. `versao.json` igual: quem já instalou não recebe aviso.
+
+**Limite:** o iPhone não deixa um site se instalar sozinho. Cinco toques é o mínimo no iOS 26 e no 27; até o iOS 18, três.
+
+**De onde vêm os caminhos:** iOS 26, do vídeo, com a barra e o menu medidos nos quadros (tela de 430 pontos de largura; centro do “•••” a 56 da borda; o menu cobre a página de 463 para baixo). Os outros, de manuais, sem aparelho: Apple (support.apple.com/guide/iphone/iph42ab2f3a7), Chrome (support.google.com/chrome/answer/15085120) e addtohome.com. Se a Apple mudar os botões de lugar, só `instalar-iphone.cjs` precisa mudar.
+
+**Testes** (`equipe/testes/navegador/site-instalar-direto/`; o CI não roda esta pasta):
+- **Novo** `guia-iphone-chrome.cjs` 31/31: em 19 aparelhos confere o caminho, se tudo cabe sem rolar, se a lista termina acima do menu do iPhone e se a seta cai no botão; também o toque no desenho, a ajuda, copiar o link, claro e escuro, celular deitado e o salto da página do link. Com a lista esticada e a seta fora do lugar, acusa as duas coisas.
+- **Alterados:** `sem-piscar-webkit.py` 14/14, com seis verificações novas no motor do Safari (acharam uma rolagem de 1 a 2 pontos causada pela seta, corrigida); `sem-piscar-chrome.cjs` 19/19 e `site-instalar-direto-chrome.cjs` 14/14, só com o texto esperado do iPhone trocado.
+- **Já existentes, sem alteração:** aviso de atualização 13/13, distribuição 13/13, alarme do descanso 30/30, atualização do site 8/8 e ajuste de tela aprovados.
+- **Obrigatórios** (não há pacote a verificar): autoteste 45/45; mecanismo real aprovado; oficiais 18/18 na referência; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno aprovada; manifesto, inventário e raiz (122 arquivos) conferem.
+
+**Não testado:** nenhum aparelho. O lugar da seta e a altura do menu nas outras telas são estimados pelo vídeo.
+
+**Publicar (depois de aprovado):** mesclar este PR e rodar “Publicar site do aluno” com `1.12.402` e o texto que já está no ar em “notas”; o SHA-256 do `index.html` deve passar de `ec8210a3c387d6e56b51015aed15983399bc09cd5c42df7531e57e68389af8a6` para `16b59dedb8725ce1a511a7fc30ee3ab3859dcadbdd326028875bb71026d8355c`. Depois, mesclar o `agenda-personal-distribuicao#7`, que entra no ar ao ser mesclado. A ordem inversa também funciona. **Conferir no iPhone:** o link abre direto em “Instale em 5 toques”, e a seta cai sobre o “•••”. **Reverter:** desfazer cada merge e publicar a `1.12.402` de novo.
+
+## 23/12/2026 (Claude) · Registro: link de instalar sem a entrada do app (#376), publicado no site do aluno
+
+- **#376:** aprovada pelo Tiago (“Pode publicar”, à pergunta se podia juntar a correção no GitHub e colocar o site no ar para todos os alunos), mesclada (`dbd5e47`) com as cinco verificações do CI aprovadas e publicada com a mesma 1.12.402 (“Publicar site do aluno”, execução 51361427207, sucesso, 23/12 às 14:54 UTC).
+- **Conferido no endereço real:** `index.html` com SHA-256 `ec8210a3c387d6e56b51015aed15983399bc09cd5c42df7531e57e68389af8a6`, o mesmo dos testes. `versao.json`, manifesto de instalação, ícones, `cadastro.html` e `avaliacoes.html` não mudaram, então quem já instalou não recebe aviso de versão nova. Pelo link, a tela de instalar é a primeira e a única (Chromium como iPhone e como Android; WebKitGTK como iPhone). Aberto como app instalado, “Área do aluno”.
+- **Mudou junto, porque publicar refaz o site inteiro:** `/api/android-installer` passa a oferecer ao app do professor o APK 1.217, a release mais recente (antes, 1.216). O Tiago foi avisado antes de aprovar e já tem o 1.217.
+- **Para a próxima publicação:** as novidades de `/api/manifest` vêm da entrada “notas” do fluxo. Republicar sem ela trocaria o texto escrito no botão Publicar pelo resumo do pacote; desta vez foi repetido o texto que já estava no ar.
+- **Falta validar:** iPhone e Android físicos.
+- **Reverter:** desfazer o merge do #376 e publicar a `1.12.402` de novo, com o mesmo texto em “notas”.
+- Só registro: nenhum arquivo de conteúdo, do site nem do Android muda.
+
+## 23/12/2026 (Claude) · Link de instalar sem mostrar a entrada do app (site do aluno, rascunho)
+
+- **Pedido do Tiago** (vídeo do iPhone e a última resposta de outro chat, que travou): “Vc pode arrumar pq o chat morreu”. O link de instalar mostra só as instruções; o app instalado mantém o login pelo Google; o endereço não muda. **Sem mesclar nem publicar:** depende da aprovação dele. O arquivo daquele chat não chegou ao GitHub; esta correção foi feita do zero.
+- **O que acontecia:** antes das instruções aparecia “Como deseja acessar?”, com os cartões Aluno e Professor e “Entrar com o Google”, já respondendo ao toque (0,23 s no vídeo).
+- **Causa:** a tela de instalar era o último bloco do `index.html` (4,1 MB), e o app mostra a entrada na metade do arquivo, assim que confirma que não há ninguém conectado. Quanto mais lenta a internet, mais tempo a tela errada fica.
+- **Versão:** nenhuma nova. Não cria pacote, não muda o APK nem bloco do app: só a montagem do site (`site-aluno/montar.cjs`, bloco `ap-site-aluno-instalar`).
+
+**O que muda:**
+1. O bloco passa para o `<head>`. Quando é para instalar, o resto do arquivo entra como texto escondido (`<plaintext>`): o app não carrega por trás e não consulta a conta.
+2. Safari: ele só desenha a página quando ela passa de 200 letras à vista ou acaba de baixar, e a tela do iPhone tem 188. Uma caixa de 1 px com pontos, atrás da tela e fora da leitura por voz, completa a conta. Sem isso a piscada viraria uma espera até o fim do download (medido no WebKit).
+3. Android: a tela aparece logo, com o botão apagado enquanto a página baixa (“Carregando…” depois de 1,2 s). Antes do fim do download o Chrome não oferece a instalação, e o toque só reabriria a página.
+4. Computador: ícone e nome desde o começo; antes, a entrada do app ficava à vista até 2,5 s depois do download.
+5. Corrigido junto, porque o item 3 o tornaria mais comum: quem confirmava a instalação em menos de 2,5 s via o “Pronto!” ser trocado pelos passos do menu.
+
+**O que não muda:** app aberto pelo ícone, `?navegador=1` (suporte) e `?cadastro=1` (cadastro público); manifesto, ícones e nome que o celular salva; `versao.json`, então quem já instalou não recebe aviso de versão nova. Tirando o bloco, o `index.html` montado é idêntico ao que está no ar. As 10 telas finais comparadas (iPhone pelo link, pela raiz, pequeno, deitado, cadastro, suporte e instalado; Android aos 0,9 e aos 3,2 s; computador) são iguais, pixel a pixel.
+
+**Medição** (site montado do pacote assinado 1.12.402; o de antes é, byte a byte, o que está no ar; velocidade já com a compressão, sem contar a demora do servidor):
+
+| Motor e internet | Tela errada à vista, antes → agora | Tela de instalar, antes → agora |
+|---|---|---|
+| Chromium, 5,5 Mb/s | 1,6 s → nunca | 3,4 → 0,05 s |
+| Chromium, 1,6 Mb/s | 5,5 s → nunca | 11,7 → 0,07 s |
+| WebKitGTK 2.52.6 (motor do Safari), 5,5 Mb/s | 1,6 s → nunca | 3,4 → 0,04 s |
+
+**Testes:**
+- **Novos** (`equipe/testes/navegador/site-instalar-direto/`; o CI não roda esta pasta): `sem-piscar-chrome.cjs` 19/19 e `sem-piscar-webkit.py` 8/8. Anotam a cada quadro o que está à vista. Com o bloco devolvido ao fim do arquivo, os dois acusam a entrada com o cartão Professor.
+- **Chromium em janela, sem simular nada:** a oferta de instalação continua chegando (1,75 s; antes, 1,77 s), sem erro de instalabilidade; o app instalado e aberto como app mostra “Área do aluno”, sem a tela de instalar.
+- **Já existentes:** `site-instalar-direto-chrome.cjs` 14/14, sem alteração; atualização do site 8/8, distribuição 13/13, alarme do descanso 30/30, ajuste de tela e música no descanso aprovados. `site-aviso-atualizacao-chrome.cjs` 13/13, **alterado**: abria o site como navegador e usava o app por trás da tela de instalar, que não existe mais; agora abre como app instalado. Com o site antigo também dá 13/13.
+- **Obrigatórios** (não há pacote a verificar): autoteste 45/45; mecanismo real, 294 verificações; oficiais 18/18 na referência; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno aprovada; manifesto, inventário e raiz (122 arquivos) conferem.
+
+**Não testado:** iPhone e Android físicos, e Firefox. O WebKitGTK é o motor do Safari no Linux, não o Safari do iPhone.
+
+**Publicar (depois de aprovado e mesclado):** Actions → “Publicar site do aluno” → `1.12.402`, a versão que já está no ar. Mesclar sozinho não publica, mas a próxima publicação do site, de qualquer versão, leva a correção. Conferência: SHA-256 do `index.html` no ar deve passar de `5cf61b839ab6373f812426ca9a25b019859df841d30ad1d60259de44f6bf583f` para `ec8210a3c387d6e56b51015aed15983399bc09cd5c42df7531e57e68389af8a6`. No iPhone, abrir o link de instalar (as instruções têm de ser a primeira tela do site) e depois abrir pelo ícone (“Área do aluno”). **Reverter:** desfazer o merge e publicar a `1.12.402` de novo.
+
+**Achados, não alterados:**
+- O app instalado também mostra “Como deseja acessar?” por um instante ao abrir (0,3 s, aos 35 s do vídeo). Mesma causa: a troca para “Área do aluno” está no fim do arquivo. É a tela de login, precisa de pedido próprio.
+- No iPhone do vídeo (iOS 26), “Compartilhar” fica dentro de “•••” e “Adicionar à Tela de Início” só aparece depois de “Ver Mais”. O passo 2 da tela diz “na barra do Safari”.
+- `instalar.html` do repositório `agenda-personal-distribuicao`: no iPhone, manda adicionar à Tela de Início antes do botão “Abrir site do aluno”. Quem segue na ordem salva a página errada.
+- Celular deitado ou tela baixa: o ícone fica cortado no alto da tela de instalar, sem como rolar até ele.
+
+## 23/12/2026 (Claude) · Sincronização sem travar: pacote 1.12.411/517 (aprovado, PR #378)
+
+- **Pedido do Tiago:** depois da auditoria de 23/12, “nós tem que resolver tudo todos os bo que tá dando”. **Aprovado por ele em 23/12/2026** (“Pode”) para mesclar e assinar. Ainda não instalado nem testado no Xiaomi.
+- **O Financeiro não muda.** A primeira versão deste rascunho (SHA-256 `de5a8cae…`) deixava um pagamento só quando a mesma mensalidade fosse paga em dois aparelhos (item 2 da auditoria). O Tiago explicou no mesmo dia que a baixa é sempre dada no APK: o caso não acontece no uso dele e a regra saiu.
+- **Arquivo:** `AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json`, 22.014.894 bytes, SHA-256 `e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e`, gerado por `tools/gerar-411.cjs` sobre a referência 1.12.410/516.
+- **Blocos:** só `professor.html / ap-teacher-sync-core` e `panel-reference-layout`. `index.html`, `cadastro.html` e `avaliacoes.html` ficam iguais, byte a byte; o site dos alunos não muda. É pacote completo porque nenhum dos dois blocos pertence a uma área do `UpdateAreaPatch`, e as duas partes vão juntas pelo mesmo motivo: separadas, seriam dois pacotes de 22 MB, duas assinaturas e duas instalações.
+- **Substitui o #375** (“Marcar pago”), que não deve ser mesclado junto: esta correção cobre o botão e mais 15 ações.
+
+**O que muda** (entre parênteses, o item da auditoria):
+1. **O que o professor salva vai para a conta na hora.** Só avisava a sincronização quem passava por `save()` ou `commitWorkoutChange()`. Medido com os formulários reais, 16 ações esperavam a consulta de 30 s: aula nova, aula editada, reposição excluída, limites e modo dos horários de atendimento, WhatsApp, tipo e local do aluno, Marcar pago, Pix conferido, dados do comprovante apagados, marcar e retirar atraso, cadastro por link aprovado, PDF de treino apagado e endereço de instalação. Agora quem avisa é a própria gravação no aparelho. Cronômetro, descanso e séries continuam sem avisar.
+2. **Salvar e sair do aplicativo.** Sair em menos de 1 s depois de salvar deixava a mudança parada até o professor voltar, em qualquer tela (defeito também da 1.12.410, achado aqui). Agora ela vai ao sair; sem internet, vai quando a internet voltar.
+3. **Mudanças seguidas vão juntas,** no máximo um envio a cada 15 s; a primeira sai na hora (item 5, só em parte: cada envio continua levando a agenda inteira). “Sincronizar agora”, a consulta de 30 s e sair do aplicativo não esperam.
+4. **Envio aceito pela conta sem o aparelho ficar sabendo** (item 6): na volta ele reconhece a própria cópia. Antes podia pedir uma escolha contra ele mesmo, ou trazer de volta um registro apagado logo depois.
+5. **Treino ou tela de edição aberta:** o que é salvo vai para a conta mesmo com algo para receber. Receber continua esperando; nada é aplicado por cima do que está aberto.
+6. **Escolha só quando é do professor.** Fora do Financeiro, horas que o aplicativo grava sozinho, favoritos e vagas recusadas de dois aparelhos são reunidos sem perguntar. Quando a escolha é necessária, um aviso conta que a sincronização parou, e a janela diz de quem é, o que mudou e os dois valores.
+7. **Etiqueta Presencial/Online das próximas aulas** (item 7): inteira nos dois temas, de 360 a 430 px, com nome curto e comprido. Um nome comprido também cortava no Roxo Profundo.
+
+**Medição** (dados fictícios, Chromium, conta simulada sem atraso de rede: na internet de verdade soma-se o tempo de subir o arquivo; não é o aparelho dele):
+
+| Situação | 1.12.410 | 1.12.411 |
+|---|---|---|
+| As 16 ações do item 1 | até 30 s | 1,1 a 1,4 s |
+| Marcar pago com um treino aberto e algo para receber | só depois do treino | 1,1 s |
+| Marcar pago e sair do aplicativo 0,2 s depois | só quando ele volta | 0,2 a 0,6 s |
+| Marcar atraso no APK, sair e abrir o app presencial: o aluno some de lá (com demora de rede de 150 ms por pedido) | só depois de voltar ao APK | 2,1 s |
+| Quatro mensalidades marcadas em 16 s (agenda de 1 MB) | 1 envio, 1,8 MB, até 30 s depois | 2 envios, 3,6 MB: a primeira na hora, as outras 15 s depois |
+| Três gravações por `save()` em 6 s | 3 envios | 2 envios |
+
+**Testes próprios** (`equipe/testes/sincronizacao-sem-travar/` e `equipe/testes/navegador/sincronizacao-sem-travar/`; o CI não roda estas pastas):
+- **Página real no Chromium:** 123 verificações em 17 cenas, com 22 ações feitas pelos formulários e botões reais e a 1.12.410 de controle; 15 defeitos de propósito, todos acusados. O que fica gravado, dito na tela e agendado no celular é igual ao da 1.12.410.
+- **Nada se perde:** 4.500 roteiros sorteados, 113 mil registros. São 1.800 com dois APKs, 2.200 com o app presencial (1.200 na página montada sobre este pacote e 1.000 na que está no ar, `4be33df7…3f35`) e 500 só pelo caminho automático (relógio, sair do app, voltar, ficar sem internet, o Android fechar).
+- **O pior caso de juntar mudanças:** a baixa espera os 15 s e o Android mata o app sem aviso. Ao reabrir, ela vai sozinha para a conta, uma vez só.
+- **Financeiro igual:** 10 casos de pagamento, atraso, comprovante e despesa mexidos em dois aparelhos pedem a mesma escolha e dão o mesmo resultado da 1.12.410.
+- **Reunião, aparelhos, instantes e caminho automático:** 64/64, com 14 defeitos de propósito e a 1.12.410 de controle. Os testes da sincronização leve continuam 31/31; os quatro comportamentos mudados de propósito ficam desligados na comparação passo a passo com a versão anterior.
+- **Um defeito desta correção, achado e corrigido antes de abrir o PR:** guardar a base antes de receber fazia o app presencial se achar em dia e só receber na mudança seguinte. Virou teste fixo.
+
+**Obrigatórios e vizinhos, com este pacote:** `verificar-pacote` aprovado nos modos PR e assinatura, com os 2 blocos autorizados; autoteste 46/46; mecanismo real 292; oficiais 18/18; funcionalidades sem falha (2 avisos antigos); raiz 123 arquivos.
+- Vizinhos: marcas de exclusão 13/13; servidor-firebase 17/17; integração 1.12.388, backup 383 e backup 384 aprovados; backup no navegador 16 casos (os 4 achados são os mesmos da 1.12.410); horário ocupado 65/65, 57/57 e 69/69; trava entre janelas 18/18; sincronização leve, os 7 roteiros; teste do #375 33/33.
+- Roteiros antigos que faziam mudanças seguidas em menos de 15 s tiveram a espera ajustada (o de `sincronizacao-leve` neste PR; os outros só na conferência). Exclusão 360, exclusões 386 e lista de aprovação falham só onde se comparam com versões antigas.
+
+**Limites:**
+- Xiaomi não testado. O Android pode encerrar o aplicativo antes de o envio terminar; nesse caso a mudança vai na próxima abertura, como antes.
+- O aparelho que recebe continua consultando a conta a cada 30 s, ou ao abrir.
+- O tamanho de cada envio não diminui (cerca de 1,8 MB para uma agenda de 1 MB). Isso muda a forma de gravar na conta e pede aprovação própria.
+- Se outro aparelho enviar antes de o interrompido voltar, ele não reconhece mais o próprio envio: um registro apagado logo depois pode voltar, e um campo mudado de novo pode pedir uma escolha. Nada se perde. O app presencial não reconhece o próprio envio (a página refaz o que manda) e segue como hoje.
+
+**Dependências e ordem:** parte da referência 1.12.410/516, sem pacote no meio. O app presencial que está no ar (#350) funciona com este pacote no APK, conferido com a página exata; nele, as ações do item 1 só ficam rápidas quando a página for montada de novo sobre o pacote assinado (os quatro ganchos encaixam). Quem só venceu, sem o atraso marcado, continua aparecendo no presencial até a correção da página dele (branch `claude/presencial-nao-pago`), que não depende deste pacote. O #373 (registro da 1.12.410 instalada) mexe nos mesmos arquivos gerados: quem entrar depois regenera `gerar-manifesto.cjs` e `relatorio.cjs`. A entrada da 1.12.410 pedia para não guardar a base antes de aplicar; aqui ela é guardada antes, mas relida e comparada na hora de aplicar.
+
+**Instalar (depois de aprovado e assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.411, em todos os aparelhos do professor. **Reverter:** “Restaurar versão anterior”. Nenhum dado muda de formato.
 
 ## 23/12/2026 (Claude) · Registro: sincronização mais leve (1.12.410/516) aprovada e assinada
 
@@ -174,6 +321,24 @@ Mediana de quatro medições alternadas de cada versão (três com o app parado)
 **Ordem:** o #369 já está na `main`; o #371 (registro da instalação do #368) entra depois deste. Quem instalar este pacote já recebe o horário ocupado. Se outra correção for assinada antes deste, ele precisa ser refeito com ela dentro, com número novo: pacote completo substitui tudo, sem avisar.
 
 **Instalar (depois de aprovado e assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. **Em todos os aparelhos do professor:** versões diferentes convivem, mas o aparelho que ficar na anterior continua com os três defeitos quando é ele que envia. As correções instaladas uma a uma continuam funcionando, mas passam a fazer parte do pacote e deixam de aparecer para desinstalar separadamente. **Reverter:** “Restaurar versão anterior”. Nenhum dado muda de formato.
+
+## 23/12/2026 (Claude) · CI: o teste das marcas de exclusão deixa de ser pulado e passa a impedir a mesclagem (proposto)
+
+- **Origem:** relatório de auditoria enviado pelo Tiago em 23/12/2026, item 3: o fluxo de backup fica verde sem conferir as exclusões. PR em rascunho, branch `claude/clever-albattani-ea2aod`; relatório em `equipe/relatorios/2026-12-23-claude-ci-marcas-de-exclusao.md`.
+- **O defeito:** em `testar-backup-dados.yml`, o passo só rodava se a raiz tivesse, ao mesmo tempo, um 1.12.386 e um 1.12.388. O 1.12.386 não está na raiz da `main`. Das 80 execuções do fluxo, 68 chegaram a esse passo: 67 pularam em verde e 1 testou (18/12).
+- **Tirar só a condição não resolvia:** sem ela, o teste rodava sobre o 1.12.388, não sobre a referência, e usava como controle “sem marcas” a própria referência, que já as tem: 12 de 13. E o job `navegador` não é obrigatório na regra da `main` (só `regressao` e `fumaca` são): nem o vermelho impediria a mesclagem.
+- **O que muda:**
+  - `modelo-marcas.test.cjs` testa a referência do manifesto, com a 1.12.382 (último pacote assinado sem as marcas) de controle. Arquivo ausente ou controle que já tem as marcas reprova.
+  - `testar-backup-dados.yml`: o passo não tem mais condição.
+  - `verificar-regressao.yml` (job obrigatório): passo novo com `modelo-marcas`, `nada-se-perde` e `ponte`, na referência e em cada pacote completo do PR. São os três porque cada um acusa um defeito que os outros não acusam (provas abaixo). Exige 33 testes aprovados, como o relatório propunha: o Node ignora em silêncio um arquivo de teste que não existe. Correção por área fica de fora: não alcança `ap-teacher-sync-core`, `ap-servidor-firebase` nem `ap-exclusoes-marcas`. Custa cerca de 25 s por pacote.
+  - Com isso deixam de valer as anotações da seção acima de que o CI pula as marcas e não roda a pasta `sincronizacao-leve`. `modelo` e `aparelhos` continuam fora: exigem resultado igual ao da 1.12.409 e reprovariam uma mudança legítima da sincronização.
+- **Provas (texto exato do passo, extraído do YAML):** referência e 1.12.410 aprovadas, 33/33 cada; correção por área ignorada com aviso. Reprovam: pacote sem o filtro das marcas (só `modelo-marcas` acusa) e, com um dos três defeitos da 1.12.410 de volta, o do aluno excluído com pagamento (só `ponte`), o do registro salvo durante a leitura e o da gravação durante o envio (só `nada-se-perde`); também a 1.12.382, um arquivo truncado, um arquivo de teste ausente (27 de 33) e um teste pulado (32 de 33). O passo `#329` de `testar-integracao-388.yml`, que também estava em 12 de 13 por causa do controle, volta a 13/13 sem mudança nele.
+- **Não muda:** pacotes, páginas, regras do Firebase, fluxo de assinatura, referência e canônico. **Reverter:** desfazer o commit.
+
+## 23/12/2026 (Claude) · Achado, sem correção: etiqueta cortada em “Próximas aulas” no Metal 3D TL
+
+- Reproduzido na 1.12.410: “Presencial” e também “Online” saem cortados de 4 a 16 px nas larguras de 384 a 412 px. Em 430 px ou mais e em 375 px ou menos, não. O Roxo Profundo 3D não corta em nenhuma.
+- **Causa:** a linha não quebra. O Roxo Profundo 3D tem `flex-wrap:wrap` em `.home-upcoming-row`; o Metal 3D TL não. Com essa única regra (ensaio fora do repositório), nenhuma das oito larguras testadas corta. Cabe em correção por área (`professor`).
 
 ## 22/12/2026 (Claude) · Registro: horário ocupado quando o aluno paga (#368) assinado e instalado
 
