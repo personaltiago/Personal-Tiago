@@ -13,6 +13,14 @@
 - **Provas (texto exato do passo, extraído do YAML):** referência e 1.12.410 aprovadas, 33/33 cada; correção por área ignorada com aviso. Reprovam: pacote sem o filtro das marcas (só `modelo-marcas` acusa) e, com um dos três defeitos da 1.12.410 de volta, o do aluno excluído com pagamento (só `ponte`), o do registro salvo durante a leitura e o da gravação durante o envio (só `nada-se-perde`); também a 1.12.382 e um arquivo truncado. O passo `#329` de `testar-integracao-388.yml`, que também estava em 12 de 13 por causa do controle, volta a 13/13 sem mudança nele.
 - **Não muda:** pacotes, páginas, regras do Firebase, fluxo de assinatura, referência e canônico. **Reverter:** desfazer o commit.
 
+## 23/12/2026 (Claude) · Achado, sem correção: a baixa do Financeiro só vai para a conta na consulta de 30 s
+
+- **O que acontece:** “Marcar pago”, “Marcar atraso” e “Retirar atraso” gravam no aparelho por `commitFinanceChange`, que não passa por `save()` nem avisa a sincronização. Uma mudança de telefone chega à conta em cerca de 1,1 s; a baixa não sai em 6 s, só na consulta de 30 s ou quando o app volta à tela. Igual na 1.12.382, na 1.12.409 e na 1.12.410: é antigo, não veio da sincronização leve. Nada se perde no aparelho.
+- **Consequência, com internet:** baixa no celular, app fechado em seguida, outro aparelho aberto. O segundo ainda mostra a mensalidade em aberto; marcada de novo, vira pagamento repetido e pede uma escolha no primeiro. Enquanto a escolha não é feita, as mudanças seguintes do primeiro aparelho não chegam à conta.
+- **O que já protege:** o Financeiro mostra “Vencimentos com pagamento repetido”, e “Manter este” corrige o total sem apagar o registro.
+- **Ensaio fora do repositório:** três linhas em `ap-pix-receipt` (área `pagamentos`: cabe em correção por área) avisam a sincronização depois de gravar. A baixa chega em 1,0 s, o segundo aparelho já mostra o pagamento e não há repetição nem escolha. Custo: em cinco baixas seguidas a agenda é enviada cinco vezes, em vez de uma.
+- **Depende do Tiago:** mexe no Financeiro e na sincronização. Medido no Chromium com dados fictícios; aparelho não testado.
+
 ## 23/12/2026 (Claude) · Registro: sincronização mais leve (1.12.410/516) aprovada e assinada
 
 - **#370:** aprovada pelo Tiago (“Pode”, à pergunta se podia ser mesclada, o que dispara a assinatura), mesclada (`79cef60`) com as quatro verificações do CI aprovadas e assinada (execução 51245573787, `conteudo-51245573787-1`, 22.001.219 bytes, SHA-256 `f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
