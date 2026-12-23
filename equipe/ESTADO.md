@@ -1,5 +1,18 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · Registro: “Marcar pago”, Inativos e treino do presencial validados pelo Tiago
+
+- **Evidência:** quatro prints do Tiago, de 23/12/2026 às 17:19 e 17:20, e a confirmação dele em seguida: “ele pagou foi desbloqueado na hora tá tudo certo perfeito”. Os prints não entram no repositório, porque mostram alunos.
+  - App presencial em Inativos: o aluno que venceu com “Pagamento pendente”, “Venceu em 22/12/2026 · 1 dia” e o cadeado. Tocar nele mostra “Treino bloqueado até você marcar pago no aplicativo do professor.” e não abre a ficha.
+  - APK, Financeiro, às 17:20: o mesmo aluno com vencimento em 22/01/2027, depois de “Marcar pago”.
+  - App presencial, “Atualizado às 17:20”: o aluno de volta em Ativos, com a ficha.
+- **Treino de verdade, à noite do mesmo dia (sem print):** “os pesos que eu coloquei é tudo foi atualizado do aplicativo roxo para o verde e eu tinha testado claro que nem eu quando eu atualizo no verde vai para o roxo”. Roxo é o presencial; verde, o APK. Ele não disse se apagou a tela logo depois de finalizar, nem o que mudou no APK além do pagamento.
+- **Versão instalada, agora com print:** às 19:11, a tela “Atualizar aplicativo” do APK mostra “Versão instalada: 1.12.411”. Era a evidência que faltava no registro anterior.
+- **O que fica validado no aparelho:** a página `05cf62ac…03ef` do presencial (#382 e #384), com o treino e os pesos chegando ao APK; e, da 1.12.411, marcar pago no APK, sair do app e já encontrar a mudança no presencial.
+- **Falta validar no aparelho:** o treino finalizado com a tela apagada em seguida (não relatado); atraso e aula mudados no APK (não relatados um a um); engasgos com o app parado.
+- **1.12.410/516:** passa a constar como instalada, com a confirmação que o Tiago deu em 23/12/2026 (“instalei a 1.12.410, pode registrar como instalada”) e que só estava no #373. Também só estava lá: antes da assinatura, o conteúdo esperado do aparelho (1.12.390 mais as 17 correções por área instaladas depois dela) foi comparado com o pacote 1.12.410, e só mudavam os dois blocos da sincronização, sem sair nada. O #373 fica superado, porque poria a 1.12.410 como canônico no lugar da 1.12.411, e é fechado com a aprovação do Tiago (“Pode”).
+- Só registro: nenhum arquivo de conteúdo, dos sites nem do Android muda.
+
 ## 23/12/2026 (Claude) · Registro: sincronização sem travar (1.12.411/517) assinada e instalada, e app presencial publicado
 
 - **#378:** aprovada pelo Tiago (“Pode”, à pergunta se a atualização do verde podia entrar no projeto principal, o que gera o arquivo assinado), mesclada (`bdd3dff`) com as quatro verificações do CI aprovadas e assinada (execução 51404840685, `conteudo-51404840685-1`, 22.015.259 bytes, SHA-256 `e2f77cb0761e2f845f88a0cfe59349bd63714249370f505bb6e5d49b91a47551`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
@@ -156,7 +169,7 @@
 
 - **#370:** aprovada pelo Tiago (“Pode”, à pergunta se podia ser mesclada, o que dispara a assinatura), mesclada (`79cef60`) com as quatro verificações do CI aprovadas e assinada (execução 51245573787, `conteudo-51245573787-1`, 22.001.219 bytes, SHA-256 `f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
 - **Passa a ser a referência:** 1.12.410/516; a próxima livre é 1.12.411/517. Pacote montado da 1.12.409 perderia as três correções da sincronização.
-- **Instalação ainda não confirmada.** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. Em todos os aparelhos do professor: o que ficar na versão anterior continua com os três defeitos quando é ele que envia.
+- **Instalação: confirmada depois (registro no topo).** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. Em todos os aparelhos do professor: o que ficar na versão anterior continua com os três defeitos quando é ele que envia.
 - **App presencial (#350):** já pode ser refeito sobre esta referência. Até lá, a página publicada continua com o defeito quando é ela que envia (ver a seção abaixo).
 - **#371** (instalação do #368): entrou logo depois deste registro, já sobre a 1.12.410.
 - **Falta validar no aparelho:** engasgos com o app aberto e parado, ao abrir o teclado e ao voltar para o app; e uma mudança feita num aparelho aparecendo no outro. Xiaomi não testado.
