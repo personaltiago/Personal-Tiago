@@ -1,5 +1,11 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · Passo a passo do iPhone validado pelo Tiago
+
+- **iPhone (iOS):** confirmado pelo Tiago depois da publicação: “Teste no iOS efetuado perfeito funcionou”.
+- **Android:** confirmado pelo Tiago: “No Android funcionou perfeitamente”.
+- **Sem confirmação em aparelho:** os outros caminhos (iOS 27, até o iOS 18, iPad, Chrome e dentro de outros aplicativos), a não ser que o aparelho dele seja um deles. O do vídeo era iOS 26.
+
 ## 23/12/2026 (Claude) · Registro: passo a passo do iPhone publicado (site do aluno e página do link)
 
 - **Autorização do Tiago:** “Pode publicar primeiro o site do aluno e depois a página do link. Mantenha o Android intacto e confira os dois endereços após a publicação.”
