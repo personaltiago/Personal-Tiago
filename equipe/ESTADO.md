@@ -1,5 +1,16 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · App presencial refeito sobre a 1.12.410/516 (NÃO publicado)
+
+- Pedido do Tiago: a página no ar (SHA-256 `5b666c22…e35b`, sobre 1.12.395/501) usa a sincronização antiga e pode desfazer na conta a carga mudada no APK durante um envio. A correção do #370 vem com a base nova.
+- **Página nova: SHA-256 `4be33df7…3f35`. Falta a aprovação do Tiago para publicar**; `PUBLICAR.txt` continua com a página que está no ar.
+- `montar-site.cjs`: ajustado o ponto da função E do `ap-feedback-teacher`; os 4 do `ap-teacher-sync-core` encaixam sem mudança.
+- `conta-presencial.js`, só a parte dos feedbacks: saiu o intervalo próprio de 15 min. Desde a 1.12.400 o painel já espaça as buscas, e os dois juntos deixavam os feedbacks sem chegar nos primeiros 15 min de cada abertura. Durante o treino continua sem buscar.
+- **Visual:** com os dois temas (#364), a primeira abertura passa qualquer cor salva para o Roxo Profundo. Escolher outra cor depois funciona e fica salvo.
+- Não mudam: descanso, cronômetros, entrada na conta, regras, site dos alunos, APK.
+- Testes na página nova: `nada-se-perde-presencial.cjs` 4/4, "núcleo COM a correção"; `sincronizacao-leve-chrome.cjs --so=presencial` aprovado; `conta-chrome.cjs` 116/116 (`--controle` reprova em treino e junção, como deve); `presencial-chrome.cjs` 14/14; raiz 122/122. Xiaomi não testado.
+- Reverter: voltar `montar-site.cjs` e `conta-presencial.js` ao commit `b34f21c` e a base ao manifesto anterior; no ar nada mudou.
+
 ## 22/12/2026 (Claude) · App presencial: logo da abertura sem salto
 
 - Relato do Tiago, com vídeo: na entrada o logo dá "uma expandido numa piscada para o lado"; pediu que ele aumente e já abra a tela.

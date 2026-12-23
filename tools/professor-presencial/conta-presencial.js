@@ -176,11 +176,12 @@
   }
 
   // ---------- Feedbacks dos alunos ----------
-  // O painel é o do APK (ap-feedback-teacher); aqui fica a ligação dele com a conta. No APK ele relê tudo de todos os alunos a cada
-  // 30 s; aqui, nunca durante o treino, a cada 15 min com o painel fechado e a cada 2 min com ele aberto. "Atualizar" busca na hora.
+  // O painel é o do APK (ap-feedback-teacher); aqui fica a ligação dele com a conta. Desde a 1.12.400 é o próprio painel que
+  // espaça as buscas (15 min fechado, 2 min aberto, 10 s de calma ao abrir); um segundo controle aqui gastava a vez da primeira busca.
+  // Este app só acrescenta: nada durante o treino, nem envio. A cópia lida vale um pouco menos que o intervalo do painel, para não o
+  // atrasar. "Atualizar" busca na hora.
   const SERVIDOR = 'https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site', MIN = 60000, lidos = new Map();
   const painelAberto = () => $('apFeedbackTeacher')?.open === true;
-  let ultimaBusca = 0;
   async function pedirFeedback(rota, corpo) {
     const dono = usuario, r = await rede(SERVIDOR + rota, {method: 'POST', headers: {Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json'}, body: JSON.stringify(corpo), cache: 'no-store', signal: AbortSignal.timeout?.(20000)});
     const d = await r.json().catch(() => { throw Error('O serviço não respondeu. Tente novamente com conexão.'); });
@@ -196,7 +197,7 @@
       return i;
     },
     async inbox(uid) {
-      const antes = lidos.get(uid); if (antes && Date.now() - antes.em < (painelAberto() ? 2 : 15) * MIN) return antes.itens;
+      const antes = lidos.get(uid); if (antes && Date.now() - antes.em < (painelAberto() ? 1 : 14) * MIN) return antes.itens;
       const itens = new Map(); let cursor = null, n = 0;
       do {
         const r = await pedirFeedback('/api/feedback-inbox', {uid, cursor, includeOnline: true});
@@ -210,10 +211,7 @@
   });
   // Chamado pelo painel antes de cada atualização automática (montar-site.cjs).
   function adiarFeedback() {
-    if (treinando() || !recebido()) return true;
-    if (lista(state.workoutFeedbackRequests).some(f => modelo.uid(f.uid) && f.status !== 'sent' && !f.response)) return false;
-    if (Date.now() - ultimaBusca < 15 * MIN) return true;
-    ultimaBusca = Date.now(); return false;
+    return treinando() || !recebido();
   }
   $('apFeedbackTeacherRefresh')?.addEventListener('click', () => lidos.clear(), true);
   $('apFeedbackTeacher')?.addEventListener('close', () => { if (novidade || pendente()) global.APTeacherSync?.sync(); });

@@ -20,7 +20,8 @@ const GANCHOS = {'ap-teacher-sync-core': [
 ],
 // Painel de feedbacks: a atualização automática pergunta antes, para não pesar no treino.
 'ap-feedback-teacher': [
-  ['async function E(t=!0){if(!n()||r||!o())return;', 'if(!t&&window.APPresencialConta?.adiarFeedback())return;', 'depois']
+  // Desde a 1.12.400 a E tem uma linha própria para quando já está buscando (repetir); o adiamento entra depois dela.
+  ['async function E(t=!0){if(!n()||!o())return;if(r)return void(repetir=repetir||t);', 'if(!t&&window.APPresencialConta?.adiarFeedback())return;', 'depois']
 ]};
 function ganchos(html) {
   for (const [id, pontos] of Object.entries(GANCHOS)) {
