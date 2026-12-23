@@ -168,6 +168,9 @@ const CADEIA = [
   // Pacote completo porque ap-servidor-firebase e ap-teacher-sync-core não pertencem a nenhuma área do UpdateAreaPatch. Só professor.html muda.
   // PR #370, assinado (execução 51245573787), instalação ainda não confirmada.
   ['1.12.410', 'AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json', 'c3eaebf262112c03b3d7532f40601240edb6c52369aa1b0b15bca0a21c825ce3', 'main'],
+  // Gerado pelo Claude (23/12/2026, tools/gerar-411.cjs): a referência 1.12.410 com a sincronização sem travar e a etiqueta das próximas aulas.
+  // Pacote completo porque ap-teacher-sync-core e panel-reference-layout não pertencem a nenhuma área do UpdateAreaPatch. Só professor.html muda.
+  ['1.12.411', 'AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json', 'e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

@@ -77,6 +77,56 @@
 - `instalar.html` do repositório `agenda-personal-distribuicao`: no iPhone, manda adicionar à Tela de Início antes do botão “Abrir site do aluno”. Quem segue na ordem salva a página errada.
 - Celular deitado ou tela baixa: o ícone fica cortado no alto da tela de instalar, sem como rolar até ele.
 
+## 23/12/2026 (Claude) · Sincronização sem travar: pacote 1.12.411/517 (aprovado, PR #378)
+
+- **Pedido do Tiago:** depois da auditoria de 23/12, “nós tem que resolver tudo todos os bo que tá dando”. **Aprovado por ele em 23/12/2026** (“Pode”) para mesclar e assinar. Ainda não instalado nem testado no Xiaomi.
+- **O Financeiro não muda.** A primeira versão deste rascunho (SHA-256 `de5a8cae…`) deixava um pagamento só quando a mesma mensalidade fosse paga em dois aparelhos (item 2 da auditoria). O Tiago explicou no mesmo dia que a baixa é sempre dada no APK: o caso não acontece no uso dele e a regra saiu.
+- **Arquivo:** `AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json`, 22.014.894 bytes, SHA-256 `e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e`, gerado por `tools/gerar-411.cjs` sobre a referência 1.12.410/516.
+- **Blocos:** só `professor.html / ap-teacher-sync-core` e `panel-reference-layout`. `index.html`, `cadastro.html` e `avaliacoes.html` ficam iguais, byte a byte; o site dos alunos não muda. É pacote completo porque nenhum dos dois blocos pertence a uma área do `UpdateAreaPatch`, e as duas partes vão juntas pelo mesmo motivo: separadas, seriam dois pacotes de 22 MB, duas assinaturas e duas instalações.
+- **Substitui o #375** (“Marcar pago”), que não deve ser mesclado junto: esta correção cobre o botão e mais 15 ações.
+
+**O que muda** (entre parênteses, o item da auditoria):
+1. **O que o professor salva vai para a conta na hora.** Só avisava a sincronização quem passava por `save()` ou `commitWorkoutChange()`. Medido com os formulários reais, 16 ações esperavam a consulta de 30 s: aula nova, aula editada, reposição excluída, limites e modo dos horários de atendimento, WhatsApp, tipo e local do aluno, Marcar pago, Pix conferido, dados do comprovante apagados, marcar e retirar atraso, cadastro por link aprovado, PDF de treino apagado e endereço de instalação. Agora quem avisa é a própria gravação no aparelho. Cronômetro, descanso e séries continuam sem avisar.
+2. **Salvar e sair do aplicativo.** Sair em menos de 1 s depois de salvar deixava a mudança parada até o professor voltar, em qualquer tela (defeito também da 1.12.410, achado aqui). Agora ela vai ao sair; sem internet, vai quando a internet voltar.
+3. **Mudanças seguidas vão juntas,** no máximo um envio a cada 15 s; a primeira sai na hora (item 5, só em parte: cada envio continua levando a agenda inteira). “Sincronizar agora”, a consulta de 30 s e sair do aplicativo não esperam.
+4. **Envio aceito pela conta sem o aparelho ficar sabendo** (item 6): na volta ele reconhece a própria cópia. Antes podia pedir uma escolha contra ele mesmo, ou trazer de volta um registro apagado logo depois.
+5. **Treino ou tela de edição aberta:** o que é salvo vai para a conta mesmo com algo para receber. Receber continua esperando; nada é aplicado por cima do que está aberto.
+6. **Escolha só quando é do professor.** Fora do Financeiro, horas que o aplicativo grava sozinho, favoritos e vagas recusadas de dois aparelhos são reunidos sem perguntar. Quando a escolha é necessária, um aviso conta que a sincronização parou, e a janela diz de quem é, o que mudou e os dois valores.
+7. **Etiqueta Presencial/Online das próximas aulas** (item 7): inteira nos dois temas, de 360 a 430 px, com nome curto e comprido. Um nome comprido também cortava no Roxo Profundo.
+
+**Medição** (dados fictícios, Chromium, conta simulada sem atraso de rede: na internet de verdade soma-se o tempo de subir o arquivo; não é o aparelho dele):
+
+| Situação | 1.12.410 | 1.12.411 |
+|---|---|---|
+| As 16 ações do item 1 | até 30 s | 1,1 a 1,4 s |
+| Marcar pago com um treino aberto e algo para receber | só depois do treino | 1,1 s |
+| Marcar pago e sair do aplicativo 0,2 s depois | só quando ele volta | 0,2 a 0,6 s |
+| Marcar atraso no APK, sair e abrir o app presencial: o aluno some de lá (com demora de rede de 150 ms por pedido) | só depois de voltar ao APK | 2,1 s |
+| Quatro mensalidades marcadas em 16 s (agenda de 1 MB) | 1 envio, 1,8 MB, até 30 s depois | 2 envios, 3,6 MB: a primeira na hora, as outras 15 s depois |
+| Três gravações por `save()` em 6 s | 3 envios | 2 envios |
+
+**Testes próprios** (`equipe/testes/sincronizacao-sem-travar/` e `equipe/testes/navegador/sincronizacao-sem-travar/`; o CI não roda estas pastas):
+- **Página real no Chromium:** 123 verificações em 17 cenas, com 22 ações feitas pelos formulários e botões reais e a 1.12.410 de controle; 15 defeitos de propósito, todos acusados. O que fica gravado, dito na tela e agendado no celular é igual ao da 1.12.410.
+- **Nada se perde:** 4.500 roteiros sorteados, 113 mil registros. São 1.800 com dois APKs, 2.200 com o app presencial (1.200 na página montada sobre este pacote e 1.000 na que está no ar, `4be33df7…3f35`) e 500 só pelo caminho automático (relógio, sair do app, voltar, ficar sem internet, o Android fechar).
+- **O pior caso de juntar mudanças:** a baixa espera os 15 s e o Android mata o app sem aviso. Ao reabrir, ela vai sozinha para a conta, uma vez só.
+- **Financeiro igual:** 10 casos de pagamento, atraso, comprovante e despesa mexidos em dois aparelhos pedem a mesma escolha e dão o mesmo resultado da 1.12.410.
+- **Reunião, aparelhos, instantes e caminho automático:** 64/64, com 14 defeitos de propósito e a 1.12.410 de controle. Os testes da sincronização leve continuam 31/31; os quatro comportamentos mudados de propósito ficam desligados na comparação passo a passo com a versão anterior.
+- **Um defeito desta correção, achado e corrigido antes de abrir o PR:** guardar a base antes de receber fazia o app presencial se achar em dia e só receber na mudança seguinte. Virou teste fixo.
+
+**Obrigatórios e vizinhos, com este pacote:** `verificar-pacote` aprovado nos modos PR e assinatura, com os 2 blocos autorizados; autoteste 46/46; mecanismo real 292; oficiais 18/18; funcionalidades sem falha (2 avisos antigos); raiz 123 arquivos.
+- Vizinhos: marcas de exclusão 13/13; servidor-firebase 17/17; integração 1.12.388, backup 383 e backup 384 aprovados; backup no navegador 16 casos (os 4 achados são os mesmos da 1.12.410); horário ocupado 65/65, 57/57 e 69/69; trava entre janelas 18/18; sincronização leve, os 7 roteiros; teste do #375 33/33.
+- Roteiros antigos que faziam mudanças seguidas em menos de 15 s tiveram a espera ajustada (o de `sincronizacao-leve` neste PR; os outros só na conferência). Exclusão 360, exclusões 386 e lista de aprovação falham só onde se comparam com versões antigas.
+
+**Limites:**
+- Xiaomi não testado. O Android pode encerrar o aplicativo antes de o envio terminar; nesse caso a mudança vai na próxima abertura, como antes.
+- O aparelho que recebe continua consultando a conta a cada 30 s, ou ao abrir.
+- O tamanho de cada envio não diminui (cerca de 1,8 MB para uma agenda de 1 MB). Isso muda a forma de gravar na conta e pede aprovação própria.
+- Se outro aparelho enviar antes de o interrompido voltar, ele não reconhece mais o próprio envio: um registro apagado logo depois pode voltar, e um campo mudado de novo pode pedir uma escolha. Nada se perde. O app presencial não reconhece o próprio envio (a página refaz o que manda) e segue como hoje.
+
+**Dependências e ordem:** parte da referência 1.12.410/516, sem pacote no meio. O app presencial que está no ar (#350) funciona com este pacote no APK, conferido com a página exata; nele, as ações do item 1 só ficam rápidas quando a página for montada de novo sobre o pacote assinado (os quatro ganchos encaixam). Quem só venceu, sem o atraso marcado, continua aparecendo no presencial até a correção da página dele (branch `claude/presencial-nao-pago`), que não depende deste pacote. O #373 (registro da 1.12.410 instalada) mexe nos mesmos arquivos gerados: quem entrar depois regenera `gerar-manifesto.cjs` e `relatorio.cjs`. A entrada da 1.12.410 pedia para não guardar a base antes de aplicar; aqui ela é guardada antes, mas relida e comparada na hora de aplicar.
+
+**Instalar (depois de aprovado e assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.411, em todos os aparelhos do professor. **Reverter:** “Restaurar versão anterior”. Nenhum dado muda de formato.
+
 ## 23/12/2026 (Claude) · Registro: sincronização mais leve (1.12.410/516) aprovada e assinada
 
 - **#370:** aprovada pelo Tiago (“Pode”, à pergunta se podia ser mesclada, o que dispara a assinatura), mesclada (`79cef60`) com as quatro verificações do CI aprovadas e assinada (execução 51245573787, `conteudo-51245573787-1`, 22.001.219 bytes, SHA-256 `f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
