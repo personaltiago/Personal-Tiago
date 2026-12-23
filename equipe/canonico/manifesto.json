@@ -11,15 +11,15 @@
   "motivo": "1.12.390/496, assinada no pré-lançamento conteudo-50698140466-1 (SHA-256 897d3cd3…829c9d96) e confirmada pelo Tiago em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT; o Claude não viu o print). Anterior: 1.12.389/495, “Em uso” em 18/12/2026. A validação física de desempenho e do histórico de cinco registros permanece pendente."
  },
  "referencia": {
-  "id": "complemento-professor-troca-treino-aviso",
+  "id": "complemento-agenda-horario-ocupado-pagamento",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json",
-  "sha256": "2cb011d3746346f2c84b444b903f6344c14de0b2e29a395ff07ca5bf814fa6da",
-  "versao_efetiva": "1.12.408",
-  "sequencia_efetiva": 514,
-  "proxima_versao_livre": "1.12.409",
-  "proxima_sequencia_livre": 515,
-  "impressao": "250cbe553a112fd0db50d386f9d57614d94ac793eaea8287d4fdb535ab6907c4"
+  "arquivo": "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
+  "sha256": "42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50",
+  "versao_efetiva": "1.12.409",
+  "sequencia_efetiva": 515,
+  "proxima_versao_livre": "1.12.410",
+  "proxima_sequencia_livre": 516,
+  "impressao": "494faeea748b3ac65ea7abaaf4279d8b98d7a3e87ad1a03a5811af28b62dfe13"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2073,6 +2073,25 @@
     "instalado": "sim: Tiago, 22/12/2026: respondeu \"Sim\" à pergunta se a mensagem saiu certa e se o teste do aviso chegou. Sem print; o número da versão no aparelho não foi informado.",
     "validado": "em parte, no aparelho do Tiago (22/12/2026, com o APK 1.217): a mensagem da lista e o aviso de teste, segundo ele. A bateria do app está em \"Nenhuma restrição\" (print dele, 15:58). Falta o aviso de verdade, às 9h com o app fechado. iPhone não se aplica (só o app do professor)."
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.409",
+   "sequencia": 515,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.402 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
+   "sha256": "42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50",
+   "origem": "main",
+   "base": "1.12.402",
+   "titulo": "Horário ocupado quando o aluno paga",
+   "status": {
+    "proposto": "sim: Claude, 22/12/2026, correção por área agenda-patch/2 agenda-horario-ocupado-pagamento 1.0.0 (área agenda, módulo prioridade) sobre a referência 1.12.408/514 (não depende de nenhuma outra correção: os dois blocos são os mesmos da 1.12.390 até a referência); muda só professor.html (ap-student-lesson-priority-css: antes 801340ce2461c2011b09089d7063d7258308cc8a55f0986b3ee30bca79bc114b, depois 69213df4ba2dbd7a02a4f959ee54db5f1661f8a95f2e9eb123ea5dc556b1f6c1; ap-student-lesson-priority: antes 1fc5dc5223f6fdf4b33ecea8ae2288a5c2e6c0c7ca65014a7b7ebf10d667edd0, depois ad691e382da0f89c47922d36e98fbb8aec101cbabb937ea83c048656e6cf17e1); SHA-256 42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50.",
+    "aprovado": "sim: Tiago, 22/12/2026: \"se passar tudo, pode mesclar o 368\" (PR #368, merge 66541fe). As quatro verificações do CI passaram antes do merge.",
+    "assinado": "sim: execução 51178501715, pré-lançamento conteudo-51178501715-1, 48.284 bytes, SHA-256 0af733f39263bd02c3d25b87756af4670d8236e1d88893dde9a704c7141e6402; igual ao arquivo da raiz sem a assinatura; assinatura conferida com o certificado do APK 1.217.",
+    "publicado": "não se aplica: só o app do professor.",
+    "instalado": "não: ainda sem confirmação do Tiago.",
+    "validado": "não: testes automáticos, mecanismo real e Chromium (ver PR #368); Xiaomi não testado."
+   }
   }
  ],
  "blocos": {
@@ -3140,7 +3159,7 @@
     "vezes": 1
    },
    "ap-student-lesson-priority-css": {
-    "hash": "801340ce2461c2011b09089d7063d7258308cc8a55f0986b3ee30bca79bc114b",
+    "hash": "69213df4ba2dbd7a02a4f959ee54db5f1661f8a95f2e9eb123ea5dc556b1f6c1",
     "area": "agenda",
     "vezes": 1
    },
@@ -3435,7 +3454,7 @@
     "vezes": 1
    },
    "ap-student-lesson-priority": {
-    "hash": "1fc5dc5223f6fdf4b33ecea8ae2288a5c2e6c0c7ca65014a7b7ebf10d667edd0",
+    "hash": "ad691e382da0f89c47922d36e98fbb8aec101cbabb937ea83c048656e6cf17e1",
     "area": "agenda",
     "vezes": 1
    },
@@ -5312,6 +5331,10 @@
    {
     "hash": "801340ce2461c2011b09089d7063d7258308cc8a55f0986b3ee30bca79bc114b",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "69213df4ba2dbd7a02a4f959ee54db5f1661f8a95f2e9eb123ea5dc556b1f6c1",
+    "desde": "Agenda-Horario-Ocupado-Pagamento-Para-Revisar"
    }
   ],
   "professor.html|ap-followup-css": [
@@ -5788,6 +5811,10 @@
    {
     "hash": "1fc5dc5223f6fdf4b33ecea8ae2288a5c2e6c0c7ca65014a7b7ebf10d667edd0",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "ad691e382da0f89c47922d36e98fbb8aec101cbabb937ea83c048656e6cf17e1",
+    "desde": "Agenda-Horario-Ocupado-Pagamento-Para-Revisar"
    }
   ],
   "professor.html|ap-teacher-features": [
@@ -10645,6 +10672,33 @@
    "depende_de": [
     "complemento-professor-troca-treino-whatsapp"
    ]
+  },
+  {
+   "id": "complemento-agenda-horario-ocupado-pagamento",
+   "titulo": "Horário ocupado quando o aluno paga",
+   "tipo": "complemento",
+   "versao": "1.12.409",
+   "sequencia": 515,
+   "arquivo": "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-lesson-priority-css",
+     "area": "agenda",
+     "antes": "801340ce2461c2011b09089d7063d7258308cc8a55f0986b3ee30bca79bc114b",
+     "depois": "69213df4ba2dbd7a02a4f959ee54db5f1661f8a95f2e9eb123ea5dc556b1f6c1"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-lesson-priority",
+     "area": "agenda",
+     "antes": "1fc5dc5223f6fdf4b33ecea8ae2288a5c2e6c0c7ca65014a7b7ebf10d667edd0",
+     "depois": "ad691e382da0f89c47922d36e98fbb8aec101cbabb937ea83c048656e6cf17e1"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273"
+   ]
   }
  ],
  "correcoes": [
@@ -11155,7 +11209,7 @@
      "area": "agenda",
      "antes": "801340ce2461c2011b09089d7063d7258308cc8a55f0986b3ee30bca79bc114b",
      "depois": "69213df4ba2dbd7a02a4f959ee54db5f1661f8a95f2e9eb123ea5dc556b1f6c1",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     },
     {
      "pagina": "professor.html",
@@ -11163,10 +11217,10 @@
      "area": "agenda",
      "antes": "1fc5dc5223f6fdf4b33ecea8ae2288a5c2e6c0c7ca65014a7b7ebf10d667edd0",
      "depois": "ad691e382da0f89c47922d36e98fbb8aec101cbabb937ea83c048656e6cf17e1",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

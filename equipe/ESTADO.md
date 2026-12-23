@@ -1,5 +1,18 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Registro: horário ocupado quando o aluno paga (#368) assinado
+
+- **#368:** aprovada pelo Tiago (“se passar tudo, pode mesclar o 368”), mesclada (`66541fe`) com as quatro verificações do CI aprovadas e assinada (execução 51178501715, `conteudo-51178501715-1`, 48.284 bytes, SHA-256 `0af733f39263bd02c3d25b87756af4670d8236e1d88893dde9a704c7141e6402`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo.
+- **Instalação ainda não confirmada.** Mais → Atualizações → “Importar pacote completo”: apesar do nome, é esse botão que aceita a correção assinada. O vizinho, “Atualizações por área”, só lê o formato antigo e responde “Escolha uma atualização por área compatível com esta Agenda Personal.” (conferido no Chromium com o arquivo assinado). As entradas antigas deste arquivo chamam o mesmo botão de “Importar atualização”.
+- Instalar em todos os aparelhos do professor: o que ficar sem a correção continua mostrando os dois alunos juntos.
+- **Falta validar no aparelho, e dá para fazer sem registrar pagamento:** cadastrar “Teste A” com mensalidade em dia e uma aula semanal num horário livre; mudar o vencimento dele para ontem; cadastrar “Teste B” com aula no mesmo horário; mudar o vencimento do A para o mês que vem. O aviso tem de abrir. No fim, excluir os dois (o app pede para digitar EXCLUIR). No Chromium, este roteiro abriu o aviso, não gravou pagamento, não mudou o aluno que já existia e não deixou sobra depois da exclusão.
+- Entra em `COMPLEMENTOS`: a referência passa de 1.12.408/514 para **1.12.409/515**, e a próxima livre é 1.12.410/516. As páginas são as da referência anterior mais esta correção; só `professor.html` muda.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda. O canônico continua 1.12.390.
+- O gerador e os testes ficam presos à base em que foram feitos (1.12.408/514).
+- **Pendências antigas, não alteradas, que dependem do Tiago:** dois aparelhos sem internet que dão baixa no mesmo mês gravam dois pagamentos (mexe no Financeiro); `testar-backup-dados.yml` pula sem avisar o teste das marcas de exclusão, porque procura um arquivo 1.12.386 que saiu da raiz; no Metal 3D TL a etiqueta “Presencial” aparece cortada em “Próximas aulas”.
+- **Reverter:** resolver os horários pendentes e desinstalar só esta correção.
+- **Testes:** na referência 1.12.409: oficiais 18/18; mecanismo real aprovado; autoteste 45/45; raiz 121/121; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno, fumaça e backup (16/16) aprovados; telas do horário ocupado 125/125, instalação com o mecanismo do app 19/19 e mais 300 agendas sorteadas; manifesto e inventário conferem. O PR #368 dizia 127 telas porque a verificação final foi somada uma vez por parte da execução; as cenas são as mesmas.
+
 ## 22/12/2026 (Claude) · Horário ocupado quando o aluno paga (rascunho)
 
 - **Pedido do Tiago:** conferir se o horário está ocupado antes de devolver as aulas de quem paga, mostrar todos os choques e permitir outro horário ou manter os dois, sem perder, duplicar ou condicionar o pagamento. **Sem mesclar, assinar, publicar ou gerar APK.**
@@ -8,9 +21,9 @@
 - **Blocos:** só `professor.html / ap-student-lesson-priority` e `ap-student-lesson-priority-css` (área Agenda, módulo Prioridade), com acréscimo no fim. Os dois são os mesmos da 1.12.390 até a referência. Nenhuma página do aluno muda e nenhum bloco é apagado ou revertido.
 - **O que muda:** o pagamento é gravado antes, pelo código de sempre. Os dias livres voltam; os dias em choque ficam fora da agenda, sem despertador, e um aviso mostra todos, com dia, horário e aluno: “Outro horário” ou “Manter os dois”. Fechar não perde nem reativa nada: o lembrete fica no Painel e no perfil. Se o outro aluno sair do horário, a aula volta sozinha, com recado. Sem choque, tudo fica igual a hoje.
 - **Dados novos:** `state.lessonReturns` (ids, dias e horários, sem nomes), sincronizado com a agenda, e `agendaHorarioVolta_v1`, só no aparelho. Pagamentos, comprovantes e histórico não são reescritos; aula só muda em “Outro horário”.
-- **Testes:** telas 127/127 (18 cenas), dois aparelhos 65/65 (10 cenas), 1.200 agendas sorteadas conferidas por força bruta, 32/32 defeitos propositais reprovados, mecanismo real em Java 19/19; verificador, autoteste (45), mecanismo do projeto (136), oficiais 18/18, funcionalidades, inicialização do aluno, fumaça e backup aprovados. **Xiaomi não testado.**
+- **Testes:** telas 125/125 (18 cenas), dois aparelhos 65/65 (10 cenas), 1.200 agendas sorteadas conferidas por força bruta, 32/32 defeitos propositais reprovados, mecanismo real em Java 19/19; verificador, autoteste (45), mecanismo do projeto (136), oficiais 18/18, funcionalidades, inicialização do aluno, fumaça e backup aprovados. **Xiaomi não testado.**
 - **Limites:** aparelho do professor sem a correção continua mostrando os dois juntos; choques que já existem hoje não são mexidos e só entram na conferência quando um dos dois vencer e pagar; dois aparelhos sem internet que dão baixa no mesmo mês gravam dois pagamentos (já é assim hoje; não alterado).
-- **Instalar (depois de aprovada e assinada):** Mais → Atualizações → Importar atualização, sem APK novo. **Reverter:** desinstalar só esta, depois de resolver os horários pendentes; sem a correção, uma aula pendente volta por cima da outra.
+- **Instalar (depois de aprovada e assinada):** Mais → Atualizações → “Importar pacote completo”, sem APK novo. **Reverter:** desinstalar só esta, depois de resolver os horários pendentes; sem a correção, uma aula pendente volta por cima da outra.
 - **Relatório e prévia:** `equipe/relatorios/2026-12-22-claude-horario-ocupado-pagamento.md`.
 
 **Também feito, a pedido do Tiago:** sete PRs antigos encerrados sem mesclar, cada um com o motivo no próprio PR: #323, #327, #328, #329 e #330 (o conteúdo entrou pelo #331), #335 (superado pelo #338 e pelo #334) e #345 (entrou pelo #347; hoje vale o #352). Nenhuma branch, arquivo ou release foi apagado. O #326 continua suspenso.

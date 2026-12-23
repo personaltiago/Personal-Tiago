@@ -58,7 +58,7 @@ _Dados fictícios, tema Roxo Profundo 3D. Conferido também no Metal 3D TL e em 
 ### Resultados com o arquivo final (SHA-256 `42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50`, 47.919 bytes)
 | Prova | Resultado |
 |---|---|
-| Telas, 18 cenas (`horario-ocupado-chrome.cjs`) | 127 de 127 verificações |
+| Telas, 18 cenas (`horario-ocupado-chrome.cjs`) | 125 de 125 verificações |
 | Dois aparelhos, 10 cenas (`dois-aparelhos-chrome.cjs`) | 65 de 65 |
 | Agendas sorteadas (`sorteio-chrome.cjs`, sementes 21, 22, 24 e 31) | 1.200 agendas e 2.692 choques conferidos por força bruta, dia a dia: nenhum esquecido, nenhum inventado, nenhuma semana com aula perdida ou dobrada, celular igual à tela |
 | Teste do teste (`defeitos-propositais.cjs`) | 32 de 32 defeitos colocados de propósito foram reprovados |
@@ -93,7 +93,7 @@ No celular não foi medido.
   passa (13 de 13) com `MARCAS_CONTROLE` apontando para uma versão sem as marcas; sem isso, reprova 1 de 13 porque o controle padrão virou a referência atual.
 
 ## Instalar e reverter (depois de aprovada e assinada)
-- Mais → Atualizações → Importar atualização. Não precisa de APK novo e não depende de nenhuma outra correção.
+- Mais → Atualizações → “Importar pacote completo” (o botão “Atualizações por área” não aceita este arquivo). Não precisa de APK novo e não depende de nenhuma outra correção.
 - **Reverter:** desinstalar só esta. As páginas voltam exatamente ao que eram. **Resolver antes os horários pendentes:** sem a correção, uma aula ainda
   pendente volta por cima da outra, como hoje. Aulas mudadas por "Outro horário" continuam no horário novo; as datas antigas do dia que mudou deixam de
   aparecer na agenda passada, mas os dados ficam guardados e voltam se a correção for reinstalada.
