@@ -12,18 +12,17 @@
 //        máximo um envio a cada 15 s, porque cada envio leva a agenda inteira.
 //     2. Com um treino ou uma tela de edição aberta, o que foi salvo vai para a conta mesmo que haja algo para receber. Antes esperava o
 //        treino terminar. Receber continua esperando: nada é aplicado por cima do que está aberto.
-//     3. Campos que o aplicativo preenche sozinho (hora da última mudança, da baixa, do atraso, do arquivamento, do visto) não pedem
-//        escolha: vale a hora mais recente. Favoritos, vagas recusadas e comprovantes de dois aparelhos são reunidos.
-//     4. O mesmo vencimento quitado nos dois aparelhos, com o mesmo valor, fica com um pagamento valendo. O outro continua guardado como
-//        substituído, igual ao botão "Manter este" do Financeiro.
-//     5. Envio que a conta aceitou sem o aparelho ficar sabendo (a internet caiu ou o Android fechou o app): na volta o aparelho reconhece
+//     3. Campos que o aplicativo preenche sozinho (hora da última mudança, do arquivamento, do visto) não pedem escolha: vale a hora mais
+//        recente. Favoritos e vagas recusadas de dois aparelhos são reunidos.
+//     4. Envio que a conta aceitou sem o aparelho ficar sabendo (a internet caiu ou o Android fechou o app): na volta o aparelho reconhece
 //        a própria cópia. Antes podia pedir uma escolha contra ele mesmo, ou trazer de volta um registro apagado logo depois.
-//     6. Quando a escolha é mesmo necessária, a janela diz de quem é, o que mudou e os dois valores, e um aviso conta que a sincronização
+//     5. Quando a escolha é mesmo necessária, a janela diz de quem é, o que mudou e os dois valores, e um aviso conta que a sincronização
 //        parou.
 //   panel-reference-layout (Painel)
-//     7. A etiqueta Presencial/Online das próximas aulas não é mais cortada, nos temas Metal 3D TL e Roxo Deep TL.
-// Não muda: a ponte com a conta, o formato dos dados na conta, as regras da conta, backup, exclusão de aluno, travas, cronômetros, descanso,
-// alarmes e notificações. index.html, avaliacoes.html e cadastro.html ficam iguais.
+//     6. A etiqueta Presencial/Online das próximas aulas não é mais cortada, nos temas Metal 3D TL e Roxo Deep TL.
+// Não muda: o Financeiro (Tiago, 23/12/2026: a baixa é sempre dada no APK). Pagamento, atraso, comprovante e despesa de dois aparelhos são reunidos
+// ou pedem escolha como na 1.12.410; o teste compara as duas versões. Também não mudam: a ponte com a conta, o formato dos dados na conta, as
+// regras da conta, backup, exclusão de aluno, travas, cronômetros, descanso, alarmes e notificações. index.html, avaliacoes.html e cadastro.html ficam iguais.
 const assert = require('node:assert/strict');
 
 function trocar(texto, de, para, nome) {
@@ -37,57 +36,22 @@ const REUNIAO = [
     `e.APTeacherSyncModel=Object.freeze({stable:r,`,
     `// 1.12.411. O que nunca pede escolha ao professor (Tiago, 23/12/2026). Cada caso abaixo parava a sincronização do aparelho até ele escolher.
 // - Hora que o próprio aplicativo grava quando algo muda: ninguém escolheu essa hora; vale a mais recente. Data digitada não entra aqui.
-// - Lista que é só um conjunto (favoritos, vagas recusadas, pagamentos substituídos): junta o que cada aparelho pôs e tira o que cada um tirou.
-// - Comprovantes de Pix: não têm id, mas são um por pagamento. Reunidos pelo pagamento, nenhum aparelho perde a proteção contra Pix repetido.
-const AP_HORAS=new Set(["updatedAt","lastPaidAt","overdueMarkedAt","archivedAt","reactivatedAt","loadsUpdatedAt","seenAt","removedAt"]),AP_CONJUNTOS=new Set(["exerciseFavorites","declinedSlots","replaces"]);
+// - Lista que é só um conjunto (favoritos, vagas recusadas): junta o que cada aparelho pôs e tira o que cada um tirou.
+// Nada do Financeiro entra aqui: pagamento, atraso, comprovante e despesa continuam pedindo a mesma escolha da 1.12.410.
+const AP_HORAS=new Set(["updatedAt","archivedAt","reactivatedAt","loadsUpdatedAt","seenAt","removedAt"]),AP_CONJUNTOS=new Set(["exerciseFavorites","declinedSlots"]);
 const apHora=v=>"string"==typeof v&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$/.test(v)&&Number.isFinite(Date.parse(v)),apNomes=v=>Array.isArray(v)&&v.every(x=>"string"==typeof x)&&new Set(v).size===v.length;
-function apSozinho(b,l,c,k){
+function apSozinho(b,l,c,i){
+const k=i.at(-1);if(/^(payments|finance)/.test(i[1]))return t;
 if(AP_HORAS.has(k)&&apHora(l)&&apHora(c))return Date.parse(l)>Date.parse(c)?l:c;
 if(AP_CONJUNTOS.has(k)&&apNomes(l)&&apNomes(c)&&(b===t||apNomes(b)))return[...new Set([...c,...l])].filter(v=>l.includes(v)&&c.includes(v)||b===t||!b.includes(v));
 return t}
-function apLivro(b,l,c,reunir){
-if(!Array.isArray(l)||!Array.isArray(c))return t;
-const porPagamento=v=>v===t?t:Array.isArray(v)&&v.every(x=>n(x)&&"string"==typeof x.paymentId&&x.paymentId&&!s.has(x.paymentId))&&new Set(v.map(x=>x.paymentId)).size===v.length?Object.fromEntries(v.map(x=>[x.paymentId,x])):null,B=porPagamento(b),L=porPagamento(l),C=porPagamento(c);
-if(!B||!L||!C)return t;
-const r=reunir(B,L,C);return[...new Set([...Object.keys(C),...Object.keys(L)])].filter(k=>Object.hasOwn(r,k)).map(k=>r[k])}
 e.APTeacherSyncModel=Object.freeze({stable:r,`],
-  ['comprovantes reunidos pelo pagamento',
-    `return n}if(p(r)&&p(c)&&(p(s)||s===t)){`,
-    `return n}if("financeReceiptLedger"===i.at(-1)){const x=apLivro(s,r,c,(b,l,c)=>e(b,l,c,i));if(x!==t)return x}if(p(r)&&p(c)&&(p(s)||s===t)){`],
   ['conflito só quando a escolha é do professor',
     `return m(0,r,c,i)}(void 0===e?t:e,s,r,[]),conflicts:u}}`,
-    `const x=apSozinho(s,r,c,i.at(-1));return x===t?m(0,r,c,i):x}(void 0===e?t:e,s,r,[]),conflicts:u}}`]
+    `const x=apSozinho(s,r,c,i);return x===t?m(0,r,c,i):x}(void 0===e?t:e,s,r,[]),conflicts:u}}`]
 ];
 
-// ---------- O mesmo vencimento pago nos dois aparelhos ----------
-// Mexe nos pagamentos (Financeiro): lista separada para poder sair sozinha do pacote, tirando PAGAMENTO de BLOCOS.
-const PAGAMENTO = [
-  ['pagamento repetido: regra',
-    `e.APTeacherSyncModel=Object.freeze({stable:r,`,
-    `// 1.12.411. O mesmo vencimento quitado nos dois aparelhos: cada um criou um pagamento e o mês contava em dobro no Financeiro. Se os dois são
-// novos (um de cada aparelho), do mesmo aluno, do mesmo vencimento e do mesmo valor, vale um: o que tem comprovante; sem comprovante, o registro
-// mais recente, que é o da última baixa do aluno. O outro não é apagado: fica no histórico como substituído, como no botão "Manter este" do
-// Financeiro. Valores diferentes ou dois Pix diferentes não são decididos aqui: continuam no aviso "Vencimentos com pagamento repetido".
-function apRepetidos(d,b,l,c){
-const P=d?.agenda?.payments;if(!Array.isArray(P)||!l||!c)return d;
-const ids=x=>new Set((Array.isArray(x?.agenda?.payments)?x.agenda.payments:[]).map(p=>p?.id)),B=ids(b),L=ids(l),C=ids(c),fora=new Set(P.flatMap(p=>Array.isArray(p?.replaces)?p.replaces:[])),G=new Map;
-for(const p of P)if(n(p)&&"string"==typeof p.id&&p.studentId&&/^\\d{4}-\\d\\d-\\d\\d$/.test(p.dueDate||"")&&!1!==p.settlesMonthlyFee&&!B.has(p.id)&&!fora.has(p.id)){const k=p.studentId+"|"+p.dueDate;G.has(k)||G.set(k,[]),G.get(k).push(p)}
-const valor=p=>e.APBilling?.cents?.(p.amount)??String(p.amount??"").trim(),pix=p=>String(p.receipt?.transactionId||"").trim().toUpperCase(),novo=new Map;
-for(const g of G.values()){
-if(2!==g.length||!g.some(p=>L.has(p.id)&&!C.has(p.id))||!g.some(p=>C.has(p.id)&&!L.has(p.id))||valor(g[0])!==valor(g[1])||g[0].receipt&&g[1].receipt&&(!pix(g[0])||pix(g[0])!==pix(g[1])))continue;
-const[vale,outro]=[...g].sort((x,y)=>!!y.receipt-!!x.receipt||String(y.paidAt||"").localeCompare(String(x.paidAt||""))||(x.id<y.id?-1:1));
-novo.set(vale.id,{...vale,replaces:[...new Set([...Array.isArray(vale.replaces)?vale.replaces:[],outro.id])]})}
-return novo.size?{...d,agenda:{...d.agenda,payments:P.map(p=>novo.get(p?.id)||p)}}:d}
-e.APTeacherSyncModel=Object.freeze({stable:r,`],
-  ['pagamento repetido: depois da reunião',
-    `return{data:function e(s,r,c,i){if(a(r,c))return o(r);`,
-    `return{data:apRepetidos(function e(s,r,c,i){if(a(r,c))return o(r);`],
-  ['pagamento repetido: depois da reunião (2)',
-    `:x}(void 0===e?t:e,s,r,[]),conflicts:u}}`,
-    `:x}(void 0===e?t:e,s,r,[]),e,s,r),conflicts:u}}`]
-];
-
-// ---------- 3ª parte do núcleo: a sincronização na página do professor ----------
+// ---------- 2ª parte do núcleo: a sincronização na página do professor ----------
 const NUCLEO = [
   ['funções novas do núcleo',
     `async function P(e){return new Promise((a,t)=>{const o=s.transaction("sync","readwrite"),n=o.objectStore("sync");n.put(e,"base"),n.delete("journal"),o.oncomplete`,
@@ -238,5 +202,5 @@ const PAINEL = [
 ];
 
 const aplicar = lista => texto => lista.reduce((s, [nome, de, para]) => trocar(s, de, para, nome), texto);
-const BLOCOS = {'ap-teacher-sync-core': aplicar([...REUNIAO, ...PAGAMENTO, ...NUCLEO]), 'panel-reference-layout': aplicar(PAINEL)};
-module.exports = {trocar, REUNIAO, PAGAMENTO, NUCLEO, PAINEL, BLOCOS};
+const BLOCOS = {'ap-teacher-sync-core': aplicar([...REUNIAO, ...NUCLEO]), 'panel-reference-layout': aplicar(PAINEL)};
+module.exports = {trocar, REUNIAO, NUCLEO, PAINEL, BLOCOS};

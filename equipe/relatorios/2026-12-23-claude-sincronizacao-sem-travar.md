@@ -1,14 +1,16 @@
 # Sincronização sem travar — Claude — 23/12/2026
 
-**Branch / commit / versão:** `claude/sincronizacao-sem-travar`, sobre a `main` em `dbd5e47`; pacote completo 1.12.411/517, em rascunho. SHA-256 `de5a8caea760ef741e8b574941b6634e16f8d14569ce7f7e5aef2c00ac09d4f0`.
+**Branch / commit / versão:** `claude/sincronizacao-sem-travar`, sobre a `main` em `dbd5e47`; pacote completo 1.12.411/517, em rascunho. SHA-256 `e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e`.
 
 **Pedido do Tiago:** depois da auditoria de 23/12, “nós tem que resolver tudo todos os bo que tá dando”. PR em rascunho, sem mesclar, assinar, publicar ou instalar.
+
+**O Financeiro não muda.** A primeira versão deste rascunho (SHA-256 `de5a8cae…`) deixava um pagamento só quando a mesma mensalidade fosse paga em dois aparelhos (item 2 da auditoria). O Tiago explicou no mesmo dia que a baixa é sempre dada no APK: o caso não acontece no uso dele e a regra saiu.
 
 ## O que cada problema da auditoria virou
 | # | Problema | Onde ficou |
 |---|---|---|
 | 1 | O app presencial podia sobrescrever cargas | Já resolvido: página refeita e publicada (#350), conferida pelo Tiago no Xiaomi |
-| 2 | O mesmo pagamento nos dois aparelhos sem internet | Este pacote. **Mexe no Financeiro: precisa da aprovação expressa** |
+| 2 | O mesmo pagamento nos dois aparelhos sem internet | Fica como está: a baixa é sempre dada no APK. Se um dia acontecer, o aplicativo pergunta qual vale, guarda os dois e o Financeiro avisa do vencimento repetido, como hoje |
 | 3 | O GitHub pulava o teste das exclusões | #374 |
 | 4 | Conferir as regras ativas do Firebase | Só o Tiago consegue: `equipe/seguranca/COMPARAR-REGRAS-CLOUD-SHELL.md` |
 | 5 | Volume enviado na sincronização | Só em parte: mudanças seguidas vão juntas. Diminuir cada envio muda a forma de gravar na conta e pede aprovação própria |
@@ -28,10 +30,10 @@ _Capturas da página real no Chromium, com dados fictícios._
 ## Decisões
 - **O aviso saiu das telas e foi para a gravação.** Corrigir botão por botão (#375) deixaria a próxima tela nova com o mesmo defeito. Quem avisa agora é a função que grava a agenda no aparelho, e só quando muda algo que vai para a conta: cronômetro, descanso e séries não avisam.
 - **Juntar em até 15 s, e não menos nem mais.** Sem juntar, quatro mensalidades seguidas mandavam 7,2 MB; juntando, 3,6 MB. A primeira mudança não espera, e sair do aplicativo manda o que falta.
-- **Pagamento repetido: a regra é a do botão “Manter este”.** Só decide sozinho quando aluno, vencimento e valor são os mesmos e cada aparelho criou um. Na dúvida, continua no aviso do Financeiro.
+- **Nada do Financeiro é decidido sozinho.** Pagamento, atraso, comprovante e despesa mexidos em dois aparelhos continuam pedindo a mesma escolha de antes; o teste compara as duas versões.
 - **Guardar a base antes de receber,** com a releitura e a comparação na hora de aplicar: é o que permite reconhecer o próprio envio sem apagar o que o professor salvou nesse meio-tempo.
 
-**Verificado [V]:** testes, medições e controles na entrada de 23/12 do `equipe/ESTADO.md`. Em resumo: 118 verificações na página real, 4.500 roteiros sorteados com 112 mil registros sem perda, 14 defeitos de propósito acusados, os cinco testes obrigatórios e os vizinhos.
+**Verificado [V]:** testes, medições e controles na entrada de 23/12 do `equipe/ESTADO.md`. Em resumo: 123 verificações na página real, 4.500 roteiros sorteados com 113 mil registros sem perda, 15 defeitos de propósito acusados, os cinco testes obrigatórios e os vizinhos.
 
 **Aprovado [A]:** preparar em rascunho. Nada mais.
 
@@ -39,8 +41,8 @@ _Capturas da página real no Chromium, com dados fictícios._
 - No Xiaomi, o aplicativo continua rodando por alguns segundos fora da tela, tempo bastante para o envio. O código do APK não pausa a página; não foi medido no aparelho.
 - O tempo real de chegada depende da internet do celular: a conta do teste responde sem atraso.
 
-**Áreas de risco tocadas:** financeiro (um ponto, acima) | armazenamento (sincronização da agenda). Não toca em cronômetros, alarmes, fichas, pets nem atualizações.
+**Áreas de risco tocadas:** armazenamento (sincronização da agenda). Não toca em financeiro, cronômetros, alarmes, fichas, pets nem atualizações.
 
-**Para o Tiago conferir no aparelho, depois de assinar e instalar:** marcar uma mensalidade como paga e sair do aplicativo na hora: no outro aparelho ela tem de aparecer paga em até 30 s; criar uma aula e ver o mesmo; iniciar um treino, salvar algo e ver que o treino continua; olhar “Próximas aulas” no Metal 3D.
+**Para o Tiago conferir no aparelho, depois de assinar e instalar:** marcar o atraso de um aluno no APK e abrir o app presencial em seguida: ele tem de sumir da lista em poucos segundos; criar uma aula no APK, sair na hora e ver o horário aparecer no presencial; iniciar um treino, salvar algo e ver que o treino continua; olhar “Próximas aulas” no Metal 3D.
 
-**Como reverter:** “Restaurar versão anterior” no aparelho; no repositório, reverter o commit. Para tirar só a parte do Financeiro, tire `PAGAMENTO` de `BLOCOS` em `tools/sincronizacao-sem-travar/aplicar.cjs` e gere de novo.
+**Como reverter:** “Restaurar versão anterior” no aparelho; no repositório, reverter o commit.

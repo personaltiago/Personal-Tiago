@@ -2117,12 +2117,12 @@
    "versao": "1.12.411",
    "sequencia": 517,
    "arquivo": "AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json",
-   "sha256": "de5a8caea760ef741e8b574941b6634e16f8d14569ce7f7e5aef2c00ac09d4f0",
+   "sha256": "e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e",
    "origem": "main",
    "titulo": "Sincronização sem travar",
    "status": {
-    "proposto": "sim: Claude, 23/12/2026, pacote completo 1.12.411/517 montado da referência 1.12.410/516. Só muda professor.html, blocos ap-teacher-sync-core (tudo o que o professor salva vai para a conta na hora, mesmo saindo do aplicativo em seguida; mudanças seguidas vão juntas; pagamento repetido e interrupção no envio, itens 2 e 6 da auditoria; janela de escolha legível) e panel-reference-layout (etiqueta das próximas aulas, item 7). Pedido do Tiago: \"nós tem que resolver tudo todos os bo que tá dando\". 22.017.583 bytes, SHA-256 de5a8caea760ef741e8b574941b6634e16f8d14569ce7f7e5aef2c00ac09d4f0. Gerador tools/gerar-411.cjs. Substitui a correção por área do #375.",
-    "aprovado": "não: rascunho para o Tiago aprovar (PR #378). A parte do pagamento repetido mexe no Financeiro e precisa da aprovação expressa dele.",
+    "proposto": "sim: Claude, 23/12/2026, pacote completo 1.12.411/517 montado da referência 1.12.410/516. Só muda professor.html, blocos ap-teacher-sync-core (tudo o que o professor salva vai para a conta na hora, mesmo saindo do aplicativo em seguida; mudanças seguidas vão juntas; interrupção no envio, item 6 da auditoria; janela de escolha legível; o Financeiro não muda) e panel-reference-layout (etiqueta das próximas aulas, item 7). Pedido do Tiago: \"nós tem que resolver tudo todos os bo que tá dando\". 22.014.894 bytes, SHA-256 e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e. Gerador tools/gerar-411.cjs. Substitui a correção por área do #375.",
+    "aprovado": "não: rascunho para o Tiago aprovar (PR #378). A regra do pagamento repetido em dois aparelhos (item 2 da auditoria), que estava na primeira versão do rascunho, saiu: o Tiago explicou em 23/12/2026 que a baixa é sempre dada no APK.",
     "assinado": "não",
     "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402. A página presencial que está no ar (#350) funciona com ele; para ganhar as mesmas correções, precisa ser montada de novo sobre este pacote, depois de assinado.",
     "instalado": "não",
@@ -10791,7 +10791,7 @@
      "id": "ap-teacher-sync-core",
      "area": "geral",
      "antes": "cf11564b43a035eef2038fd217777de5dfd0b45c555bfd0c329d2db03d4a581b",
-     "depois": "3c68984e3cf848a386560a507b6fc349fbe46906cc1f703e0a6289f1eb53fc6b"
+     "depois": "691832b07cb7381ff0810689e5dbd7da1860ed1583b3580d1f37eabd70cd51db"
     }
    ],
    "depende_de": [

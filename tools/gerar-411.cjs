@@ -11,7 +11,7 @@ const REF = {arquivo: 'AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.a
 const base = L.referenciaEfetiva({...m, referencia: {...REF, sha256: m.pacotes.find(p => p.arquivo === REF.arquivo).sha256}});
 assert(!base.agendaSignature); assert.equal(base.version, REF.versao_efetiva);
 const MOTIVOS = {
-  'ap-teacher-sync-core': 'Item "Marcar pago" e telas iguais: 16 ações gravavam sem avisar a sincronização e só iam para a conta na consulta de 30 s; agora a própria gravação avisa. Quem salva e sai do aplicativo em seguida também é atendido (antes a mudança esperava ele voltar), e mudanças seguidas vão juntas, no máximo um envio a cada 15 s, para conter o volume enviado (item 5, só em parte: cada envio continua levando a agenda inteira). Itens 2 e 6 da auditoria: o mesmo vencimento pago em dois aparelhos sem internet fica com um pagamento valendo e o outro guardado como substituído; um envio que a conta aceitou sem o aparelho ficar sabendo é reconhecido na volta. No mesmo bloco: o que é salvo com o treino aberto vai para a conta; campos que o aplicativo preenche sozinho não pedem mais escolha; a janela de escolha diz de quem é, o que mudou e os dois valores, e um aviso conta que a sincronização parou.',
+  'ap-teacher-sync-core': 'Item "Marcar pago" e telas iguais: 16 ações gravavam sem avisar a sincronização e só iam para a conta na consulta de 30 s; agora a própria gravação avisa. Quem salva e sai do aplicativo em seguida também é atendido (antes a mudança esperava ele voltar), e mudanças seguidas vão juntas, no máximo um envio a cada 15 s, para conter o volume enviado (item 5, só em parte: cada envio continua levando a agenda inteira). Item 6 da auditoria: um envio que a conta aceitou sem o aparelho ficar sabendo é reconhecido na volta. No mesmo bloco: o que é salvo com o treino aberto vai para a conta; horas que o aplicativo preenche sozinho não pedem mais escolha, fora do Financeiro, que continua como está; a janela de escolha diz de quem é, o que mudou e os dois valores, e um aviso conta que a sincronização parou.',
   'panel-reference-layout': 'Item 7 da auditoria: a etiqueta Presencial/Online das próximas aulas era cortada no Painel (tema Metal 3D TL; com nome comprido, também no Roxo Deep TL). A linha passa a encolher e a quebrar.'
 };
 let html = base.files[PAGINA]; const alteracoes = [];
@@ -26,7 +26,6 @@ const pacote = {...base, version: '1.12.411', sequence: 517,
     '• Se você salvar e sair do aplicativo em seguida, a mudança vai mesmo assim. Antes ela esperava você voltar.\n' +
     '• Várias mudanças seguidas vão juntas, no máximo um envio a cada 15 segundos, para não gastar internet à toa.\n' +
     '• Com um treino aberto, o que você salva também vai para a conta.\n' +
-    '• A mesma mensalidade paga em dois aparelhos sem internet fica com um pagamento valendo. O outro continua no histórico, como substituído.\n' +
     '• Se o aplicativo fechar no meio de um envio, ele reconhece depois o que já tinha enviado.\n' +
     '• Quando for preciso escolher entre dois aparelhos, aparece um aviso, e a janela mostra de quem é, o que mudou e os dois valores.\n' +
     'Painel:\n• A etiqueta Presencial ou Online das próximas aulas não é mais cortada.\n' +
@@ -45,7 +44,7 @@ if (require.main === module) {
       base: {referencia: m.referencia.id, impressao: m.referencia.impressao},
       pedido: 'Tiago, 23/12/2026, depois da auditoria do mesmo dia: "nós tem que resolver tudo todos os bo que tá dando". Antes, no mesmo dia: "Pode preparar a correção do Marcar pago e abrir o PR".',
       aprovado_por: 'Pedido de correção em rascunho. Mesclar, assinar e instalar dependem de aprovação do Tiago.',
-      observacao: 'Mexe no Financeiro num ponto: o mesmo vencimento, com o mesmo valor, pago nos dois aparelhos fica com um pagamento valendo e o outro marcado como substituído (nada é apagado). É o item 2 da auditoria e precisa da aprovação expressa do Tiago; para tirar só isso, basta tirar PAGAMENTO de BLOCOS em tools/sincronizacao-sem-travar/aplicar.cjs e gerar de novo. As duas partes (sincronização e etiqueta) vão juntas porque nenhum dos dois blocos cabe em correção por área: separadas, seriam dois pacotes de 22 MB, duas assinaturas e duas instalações. Substitui a correção por área do #375 ("Marcar pago"), que não deve ser mesclada junto.',
+      observacao: 'Não mexe no Financeiro: pagamento, atraso, comprovante e despesa de dois aparelhos pedem a mesma escolha e dão o mesmo resultado da 1.12.410 (comparado em equipe/testes/sincronizacao-sem-travar/reuniao.test.cjs). O item 2 da auditoria (a mesma mensalidade paga em dois aparelhos) fica como está: o Tiago explicou em 23/12/2026 que a baixa é sempre dada no APK, então o caso não acontece no uso dele. As duas partes (sincronização e etiqueta) vão juntas porque nenhum dos dois blocos cabe em correção por área: separadas, seriam dois pacotes de 22 MB, duas assinaturas e duas instalações. Substitui a correção por área do #375 ("Marcar pago"), que não deve ser mesclada junto.',
       gerador: 'tools/gerar-411.cjs sobre a referência 1.12.410/516',
       alteracoes, remocoes: [], reversoes: []}, null, 2) + '\n');
   }
