@@ -10,7 +10,7 @@
 - **Versão instalada, agora com print:** às 19:11, a tela “Atualizar aplicativo” do APK mostra “Versão instalada: 1.12.411”. Era a evidência que faltava no registro anterior.
 - **O que fica validado no aparelho:** a página `05cf62ac…03ef` do presencial (#382 e #384), com o treino e os pesos chegando ao APK; e, da 1.12.411, marcar pago no APK, sair do app e já encontrar a mudança no presencial.
 - **Falta validar no aparelho:** o treino finalizado com a tela apagada em seguida (não relatado); atraso e aula mudados no APK (não relatados um a um); engasgos com o app parado.
-- **1.12.410/516:** passa a constar como instalada, com a confirmação que o Tiago deu em 23/12/2026 (“instalei a 1.12.410, pode registrar como instalada”) e que só estava no #373. O #373 fica superado, porque poria a 1.12.410 como canônico no lugar da 1.12.411.
+- **1.12.410/516:** passa a constar como instalada, com a confirmação que o Tiago deu em 23/12/2026 (“instalei a 1.12.410, pode registrar como instalada”) e que só estava no #373. Também só estava lá: antes da assinatura, o conteúdo esperado do aparelho (1.12.390 mais as 17 correções por área instaladas depois dela) foi comparado com o pacote 1.12.410, e só mudavam os dois blocos da sincronização, sem sair nada. O #373 fica superado, porque poria a 1.12.410 como canônico no lugar da 1.12.411, e é fechado com a aprovação do Tiago (“Pode”).
 - Só registro: nenhum arquivo de conteúdo, dos sites nem do Android muda.
 
 ## 23/12/2026 (Claude) · Registro: sincronização sem travar (1.12.411/517) assinada e instalada, e app presencial publicado
@@ -169,7 +169,7 @@
 
 - **#370:** aprovada pelo Tiago (“Pode”, à pergunta se podia ser mesclada, o que dispara a assinatura), mesclada (`79cef60`) com as quatro verificações do CI aprovadas e assinada (execução 51245573787, `conteudo-51245573787-1`, 22.001.219 bytes, SHA-256 `f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
 - **Passa a ser a referência:** 1.12.410/516; a próxima livre é 1.12.411/517. Pacote montado da 1.12.409 perderia as três correções da sincronização.
-- **Instalação ainda não confirmada.** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. Em todos os aparelhos do professor: o que ficar na versão anterior continua com os três defeitos quando é ele que envia.
+- **Instalação: confirmada depois (registro no topo).** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. Em todos os aparelhos do professor: o que ficar na versão anterior continua com os três defeitos quando é ele que envia.
 - **App presencial (#350):** já pode ser refeito sobre esta referência. Até lá, a página publicada continua com o defeito quando é ela que envia (ver a seção abaixo).
 - **#371** (instalação do #368): entrou logo depois deste registro, já sobre a 1.12.410.
 - **Falta validar no aparelho:** engasgos com o app aberto e parado, ao abrir o teclado e ao voltar para o app; e uma mudança feita num aparelho aparecendo no outro. Xiaomi não testado.
