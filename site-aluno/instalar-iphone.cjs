@@ -1,12 +1,12 @@
 'use strict';
 // Passo a passo de instalar no iPhone (tela do bloco ap-site-aluno-instalar, montar.cjs). Pedido do Tiago, 23/12/2026: "arrumar de um
 // jeito que até mesmo um pessoal que não entende conseguiria". O iPhone não deixa nenhum site instalar sozinho, então a tela ensina os
-// toques. O que mandou no desenho foi o vídeo dele (iOS 26, tela de 440 x 956 pontos), medido quadro a quadro:
+// toques. O que mandou no desenho foi o vídeo dele (iOS 26, tela de 430 pontos de largura), medido quadro a quadro:
 // - São cinco toques, e a tela antiga citava dois. O primeiro botão muda com a versão: "•••" à direita (iOS 26), três risquinhos à
 //   esquerda do endereço (iOS 27), Compartilhar no meio (até o iOS 18). O Safari diz a própria versão: cada aluno vê só o caminho dele.
-// - O menu do iPhone cobre a página de 476 pontos para baixo (uns 370 nos iPhones menores). Os passos cabem acima disso, para a pessoa
+// - O menu do iPhone cobre a página de 463 pontos para baixo (uns 380 nos iPhones menores). Os passos cabem acima disso, para a pessoa
 //   continuar lendo o que falta com o menu aberto.
-// - A página termina 18 pontos acima da barra do Safari: a seta quase encosta no botão de verdade.
+// - A página termina 26 pontos acima da barra do Safari: a seta para logo acima do botão de verdade.
 // - No Safari novo a barra encolhe, e o botão some, quando a página rola. Aqui quem rola, se precisar, é só a caixa de dentro.
 // Fontes dos caminhos: vídeo do Tiago (iOS 26); manual do iPhone, support.apple.com/guide/iphone/iph42ab2f3a7 (iOS 27 e barra Inferior ou
 // Superior); support.google.com/chrome/answer/15085120 (Chrome). iOS 27, iOS 18, iPad e Chrome não foram conferidos em aparelho.
@@ -79,7 +79,7 @@ function guiaIphone(ua, tela) {
     + '.gi-bola{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(120,120,128,.34)}.gi-vidro{background:#1b1d20;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff}'
     + '.gi-botao{padding:0 6px;border-radius:99px;background:#0a84ff;color:#fff;font-size:9.5px;line-height:23px;font-weight:600;letter-spacing:-.1px}.gi-azul{color:#0a84ff}.gi-letra{font-size:12px;font-weight:600;letter-spacing:-.2px}'
     + '.gi-nome{display:block;font-size:16.5px;line-height:20px;font-weight:600;color:#f5f7f2;text-wrap:balance}.gi-onde{display:block;margin-top:1px;font-size:13.5px;line-height:17px;color:#b3b9ac}'
-    + '.gi-fim{display:flex;align-items:center;margin:13px 2px 0;font-size:15px;line-height:20px;color:#cdd2c6}.gi-fim img{flex:none;margin-right:12px;border-radius:9px}.gi-fim b{color:#f5f7f2}'
+    + '.gi-fim{display:flex;align-items:center;margin:13px 2px 0;font-size:15px;line-height:20px;color:#cdd2c6;text-wrap:balance}.gi-fim img{flex:none;margin-right:12px;border-radius:9px}.gi-fim b{color:#f5f7f2}'
     + '.gi summary{list-style:none;display:inline-block;margin:0 2px;padding:12px 0;font-size:15px;line-height:20px;font-weight:600;color:#a8f03c;cursor:pointer}.gi summary::-webkit-details-marker{display:none}.gi summary:after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}.gi details[open] summary:after{margin-bottom:-1px;transform:rotate(225deg)}.gi summary:focus-visible{outline:2px solid #a8f03c;outline-offset:2px;border-radius:6px}'
     + '.gi details p{margin:0 2px 11px;font-size:15px;line-height:20px;color:#cdd2c6}.gi details b{color:#f5f7f2}.gi-mini{display:inline-block;vertical-align:-3px}.gi-mini svg{width:18px;height:18px}'
     + '.gi-copiar{align-self:flex-start;margin:12px 2px 24px;padding:0 20px;min-height:46px;border:1.5px solid #a8f03c;border-radius:23px;background:transparent;color:#a8f03c;font-family:inherit;font-size:16px;font-weight:600}'
@@ -90,8 +90,9 @@ function guiaIphone(ua, tela) {
     + '.gi-seta{position:absolute;bottom:4px;width:34px;height:56px;color:#a8f03c;animation:gi-desce 1.25s ease-in-out infinite}'
     + '.gi details[open]~.gi-aqui,.gi-deitado{display:none}'
     + '@keyframes gi-desce{0%,100%{transform:translateY(-6px)}50%{transform:translateY(2px)}}'
-    // Centro do botão medido no vídeo: 61 pontos da borda direita e 118 da esquerda numa tela de 440.
-    + '.gi-direita .gi-balao{right:16px}.gi-direita .gi-seta{right:13.9%;margin-right:-17px}.gi-esquerda .gi-balao{left:16px}.gi-esquerda .gi-seta{left:26.8%;margin-left:-17px}'
+    // Centro do botão medido no vídeo: 56 pontos da borda direita (13% da tela) e 113 da esquerda. Ele tem 47 de largura: nas outras telas,
+    // alguns pontos de diferença ainda caem nele.
+    + '.gi-direita .gi-balao{right:16px}.gi-direita .gi-seta{right:13%;margin-right:-17px}.gi-esquerda .gi-balao{left:16px}.gi-esquerda .gi-seta{left:113px;margin-left:-17px}'
     + '.gi-meio .gi-balao{left:50%;transform:translateX(-50%)}.gi-meio .gi-seta{left:50%;margin-left:-17px}'
     + '.gi .gi-poucos li{grid-template-columns:28px 66px 1fr;min-height:68px}.gi-poucos .gi-n{width:28px;height:28px;font-size:16px}.gi-poucos .gi-fig{height:48px;border-radius:13px}.gi-poucos svg{width:29px;height:29px}.gi-poucos .gi-bola{width:40px;height:40px}.gi-poucos .gi-nome{font-size:17.5px;line-height:21px}.gi-poucos .gi-onde{font-size:14.5px;line-height:18px}.gi-poucos .gi-letra{font-size:13px}'
     + '@media (max-height:670px){.gi li{min-height:51px}.gi-col{padding-top:11px}.gi-topo{margin-bottom:10px}}'

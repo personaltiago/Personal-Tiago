@@ -8,24 +8,24 @@
 
 **O que muda (só no iPhone e no iPad):**
 1. `site-aluno/instalar-iphone.cjs` (novo), usado pelo bloco `ap-site-aluno-instalar` do `montar.cjs`: um passo por toque, com o desenho do botão, o nome e o lugar. Cada aluno vê só o caminho do aparelho dele: iOS 26 (“•••”), iOS 27 (três risquinhos), até o iOS 18 (Compartilhar na barra), iPad, Chrome e dentro de outro aplicativo (abrir no Safari ou copiar o link).
-2. A lista termina acima do menu do iPhone e continua à vista com ele aberto. A seta aponta para o botão de verdade. Quem toca nos desenhos ou no balão recebe a explicação de que o botão está embaixo. “Não achou algum botão?” traz as saídas para quem mudou a barra do Safari.
+2. A lista termina acima do menu do iPhone e continua à vista com ele aberto (no iPhone SE, só os três primeiros passos). A seta aponta para o botão de verdade. Quem toca nos desenhos ou no balão recebe a explicação de que o botão está embaixo. “Não achou algum botão?” traz as saídas para quem mudou a barra do Safari.
 3. `instalar.html`: no iPhone, o link pula direto para o passo a passo. Se o site não abrir em 4 s, a página aparece com o botão. Os textos da aba iPhone deixam de mandar salvar aquela página.
 
 **O que não muda:** Android, computador, app aberto pelo ícone, `?navegador=1` e `?cadastro=1`: nove telas comparadas com o site que está no ar, iguais ponto a ponto. Tirando o bloco, o `index.html` montado é idêntico. Página do link no Android e no computador, endereço e miniatura iguais. `versao.json` igual: quem já instalou não recebe aviso.
 
 **Limite:** o iPhone não deixa um site se instalar sozinho. Cinco toques é o mínimo no iOS 26 e no 27; até o iOS 18, três.
 
-**De onde vêm os caminhos:** iOS 26, do vídeo, com a barra e o menu medidos nos quadros. Os outros, de manuais, sem aparelho: Apple (support.apple.com/guide/iphone/iph42ab2f3a7), Chrome (support.google.com/chrome/answer/15085120) e addtohome.com. Se a Apple mudar os botões de lugar, só `instalar-iphone.cjs` precisa mudar.
+**De onde vêm os caminhos:** iOS 26, do vídeo, com a barra e o menu medidos nos quadros (tela de 430 pontos de largura; centro do “•••” a 56 da borda; o menu cobre a página de 463 para baixo). Os outros, de manuais, sem aparelho: Apple (support.apple.com/guide/iphone/iph42ab2f3a7), Chrome (support.google.com/chrome/answer/15085120) e addtohome.com. Se a Apple mudar os botões de lugar, só `instalar-iphone.cjs` precisa mudar.
 
 **Testes** (`equipe/testes/navegador/site-instalar-direto/`; o CI não roda esta pasta):
-- **Novo** `guia-iphone-chrome.cjs` 30/30: em 18 aparelhos confere o caminho, se tudo cabe sem rolar, se a lista termina acima do menu do iPhone e se a seta cai no botão; também o toque no desenho, a ajuda, copiar o link, claro e escuro, celular deitado e o salto da página do link. Com a lista esticada e a seta fora do lugar, acusa as duas coisas.
+- **Novo** `guia-iphone-chrome.cjs` 31/31: em 19 aparelhos confere o caminho, se tudo cabe sem rolar, se a lista termina acima do menu do iPhone e se a seta cai no botão; também o toque no desenho, a ajuda, copiar o link, claro e escuro, celular deitado e o salto da página do link. Com a lista esticada e a seta fora do lugar, acusa as duas coisas.
 - **Alterados:** `sem-piscar-webkit.py` 14/14, com seis verificações novas no motor do Safari (acharam uma rolagem de 1 a 2 pontos causada pela seta, corrigida); `sem-piscar-chrome.cjs` 19/19 e `site-instalar-direto-chrome.cjs` 14/14, só com o texto esperado do iPhone trocado.
 - **Já existentes, sem alteração:** aviso de atualização 13/13, distribuição 13/13, alarme do descanso 30/30, atualização do site 8/8 e ajuste de tela aprovados.
 - **Obrigatórios** (não há pacote a verificar): autoteste 45/45; mecanismo real aprovado; oficiais 18/18 na referência; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno aprovada; manifesto, inventário e raiz (122 arquivos) conferem.
 
 **Não testado:** nenhum aparelho. O lugar da seta e a altura do menu nas outras telas são estimados pelo vídeo.
 
-**Publicar (depois de aprovado):** mesclar este PR e rodar “Publicar site do aluno” com `1.12.402` e o texto que já está no ar em “notas”; o SHA-256 do `index.html` deve passar de `ec8210a3c387d6e56b51015aed15983399bc09cd5c42df7531e57e68389af8a6` para `289bf1c1c69de5fa45c149684e4b895210e45fdcaa3102078992842b399ea794`. Depois, mesclar o `agenda-personal-distribuicao#7`, que entra no ar ao ser mesclado. A ordem inversa também funciona. **Conferir no iPhone:** o link abre direto em “Instale em 5 toques”, e a seta cai sobre o “•••”. **Reverter:** desfazer cada merge e publicar a `1.12.402` de novo.
+**Publicar (depois de aprovado):** mesclar este PR e rodar “Publicar site do aluno” com `1.12.402` e o texto que já está no ar em “notas”; o SHA-256 do `index.html` deve passar de `ec8210a3c387d6e56b51015aed15983399bc09cd5c42df7531e57e68389af8a6` para `16b59dedb8725ce1a511a7fc30ee3ab3859dcadbdd326028875bb71026d8355c`. Depois, mesclar o `agenda-personal-distribuicao#7`, que entra no ar ao ser mesclado. A ordem inversa também funciona. **Conferir no iPhone:** o link abre direto em “Instale em 5 toques”, e a seta cai sobre o “•••”. **Reverter:** desfazer cada merge e publicar a `1.12.402` de novo.
 
 ## 23/12/2026 (Claude) · Registro: link de instalar sem a entrada do app (#376), publicado no site do aluno
 

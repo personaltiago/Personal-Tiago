@@ -152,8 +152,8 @@ r = abrir('?cadastro=1', espera=1200)
 conferir('cadastro público ?cadastro=1: o formulário continua por cima', bool(r['q']) and r['q'][-1][1] == 'outro: apPublicRegistrationFrame', str(r['q'][-1:]))
 Servidor.ritmo *= 40
 NOVO_FIM = 'Compartilhar > Ver Mais > Adicionar à Tela de Início > Adicionar'
-for nome, versao, tamanho, passos, x in (('iPhone 14, iOS 26', '26.1', (390, 693), 'Três pontinhos > ' + NOVO_FIM, 336), ('iPhone SE, iOS 27', '27.0', (375, 565), 'Três risquinhos > ' + NOVO_FIM, 101),
-                                         ('iPhone 14, iOS 18', '18.5', (390, 664), 'Compartilhar > Adicionar à Tela de Início > Adicionar', 195), ('iPhone SE com zoom, iOS 26', '26.1', (320, 466), 'Três pontinhos > ' + NOVO_FIM, 276)):
+for nome, versao, tamanho, passos, x in (('iPhone 14, iOS 26', '26.1', (390, 693), 'Três pontinhos > ' + NOVO_FIM, 339), ('iPhone SE, iOS 27', '27.0', (375, 565), 'Três risquinhos > ' + NOVO_FIM, 113),
+                                         ('iPhone 14, iOS 18', '18.5', (390, 664), 'Compartilhar > Adicionar à Tela de Início > Adicionar', 195), ('iPhone SE com zoom, iOS 26', '26.1', (320, 466), 'Três pontinhos > ' + NOVO_FIM, 278)):
     g = abrir('?instalar=1', versao=versao, tamanho=tamanho, imagens=[(400, nome.replace(', ', '-').replace(' ', '-'))])['guia'] or {}
     conferir('passo a passo, %s: cabe sem rolar, e a seta cai no botão' % nome, g.get('passos') == passos and g['rola'] <= 0 and not g['estoura'] and g['sobra'] >= 0 and bool(g['seta']) and abs(g['seta'][0] - x) <= 2 and -4 <= g['seta'][1] <= 12, str(g))
 if LINK:

@@ -2,7 +2,7 @@
 // Passo a passo de instalar no iPhone (site-aluno/instalar-iphone.cjs). Pedido do Tiago, 23/12/2026: que consiga até quem não entende.
 // Para cada iPhone confere o caminho (os botões mudam com a versão), se tudo cabe sem rolar, se a lista termina acima do menu do iPhone
 // (a pessoa continua lendo com ele aberto) e se a seta cai no botão de verdade. As medidas da barra e do menu vêm do vídeo do Tiago
-// (iOS 26, 440 x 956); nas outras telas são estimadas por ele. Sem rede e sem dados de aluno. Não substitui o aparelho.
+// (iOS 26, 430 pontos de largura); nas outras telas são estimadas por ele. Sem rede e sem dados de aluno. Não substitui o aparelho.
 // Com a pasta do agenda-personal-distribuicao, confere também a página do link (instalar.html): no iPhone ela pula direto para cá.
 // Uso: node equipe/testes/navegador/site-instalar-direto/guia-iphone-chrome.cjs <pacote-assinado.agenda.json> [pasta das imagens | -] [pasta do agenda-personal-distribuicao]
 const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/pwc/node_modules/playwright-core');
@@ -21,6 +21,7 @@ const CAMINHO = {
 };
 // [nome, navegador, tela, o que o alto da tela e a barra do navegador ocupam, caminho].
 const APARELHOS = [
+  ['iPhone do vídeo (430 de largura), iOS 26', safari(26.1), [430, 932], [59, 101], 'pontinhos'],
   ['iPhone 17 Pro Max, iOS 26', safari(26.1), [440, 956], [62, 104], 'pontinhos'], ['iPhone 17, iOS 26', safari(26.1), [402, 874], [62, 104], 'pontinhos'],
   ['iPhone 14, iOS 26', safari(26.1), [390, 844], [47, 104], 'pontinhos'], ['iPhone 13 mini, iOS 26', safari(26.1), [375, 812], [50, 104], 'pontinhos'],
   ['iPhone SE, iOS 26', safari(26.1), [375, 667], [20, 82], 'pontinhos'], ['iPhone 13 mini com zoom, iOS 26', safari(26.1), [320, 693], [40, 104], 'pontinhos'],
@@ -52,13 +53,13 @@ function erradoEm(m, [, , [largura, altura], [topo], caminho]) {
   if (m.numeros !== '12345'.slice(0, esperado.length) || m.titulo !== (caminho === 'fora' ? 'Primeiro, abra no Safari' : 'Instale em ' + esperado.length + ' toques')) e.push('título ' + m.titulo + ', números ' + m.numeros);
   if (m.rola > 0) e.push('rola ' + m.rola);
   if (m.estoura.length) e.push('estoura ' + m.estoura.join());
-  // Menu Compartilhar aberto: 423 pontos no vídeo; até o iOS 18, estimado em 55% da tela. Nas telas baixas basta ver o passo seguinte; no
-  // menor iPhone com zoom (568) não sobra espaço, e nada é exigido.
+  // Menu Compartilhar aberto: 410 pontos no vídeo, mais 12 de folga; até o iOS 18, estimado em 55% da tela. Nas telas baixas basta ver o
+  // passo seguinte; no menor iPhone com zoom (568) não sobra espaço, e nada é exigido.
   if (/pontinhos|risquinhos|barra/.test(caminho) && altura > 600) {
-    const antigo = caminho === 'barra', acima = m.linhas.filter(y => topo + y <= altura - (antigo ? altura * .55 : 423)).length;
+    const antigo = caminho === 'barra', acima = m.linhas.filter(y => topo + y <= altura - (antigo ? altura * .55 : 422)).length;
     if (acima < (altura > 800 ? esperado.length : antigo ? 2 : 3)) e.push('o menu do iPhone cobre a lista a partir do passo ' + (acima + 1));
   }
-  const alvo = {pontinhos: largura * (1 - 61 / 440), risquinhos: largura * 118 / 440, barra: largura / 2}[caminho];
+  const alvo = {pontinhos: largura * (1 - 56 / 430), risquinhos: 113, barra: largura / 2}[caminho];
   if (alvo ? !m.seta || Math.abs(m.seta[0] - alvo) > 2 || m.seta[1] < -4 || m.seta[1] > 12 : m.seta) e.push('seta ' + JSON.stringify(m.seta));
   if (!m.alvo) e.push('o desenho do balão não é o do passo 1');
   if (alvo && m.balao < m.ajuda) e.push('o balão cobre a ajuda');
