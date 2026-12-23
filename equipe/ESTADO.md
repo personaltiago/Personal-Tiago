@@ -4,7 +4,7 @@
 
 - **Por quê:** a página no ar (`4e9c9d4b…990a`) é montada sobre a 1.12.410. Finalizar o treino e guardar o celular em seguida deixava o registro só neste celular até o professor reabrir o app: nada se perdia, mas o APK não mostrava o treino.
 - **Agora:** a mesma página, montada sobre a referência 1.12.411/517 (#378). O treino finalizado vai para a conta mesmo que a tela apague em seguida.
-- **Medição** (Chromium, dados fictícios): com o app aberto, 1,9 s nas duas; saindo 0,2 s depois de finalizar, até 0,4 s contra só na volta ao app.
+- **Medição** (Chromium, dados fictícios): com o app aberto, 1,9 s nas duas; saindo 0,2 s depois de finalizar, de 0,2 a 0,8 s contra só na volta ao app.
 - **O que muda na página:** só os blocos `ap-teacher-sync-core` e `panel-reference-layout`, que vêm da 1.12.411. O resto é idêntico, e nenhum arquivo de `tools/professor-presencial/` muda, fora o `PUBLICAR.txt`. Site dos alunos, APK, descanso, cronômetro, alarme e regras não mudam.
 - **Página:** SHA-256 `092384e893fd2a7fd2475e6257a32807557ceb0ee30a6af5f42efa8ce9e7a6f4`. **Não publicada:** mesclar na branch do #350 é o que publica, e depende da aprovação do Tiago.
 - **Testes:** `conta-chrome.cjs` 134/134, com a parte nova `sair` (5): apagar a tela no meio do treino não envia nada; finalizar e apagar em seguida chega à conta; na volta, nada repetido. Na montagem sobre a 1.12.410 ela reprova, como deve. `--controle` reprova em pagamento, treino e junção; `presencial-chrome.cjs` 14/14; `nada-se-perde-presencial.cjs` 4/4 e `sincronizacao-leve-chrome.cjs --so=presencial` aprovado, os dois com o APK na 1.12.410 e na 1.12.411. **Falta no Xiaomi.**
