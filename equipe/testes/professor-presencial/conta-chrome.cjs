@@ -1,7 +1,7 @@
 'use strict';
 // Teste da página publicada do app presencial, LIGADA À CONTA (montar-site.cjs), no Chromium, com o emulador oficial do Firestore, as
 // regras reais e dados FICTÍCIOS (nuvem-falsa.cjs). O ponto central: a agenda da conta só pode mudar no que o treino presencial faz.
-// Uso (da raiz): node equipe/testes/professor-presencial/conta-chrome.cjs [--parte entrada|pagamento|treino|aula|toque|feedback|juncao|abertura|voltar] [--controle] [--telas pasta]
+// Uso (da raiz): node equipe/testes/professor-presencial/conta-chrome.cjs [--parte entrada|pagamento|treino|sair|aula|toque|feedback|juncao|abertura|voltar] [--controle] [--telas pasta]
 //   Sem --parte roda todas. --controle: tira da página a proteção "compor" e o dia pago; as partes de treino, junção e pagamento TÊM de reprovar.
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http');
 const {execFileSync} = require('node:child_process');
@@ -128,6 +128,20 @@ const espera = async (f, t = 15000) => { const fim = Date.now() + t; for (;;) { 
       await p.locator('#workoutDayContent input[aria-label^="Concluir série 1"]').first().check({force: true}); await finalizar(p);
       ok(await espera(async () => (await nuvem.ler()).snapshot.agenda.workoutExecutions.length === 4) && await p.evaluate(() => APTeacherSync.status().conflicts === 0), 'segundo treino do dia chega à conta, sem conflito');
       const d2 = (await nuvem.ler()).snapshot; ok(igual(resto(d2), resto(apk2)) && d2.agenda.workoutFeedbackRequests.length === 2, 'e o resto da conta continua igual');
+      ok(!s.c.fora.length && !s.erros.length, 'sem outros endereços e sem erros ' + [...s.c.fora, ...s.erros].slice(0, 2)); await s.ctx.close();
+    },
+    // Finalizar o treino e guardar o celular em seguida: a tela apaga e o app sai da frente antes de o envio começar. Só funciona com a
+    // sincronização da 1.12.411 em diante; montada sobre a 1.12.410, o treino esperava o professor reabrir este app.
+    async sair() {
+      await nuvem.limpar(); const antes = N.agenda(); await nuvem.gravar(antes); const s = await novo(), p = await abrir(s), n = antes.agenda.workoutExecutions.length, tela = apagada => p.evaluate(a => {
+        for (const [k, v] of [['hidden', a], ['visibilityState', a ? 'hidden' : 'visible']]) Object.defineProperty(document, k, {configurable: true, get: () => v}); document.dispatchEvent(new Event('visibilitychange')); }, apagada);
+      await entrar(p); await pronto(p); await treinar(p); await tela(true); await p.waitForTimeout(2500); await tela(false); await p.waitForTimeout(1500);
+      ok(s.c.agendaGravada === 0, 'apagar a tela no meio do treino não envia nada');
+      await finalizar(p); await p.waitForTimeout(200); const antesDeSair = s.c.agendaGravada, t0 = Date.now(); await tela(true);
+      const foi = await espera(async () => (await nuvem.ler()).snapshot.agenda.workoutExecutions.length === n + 1, 5000); ok(foi && antesDeSair === 0, 'finalizar e apagar a tela em seguida: o treino chega à conta sem reabrir (' + (foi ? Date.now() - t0 + ' ms' : 'não chegou') + ')');
+      await tela(false); await p.waitForTimeout(3500); await p.evaluate(() => APPresencialConta.agora()); await p.waitForTimeout(1500); const d = (await nuvem.ler()).snapshot;
+      ok(d.agenda.workoutExecutions.length === n + 1 && d.agenda.workoutFeedbackRequests?.length === 1 && s.c.agendaGravada === 1, 'na volta, nada repetido: um treino, um feedback e um envio (' + s.c.agendaGravada + ')');
+      ok(igual(resto(d), resto(antes)) && await p.evaluate(() => APTeacherSync.status().conflicts === 0), 'o resto da conta continua igual, sem conflito');
       ok(!s.c.fora.length && !s.erros.length, 'sem outros endereços e sem erros ' + [...s.c.fora, ...s.erros].slice(0, 2)); await s.ctx.close();
     },
     async aula() { // despertador do fim da aula

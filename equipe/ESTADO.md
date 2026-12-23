@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · App presencial sobre a 1.12.411/517 (rascunho)
+
+- **Por quê:** a página no ar (`4e9c9d4b…990a`) é montada sobre a 1.12.410. Finalizar o treino e guardar o celular em seguida deixava o registro só neste celular até o professor reabrir o app: nada se perdia, mas o APK não mostrava o treino.
+- **Agora:** a mesma página, montada sobre a referência 1.12.411/517 (#378). O treino finalizado vai para a conta mesmo que a tela apague em seguida.
+- **Medição** (Chromium, dados fictícios): com o app aberto, 1,9 s nas duas; saindo 0,2 s depois de finalizar, até 0,4 s contra só na volta ao app.
+- **O que muda na página:** só os blocos `ap-teacher-sync-core` e `panel-reference-layout`, que vêm da 1.12.411. O resto é idêntico, e nenhum arquivo de `tools/professor-presencial/` muda, fora o `PUBLICAR.txt`. Site dos alunos, APK, descanso, cronômetro, alarme e regras não mudam.
+- **Página:** SHA-256 `092384e893fd2a7fd2475e6257a32807557ceb0ee30a6af5f42efa8ce9e7a6f4`. **Não publicada:** mesclar na branch do #350 é o que publica, e depende da aprovação do Tiago.
+- **Testes:** `conta-chrome.cjs` 134/134, com a parte nova `sair` (5): apagar a tela no meio do treino não envia nada; finalizar e apagar em seguida chega à conta; na volta, nada repetido. Na montagem sobre a 1.12.410 ela reprova, como deve. `--controle` reprova em pagamento, treino e junção; `presencial-chrome.cjs` 14/14; `nada-se-perde-presencial.cjs` 4/4 e `sincronizacao-leve-chrome.cjs --so=presencial` aprovado, os dois com o APK na 1.12.410 e na 1.12.411. **Falta no Xiaomi.**
+- **Reverter:** voltar esta branch à referência 1.12.410 (desfazer a junção) e publicar a `4e9c9d4b…990a` pelo `PUBLICAR.txt`.
+
 ## 23/12/2026 (Claude) · App presencial: quem não pagou sai da lista (publicação aprovada, #380)
 
 - **Pedido do Tiago:** "quando ele entra e não pago lá na parte verde ele simplesmente some daqui". A baixa é sempre dada no APK. **Publicação aprovada por ele em 23/12/2026** ("Pode"). Quem confirma a página no ar é a execução do `publicar-site-presencial` disparada pela mesclagem do #380: ela falha se o SHA-256 for outro. Antes dela, no ar estava a `4be33df7…3f35`.
