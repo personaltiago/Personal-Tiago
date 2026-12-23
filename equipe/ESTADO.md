@@ -1,5 +1,16 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · Registro: sincronização mais leve (1.12.410/516) aprovada e assinada
+
+- **#370:** aprovada pelo Tiago (“Pode”, à pergunta se podia ser mesclada, o que dispara a assinatura), mesclada (`79cef60`) com as quatro verificações do CI aprovadas e assinada (execução 51245573787, `conteudo-51245573787-1`, 22.001.219 bytes, SHA-256 `f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
+- **Passa a ser a referência:** 1.12.410/516; a próxima livre é 1.12.411/517. Pacote montado da 1.12.409 perderia as três correções da sincronização.
+- **Instalação ainda não confirmada.** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. Em todos os aparelhos do professor: o que ficar na versão anterior continua com os três defeitos quando é ele que envia.
+- **App presencial (#350):** já pode ser refeito sobre esta referência. Até lá, a página publicada continua com o defeito quando é ela que envia (ver a seção abaixo).
+- **#371** (instalação do #368): junta a `main` e refaz o manifesto e o inventário antes de ser mesclado.
+- **Falta validar no aparelho:** engasgos com o app aberto e parado, ao abrir o teclado e ao voltar para o app; e uma mudança feita num aparelho aparecendo no outro. Xiaomi não testado.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda. O canônico continua 1.12.390.
+- **Testes com a referência nova:** manifesto, inventário e raiz (122 arquivos) conferem; autoteste do verificador 45/45 (um caso a menos: já não há pacote proposto à frente da referência); mecanismo real aprovado (294 verificações); oficiais 18/18; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno e fumaça aprovadas; segredos sem achado (3 candidatos antigos); backup e restauração 16 casos; marcas de exclusão 13/13 com `MARCAS_CONTROLE` na 1.12.382 (o controle padrão virou a referência, que já tem as marcas; o CI pula este teste); sincronização, já lendo a referência: reunião 5/5, ponte 14/14, nada se perde 6/6 e, no Chromium, os seis roteiros sem o app presencial (68 verificações), em três repetições.
+
 ## 22/12/2026 (Claude) · Sincronização mais leve do professor, etapa 1: pacote 1.12.410/516 (rascunho)
 
 - **Pedidos do Tiago:** “pode mesclar o 367 e começar a correção da sincronização” e, com o PR aberto, “Antes de eu aprovar o #370, inclua no mesmo pacote a correção de um terceiro defeito.” **Sem mesclar, assinar ou instalar:** depende da aprovação dele.
