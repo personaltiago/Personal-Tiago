@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.390",
-  "motivo_canonico": "1.12.390/496, assinada no pré-lançamento conteudo-50698140466-1 (SHA-256 897d3cd3…829c9d96) e confirmada pelo Tiago em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT; o Claude não viu o print). Anterior: 1.12.389/495, “Em uso” em 18/12/2026. A validação física de desempenho e do histórico de cinco registros permanece pendente.",
+  "canonico": "1.12.410",
+  "motivo_canonico": "1.12.410/516, assinada no pré-lançamento conteudo-51245573787-1 (SHA-256 f01902a0…3ba4b49b) e confirmada pelo Tiago em 23/12/2026: “instalei a 1.12.410, pode registrar como instalada” (sem print; não disse em quais aparelhos). Anterior: 1.12.390/496, confirmada em 21/12/2026, com as correções por área instaladas depois dela. A validação no aparelho (sincronização e, da 1.12.390, desempenho e histórico de cinco registros) permanece pendente.",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -923,7 +923,7 @@
       "aprovado": "sim: Tiago, 23/12/2026: \"Pode\", em resposta à pergunta se o #370 podia ser mesclado, o que dispara a assinatura. PR #370 (head 3378d48), merge 79cef60, com as quatro verificações do CI aprovadas.",
       "assinado": "sim: execução 51245573787, pré-lançamento conteudo-51245573787-1, AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar-Assinado.agenda.json, 22.001.219 bytes, SHA-256 f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
       "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402.",
-      "instalado": "não: ainda sem confirmação do Tiago.",
+      "instalado": "sim: Tiago, 23/12/2026: \"instalei a 1.12.410, pode registrar como instalada\". Sem print; não disse em quais aparelhos.",
       "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
     }
   },
