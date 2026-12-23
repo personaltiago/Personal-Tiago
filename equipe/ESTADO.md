@@ -1,5 +1,52 @@
 # Agenda Personal — ESTADO
 
+## 22/12/2026 (Claude) · Sincronização mais leve do professor, etapa 1: pacote 1.12.410/516 (rascunho)
+
+- **Pedidos do Tiago:** “pode mesclar o 367 e começar a correção da sincronização” e, com o PR aberto, “Antes de eu aprovar o #370, inclua no mesmo pacote a correção de um terceiro defeito.” **Sem mesclar, assinar ou instalar:** depende da aprovação dele.
+- **Arquivo:** `AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json`, 22.000.854 bytes, SHA-256 `c3eaebf262112c03b3d7532f40601240edb6c52369aa1b0b15bca0a21c825ce3`, gerado por `tools/gerar-410.cjs` sobre a referência 1.12.409/515 (já com o horário ocupado, #368). É pacote completo porque os dois blocos não pertencem a nenhuma área do `UpdateAreaPatch`. Substitui o primeiro 1.12.410 deste PR (`d18ead05…`), que tinha o terceiro defeito e nunca foi assinado nem instalado; por isso o número é o mesmo.
+- **Blocos:** só `professor.html / ap-servidor-firebase` e `ap-teacher-sync-core`. `index.html`, `cadastro.html` e `avaliacoes.html` ficam iguais, byte a byte; o site dos alunos não muda e não precisa ser publicado. As cópias da ponte em `index.html` e `cadastro.html` ficam como estão (não atendem a agenda do professor), por isso passam a ser diferentes da do professor.
+
+**O que muda:** com o app aberto, a cada 30 s (e a cada teclado aberto, volta ao app ou alteração) o professor baixava a agenda inteira da conta e a comparava por completo, mesmo sem nada novo. Agora diz à conta qual cópia já tem; se nada mudou, a resposta é só “não mudou”. Se só o aparelho mudou, usa a própria cópia da última sincronização, depois de conferir a impressão digital gravada na conta. Ao enviar, não recebe de volta o que acabou de mandar. Uma leitura inteira a cada 6 h continua, para conferir a evolução dos alunos.
+
+**Três defeitos da versão atual, corrigidos nos mesmos blocos** (não se sabe se algum aconteceu no aparelho do Tiago):
+1. **Excluir aluno que tinha pagamento registrado.** O filtro de excluídos carimbava no pagamento guardado a hora de cada consulta. A exclusão não terminava, aparecia um conflito falso, o aluno continuava na conta e outro aparelho aberto sincronizava sem parar, a cada segundo.
+2. **Registro salvo no instante da sincronização** (por exemplo, um pagamento entre a leitura da agenda e a das avaliações): sumia da tela e da conta.
+3. **Gravação durante o envio, com mudança de outro aparelho para receber** (trazido pelo Tiago). Outro aparelho mudou a conta; este tinha alteração, reuniu os dados e enviou; durante o envio entrou mais uma gravação aqui, do professor ou do próprio app (um feedback que chega). O que tinha vindo do outro aparelho era apagado da conta e de todos os aparelhos, sem conflito e sem aviso. **Causa:** a base guardada depois do envio era a reunião, que este aparelho ainda não tinha aplicado; a sincronização seguinte lia a falta como exclusão. **Correção:** nesse caso a base é o que o aparelho tinha ao enviar. Vai sem `exclusoes` de propósito: a consulta seguinte vem completa, mesmo se o app for fechado antes dela.
+
+**Medição** (dados fictícios: 20 alunos, 300 treinos, agenda de 1,5 MB; Chromium com processador 4 vezes mais lento; não é o aparelho dele):
+
+| Situação | Recebido, antes → agora | Travadas de 0,1 s ou mais, somadas, antes → agora |
+|---|---|---|
+| App aberto e parado, 62 s | 1.490 → 2 KB | 3,9 s → nenhuma |
+| Registrar um pagamento | 1.525 → 38 KB | 3,5 → 2,3 s |
+| Mudar o nome de um aluno | 1.525 → 38 KB | 3,8 → 2,0 s |
+| Abrir o teclado | 745 → 1 KB | 0,9 s → nenhuma |
+| Voltar ao app | 745 → 1 KB | 2,8 → 1,1 s |
+
+Mediana de quatro medições alternadas de cada versão (três com o app parado). A máquina de teste oscila: vale a comparação, não o número absoluto. A primeira versão deste PR trazia uma medição só de cada situação.
+
+**O que é enviado não diminui** (2.102 KB por alteração, antes e agora): é a etapa 2, que muda a forma de gravar e pede aprovação própria.
+
+**Testes próprios** (`equipe/testes/sincronizacao-leve/` e `equipe/testes/navegador/sincronizacao-leve/`; o CI não roda estas pastas):
+- **Nada se perde (`nada-se-perde.test.cjs`, novo).** Os testes da primeira versão não viram o terceiro defeito porque comparavam com a 1.12.409, que tem o mesmo defeito. Este não compara versões: acompanha cada registro pelo id e exige que todo registro criado e não apagado termine na conta e nos dois aparelhos. 18 casos (gravação durante `PATCH` de `/partes/0`, `/agenda/atual` e `/evolucao/atual`; do professor ou do app; app aberto, fechado logo depois ou encerrado antes de guardar a base) e 2.280 roteiros sorteados (46 mil registros, 44 mil gravações no meio da sincronização): nada se perde. **Sem a correção reprova:** nos 12 casos em que o envio termina e em 281 de 760 roteiros. Reprova também com a 1.12.409 e com o primeiro pacote deste PR.
+- **Dois aparelhos, passo a passo igual à versão anterior (`aparelhos.test.cjs`):** 850 roteiros em cada uma das duas combinações, sem diferença; 8 defeitos propositais acusados. A versão de comparação leva as três correções. Reunião 5/5; ponte 14/14.
+- **Página real no Chromium:** sete roteiros, dois deles novos (`envio` e `presencial`), sempre com a versão anterior de controle.
+
+**App presencial (#350) como segundo aparelho** (página publicada, SHA-256 `5b666c22…`; `nada-se-perde-presencial.cjs` e roteiro `presencial`):
+- **Quando o APK envia,** nada se perde (18 casos, 920 roteiros sorteados e 6 casos na página real). Com o APK na 1.12.409, um treino feito no presencial sumia da conta e dos dois.
+- **Quando é o presencial que envia, a página publicada ainda tem o defeito, na cópia dela do núcleo:** em 12 de 18 casos desfaz na conta a carga mudada no APK e fica sem os registros novos do APK até a conta mudar de novo. Nesses casos nenhum registro some da conta. **Este pacote não corrige a página.** Com os dois blocos deste pacote (montada só no teste), ela passa em tudo (18 casos e 920 roteiros).
+- **Para a conversa do #350:** refazer a página sobre a referência com este pacote. `montar-site.cjs` não monta mais como está: o trecho que ele troca no `ap-feedback-teacher` mudou na 1.12.400. Os quatro avisos que ele põe no núcleo continuam encaixando.
+
+**Obrigatórios e já existentes, com este pacote:** verificar-pacote aprovado nos modos PR e assinatura (2 blocos autorizados, o resto igual); autoteste 46/46; mecanismo real aprovado (292 verificações); oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno e fumaça aprovadas; raiz 122/122; manifesto e inventário conferem. Horário ocupado (#368) com a sincronização nova: dois aparelhos 65/65 (262 das 356 consultas à conta respondidas com “não mudou”) e telas 126/126. Regras reais do Firestore no emulador 70/70; ponte 31/31; evolução (formato 9/9, concorrência 8/8, desempenho); marcas de exclusão 13/13; backup restaurado, com senha e completo (16 casos); integração 60/60; trava entre janelas 24/24 e, em 36 repetições, 36/36; exclusão de aluno 53 verificações (as outras cinco comparam com a 1.12.359 e já reprovam na versão atual).
+
+**Sobra conhecida, igual à da 1.12.409 (não mudei):** se a conta aceita o envio e o aparelho não chega a guardar a base (o Android encerra o app naquele instante, ou um treino ou uma tela de edição abre no meio do envio), nada se perde, mas um registro apagado logo depois pode voltar e um campo mudado de novo pode pedir uma escolha. **Não guardar a base antes de aplicar a reunião:** no ensaio isso criou perdas novas (4 e 1 em 500 roteiros), porque põe uma espera entre a comparação e a aplicação.
+
+**Limites:** Xiaomi não testado. Dois testes antigos da trava (`trava-chrome.cjs` e `w3-confiabilidade.cjs`) supõem que a segunda janela abre antes de a primeira sincronizar sozinha (0,9 s). Com a máquina ocupada, reprovam nas duas versões: em 30 repetições alternadas, 16 falhas na 1.12.408 e 13 com esta mudança, todas por essa corrida. As 36 repetições acima foram feitas com o início automático adiado, só no teste. `evolucao-tamanho.cjs` já não roda na referência atual (preso à 1.12.382).
+
+**Ordem:** o #369 já está na `main`; o #371 (registro da instalação do #368) entra depois deste. Quem instalar este pacote já recebe o horário ocupado. Se outra correção for assinada antes deste, ele precisa ser refeito com ela dentro, com número novo: pacote completo substitui tudo, sem avisar.
+
+**Instalar (depois de aprovado e assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. **Em todos os aparelhos do professor:** versões diferentes convivem, mas o aparelho que ficar na anterior continua com os três defeitos quando é ele que envia. As correções instaladas uma a uma continuam funcionando, mas passam a fazer parte do pacote e deixam de aparecer para desinstalar separadamente. **Reverter:** “Restaurar versão anterior”. Nenhum dado muda de formato.
+
 ## 22/12/2026 (Claude) · Registro: horário ocupado quando o aluno paga (#368) assinado
 
 - **#368:** aprovada pelo Tiago (“se passar tudo, pode mesclar o 368”), mesclada (`66541fe`) com as quatro verificações do CI aprovadas e assinada (execução 51178501715, `conteudo-51178501715-1`, 48.284 bytes, SHA-256 `0af733f39263bd02c3d25b87756af4670d8236e1d88893dde9a704c7141e6402`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo.
