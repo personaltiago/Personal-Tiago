@@ -1,31 +1,5 @@
 # Agenda Personal — ESTADO
 
-## 23/12/2026 (Claude) · CI: o teste das marcas de exclusão deixa de ser pulado e passa a impedir a mesclagem (proposto)
-
-- **Origem:** relatório de auditoria enviado pelo Tiago em 23/12/2026, item 3: o fluxo de backup fica verde sem conferir as exclusões. Nada mesclado; está no branch `claude/clever-albattani-ea2aod`.
-- **O defeito:** em `testar-backup-dados.yml`, o passo só rodava se a raiz tivesse, ao mesmo tempo, um 1.12.386 e um 1.12.388. O 1.12.386 não está na raiz da `main`. Das 80 execuções do fluxo, 68 chegaram a esse passo: 67 pularam em verde e 1 testou (18/12).
-- **Tirar só a condição não resolvia:** sem ela, o teste rodava sobre o 1.12.388, não sobre a referência, e usava como controle “sem marcas” a própria referência, que já as tem: 12 de 13. E o job `navegador` não é obrigatório na regra da `main` (só `regressao` e `fumaca` são): nem o vermelho impediria a mesclagem.
-- **O que muda:**
-  - `modelo-marcas.test.cjs` testa a referência do manifesto, com a 1.12.382 (último pacote assinado sem as marcas) de controle. Arquivo ausente ou controle que já tem as marcas reprova.
-  - `testar-backup-dados.yml`: o passo não tem mais condição.
-  - `verificar-regressao.yml` (job obrigatório): passo novo com `modelo-marcas`, `nada-se-perde` e `ponte`, na referência e em cada pacote completo do PR. São os três porque cada um acusa um defeito que os outros não acusam (provas abaixo). Exige 33 testes aprovados, como o relatório propunha: o Node ignora em silêncio um arquivo de teste que não existe. Correção por área fica de fora: não alcança `ap-teacher-sync-core`, `ap-servidor-firebase` nem `ap-exclusoes-marcas`. Custa cerca de 25 s por pacote.
-  - Com isso deixam de valer as anotações abaixo de que o CI pula as marcas e não roda a pasta `sincronizacao-leve`. `modelo` e `aparelhos` continuam fora: exigem resultado igual ao da 1.12.409 e reprovariam uma mudança legítima da sincronização.
-- **Provas (texto exato do passo, extraído do YAML):** referência e 1.12.410 aprovadas, 33/33 cada; correção por área ignorada com aviso. Reprovam: pacote sem o filtro das marcas (só `modelo-marcas` acusa) e, com um dos três defeitos da 1.12.410 de volta, o do aluno excluído com pagamento (só `ponte`), o do registro salvo durante a leitura e o da gravação durante o envio (só `nada-se-perde`); também a 1.12.382, um arquivo truncado, um arquivo de teste ausente (27 de 33) e um teste pulado (32 de 33). O passo `#329` de `testar-integracao-388.yml`, que também estava em 12 de 13 por causa do controle, volta a 13/13 sem mudança nele.
-- **Não muda:** pacotes, páginas, regras do Firebase, fluxo de assinatura, referência e canônico. **Reverter:** desfazer o commit.
-
-## 23/12/2026 (Claude) · Achado, sem correção: a baixa do Financeiro só vai para a conta na consulta de 30 s
-
-- **O que acontece:** “Marcar pago”, “Marcar atraso” e “Retirar atraso” gravam no aparelho por `commitFinanceChange`, que não passa por `save()` nem avisa a sincronização. Uma mudança de telefone chega à conta em cerca de 1,1 s; a baixa não sai em 6 s, só na consulta de 30 s ou quando o app volta à tela. Igual na 1.12.382, na 1.12.409 e na 1.12.410: é antigo, não veio da sincronização leve. Nada se perde no aparelho.
-- **Consequência, com internet:** baixa no celular, app fechado em seguida, outro aparelho aberto. O segundo ainda mostra a mensalidade em aberto; marcada de novo, vira pagamento repetido e pede uma escolha no primeiro. Enquanto a escolha não é feita, as mudanças seguintes do primeiro aparelho não chegam à conta.
-- **O que já protege:** o Financeiro mostra “Vencimentos com pagamento repetido”, e “Manter este” corrige o total sem apagar o registro.
-- **Ensaio fora do repositório:** três linhas em `ap-pix-receipt` (área `pagamentos`: cabe em correção por área) avisam a sincronização depois de gravar. A baixa chega em 1,0 s, o segundo aparelho já mostra o pagamento e não há repetição nem escolha. Custo: em cinco baixas seguidas a agenda é enviada cinco vezes, em vez de uma.
-- **Depende do Tiago:** mexe no Financeiro e na sincronização. Medido no Chromium com dados fictícios; aparelho não testado.
-
-## 23/12/2026 (Claude) · Achado, sem correção: etiqueta cortada em “Próximas aulas” no Metal 3D TL
-
-- Reproduzido na 1.12.410: “Presencial” e também “Online” saem cortados de 4 a 16 px nas larguras de 384 a 412 px. Em 430 px ou mais e em 375 px ou menos, não. O Roxo Profundo 3D não corta em nenhuma.
-- **Causa:** a linha não quebra. O Roxo Profundo 3D tem `flex-wrap:wrap` em `.home-upcoming-row`; o Metal 3D TL não. Com essa única regra (ensaio fora do repositório), nenhuma das oito larguras testadas corta. Cabe em correção por área (`professor`).
-
 ## 23/12/2026 (Claude) · Registro: sincronização mais leve (1.12.410/516) aprovada e assinada
 
 - **#370:** aprovada pelo Tiago (“Pode”, à pergunta se podia ser mesclada, o que dispara a assinatura), mesclada (`79cef60`) com as quatro verificações do CI aprovadas e assinada (execução 51245573787, `conteudo-51245573787-1`, 22.001.219 bytes, SHA-256 `f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
@@ -83,6 +57,24 @@ Mediana de quatro medições alternadas de cada versão (três com o app parado)
 **Ordem:** o #369 já está na `main`; o #371 (registro da instalação do #368) entra depois deste. Quem instalar este pacote já recebe o horário ocupado. Se outra correção for assinada antes deste, ele precisa ser refeito com ela dentro, com número novo: pacote completo substitui tudo, sem avisar.
 
 **Instalar (depois de aprovado e assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. **Em todos os aparelhos do professor:** versões diferentes convivem, mas o aparelho que ficar na anterior continua com os três defeitos quando é ele que envia. As correções instaladas uma a uma continuam funcionando, mas passam a fazer parte do pacote e deixam de aparecer para desinstalar separadamente. **Reverter:** “Restaurar versão anterior”. Nenhum dado muda de formato.
+
+## 23/12/2026 (Claude) · CI: o teste das marcas de exclusão deixa de ser pulado e passa a impedir a mesclagem (proposto)
+
+- **Origem:** relatório de auditoria enviado pelo Tiago em 23/12/2026, item 3: o fluxo de backup fica verde sem conferir as exclusões. PR em rascunho, branch `claude/clever-albattani-ea2aod`; relatório em `equipe/relatorios/2026-12-23-claude-ci-marcas-de-exclusao.md`.
+- **O defeito:** em `testar-backup-dados.yml`, o passo só rodava se a raiz tivesse, ao mesmo tempo, um 1.12.386 e um 1.12.388. O 1.12.386 não está na raiz da `main`. Das 80 execuções do fluxo, 68 chegaram a esse passo: 67 pularam em verde e 1 testou (18/12).
+- **Tirar só a condição não resolvia:** sem ela, o teste rodava sobre o 1.12.388, não sobre a referência, e usava como controle “sem marcas” a própria referência, que já as tem: 12 de 13. E o job `navegador` não é obrigatório na regra da `main` (só `regressao` e `fumaca` são): nem o vermelho impediria a mesclagem.
+- **O que muda:**
+  - `modelo-marcas.test.cjs` testa a referência do manifesto, com a 1.12.382 (último pacote assinado sem as marcas) de controle. Arquivo ausente ou controle que já tem as marcas reprova.
+  - `testar-backup-dados.yml`: o passo não tem mais condição.
+  - `verificar-regressao.yml` (job obrigatório): passo novo com `modelo-marcas`, `nada-se-perde` e `ponte`, na referência e em cada pacote completo do PR. São os três porque cada um acusa um defeito que os outros não acusam (provas abaixo). Exige 33 testes aprovados, como o relatório propunha: o Node ignora em silêncio um arquivo de teste que não existe. Correção por área fica de fora: não alcança `ap-teacher-sync-core`, `ap-servidor-firebase` nem `ap-exclusoes-marcas`. Custa cerca de 25 s por pacote.
+  - Com isso deixam de valer as anotações da seção acima de que o CI pula as marcas e não roda a pasta `sincronizacao-leve`. `modelo` e `aparelhos` continuam fora: exigem resultado igual ao da 1.12.409 e reprovariam uma mudança legítima da sincronização.
+- **Provas (texto exato do passo, extraído do YAML):** referência e 1.12.410 aprovadas, 33/33 cada; correção por área ignorada com aviso. Reprovam: pacote sem o filtro das marcas (só `modelo-marcas` acusa) e, com um dos três defeitos da 1.12.410 de volta, o do aluno excluído com pagamento (só `ponte`), o do registro salvo durante a leitura e o da gravação durante o envio (só `nada-se-perde`); também a 1.12.382, um arquivo truncado, um arquivo de teste ausente (27 de 33) e um teste pulado (32 de 33). O passo `#329` de `testar-integracao-388.yml`, que também estava em 12 de 13 por causa do controle, volta a 13/13 sem mudança nele.
+- **Não muda:** pacotes, páginas, regras do Firebase, fluxo de assinatura, referência e canônico. **Reverter:** desfazer o commit.
+
+## 23/12/2026 (Claude) · Achado, sem correção: etiqueta cortada em “Próximas aulas” no Metal 3D TL
+
+- Reproduzido na 1.12.410: “Presencial” e também “Online” saem cortados de 4 a 16 px nas larguras de 384 a 412 px. Em 430 px ou mais e em 375 px ou menos, não. O Roxo Profundo 3D não corta em nenhuma.
+- **Causa:** a linha não quebra. O Roxo Profundo 3D tem `flex-wrap:wrap` em `.home-upcoming-row`; o Metal 3D TL não. Com essa única regra (ensaio fora do repositório), nenhuma das oito larguras testadas corta. Cabe em correção por área (`professor`).
 
 ## 22/12/2026 (Claude) · Registro: horário ocupado quando o aluno paga (#368) assinado e instalado
 
