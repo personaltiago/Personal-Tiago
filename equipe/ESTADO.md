@@ -10,7 +10,7 @@
 - Não mudam: descanso, cronômetros, entrada na conta, regras, site dos alunos, APK.
 - Testes na página nova: `nada-se-perde-presencial.cjs` 4/4, "núcleo COM a correção"; `sincronizacao-leve-chrome.cjs --so=presencial` aprovado; `conta-chrome.cjs` 116/116 (`--controle` reprova em treino e junção, como deve); `presencial-chrome.cjs` 14/14; raiz 122/122.
 - Passagem da página antiga para a nova no mesmo celular (simulada, fora do repositório): treino aberto, treino finalizado sem internet com cargas mudadas no APK nesse meio-tempo, e tudo em dia. Nada se perde, nada se repete e só atualizar não grava na conta.
-- **Falta no Xiaomi:** a página nova.
+- Xiaomi: o Tiago testou a página nova e disse que deu tudo certo (23/12/2026). O relato não detalha cada item; o que ficou de fora dele não está confirmado.
 - Reverter: voltar `tools/professor-presencial/` e a base ao commit `b55078d` (monta a `5b666c22…e35b`) e publicar pelo `PUBLICAR.txt`. Volta também o defeito da sincronização.
 
 ## 22/12/2026 (Claude) · App presencial: logo da abertura sem salto
