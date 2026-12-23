@@ -1,0 +1,66 @@
+# Publica o app do professor presencial no ENDEREÇO FIXO dele: https://agenda-personal-presencial.web.app, um site próprio do Firebase
+# Hosting, separado do site dos alunos (agenda-personal-bdb58.web.app). Pedido do Tiago (21/12/2026): "Já pode fazer o endereço fixo,
+# igual do aluno". A página publicada não contém dados; eles só chegam depois da entrada com a conta do professor.
+# NÃO muda o site dos alunos, o canal de teste anterior ("presencial", vence em 20/01/2027), o APK, as regras do Firestore nem o login.
+# Só roda quando PUBLICAR.txt muda nesta branch, e só publica a página com o SHA-256 escrito nele.
+name: Publicar site do professor presencial
+on:
+  push:
+    branches: [claude/eloquent-pasteur-ja1s4t]
+    paths: ['tools/professor-presencial/PUBLICAR.txt']
+permissions:
+  contents: read
+concurrency:
+  group: publicar-site-presencial
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE: agenda-personal-presencial
+      PROJETO: agenda-personal-bdb58
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Montar e conferir a página testada
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/site"
+          node tools/professor-presencial/montar-site.cjs "$RUNNER_TEMP/site/public"
+          esperado=$(grep -oE '^[a-f0-9]{64}' tools/professor-presencial/PUBLICAR.txt)
+          echo "$esperado  $RUNNER_TEMP/site/public/index.html" | sha256sum -c -
+          cp tools/professor-presencial/firebase.json "$RUNNER_TEMP/site/firebase.json"
+          # Sem o site próprio na configuração, a publicação iria para o site dos alunos: para aqui.
+          node -e "const h=require(process.argv[1]).hosting;if(Array.isArray(h)||h.site!==process.env.SITE||h.site===process.env.PROJETO)process.exit(1)" "$RUNNER_TEMP/site/firebase.json"
+          curl -fsS --max-time 30 "https://$PROJETO.web.app/" | sha256sum > "$RUNNER_TEMP/alunos-antes.txt"
+      - name: Publicar no endereço fixo
+        env:
+          FIREBASE_HOSTING_SA: ${{ secrets.FIREBASE_HOSTING_SA }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$FIREBASE_HOSTING_SA"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_HOSTING_SA" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          unset FIREBASE_HOSTING_SA
+          cd "$RUNNER_TEMP/site"
+          fb() { npx --yes firebase-tools@14 "$@" --project "$PROJETO" --non-interactive; }
+          # Na primeira vez, cria o site. Se já existir neste projeto, só publica.
+          fb hosting:sites:get "$SITE" >/dev/null 2>&1 || fb hosting:sites:create "$SITE"
+          fb deploy --only "hosting:$SITE" --message "App do professor presencial"
+      - name: Conferir o que ficou no ar
+        run: |
+          set -euo pipefail
+          esperado=$(grep -oE '^[a-f0-9]{64}' tools/professor-presencial/PUBLICAR.txt)
+          for i in 1 2 3 4 5 6; do
+            atual=$(curl -fsS --max-time 30 "https://$SITE.web.app/" | sha256sum | cut -d' ' -f1) || atual=
+            [ "$atual" = "$esperado" ] && break; sleep 10
+          done
+          test "$atual" = "$esperado"; echo "Endereço fixo com a página testada: $atual"
+          curl -fsS --max-time 30 "https://$PROJETO.web.app/" | sha256sum | diff - "$RUNNER_TEMP/alunos-antes.txt" && echo "Site dos alunos igual ao de antes."

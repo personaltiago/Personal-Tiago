@@ -1,5 +1,157 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · App presencial: quem não pagou fica em Inativos, com o motivo (rascunho)
+
+- **Pedido do Tiago:** depois de confirmar no celular que quem venceu sumiu da lista, "Ele poderia vi pr esse inativo. Oq vc acha". Sumir sem explicação deixava a dúvida: pagamento, arquivamento ou erro.
+- **Agora:** o app abre em Ativos, sem quem não pagou. Em Inativos ele aparece com "Pagamento pendente" e "Venceu em 22/12/2026 · 1 dia" (ou "Atraso marcado"), nas palavras e na cor do APK, com o cadeado no lugar da seta. Tocar não abre a ficha e diz o que falta. "Marcar pago" no APK devolve o aluno a Ativos.
+- **As mesmas pessoas da lista "Pagamento pendente" do APK.** "Marcar atraso" lá também arquiva o aluno, e aí "Marcar pago" não basta: falta "Reativar aluno" (regra do APK, sem mudança). Antes esse aluno sumia do presencial por completo; agora aparece em Inativos e o aviso diz "marcar pago e reativar". Pago e ainda arquivado, o cartão diz "Arquivado por atraso · Falta reativar o aluno". Arquivado por outro motivo continua fora de tudo.
+- **Por que abrir em Ativos:** a tela abria em Todos, e ali quem não pagou voltaria para a primeira lista. Consequência: quem o Tiago desativou nos treinos pelo APK também deixa de aparecer na abertura. Continua em Inativos e em Todos, e abre como antes. Hoje não há nenhum presencial assim (tela dele, 23/12).
+- **Sem furo:** a ficha só abre por um caminho, e ele confere o pagamento. Se ela está aberta sem treino e o vencimento passa, fecha; com treino em andamento, só depois de finalizar; com outra janela por cima, só depois que ela é fechada. A aula de hoje de quem não pagou não aparece no cartão, porque no APK ela está em pausa.
+- **Lista vazia:** o texto falava de um "filtro de tipo" que não existe nesta tela. Agora sugere mudar para Todos ou diz que quem não pagou está em Inativos.
+- **Arquivos:** `conta-presencial.js`, `modo-presencial.js`, `montar-site.cjs` (dois pontos em `renderWorkouts` e um em `ap-student-lesson-priority`, só na cópia publicada), teste e LEIA-ME. Nenhum dado novo neste celular, e nada muda na conta, no APK, no site dos alunos, no descanso, no cronômetro nem no alarme.
+- **Página:** SHA-256 `05cf62ac831fe941cae8095a5958a37d106a01a104551b95af91924ec9ef03ef`, sobre a 1.12.411/517. **Não publicada:** depende da aprovação do Tiago e vem depois da `092384e8…a6f4` (#382).
+- **Testes:** `conta-chrome.cjs` 149/149 (a parte `pagamento` foi de 12 para 27) e `--controle` reprova em pagamento, treino e junção, como deve; `presencial-chrome.cjs` 14/14. Com o APK na 1.12.410 e na 1.12.411: `nada-se-perde-presencial.cjs` 4/4, `sincronizacao-leve-chrome.cjs --so=presencial` aprovado e, nos botões reais do APK (marcar atraso, marcar pago, reativar), as mesmas pessoas nas duas listas a cada passo. Tela estreita, letra grande e tema claro conferidos. **Falta no Xiaomi.**
+- **Reverter:** desfazer a mesclagem na branch do #350: o `PUBLICAR.txt` volta e publica a página anterior.
+
+## 23/12/2026 (Claude) · App presencial sobre a 1.12.411/517 (rascunho)
+
+- **Por quê:** a página no ar (`4e9c9d4b…990a`) é montada sobre a 1.12.410. Finalizar o treino e guardar o celular em seguida deixava o registro só neste celular até o professor reabrir o app: nada se perdia, mas o APK não mostrava o treino.
+- **Agora:** a mesma página, montada sobre a referência 1.12.411/517 (#378). O treino finalizado vai para a conta mesmo que a tela apague em seguida.
+- **Medição** (Chromium, dados fictícios): com o app aberto, 1,9 s nas duas; saindo 0,2 s depois de finalizar, de 0,2 a 0,8 s contra só na volta ao app.
+- **O que muda na página:** só os blocos `ap-teacher-sync-core` e `panel-reference-layout`, que vêm da 1.12.411. O resto é idêntico, e nenhum arquivo de `tools/professor-presencial/` muda, fora o `PUBLICAR.txt`. Site dos alunos, APK, descanso, cronômetro, alarme e regras não mudam.
+- **Página:** SHA-256 `092384e893fd2a7fd2475e6257a32807557ceb0ee30a6af5f42efa8ce9e7a6f4`. **Não publicada:** mesclar na branch do #350 é o que publica, e depende da aprovação do Tiago.
+- **Testes:** `conta-chrome.cjs` 134/134, com a parte nova `sair` (5): apagar a tela no meio do treino não envia nada; finalizar e apagar em seguida chega à conta; na volta, nada repetido. Na montagem sobre a 1.12.410 ela reprova, como deve. `--controle` reprova em pagamento, treino e junção; `presencial-chrome.cjs` 14/14; `nada-se-perde-presencial.cjs` 4/4 e `sincronizacao-leve-chrome.cjs --so=presencial` aprovado, os dois com o APK na 1.12.410 e na 1.12.411. **Falta no Xiaomi.**
+- **Reverter:** voltar esta branch à referência 1.12.410 (desfazer a junção) e publicar a `4e9c9d4b…990a` pelo `PUBLICAR.txt`.
+
+## 23/12/2026 (Claude) · App presencial: quem não pagou sai da lista (publicação aprovada, #380)
+
+- **Pedido do Tiago:** "quando ele entra e não pago lá na parte verde ele simplesmente some daqui". A baixa é sempre dada no APK. **Publicação aprovada por ele em 23/12/2026** ("Pode"). Quem confirma a página no ar é a execução do `publicar-site-presencial` disparada pela mesclagem do #380: ela falha se o SHA-256 for outro. Antes dela, no ar estava a `4be33df7…3f35`.
+- **Causa:** no dia seguinte ao vencimento o APK passa o aluno para "Pagamento pendente" (1.12.363), sem arquivar. O presencial não recebia nada do financeiro e só escondia arquivado: sumia quem tinha o atraso marcado (que arquiva), mas não quem apenas venceu.
+- **Agora, a mesma regra do APK:** some sozinho no dia seguinte ao vencimento, ou com o atraso marcado, e só volta quando o Tiago marca pago lá. Vence hoje, sem controle financeiro ou sem vencimento: continua na lista. Com treino em andamento, só some depois de finalizar. Ficha, treinos e histórico ficam guardados, e nada muda na conta.
+- **Dado novo neste celular:** só a data até quando o aluno está pago (`pagoAte`). Valor, pagamentos e despesas continuam de fora, e a data nunca é enviada.
+- **Vindo do APK:** a página confere a conta ao abrir na tela e aos 5, 10 e 15 s (uma leitura pequena por vez), menos com treino em andamento. Antes era uma vez só, e a seguinte podia demorar 30 s ou mais.
+- **Medição** (Chromium, alunos fictícios: marcar o atraso no APK com a 1.12.411, sair e abrir o presencial): com 150 ms de rede por pedido, some em 2,1 s, igual à página no ar; com 700 ms por pedido, 15 s contra 35 s.
+- **Depende do APK em um caso:** na 1.12.410, instalada hoje, "Marcar atraso" só vai para a conta quando o professor volta ao APK. A 1.12.411 (#378) envia ao sair. Quem apenas venceu some sem depender disso.
+- **Arquivos:** `conta-presencial.js`, `montar-site.cjs` (um ponto novo em `renderWorkouts`, só na cópia publicada) e os testes. Nenhum bloco `ap-*`, pacote, regra, site dos alunos, descanso, cronômetro ou alarme.
+- **Página:** SHA-256 `4e9c9d4b4da9e8007d27e1dbdd797ebb1f15b862fe5d73e03755c83f6f64990a`, sobre a 1.12.410/516.
+- **Testes:** `conta-chrome.cjs` 129/129 (parte nova `pagamento`, 12, e uma no treino; `--controle` reprova em pagamento, treino e junção, como deve); `presencial-chrome.cjs` 14/14; `nada-se-perde-presencial.cjs` 4/4 com o APK na 1.12.410 e na 1.12.411; `sincronizacao-leve-chrome.cjs --so=presencial` aprovado. **Falta no Xiaomi.**
+- As mensalidades dos dados fictícios (`nuvem-falsa.cjs`) passaram a vencer 20 dias à frente: com a data fixa de 28/12, os alunos do teste sumiriam da lista.
+- **Reverter:** voltar `tools/professor-presencial/` ao commit `9f753ff` e publicar pelo `PUBLICAR.txt`.
+
+## 23/12/2026 (Claude) · App presencial refeito sobre a 1.12.410/516 (publicado)
+
+- Pedido do Tiago: a página que estava no ar (SHA-256 `5b666c22…e35b`, sobre 1.12.395/501) usava a sincronização antiga e podia desfazer na conta a carga mudada no APK durante um envio. A correção do #370 vem com a base nova.
+- **Publicada em 23/12/2026, com a aprovação do Tiago:** SHA-256 `4be33df7…3f35`. A execução 51338133775 conferiu a página no ar e que o site dos alunos ficou igual.
+- `montar-site.cjs`: ajustado o ponto da função E do `ap-feedback-teacher`; os 4 do `ap-teacher-sync-core` encaixam sem mudança.
+- `conta-presencial.js`, só a parte dos feedbacks: saiu o intervalo próprio de 15 min. Desde a 1.12.400 o painel já espaça as buscas, e os dois juntos deixavam os feedbacks sem chegar nos primeiros 15 min de cada abertura. Durante o treino continua sem buscar.
+- **Visual:** com os dois temas (#364), a primeira abertura passa qualquer cor salva para o Roxo Profundo. Escolher outra cor depois funciona e fica salvo.
+- Não mudam: descanso, cronômetros, entrada na conta, regras, site dos alunos, APK.
+- Testes na página nova: `nada-se-perde-presencial.cjs` 4/4, "núcleo COM a correção"; `sincronizacao-leve-chrome.cjs --so=presencial` aprovado; `conta-chrome.cjs` 116/116 (`--controle` reprova em treino e junção, como deve); `presencial-chrome.cjs` 14/14; raiz 122/122.
+- Passagem da página antiga para a nova no mesmo celular (simulada, fora do repositório): treino aberto, treino finalizado sem internet com cargas mudadas no APK nesse meio-tempo, e tudo em dia. Nada se perde, nada se repete e só atualizar não grava na conta.
+- Xiaomi: o Tiago testou a página nova e disse que deu tudo certo (23/12/2026). Confirmou também que a carga mudada aparece (a checagem pedida: mudar carga no APK e ver no app roxo). Não confirmado: a aula inteira com a tela bloqueada, do começo ao fim.
+- Reverter: voltar `tools/professor-presencial/` e a base ao commit `b55078d` (monta a `5b666c22…e35b`) e publicar pelo `PUBLICAR.txt`. Volta também o defeito da sincronização.
+
+## 22/12/2026 (Claude) · App presencial: logo da abertura sem salto
+
+- Relato do Tiago, com vídeo: na entrada o logo dá "uma expandido numa piscada para o lado"; pediu que ele aumente e já abra a tela.
+- Causa: o logo da página era 5% maior que o da abertura do Android. Medido no vídeo e corrigido: imagem de 274 px, círculo de 222 px (diferença menor que 1 px).
+- Ao sair, o logo cresce de leve enquanto a tela de treino aparece (0,28 s). A barra de rolagem não aparece mais durante a abertura.
+- Página: SHA-256 `5b666c22…e35b`, sobre 1.12.395/501. Testes: `conta-chrome.cjs` 116/116; `presencial-chrome.cjs` 14/14. Xiaomi: o Tiago confirmou que a piscada sumiu (22/12/2026). O tamanho foi medido só nesse aparelho.
+- Reverter: voltar `tools/professor-presencial/` ao commit `0478c65`.
+
+## 22/12/2026 (Claude) · App presencial: abertura sem mostrar o painel do APK
+
+- Relato do Tiago, com vídeo: "ele entra e ele tipo mostra uma coisa e depois vai pra outra".
+- Causa: a página publicada é a do professor do APK; o painel dele aparecia por menos de meio segundo, até os trechos do fim da página montarem a tela de treino.
+- Agora: cortina na primeira linha da página (`montar-site.cjs`), com o fundo e o logo da abertura do Android, no mesmo lugar. `abertura-presencial.js` a retira quando a tela de treino e o emblema roxo estão prontos; se ele falhar, ela some sozinha em 30 s.
+- Nenhum bloco `ap-*`, APK, conta ou site dos alunos. Página: SHA-256 `932d9032…838c`, sobre 1.12.395/501.
+- Testes: `conta-chrome.cjs` 116/116 (parte nova `abertura`, 9; sem a cortina ela reprova); `presencial-chrome.cjs` 14/14. **Falta no Xiaomi.**
+- Reverter: voltar `tools/professor-presencial/` ao commit `edc1b6c`.
+
+## 22/12/2026 (Claude) · App presencial: toque próprio do fim da aula
+
+- Pedido do Tiago: despertou, "mas foi um toque normal [...] não foi [...] aquele toque personalizado que tem no APK".
+- Causa: o som de fim da aula do APK fica só no armazenamento do Android (`AudioSettings`, tipo `timer`); não vai para a conta, então o site não tem como recebê-lo.
+- Agora: Ajustes (botão TL) → **Toque do fim da aula**: escolher o áudio uma vez (até 8 MB), ouvir, trocar ou voltar ao padrão. Fica só neste celular (IndexedDB `ap-presencial-toque`), inclusive depois de sair da conta. Repete até encerrar, por no máximo 2 min, como a notificação do APK. O áudio gerado passou de 16 para 32 kHz.
+- Mudam `descanso-presencial.js` e `modo-presencial.js`; nenhum bloco `ap-*`, APK, conta ou site dos alunos. Página: SHA-256 `f1387e6e…79ea`, sobre 1.12.395/501.
+- Testes: `conta-chrome.cjs` 107/107 (parte nova `toque`, 14); `presencial-chrome.cjs` 14/14. Xiaomi: o Tiago confirmou o toque escolhido no fim da aula (22/12/2026).
+- Reverter: voltar `tools/professor-presencial/` ao commit `bc0ec1b`.
+
+## 21/12/2026 (Claude) · App presencial: despertador do fim da aula
+
+- Pedido do Tiago, depois de uma aula real: "Deu tudo certo, foi rápido, só teve um problema e quando finalizou a aula não despertou".
+- Causa: no APK quem desperta é o alarme do Android. Na página havia só um bipe de 0,3 s, e ele podia ser engolido pelo aviso de um descanso já terminado (`descanso-presencial.js`).
+- Agora: 20 s de despertador no fim da aula, também com um descanso correndo. Sem descanso, o cartão do tocador mostra o tempo restante da aula. "Encerrar aviso", finalizar ou parar o treino calam. Áudio em trechos de até 5 min.
+- Só muda `tools/professor-presencial/descanso-presencial.js`; nenhum bloco `ap-*`, APK, conta ou site dos alunos. Página: SHA-256 `f51390fc…1e66`, sobre 1.12.395/501.
+- Testes: `conta-chrome.cjs` 93/93 (parte nova `aula`, 19; a versão anterior reprova nela); `presencial-chrome.cjs` 14/14. Xiaomi: o Tiago testou com 6 minutos e despertou com a tela bloqueada (22/12/2026). Falta uma aula inteira.
+- Limites: usa o volume de mídia, e o áudio pode pausar a música do próprio celular ao iniciar a aula ou o descanso. Se o Android fechar o navegador, não toca.
+- Reverter: voltar `descanso-presencial.js` e `PUBLICAR.txt` ao commit `5418eff`.
+
+## 21/12/2026 (Claude) · App presencial com endereço fixo
+
+- Pedido do Tiago: “Já pode fazer o endereço fixo, tudo certinho igual do aluno”; sobre a versão em uso: “está perfeito”.
+- **Endereço fixo: https://agenda-personal-presencial.web.app**, site próprio no mesmo projeto do Firebase, sem validade. Página idêntica à do canal de teste (SHA-256 `3025538d…7017`, sobre 1.12.395/501). A execução 50904036266 conferiu a página no ar e que o site dos alunos ficou igual.
+- Publicação: `.github/workflows/publicar-site-presencial.yml` (substitui `publicar-prototipo-presencial.yml`), quando `tools/professor-presencial/PUBLICAR.txt` muda na branch do #350. Para se a configuração não apontar para o site próprio.
+- O canal de teste não foi mexido: continua até 20/01/2027, mas não recebe mais versões. Os dados de um endereço não aparecem no outro; os treinos já enviados estão na conta.
+- **Google:** o domínio a autorizar no console passa a ser `agenda-personal-presencial.web.app` (e não o do canal).
+- Ainda na branch, sem mesclar na `main`.
+- Reverter: apagar o site no console do Firebase (Hosting) e o fluxo.
+
+## 21/12/2026 (Claude) · App presencial: feedbacks, cronômetro na tela bloqueada e Google
+
+- Tiago confirmou no Xiaomi a versão ligada à conta: entrada com e-mail e senha, cartão do descanso na tela bloqueada e “o treino chegou certo no APK”. Pediu: só o cronômetro no cartão, entrar com o Google e os feedbacks, inclusive dos alunos online.
+- **Cronômetro:** o título do cartão passa a ser a contagem regressiva (0:45); embaixo, primeiro nome e exercício. Falta conferir no Xiaomi se ela corre com a tela bloqueada.
+- **Feedbacks:** entrada na lista de alunos, com o painel do APK (`ap-feedback-teacher`): receber, preparar imagem, compartilhar, copiar, marcar como lido, apagar. O pedido ao aluno sai daqui ao finalizar o treino. Nome e símbolo do cartão vêm do APK.
+  - Dos alunos online ficam no celular só nome, foto e número da conta; a lista de treinos continua só com presenciais.
+  - O feedback online não é enviado daqui à conta, porque o APK busca o dele. A marca de lido de um feedback online só vai à conta junto com o próximo envio, e só se o APK já tiver esse feedback. `juntarFeedbacks` evita conflito de ordem e de hora de leitura entre os dois.
+  - Buscas: nunca durante o treino; a cada 15 min com o painel fechado, 2 min com ele aberto, na hora em “Atualizar”.
+- **Google:** botão na entrada. **Ainda não funciona:** o endereço do canal precisa entrar nos domínios autorizados do login. A credencial do fluxo tentou e não tem permissão; falta o Tiago acrescentar `agenda-personal-bdb58--presencial-yybrakrn.web.app` em Firebase → Authentication → Configurações → Domínios autorizados. Só entra o UID do professor.
+- **Achado no APK (por leitura, sem medir):** com o app na frente, `ap-feedback-teacher` relê a cada 30 s todos os feedbacks e todos os treinos online de todos os alunos com conta. É candidato a parte do travamento e gasta leituras do Firestore. Não foi alterado.
+- Página publicada montada sobre a referência 1.12.395/501 (inclui “Volta ao app sem repetição”).
+- Testes: `conta-chrome.cjs` 74/74; `presencial-chrome.cjs` 14/14. O login com Google de verdade não dá para testar aqui.
+- Reverter: voltar `tools/professor-presencial/` ao commit `393661c`. Se o Tiago tiver acrescentado o endereço autorizado, ele sai no mesmo lugar do console.
+
+## 21/12/2026 (Claude) · App presencial ligado à conta do professor (canal `presencial`)
+
+- Tiago, depois de testar no Xiaomi: “não travou, pode ligar na minha conta”. Também pediu: contador com a tela bloqueada, cores que não conseguia configurar, visual organizado e o voltar do celular, que fechava o app.
+- **Conta** (`tools/professor-presencial/conta-presencial.js`): entrada por e-mail e senha, só o UID do professor. Usa `ap-teacher-sync-core` e `ap-servidor-firebase` da referência; `montar-site.cjs` liga 4 pontos na cópia publicada (nenhum bloco do pacote muda).
+  - Recebe só presenciais, fichas, treinos, feedbacks, aulas e catálogo. Financeiro, online, avaliações, documentos e visual não ficam no celular.
+  - Envia só treino finalizado, observação/feedback, carga da ficha e histórico; o resto vai como está na conta. O que falta aqui nunca apaga nada.
+  - Sem novidade, consulta só o ponteiro. Durante o treino não baixa nada. A área do aluno continua sendo publicada só pelo APK.
+- **Descanso** (`descanso-presencial.js`): áudio com a duração do descanso; o Android mostra o cartão do tocador na tela bloqueada e o som toca no fim. Mesma técnica de `site-aluno/descanso-alarme.cjs`. Descanso até 10 min. **Falta conferir no Xiaomi.**
+- **Voltar** fecha a janela de cima; **Cores** vêm primeiro no painel; ajustes no botão TL; sem faixa, sem WhatsApp no cartão e sem o espaço da barra escondida.
+- Regras do Firestore, login, APK e site dos alunos: sem mudança. Os alunos de exemplo da versão anterior são apagados antes da entrada.
+- Testes: `conta-chrome.cjs` 50/50 no emulador com as regras reais (sem internet, gravação simultânea do APK, memória do navegador perdida, agenda local vazia); com `--controle`, treino e junção reprovam. `presencial-chrome.cjs` 14/14. Nenhum teste com a conta real nem no aparelho.
+- Reverter: voltar `PUBLICAR.txt` e os arquivos de `tools/professor-presencial/` ao commit `a5df5a2`, ou apagar o canal. Treinos já enviados ficam na conta.
+
+## 21/12/2026 (Claude) · Versão de teste do app presencial num canal separado (Firebase Hosting)
+
+- Pedido do Tiago (21/12): “Pode publicar o protótipo para eu testar no Xiaomi”, com ícone roxo para diferenciar e escolha de cor dentro do app.
+- `tools/professor-presencial/montar-site.cjs`: a página do protótipo + 15 alunos de exemplo (10 com ficha de 10 × 7), nome “Presencial”, ícone roxo (`gerar-icones.py`, a partir do `icon-512.png`), botões Cores (o painel do próprio app), Relatório (o diagnóstico da 1.12.394) e Recomeçar. Aqui os dados ficam no navegador, só nesse endereço.
+- Publicação: `.github/workflows/publicar-prototipo-presencial.yml`, canal `presencial` (30 dias), só quando `PUBLICAR.txt` muda na branch, com o SHA-256 da página testada. **Não toca** no site dos alunos (`live`), APK, Firestore, regras ou login. Usa o segredo de hospedagem que já existia.
+- Testes: `site-chrome.cjs` aprovado (11 itens); `presencial-chrome.cjs` 14/14. Xiaomi: a cargo do Tiago.
+- Reverter: `firebase hosting:channel:delete presencial` (ou esperar a validade) e apagar o workflow.
+
+## 21/12/2026 (Claude) · Protótipo do app do professor presencial (etapa 2, só protótipo)
+
+- Pedido do Tiago (21/12): app do professor **separado, pela internet** (como o site dos alunos), só para o treino dos presenciais; o APK continua com tudo. "Pode fazer a etapa 1 de verificação" e depois "Pode montar o protótipo do app do professor". Sem publicar, sem mexer no APK, sem o Firebase real. [Relatório](relatorios/2026-12-21-claude-prototipo-professor-presencial.md).
+- Novo: `tools/professor-presencial/montar.cjs` (monta o `professor.html` da referência 1.12.394/500 pela cadeia do manifesto, SHA-256 conferidos; `d4456b4c…c5c`) e `tools/professor-presencial/modo-presencial.js` (no começo do `<head>`: localStorage só na memória, só treinos e presenciais, montagem da ficha escondida e bloqueada, telas escondidas sem redesenho). Testes em `equipe/testes/professor-presencial/`. **Nenhum pacote, nenhum bloco `ap-*` alterado, nada assinado nem publicado.**
+- Testes (Chromium, dados fictícios): `presencial-chrome.cjs` 14/14, controle reprovado nos 8 itens esperados; `medir-presencial.cjs` (CPU 4×, 15 presenciais, 10 fichas 10 × 7), duas rodadas: volta com treino ativo 261–271 ms (APK) → 233–245 ms (protótipo); ficha aberta 607–626 → 251–253 ms; iniciar treino 307–313 → 142–144 ms. No caso que o Tiago sente, o JavaScript é só ~10% mais leve; como a 1.12.393 "tá a mesma coisa", a suspeita é custo fora do JavaScript no APK (confiança média). `conferir-raiz` 108/108.
+- Falta (cada um com autorização): relatório do diagnóstico #347; testar o protótipo no Chrome do Xiaomi (exige publicar a página); etapa 3 (login, leitura da conta e gravação do treino pela sincronização existente, com teste no emulador).
+- Reverter: apagar `tools/professor-presencial/` e `equipe/testes/professor-presencial/`.
+## 23/12/2026 (Claude) · Registro: sincronização sem travar (1.12.411/517) assinada e app presencial publicado
+
+- **#378:** aprovada pelo Tiago (“Pode”, à pergunta se a atualização do verde podia entrar no projeto principal, o que gera o arquivo assinado), mesclada (`bdd3dff`) com as quatro verificações do CI aprovadas e assinada (execução 51404840685, `conteudo-51404840685-1`, 22.015.259 bytes, SHA-256 `e2f77cb0761e2f845f88a0cfe59349bd63714249370f505bb6e5d49b91a47551`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
+- **Passa a ser a referência:** 1.12.411/517; a próxima livre é 1.12.412/518. Pacote montado da 1.12.410 perderia a sincronização sem travar e a etiqueta das próximas aulas.
+- **Instalação ainda não confirmada.** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.411. Em todos os aparelhos do professor.
+- **App presencial (#380):** publicação aprovada na mesma resposta. Mesclada na branch do #350 (`88fbbe8`) e publicada (execução 51404580083, sucesso, 23/12 às 18:17 UTC). O próprio fluxo conferiu a página no ar (SHA-256 `4e9c9d4b4da9e8007d27e1dbdd797ebb1f15b862fe5d73e03755c83f6f64990a`) e que o site dos alunos ficou igual. Quem venceu e não pagou some da lista e só volta quando o Tiago marca pago no APK.
+- **Falta no presencial:** a página no ar ainda é montada sobre a 1.12.410. Medido no Chromium, com dados fictícios: finalizar o treino com o app aberto chega à conta em 1,9 s nas duas montagens; finalizar e sair do app em seguida só chega quando ele volta (1.12.410) ou em até 0,4 s (1.12.411). Nada se perde em nenhuma, nem com o app morto pelo celular. Montar sobre a 1.12.411 e publicar depende da aprovação dele.
+- **#374** (o CI volta a testar as marcas de exclusão): aprovada na mesma resposta e mesclada (`43c4e4e`). **#375** (“Marcar pago” como correção por área): fechada sem mesclar, substituída pela 1.12.411.
+- **Aluno sem mensalidade é gratuito** (Tiago, 23/12/2026): continua no APK e no presencial, sem bloqueio. É o que os dois já fazem.
+- **Falta validar no aparelho:** marcar pago, atraso ou aula, sair do app e ver a mudança no outro; engasgos com o app parado. Xiaomi não testado.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda. O canônico continua 1.12.390.
+- **Testes com a referência nova:** manifesto, inventário e raiz (123 arquivos) conferem; autoteste do verificador 45/45 (um caso a menos: já não há pacote proposto à frente da referência); mecanismo real aprovado; sincronização e marcas de exclusão 33/33; oficiais 18/18; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno aprovada; backup e restauração 16 casos (os mesmos 4 achados).
+
 ## 23/12/2026 (Claude) · Registro: passo a passo do iPhone publicado (site do aluno e página do link)
 
 - **Autorização do Tiago:** “Pode publicar primeiro o site do aluno e depois a página do link. Mantenha o Android intacto e confira os dois endereços após a publicação.”

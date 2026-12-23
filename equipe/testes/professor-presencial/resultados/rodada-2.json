@@ -1,0 +1,86 @@
+{
+ "versao": "1.12.394/500",
+ "cpu": 4,
+ "rep": 5,
+ "alunos": 15,
+ "fichas": 10,
+ "dias": 10,
+ "exercicios": 7,
+ "resultados": [
+  {
+   "config": "apk",
+   "carregouMs": 1396,
+   "abertura": {
+    "longas": 1149,
+    "maior": 414
+   },
+   "heapMB": 7.9,
+   "fichaAberta": {
+    "longas": 626,
+    "maior": 341,
+    "fichasMontadas": 15
+   },
+   "inicioMs": 307,
+   "treinoAtivo": {
+    "longas": 271,
+    "maior": 137,
+    "fichasMontadas": 0
+   },
+   "serie": {
+    "achou": true,
+    "ms": 264
+   },
+   "erros": []
+  },
+  {
+   "config": "navegador",
+   "carregouMs": 1369,
+   "abertura": {
+    "longas": 746,
+    "maior": 364
+   },
+   "heapMB": 8.2,
+   "fichaAberta": {
+    "longas": 273,
+    "maior": 137,
+    "fichasMontadas": 0
+   },
+   "inicioMs": 306,
+   "treinoAtivo": {
+    "longas": 259,
+    "maior": 134,
+    "fichasMontadas": 0
+   },
+   "serie": {
+    "achou": true,
+    "ms": 182
+   },
+   "erros": []
+  },
+  {
+   "config": "presencial",
+   "carregouMs": 1366,
+   "abertura": {
+    "longas": 772,
+    "maior": 345
+   },
+   "heapMB": 7.5,
+   "fichaAberta": {
+    "longas": 251,
+    "maior": 126,
+    "fichasMontadas": 0
+   },
+   "inicioMs": 142,
+   "treinoAtivo": {
+    "longas": 245,
+    "maior": 125,
+    "fichasMontadas": 0
+   },
+   "serie": {
+    "achou": true,
+    "ms": 175
+   },
+   "erros": []
+  }
+ ]
+}
