@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.390",
-  "motivo_canonico": "1.12.390/496, assinada no pré-lançamento conteudo-50698140466-1 (SHA-256 897d3cd3…829c9d96) e confirmada pelo Tiago em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT; o Claude não viu o print). Anterior: 1.12.389/495, “Em uso” em 18/12/2026. A validação física de desempenho e do histórico de cinco registros permanece pendente.",
+  "canonico": "1.12.411",
+  "motivo_canonico": "1.12.411/517, assinada no pré-lançamento conteudo-51404840685-1 (SHA-256 e2f77cb0…1a47551) e confirmada pelo Tiago, 23/12/2026: “eu já instalei no verde”, em resposta à pergunta se já tinha instalado a 1.12.411 no app do professor (sem print do número e sem dizer em quais aparelhos). Anterior: 1.12.390/496, confirmada em 21/12/2026. A validação do uso no aparelho continua pendente.",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -930,9 +930,9 @@
       "proposto": "sim: Claude, 23/12/2026, pacote completo 1.12.411/517 montado da referência 1.12.410/516. Só muda professor.html, blocos ap-teacher-sync-core (tudo o que o professor salva vai para a conta na hora, mesmo saindo do aplicativo em seguida; mudanças seguidas vão juntas; interrupção no envio, item 6 da auditoria; janela de escolha legível; o Financeiro não muda) e panel-reference-layout (etiqueta das próximas aulas, item 7). Pedido do Tiago: \"nós tem que resolver tudo todos os bo que tá dando\". 22.014.894 bytes, SHA-256 e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e. Gerador tools/gerar-411.cjs. Substitui a correção por área do #375.",
       "aprovado": "sim: Tiago, 23/12/2026: \"Pode\", em resposta à pergunta se a atualização do verde podia entrar no projeto principal, o que gera o arquivo assinado. PR #378 (head 7cfc71c), merge bdd3dff, com as quatro verificações do CI aprovadas. A regra do pagamento repetido em dois aparelhos (item 2 da auditoria), que estava na primeira versão do rascunho, saiu: o Tiago explicou em 23/12/2026 que a baixa é sempre dada no APK.",
       "assinado": "sim: execução 51404840685, pré-lançamento conteudo-51404840685-1, AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar-Assinado.agenda.json, 22.015.259 bytes, SHA-256 e2f77cb0761e2f845f88a0cfe59349bd63714249370f505bb6e5d49b91a47551; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
-      "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402. A página presencial no ar desde 23/12/2026 (#380, SHA-256 4e9c9d4b4da9e8007d27e1dbdd797ebb1f15b862fe5d73e03755c83f6f64990a) funciona com ele, mas ainda é montada sobre a 1.12.410/516: para ganhar as mesmas correções, precisa ser montada de novo sobre este pacote.",
-      "instalado": "não: ainda sem confirmação do Tiago.",
-      "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
+      "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402. A página presencial no ar desde 23/12/2026 às 21:06 UTC (#382, execução 51437944135, SHA-256 05cf62ac831fe941cae8095a5958a37d106a01a104551b95af91924ec9ef03ef) é montada sobre ele.",
+      "instalado": "sim: Tiago, 23/12/2026: “eu já instalei no verde”, em resposta à pergunta se já tinha instalado a 1.12.411 no app do professor (sem print do número e sem dizer em quais aparelhos).",
+      "validado": "não: testes automáticos e Chromium; falta o Tiago usar no Xiaomi (marcar pago, atraso ou aula, sair do app e ver a mudança no presencial)."
     }
   },
   "pendencias": [
