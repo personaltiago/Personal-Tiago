@@ -2,8 +2,9 @@
 // Entra só na página do canal de teste (montar-site.cjs). Usa a sincronização que o APK já usa (ap-teacher-sync-core e
 // ap-servidor-firebase), com três limites:
 //  1. RECEBE só o que o treino presencial precisa: alunos presenciais, fichas e treinos deles, aulas e catálogo. Financeiro,
-//     avaliações, documentos e visual do APK não são guardados neste endereço. Dos alunos online vêm só nome, foto e o número da
-//     conta, para os feedbacks deles (Tiago, 21/12/2026: "os feedback das pessoas do online também").
+//     avaliações, documentos e visual do APK não são guardados neste endereço; do financeiro fica só até que dia o aluno está pago, para
+//     quem não pagou sair da lista. Dos alunos online vêm só nome, foto e o número da conta, para os feedbacks deles (Tiago, 21/12/2026:
+//     "os feedback das pessoas do online também").
 //  2. ENVIA só treino finalizado, observação, pedido de feedback e a marca de lido ou apagado, carga dos exercícios da ficha e o histórico disso. Todo o resto vai
 //     exatamente como está na conta (compor). O que falta aqui nunca é entendido como apagado.
 //  3. Só conversa com a conta quando há novidade: um ponteiro pequeno diz se a agenda mudou. Nada é baixado no meio do treino.
@@ -33,6 +34,13 @@
     return {local: [...novos, ...aqui], conta: [...novos, ...eco]};
   }
 
+  // ---------- Quem não pagou (pura) ----------
+  // O APK tira o aluno da lista no dia seguinte ao vencimento, ou com o atraso marcado ("Pagamento pendente", 1.12.363), e ele volta quando o
+  // pagamento é registrado. Aqui é igual (Tiago, 23/12/2026: "quando ele entra e não pago lá na parte verde ele simplesmente some daqui").
+  // Sem controle financeiro ou sem vencimento, o aluno nunca some. É só a lista: ficha, treinos e histórico dele continuam guardados.
+  const pagoAte = s => s.financeEnabled && /^\d{4}-\d\d-\d\d$/.test(s.dueDate || '') ? s.dueDate : '';
+  const vencido = (s, hoje) => !!s.pagoAte && (s.pagoAte < hoje || s.paymentOverdue === true && s.overdueDueDate === s.pagoAte);
+
   // ---------- Recorte e composição (puras) ----------
   // local: a agenda deste celular. Campo que a conta ainda não tem volta como está aqui, para não parecer apagado por outro aparelho.
   function recorte(snapshot, local = {}) {
@@ -41,7 +49,7 @@
     const outros = lista(a.students).filter(s => s && s.studentType !== 'presencial' && s.archived !== true && /^[A-Za-z0-9_-]{1,128}$/.test(s.firebaseUid || ''))
       .map(s => ({id: s.id, name: s.name, studentType: s.studentType || 'online', firebaseUid: s.firebaseUid, photoDataUrl: s.photoDataUrl || '', paymentReminderDays: 3, ...semDados}));
     const agenda = {...a, payments: [], financeExpenses: [], waitlist: [], history: [], dismissedMakeups: {},
-      students: [...presenciais.map(s => ({...s, ...semDados})), ...outros],
+      students: [...presenciais.map(s => ({...s, ...semDados, pagoAte: pagoAte(s)})), ...outros],
       workoutPlans: lista(a.workoutPlans).filter(p => ids.has(p.studentId)),
       workoutExecutions: lista(a.workoutExecutions).filter(r => ids.has(r.studentId))};
     if (a.workoutFeedbackRequests || local.workoutFeedbackRequests) agenda.workoutFeedbackRequests = juntarFeedbacks(a.workoutFeedbackRequests, local.workoutFeedbackRequests).conta;
@@ -75,7 +83,7 @@
     const {appearance, ...resto} = conta;
     return {...resto, agenda};
   }
-  if (typeof module === 'object' && module.exports) { module.exports = {recorte, compor, juntarFeedbacks}; return; }
+  if (typeof module === 'object' && module.exports) { module.exports = {recorte, compor, juntarFeedbacks, vencido}; return; }
   if (!global.__AP_PRESENCIAL_SITE || global.APPresencialConta) return;
 
   const doc = global.document, $ = id => doc.getElementById(id);
@@ -144,8 +152,23 @@
     } catch (_) { situacao('alerta', 'Sem conexão. O treino continua salvo neste celular.'); }
     finally { conferindo = false; }
   }
+  // Voltou para este app: confere a conta na hora e aos 5, 10 e 15 s, porque o APK pode ainda estar enviando. É o caminho de quem marca o
+  // pagamento ou o atraso no APK e vem para cá. Cada consulta lê só o ponteiro, e com treino em andamento nada é baixado.
+  let vigia = 0, vezes = 0;
+  doc.addEventListener('visibilitychange', () => {
+    clearInterval(vigia); if (doc.hidden) return;
+    ultimaConferencia = vezes = 0;
+    vigia = setInterval(() => { ultimaConferencia = 0; conferir(); if (++vezes === 3) clearInterval(vigia); }, 5000);
+  });
+  // Lista de alunos (montar-site.cjs liga este ponto em renderWorkouts). A data é conferida a cada desenho: quem vence some na virada do dia,
+  // mesmo sem nada novo na conta. Com treino em andamento, o aluno só some depois de finalizar.
+  const hoje = () => { const d = new Date(), n = v => String(v).padStart(2, '0'); return d.getFullYear() + '-' + n(d.getMonth() + 1) + '-' + n(d.getDate()); }; // a data do celular, como no APK
+  const naoPagou = s => vencido(s, hoje()) && !lista(state.workoutPlans).some(p => p.studentId === s.id && lista(p.days).some(d => workoutRunning(p, d)));
+  let dia = '';
+  function virada() { const antes = dia; dia = hoje(); if (antes && antes !== dia) global.renderWorkouts?.(); }
   // Chamados pela sincronização do app (montar-site.cjs liga estes três pontos em ap-teacher-sync-core).
   function pular() {
+    virada();
     if (!assinada || assinatura() !== assinada) return false;
     if (novidade && !treinando()) { novidade = false; return false; }
     conferir(); return true;
@@ -305,7 +328,7 @@
   async function iniciar() { try { if (!recebido()) await apagarBanco('agenda-teacher-sync-' + PROFESSOR); await carregar(); } catch (e) { if (!recebido()) portao('erro', falha(e)); else situacao('alerta', 'Sem conexão. O treino continua salvo neste celular.'); } }
   global.addEventListener('online', () => { ultimaConferencia = 0; if (!auth) iniciar(); });
 
-  global.APPresencialConta = Object.freeze({pular, sincronizou, aviso, sair, pendente, adiarFeedback,
+  global.APPresencialConta = Object.freeze({naoPagou, pular, sincronizou, aviso, sair, pendente, adiarFeedback,
     abrirConflito: () => global.APTeacherSync?.open(),
     agora: () => { ultimaConferencia = 0; if (assinada && !pendente()) conferir(); else global.APTeacherSync?.sync(); }});
   if (recebido()) portao(false); else portao('espera', '');
