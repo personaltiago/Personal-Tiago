@@ -915,7 +915,7 @@
       "aprovado": "sim: Tiago, 22/12/2026: \"se passar tudo, pode mesclar o 368\" (PR #368, merge 66541fe). As quatro verificações do CI passaram antes do merge.",
       "assinado": "sim: execução 51178501715, pré-lançamento conteudo-51178501715-1, 48.284 bytes, SHA-256 0af733f39263bd02c3d25b87756af4670d8236e1d88893dde9a704c7141e6402; igual ao arquivo da raiz sem a assinatura; assinatura conferida com o certificado do APK 1.217.",
       "publicado": "não se aplica: só o app do professor.",
-      "instalado": "não: ainda sem confirmação do Tiago.",
+      "instalado": "sim: Tiago, 22/12/2026: \"instalei, pode registrar como instalado\". Print dele das 21:09 com a tela \"Revisar atualização\" desta correção (\"Compatível com o conteúdo em uso\"), antes do toque em INSTALAR. Sem print depois da instalação; o número da versão no aparelho não foi informado.",
       "validado": "não: testes automáticos, mecanismo real e Chromium (ver PR #368); Xiaomi não testado."
     }
   },
