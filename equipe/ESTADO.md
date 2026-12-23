@@ -1,13 +1,16 @@
 # Agenda Personal — ESTADO
 
-## 23/12/2026 (Claude) · Registro: “Marcar pago” e Inativos validados no Xiaomi do Tiago
+## 23/12/2026 (Claude) · Registro: “Marcar pago”, Inativos e treino do presencial validados pelo Tiago
 
 - **Evidência:** quatro prints do Tiago, de 23/12/2026 às 17:19 e 17:20, e a confirmação dele em seguida: “ele pagou foi desbloqueado na hora tá tudo certo perfeito”. Os prints não entram no repositório, porque mostram alunos.
   - App presencial em Inativos: o aluno que venceu com “Pagamento pendente”, “Venceu em 22/12/2026 · 1 dia” e o cadeado. Tocar nele mostra “Treino bloqueado até você marcar pago no aplicativo do professor.” e não abre a ficha.
   - APK, Financeiro, às 17:20: o mesmo aluno com vencimento em 22/01/2027, depois de “Marcar pago”.
   - App presencial, “Atualizado às 17:20”: o aluno de volta em Ativos, com a ficha.
-- **O que fica validado no aparelho:** a página `05cf62ac…03ef` do presencial (#382 e #384) e, da 1.12.411, marcar pago no APK, sair do app e já encontrar a mudança no presencial.
-- **Falta validar no aparelho:** o treino finalizado com a tela apagada em seguida; atraso e aula mudados no APK; engasgos com o app parado.
+- **Treino de verdade, à noite do mesmo dia (sem print):** “os pesos que eu coloquei é tudo foi atualizado do aplicativo roxo para o verde e eu tinha testado claro que nem eu quando eu atualizo no verde vai para o roxo”. Roxo é o presencial; verde, o APK. Ele não disse se apagou a tela logo depois de finalizar, nem o que mudou no APK além do pagamento.
+- **Versão instalada, agora com print:** às 19:11, a tela “Atualizar aplicativo” do APK mostra “Versão instalada: 1.12.411”. Era a evidência que faltava no registro anterior.
+- **O que fica validado no aparelho:** a página `05cf62ac…03ef` do presencial (#382 e #384), com o treino e os pesos chegando ao APK; e, da 1.12.411, marcar pago no APK, sair do app e já encontrar a mudança no presencial.
+- **Falta validar no aparelho:** o treino finalizado com a tela apagada em seguida (não relatado); atraso e aula mudados no APK (não relatados um a um); engasgos com o app parado.
+- **1.12.410/516:** passa a constar como instalada, com a confirmação que o Tiago deu em 23/12/2026 (“instalei a 1.12.410, pode registrar como instalada”) e que só estava no #373. O #373 fica superado, porque poria a 1.12.410 como canônico no lugar da 1.12.411.
 - Só registro: nenhum arquivo de conteúdo, dos sites nem do Android muda.
 
 ## 23/12/2026 (Claude) · Registro: sincronização sem travar (1.12.411/517) assinada e instalada, e app presencial publicado
