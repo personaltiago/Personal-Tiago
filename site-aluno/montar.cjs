@@ -79,14 +79,23 @@ const INSTALAVEL = '<link rel="manifest" href="/manifest.webmanifest">'
 // (intent), e lá a pergunta aparece. No iPhone a Apple não deixa o site abrir a instalação: a tela mostra os toques do Safari.
 // Aberto pelo ícone (já instalado): nada aparece. Pedido de 11:11: no navegador ninguém usa o app, só instala — a tela não tem
 // "continuar". Reserva só para o Tiago (suporte): o endereço com ?navegador=1 deixa usar no navegador.
+// Sem piscar (vídeo do Tiago no iPhone, 23/12/2026): este bloco ficava no fim do arquivo de 4 MB, e o app solta a tela de entrada
+// na metade dele, assim que o login responde que não há ninguém conectado. Entre um ponto e outro aparecia "Como deseja acessar?",
+// com o cartão Professor e os botões funcionando: 0,2 s no vídeo, segundos em internet lenta. Agora o bloco fica no <head>, decide
+// antes do primeiro desenho e, quando é para instalar, o resto do arquivo entra como texto escondido (<plaintext>): o app não
+// carrega por trás, então não há o que piscar. Continuam carregando o app como antes: aberto pelo ícone, ?navegador=1 e o cadastro
+// público (?cadastro=1, que abre por cima desta tela).
 const BLOCO_INSTALAR = `<script id="ap-site-aluno-instalar">(function(){
 'use strict';
-var solto=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-if(solto)return;
+var modo=window.matchMedia?window.matchMedia('(display-mode: standalone)'):null;
+function instalado(){return !!modo&&modo.matches||window.navigator.standalone===true}
+if(instalado())return;
 if(/[?&]navegador=1(&|$)/.test(location.search))return;
 var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),andr=/Android/i.test(ua);
 var veioDoIntent=/[?&]instalar=1(&|$)/.test(location.search);
-var pedido=null,tela=null,VERDE='#a8f03c';
+var pedido=null,ofereceu=false,tela=null,carregou=false,VERDE='#a8f03c';
+// Fim do carregamento: só depois dele o navegador pode oferecer a instalação.
+function aoCarregar(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f,{once:true});else f()}
 function navegar(u){if(typeof window.__apNavegar==='function')return window.__apNavegar(u);location.href=u}
 function base(conteudo,pular){
   if(tela&&tela.isConnected)tela.remove();
@@ -107,7 +116,11 @@ function abrirNoChrome(){
 }
 function telaAndroid(){
   base('<p style="margin:0 0 26px;font-size:16px;line-height:1.45;color:#c4c8bf">Instale o app do aluno no seu celular.</p>'+botao);
-  tela.querySelector('[data-i="instalar"]').onclick=function(){
+  var b=tela.querySelector('[data-i="instalar"]');
+  // Tocar antes de o Chrome poder oferecer a instalação só reabriria a página do zero: o botão espera, apagado.
+  b.disabled=!carregou&&!pedido;
+  if(b.disabled)setTimeout(function(){if(b.disabled)b.textContent='Carregando…'},1200);
+  b.onclick=function(){
     var p=pedido;
     if(!p){abrirNoChrome();return}
     pedido=null;p.prompt();
@@ -133,10 +146,9 @@ function menuChrome(){
    +'<p style="margin:18px 0 0;font-size:14px;line-height:1.45;color:#8d9188">Já instalou? Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial. Não precisa apagar o app antigo.</p>');
 }
 function semOferta(){
-  if(pedido)return;
   var g=navigator.getInstalledRelatedApps;
   if(typeof g!=='function')return menuChrome();
-  Promise.resolve(g.call(navigator)).then(function(l){if(pedido)return;if(l&&l.length)jaInstalado();else menuChrome()}).catch(function(){if(!pedido)menuChrome()});
+  Promise.resolve(g.call(navigator)).then(function(l){if(ofereceu)return;if(l&&l.length)jaInstalado();else menuChrome()}).catch(function(){if(!ofereceu)menuChrome()});
 }
 function iphone(){
   var seta='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
@@ -148,22 +160,41 @@ function iphone(){
    +passo(3,'Toque em <b>Adicionar à Tela de Início</b> '+mais)
    +'<p style="margin:18px 0 0;font-size:14px;line-height:1.45;color:#8d9188">Já instalou? Abra pelo ícone <b style="color:'+VERDE+'">AP</b> na sua tela inicial.</p>');
 }
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;if(andr||!ios)telaAndroid()});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;ofereceu=true;if(andr||!ios)telaAndroid()});
 window.addEventListener('appinstalled',function(){pedido=null;pronto()});
-function computador(){
-  if(pedido)return;
-  base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf">O app do aluno é para o celular.<br>Abra este link no seu celular e instale.</p>');
+// Na espera pela oferta do Chrome, só o ícone e o nome: o lugar do texto fica guardado, para nada pular quando ele entrar.
+function computador(espera){
+  base('<p style="margin:0;font-size:17px;line-height:1.5;color:#c4c8bf'+(espera?';visibility:hidden':'')+'">O app do aluno é para o celular.<br>Abra este link no seu celular e instale.</p>');
 }
 function iniciar(){
   if(ios)return iphone();
-  if(!andr){setTimeout(computador,2500);return}
-  // Android: a tela aparece logo. Se em 2,5 s o navegador não oferecer a instalação, estamos numa janela sem instalação
+  // Android: a tela aparece logo. Se 2,5 s depois de carregar o navegador não oferecer a instalação, é uma janela sem instalação
   // (WhatsApp) e o botão abre o Chrome; se já viemos do Chrome e ele não oferece: "já instalado" só se o Chrome confirmar,
   // senão os passos pelo menu ⋮ do Chrome.
-  telaAndroid();
-  setTimeout(function(){if(!pedido&&veioDoIntent)semOferta()},2500);
+  if(andr)telaAndroid();else computador(true);
+  aoCarregar(function(){
+    carregou=true;
+    var b=tela.querySelector('[data-i="instalar"]');
+    if(b){b.disabled=false;b.textContent='Instalar'}
+    // "ofereceu", e não "pedido": quem toca em Instalar logo já gastou o pedido, e o "Pronto!" seria trocado pelos passos do menu.
+    setTimeout(function(){if(ofereceu)return;if(!andr)computador();else if(veioDoIntent)semOferta()},2500);
+  });
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
+// Aberto pelo ícone, mas o navegador só avisou depois desta decisão: o app não carregou, então abre de novo direto nele.
+function conferirInstalado(){if(instalado())location.replace(location.pathname+'?navegador=1')}
+// Os pontos, numa caixa de 1 px atrás da tela, são para o Safari: ele segura o primeiro desenho até a página passar de 200 letras à
+// vista ou acabar de baixar, e esta tela tem 188. Sem eles a tela só surgia no fim do arquivo (medido: 2 s, contra 0,04 s).
+if(new URL(location.href).searchParams.get('cadastro')!=='1')try{
+  document.write('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08070c"><title>Agenda Personal</title>'
+   +'<style>*{box-sizing:border-box}html,body{margin:0;background:#07060a;overscroll-behavior-y:none}button{font-family:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:default}</style>'
+   +'<body><div aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden">'+Array(301).join('.')+'</div><plaintext style="display:none">');
+}catch(e){}
+// Já existe <body>: o app ficou de fora e a tela entra agora. Senão (cadastro público), entra no fim, como antes.
+if(document.body){
+  iniciar();
+  if(modo&&modo.addEventListener)modo.addEventListener('change',conferirInstalado);
+  aoCarregar(conferirInstalado);
+}else aoCarregar(iniciar);
 window.APSiteInstalar=Object.freeze({android:telaAndroid,iphone:iphone});
 })();</script>`;
 const MANIFESTO = {
@@ -261,11 +292,12 @@ function montar(pacotePath, saida) {
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
   fs.mkdirSync(saida, {recursive: true});
   const indice = require('node:crypto').createHash('sha256').update(html).digest('hex');
-  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence, indice) + BLOCO_INSTALAR + html.slice(fim);
-  // O desvio dos endereços /api/ precisa vir antes de qualquer script da página.
+  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
+  // O desvio dos endereços /api/ precisa vir antes de qualquer script da página. A tela de instalar vem logo depois do manifesto e
+  // dos ícones: antes do primeiro desenho, e sem deixar de fora o que o celular lê para instalar.
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
   if (!head) throw new Error('index.html sem <head>');
-  saidaHtml = saidaHtml.replace(head[0], head[0] + BLOCO_API + INSTALAVEL);
+  saidaHtml = saidaHtml.replace(head[0], () => head[0] + BLOCO_API + INSTALAVEL + BLOCO_INSTALAR);
   fs.writeFileSync(path.join(saida, 'index.html'), saidaHtml);
   // O mascote do aluno (arte, casas, gestos) e a avaliação física são lidos de cadastro.html e avaliacoes.html ao lado do index
   // (APMascotArt.load busca new URL('cadastro.html', document.baseURI)). Sem eles, o site mostrava "Tentar carregar o pet"

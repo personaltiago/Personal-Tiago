@@ -1,5 +1,45 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · Link de instalar sem mostrar a entrada do app (site do aluno, rascunho)
+
+- **Pedido do Tiago** (vídeo do iPhone e a última resposta de outro chat, que travou): “Vc pode arrumar pq o chat morreu”. O link de instalar mostra só as instruções; o app instalado mantém o login pelo Google; o endereço não muda. **Sem mesclar nem publicar:** depende da aprovação dele. O arquivo daquele chat não chegou ao GitHub; esta correção foi feita do zero.
+- **O que acontecia:** antes das instruções aparecia “Como deseja acessar?”, com os cartões Aluno e Professor e “Entrar com o Google”, já respondendo ao toque (0,23 s no vídeo).
+- **Causa:** a tela de instalar era o último bloco do `index.html` (4,1 MB), e o app mostra a entrada na metade do arquivo, assim que confirma que não há ninguém conectado. Quanto mais lenta a internet, mais tempo a tela errada fica.
+- **Versão:** nenhuma nova. Não cria pacote, não muda o APK nem bloco do app: só a montagem do site (`site-aluno/montar.cjs`, bloco `ap-site-aluno-instalar`).
+
+**O que muda:**
+1. O bloco passa para o `<head>`. Quando é para instalar, o resto do arquivo entra como texto escondido (`<plaintext>`): o app não carrega por trás e não consulta a conta.
+2. Safari: ele só desenha a página quando ela passa de 200 letras à vista ou acaba de baixar, e a tela do iPhone tem 188. Uma caixa de 1 px com pontos, atrás da tela e fora da leitura por voz, completa a conta. Sem isso a piscada viraria uma espera até o fim do download (medido no WebKit).
+3. Android: a tela aparece logo, com o botão apagado enquanto a página baixa (“Carregando…” depois de 1,2 s). Antes do fim do download o Chrome não oferece a instalação, e o toque só reabriria a página.
+4. Computador: ícone e nome desde o começo; antes, a entrada do app ficava à vista até 2,5 s depois do download.
+5. Corrigido junto, porque o item 3 o tornaria mais comum: quem confirmava a instalação em menos de 2,5 s via o “Pronto!” ser trocado pelos passos do menu.
+
+**O que não muda:** app aberto pelo ícone, `?navegador=1` (suporte) e `?cadastro=1` (cadastro público); manifesto, ícones e nome que o celular salva; `versao.json`, então quem já instalou não recebe aviso de versão nova. Tirando o bloco, o `index.html` montado é idêntico ao que está no ar. As 10 telas finais comparadas (iPhone pelo link, pela raiz, pequeno, deitado, cadastro, suporte e instalado; Android aos 0,9 e aos 3,2 s; computador) são iguais, pixel a pixel.
+
+**Medição** (site montado do pacote assinado 1.12.402; o de antes é, byte a byte, o que está no ar; velocidade já com a compressão, sem contar a demora do servidor):
+
+| Motor e internet | Tela errada à vista, antes → agora | Tela de instalar, antes → agora |
+|---|---|---|
+| Chromium, 5,5 Mb/s | 1,6 s → nunca | 3,4 → 0,05 s |
+| Chromium, 1,6 Mb/s | 5,5 s → nunca | 11,7 → 0,07 s |
+| WebKitGTK 2.52.6 (motor do Safari), 5,5 Mb/s | 1,6 s → nunca | 3,4 → 0,04 s |
+
+**Testes:**
+- **Novos** (`equipe/testes/navegador/site-instalar-direto/`; o CI não roda esta pasta): `sem-piscar-chrome.cjs` 19/19 e `sem-piscar-webkit.py` 8/8. Anotam a cada quadro o que está à vista. Com o bloco devolvido ao fim do arquivo, os dois acusam a entrada com o cartão Professor.
+- **Chromium em janela, sem simular nada:** a oferta de instalação continua chegando (1,75 s; antes, 1,77 s), sem erro de instalabilidade; o app instalado e aberto como app mostra “Área do aluno”, sem a tela de instalar.
+- **Já existentes:** `site-instalar-direto-chrome.cjs` 14/14, sem alteração; atualização do site 8/8, distribuição 13/13, alarme do descanso 30/30, ajuste de tela e música no descanso aprovados. `site-aviso-atualizacao-chrome.cjs` 13/13, **alterado**: abria o site como navegador e usava o app por trás da tela de instalar, que não existe mais; agora abre como app instalado. Com o site antigo também dá 13/13.
+- **Obrigatórios** (não há pacote a verificar): autoteste 45/45; mecanismo real, 294 verificações; oficiais 18/18 na referência; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno aprovada; manifesto, inventário e raiz (122 arquivos) conferem.
+
+**Não testado:** iPhone e Android físicos, e Firefox. O WebKitGTK é o motor do Safari no Linux, não o Safari do iPhone.
+
+**Publicar (depois de aprovado e mesclado):** Actions → “Publicar site do aluno” → `1.12.402`, a versão que já está no ar. Mesclar sozinho não publica, mas a próxima publicação do site, de qualquer versão, leva a correção. Conferência: SHA-256 do `index.html` no ar deve passar de `5cf61b839ab6373f812426ca9a25b019859df841d30ad1d60259de44f6bf583f` para `ec8210a3c387d6e56b51015aed15983399bc09cd5c42df7531e57e68389af8a6`. No iPhone, abrir o link de instalar (as instruções têm de ser a primeira tela do site) e depois abrir pelo ícone (“Área do aluno”). **Reverter:** desfazer o merge e publicar a `1.12.402` de novo.
+
+**Achados, não alterados:**
+- O app instalado também mostra “Como deseja acessar?” por um instante ao abrir (0,3 s, aos 35 s do vídeo). Mesma causa: a troca para “Área do aluno” está no fim do arquivo. É a tela de login, precisa de pedido próprio.
+- No iPhone do vídeo (iOS 26), “Compartilhar” fica dentro de “•••” e “Adicionar à Tela de Início” só aparece depois de “Ver Mais”. O passo 2 da tela diz “na barra do Safari”.
+- `instalar.html` do repositório `agenda-personal-distribuicao`: no iPhone, manda adicionar à Tela de Início antes do botão “Abrir site do aluno”. Quem segue na ordem salva a página errada.
+- Celular deitado ou tela baixa: o ícone fica cortado no alto da tela de instalar, sem como rolar até ele.
+
 ## 23/12/2026 (Claude) · Registro: sincronização mais leve (1.12.410/516) aprovada e assinada
 
 - **#370:** aprovada pelo Tiago (“Pode”, à pergunta se podia ser mesclada, o que dispara a assinatura), mesclada (`79cef60`) com as quatro verificações do CI aprovadas e assinada (execução 51245573787, `conteudo-51245573787-1`, 22.001.219 bytes, SHA-256 `f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
