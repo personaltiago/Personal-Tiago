@@ -234,6 +234,10 @@ const CORRECOES = [
   // da agenda e um aviso pede a decisão (outro horário ou manter os dois). Só ap-student-lesson-priority e ap-student-lesson-priority-css (o
   // trecho entra no fim). Gerada por tools/horario-ocupado/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50'],
+  // Proposta em 23/12/2026 sobre a referência 1.12.410/516: Marcar pago, Pix conferido e a marca de atraso avisam a sincronização logo depois
+  // de gravar, em vez de esperar a consulta de 30 s. Só ap-pix-receipt (o trecho entra no fim). Gerada por tools/baixa-na-hora/gerar.cjs. Só
+  // entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Pagamentos-Baixa-Na-Hora-Para-Revisar.agenda.json', '5b22becce123bb75c6046f7a68537d802fe622d0ce747eaa7894a00fd6da6047'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],

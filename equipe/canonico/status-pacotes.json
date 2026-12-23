@@ -918,6 +918,14 @@
       "instalado": "sim: Tiago, 22/12/2026: \"instalei, pode registrar como instalado\". Print dele das 21:09 com a tela \"Revisar atualização\" desta correção (\"Compatível com o conteúdo em uso\"), antes do toque em INSTALAR. Sem print depois da instalação; o número da versão no aparelho não foi informado.",
       "validado": "não: testes automáticos, mecanismo real e Chromium (ver PR #368); Xiaomi não testado."
     },
+    "AgendaPersonal-Pagamentos-Baixa-Na-Hora-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 23/12/2026, correção por área agenda-patch/2 pagamentos-baixa-na-hora 1.0.0 (área pagamentos, módulo recibos) sobre a referência 1.12.410/516 (não depende de nenhuma outra correção: o bloco é o mesmo da 1.12.347 até a referência); muda só professor.html (ap-pix-receipt: antes 230982b8b151dd54f5581e1c2cde36af059c522e0ddef66e1a1b26edb05c0700, depois ea6c8932c4a18c216fc64cd34ddb27a06e4ece9f705dd04315d78104ff008adc); SHA-256 5b22becce123bb75c6046f7a68537d802fe622d0ce747eaa7894a00fd6da6047.",
+      "aprovado": "não: o Tiago autorizou preparar o rascunho (23/12/2026: \"Pode preparar a correção do Marcar pago e abrir o PR\"). Falta a aprovação dele para mesclar, o que dispara a assinatura.",
+      "assinado": "não",
+      "publicado": "não se aplica: só o app do professor.",
+      "instalado": "não",
+      "validado": "não: testes automáticos, mecanismo real e Chromium (ver o PR); Xiaomi não testado."
+    },
     "1.12.410": {
       "proposto": "sim: Claude, 22/12/2026, pacote completo 1.12.410/516 montado da referência 1.12.409/515 (com a #368). Só muda professor.html, blocos ap-servidor-firebase e ap-teacher-sync-core (sincronização leve, etapa 1). Pedidos do Tiago: \"pode mesclar o 367 e começar a correção da sincronização\" e \"Antes de eu aprovar o #370, inclua no mesmo pacote a correção de um terceiro defeito.\" 22.000.854 bytes, SHA-256 c3eaebf262112c03b3d7532f40601240edb6c52369aa1b0b15bca0a21c825ce3. Gerador tools/gerar-410.cjs.",
       "aprovado": "sim: Tiago, 23/12/2026: \"Pode\", em resposta à pergunta se o #370 podia ser mesclado, o que dispara a assinatura. PR #370 (head 3378d48), merge 79cef60, com as quatro verificações do CI aprovadas.",

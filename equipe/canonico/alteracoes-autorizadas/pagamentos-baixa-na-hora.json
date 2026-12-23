@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-410-sincronizacao-mais-leve",
+    "impressao": "1bbba45550c1f548f77aed6070fa642e30ad17f8c1cc3cf8e7404b3be56bfa81"
+  },
+  "pedido": "Tiago, 23/12/2026: \"Pode preparar a correção do Marcar pago e abrir o PR\", em resposta à pergunta do Claude: \"Posso preparar a correção do \"Marcar pago\" no Financeiro, em rascunho, sem assinar nem instalar, e abrir um PR em rascunho com a correção do GitHub?\"",
+  "aprovado_por": "Tiago, 23/12/2026, na mesma mensagem: autoriza preparar a correção em rascunho. Não autoriza mesclar, assinar, publicar nem instalar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-pix-receipt",
+      "antes": "230982b8b151dd54f5581e1c2cde36af059c522e0ddef66e1a1b26edb05c0700",
+      "depois": "ea6c8932c4a18c216fc64cd34ddb27a06e4ece9f705dd04315d78104ff008adc",
+      "motivo": "Acrescenta no fim do bloco o aviso à sincronização depois que commitFinanceChange grava. Conferência, cálculo, gravação e mensagens do pagamento ficam iguais."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

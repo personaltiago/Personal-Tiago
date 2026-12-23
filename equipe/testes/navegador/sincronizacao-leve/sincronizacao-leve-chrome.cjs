@@ -174,7 +174,8 @@ function novo() {
 }
 function diferenca(a, b, onde = '') { if (JSON.stringify(a) === JSON.stringify(b)) return ''; if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return onde + ': ' + JSON.stringify(a)?.slice(0, 160) + ' × ' + JSON.stringify(b)?.slice(0, 160); for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = diferenca(a[k], b[k], onde + '/' + k); if (d) return d; } return onde; }
 
-(async () => {
+module.exports = {conta, aparelho, calma, trinta, editar, chromium}; // para outros testes; os roteiros só rodam quando este arquivo é o chamado
+if (require.main === module) (async () => {
   const so = process.argv.find(a => a.startsWith('--so='))?.slice(5), nomes = Object.keys(ROTEIROS).filter(n => (!so || so === n) && (n !== 'presencial' || PRESENCIAL)), t0 = Date.now(), abrir = () => chromium.launch({headless: true, args: ['--no-sandbox', '--proxy-server=http://127.0.0.1:9'], ...(process.env.CHROME ? {executablePath: process.env.CHROME} : {})});
   const navegadores = await Promise.all([abrir(), abrir()]); if (!nomes.length) throw Error('informe --presencial=<index.html do app presencial>'); console.log('Pacote ' + NOVO.version + ' × anterior ' + ANTIGO.version + (PRESENCIAL ? '' : ' · app presencial não conferido (informe --presencial=<index.html>)'));
   try {

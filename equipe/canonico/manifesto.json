@@ -132,6 +132,7 @@
   "AgendaPersonal-Feedback-Online-Compartilhar-Para-Assinar.agenda.json",
   "AgendaPersonal-Feedback-Somente-No-Topo-Para-Assinar.agenda.json",
   "AgendaPersonal-Importacao-Ficha-Treino-Completa-Para-Revisar.agenda.json",
+  "AgendaPersonal-Pagamentos-Baixa-Na-Hora-Para-Revisar.agenda.json",
   "AgendaPersonal-Pets-Raposinha.agenda.json",
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
@@ -11274,6 +11275,26 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-pagamentos-baixa-na-hora",
+   "arquivo": "AgendaPersonal-Pagamentos-Baixa-Na-Hora-Para-Revisar.agenda.json",
+   "sha256": "5b22becce123bb75c6046f7a68537d802fe622d0ce747eaa7894a00fd6da6047",
+   "titulo": "Marcar pago vai para a conta na hora",
+   "area": "pagamentos",
+   "modulo": "recibos",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-pix-receipt",
+     "area": "pagamentos",
+     "antes": "230982b8b151dd54f5581e1c2cde36af059c522e0ddef66e1a1b26edb05c0700",
+     "depois": "ea6c8932c4a18c216fc64cd34ddb27a06e4ece9f705dd04315d78104ff008adc",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",
