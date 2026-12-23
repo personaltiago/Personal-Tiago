@@ -8,9 +8,9 @@
 - **O que muda:**
   - `modelo-marcas.test.cjs` testa a referência do manifesto, com a 1.12.382 (último pacote assinado sem as marcas) de controle. Arquivo ausente ou controle que já tem as marcas reprova.
   - `testar-backup-dados.yml`: o passo não tem mais condição.
-  - `verificar-regressao.yml` (job obrigatório): passo novo com `modelo-marcas`, `nada-se-perde` e `ponte`, na referência e em cada pacote completo do PR. São os três porque cada um acusa um defeito que os outros não acusam (provas abaixo). Correção por área fica de fora: não alcança `ap-teacher-sync-core`, `ap-servidor-firebase` nem `ap-exclusoes-marcas`. Custa cerca de 25 s por pacote.
+  - `verificar-regressao.yml` (job obrigatório): passo novo com `modelo-marcas`, `nada-se-perde` e `ponte`, na referência e em cada pacote completo do PR. São os três porque cada um acusa um defeito que os outros não acusam (provas abaixo). Exige 33 testes aprovados, como o relatório propunha: o Node ignora em silêncio um arquivo de teste que não existe. Correção por área fica de fora: não alcança `ap-teacher-sync-core`, `ap-servidor-firebase` nem `ap-exclusoes-marcas`. Custa cerca de 25 s por pacote.
   - Com isso deixam de valer as anotações abaixo de que o CI pula as marcas e não roda a pasta `sincronizacao-leve`. `modelo` e `aparelhos` continuam fora: exigem resultado igual ao da 1.12.409 e reprovariam uma mudança legítima da sincronização.
-- **Provas (texto exato do passo, extraído do YAML):** referência e 1.12.410 aprovadas, 33/33 cada; correção por área ignorada com aviso. Reprovam: pacote sem o filtro das marcas (só `modelo-marcas` acusa) e, com um dos três defeitos da 1.12.410 de volta, o do aluno excluído com pagamento (só `ponte`), o do registro salvo durante a leitura e o da gravação durante o envio (só `nada-se-perde`); também a 1.12.382 e um arquivo truncado. O passo `#329` de `testar-integracao-388.yml`, que também estava em 12 de 13 por causa do controle, volta a 13/13 sem mudança nele.
+- **Provas (texto exato do passo, extraído do YAML):** referência e 1.12.410 aprovadas, 33/33 cada; correção por área ignorada com aviso. Reprovam: pacote sem o filtro das marcas (só `modelo-marcas` acusa) e, com um dos três defeitos da 1.12.410 de volta, o do aluno excluído com pagamento (só `ponte`), o do registro salvo durante a leitura e o da gravação durante o envio (só `nada-se-perde`); também a 1.12.382, um arquivo truncado, um arquivo de teste ausente (27 de 33) e um teste pulado (32 de 33). O passo `#329` de `testar-integracao-388.yml`, que também estava em 12 de 13 por causa do controle, volta a 13/13 sem mudança nele.
 - **Não muda:** pacotes, páginas, regras do Firebase, fluxo de assinatura, referência e canônico. **Reverter:** desfazer o commit.
 
 ## 23/12/2026 (Claude) · Achado, sem correção: a baixa do Financeiro só vai para a conta na consulta de 30 s
@@ -20,6 +20,11 @@
 - **O que já protege:** o Financeiro mostra “Vencimentos com pagamento repetido”, e “Manter este” corrige o total sem apagar o registro.
 - **Ensaio fora do repositório:** três linhas em `ap-pix-receipt` (área `pagamentos`: cabe em correção por área) avisam a sincronização depois de gravar. A baixa chega em 1,0 s, o segundo aparelho já mostra o pagamento e não há repetição nem escolha. Custo: em cinco baixas seguidas a agenda é enviada cinco vezes, em vez de uma.
 - **Depende do Tiago:** mexe no Financeiro e na sincronização. Medido no Chromium com dados fictícios; aparelho não testado.
+
+## 23/12/2026 (Claude) · Achado, sem correção: etiqueta cortada em “Próximas aulas” no Metal 3D TL
+
+- Reproduzido na 1.12.410: “Presencial” e também “Online” saem cortados de 4 a 16 px nas larguras de 384 a 412 px. Em 430 px ou mais e em 375 px ou menos, não. O Roxo Profundo 3D não corta em nenhuma.
+- **Causa:** a linha não quebra. O Roxo Profundo 3D tem `flex-wrap:wrap` em `.home-upcoming-row`; o Metal 3D TL não. Com essa única regra (ensaio fora do repositório), nenhuma das oito larguras testadas corta. Cabe em correção por área (`professor`).
 
 ## 23/12/2026 (Claude) · Registro: sincronização mais leve (1.12.410/516) aprovada e assinada
 

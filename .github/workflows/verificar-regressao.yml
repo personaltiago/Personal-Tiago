@@ -79,7 +79,10 @@ jobs:
           for f in "" $(cat pacotes.txt); do
             if [[ -n "$f" ]] && node -e "process.exit(String(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).format).startsWith('agenda-patch/')?0:1)" "$f"; then echo "== $f: correção por área, não se aplica"; continue; fi
             echo "== ${f:-referência do manifesto}"
-            MARCAS_PACOTE="$f" PACOTE="$f" node --test equipe/testes/exclusoes-intencionais/modelo-marcas.test.cjs equipe/testes/sincronizacao-leve/{nada-se-perde,ponte}.test.cjs
+            MARCAS_PACOTE="$f" PACOTE="$f" node --test --test-reporter=tap equipe/testes/exclusoes-intencionais/modelo-marcas.test.cjs equipe/testes/sincronizacao-leve/{nada-se-perde,ponte}.test.cjs | tee "$RUNNER_TEMP/sincronizacao.txt"
+            # O node ignora, sem avisar, um arquivo de teste que não existe. A contagem reprova isso e também teste pulado (não conta como aprovado).
+            n=$(sed -n 's/^# pass //p' "$RUNNER_TEMP/sincronizacao.txt")
+            if (( ${n:-0} < 33 )); then echo "::error::Só ${n:-0} dos 33 testes da sincronização foram aprovados."; exit 1; fi
           done
       - name: Playwright para os testes oficiais que abrem o Chromium
         if: success() || failure()
