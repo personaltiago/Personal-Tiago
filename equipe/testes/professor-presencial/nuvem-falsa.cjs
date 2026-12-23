@@ -11,9 +11,11 @@ const JAR = path.join(os.homedir(), '.cache/firebase/emulators/cloud-firestore-e
 const sha = x => crypto.createHash('sha256').update(x).digest('hex'), b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 const token = uid => { const t = Math.floor(Date.now() / 1000); return b64({alg: 'none', typ: 'JWT'}) + '.' + b64({iss: 'https://securetoken.google.com/' + PROJETO, aud: PROJETO, sub: uid, user_id: uid, auth_time: t, iat: t, exp: t + 3600, email: 'professor@exemplo.test', firebase: {identities: {}, sign_in_provider: 'password'}}) + '.c2ln'; };
 
+// Data em Cuiabá daqui a n dias. As mensalidades vencem daqui a 20: com data fixa, os alunos sumiriam da lista quando ela passasse.
+const dia = n => new Date(Date.now() + n * 864e5 - 4 * 36e5).toISOString().slice(0, 10);
 // Agenda no formato que o APK grava: presenciais, online, financeiro, documentos, avaliações e visual.
 function agenda({presenciais = 15, fichas = 10, dias = 10, porTreino = 7} = {}) {
-  const base = i => ({photoDataUrl: '', financeEnabled: true, startDate: '2026-01-05', dueDate: '2026-12-28', monthlyValue: '300', paymentReminderDays: 3, trainingDocuments: [{id: 'doc' + i, name: 'laudo.pdf'}], importedTrainingProfile: null, phone: '65999990000'});
+  const base = i => ({photoDataUrl: '', financeEnabled: true, startDate: '2026-01-05', dueDate: dia(20), monthlyValue: '300', paymentReminderDays: 3, trainingDocuments: [{id: 'doc' + i, name: 'laudo.pdf'}], importedTrainingProfile: null, phone: '65999990000'});
   const students = [...Array.from({length: presenciais}, (_, a) => ({id: 's' + a, name: 'Aluno Exemplo ' + String(a + 1).padStart(2, '0'), studentType: 'presencial', ...base(a)})),
     {id: 'on1', name: 'Online Exemplo', studentType: 'online', ...base('on')}];
   const plano = (a, sid) => ({id: 'p' + a, studentId: sid, name: 'Ficha de exemplo', organization: 'week', visibility: 'always', startDate: '2026-12-01', archived: false,
@@ -95,4 +97,4 @@ async function abrir(porta = 8093) {
     }
   };
 }
-module.exports = {abrir, agenda, UID};
+module.exports = {dia, abrir, agenda, UID};
