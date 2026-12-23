@@ -40,7 +40,7 @@
 - `instalar.html` do repositório `agenda-personal-distribuicao`: no iPhone, manda adicionar à Tela de Início antes do botão “Abrir site do aluno”. Quem segue na ordem salva a página errada.
 - Celular deitado ou tela baixa: o ícone fica cortado no alto da tela de instalar, sem como rolar até ele.
 
-## 23/12/2026 (Claude) · Sincronização sem travar: pacote 1.12.411/517 (rascunho)
+## 23/12/2026 (Claude) · Sincronização sem travar: pacote 1.12.411/517 (rascunho, PR #378)
 
 - **Pedido do Tiago:** depois da auditoria de 23/12, “nós tem que resolver tudo todos os bo que tá dando”. **Sem mesclar, assinar ou instalar:** depende da aprovação dele. **O item 4 abaixo mexe no Financeiro** e precisa da aprovação expressa; para tirar só ele, tire `PAGAMENTO` de `BLOCOS` em `tools/sincronizacao-sem-travar/aplicar.cjs` e gere de novo.
 - **Arquivo:** `AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json`, 22.017.583 bytes, SHA-256 `de5a8caea760ef741e8b574941b6634e16f8d14569ce7f7e5aef2c00ac09d4f0`, gerado por `tools/gerar-411.cjs` sobre a referência 1.12.410/516.
