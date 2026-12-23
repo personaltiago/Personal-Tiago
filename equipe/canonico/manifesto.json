@@ -11,15 +11,15 @@
   "motivo": "1.12.390/496, assinada no pré-lançamento conteudo-50698140466-1 (SHA-256 897d3cd3…829c9d96) e confirmada pelo Tiago em 21/12/2026: “Meu Xiaomi já está na 1.12.390/496” (print citado na revisão do ChatGPT; o Claude não viu o print). Anterior: 1.12.389/495, “Em uso” em 18/12/2026. A validação física de desempenho e do histórico de cinco registros permanece pendente."
  },
  "referencia": {
-  "id": "pacote-1-12-410-sincronizacao-mais-leve",
+  "id": "pacote-1-12-411-sincronizacao-sem-travar",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json",
-  "sha256": "c3eaebf262112c03b3d7532f40601240edb6c52369aa1b0b15bca0a21c825ce3",
-  "versao_efetiva": "1.12.410",
-  "sequencia_efetiva": 516,
-  "proxima_versao_livre": "1.12.411",
-  "proxima_sequencia_livre": 517,
-  "impressao": "1bbba45550c1f548f77aed6070fa642e30ad17f8c1cc3cf8e7404b3be56bfa81"
+  "arquivo": "AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json",
+  "sha256": "e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e",
+  "versao_efetiva": "1.12.411",
+  "sequencia_efetiva": 517,
+  "proxima_versao_livre": "1.12.412",
+  "proxima_sequencia_livre": 518,
+  "impressao": "a80b69c2636bc10aa0b272c3bcc6325ef53ea23281b6e239fd0a29754ab85cba"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2122,10 +2122,10 @@
    "titulo": "Sincronização sem travar",
    "status": {
     "proposto": "sim: Claude, 23/12/2026, pacote completo 1.12.411/517 montado da referência 1.12.410/516. Só muda professor.html, blocos ap-teacher-sync-core (tudo o que o professor salva vai para a conta na hora, mesmo saindo do aplicativo em seguida; mudanças seguidas vão juntas; interrupção no envio, item 6 da auditoria; janela de escolha legível; o Financeiro não muda) e panel-reference-layout (etiqueta das próximas aulas, item 7). Pedido do Tiago: \"nós tem que resolver tudo todos os bo que tá dando\". 22.014.894 bytes, SHA-256 e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e. Gerador tools/gerar-411.cjs. Substitui a correção por área do #375.",
-    "aprovado": "sim: Tiago, 23/12/2026: \"Pode\", em resposta à pergunta se a atualização do verde podia entrar no projeto principal, o que gera o arquivo assinado (PR #378). A regra do pagamento repetido em dois aparelhos (item 2 da auditoria), que estava na primeira versão do rascunho, saiu: o Tiago explicou em 23/12/2026 que a baixa é sempre dada no APK.",
-    "assinado": "não",
-    "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402. A página presencial que está no ar (#350) funciona com ele; para ganhar as mesmas correções, precisa ser montada de novo sobre este pacote, depois de assinado.",
-    "instalado": "não",
+    "aprovado": "sim: Tiago, 23/12/2026: \"Pode\", em resposta à pergunta se a atualização do verde podia entrar no projeto principal, o que gera o arquivo assinado. PR #378 (head 7cfc71c), merge bdd3dff, com as quatro verificações do CI aprovadas. A regra do pagamento repetido em dois aparelhos (item 2 da auditoria), que estava na primeira versão do rascunho, saiu: o Tiago explicou em 23/12/2026 que a baixa é sempre dada no APK.",
+    "assinado": "sim: execução 51404840685, pré-lançamento conteudo-51404840685-1, AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar-Assinado.agenda.json, 22.015.259 bytes, SHA-256 e2f77cb0761e2f845f88a0cfe59349bd63714249370f505bb6e5d49b91a47551; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
+    "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402. A página presencial no ar desde 23/12/2026 (#380, SHA-256 4e9c9d4b4da9e8007d27e1dbdd797ebb1f15b862fe5d73e03755c83f6f64990a) funciona com ele, mas ainda é montada sobre a 1.12.410/516: para ganhar as mesmas correções, precisa ser montada de novo sobre este pacote.",
+    "instalado": "não: ainda sem confirmação do Tiago.",
     "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
    }
   }
@@ -2895,7 +2895,7 @@
     "vezes": 1
    },
    "panel-reference-layout": {
-    "hash": "4482d8ed6c61af9fa2679c23bbf9163cd6dc8fda72eb972119f9f74656cb0f41",
+    "hash": "85763e8ed43c9f3d07d9ac2081fd553fcc215d9ae00e6481e7030b465fe4d3c1",
     "area": "geral",
     "vezes": 1
    },
@@ -3445,7 +3445,7 @@
     "vezes": 1
    },
    "ap-teacher-sync-core": {
-    "hash": "cf11564b43a035eef2038fd217777de5dfd0b45c555bfd0c329d2db03d4a581b",
+    "hash": "691832b07cb7381ff0810689e5dbd7da1860ed1583b3580d1f37eabd70cd51db",
     "area": "geral",
     "vezes": 1
    },
@@ -4985,6 +4985,10 @@
    {
     "hash": "4482d8ed6c61af9fa2679c23bbf9163cd6dc8fda72eb972119f9f74656cb0f41",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "85763e8ed43c9f3d07d9ac2081fd553fcc215d9ae00e6481e7030b465fe4d3c1",
+    "desde": "1.12.411"
    }
   ],
   "professor.html|mobile-viewport-fit": [
@@ -5789,6 +5793,10 @@
    {
     "hash": "cf11564b43a035eef2038fd217777de5dfd0b45c555bfd0c329d2db03d4a581b",
     "desde": "1.12.410"
+   },
+   {
+    "hash": "691832b07cb7381ff0810689e5dbd7da1860ed1583b3580d1f37eabd70cd51db",
+    "desde": "1.12.411"
    }
   ],
   "professor.html|ap-waitlist-css": [
