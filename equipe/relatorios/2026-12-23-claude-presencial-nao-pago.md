@@ -14,8 +14,8 @@
 | Em dia, vence hoje, sem controle financeiro ou sem vencimento | aparece |
 | Venceu ontem ou antes | some sozinho, na virada do dia |
 | Atraso marcado | some quando a mudança chega à conta |
-| Pagamento registrado (quem apenas venceu) | volta sozinho |
-| Pagamento registrado depois de "Marcar atraso" | volta quando ele for reativado no APK, porque esse botão arquiva o aluno |
+| "Marcar pago" em quem venceu | volta, sem precisar reativar |
+| "Marcar pago" depois do botão "Marcar atraso" (só existe antes do vencimento) | volta quando ele for reativado no APK, porque esse botão arquiva o aluno |
 | Está treinando quando o dia vira | fica até finalizar o treino |
 
 ## Decisões
@@ -26,7 +26,7 @@
 
 **Verificado [V]:** testes e medição na entrada de 23/12 do `equipe/ESTADO.md`. Em resumo: 129 conferências na página real, com o emulador e as regras reais, e os controles reprovando onde devem.
 
-**Aprovado [A]:** nada ainda. O pedido é o comportamento; publicar espera a aprovação.
+**Aprovado [A]:** publicar (Tiago, 23/12/2026: "Pode"). No mesmo dia ele confirmou a regra do APK: venceu, bloqueia sozinho, e só volta quando ele marca pago.
 
 **Hipóteses [H]:** o tempo no celular dele depende da internet e de o Android deixar o APK terminar o envio fora da tela. Não medido no Xiaomi.
 

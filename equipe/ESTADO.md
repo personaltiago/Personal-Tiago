@@ -1,10 +1,10 @@
 # Agenda Personal — ESTADO
 
-## 23/12/2026 (Claude) · App presencial: quem não pagou sai da lista (rascunho)
+## 23/12/2026 (Claude) · App presencial: quem não pagou sai da lista (publicação aprovada, #380)
 
-- **Pedido do Tiago:** "quando ele entra e não pago lá na parte verde ele simplesmente some daqui". A baixa é sempre dada no APK. **Não publicado:** no ar continua a página `4be33df7…3f35`; publicar depende da aprovação dele.
+- **Pedido do Tiago:** "quando ele entra e não pago lá na parte verde ele simplesmente some daqui". A baixa é sempre dada no APK. **Publicação aprovada por ele em 23/12/2026** ("Pode"). Quem confirma a página no ar é a execução do `publicar-site-presencial` disparada pela mesclagem do #380: ela falha se o SHA-256 for outro. Antes dela, no ar estava a `4be33df7…3f35`.
 - **Causa:** no dia seguinte ao vencimento o APK passa o aluno para "Pagamento pendente" (1.12.363), sem arquivar. O presencial não recebia nada do financeiro e só escondia arquivado: sumia quem tinha o atraso marcado (que arquiva), mas não quem apenas venceu.
-- **Agora, a mesma regra do APK:** some no dia seguinte ao vencimento ou com o atraso marcado, e volta quando o pagamento é registrado lá. Vence hoje, sem controle financeiro ou sem vencimento: continua na lista. Com treino em andamento, só some depois de finalizar. Ficha, treinos e histórico ficam guardados, e nada muda na conta.
+- **Agora, a mesma regra do APK:** some sozinho no dia seguinte ao vencimento, ou com o atraso marcado, e só volta quando o Tiago marca pago lá. Vence hoje, sem controle financeiro ou sem vencimento: continua na lista. Com treino em andamento, só some depois de finalizar. Ficha, treinos e histórico ficam guardados, e nada muda na conta.
 - **Dado novo neste celular:** só a data até quando o aluno está pago (`pagoAte`). Valor, pagamentos e despesas continuam de fora, e a data nunca é enviada.
 - **Vindo do APK:** a página confere a conta ao abrir na tela e aos 5, 10 e 15 s (uma leitura pequena por vez), menos com treino em andamento. Antes era uma vez só, e a seguinte podia demorar 30 s ou mais.
 - **Medição** (Chromium, alunos fictícios: marcar o atraso no APK com a 1.12.411, sair e abrir o presencial): com 150 ms de rede por pedido, some em 2,1 s, igual à página no ar; com 700 ms por pedido, 15 s contra 35 s.
@@ -13,7 +13,7 @@
 - **Página:** SHA-256 `4e9c9d4b4da9e8007d27e1dbdd797ebb1f15b862fe5d73e03755c83f6f64990a`, sobre a 1.12.410/516.
 - **Testes:** `conta-chrome.cjs` 129/129 (parte nova `pagamento`, 12, e uma no treino; `--controle` reprova em pagamento, treino e junção, como deve); `presencial-chrome.cjs` 14/14; `nada-se-perde-presencial.cjs` 4/4 com o APK na 1.12.410 e na 1.12.411; `sincronizacao-leve-chrome.cjs --so=presencial` aprovado. **Falta no Xiaomi.**
 - As mensalidades dos dados fictícios (`nuvem-falsa.cjs`) passaram a vencer 20 dias à frente: com a data fixa de 28/12, os alunos do teste sumiriam da lista.
-- **Publicar (só com aprovação):** SHA-256 acima em `tools/professor-presencial/PUBLICAR.txt`, na branch do #350. **Reverter:** voltar `tools/professor-presencial/` ao commit `9f753ff` e publicar do mesmo jeito.
+- **Reverter:** voltar `tools/professor-presencial/` ao commit `9f753ff` e publicar pelo `PUBLICAR.txt`.
 
 ## 23/12/2026 (Claude) · App presencial refeito sobre a 1.12.410/516 (publicado)
 
