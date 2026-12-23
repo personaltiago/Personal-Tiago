@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "complemento-professor-troca-treino-aviso",
+    "impressao": "250cbe553a112fd0db50d386f9d57614d94ac793eaea8287d4fdb535ab6907c4"
+  },
+  "pedido": "Tiago, 22/12/2026, \"AUTORIZAÇÃO — ORGANIZAÇÃO E CORREÇÃO DE HORÁRIOS\", item 2: \"Verificar se o horário anterior está ocupado antes de reativar automaticamente os agendamentos\", mostrar todos os conflitos com dias e horários, permitir escolher outro horário ou manter os dois alunos, sem perder nem duplicar pagamentos, aulas e alarmes.",
+  "aprovado_por": "Tiago, 22/12/2026: \"Autorizo preparar um PR em rascunho para corrigir esse problema.\" Não autoriza mesclar, assinar, publicar nem gerar APK.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-lesson-priority-css",
+      "antes": "801340ce2461c2011b09089d7063d7258308cc8a55f0986b3ee30bca79bc114b",
+      "depois": "69213df4ba2dbd7a02a4f959ee54db5f1661f8a95f2e9eb123ea5dc556b1f6c1",
+      "motivo": "Acrescenta a conferência de horário ocupado no fim do bloco. O que já havia no bloco (ordem dos alunos pela aula do dia) fica igual."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-lesson-priority",
+      "antes": "1fc5dc5223f6fdf4b33ecea8ae2288a5c2e6c0c7ca65014a7b7ebf10d667edd0",
+      "depois": "ad691e382da0f89c47922d36e98fbb8aec101cbabb937ea83c048656e6cf17e1",
+      "motivo": "Acrescenta a conferência de horário ocupado no fim do bloco. O que já havia no bloco (ordem dos alunos pela aula do dia) fica igual."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

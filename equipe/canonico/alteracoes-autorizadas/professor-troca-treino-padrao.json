@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "complemento-professor-lembrete-troca-treino",
+    "impressao": "7efbe8d6963bdf64bb552d1f6b7071a633b60ff478b71b84c9bef1b9e5fcb9bc"
+  },
+  "pedido": "Tiago, 22/12/2026: 3 meses fixos para todos, inclusive quem já está cadastrado, com opção de alterar a quantidade de meses, e um lugar para acompanhar as datas.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem publicar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive-css",
+      "antes": "c2afd63651db2873ec1439b6d79e1769df648271ffd9ed16a5e0d7e5761d2d8f",
+      "depois": "c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304",
+      "motivo": "Só a parte do lembrete de troca de treino (#359), no fim do bloco. O resto do bloco fica igual."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive",
+      "antes": "2959692d7f474c431d9afc987e9fe585c0c04cf463d8238c0f93491735e202eb",
+      "depois": "fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9",
+      "motivo": "Só a parte do lembrete de troca de treino (#359), no fim do bloco. O resto do bloco fica igual."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

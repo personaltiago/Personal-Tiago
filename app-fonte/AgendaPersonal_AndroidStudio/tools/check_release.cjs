@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const root=path.resolve(__dirname,'..'),read=n=>fs.readFileSync(path.join(root,n),'utf8'),fail=m=>{throw Error(m)};
 function check(){
  const release=JSON.parse(read('release.json')),gradle=read('app/build.gradle'),update=read('app/src/main/java/com/tiagolima/agendapersonal/UpdateManager.java');
- if(release.format!==1||release.androidVersion!=='1.216'||release.versionCode!==216||release.contentVersion!=='1.12.269'||release.sequence!==375)fail('Identificação da atualização incompatível.');
+ if(release.format!==1||release.androidVersion!=='1.217'||release.versionCode!==217||release.contentVersion!=='1.12.269'||release.sequence!==375)fail('Identificação da atualização incompatível.');
  if(!gradle.includes("versionName '"+release.androidVersion+"'")||!new RegExp('versionCode[^\\n]+: '+release.versionCode+'\\s').test(gradle))fail('O projeto Android não corresponde à versão '+release.androidVersion+'.');
  if(JSON.parse(read('package.json')).version!==release.androidVersion+'.0')fail('A versão dos arquivos web diverge do projeto.');
  if(!update.includes('BASE_VERSION = "'+release.contentVersion+'"')||!update.includes('BASE_SEQUENCE = '+release.sequence+';'))fail('A versão de conteúdo diverge do projeto.');

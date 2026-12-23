@@ -1,7 +1,7 @@
 {
   "name": "agenda-personal-verificacoes",
   "private": true,
-  "version": "1.216.0",
+  "version": "1.217.0",
   "scripts": {
     "test": "python3 tests/run_all.py",
     "build:assets": "node tools/prepare_assets.cjs",

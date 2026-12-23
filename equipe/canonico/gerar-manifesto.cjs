@@ -161,6 +161,13 @@ const CADEIA = [
   ['1.12.388', 'AgendaPersonal-1.12.388-Atualizacao-Consolidada-Para-Revisar.agenda.json', '7b08d7240621a52c0af951cf6646275de69efb5ee9117d6b8678719f6b2c7cc3', 'main'],
   ['1.12.389', 'AgendaPersonal-1.12.389-Retomada-e-Conferencia-Para-Revisar.agenda.json', '2bea3389da7e8b023705927362fca0a1746b4a130fe8c158804a0fccf0d822b3', 'main'],
   ['1.12.390', 'AgendaPersonal-1.12.390-Historico-Cinco-Instalacoes-Para-Revisar.agenda.json', 'eb897904a8a26f04e75d8a910600beae9c9ec2cc36cc7f787f3d4e0ca5e6d84f', 'main'],
+  // Gerado pelo Claude (22/12/2026, tools/gerar-402.cjs): a 1.12.390 + todas as correções por área assinadas depois dela, sem mudar nenhum bloco,
+  // para levar aos alunos a evolução por treino. Pula 1.12.400 e 1.12.401 (o aparelho do Tiago pode estar em até 1.12.401).
+  ['1.12.402', 'AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json', '138f83085a77c8bfb8bce48eee6bd203b25b0093f82c704b0ad85713489b5f44', 'main'],
+  // Gerado pelo Claude (22/12/2026, tools/gerar-410.cjs): a referência 1.12.409 (1.12.402 + sete correções) com a sincronização leve do professor.
+  // Pacote completo porque ap-servidor-firebase e ap-teacher-sync-core não pertencem a nenhuma área do UpdateAreaPatch. Só professor.html muda.
+  // PR #370, assinado (execução 51245573787), instalação ainda não confirmada.
+  ['1.12.410', 'AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json', 'c3eaebf262112c03b3d7532f40601240edb6c52369aa1b0b15bca0a21c825ce3', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
@@ -204,6 +211,29 @@ const CORRECOES = [
   // Proposta em 21/12/2026 sobre a referência 1.12.395/501: a busca automática de feedbacks deixa de rodar a cada 30 s (15 min com o painel
   // fechado, 2 min aberto), no treino, no descanso e logo ao desbloquear. Só ap-feedback-teacher. Gerada por tools/feedback-sem-pressa/gerar.cjs.
   ['AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json', '7369f593d1e71e940ec79d77d3508a271ff39bf21fb3146cc1b423b47f306ec0'],
+  // Proposta em 22/12/2026 sobre a referência 1.12.395/501: exercício trocado pelo Editar (mesmo id, outro nome) tem evolução própria, no
+  // professor e no aluno. ap-progress-sync-source (index) e ap-teacher-student-progress (professor). Gerada por tools/evolucao-separa-troca/gerar.cjs.
+  ['AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json', '1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77'],
+  // Proposta em 22/12/2026 sobre a referência 1.12.396/502 (com a #354): seletor de treino (cada ficha) acima do seletor do dia na Evolução do
+  // aluno. Só ap-progress-sync-source (index). Gerada por tools/evolucao-seletor-treino/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json', '1aa1c91b36a0873ac01c8b55785fee74b6afdb8c669e212b764858b5cc96e6cd'],
+  ['AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json', '2e9e9e9dab5175dfbe437033051acdaa99483b28375826f979d8866fda337796'],
+  // Proposta em 22/12/2026 sobre a referência 1.12.403/509: tira o recálculo da página por ícone no acabamento fosco e no tema Deep (travamento
+  // ao abrir telas e voltar ao app). Só ap-teacher-appearance (o trecho entra no fim). Gerada por tools/icones-sem-releitura/gerar.cjs.
+  ['AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json', '38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff'],
+  // Proposta em 22/12/2026 sobre a referência 1.12.405/511: só os temas Metal 3D TL e Roxo Profundo 3D, sem "Cor dos cartões". Acréscimo no
+  // fim de ap-teacher-appearance e ap-teacher-appearance-css. Gerada por tools/dois-temas/gerar.cjs. Assinada: está em COMPLEMENTOS.
+  ['AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json', 'd9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e'],
+  // Proposta em 22/12/2026 sobre a #359 (mesmos dois blocos). Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json', 'a36359be7f4c11178a3c96450fb70c255b0a19d9ed26f642cc444e25fafc343e'],
+  // Proposta em 22/12/2026 sobre a #360 (mesmos dois blocos): WhatsApp em cada aluno da lista. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json', 'd4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea'],
+  // Proposta em 22/12/2026 sobre a #363 (mesmos dois blocos): mensagem de troca para todos os alunos da lista e prazos ao aviso nativo do Android 1.217. Assinada: está em COMPLEMENTOS.
+  ['AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json', '2cb011d3746346f2c84b444b903f6344c14de0b2e29a395ff07ca5bf814fa6da'],
+  // Proposta em 22/12/2026 sobre a referência 1.12.408/514: quando o aluno paga e o horário dele já foi dado a outro, a aula em choque fica fora
+  // da agenda e um aviso pede a decisão (outro horário ou manter os dois). Só ap-student-lesson-priority e ap-student-lesson-priority-css (o
+  // trecho entra no fim). Gerada por tools/horario-ocupado/gerar.cjs. Assinada: está em COMPLEMENTOS.
+  ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
@@ -242,6 +272,28 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json', '1.12.390'],  // PR #349, assinada (execução 50877743548) e instalada pelo Tiago em 21/12/2026. ATENÇÃO: o aparelho está em 1.12.396/502, um número à
   // frente da referência (1.12.395/501), porque uma mudança não identificada gerou a 1.12.395 dele (ver "pendencias" em status-pacotes.json).
   ['AgendaPersonal-Professor-Volta-Sem-Repeticao-Para-Revisar.agenda.json', '1.12.390'],
+  // PRs #354 e #355, assinadas (execuções 51026911737 e 51034602780) e instaladas pelo Tiago em 22/12/2026. A #355 muda o mesmo bloco da #354.
+  ['AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json', '1.12.390'],
+  // PRs #342, #352 e #353, assinadas, instalação não confirmada. Entram para o pacote completo 1.12.402 não tirar nenhuma delas do aparelho
+  // (a 1.12.395 dele não foi identificada; ver "pendencias" em status-pacotes.json).
+  ['AgendaPersonal-Professor-Video-Apagado-Libera-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json', '1.12.390'],
+  ['AgendaPersonal-Professor-Feedback-Sem-Pressa-Para-Revisar.agenda.json', '1.12.390'],
+  // PR #359, assinada (execução 51084475569) e instalada pelo Tiago em 22/12/2026 (print: 1.12.401 em uso).
+  ['AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json', '1.12.402'],
+  // PRs #361 e #360, assinadas (execuções 51099851135 e 51092941299), em blocos diferentes. A #360 está instalada (print do Tiago, 22/12/2026 12:40).
+  ['AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json', '1.12.402'],
+  ['AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json', '1.12.402'],
+  // PR #364, assinada (execução 51121240765) e instalada, segundo o Tiago (22/12/2026: "instalei e funcionou"). Muda o mesmo bloco da #361.
+  ['AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json', '1.12.402'],
+  // PR #363, assinada (execução 51118519382) e instalada (vídeo do Tiago, 22/12/2026 13:31), em blocos diferentes dos da #364.
+  ['AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json', '1.12.402'],
+  // PR #365, assinada (execução 51134762818) e instalada, segundo o Tiago (22/12/2026: "Sim", com o APK 1.217). Muda os mesmos dois blocos da #363.
+  ['AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json', '1.12.402'],
+  // PR #368, assinada (execução 51178501715) e instalada, segundo o Tiago (22/12/2026: "instalei, pode registrar como instalado"). Muda dois blocos que
+  // nenhuma outra correção toca.
+  ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '1.12.402'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [

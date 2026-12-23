@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "complemento-professor-troca-treino-padrao",
+    "impressao": "21e39b55844c2ef59a3926bfd004ad62e5bafe8da91faaf82aafe19a7cae6831"
+  },
+  "pedido": "Tiago, 22/12/2026: na lista de troca de treino, ter o ícone do WhatsApp para mandar mensagem ao aluno quando chegar o prazo. A notificação no celular, do mesmo pedido, fica para outra mudança.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem publicar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive-css",
+      "antes": "c7d90b9873616ee043b4fbe4d7703d6b841d2fb1228e187c687fabe062996304",
+      "depois": "7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2",
+      "motivo": "Só a parte do lembrete de troca de treino (#360), no fim do bloco. O resto do bloco fica igual."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive",
+      "antes": "fa05dce59738d4db1285038fcdd35c9d08d6267243bac8b8a1ac344c2f0f46f9",
+      "depois": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7",
+      "motivo": "Só a parte do lembrete de troca de treino (#360), no fim do bloco. O resto do bloco fica igual."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

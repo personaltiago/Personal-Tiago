@@ -1,0 +1,31 @@
+{
+  "versao": "1.12.410",
+  "sequencia": 516,
+  "titulo": "Sincronização mais leve",
+  "base": {
+    "referencia": "complemento-agenda-horario-ocupado-pagamento",
+    "impressao": "494faeea748b3ac65ea7abaaf4279d8b98d7a3e87ad1a03a5811af28b62dfe13"
+  },
+  "pedido": "Tiago, 22/12/2026: \"pode mesclar o 367 e começar a correção da sincronização\". No mesmo dia: \"Antes de eu aprovar o #370, inclua no mesmo pacote a correção de um terceiro defeito.\"",
+  "aprovado_por": "Pedido de correção em rascunho (etapa 1: parar de baixar e comparar à toa). Mesclar, assinar e instalar dependem de aprovação do Tiago.",
+  "observacao": "Três defeitos citados nos motivos. Os dois primeiros (exclusão de aluno com pagamento registrado e registro salvo no instante da sincronização) foram achados nos testes desta correção, nos mesmos dois blocos; o Tiago ainda não os aprovou um a um. O terceiro (algo salvo durante o envio apagava o que tinha vindo de outro aparelho) já existia na 1.12.409 e entrou a pedido dele, com a troca que ele mandou. index.html e cadastro.html têm outra cópia da ponte, que não atende a agenda do professor: ficam como estão, para o site dos alunos não mudar.",
+  "gerador": "tools/gerar-410.cjs sobre a referência 1.12.409/515",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-servidor-firebase",
+      "antes": "7c179db8156d320b3385d79935178251f9ecb7207b12856b09d19fe9101e450b",
+      "depois": "4d0067ddcf624f1407c9a14da68f0891de10ea1efdc1ccfa829bed98807818c5",
+      "motivo": "Responder \"não mudou\" sem ler a agenda quando a conta continua na cópia que o aparelho já tem; guardar em memória a revisão lida ou enviada; não receber de volta as partes que acabou de enviar. Corrige o filtro de excluídos, que carimbava a hora de cada consulta nos pagamentos guardados do aluno excluído: a exclusão desse aluno não terminava, aparecia um conflito falso e o outro aparelho sincronizava sem parar."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-sync-core",
+      "antes": "f863e357f61fe037de49a18b932be9a377f4a54abb423ee73a53d1e7f787b5d2",
+      "depois": "cf11564b43a035eef2038fd217777de5dfd0b45c555bfd0c329d2db03d4a581b",
+      "motivo": "Dizer à conta qual cópia o aparelho já tem e não baixar nem comparar quando nada mudou; comparar sem montar os textos inteiros. Corrige a ordem da leitura do aparelho: um registro salvo no instante da sincronização podia ser desfeito. Corrige a base guardada quando algo é salvo durante o envio: o que tinha vindo de outro aparelho era apagado da conta e de todos os aparelhos, sem conflito e sem aviso (já existia na 1.12.409). A reunião das alterações e a regra dos conflitos são as mesmas."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

@@ -89,6 +89,282 @@
 - Falta (cada um com autorização): relatório do diagnóstico #347; testar o protótipo no Chrome do Xiaomi (exige publicar a página); etapa 3 (login, leitura da conta e gravação do treino pela sincronização existente, com teste no emulador).
 - Reverter: apagar `tools/professor-presencial/` e `equipe/testes/professor-presencial/`.
 
+## 23/12/2026 (Claude) · Registro: sincronização mais leve (1.12.410/516) aprovada e assinada
+
+- **#370:** aprovada pelo Tiago (“Pode”, à pergunta se podia ser mesclada, o que dispara a assinatura), mesclada (`79cef60`) com as quatro verificações do CI aprovadas e assinada (execução 51245573787, `conteudo-51245573787-1`, 22.001.219 bytes, SHA-256 `f01902a08e7e2e32c72ac4b5c94279ffa5b64134a9f4aeb412e0659f3ba4b49b`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
+- **Passa a ser a referência:** 1.12.410/516; a próxima livre é 1.12.411/517. Pacote montado da 1.12.409 perderia as três correções da sincronização.
+- **Instalação ainda não confirmada.** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. Em todos os aparelhos do professor: o que ficar na versão anterior continua com os três defeitos quando é ele que envia.
+- **App presencial (#350):** já pode ser refeito sobre esta referência. Até lá, a página publicada continua com o defeito quando é ela que envia (ver a seção abaixo).
+- **#371** (instalação do #368): entrou logo depois deste registro, já sobre a 1.12.410.
+- **Falta validar no aparelho:** engasgos com o app aberto e parado, ao abrir o teclado e ao voltar para o app; e uma mudança feita num aparelho aparecendo no outro. Xiaomi não testado.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda. O canônico continua 1.12.390.
+- **Testes com a referência nova:** manifesto, inventário e raiz (122 arquivos) conferem; autoteste do verificador 45/45 (um caso a menos: já não há pacote proposto à frente da referência); mecanismo real aprovado (294 verificações); oficiais 18/18; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno e fumaça aprovadas; segredos sem achado (3 candidatos antigos); backup e restauração 16 casos; marcas de exclusão 13/13 com `MARCAS_CONTROLE` na 1.12.382 (o controle padrão virou a referência, que já tem as marcas; o CI pula este teste); sincronização, já lendo a referência: reunião 5/5, ponte 14/14, nada se perde 6/6 e, no Chromium, os seis roteiros sem o app presencial (68 verificações), em três repetições.
+
+## 22/12/2026 (Claude) · Sincronização mais leve do professor, etapa 1: pacote 1.12.410/516 (rascunho)
+
+- **Pedidos do Tiago:** “pode mesclar o 367 e começar a correção da sincronização” e, com o PR aberto, “Antes de eu aprovar o #370, inclua no mesmo pacote a correção de um terceiro defeito.” **Sem mesclar, assinar ou instalar:** depende da aprovação dele.
+- **Arquivo:** `AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json`, 22.000.854 bytes, SHA-256 `c3eaebf262112c03b3d7532f40601240edb6c52369aa1b0b15bca0a21c825ce3`, gerado por `tools/gerar-410.cjs` sobre a referência 1.12.409/515 (já com o horário ocupado, #368). É pacote completo porque os dois blocos não pertencem a nenhuma área do `UpdateAreaPatch`. Substitui o primeiro 1.12.410 deste PR (`d18ead05…`), que tinha o terceiro defeito e nunca foi assinado nem instalado; por isso o número é o mesmo.
+- **Blocos:** só `professor.html / ap-servidor-firebase` e `ap-teacher-sync-core`. `index.html`, `cadastro.html` e `avaliacoes.html` ficam iguais, byte a byte; o site dos alunos não muda e não precisa ser publicado. As cópias da ponte em `index.html` e `cadastro.html` ficam como estão (não atendem a agenda do professor), por isso passam a ser diferentes da do professor.
+
+**O que muda:** com o app aberto, a cada 30 s (e a cada teclado aberto, volta ao app ou alteração) o professor baixava a agenda inteira da conta e a comparava por completo, mesmo sem nada novo. Agora diz à conta qual cópia já tem; se nada mudou, a resposta é só “não mudou”. Se só o aparelho mudou, usa a própria cópia da última sincronização, depois de conferir a impressão digital gravada na conta. Ao enviar, não recebe de volta o que acabou de mandar. Uma leitura inteira a cada 6 h continua, para conferir a evolução dos alunos.
+
+**Três defeitos da versão atual, corrigidos nos mesmos blocos** (não se sabe se algum aconteceu no aparelho do Tiago):
+1. **Excluir aluno que tinha pagamento registrado.** O filtro de excluídos carimbava no pagamento guardado a hora de cada consulta. A exclusão não terminava, aparecia um conflito falso, o aluno continuava na conta e outro aparelho aberto sincronizava sem parar, a cada segundo.
+2. **Registro salvo no instante da sincronização** (por exemplo, um pagamento entre a leitura da agenda e a das avaliações): sumia da tela e da conta.
+3. **Gravação durante o envio, com mudança de outro aparelho para receber** (trazido pelo Tiago). Outro aparelho mudou a conta; este tinha alteração, reuniu os dados e enviou; durante o envio entrou mais uma gravação aqui, do professor ou do próprio app (um feedback que chega). O que tinha vindo do outro aparelho era apagado da conta e de todos os aparelhos, sem conflito e sem aviso. **Causa:** a base guardada depois do envio era a reunião, que este aparelho ainda não tinha aplicado; a sincronização seguinte lia a falta como exclusão. **Correção:** nesse caso a base é o que o aparelho tinha ao enviar. Vai sem `exclusoes` de propósito: a consulta seguinte vem completa, mesmo se o app for fechado antes dela.
+
+**Medição** (dados fictícios: 20 alunos, 300 treinos, agenda de 1,5 MB; Chromium com processador 4 vezes mais lento; não é o aparelho dele):
+
+| Situação | Recebido, antes → agora | Travadas de 0,1 s ou mais, somadas, antes → agora |
+|---|---|---|
+| App aberto e parado, 62 s | 1.490 → 2 KB | 3,9 s → nenhuma |
+| Registrar um pagamento | 1.525 → 38 KB | 3,5 → 2,3 s |
+| Mudar o nome de um aluno | 1.525 → 38 KB | 3,8 → 2,0 s |
+| Abrir o teclado | 745 → 1 KB | 0,9 s → nenhuma |
+| Voltar ao app | 745 → 1 KB | 2,8 → 1,1 s |
+
+Mediana de quatro medições alternadas de cada versão (três com o app parado). A máquina de teste oscila: vale a comparação, não o número absoluto. A primeira versão deste PR trazia uma medição só de cada situação.
+
+**O que é enviado não diminui** (2.102 KB por alteração, antes e agora): é a etapa 2, que muda a forma de gravar e pede aprovação própria.
+
+**Testes próprios** (`equipe/testes/sincronizacao-leve/` e `equipe/testes/navegador/sincronizacao-leve/`; o CI não roda estas pastas):
+- **Nada se perde (`nada-se-perde.test.cjs`, novo).** Os testes da primeira versão não viram o terceiro defeito porque comparavam com a 1.12.409, que tem o mesmo defeito. Este não compara versões: acompanha cada registro pelo id e exige que todo registro criado e não apagado termine na conta e nos dois aparelhos. 18 casos (gravação durante `PATCH` de `/partes/0`, `/agenda/atual` e `/evolucao/atual`; do professor ou do app; app aberto, fechado logo depois ou encerrado antes de guardar a base) e 2.280 roteiros sorteados (46 mil registros, 44 mil gravações no meio da sincronização): nada se perde. **Sem a correção reprova:** nos 12 casos em que o envio termina e em 281 de 760 roteiros. Reprova também com a 1.12.409 e com o primeiro pacote deste PR.
+- **Dois aparelhos, passo a passo igual à versão anterior (`aparelhos.test.cjs`):** 850 roteiros em cada uma das duas combinações, sem diferença; 8 defeitos propositais acusados. A versão de comparação leva as três correções. Reunião 5/5; ponte 14/14.
+- **Página real no Chromium:** sete roteiros, dois deles novos (`envio` e `presencial`), sempre com a versão anterior de controle.
+
+**App presencial (#350) como segundo aparelho** (página publicada, SHA-256 `5b666c22…`; `nada-se-perde-presencial.cjs` e roteiro `presencial`):
+- **Quando o APK envia,** nada se perde (18 casos, 920 roteiros sorteados e 6 casos na página real). Com o APK na 1.12.409, um treino feito no presencial sumia da conta e dos dois.
+- **Quando é o presencial que envia, a página publicada ainda tem o defeito, na cópia dela do núcleo:** em 12 de 18 casos desfaz na conta a carga mudada no APK e fica sem os registros novos do APK até a conta mudar de novo. Nesses casos nenhum registro some da conta. **Este pacote não corrige a página.** Com os dois blocos deste pacote (montada só no teste), ela passa em tudo (18 casos e 920 roteiros).
+- **Para a conversa do #350:** refazer a página sobre a referência com este pacote. `montar-site.cjs` não monta mais como está: o trecho que ele troca no `ap-feedback-teacher` mudou na 1.12.400. Os quatro avisos que ele põe no núcleo continuam encaixando.
+
+**Obrigatórios e já existentes, com este pacote:** verificar-pacote aprovado nos modos PR e assinatura (2 blocos autorizados, o resto igual); autoteste 46/46; mecanismo real aprovado (292 verificações); oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno e fumaça aprovadas; raiz 122/122; manifesto e inventário conferem. Horário ocupado (#368) com a sincronização nova: dois aparelhos 65/65 (262 das 356 consultas à conta respondidas com “não mudou”) e telas 126/126. Regras reais do Firestore no emulador 70/70; ponte 31/31; evolução (formato 9/9, concorrência 8/8, desempenho); marcas de exclusão 13/13; backup restaurado, com senha e completo (16 casos); integração 60/60; trava entre janelas 24/24 e, em 36 repetições, 36/36; exclusão de aluno 53 verificações (as outras cinco comparam com a 1.12.359 e já reprovam na versão atual).
+
+**Sobra conhecida, igual à da 1.12.409 (não mudei):** se a conta aceita o envio e o aparelho não chega a guardar a base (o Android encerra o app naquele instante, ou um treino ou uma tela de edição abre no meio do envio), nada se perde, mas um registro apagado logo depois pode voltar e um campo mudado de novo pode pedir uma escolha. **Não guardar a base antes de aplicar a reunião:** no ensaio isso criou perdas novas (4 e 1 em 500 roteiros), porque põe uma espera entre a comparação e a aplicação.
+
+**Limites:** Xiaomi não testado. Dois testes antigos da trava (`trava-chrome.cjs` e `w3-confiabilidade.cjs`) supõem que a segunda janela abre antes de a primeira sincronizar sozinha (0,9 s). Com a máquina ocupada, reprovam nas duas versões: em 30 repetições alternadas, 16 falhas na 1.12.408 e 13 com esta mudança, todas por essa corrida. As 36 repetições acima foram feitas com o início automático adiado, só no teste. `evolucao-tamanho.cjs` já não roda na referência atual (preso à 1.12.382).
+
+**Ordem:** o #369 já está na `main`; o #371 (registro da instalação do #368) entra depois deste. Quem instalar este pacote já recebe o horário ocupado. Se outra correção for assinada antes deste, ele precisa ser refeito com ela dentro, com número novo: pacote completo substitui tudo, sem avisar.
+
+**Instalar (depois de aprovado e assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. **Em todos os aparelhos do professor:** versões diferentes convivem, mas o aparelho que ficar na anterior continua com os três defeitos quando é ele que envia. As correções instaladas uma a uma continuam funcionando, mas passam a fazer parte do pacote e deixam de aparecer para desinstalar separadamente. **Reverter:** “Restaurar versão anterior”. Nenhum dado muda de formato.
+
+## 22/12/2026 (Claude) · Registro: horário ocupado quando o aluno paga (#368) assinado e instalado
+
+- **#368:** aprovada pelo Tiago (“se passar tudo, pode mesclar o 368”), mesclada (`66541fe`) com as quatro verificações do CI aprovadas e assinada (execução 51178501715, `conteudo-51178501715-1`, 48.284 bytes, SHA-256 `0af733f39263bd02c3d25b87756af4670d8236e1d88893dde9a704c7141e6402`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo.
+- **Instalado, segundo o Tiago (22/12/2026):** “instalei, pode registrar como instalado”. O print dele das 21:09 mostra a tela “Revisar atualização” desta correção, com “Compatível com o conteúdo em uso”, antes do toque em INSTALAR. Não há print depois da instalação, e o número da versão no aparelho não foi informado.
+- **Caminho:** Mais → Atualizações → “Importar pacote completo”: apesar do nome, é esse botão que aceita a correção assinada. O vizinho, “Atualizações por área”, só lê o formato antigo e responde “Escolha uma atualização por área compatível com esta Agenda Personal.” (conferido no Chromium com o arquivo assinado). As entradas antigas deste arquivo chamam o mesmo botão de “Importar atualização”.
+- Instalar em todos os aparelhos do professor: o que ficar sem a correção continua mostrando os dois alunos juntos.
+- **Falta validar no aparelho, e dá para fazer sem registrar pagamento:** cadastrar “Teste A” com mensalidade em dia e uma aula semanal num horário livre; mudar o vencimento dele para ontem; cadastrar “Teste B” com aula no mesmo horário; mudar o vencimento do A para o mês que vem. O aviso tem de abrir. No fim, excluir os dois (o app pede para digitar EXCLUIR). No Chromium, este roteiro abriu o aviso, não gravou pagamento, não mudou o aluno que já existia e não deixou sobra depois da exclusão.
+- Entra em `COMPLEMENTOS`: a referência passa de 1.12.408/514 para **1.12.409/515**, e a próxima livre é 1.12.410/516. As páginas são as da referência anterior mais esta correção; só `professor.html` muda.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda. O canônico continua 1.12.390.
+- O gerador e os testes ficam presos à base em que foram feitos (1.12.408/514).
+- **Pendências antigas, não alteradas, que dependem do Tiago:** dois aparelhos sem internet que dão baixa no mesmo mês gravam dois pagamentos (mexe no Financeiro); `testar-backup-dados.yml` pula sem avisar o teste das marcas de exclusão, porque procura um arquivo 1.12.386 que saiu da raiz; no Metal 3D TL a etiqueta “Presencial” aparece cortada em “Próximas aulas”.
+- **Reverter:** resolver os horários pendentes e desinstalar só esta correção.
+- **Testes:** na referência 1.12.409: oficiais 18/18; mecanismo real aprovado; autoteste 45/45; raiz 121/121; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno, fumaça e backup (16/16) aprovados; telas do horário ocupado 125/125, instalação com o mecanismo do app 19/19 e mais 300 agendas sorteadas; manifesto e inventário conferem. O PR #368 dizia 127 telas porque a verificação final foi somada uma vez por parte da execução; as cenas são as mesmas.
+
+## 22/12/2026 (Claude) · Horário ocupado quando o aluno paga (rascunho)
+
+- **Pedido do Tiago:** conferir se o horário está ocupado antes de devolver as aulas de quem paga, mostrar todos os choques e permitir outro horário ou manter os dois, sem perder, duplicar ou condicionar o pagamento. **Sem mesclar, assinar, publicar ou gerar APK.**
+- **Defeito (reproduzido na 1.12.408):** a mensalidade vence, o horário é dado a outro aluno, o primeiro paga e as aulas voltam por cima, sem aviso e com dois despertadores.
+- **Arquivo:** `AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json`, 47.919 bytes, SHA-256 `42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50`, gerado por `tools/horario-ocupado/gerar.cjs` sobre a referência 1.12.408/514. **Não depende de nenhuma outra correção** e pode entrar antes ou depois da #365.
+- **Blocos:** só `professor.html / ap-student-lesson-priority` e `ap-student-lesson-priority-css` (área Agenda, módulo Prioridade), com acréscimo no fim. Os dois são os mesmos da 1.12.390 até a referência. Nenhuma página do aluno muda e nenhum bloco é apagado ou revertido.
+- **O que muda:** o pagamento é gravado antes, pelo código de sempre. Os dias livres voltam; os dias em choque ficam fora da agenda, sem despertador, e um aviso mostra todos, com dia, horário e aluno: “Outro horário” ou “Manter os dois”. Fechar não perde nem reativa nada: o lembrete fica no Painel e no perfil. Se o outro aluno sair do horário, a aula volta sozinha, com recado. Sem choque, tudo fica igual a hoje.
+- **Dados novos:** `state.lessonReturns` (ids, dias e horários, sem nomes), sincronizado com a agenda, e `agendaHorarioVolta_v1`, só no aparelho. Pagamentos, comprovantes e histórico não são reescritos; aula só muda em “Outro horário”.
+- **Testes:** telas 125/125 (18 cenas), dois aparelhos 65/65 (10 cenas), 1.200 agendas sorteadas conferidas por força bruta, 32/32 defeitos propositais reprovados, mecanismo real em Java 19/19; verificador, autoteste (45), mecanismo do projeto (136), oficiais 18/18, funcionalidades, inicialização do aluno, fumaça e backup aprovados. **Xiaomi não testado.**
+- **Limites:** aparelho do professor sem a correção continua mostrando os dois juntos; choques que já existem hoje não são mexidos e só entram na conferência quando um dos dois vencer e pagar; dois aparelhos sem internet que dão baixa no mesmo mês gravam dois pagamentos (já é assim hoje; não alterado).
+- **Instalar (depois de aprovada e assinada):** Mais → Atualizações → “Importar pacote completo”, sem APK novo. **Reverter:** desinstalar só esta, depois de resolver os horários pendentes; sem a correção, uma aula pendente volta por cima da outra.
+- **Relatório e prévia:** `equipe/relatorios/2026-12-22-claude-horario-ocupado-pagamento.md`.
+
+**Também feito, a pedido do Tiago:** sete PRs antigos encerrados sem mesclar, cada um com o motivo no próprio PR: #323, #327, #328, #329 e #330 (o conteúdo entrou pelo #331), #335 (superado pelo #338 e pelo #334) e #345 (entrou pelo #347; hoje vale o #352). Nenhuma branch, arquivo ou release foi apagado. O #326 continua suspenso.
+
+## 22/12/2026 (Claude) · Registro: troca de treino (#365) assinada e instalada, com o APK 1.217
+
+- **#365:** aprovada pelo Tiago (“se passar tudo, pode mesclar o 365 e gerar o APK”), mesclada (`fa10637`) com as 15 verificações do CI aprovadas, incluindo as três repetições da simulação do descanso, e assinada (execução 51134762818, `conteudo-51134762818-1`, 31.173 bytes, SHA-256 `bb2d71c63c52ad37e393d06338bfac0a6b0cee7d5a4290a279e3651b1a41705e`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217).
+- **APK oficial 1.217:** execução 51135142876 (nº 98, commit `fa10637`), release `android-1.217-conteudo-1.12.269-51135142876`, `AgendaPersonal-Android.apk`, 59.118.218 bytes, SHA-256 `4dfd487fdb77ff0df086040b148f648bbd1c67c85466a373ca055ce6f108686a`, versionCode 1098. Mesmo certificado do 1.216 (`1166c0b2…6e11`), então instala por cima. É a release mais recente, usada pelo botão “Baixar para Android”. Diferença para o 1.216: entra o ícone do aviso; mudam o código, o manifesto, os recursos e a identidade; 513 de 526 arquivos são iguais.
+- **Instaladas as duas partes:** Tiago, 22/12/2026, “Sim”, à pergunta se a mensagem da lista saiu certa e se o aviso de teste chegou. Sem print e sem o número da versão no aparelho.
+- **Falta validar no aparelho dele:** o aviso de verdade, às 9h com o app fechado. A bateria do app já está em “Nenhuma restrição” (print dele, 15:58); o início automático não foi conferido. O primeiro prazo é em janeiro. Para provar antes: escolher para um aluno um prazo já vencido, sair do app, esperar as 9h do dia seguinte e depois voltar ao prazo de antes.
+- Entra em `COMPLEMENTOS`: a referência passa de 1.12.407/513 para **1.12.408/514**, e a próxima livre é 1.12.409/515. As páginas são as da referência anterior mais esta correção; só `professor.html` muda.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda. O canônico continua 1.12.390.
+- O gerador e o teste de tela ficam presos à base em que foram feitos (1.12.407/513).
+- **Reverter:** desinstalar só a correção; o APK 1.217 sozinho não avisa nada novo. Voltar ao APK 1.216 exige desinstalar o app (número interno menor), o que apaga os dados dele no celular.
+- **Testes:** oficiais 18/18 na referência 1.12.408; mecanismo real aprovado; autoteste 45/45; raiz 120/120; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno, fumaça e backup (16/16) aprovados; tela da troca de treino no Chromium 45/45 e instalação com o mecanismo do app aprovada; manifesto e inventário conferem.
+
+## 22/12/2026 (Claude) · Troca de treino: mensagem certa na lista e aviso no celular às 9h (o aviso precisa de APK novo)
+
+- **Pedido do Tiago:** ser avisado no celular quando o aluno completa o prazo, com o WhatsApp no aviso. Aprovação: “se passar tudo, pode mesclar o 365 e gerar o APK”.
+- **Mensagem da lista (vídeo dele, 13:31, com a #363 instalada):** “Não tá evoluindo a mensagem certa”. O WhatsApp de quem ainda não está no prazo abria com “Olá, nome.”, e o primeiro prazo dele é só em janeiro. Agora abre sempre com a mensagem de troca, no prazo ou não, com o tempo real de ficha: meses completos ou, no primeiro mês, dias. Vale também para “Não lembrar”. Sem ficha ativa, ou com ficha que ainda não começou, não há tempo para contar: continua “Olá, nome.”. **Entrou nesta correção** porque muda o mesmo bloco, que ainda não estava assinado; separada, seria mais um arquivo para instalar, em ordem obrigatória.
+- **Duas partes:** o projeto Android 1.217 (`app-fonte/`) e a correção `AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json`, 30.808 bytes, SHA-256 `2cb011d3746346f2c84b444b903f6344c14de0b2e29a395ff07ca5bf814fa6da`, gerada por `tools/troca-treino-aviso/gerar.cjs` sobre a referência 1.12.407/513. A correção **depende da #363** (mesmos dois blocos de `professor.html`). Sem o APK 1.217, a mensagem da lista já funciona e nada fala do aviso.
+- **Android:** classes novas `AvisosTroca` e `AvisoTrocaReceiver`, canal “Troca de treino”, ícone e seis funções novas na ponte (`MainActivity`). Um único alarme, às 9h do próximo prazo. Alarmes de aula, mensalidade, descanso, relógio e cadastro **não mudam** (hashes conferidos em `verify_avisos_relogio.py`).
+- **Regras:** vários alunos no mesmo dia viram um aviso só, que abre a lista; um aluno só traz “Chamar no WhatsApp” com a mensagem pronta. Na tela bloqueada, sem o nome. “Já falei” ou ficha nova tira o aviso da barra. Celular desligado às 9h: sai um minuto depois de ligar, até as 21h. Notificação bloqueada: tenta de novo no dia seguinte, e a lista mostra “Liberar”. Quem já foi avisado não repete no mesmo prazo.
+- **Dados:** nome, telefone, data e mensagem ficam só no aparelho, na área privada do app. Nada vai ao Firebase nem ao aluno.
+- **Testes:** `tests/verify_avisos_troca.py` 65 verificações em três fusos; Chromium `navegador/troca-treino-aviso/troca-treino-aviso-chrome.cjs` 45/45, com o vídeo reproduzido na versão instalada; `mecanismo/rodar.py` aprovado (1.12.403 → 1.12.404); emulador Android 14 em `emulador-aviso-troca.yml` (aviso com a tela apagada, às 9h com o app fechado, depois de atualizar o app e de ligar o celular, e toque sem repetir pelos aplicativos recentes); demais resultados no PR. **Xiaomi não testado:** a economia de bateria pode segurar o aviso.
+- **Ordem para instalar:** APK 1.217 por cima do atual, depois a correção assinada; então “Ver todos → Testar”. **Reverter:** desinstalar só a correção; o APK 1.217 sozinho não avisa nada novo.
+
+**Também registrado:** #363 aprovada (“Pode”), mesclada (`4953ae8`), assinada (execução 51118519382, SHA-256 `68fc3d76…072c`) e **instalada** (vídeo do Tiago de 13:31). Entra em `COMPLEMENTOS` depois da #364; a referência passa a 1.12.407/513.
+
+## 22/12/2026 (Claude) · Registro: dois temas (#364) assinada e instalada
+
+- **#364:** aprovada pelo Tiago ("pode mesclar e me manda o arquivo assinado"), mesclada (`564c811`), assinada (execução 51121240765, SHA-256 `97993a35ab9cc3b103ff62bb963c4b3aca124e6ade272637cd5a451ebcea2510`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.216) e **instalada**: "instalei e funcionou, pode registrar como instalada".
+- **Validação parcial:** sem print e sem o número da versão no aparelho. A troca entre os dois temas, as Avaliações e o modo claro não foram relatados.
+- Entra em `COMPLEMENTOS`: a referência passa de 1.12.405/511 para **1.12.406/512**, e a próxima livre é 1.12.407/513. As páginas são as da referência anterior mais esta correção; só `professor.html` muda.
+- **#363 (WhatsApp na lista):** mesclada (`4953ae8`) e assinada (execução 51118519382), mas **não registrada aqui**: o registro dela está no PR #365, ainda em rascunho. Enquanto ele não entrar, um pacote completo montado da referência perde o botão do WhatsApp. O #365 usa a mesma ordem (dois temas, depois WhatsApp).
+- Só registro: nenhum arquivo de conteúdo muda. O canônico continua 1.12.390.
+- O gerador e o teste de tela dos dois temas ficam presos à base em que foram feitos (1.12.405/511).
+- **Testes:** oficiais 18/18 na referência 1.12.406; mecanismo real aprovado; autoteste 45/45; raiz 119/119; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno, fumaça e backup (16/16) aprovados; manifesto e inventário conferem.
+
+## 22/12/2026 (Claude) · Só os temas Metal 3D e Roxo Profundo (rascunho)
+
+- **Pedido do Tiago:** deixar só os temas Metal 3D TL e Roxo Profundo 3D e tirar a opção "Todos os cartões coloridos". Mescla e assinatura aprovadas em 22/12/2026 ("pode mesclar e me manda o arquivo assinado"), PR #364.
+- **Arquivo:** `AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json`, 14.496 bytes, SHA-256 `d9ea7dea18ae3d4c3d2d2fae49d3f4f3faf389c4bd2d76d0f5f3e9a947a6478e`, gerado por `tools/dois-temas/gerar.cjs` sobre a referência 1.12.405/511. **Depende da #361** (mesmo bloco `ap-teacher-appearance`) e do registro #362. Independe da #363 (blocos diferentes).
+- **Blocos:** só `professor.html / ap-teacher-appearance` e `ap-teacher-appearance-css` (área Professor, módulo Aparência), com acréscimo no fim. Nenhuma página do aluno muda.
+- **O que muda:** o Painel de cores e a tela "Personalizar" mostram só os dois temas; a seção "Cor dos cartões" sai inteira (sobraria uma opção só). Quem estiver em outro tema, ou nunca tiver escolhido, passa ao Roxo Profundo 3D; "colorido" salvo volta ao fundo do tema. As cores guardadas de cada tema e o acabamento dos ícones continuam.
+- **Código dos três temas retirados:** continua no app, só sai das telas. É compartilhado com os dois que ficam e não pesa na travada.
+- **Limite:** a tela "Personalizar" fica no `index.html`, que a correção por área não alcança nesse ponto; o painel esconde as opções lá quando abre. No primeiro cadastro de um professor novo, antes de abrir o painel, os cinco temas ainda aparecem. Só um pacote completo resolve.
+- **Testes:** Chromium `navegador/dois-temas/dois-temas-chrome.cjs` 36/36 (320 e 393 px); verificar-pacote, mecanismo real (133) e conferir-antes-de-assinar aprovados; autoteste 45/45; oficiais 18/18 com a correção aplicada; funcionalidades aprovado (2 avisos já existentes); raiz 119/119; com a #363 aplicada junto, as duas ordens dão as mesmas páginas. Xiaomi não testado.
+- **Instalar (depois de assinada):** Mais → Atualizações → Importar atualização. **Reverter:** desinstalar só esta; as opções voltam, mas o tema anterior precisa ser escolhido de novo. Enquanto ela estiver instalada, a #361 e a "Volta ao app sem repetição" não saem.
+
+## 22/12/2026 (Claude) · Troca de treino: WhatsApp em cada aluno da lista (rascunho)
+
+- **Pedido do Tiago (com print da lista no aparelho):** ter o ícone do WhatsApp no aluno para mandar a mensagem quando chegar o prazo, e receber uma notificação no celular. Esta correção faz **só o ícone**. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json`, 26.437 bytes, SHA-256 `d4815886a5f47ec4176d75c91ffde8c28fcea7f3055e033648b7497e15ef4dea`, gerado por `tools/troca-treino-whatsapp/gerar.cjs` sobre a referência 1.12.405/511. **Depende da #360** (mesmos dois blocos de `professor.html`): sem ela, o app recusa. Independe da #361.
+- **O que muda:** em “Ver todos”, cada aluno tem o botão do WhatsApp. No prazo, a conversa abre com a mensagem de troca; fora dele, sem ficha ou com “Não lembrar”, abre com “Olá, nome.”. Sem telefone, abre o cadastro do telefone. O botão do Painel ganha o mesmo ícone. “Ficha iniciada em” virou “Ficha de”, para caber na linha. Nenhum dado novo é gravado.
+- **Testes:** Chromium `navegador/troca-treino-whatsapp/troca-treino-whatsapp-chrome.cjs` 21/21; `mecanismo/rodar.py` aprovado (1.12.402 → 1.12.403; com a #361, 1.12.404; mesmas páginas nas duas ordens); demais resultados no PR. Xiaomi não testado.
+- **Instalar (depois de aprovada e assinada):** sobre a #360. **Reverter:** desinstalar só esta.
+
+**Notificação no celular: não cabe em correção de conteúdo.** O APK 1.216 só agenda aulas, mensalidades e descanso; o aviso do relógio (`AvisosRelogio`) aceita no máximo 2 horas e some em 2 minutos. Avisar com o app fechado exige código nativo e APK novo, que dependem da aprovação do Tiago.
+
+**Também registrado:** #360 aprovada, mesclada (`cf7e857`), assinada (execução 51092941299, SHA-256 `daf949c3…06d3`) e instalada (print de 12:40 com a lista aberta; as cinco datas visíveis conferem). #361 mesclada (`16003c1`) e assinada (execução 51099851135, SHA-256 `20159027…c06f`), instalação não confirmada. As duas entram em `COMPLEMENTOS`; a referência passa a 1.12.405/511.
+
+## 22/12/2026 (Claude) · Registro: ícones sem travar (#361) assinada e instalada
+
+- **#361:** aprovada pelo Tiago (“Pode mesclar o #361 e me manda o link”), mesclada (`16003c1`), assinada (execução 51099851135, SHA-256 `20159027b33304a74f5c9d93ebd7907bdc124ed6e2ab0691473d9a5b6977c06f`) e **instalada**: “Testei no Roxo Profundo 3D, pode registrar como instalada e fosco ainda”.
+- **Resultado no Xiaomi, relatado pelo Tiago:** “aparentemente deu certo não tá travando mesmo”. Sem medição ainda: falta o relatório do diagnóstico depois de um dia de uso. Sem print, e o número da versão no aparelho não foi informado.
+- **#360 (troca de treino):** mesclada (`cf7e857`) e assinada (execução 51092941299, SHA-256 `daf949c387c71ff45932ca4efcb36b5022a47796d2d889acc12a984652aa06d3`). Instalação confirmada depois, pelo print de 12:40 (seção acima).
+- As duas entram em `COMPLEMENTOS`: a referência passa a **1.12.405/511**, e a próxima livre é 1.12.406/512. O próximo pacote completo parte dela; sem a #361, o travamento volta.
+- Só registro: nenhum arquivo de conteúdo muda. O canônico continua 1.12.390.
+- Os geradores e testes da #360 e da #361 ficam presos à base em que foram feitos (1.12.403/509).
+- **Testes:** oficiais 18/18 na referência 1.12.405; mecanismo real aprovado; autoteste 45/45; raiz 117/117; funcionalidades aprovado (2 avisos já existentes); manifesto e inventário conferem.
+
+## 22/12/2026 (Claude) · Ícones sem travar a tela (rascunho)
+
+- **Pedido do Tiago:** com o relatório do diagnóstico v3 (1.12.400/506), "o meu APK tá travando muito e cada vez que eu coloco uma pessoa mais [...] travar agarrar mais ainda". **Sem mesclar, assinar ou publicar.**
+- **Causa:** no acabamento fosco dos ícones e no tema Deep, o decorador (`data-agenda-deep-icons`) pergunta a cada ícone se ele está visível e em seguida o redesenha. Cada pergunta obriga o navegador a recalcular a página: um recálculo por ícone, numa tarefa só. Roda ao abrir telas e a cada volta ao app, fora das funções que o diagnóstico mede: é o tipo de trabalho que aparece lá como "não medido".
+- **Confirmado (print de 11:02):** o aparelho do Tiago usava o estilo Roxo Profundo 3D (`deep-tl`) com “Ícones do tema”, que liga o decorador. Fora do Deep e do fosco, esta correção não muda nada.
+- **Arquivo:** `AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json`, 7.472 bytes, SHA-256 `38bf9e519f5c47841e43363b3cbc757f6f56382c30dfea2172868cc3180c77ff`, gerado por `tools/icones-sem-releitura/gerar.cjs` sobre a referência 1.12.403/509. Independe da #360 (blocos diferentes).
+- **Bloco:** só `professor.html / ap-teacher-appearance` (área Professor, módulo Aparência), com acréscimo no fim. O decorador não tem id e não pode ser trocado por correção de área; por isso a correção age na pergunta que ele faz (`getClientRects` de `<svg>`), lendo todos os ícones de uma vez. No professor, só ele faz essa pergunta.
+
+**Medição** (Chromium, CPU 4× mais lenta, acabamento fosco, volta ao app com a ficha do dia aberta)
+
+| Alunos | Decorador antes | Depois | Recálculos antes | Depois |
+|---|---|---|---|---|
+| 4 | 2.514 ms | 195 ms | 75 | 12 |
+| 12 | 3.751 ms | 212 ms | 69 | 12 |
+| 24 | 5.409 ms | 247 ms | 69 | 12 |
+
+Com o `index.html` real junto (12 alunos), a maior tarefa da volta ao app cai de 3,7–3,9 s para cerca de 0,5 s. Na combinação do Tiago (Deep, escuro, ícones do tema, 12 alunos): abrir a ficha 6,5 → 0,75 s; voltar ao app 6,1–6,2 → 0,66–0,69 s.
+
+**O que sobra, fora desta correção**
+- A montagem das fichas online, 0,35 s depois da volta (cerca de 0,5 s na bancada; 50 a 90 ms no relatório do Xiaomi).
+- Os seletores `:has(.ws-time-cell)` de `ap-workout-timed-series-css` (1.12.388): com a ficha aberta e o app parado, cerca de 350 elementos são recalculados umas 3 vezes por segundo (583 → 77 ms a cada 3 s, CPU 4×, sem eles; só reescrever o CSS chega a 454). Resolver exige mexer na área do cronômetro das séries: depende de pedido específico do Tiago.
+- `avaliacoes.html` tem o mesmo decorador, sem bloco permitido para correção de área; só num pacote completo.
+
+**Testes:** Chromium `navegador/icones-sem-releitura/icones-chrome.cjs` 36/36 (ícones idênticos em 9 passos e 3 aparências; controle errado reprovado); `mecanismo/rodar.py` aprovado (1.12.401 → 1.12.402; com a #360, 1.12.403 nas duas ordens); ZIP 167; verificar-pacote aprovado; autoteste 45/45; mecanismo real 131; oficiais 18/18 com esta e a #360 aplicadas; funcionalidades aprovado (2 avisos já existentes); raiz 117/117; conferir-antes-de-assinar aprovado. Xiaomi não testado.
+
+**Instalar (depois de aprovada e assinada):** Mais → Atualizações → Importar atualização; soma 1 à versão instalada. **Reverter:** desinstalar só esta. A "Volta ao app sem repetição" usa o mesmo bloco e não sai enquanto esta estiver instalada.
+
+## 22/12/2026 (Claude) · Troca de treino: 3 meses para todos e lista de acompanhamento (rascunho)
+
+- **Pedido do Tiago:** 3 meses fixos para todos, inclusive quem já está cadastrado, com opção de mudar a quantidade de meses, e um lugar para acompanhar. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json`, 25.460 bytes, SHA-256 `a36359be7f4c11178a3c96450fb70c255b0a19d9ed26f642cc444e25fafc343e`, gerado por `tools/troca-treino-padrao/gerar.cjs` sobre a referência 1.12.403/509. **Depende da #359** (mesmos dois blocos de `professor.html`): sem ela, o app recusa.
+- **O que muda:** quem nunca teve o campo escolhido passa a 3 meses, sem gravar nada; `workoutSwapMonths` = 0 continua “Não lembrar”; prazo de 1 a 6 meses. O cartão do Painel aparece sempre que houver ficha ativa e mostra o próximo aluno. “Ver todos” lista as datas, muda o prazo de cada um e abre a edição da mensagem.
+- **Continua contando do início da ficha atual**, como o Tiago escolheu; não usa a data do financeiro.
+- **Testes:** Chromium `navegador/troca-treino-padrao/troca-treino-padrao-chrome.cjs` 26/26; `mecanismo/rodar.py` aprovado (1.12.401 → 1.12.402); demais resultados no PR. Xiaomi não testado.
+- **Instalar (depois de aprovada e assinada):** sobre a #359. **Reverter:** desinstalar só esta.
+
+**Atenção à numeração:** o site do aluno publica a 1.12.402/508, sem o lembrete. O aparelho do Tiago está em 1.12.401/507, então o app pode oferecer a 1.12.402 do site; aceitar **tira o lembrete** (os dados ficam). Com esta correção o aparelho vai a 1.12.402/508, número igual ao do site com conteúdo diferente, e a oferta para de aparecer. O próximo pacote completo precisa partir da referência, que já inclui a #359.
+
+**Também registrado:** #359 aprovada, mesclada (`6d5f087`), assinada (execução 51084475569, SHA-256 `3e0f6520…adba`) e instalada (print de 10:54, “Versão 1.12.401 · Em uso”). Entra em `COMPLEMENTOS`; a referência passa a 1.12.403/509.
+
+## 22/12/2026 (Claude) · Lembrete para trocar o treino do aluno (rascunho)
+
+- **Pedido do Tiago:** depois de 3 meses, lembrar de trocar o treino do aluno, com um toque que abre o WhatsApp dele com a mensagem pronta. Contar da data da ficha atual. Só no app do professor. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json`, 20.366 bytes, SHA-256 `2e9e9e9dab5175dfbe437033051acdaa99483b28375826f979d8866fda337796`, gerado por `tools/lembrete-troca-treino/gerar.cjs` sobre a referência 1.12.402/508.
+- **Blocos:** só `professor.html / ap-student-archive` e `ap-student-archive-css` (área Professor, módulo Alunos), com acréscimo no fim; o texto anterior não muda. Nenhuma página do aluno muda.
+- **Onde aparece:** Editar aluno (não lembrar, 1, 2 ou 3 meses; começa desligado), perfil do aluno e cartão “Trocar treino” no Painel, só quando há alguém no prazo.
+- **Regras:** ficha atual = a não arquivada de início mais recente; ficha oculta só conta se não houver liberada. “Já falei” guarda o lembrete até o próximo prazo. Ficha nova recomeça a contagem. Aluno arquivado ou inativo nos treinos não aparece.
+- **Dados novos:** `workoutSwapMonths` e `workoutSwapAck` no aluno; `workoutSwapMessage` em `trainerProfile` (fica só no aparelho e no backup, como o resto desse perfil). Nada disso vai na área do aluno.
+
+**Limites:** o lembrete aparece ao abrir o app; não há notificação no celular. Quem copia o treino dia a dia cria uma ficha por dia, e a mais nova recomeça a contagem.
+
+**Testes:** Chromium `navegador/lembrete-troca-treino/lembrete-troca-treino-chrome.cjs` 32/32; `mecanismo/rodar.py` aprovado (1.12.400 → 1.12.401, desinstalar devolve as páginas de antes); verificar-pacote aprovado; autoteste 45/45; mecanismo real aprovado; oficiais 18/18 com a correção aplicada; funcionalidades aprovado (2 avisos já existentes); raiz 115/115; conferir-antes-de-assinar aprovado. Xiaomi não testado.
+
+**Instalar (depois de aprovada e assinada):** Mais → Atualizações → Importar atualização; soma 1 à versão instalada. **Reverter:** desinstalar só esta; os campos gravados ficam sem efeito.
+
+## 22/12/2026 (Claude) · Registro: 1.12.402 publicada no site do aluno
+
+- Fluxo “Publicar site do aluno”, execução 51052325994: sucesso, “Deploy complete”. Autorizada pelo Tiago (“pode fazer”). Não validada em aparelho de aluno.
+- **Voltar atrás:** o mesmo fluxo com `1.12.382`.
+- Cinco minutos antes, uma execução pela conta do Tiago (51051318651) pediu a **1.12.400** e falhou sem mudar o site: esse número é o das correções por área somadas, não um pacote completo. O print de 08:12 confirma o aparelho em 1.12.400.
+- **Conteúdo do aparelho conferido (print de 08:13):** ao importar a 1.12.402, o app respondeu que o conteúdo já está instalado. O aparelho tem as dez correções, e a pendência da 1.12.395 está resolvida: por eliminação, foi a #342.
+
+## 22/12/2026 (Claude) · Registro: 1.12.402/508 aprovada e assinada
+
+- **Aprovada pelo Tiago (22/12):** mesclar o #356, mesclar este registro e publicar para todos os alunos (“pode fazer”); se der problema, voltar à anterior.
+- **Mesclada** (#356, `6a75182`) e **assinada** (execução 51050799721, pré-lançamento `conteudo-51050799721-1`, 21.925.409 bytes, SHA-256 `be3645fa8185f66747406a7da564f2f69bb5fe55e444071f2daefdff9453ffda`; sem a assinatura, idêntica ao proposto). Passa a ser a referência.
+- **A seguir:** “Publicar site do aluno” com `1.12.402`. **Voltar atrás:** o mesmo fluxo com `1.12.382`.
+- Não instalada no aparelho do Tiago e não validada em Xiaomi ou iPhone.
+
+## 22/12/2026 (Claude) · Pacote 1.12.402/508 para os alunos: evolução por treino (rascunho)
+
+- **Pedido do Tiago:** “já instalei as duas, pode montar o pacote dos alunos”. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json`, 21.925.044 bytes, SHA-256 `138f83085a77c8bfb8bce48eee6bd203b25b0093f82c704b0ad85713489b5f44`, gerado por `tools/gerar-402.cjs`.
+- **Conteúdo:** a referência (1.12.390 + as dez correções por área assinadas depois dela: #341, #342, #344, #346, #347, #349, #352, #353, #354 e #355). **Nenhum bloco muda.** É pacote completo porque o site do aluno só publica esse formato.
+- **Número:** pula 1.12.400 e 1.12.401, porque o aparelho do Tiago pode estar em até 1.12.401. A 1.12.395 dele continua sem identificação, mas nenhuma correção assinada fica de fora.
+
+**O que chega aos alunos** (o último publicado registrado é a 1.12.382): Treino 1/2/3 e dia na Evolução; exercício trocado com evolução própria; cronômetro por série nos exercícios por tempo (1.12.388) e “Duração do treino” no lugar de “Tempo”. As regras do Firestore não mudaram desde a 1.12.382.
+
+**Mudança num teste oficial:** `mecanismo-real.py` esperava a janela de instalação ao importar um pacote de número novo com conteúdo igual ao instalado. O app recusa por comparar o conteúdo (“já está instalado”). O teste passou a exigir essa recusa, a mensagem e que nada mude. Nenhuma verificação foi retirada.
+
+**Testes:** `navegador/pacote-402/atualizar-site-chrome.cjs` 8/8 (site montado, aluno passa da 1.12.382 para a 1.12.402 sem perder treinos); seletor 14/14; histórico de tempo, integração, treino em andamento, treino longo e cardio aprovados; distribuição do site 13; verificar-pacote aprovado; autoteste 46/46; mecanismo real aprovado; oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno aprovada; raiz 114/114. `tempos-realizados-chrome.cjs` reprova só o caso “foi renomeado”, consequência conhecida da #354. Xiaomi e iPhone não testados.
+
+**Publicar (só com pedido do Tiago):** mesclar e assinar → registrar o assinado na main → “Publicar site do aluno” com `1.12.402`. **Reverter:** publicar de novo a 1.12.382. No aparelho do professor, se todas as correções já estiverem instaladas, o app responde que o conteúdo já está instalado; se faltar alguma, ele instala.
+
+**Também registrado:** #354 e #355 instaladas (Tiago, sem print); #355 assinada (execução 51034602780, SHA-256 `6109a6fb…84e4`). Entram na cadeia #355, #342, #352 e #353; a referência passa a 1.12.400/506.
+
+## 22/12/2026 (Claude) · Evolução: escolher Treino 1, Treino 2 e o dia (rascunho)
+
+- **Pedido do Tiago:** na Evolução do aluno, um seletor de treino em cima (cada ficha passada) e os dias daquele treino no de baixo. Protótipo confirmado: “é isso mesmo”. **Sem mesclar, assinar ou publicar.**
+- **Arquivo:** `AgendaPersonal-Evolucao-Seletor-Treino-Para-Revisar.agenda.json`, 59.656 bytes, SHA-256 `1aa1c91b36a0873ac01c8b55785fee74b6afdb8c669e212b764858b5cc96e6cd`, gerado por `tools/evolucao-seletor-treino/gerar.cjs` sobre a referência 1.12.396/502.
+- **Bloco:** só `index.html / ap-progress-sync-source` (`66e0974d…` → `87a830f9…`), módulo APEvolutionSelection. **Depende da #354** (mesmo bloco): sem ela, o app recusa a instalação.
+- **Regras:** Treino 1, 2, 3 na ordem do primeiro treino feito; ficha sem treino feito vai por último. Trocar de treino mantém o dia da semana. Fichas atuais seguidas, de um dia só, com o mesmo nome e dias diferentes (o que “Copiar treino” cria a cada dia) contam como um Treino.
+
+**Limites**
+- Ficha arquivada **sem nenhum treino feito** não aparece: ela não é enviada ao aluno e não tem evolução.
+- Treino registrado **pelo professor** em ficha arquivada aparece pelo nome do dia, sem o dia da semana, que não vai no registro. Resolver exige mudar o envio ao Firebase.
+- Fichas de um dia só, depois de arquivadas, voltam a contar uma a uma.
+
+**Testes:** Chromium `navegador/evolucao-seletor-treino/evolucao-seletor-treino-chrome.cjs` 14/14; `mecanismo/rodar.py` aprovado (com #342, #352, #353 e #354); teste da #354 18/18; verificar-pacote aprovado; autoteste 45/45; mecanismo real 133; oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); raiz 113/113; conferir-antes-de-assinar aprovado; cardio na evolução aprovado. Xiaomi e iPhone não testados.
+
+**Instalar (depois de aprovada e assinada):** primeiro a #354, depois esta; cada uma soma 1 à versão instalada. Os alunos só recebem num pacote completo publicado. **Reverter:** desinstalar só esta.
+
+**Também registrado:** a #354 foi aprovada (“é isso mesmo, pode mesclar o 354”), mesclada (`53c486b`) e assinada (execução 51026911737, SHA-256 `3cfe5561…41a8`), e passa a ser a referência (1.12.396/502). A #353 foi assinada (execução 50953167649). Instalação das duas **não confirmada**. O número da referência coincide com o do aparelho (1.12.396/502), mas o conteúdo é outro: ver a pendência da 1.12.395.
+
+## 22/12/2026 (Claude) · Evolução separa o exercício trocado (rascunho)
+
+- **Pedido do Tiago:** ao trocar elevação pélvica por chute na polia pelo Editar, o chute entra na evolução como exercício novo e a elevação fica guardada. **Sem mesclar, assinar ou publicar.**
+- **Causa:** o Editar mantém o id da linha e muda só o nome; a evolução agrupava só pelo id.
+- **Arquivo:** `AgendaPersonal-Evolucao-Separa-Troca-Para-Revisar.agenda.json`, 80.884 bytes, SHA-256 `1a7eceac437dfcd120cd1a9672e2fcf7610ff520595f06928bec2fc1e0ebdc77`, gerado por `tools/evolucao-separa-troca/gerar.cjs` sobre a referência 1.12.395/501.
+- **Blocos:** `index.html / ap-progress-sync-source` (aluno) e `professor.html / ap-teacher-student-progress`. Independente da #353.
+- **Regra:** mesmo id e mesmo nome = mesmo exercício. Ignora maiúsculas, acentos, pontuação e “de/do/da/no/na/em”. Letra diferente separa (abdutora × adutora).
+- **Só leitura:** nenhum treino, ficha ou envio muda; por isso também separa as trocas já feitas.
+
+**Muda uma regra do PR #331:** exercício **renomeado** (Bike → Bicicleta ergométrica) antes seguia na mesma linha; agora abre uma nova e o histórico fica na do nome antigo. Sem um registro da intenção, o app não distingue renomear de trocar. O caso “foi renomeado” de `tempos-realizados-chrome.cjs` reprova se rodado com esta correção (os demais passam); ele fica como está porque testa o pacote 1.12.388. O tempo não se perde (conferido no teste novo).
+
+**Fora desta correção:** “Último treino” das séries por tempo (aluno), a sugestão de tempo do cardio e a “série anterior” (professor) ainda procuram só pelo id. São blocos de outras áreas.
+
+**Testes:** Chromium `navegador/evolucao-separa-troca/evolucao-separa-troca-chrome.cjs` 18/18 (sem a correção, 9 reprovam, todas do defeito); `mecanismo/rodar.py` aprovado (também com #342, #352 e #353); verificar-pacote aprovado; autoteste 45/45; mecanismo real 133; oficiais 18/18; funcionalidades aprovado (2 avisos já existentes); raiz 112/112; conferir-antes-de-assinar aprovado; evolução dos treinos online e inicialização do aluno aprovadas. Xiaomi e iPhone não testados.
+
+**Instalar (depois de aprovada e assinada):** Central → importar; vai para a versão instalada + 1. A tela do aluno só muda quando o Tiago publicar para os alunos. **Reverter:** desinstalar só esta correção.
+
 ## 21/12/2026 (Claude) · Feedbacks sem pressa (rascunho)
 
 - **Pedido do Tiago:** a busca de feedbacks a cada 30 s pesa; conferir, medir e corrigir por área. **Sem mesclar, assinar ou publicar.**

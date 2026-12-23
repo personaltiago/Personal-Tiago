@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "complemento-professor-volta-sem-repeticao",
+    "impressao": "8280df2948b31fea95cbe796f712ede3ea161e954d958d5386db6071114dd817"
+  },
+  "pedido": "Tiago, 22/12/2026: ao trocar elevação pélvica por chute na polia pelo Editar, o chute deve entrar na evolução como exercício novo e a elevação pélvica ficar guardada; \"pode preparar a correção da troca de exercício em rascunho\".",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026): correção por área em rascunho para ele aprovar, sem mesclar, assinar nem publicar.",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-progress-sync-source",
+      "antes": "3bda429529b8f428e386e7a7b9664b1991c29a0f9893ae238e26a7089aa0e091",
+      "depois": "66e0974d9f7cfe7511b03e1b5dcc3d6d96fe26e83f2a5d5c21e5f4b2e7570198",
+      "motivo": "Na Evolução do aluno, um treino só entra na linha do exercício atual se o id E o nome forem os mesmos. Id igual com outro nome (exercício trocado pelo Editar) vai para \"Exercícios anteriores deste treino\", com as cargas dele. Só leitura: não muda o que é salvo, enviado ou recebido."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-student-progress",
+      "antes": "5ac439e776858d5a7557c3e2f3bba1bbeffa058ad2232179c04a9db73db41645",
+      "depois": "d5b012e8a5d3b24aa66508bfca211c7e53bd12138d736c333f25b6918a3b6fbe",
+      "motivo": "Na Evolução do treino, na Evolução completa e no PDF do professor, o grupo de um mesmo id é separado por nome antes do cálculo do tempo do cardio. Os outros trechos do bloco (treinos online, cardio, painel Evolução do aluno) ficam iguais. Só leitura."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

@@ -1,0 +1,26 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-402-evolucao-por-treino",
+    "impressao": "72d062fa51dc7aeb414ff0d74712844abfc08b78e9135b803ae1501d7bd5b06e"
+  },
+  "pedido": "Tiago, 22/12/2026: lembrete para trocar o treino do aluno depois de 3 meses, com um toque que abre o WhatsApp dele com a mensagem pronta; contar da data da ficha atual; só no app do professor.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (22/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem publicar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive-css",
+      "antes": "c1cc9acd1740b65bf14e9b7a80b2e90f5818cd892d975b5dc146a90646434fe3",
+      "depois": "c2afd63651db2873ec1439b6d79e1769df648271ffd9ed16a5e0d7e5761d2d8f",
+      "motivo": "Só acréscimo no fim do bloco: lembrete de troca de treino. O texto anterior do bloco fica igual."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive",
+      "antes": "28a0ee0760518caa3867cb7ff3afbd7d20c6a5f0a05a4f8a380f21c9a080fdc6",
+      "depois": "2959692d7f474c431d9afc987e9fe585c0c04cf463d8238c0f93491735e202eb",
+      "motivo": "Só acréscimo no fim do bloco: lembrete de troca de treino. O texto anterior do bloco fica igual."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

@@ -1,0 +1,5 @@
+/* Só Metal 3D TL e Roxo Profundo 3D: esconde os outros temas e a "Cor dos cartões"; os dois cartões ficam no mesmo formato. */
+.design-theme-option:is([data-app-design="current"],[data-app-design="neon-tl"],[data-app-design="pro-tl"]),.icon-finish-options[aria-labelledby="cardStyleTitle"]{display:none!important}
+.design-theme-grid .design-theme-option[data-app-design="deep-tl"]{grid-column:1/-1;flex-direction:row;align-items:center;gap:15px;padding:15px}
+.design-theme-option[data-app-design="deep-tl"] .design-mini{flex:none;width:92px}
+.design-theme-option[data-app-design="deep-tl"] .design-theme-copy{flex:1}

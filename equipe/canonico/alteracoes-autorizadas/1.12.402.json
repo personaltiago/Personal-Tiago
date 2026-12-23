@@ -1,0 +1,15 @@
+{
+  "versao": "1.12.402",
+  "sequencia": 508,
+  "titulo": "Evolução por treino",
+  "base": {
+    "referencia": "complemento-professor-feedback-sem-pressa",
+    "impressao": "72d062fa51dc7aeb414ff0d74712844abfc08b78e9135b803ae1501d7bd5b06e"
+  },
+  "pedido": "Tiago, 22/12/2026: \"já instalei as duas, pode montar o pacote dos alunos\".",
+  "aprovado_por": "Pedido de montagem em rascunho. Mesclar, assinar e publicar dependem de aprovação do Tiago.",
+  "observacao": "Nenhum bloco muda em relação à referência. Em relação ao que está publicado no site do aluno (1.12.382), chegam as mudanças do aluno das 1.12.388 a 1.12.390, da #354 e da #355.",
+  "alteracoes": [],
+  "remocoes": [],
+  "reversoes": []
+}
