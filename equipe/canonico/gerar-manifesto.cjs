@@ -291,7 +291,8 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json', '1.12.402'],
   // PR #365, assinada (execução 51134762818) e instalada, segundo o Tiago (22/12/2026: "Sim", com o APK 1.217). Muda os mesmos dois blocos da #363.
   ['AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json', '1.12.402'],
-  // PR #368, assinada (execução 51178501715), instalação ainda não confirmada. Muda dois blocos que nenhuma outra correção toca.
+  // PR #368, assinada (execução 51178501715) e instalada, segundo o Tiago (22/12/2026: "instalei, pode registrar como instalado"). Muda dois blocos que
+  // nenhuma outra correção toca.
   ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '1.12.402'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
