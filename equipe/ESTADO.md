@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · Registro: “Marcar pago” e Inativos validados no Xiaomi do Tiago
+
+- **Evidência:** quatro prints do Tiago, sem texto, de 23/12/2026 às 17:19 e 17:20. Não entram no repositório, porque mostram alunos.
+  - App presencial em Inativos: o aluno que venceu com “Pagamento pendente”, “Venceu em 22/12/2026 · 1 dia” e o cadeado. Tocar nele mostra “Treino bloqueado até você marcar pago no aplicativo do professor.” e não abre a ficha.
+  - APK, Financeiro, às 17:20: o mesmo aluno com vencimento em 22/01/2027, depois de “Marcar pago”.
+  - App presencial, “Atualizado às 17:20”: o aluno de volta em Ativos, com a ficha.
+- **O que fica validado no aparelho:** a página `05cf62ac…03ef` do presencial (#382 e #384) e, da 1.12.411, marcar pago no APK, sair do app e já encontrar a mudança no presencial.
+- **Falta validar no aparelho:** o treino finalizado com a tela apagada em seguida; atraso e aula mudados no APK; engasgos com o app parado.
+- Só registro: nenhum arquivo de conteúdo, dos sites nem do Android muda.
+
 ## 23/12/2026 (Claude) · Registro: sincronização sem travar (1.12.411/517) assinada e instalada, e app presencial publicado
 
 - **#378:** aprovada pelo Tiago (“Pode”, à pergunta se a atualização do verde podia entrar no projeto principal, o que gera o arquivo assinado), mesclada (`bdd3dff`) com as quatro verificações do CI aprovadas e assinada (execução 51404840685, `conteudo-51404840685-1`, 22.015.259 bytes, SHA-256 `e2f77cb0761e2f845f88a0cfe59349bd63714249370f505bb6e5d49b91a47551`; sem a assinatura, idêntica ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo, e o site dos alunos não muda.
