@@ -18,6 +18,10 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   link no Chrome (intent, `?instalar=1`); sem oferta nem no Chrome = já instalado. iPhone: Abrir no Safari + 2 toques.
   Desde 02/12 11:11 (Tiago): no navegador ninguém usa o app — sem "continuar" (computador: "abra no celular"). Reserva de suporte:
   `?navegador=1` deixa usar no navegador. Prévia do link (og:) com o ícone AP, para o WhatsApp.
+  Desde 23/12/2026 o bloco fica no `<head>` e, fora do app instalado, o resto do arquivo entra como texto escondido: o app não
+  carrega por trás da tela de instalar, e a entrada dele não aparece mais antes das instruções. Por isso, teste que usa o app precisa
+  abrir com `?navegador=1` ou simular o app instalado (`navigator.standalone`). Testes em `equipe/testes/navegador/site-instalar-direto/`:
+  `sem-piscar-chrome.cjs` e, no motor do Safari, `sem-piscar-webkit.py`.
 - Ainda não feito: publicação pelo APK, tela acesa no treino e as adaptações
   web do site atual (login, Firebase, descanso).
 
