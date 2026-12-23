@@ -1,5 +1,42 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · Passo a passo de instalar no iPhone (site do aluno e página do link, rascunho)
+
+- **Pedido do Tiago:** “Pode arrumar de um jeito q até msm um pessoal q não entendi conseguiria”, à pergunta se podia preparar a correção das instruções do iPhone na página do link e na tela de instalar. **Sem mesclar nem publicar:** depende da aprovação dele.
+- **O que estava errado** (vídeo do iPhone dele, iOS 26): a tela mandava tocar em Compartilhar “na barra do Safari”, mas ele fica dentro de “•••”, e “Adicionar à Tela de Início” só aparece depois de “Ver Mais”. São cinco toques; a tela citava dois. E a página do link (`instalar.html`, repositório `agenda-personal-distribuicao`) mandava adicionar à Tela de Início antes do botão verde: quem seguia a ordem salvava a página do link, não o app.
+- **Versão:** nenhuma nova. Não cria pacote, não muda o APK nem bloco do app. São dois PRs: este (site do aluno) e o `agenda-personal-distribuicao#7` (página do link). Este também leva o registro do #376, porque a sessão só pode usar uma branch.
+
+**O que muda (só no iPhone e no iPad):**
+1. `site-aluno/instalar-iphone.cjs` (novo), usado pelo bloco `ap-site-aluno-instalar` do `montar.cjs`: um passo por toque, com o desenho do botão, o nome e o lugar. Cada aluno vê só o caminho do aparelho dele: iOS 26 (“•••”), iOS 27 (três risquinhos), até o iOS 18 (Compartilhar na barra), iPad, Chrome e dentro de outro aplicativo (abrir no Safari ou copiar o link).
+2. A lista termina acima do menu do iPhone e continua à vista com ele aberto (no iPhone SE, só os três primeiros passos). A seta aponta para o botão de verdade. Quem toca nos desenhos ou no balão recebe a explicação de que o botão está embaixo. “Não achou algum botão?” traz as saídas para quem mudou a barra do Safari.
+3. `instalar.html`: no iPhone, o link pula direto para o passo a passo. Se o site não abrir em 4 s, a página aparece com o botão. Os textos da aba iPhone deixam de mandar salvar aquela página.
+
+**O que não muda:** Android, computador, app aberto pelo ícone, `?navegador=1` e `?cadastro=1`: nove telas comparadas com o site que está no ar, iguais ponto a ponto. Tirando o bloco, o `index.html` montado é idêntico. Página do link no Android e no computador, endereço e miniatura iguais. `versao.json` igual: quem já instalou não recebe aviso.
+
+**Limite:** o iPhone não deixa um site se instalar sozinho. Cinco toques é o mínimo no iOS 26 e no 27; até o iOS 18, três.
+
+**De onde vêm os caminhos:** iOS 26, do vídeo, com a barra e o menu medidos nos quadros (tela de 430 pontos de largura; centro do “•••” a 56 da borda; o menu cobre a página de 463 para baixo). Os outros, de manuais, sem aparelho: Apple (support.apple.com/guide/iphone/iph42ab2f3a7), Chrome (support.google.com/chrome/answer/15085120) e addtohome.com. Se a Apple mudar os botões de lugar, só `instalar-iphone.cjs` precisa mudar.
+
+**Testes** (`equipe/testes/navegador/site-instalar-direto/`; o CI não roda esta pasta):
+- **Novo** `guia-iphone-chrome.cjs` 31/31: em 19 aparelhos confere o caminho, se tudo cabe sem rolar, se a lista termina acima do menu do iPhone e se a seta cai no botão; também o toque no desenho, a ajuda, copiar o link, claro e escuro, celular deitado e o salto da página do link. Com a lista esticada e a seta fora do lugar, acusa as duas coisas.
+- **Alterados:** `sem-piscar-webkit.py` 14/14, com seis verificações novas no motor do Safari (acharam uma rolagem de 1 a 2 pontos causada pela seta, corrigida); `sem-piscar-chrome.cjs` 19/19 e `site-instalar-direto-chrome.cjs` 14/14, só com o texto esperado do iPhone trocado.
+- **Já existentes, sem alteração:** aviso de atualização 13/13, distribuição 13/13, alarme do descanso 30/30, atualização do site 8/8 e ajuste de tela aprovados.
+- **Obrigatórios** (não há pacote a verificar): autoteste 45/45; mecanismo real aprovado; oficiais 18/18 na referência; funcionalidades aprovado (2 avisos já existentes); inicialização do aluno aprovada; manifesto, inventário e raiz (122 arquivos) conferem.
+
+**Não testado:** nenhum aparelho. O lugar da seta e a altura do menu nas outras telas são estimados pelo vídeo.
+
+**Publicar (depois de aprovado):** mesclar este PR e rodar “Publicar site do aluno” com `1.12.402` e o texto que já está no ar em “notas”; o SHA-256 do `index.html` deve passar de `ec8210a3c387d6e56b51015aed15983399bc09cd5c42df7531e57e68389af8a6` para `16b59dedb8725ce1a511a7fc30ee3ab3859dcadbdd326028875bb71026d8355c`. Depois, mesclar o `agenda-personal-distribuicao#7`, que entra no ar ao ser mesclado. A ordem inversa também funciona. **Conferir no iPhone:** o link abre direto em “Instale em 5 toques”, e a seta cai sobre o “•••”. **Reverter:** desfazer cada merge e publicar a `1.12.402` de novo.
+
+## 23/12/2026 (Claude) · Registro: link de instalar sem a entrada do app (#376), publicado no site do aluno
+
+- **#376:** aprovada pelo Tiago (“Pode publicar”, à pergunta se podia juntar a correção no GitHub e colocar o site no ar para todos os alunos), mesclada (`dbd5e47`) com as cinco verificações do CI aprovadas e publicada com a mesma 1.12.402 (“Publicar site do aluno”, execução 51361427207, sucesso, 23/12 às 14:54 UTC).
+- **Conferido no endereço real:** `index.html` com SHA-256 `ec8210a3c387d6e56b51015aed15983399bc09cd5c42df7531e57e68389af8a6`, o mesmo dos testes. `versao.json`, manifesto de instalação, ícones, `cadastro.html` e `avaliacoes.html` não mudaram, então quem já instalou não recebe aviso de versão nova. Pelo link, a tela de instalar é a primeira e a única (Chromium como iPhone e como Android; WebKitGTK como iPhone). Aberto como app instalado, “Área do aluno”.
+- **Mudou junto, porque publicar refaz o site inteiro:** `/api/android-installer` passa a oferecer ao app do professor o APK 1.217, a release mais recente (antes, 1.216). O Tiago foi avisado antes de aprovar e já tem o 1.217.
+- **Para a próxima publicação:** as novidades de `/api/manifest` vêm da entrada “notas” do fluxo. Republicar sem ela trocaria o texto escrito no botão Publicar pelo resumo do pacote; desta vez foi repetido o texto que já estava no ar.
+- **Falta validar:** iPhone e Android físicos.
+- **Reverter:** desfazer o merge do #376 e publicar a `1.12.402` de novo, com o mesmo texto em “notas”.
+- Só registro: nenhum arquivo de conteúdo, do site nem do Android muda.
+
 ## 23/12/2026 (Claude) · Link de instalar sem mostrar a entrada do app (site do aluno, rascunho)
 
 - **Pedido do Tiago** (vídeo do iPhone e a última resposta de outro chat, que travou): “Vc pode arrumar pq o chat morreu”. O link de instalar mostra só as instruções; o app instalado mantém o login pelo Google; o endereço não muda. **Sem mesclar nem publicar:** depende da aprovação dele. O arquivo daquele chat não chegou ao GitHub; esta correção foi feita do zero.
@@ -147,6 +184,24 @@ Mediana de quatro medições alternadas de cada versão (três com o app parado)
 **Ordem:** o #369 já está na `main`; o #371 (registro da instalação do #368) entra depois deste. Quem instalar este pacote já recebe o horário ocupado. Se outra correção for assinada antes deste, ele precisa ser refeito com ela dentro, com número novo: pacote completo substitui tudo, sem avisar.
 
 **Instalar (depois de aprovado e assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.410. **Em todos os aparelhos do professor:** versões diferentes convivem, mas o aparelho que ficar na anterior continua com os três defeitos quando é ele que envia. As correções instaladas uma a uma continuam funcionando, mas passam a fazer parte do pacote e deixam de aparecer para desinstalar separadamente. **Reverter:** “Restaurar versão anterior”. Nenhum dado muda de formato.
+
+## 23/12/2026 (Claude) · CI: o teste das marcas de exclusão deixa de ser pulado e passa a impedir a mesclagem (proposto)
+
+- **Origem:** relatório de auditoria enviado pelo Tiago em 23/12/2026, item 3: o fluxo de backup fica verde sem conferir as exclusões. PR em rascunho, branch `claude/clever-albattani-ea2aod`; relatório em `equipe/relatorios/2026-12-23-claude-ci-marcas-de-exclusao.md`.
+- **O defeito:** em `testar-backup-dados.yml`, o passo só rodava se a raiz tivesse, ao mesmo tempo, um 1.12.386 e um 1.12.388. O 1.12.386 não está na raiz da `main`. Das 80 execuções do fluxo, 68 chegaram a esse passo: 67 pularam em verde e 1 testou (18/12).
+- **Tirar só a condição não resolvia:** sem ela, o teste rodava sobre o 1.12.388, não sobre a referência, e usava como controle “sem marcas” a própria referência, que já as tem: 12 de 13. E o job `navegador` não é obrigatório na regra da `main` (só `regressao` e `fumaca` são): nem o vermelho impediria a mesclagem.
+- **O que muda:**
+  - `modelo-marcas.test.cjs` testa a referência do manifesto, com a 1.12.382 (último pacote assinado sem as marcas) de controle. Arquivo ausente ou controle que já tem as marcas reprova.
+  - `testar-backup-dados.yml`: o passo não tem mais condição.
+  - `verificar-regressao.yml` (job obrigatório): passo novo com `modelo-marcas`, `nada-se-perde` e `ponte`, na referência e em cada pacote completo do PR. São os três porque cada um acusa um defeito que os outros não acusam (provas abaixo). Exige 33 testes aprovados, como o relatório propunha: o Node ignora em silêncio um arquivo de teste que não existe. Correção por área fica de fora: não alcança `ap-teacher-sync-core`, `ap-servidor-firebase` nem `ap-exclusoes-marcas`. Custa cerca de 25 s por pacote.
+  - Com isso deixam de valer as anotações da seção acima de que o CI pula as marcas e não roda a pasta `sincronizacao-leve`. `modelo` e `aparelhos` continuam fora: exigem resultado igual ao da 1.12.409 e reprovariam uma mudança legítima da sincronização.
+- **Provas (texto exato do passo, extraído do YAML):** referência e 1.12.410 aprovadas, 33/33 cada; correção por área ignorada com aviso. Reprovam: pacote sem o filtro das marcas (só `modelo-marcas` acusa) e, com um dos três defeitos da 1.12.410 de volta, o do aluno excluído com pagamento (só `ponte`), o do registro salvo durante a leitura e o da gravação durante o envio (só `nada-se-perde`); também a 1.12.382, um arquivo truncado, um arquivo de teste ausente (27 de 33) e um teste pulado (32 de 33). O passo `#329` de `testar-integracao-388.yml`, que também estava em 12 de 13 por causa do controle, volta a 13/13 sem mudança nele.
+- **Não muda:** pacotes, páginas, regras do Firebase, fluxo de assinatura, referência e canônico. **Reverter:** desfazer o commit.
+
+## 23/12/2026 (Claude) · Achado, sem correção: etiqueta cortada em “Próximas aulas” no Metal 3D TL
+
+- Reproduzido na 1.12.410: “Presencial” e também “Online” saem cortados de 4 a 16 px nas larguras de 384 a 412 px. Em 430 px ou mais e em 375 px ou menos, não. O Roxo Profundo 3D não corta em nenhuma.
+- **Causa:** a linha não quebra. O Roxo Profundo 3D tem `flex-wrap:wrap` em `.home-upcoming-row`; o Metal 3D TL não. Com essa única regra (ensaio fora do repositório), nenhuma das oito larguras testadas corta. Cabe em correção por área (`professor`).
 
 ## 22/12/2026 (Claude) · Registro: horário ocupado quando o aluno paga (#368) assinado e instalado
 

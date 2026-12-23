@@ -80,7 +80,7 @@ const oferecer = (pg, resposta) => pg.evaluate(r => {
     async () => {
       for (const busca of ['?instalar=1', '']) {
         const p = await abrir(IPHONE, LENTO + busca), r = await p.pronto(); await p.foto('iphone' + (busca ? '-link' : ''));
-        conferir('iPhone, link /' + busca + ': só a tela de instalar, do primeiro ao último quadro, antes de metade do download', soInstalar(r) && /Para instalar no iPhone:/.test(r.tela), resumo(r.q) + ' | fim do download ' + r.dcl + ' ms');
+        conferir('iPhone, link /' + busca + ': só a tela de instalar, do primeiro ao último quadro, antes de metade do download', soInstalar(r) && /Instale em 5 toques/.test(r.tela), resumo(r.q) + ' | fim do download ' + r.dcl + ' ms');
         conferir('iPhone, link /' + busca + ': o app não carrega por trás nem consulta a conta; o que o iPhone lê para salvar continua na página', r.app === 'undefined' && !p.fora.length && r.salvar, 'consultas: ' + p.fora.length);
         await p.fim();
       }
