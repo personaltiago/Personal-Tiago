@@ -51,6 +51,9 @@ const AVALIACOES = {clients: [{id: 'c0', name: 'Aluno Fictício 0', agendaStuden
 // Um aparelho do professor: armazenamento próprio (contexto do navegador) na mesma conta.
 async function aparelho(browser, html, c, dados, login = false, presencial = false) {
   const ctx = await browser.newContext({viewport: {width: 393, height: 851}, timezoneId: 'America/Cuiaba', locale: 'pt-BR'}), x = {ctx, erros: []};
+  // Desde a 1.12.411, mudanças seguidas vão juntas (cena "seguidas" de sincronizacao-sem-travar). Nestes roteiros passam 15 s, no relógio da
+  // página, antes de cada mudança: o que se confere aqui é cada uma por si, igual nas duas versões.
+  await ctx.addInitScript(() => { const agora = Date.now; let mais = 0; Date.now = () => agora.call(Date) + mais; window.__passa15 = () => { mais += 15e3; }; });
   // O app presencial é a página inteira (não fica dentro do aplicativo) e entra pelo SDK do Firebase: aqui o SDK responde com o professor.
   if (presencial) await ctx.addInitScript(({T, TOKEN}) => {
     const u = {uid: T, getIdToken: async () => TOKEN}, sdk = [{getApps: () => [], initializeApp: () => ({})}, {getAuth: () => ({}), onAuthStateChanged: (_, f) => { f(u); }}]; Object.defineProperty(window, 'APloadFirebase', {get: () => async () => sdk, set() {}});
@@ -68,7 +71,7 @@ async function aparelho(browser, html, c, dados, login = false, presencial = fal
 // Espera a sincronização parar de vez (inclui a que o app marca para 900 ms depois de cada alteração).
 const calma = p => p.evaluate(async () => { const t = ms => new Promise(r => setTimeout(r, ms)), fim = Date.now() + 15000; let livre = 0; while (livre < 1300) { if (Date.now() > fim) throw Error('a sincronização não parou'); await t(50); livre = APTeacherSync.status().busy ? 0 : livre + 50; } });
 const trinta = async p => { await p.evaluate(async () => { for (const f of window.__cada30) await f(); }); await calma(p); };
-const editar = async (p, f, a) => { await p.evaluate(({f, a}) => { new Function('state', 'a', f)(state, a); save(); }, {f, a}); await calma(p); };
+const editar = async (p, f, a) => { await p.evaluate(({f, a}) => { __passa15(); new Function('state', 'a', f)(state, a); save(); }, {f, a}); await calma(p); };
 const NOVO_PG = "state.payments.unshift(a)", idb = (p, banco, loja, chave, f) => p.evaluate(({banco, loja, chave, f}) => new Promise((ok, no) => { const q = indexedDB.open(banco); q.onerror = no; q.onsuccess = () => { const d = q.result, tx = d.transaction(loja, 'readwrite'), o = tx.objectStore(loja), g = o.get(chave); g.onsuccess = () => { const v = g.result; if (f) { new Function('v', f)(v); o.put(v, chave); } tx.oncomplete = () => { d.close(); ok(v); }; }; }; }), {banco, loja, chave, f});
 const aval = (p, f) => idb(p, AVAL, 'records', 'workspace', f), base = (p, f) => idb(p, 'agenda-teacher-sync-' + T, 'sync', 'base', f);
 const ordenar = v => Array.isArray(v) ? v.map(ordenar) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, ordenar(v[k])])) : v;
@@ -82,7 +85,7 @@ const texto = p => p.evaluate(() => document.querySelector('#apTeacherSync p').t
 // ---------- Gravação durante o envio: confere cada registro, sem comparar versões ----------
 // O outro aparelho (q) mudou a conta; este (a) tem alteração, reúne e envia; no meio do envio entra mais uma gravação nele: do professor
 // (com o app aberto) ou do próprio app, um feedback que chega (com o app fechado logo depois). Devolve o que falta em cada lugar.
-const mexer = (p, js, d) => p.evaluate(({js, d}) => { new Function('state', 'a', js)(state, d); save(); }, {js, d}), agora = async p => { await p.evaluate(() => APPresencialConta.agora()); await calma(p); };
+const mexer = (p, js, d) => p.evaluate(({js, d}) => { __passa15(); new Function('state', 'a', js)(state, d); save(); }, {js, d}), agora = async p => { await p.evaluate(() => APPresencialConta.agora()); await calma(p); };
 async function gravarNoEnvio(c, a, p, q, fim, fecha, n, {doOutro, deste, noMeio, consultar = [trinta, trinta], recebe = () => true}) {
   const m = noMeio(fecha); let entrou; const chegou = new Promise(r => { entrou = r; }); await mexer(q, doOutro.js, doOutro.dados(n)); await calma(q);
   c.noMeio = {fim, f: async () => { await mexer(p, m.js, m.dados(n)); entrou(); }}; await mexer(p, deste.js, deste.dados(n)); await Promise.race([chegou, new Promise((_, no) => setTimeout(() => no(Error('o envio não passou por ' + fim)), 20000))]);
@@ -107,7 +110,7 @@ const doPresencial = (quem, onde, lista) => !onde.startsWith(quem) || !['payment
 // ---------- Roteiros: devolvem as fotos (iguais nas duas versões), as leituras da agenda por passo e verificações próprias ----------
 const ROTEIROS = {
   async um(browser, html) { // um aparelho só
-    const R = novo(), c = conta(), a = await aparelho(browser, html, c, true); let p = await a.abrir(); await R.passo(c, 'primeira sincronização', p);
+    const R = novo(), c = conta(), a = await aparelho(browser, html, c, true); let p = await a.abrir(); await trinta(p); await R.passo(c, 'primeira sincronização', p); // o app completa a agenda antiga ao abrir, e isso vai junto
     await trinta(p); await trinta(p); await trinta(p); await R.passo(c, 'três consultas de 30 s, sem mudança', p);
     await p.evaluate(() => dispatchEvent(new Event('resize'))); await calma(p); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await calma(p); await R.passo(c, 'teclado e volta ao app, sem mudança', p);
     await p.close(); p = await a.abrir(); await R.passo(c, 'app fechado e aberto de novo', p);
@@ -120,7 +123,7 @@ const ROTEIROS = {
     R.ver('nada da cópia adulterada foi para a conta', c.agenda().agenda.students.length === 4 && c.agenda().agenda.payments.find(x => x.id === 'novo1').amount === '99,00'); R.erros = a.erros; await a.ctx.close(); return R;
   },
   async dois(browser, html) { // dois aparelhos na mesma conta
-    const R = novo(), c = conta(), a = await aparelho(browser, html, c, true), b = await aparelho(browser, html, c), p = await a.abrir(), q = await b.abrir(); await R.passo(c, 'segundo aparelho recebe tudo', p, false, q);
+    const R = novo(), c = conta(), a = await aparelho(browser, html, c, true), b = await aparelho(browser, html, c), p = await a.abrir(), q = await b.abrir(); await trinta(p); await trinta(q); await R.passo(c, 'segundo aparelho recebe tudo', p, false, q);
     await editar(q, "state.students[1].phone='65988887777'"); await trinta(p); await R.passo(c, 'mudança do outro aparelho', p, true, q); R.ver('o telefone novo aparece na tela do primeiro', await tela(p, 'state.students[1].phone') === '65988887777');
     for (const [modo, valor] of [['local', '201,00'], ['remote', '302,00']]) {
       c.fora = true; await editar(p, 'state.payments[0].amount=a', '201,00'); await editar(q, 'state.payments[0].amount=a', '302,00'); c.fora = false; await trinta(q); await trinta(p); await R.passo(c, 'mesmo campo nos dois aparelhos: pede escolha (' + modo + ')', p, true, q); R.ver('conflito avisado (' + modo + ')', /mesmo campo/.test(await texto(p)));
@@ -174,7 +177,8 @@ function novo() {
 }
 function diferenca(a, b, onde = '') { if (JSON.stringify(a) === JSON.stringify(b)) return ''; if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return onde + ': ' + JSON.stringify(a)?.slice(0, 160) + ' × ' + JSON.stringify(b)?.slice(0, 160); for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = diferenca(a[k], b[k], onde + '/' + k); if (d) return d; } return onde; }
 
-(async () => {
+module.exports = {conta, aparelho, calma, trinta, editar, chromium}; // para outros testes; os roteiros só rodam quando este arquivo é o chamado
+if (require.main === module) (async () => {
   const so = process.argv.find(a => a.startsWith('--so='))?.slice(5), nomes = Object.keys(ROTEIROS).filter(n => (!so || so === n) && (n !== 'presencial' || PRESENCIAL)), t0 = Date.now(), abrir = () => chromium.launch({headless: true, args: ['--no-sandbox', '--proxy-server=http://127.0.0.1:9'], ...(process.env.CHROME ? {executablePath: process.env.CHROME} : {})});
   const navegadores = await Promise.all([abrir(), abrir()]); if (!nomes.length) throw Error('informe --presencial=<index.html do app presencial>'); console.log('Pacote ' + NOVO.version + ' × anterior ' + ANTIGO.version + (PRESENCIAL ? '' : ' · app presencial não conferido (informe --presencial=<index.html>)'));
   try {

@@ -11,6 +11,13 @@
 const {test} = require('node:test'), assert = require('node:assert/strict'), crypto = require('node:crypto');
 const {T, ANTIGO, ANTIGO_FILTRO, NOVO, bloco, comBloco} = require('./comum.cjs');
 const {conta, aparelho, vazio, sorteio, clone, s, DB_KEY} = require('./aparelho.cjs');
+// A 1.12.411 muda quatro comportamentos de propósito (testes em equipe/testes/sincronizacao-sem-travar): envia com treino ou edição aberta
+// mesmo havendo algo para receber; guarda a base antes de receber; reconhece o próprio envio que ficou sem resposta; e repete em seguida
+// quando algo é salvo bem na hora de receber. Aqui os quatro ficam desligados: o que se prova é que TODO o resto continua igual, passo a
+// passo, ao da versão anterior.
+const DE_PROPOSITO = [['if(!z&&!j()&&e.same(u,l.snapshot))return void S(', 'if(!z&&!j())return void S('], ['else{await apGuardarBase(bs);if(!j())return void S(', 'else{if(!j())return void S('], ['if(!e.same(apFoto(await apLer()),h))return g=!0,void S(q);await D(u,y,n)', 'await D(u,y,n)'],
+  ['if(en&&l.available){await apRetomar(l,en);x=await apLer()}', ''], ['catch(e){fa&&(apFalta=!0),g=/^A agenda mudou durante a leitura/.test(e.message),r()&&', 'catch(e){g=!1,r()&&']];
+const IGUAL = !bloco(NOVO, 'ap-teacher-sync-core').includes('apRetomar(') ? NOVO : comBloco(NOVO, 'ap-teacher-sync-core', x => DE_PROPOSITO.reduce((y, [de, para]) => { assert.equal(y.split(de).length, 2, 'trecho esperado uma única vez: ' + de); return y.replace(de, () => para); }, x));
 
 // ---------- Roteiros sorteados ----------
 // Pontos da sincronização em que o professor pode mexer na agenda: consulta, gravação do ponteiro, publicação da evolução.
@@ -60,7 +67,7 @@ async function comparar(novos, i) {
   const a = ANTES.get(i), n = await rodar(novos, passos, android), k = a.rastro.findIndex((x, j) => x !== n.rastro[j]);
   return {passos, a, n, k: k < 0 && a.enviou !== n.enviou ? a.rastro.length : k};
 }
-for (const [nome, novos] of [['aparelhos com a versão nova', [NOVO, NOVO]], ['um aparelho com a nova e outro com a anterior', [NOVO, ANTIGO_FILTRO]]])
+for (const [nome, novos] of [['aparelhos com a versão nova', [IGUAL, IGUAL]], ['um aparelho com a nova e outro com a anterior', [IGUAL, ANTIGO_FILTRO]]])
   test(nome + ': ' + N + ' roteiros sorteados terminam, passo a passo, iguais aos da versão anterior', async () => {
     let antes = 0, depois = 0, comConflito = 0;
     for (let i = 0; i < N; i++) { const {passos, a, n, k} = await comparar(novos, i); assert.ok(k < 0, 'roteiro ' + (S0 + i) + ', passo ' + k + ' diferente: ' + JSON.stringify(passos.slice(0, k))); antes += a.baixou; depois += n.baixou; if (a.rastro.some(x => x.startsWith('escolhe'))) comConflito++; }
@@ -105,7 +112,7 @@ const DEFEITOS = {
   'reunião devolve a cópia da conta em vez da do aparelho': ['ap-teacher-sync-core', 'return{data:o(f(s)),conflicts:u}', 'return{data:o(f(r)),conflicts:u}'],
 };
 function comDefeito(trocas) {
-  return (Array.isArray(trocas[0]) ? trocas : [trocas]).reduce((p, [id, de, para]) => comBloco(p, id, x => { assert.equal(x.split(de).length, 2, 'trecho do defeito: ' + de); return x.replace(de, () => para); }), NOVO);
+  return (Array.isArray(trocas[0]) ? trocas : [trocas]).reduce((p, [id, de, para]) => comBloco(p, id, x => { assert.equal(x.split(de).length, 2, 'trecho do defeito: ' + de); return x.replace(de, () => para); }), IGUAL);
 }
 if (process.env.SEM_DEFEITOS !== '1') for (const [nome, trocas] of Object.entries(DEFEITOS))
   test('defeito proposital é acusado: ' + nome, async () => {

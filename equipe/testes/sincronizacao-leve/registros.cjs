@@ -6,9 +6,12 @@
 //   conflitos  escolha pedida ao professor: como os dois nunca mexem no mesmo campo, todo conflito aqui é falso
 // Dados FICTÍCIOS; os blocos são os reais do pacote (aparelho.cjs).
 const assert = require('node:assert/strict');
-const {conta, aparelho, vazio, sorteio, DB_KEY} = require('./aparelho.cjs');
+const {T, bloco} = require('./comum.cjs'), {conta, aparelho, vazio, sorteio, DB_KEY} = require('./aparelho.cjs');
 // A correção do 3º defeito no núcleo: qual base fica guardada depois do envio (tools/sincronizacao-leve/aplicar.cjs).
 const CORRECAO = 'bs=z||e.same(u,d)?y:apBase(m.revision,d);';
+// Da 1.12.411 em diante o aparelho reconhece, na volta, o próprio envio que a conta aceitou sem ele saber. O app presencial não: a página dele
+// refaz o que envia (compor), então a conta não fica igual ao que o núcleo mandou, e ele segue como na 1.12.410.
+const RECONHECE = new Map(), reconhece = p => { if (!RECONHECE.has(p)) RECONHECE.set(p, bloco(p, 'ap-teacher-sync-core').includes('apRetomar(')); return RECONHECE.get(p); };
 
 // Em que pontos do envio o código fica esperando a rede: partes da revisão nova, ponteiro da conta e evolução dos alunos.
 const ENVIO = ['/partes/0', '/agenda/atual', '/evolucao/atual'];
@@ -29,9 +32,9 @@ function novo(lista, id, n) {
 }
 
 // Dois aparelhos na mesma conta, já sincronizados. pacotes e perfis: [o do A, o do B].
-async function mundo(pacotes, perfis = [APK, APK], androidNoB = false) {
-  const relogio = {agora: Date.parse('2026-12-22T12:00:00Z')}, c = conta(), m = {c, relogio, n: 0, registros: new Map(), valores: new Map(), conflitos: [], semBase: 0, noMeio: 0, log: []};
-  ['A', 'B'].forEach((quem, i) => { m[quem] = Object.assign(aparelho(c, pacotes[i], null, {relogio, ...perfis[i].op}), {quem, perfil: perfis[i], android: perfis[i] === APK && (!i || androidNoB)}); });
+async function mundo(pacotes, perfis = [APK, APK], androidNoB = false, op = {}) {
+  const relogio = {agora: Date.parse('2026-12-22T12:00:00Z')}, c = conta(), m = {c, relogio, n: 0, registros: new Map(), valores: new Map(), conflitos: [], semBase: 0, sobra: 0, noMeio: 0, log: []};
+  ['A', 'B'].forEach((quem, i) => { m[quem] = Object.assign(aparelho(c, pacotes[i], null, {relogio, ...perfis[i].op, ...op}), {quem, perfil: perfis[i], reconhece: perfis[i] === APK && reconhece(pacotes[i]), android: perfis[i] === APK && (!i || androidNoB)}); });
   m.outro = x => x === m.A ? m.B : m.A; m.A.guardado.set(DB_KEY, JSON.stringify(inicial()));
   for (const x of [m.A, m.B]) { x.abrir(); await x.sossegar(); await x.sync(); }
   return m;
@@ -65,8 +68,10 @@ function mexer(m, x, r, depressa = false) {
 // ---------- Uma sincronização, com o que acontece no meio dela ----------
 //   meio: ações nos pontos do envio; instante(nome): chamado em toda espera do código; fecha: fecha e abre o app logo depois.
 async function sincronizar(m, x, {meio = [], instante = null, fecha = false} = {}) {
-  m.relogio.agora += 40000; x.aceita = null; x.durante = meio.length ? meio : null; x.instante = instante; await x.sync(); const sobrou = x.durante; x.durante = x.instante = null;
-  if (x.aceita && x.base()?.revision !== x.aceita) m.semBase++; // a conta aceitou o envio e o aparelho não chegou a guardar a base dele
+  const naConta = m.c.banco.get('professor/' + T + '/agenda/atual')?.fields.revision.stringValue, antes = x.base()?.revision;
+  if (x.semResposta && x.rede && x.semResposta !== naConta) { m.sobra++; x.semResposta = null; } // outro aparelho enviou antes de este reconhecer o próprio envio
+  m.relogio.agora += 40000; x.aceita = null; x.durante = meio.length ? meio : null; x.instante = instante; await x.sync(); const sobrou = x.durante; x.durante = x.instante = null; if (x.semResposta && x.base()?.revision !== antes) x.semResposta = null; // reconheceu
+  if (x.aceita && x.base()?.revision !== x.aceita) { m.semBase++; if (x.reconhece) x.semResposta = x.aceita; else m.sobra++; } // a conta aceitou o envio e o aparelho não chegou a guardar a base dele
   if (x.vida.morta || fecha) { x.tela = null; x.abrir(); await x.sossegar(); }
   for (const y of [m.A, m.B]) if (y.conflitos()) { m.conflitos.push(y.quem); await y.escolher('local'); }
   return !sobrou; // todas as ações pedidas aconteceram
@@ -81,7 +86,7 @@ async function conferir(m) {
   const s = m.c.agenda(), visualDe = x => Object.fromEntries(Object.values(VISUAL).map(k => [k, JSON.parse(x.w.localStorage.getItem(k))])), tudo = ['cadastro', 'carga', 'visual'];
   const lugares = [{onde: 'conta', agenda: s.agenda, aval: s.assessments, visual: {[VISUAL.A]: s.appearance?.values.theme, [VISUAL.B]: s.appearance?.values.design}, recebe: TODAS, confere: tudo}];
   for (const x of aparelhos) for (const [nome, agenda] of [['gravado', x.agenda()], ['na tela', x.state]]) lugares.push({onde: x.quem + ' ' + nome, agenda, aval: x.aval(), visual: visualDe(x), recebe: x.perfil.recebe, confere: x.perfil.confere || tudo});
-  const F = {perdidos: [], voltaram: [], valores: [], conflitos: m.conflitos, semBase: m.semBase, noMeio: m.noMeio, rodadas, registros: m.registros.size};
+  const F = {perdidos: [], voltaram: [], valores: [], conflitos: m.conflitos, semBase: m.semBase, sobra: m.sobra, noMeio: m.noMeio, rodadas, registros: m.registros.size};
   for (const l of lugares) { // feedback com a marca de apagado conta como apagado: o painel do aplicativo não o mostra
     for (const [id, {lista, apagado}] of m.registros) if (l.recebe.includes(lista)) { const tem = lista === 'avaliacoes' ? l.aval.clients.some(k => k.assessments.some(a => a.id === id)) : (l.agenda[lista] || []).some(r => r.id === id) && !(lista === 'workoutFeedbackRequests' && l.agenda.workoutFeedbackDeleted?.[id]); if (tem === apagado) F[apagado ? 'voltaram' : 'perdidos'].push(id + ' · ' + l.onde); }
     for (const [k, v] of m.valores) { const campo = k.slice(0, -1), quem = k.at(-1); if (!l.confere.includes(campo)) continue;
@@ -98,8 +103,8 @@ const AUTORES = ['professor', 'app'], FINS = ['segue aberto', 'fechado logo depo
 async function umEnvio(pacotes, perfis, {de = 'A', ponto, autor, fim}) {
   const m = await mundo(pacotes, perfis), x = m[de], y = m.outro(x), encerra = fim === FINS[2], cada = (z, campos = true) => { for (const l of z.perfil.cria) criar(m, z, l); if (campos) for (const k of z.perfil.muda) mudar(m, z, k); };
   cada(y); await sincronizar(m, y); cada(x);
-  // Encerrado antes de guardar a base, mudar de novo o mesmo campo pede uma escolha (sobra antiga, ver nada-se-perde.test.cjs): aqui só registros.
-  const meio = [{metodo: 'PATCH', fim: ponto, f: noMeio(m, () => autor === 'app' ? criar(m, x, 'workoutFeedbackRequests') : cada(x, !encerra))}]; if (encerra) meio.push({metodo: 'PATCH', fim: ponto === ENVIO[0] ? ENVIO[1] : ponto, depois: true, f: () => x.matar()});
+  // Até a 1.12.410, encerrado antes de guardar a base, mudar de novo o mesmo campo pedia uma escolha: nessas versões, aqui só registros.
+  const meio = [{metodo: 'PATCH', fim: ponto, f: noMeio(m, () => autor === 'app' ? criar(m, x, 'workoutFeedbackRequests') : cada(x, !encerra || x.reconhece))}]; if (encerra) meio.push({metodo: 'PATCH', fim: ponto === ENVIO[0] ? ENVIO[1] : ponto, depois: true, f: () => x.matar()});
   const aconteceu = await sincronizar(m, x, {meio, fecha: fim === FINS[1]}); return {...await conferir(m), aconteceu};
 }
 
@@ -127,15 +132,15 @@ async function roteiro(semente, pacotes, {perfis = [APK, APK], grava = ['A', 'B'
 }
 // Vários roteiros; devolve o total e os que reprovaram, com a semente de cada um.
 async function rodada(n, semente, pacotes, op) {
-  const t = {roteiros: n, registros: 0, noMeio: 0, semBase: 0, instaveis: 0, perdidos: [], voltaram: [], valores: [], conflitos: []};
-  for (let i = 0; i < n; i++) { const f = await roteiro(semente + i, pacotes, op); t.registros += f.registros; t.noMeio += f.noMeio; if (f.semBase) t.semBase++; if (f.rodadas > 11) t.instaveis++; for (const k of ['perdidos', 'voltaram', 'valores', 'conflitos']) if (f[k].length) t[k].push({semente: semente + i, semBase: f.semBase, o: f[k].slice(0, 4)}); }
+  const t = {roteiros: n, registros: 0, noMeio: 0, semBase: 0, comSobra: 0, instaveis: 0, perdidos: [], voltaram: [], valores: [], conflitos: []};
+  for (let i = 0; i < n; i++) { const f = await roteiro(semente + i, pacotes, op); t.registros += f.registros; t.noMeio += f.noMeio; if (f.semBase) t.semBase++; if (f.sobra) t.comSobra++; if (f.rodadas > 11) t.instaveis++; for (const k of ['perdidos', 'voltaram', 'valores', 'conflitos']) if (f[k].length) t[k].push({semente: semente + i, sobra: f.sobra, o: f[k].slice(0, 4)}); }
   return t;
 }
-// O que se exige de uma rodada. A sobra conhecida (cabeçalho de nada-se-perde.test.cjs) só é tolerada onde a base não foi guardada.
+// O que se exige de uma rodada. A sobra conhecida (cabeçalho de nada-se-perde.test.cjs) só é tolerada nos roteiros em que ela pode acontecer.
 function exigir(t) {
-  console.log('  ' + t.roteiros + ' roteiros, ' + t.registros + ' registros, ' + t.noMeio + ' gravações no meio da sincronização · em ' + t.semBase + ' o aparelho não guardou a base de um envio aceito: ' + t.voltaram.length + ' com registro apagado que voltou, ' + t.conflitos.length + ' com escolha à toa');
+  console.log('  ' + t.roteiros + ' roteiros, ' + t.registros + ' registros, ' + t.noMeio + ' gravações no meio da sincronização · em ' + t.semBase + ' o aparelho não guardou a base de um envio aceito (em ' + t.comSobra + ' com a sobra conhecida): ' + t.voltaram.length + ' com registro apagado que voltou, ' + t.conflitos.length + ' com escolha à toa');
   assert.deepEqual({perdidos: t.perdidos, valores: t.valores, instaveis: t.instaveis}, {perdidos: [], valores: [], instaveis: 0});
-  assert.deepEqual([...t.voltaram, ...t.conflitos].filter(x => !x.semBase), []);
+  assert.deepEqual([...t.voltaram, ...t.conflitos].filter(x => !x.sobra), []);
   assert.ok(t.noMeio > t.roteiros * 5 && t.semBase < t.roteiros * .7, 'a amostra tem gravações no meio, e roteiros em que toda base foi guardada');
 }
-module.exports = {APK, PRESENCIAL, ENVIO, AUTORES, FINS, CORRECAO, umEnvio, roteiro, rodada, exigir};
+module.exports = {APK, PRESENCIAL, TODAS, mundo, mexer, treino, conferir, ENVIO, AUTORES, FINS, CORRECAO, umEnvio, roteiro, rodada, exigir};
