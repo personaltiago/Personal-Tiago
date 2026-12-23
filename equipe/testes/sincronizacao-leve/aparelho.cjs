@@ -10,6 +10,8 @@
 //   JavaScript não é interrompido no meio de um trecho contínuo: outra gravação só cabe enquanto o código espera, e é aí que eles agem.
 //   x.tela = 'avaliacoes' ou 'edicao': essa tela está aberta (com ela aberta, o núcleo não aplica nada da conta por cima).
 //   x.aceita = última revisão deste aparelho que a conta aceitou.
+//   x.esperaConta() = o núcleo está parado esperando a conta responder. A ponte pode publicar a evolução por fora, com o núcleo já lendo ou
+//   gravando no aparelho: um pedido à rede, sozinho, não quer dizer que o núcleo está esperando.
 const assert = require('node:assert/strict');
 const {T, bloco} = require('./comum.cjs');
 const BASE = 'https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents', DB_KEY = 'agendaPersonalTL_v1', SYNC = 'agenda-teacher-sync-' + T;
@@ -83,10 +85,11 @@ function aparelho(c, pacote, irmao, op = {}) {
       Object.assign(w, {parent: w, __AP_PRESENCIAL_SITE: {conta: true}, AbortSignal: {timeout: () => undefined}, removeEventListener() {}, APloadFirebase: async () => [{getApps: () => [], initializeApp: () => ({})}, sdk], dispatchEvent: e => { for (const f of ouvintes[e.type] || []) f(e); return true; }}); blocos.push('ap-presencial-conta');
     }
     w.window = w.globalThis = w; for (const id of blocos) rodarBloco(pacote, id, w);
+    const ponte = w.fetch, sai = () => { naConta--; }; let naConta = 0; w.fetch = (u, i) => { const r = ponte(u, i); if (String(u).includes('/api/teacher-agenda')) { naConta++; r.then(sai, sai); } return r; };
     // A sincronização da janela que morreu nunca responde: quem espera por ela segue em frente.
     // No app presencial a consulta do ponteiro da conta corre por fora e pode chamar a sincronização: espera ele sossegar.
     const volta = () => new Promise(r => setImmediate(r)), sossegar = async () => { do await volta(); while (!vida.morta && w.APTeacherSync.status().busy); };
-    Object.assign(x, {state, save, w, aviso, texto: () => p.textContent, sossegar, sync: () => Promise.race([op.presencial ? w.APTeacherSync.sync().then(sossegar) : w.APTeacherSync.sync(), morreu]), fechar: () => { if (vida.morta) return; for (const f of ouvintes.pagehide || []) f(); timers.clear(); }, timers, doc, pai, conflitos: () => w.APTeacherSync.status().conflicts, escolher: async modo => { const f = w.__eu.conflito(); if (f) await w.__eu.I({revision: f.revision, local: f.local, mode: modo}); },
+    Object.assign(x, {state, save, w, aviso, texto: () => p.textContent, esperaConta: () => naConta > 0, sossegar, sync: () => Promise.race([op.presencial ? w.APTeacherSync.sync().then(sossegar) : w.APTeacherSync.sync(), morreu]), fechar: () => { if (vida.morta) return; for (const f of ouvintes.pagehide || []) f(); timers.clear(); }, timers, doc, pai, conflitos: () => w.APTeacherSync.status().conflicts, escolher: async modo => { const f = w.__eu.conflito(); if (f) await w.__eu.I({revision: f.revision, local: f.local, mode: modo}); },
       // O Android encerra o aplicativo sem avisar a página: nada mais roda nesta janela. A trava de 3 min que ela segurava vence.
       matar: () => { vida.morta = true; timers.clear(); bancos.get(SYNC)?.get('sync')?.delete('lease'); vida.morrer(); }});
     return x;

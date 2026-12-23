@@ -56,7 +56,7 @@ function mudar(m, x, campo) {
 }
 function treino(x) { const on = Object.values(x.state.workoutDrafts).some(d => d.active); x.state.workoutDrafts = on ? {} : {'p0|d1': {active: true, n: 1}}; x.save(); }
 // Avaliações e visual só são salvos com a tela deles aberta, e com ela aberta o núcleo não aplica nada da conta. Abrir, preencher e
-// salvar leva segundos: cabe enquanto o código espera a rede, mas não nos milésimos em que ele espera o banco do aparelho (depressa).
+// salvar leva segundos: cabe enquanto o núcleo espera a conta, mas não nos milésimos em que ele lê ou grava no aparelho (depressa).
 function mexer(m, x, r, depressa = false) {
   const fora = depressa ? [x.tela !== 'avaliacoes' && 'avaliacoes', x.tela !== 'edicao' && 'visual'] : [], pode = l => l.filter(k => !fora.includes(k)), k = r();
   if (k < .62) criar(m, x, r.um(pode(x.perfil.cria))); else if (k < .72) criar(m, x, 'workoutFeedbackRequests'); else if (k < .86) apagar(m, x, r); else mudar(m, x, r.um(pode(x.perfil.muda)));
@@ -113,12 +113,12 @@ async function roteiro(semente, pacotes, {perfis = [APK, APK], grava = ['A', 'B'
     if (k < .38) mexer(m, x, r);
     else if (k < .82) {
       const meio = [], pode = grava.includes(x.quem); let instante = null;
-      if (pode && r() < .6) for (const fim of ENVIO) if (r() < .5) meio.push({metodo: 'PATCH', fim, f: noMeio(m, () => { mexer(m, x, r); if (r() < .3) mexer(m, x, r); })});
+      if (pode && r() < .6) for (const fim of ENVIO) if (r() < .5) meio.push({metodo: 'PATCH', fim, f: noMeio(m, () => { const depressa = !x.esperaConta(); mexer(m, x, r, depressa); if (r() < .3) mexer(m, x, r, depressa); })});
       if (r() < .15) meio.push({metodo: 'PATCH', fim: r.um(ENVIO.slice(0, 2)), f: async () => { mexer(m, y, r); await y.sync(); }}); // o outro aparelho envia no meio deste envio
       if (interrompe && r() < .12) meio.push({metodo: 'PATCH', fim: r.um(ENVIO.slice(1)), depois: true, f: () => x.matar()});
-      if (pode && r() < .7) instante = nome => {
-        if (r() >= instantes) return; m.noMeio++; const banco = /^(ler|gravar|apagar) /.test(nome), q = r();
-        if (interrompe && q < .15) treino(x); else if (interrompe && q < .3 && (x.tela || !banco)) x.tela = x.tela ? null : r.um(['avaliacoes', 'edicao']); else mexer(m, x, r, banco);
+      if (pode && r() < .7) instante = () => {
+        if (r() >= instantes) return; m.noMeio++; const depressa = !x.esperaConta(), q = r();
+        if (interrompe && q < .15) treino(x); else if (interrompe && q < .3 && (x.tela || !depressa)) x.tela = x.tela ? null : r.um(['avaliacoes', 'edicao']); else mexer(m, x, r, depressa);
       };
       await sincronizar(m, x, {meio, instante, fecha: r() < .3}); if (r() < .7) x.tela = null;
     } else if (k < .87) { x.abrir(); await x.sossegar(); } else if (k < .92) x.rede = !x.rede; else if (k < .97) treino(x); else for (const z of [m.A, m.B, m.A, m.B]) await sincronizar(m, z);
