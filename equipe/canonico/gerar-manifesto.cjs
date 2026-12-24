@@ -174,6 +174,7 @@ const CADEIA = [
   ['1.12.411', 'AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json', 'e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e', 'main'],
   // Gerado pelo Claude (23/12/2026, tools/gerar-412.cjs): a referência 1.12.411 com o pet jogável (tools/pet-jogavel/). Pacote completo porque nascem
   // dois blocos (ap-pet-jogo e ap-pet-jogo-runtime) e porque o site dos alunos só publica pacote completo. avaliacoes.html não muda.
+  // PR #386, assinado (execução 51495987743), instalação ainda não confirmada.
   ['1.12.412', 'AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json', '8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
