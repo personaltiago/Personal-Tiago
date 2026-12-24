@@ -933,6 +933,14 @@
       "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402. A página presencial no ar desde 23/12/2026 às 21:06 UTC (#382, execução 51437944135, SHA-256 05cf62ac831fe941cae8095a5958a37d106a01a104551b95af91924ec9ef03ef) é montada sobre ele.",
       "instalado": "sim: Tiago, 23/12/2026: “eu já instalei no verde”, em resposta à pergunta se já tinha instalado a 1.12.411 no app do professor (print de 23/12/2026 às 19:11: “Versão instalada: 1.12.411”; não disse se usa o app em mais de um aparelho).",
       "validado": "em parte: no Xiaomi do Tiago, prints de 23/12/2026 às 17:19 e 17:20: marcar pago no APK, sair do app e já encontrar o aluno de volta no presencial. À noite, sem print: treino e pesos do presencial chegaram ao APK, e o que ele muda no APK chega ao presencial. Falta: treino finalizado com a tela apagada em seguida (não relatado), atraso e aula mudados no APK (não relatados um a um), e engasgos com o app parado. Testes automáticos e Chromium aprovados."
+    },
+    "1.12.412": {
+      "proposto": "sim: Claude, 23/12/2026, pacote completo 1.12.412/518 montado da referência 1.12.411/517. Pet jogável: botão Brincar no cartão do pet (aluno e professor), comida, bolas, roupas e acessórios comprados com as moedas dos treinos, e a roupa também no cartão da tela inicial. Muda cinco blocos do pet em index.html e um em professor.html; nascem ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); avaliacoes.html não muda. As ilustrações do pet são as mesmas da 1.12.411. Pedido do Tiago: \"eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável\". 22.402.131 bytes, SHA-256 de05a079557426f308aa062ba535364f59aa47920710b7e54ba47446a45cb91a. Gerador tools/gerar-412.cjs.",
+      "aprovado": "não: depende do Tiago.",
+      "assinado": "não.",
+      "publicado": "não. Muda o app do aluno: depois de assinado, o site dos alunos (hoje na 1.12.402) também precisa ser publicado para eles receberem.",
+      "instalado": "não.",
+      "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
     }
   },
   "pendencias": [

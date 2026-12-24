@@ -16,6 +16,7 @@
   const claro = () => { const t = document.documentElement.dataset.theme; return t ? t === 'light' : matchMedia('(prefers-color-scheme: light)').matches; };
   // o filhote de capivara do aplicativo está sentado; para andar ele usa o corpo do adolescente, menor e com a cabeça maior
   const corpo = () => { const capi = especie() === 'capybara' && v.fase === 'baby'; return {chave: especie() + '/' + (capi ? 'teen' : v.fase) + '/' + pelo(), tamanho: capi ? .72 : undefined, cabeca: capi ? 1.18 : undefined}; };
+  const parado = () => especie() + '/' + v.fase + '/' + pelo(); // ilustração do cartão
   const arte = async chave => { await arquivo('arte-' + especie()); const k = chave.split('/'); return ARTE[k[0]][k[1] + '/' + k[2]]; }, foto = () => arte(corpo().chave);
 
   async function pinta() {
@@ -29,7 +30,15 @@
     await arquivo('lugares'); $('cartao').style.backgroundImage = `linear-gradient(180deg,rgba(9,19,19,.23),rgba(9,19,19,.02) 52%,rgba(9,19,19,.2)),url("${LUGAR_FOTO[v.pet.equipped.home]}")`;
     if (!$('lugares').firstChild) $('lugares').innerHTML = LUGARES.map(l => `<button type="button" data-k="${l.id}" style="background-image:url('${LUGAR_FOTO[l.id]}')"><span>${l.name}</span></button>`).join('');
     for (const b of $('lugares').children) b.setAttribute('aria-pressed', String(b.dataset.k === v.pet.equipped.home));
-    $('foto').src = await arte(especie() + '/' + v.fase + '/' + pelo()); $('foto').alt = M.choices.find(c => c.id === especie()).name;
+    $('foto').src = await arte(parado()); $('foto').alt = M.choices.find(c => c.id === especie()).name; await veste();
+  }
+  // a roupa também aparece no cartão: camada pronta por cima da ilustração, que continua a mesma
+  let feita = '';
+  async function veste() {
+    const u = v.pet.equipped, usa = {head: u.head, face: u.face, neck: u.neck, body: u.body}, k = parado(), marca = JSON.stringify([k, usa, v.cor]); if (feita === marca) return; feita = marca; let l = [];
+    if (Object.values(usa).some(Boolean)) { await Promise.all([arquivo('esqueletos'), arquivo('figuras')]); const img = new Image(); img.src = await arte(k); await img.decode(); l = await AP_PET_CAMADA.gera({img, rig: ESQUELETOS[k], chave: k, usa, cor: v.cor, figuras: FIGURAS}); }
+    if (feita !== marca) return; const pc = n => n * 100 + '%';
+    $('foto').parentNode.querySelectorAll('[data-roupa]').forEach(n => n.remove()); for (const p of l) { const n = new Image(); n.src = p.uri; n.alt = ''; n.dataset.roupa = p.parte; Object.assign(n.style, {left: pc(p.x), top: pc(p.y), width: pc(p.w), height: pc(p.h)}); $('foto').after(n); }
   }
   const escolha = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; f(b.dataset.k); grava(); pinta(); });
   escolha('especies', k => { v.pet = {...v.pet, species: k}; });
@@ -49,7 +58,7 @@
         ...c, rig: ESQUELETOS[c.chave], figuras: FIGURAS, catalogo: M.catalog, cor: v.cor, claro: claro(), hoje, imagem: foto, fundo: {id: v.pet.equipped.home, uri: LUGAR_FOTO[v.pet.equipped.home]},
         estado: () => v.pet, cuidado: () => v.cuidado, guardar(c) { v.cuidado = c; grava(); },
         aplicar(l) { let s = v.pet, r; const t = Date.now(); for (const [a, i] of l) { r = M.change(s, a, i, t); if (!r.ok) return r; s = r.state; } v.pet = s; grava(); return r; },
-        fechou: pinta
+        vestiu: () => veste().catch(() => {}), fechou: pinta
       });
     } catch (e) { $('linha').textContent = 'Não carregou. Toque em Brincar de novo.'; }
     abrindo = false; $('brincar').removeAttribute('aria-busy');

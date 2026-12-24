@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/593035210903/scratchpad/b3d'); from base import *
+import os, sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from base import *
 quais=sys.argv[1].split(',') if len(sys.argv)>1 else ['racao']; PX=int(sys.argv[2]) if len(sys.argv)>2 else 384; AM=int(sys.argv[3]) if len(sys.argv)>3 else 72
 def tigela():
     # cerâmica: fora esmalte creme pingado sobre barro cru no pé; dentro esmalte azul-petróleo suave

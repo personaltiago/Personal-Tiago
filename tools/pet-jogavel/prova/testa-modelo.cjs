@@ -1,4 +1,5 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const B='/tmp/claude-0/s/593035210903/scratchpad/blk/index/ap-student-mascot-model.js',a=fs.readFileSync(B,'utf8'),d=require('./modelo.cjs')(a);
+// Regras da loja do pet (compras, comida, roupa, dado antigo e volta à versão anterior). node prova/testa-modelo.cjs
+const vm=require('vm'),assert=require('assert/strict');const a=require('./artes.cjs').bloco('index.html','ap-student-mascot-model').texto,d=require('../app/modelo.cjs')(a);
 const roda=t=>{const b={Math,Object,Array,Number,String,JSON,Set,Date,Error};b.globalThis=b;vm.createContext(b);vm.runInContext(t,b);return b.APMascotModel};const A=roda(a),D=roda(d);
 let n=0;const ok=(c,m)=>{n++;assert.ok(c,m)};
 // dado antigo com compras antigas continua valendo e volta a aparecer

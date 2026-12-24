@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/593035210903/scratchpad/b3d'); from base import *
+import os, sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from base import *
 import json
 quais=sys.argv[1].split(',') if len(sys.argv)>1 else ['faixa']; vistas=(sys.argv[2] if len(sys.argv)>2 else 'f').split(','); PX=int(sys.argv[3]) if len(sys.argv)>3 else 384; AM=int(sys.argv[4]) if len(sys.argv)>4 else 40
 VISTA={'f':(0,4),'c':(22,-2),'p':(56,3)}; CAB={'f':(1,.88,.81),'c':(.86,1,.80),'p':(.86,1,.80)}
@@ -20,7 +20,7 @@ def uv(o,fu): # uv por vértice
     for p in o.data.polygons:
         for li in p.loop_indices: l.data[li].uv=fu(o.data.vertices[o.data.loops[li].vertex_index].co,o.data.loops[li].vertex_index)
 def estampa(m,arq):
-    t=m.nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(RAIZ+arq); c=m.nt.nodes.new('ShaderNodeUVMap'); m.nt.links.new(c.outputs[0],t.inputs[0]); m.cor(t.outputs[0])
+    t=m.nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),arq)); c=m.nt.nodes.new('ShaderNodeUVMap'); m.nt.links.new(c.outputs[0],t.inputs[0]); m.cor(t.outputs[0])
 def ouro(): m=Mat('ouro','#e9b23c',.24,Metallic=1.0,Coat_Weight=.3); m.relevo(m.ruido(18,3),.06,.02); return m
 # ---------------------------------------------------------------- cabeça
 def faixa(R): # faixa de toalha com duas listras escuras (a cor clara recebe a cor do app)
@@ -125,18 +125,18 @@ def oculos(R):
     P(tubo([(-.17,prof(.17)-.03,.10),(0,prof(0)-.055,.135),(.17,prof(.17)-.03,.10)],.038,ar))
 # ---------------------------------------------------------------- pescoço (peito como apoio)
 def bandana(R):
-    m=tecido('bd','#b01e22',None,150,.16,.85); estampa(m,'bandana.png'); L=1.02
+    m=tecido('bd','#b01e22',None,150,.16,.85); estampa(m,'estampa-bandana.png'); L=1.02
     def topo(u): a=u*1.30; return Vector((.98*math.sin(a),-.60*math.cos(a)-.05,0.30*u*u))
     def f(U,v):
         u=U*2-1; t=topo(u); tip=Vector((.02,-.74,-L)); e=v**1.05; p=t*(1-e)+tip*e; b=math.sin(v*math.pi)*(1-abs(u)**1.6); p.y-=.16*b; p.z-=.10*b*(1-abs(u)); p.y+=.040*math.sin(u*9+v*2)*(1-v)*(.4+.6*v)+.018*math.sin(u*17)*(1-v); return p
     o=grade(f,64,40,m,sub=1,espessura=.016); n=41; uv(o,lambda c,i:(c.x*.62+.5,c.z*.62+.5)); 
-    r=tecido('bd2','#b01e22',None,150,.16,.85); estampa(r,'bandana.png')
+    r=tecido('bd2','#b01e22',None,150,.16,.85); estampa(r,'estampa-bandana.png')
     def rolo(U,v): # borda enrolada
         u=U*2-1; t=topo(u*1.05); a=2*math.pi*v; e=.085*(1+.13*math.sin(a*2+u*16)+.06*math.sin(u*23)); return Vector((t.x+e*.5*math.cos(a)*math.sin(u*1.3),t.y-e*math.cos(a)*math.cos(u*1.3)-.02,t.z+e*math.sin(a)+.02))
     q=grade(rolo,90,18,r,sub=1); uv(q,lambda c,i:(c.x*.62+.5,c.z*1.2+.5)); fi=Mat('fi','#f1e6d6',.9)
     for k in(.93,): P(tubo([f((s*(1-j/20*1.0)*.5+.5),0)*0+f(.5+s*.5*(1-0),0)*0+Vector((0,0,0)) for s in(1,) for j in range(2)],.0001,fi))
 def gravata(R):
-    m=tecido('gv','#1c345c',None,140,.14,.6); estampa(m,'gravata.png'); m.b.inputs['Sheen Weight'].default_value=.3; c=tecido('gc','#1c345c','#182d50',140,.14,.7)
+    m=tecido('gv','#1c345c',None,140,.14,.6); estampa(m,'estampa-gravata.png'); m.b.inputs['Sheen Weight'].default_value=.3; c=tecido('gc','#1c345c','#182d50',140,.14,.7)
     def tira(U,V): # tira do pescoço: fita achatada, não um cano
         a=mix(-1.46,1.46,U); t=2*math.pi*V; h=math.copysign(abs(math.sin(t))**.45,math.sin(t))*.062; w=math.copysign(abs(math.cos(t))**.6,math.cos(t))*.020; return Vector(((.98+w)*math.sin(a),-(.62+w)*math.cos(a)-.02,.32*(a/1.4)**2+h))
     grade(tira,70,18,c,sub=1)
@@ -172,4 +172,4 @@ for q in quais:
         luzes((0,0,.2),.92,.45 if q=='laco' else 1.0)
         if q=='medalha':
             for p,tm,en in(((-2.6,-13.5,3.2),6.5,1500),((3.0,-13.5,-2.5),2.5,160)): l=bpy.data.lights.new('c','AREA'); l.energy=en; l.size=tm; l.color=(1,.96,.88); o=bpy.data.objects.new('c',l); o.location=p; bpy.context.collection.objects.link(o); aponta(o,(0,-.7,-.86)); l.diffuse_factor=.12
-        camera(lar,lar,centro,0,PX); grava(f'ac-{q}-{vi}',AM); json.dump(dict(lar=lar,centro=centro,yaw=yaw),open(RAIZ+f'out/ac-{q}-{vi}.json','w'))
+        camera(lar,lar,centro,0,PX); grava(f'ac-{q}-{vi}',AM); json.dump(dict(lar=lar,centro=centro,yaw=yaw),open(SAIDA+f'ac-{q}-{vi}.json','w'))

@@ -2,7 +2,8 @@
 from PIL import Image
 import numpy as np, json, sys
 from concurrent.futures import ProcessPoolExecutor
-P='png/'
+from pathlib import Path
+AQUI=Path(__file__).resolve().parent; P=str(AQUI/'tmp/png')+'/' # node arte/extrai.cjs
 N=192
 def alfa(f):
     im=Image.open(f).convert('RGBA').getchannel('A').resize((N,N),Image.BOX); return np.asarray(im,dtype=np.float32)/255
@@ -30,4 +31,4 @@ if __name__=='__main__':
     T=[(sp,ph,fr) for sp,frs in(('kitten',range(5)),('wolf',(0,1,2,4)),('capybara',range(1,5))) for ph in('baby','teen','adult') for fr in frs]
     with ProcessPoolExecutor(4) as ex: R=list(ex.map(ajusta,T))
     for r in R: print(*r)
-    json.dump({f'{a}/{b}/{c}':p for a,b,c,p,_,_ in R},open('rig/alinha.json','w'))
+    json.dump({f'{a}/{b}/{c}':p for a,b,c,p,_,_ in R},open(AQUI/'alinha.json','w'))

@@ -1,7 +1,7 @@
 # Base das peças 3D: cena, luz igual à das ilustrações (luz difusa de cima/esquerda + contraluz quente), materiais com textura e exportação.
-import bpy, bmesh, math, random, sys, time
+import bpy, bmesh, math, os, random, sys, time
 from mathutils import Vector, Matrix, Euler, noise
-RAIZ='/tmp/claude-0/s/593035210903/scratchpad/b3d/'
+SAIDA=os.path.join(os.path.dirname(os.path.abspath(__file__)),'tmp','render')+'/'; os.makedirs(SAIDA,exist_ok=True)
 def limpa():
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.samples=72; sc.cycles.use_denoising=True
     try: sc.cycles.denoiser='OPENIMAGEDENOISE'
@@ -21,7 +21,7 @@ def camera(largura,altura,centro=(0,0,.4),graus=20,px=512):
 def grava(nome,amostras=None):
     sc=bpy.context.scene
     if amostras: sc.cycles.samples=amostras
-    sc.render.filepath=RAIZ+'out/'+nome+'.png'; t=time.time(); bpy.ops.render.render(write_still=True); print('ok',nome,round(time.time()-t,1),'s',flush=True)
+    sc.render.filepath=SAIDA+nome+'.png'; t=time.time(); bpy.ops.render.render(write_still=True); print('ok',nome,round(time.time()-t,1),'s',flush=True)
 def lin(h): # cor #hex sRGB -> linear
     h=h.lstrip('#'); v=[int(h[i:i+2],16)/255 for i in (0,2,4)]; return tuple(((c+.055)/1.055)**2.4 if c>.04045 else c/12.92 for c in v)+(1,)
 class Mat:

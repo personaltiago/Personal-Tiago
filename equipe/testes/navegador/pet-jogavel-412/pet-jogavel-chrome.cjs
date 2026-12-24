@@ -30,6 +30,13 @@ const CENAS = {
     const r = await P.aluno({nav, pet: null}), {p} = r; ver('sem pet escolhido: sem botão', !await p.locator('.ap-habitat-play').count()); await r.fecha();
     const s = await P.aluno({nav, semArte: true, guardado: {['agenda_pet_visible_v1_' + encodeURIComponent('aluno-teste')]: 'false'}}); await espera(400); ver('pet escondido pelo aluno: botão escondido', await s.p.evaluate(() => { const b = document.querySelector('.ap-habitat-play'); return !b || !b.getClientRects().length; })); await s.fecha();
   },
+  // A cor do aplicativo pinta a camiseta, a faixa e o botão: ao trocar, a roupa acompanha, e o pet não fica sem roupa no meio.
+  async cor(nav, ver) {
+    const r = await P.aluno({nav, pet: {fase: 'teen', usa: {body: 'shirt', head: 'band'}}}), {p} = r, k = () => p.evaluate(() => document.querySelector('#apMascotHome [data-pet-roupa]')?.dataset.petRoupa || ''); await P.roupa(r); const antes = await k(); let sem = 0, v = '';
+    await p.evaluate(() => { savePref('color', '#138cff'); APstudentUI.repaint(); }); for (const t0 = Date.now(); Date.now() - t0 < 20000 && !v.endsWith('|#138cff');) { v = await k(); if (!v) sem++; await espera(40); }
+    ver('trocar a cor do aplicativo muda a camiseta e a faixa', v !== antes && v.endsWith('|#138cff'), [antes, v]); ver('sem nenhum instante sem roupa', sem === 0, sem);
+    ver('o botão Brincar troca de cor junto', await p.evaluate(() => getComputedStyle(document.querySelector('#apMascotHome .ap-habitat-play')).backgroundColor) === 'rgb(19, 140, 255)'); await foto(p, 'cor'); ver('sem erro de JavaScript', !r.erros.length, r.erros); await r.fecha();
+  },
   // Roupa: provar não custa, comprar desconta o preço certo, o cartão mostra a roupa ao sair e continua mostrando ao reabrir o aplicativo.
   async roupa(nav, ver) {
     const r = await P.aluno({nav, pet: {especie: 'kitten', cor: 'ginger', moedas: 740}}), {p} = r; const antes = await p.evaluate(() => document.querySelector('#apMascotHome image[data-mascot-photo]').getAttribute('href')); await P.jogar(r); await foto(p, 'jogo');

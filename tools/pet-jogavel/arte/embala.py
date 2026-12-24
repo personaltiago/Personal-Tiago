@@ -1,7 +1,7 @@
 # Recorta cada render no que é visível, reduz e grava em WebP; guarda a caixa em unidades da cabeça.
-import json, os, sys, io, base64
+import json, os, io, base64
 from PIL import Image
-D='/tmp/claude-0/s/593035210903/scratchpad/b3d/out/'; NOME={'faixa':'band','bone':'cap','gorro':'beanie','laco':'bow','coroa':'crown','oculos':'shades','bandana':'scarf','gravata':'bowtie','medalha':'medal'}
+AQUI=os.path.dirname(os.path.abspath(__file__)); D=os.path.join(AQUI,'tmp','render')+'/'; SAI=os.path.join(AQUI,'..','dados','figuras.json'); NOME={'faixa':'band','bone':'cap','gorro':'beanie','laco':'bow','coroa':'crown','oculos':'shades','bandana':'bandana','gravata':'bowtie','medalha':'medal'}
 out={'pecas':{},'comida':{}}; tam=0
 def webp(im,q): b=io.BytesIO(); im.save(b,'WEBP',quality=q,alpha_quality=88,method=6); return b.getvalue()
 for f in sorted(os.listdir(D)):
@@ -10,4 +10,5 @@ for f in sorted(os.listdir(D)):
         box=[round(bb[0]/W*L-L/2,4),round(z+L/2-bb[3]/W*L,4),round(bb[2]/W*L-L/2,4),round(z+L/2-bb[1]/W*L,4)]; c=im.crop(bb); mx=230 if n not in('laco',) else 180; e=min(1,mx/max(c.size)); c=c.resize((round(c.width*e),round(c.height*e)),Image.LANCZOS); d=webp(c,80); tam+=len(d); out['pecas'].setdefault(NOME[n],{})[v]={'i':base64.b64encode(d).decode(),'b':box}; print(NOME[n],v,c.size,len(d),box)
     if f.startswith('comida-') and f.endswith('.png'):
         n=f[7:-4]; im=Image.open(D+f).convert('RGBA'); bb=(int(im.width*.03),int(im.height*.10),int(im.width*.97),int(im.height*.985)); c=im.crop(bb); c=c.resize((224,round(224*c.height/c.width)),Image.LANCZOS); d=webp(c,80); tam+=len(d); out['comida'][n]={'i':base64.b64encode(d).decode(),'p':round(c.height/c.width,4)}; print(n,c.size,len(d))
-json.dump(out,open('/tmp/claude-0/s/593035210903/scratchpad/jogo/figuras.json','w')); print('total',tam)
+if os.path.exists(SAI): out['avulsas']=json.load(open(SAI)).get('avulsas',{}) # ícones da camiseta e do moletom: icones_roupa.py
+json.dump(out,open(SAI,'w')); print('total',tam)

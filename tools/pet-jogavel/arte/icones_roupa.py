@@ -1,5 +1,5 @@
 # Miniaturas de camiseta e moletom para a loja: mesmo tecido, luz e acabamento da roupa vestida no bicho (altura -> normal -> luz).
-import sys, json, base64, io, numpy as np
+import os, json, base64, io, numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter as gf, distance_transform_edt as edt
 S=768; rng=np.random.default_rng(7)
@@ -71,7 +71,7 @@ def moletom():
         x0=.5+sx*.052; pts=curva([(x0,.336),(x0+sx*.012,.40),(x0+sx*.006,.336+c)],10,False); f=faixa(pts,.0125); p.sombra(f,.55,.004,.006,.004); h=infla(f)*2.2; lf,_=luz(h); p.poe(f,(236,232,222),lf*1.04); y=.336+c; t=faixa([(x0+sx*.006,y),(x0+sx*.005,y+.026)],.0150); p.poe(t,(196,201,206),luz(infla(t)*2.4)[0]*1.05)
     return p
 if __name__=='__main__':
-    D=sys.argv[1]; out={}
+    AQUI=os.path.dirname(os.path.abspath(__file__)); D=os.path.join(AQUI,'tmp'); os.makedirs(D,exist_ok=True); out={}
     for n,f in(('shirt',camiseta),('hoodie',moletom)):
         p=f(); p.sai(f'{D}/icone-{n}.png'); im=Image.open(f'{D}/icone-{n}.png'); im=im.crop(im.getchannel('A').point(lambda v:255 if v>20 else 0).getbbox()); e=168/max(im.size); im=im.resize((round(im.width*e),round(im.height*e)),Image.LANCZOS); b=io.BytesIO(); im.save(b,'WEBP',quality=84,alpha_quality=92,method=6); out[n]={'i':base64.b64encode(b.getvalue()).decode()}; print(n,im.size,len(b.getvalue()))
-    A=sys.argv[2]; F=json.load(open(A)); F['avulsas']=out; json.dump(F,open(A,'w'))
+    A=os.path.join(AQUI,'..','dados','figuras.json'); F=json.load(open(A)); F['avulsas']=out; json.dump(F,open(A,'w'))

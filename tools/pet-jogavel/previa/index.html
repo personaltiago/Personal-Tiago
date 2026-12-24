@@ -21,7 +21,8 @@ button:focus-visible{outline:2px solid var(--cor);outline-offset:3px}
 .cartao>strong{position:absolute;left:14px;top:12px;font:700 13px/1.4 Arial,sans-serif;text-shadow:0 1px 5px #001a14}
 .fala{position:absolute;left:var(--fx,84px);top:38px;width:min(230px,calc(100% - 100px));padding:12px 16px;border-radius:30px;background:#faf6f1;color:#302b35;font:400 13px/1.4 Arial,sans-serif;text-align:center}
 .fala::after{content:"";position:absolute;left:26px;top:calc(100% - 3px);width:24px;height:16px;background:#faf6f1;clip-path:path("M4 0C5 6 3 12 0 16C10 14 18 8 20 0Z")}
-.cartao img{position:absolute;left:14px;bottom:34px;width:var(--t,112px);height:auto;filter:drop-shadow(0 3px 2px #14221735)}
+.bicho{position:absolute;left:14px;bottom:34px;width:var(--t,112px);aspect-ratio:1;filter:drop-shadow(0 3px 2px #14221735)}
+.bicho img{position:absolute;left:0;top:0;width:100%;height:100%}
 .cartao small{position:absolute;left:14px;bottom:10px;padding:4px 8px;border:1px solid #ffffff20;border-radius:8px;background:#102920d9;font:400 12px/1.4 Arial,sans-serif}
 .botoes{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}
 .botoes button{display:grid;place-items:center;gap:1px;min-height:46px;padding:5px 4px;border-radius:12px;font:700 11px/1.1 Arial,sans-serif;box-shadow:0 2px 6px #0003}
@@ -59,7 +60,7 @@ li b{font-weight:700}li span{color:var(--fraca)}
     <section class="cartao" id="cartao" aria-label="Cartão do pet">
       <strong>Nino</strong>
       <div class="fala" id="fala"></div>
-      <img id="foto" alt="">
+      <div class="bicho" id="bicho"><img id="foto" alt=""></div>
       <small id="linha"></small>
       <div class="botoes">
         <button type="button" class="brincar" id="brincar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.500 5.300v13.400a1.100 1.100 0 0 0 1.670.94l10.900-6.700a1.100 1.100 0 0 0 0-1.880L9.170 4.360a1.100 1.100 0 0 0-1.670.94Z"/></svg>Brincar</button>
@@ -95,6 +96,7 @@ li b{font-weight:700}li span{color:var(--fraca)}
 <script src="objetos.js"></script>
 <script src="cena.js"></script>
 <script src="tela.js"></script>
+<script src="camada.js"></script>
 <script src="pagina.js"></script>
 </body>
 </html>

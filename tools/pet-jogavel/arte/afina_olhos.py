@@ -1,10 +1,12 @@
 # Ajuste fino da elipse de cada olho nas pelagens: o contorno escuro do olho precisa ficar logo dentro da elipse e o pelo logo fora.
 import json, numpy as np, math
 from PIL import Image
+from pathlib import Path
+AQUI=Path(__file__).resolve().parent; P=str(AQUI/'tmp/png')+'/' # node arte/extrai.cjs
 COR={'kitten':['black','white','ginger','tabby','calico'],'wolf':['black','white','sand',None,'brown'],'capybara':[None,'chocolate','sand','ash','ivory']}
-R=json.load(open('jogo/rigs.json')); out={}
+R=json.load(open(AQUI/'../dados/rigs.json')); out={}
 def arq(k):
-    s,f,c=k.split('/'); return f'png/image__{s}__{f}.webp' if c=='original' else f'png/coat__{s}__{COR[s].index(c)}__{f}.webp'
+    s,f,c=k.split('/'); return f'{P}image__{s}__{f}.webp' if c=='original' else f'{P}coat__{s}__{COR[s].index(c)}__{f}.webp'
 A=np.linspace(0,2*np.pi,72,endpoint=False)
 def pontua(L,o,S):
     cx,cy,rx,ry,g=o; tot=0
@@ -27,4 +29,5 @@ for k,r in R.items():
         novo+= [round(float(v),4) for v in melhor[1]]
         if k.split('/')[2]!='original' and abs(melhor[0]-b0)>3: print(k,i//5,round(b0,1),'->',round(melhor[0],1),'dx',round((melhor[1][0]-o[0])/o[2],2),'dy',round((melhor[1][1]-o[1])/o[3],2),'rx',round(melhor[1][2]/o[2],2),'ry',round(melhor[1][3]/o[3],2))
     out[k]=novo
-json.dump(out,open('rig/olhos.json','w'))
+# proposta: os valores em uso (olhos.json) foram conferidos a olho; copie de lá para cá só o que ficar melhor
+json.dump(out,open(AQUI/'tmp/olhos-proposta.json','w'))

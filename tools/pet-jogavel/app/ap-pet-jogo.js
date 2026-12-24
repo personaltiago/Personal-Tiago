@@ -10,6 +10,9 @@
   const le = (k, id) => { try { return JSON.parse(localStorage.getItem(k + encodeURIComponent(id)) || 'null'); } catch (_) { return null; } };
   const grava = (k, id, v) => { try { localStorage.setItem(k + encodeURIComponent(id), JSON.stringify(v)); } catch (_) {} };
 
+  // a camada de roupa é só um atalho: não ocupa o espaço de que os dados do aplicativo podem precisar (o limite do aparelho é de uns 5 milhões)
+  const folga = n => { let t = n; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); t += k.length + (localStorage.getItem(k) || '').length; } } catch (_) { return false; } return n < 4e5 && t < 35e5; };
+
   // ---- de quem é o pet --------------------------------------------------------------------------------------------
   const aluno = () => w.__AP_STUDENT_CONTEXT?.role === 'student' ? w.__AP_STUDENT_CONTEXT : null;
   const quem = () => w.APteacherMascot?.context?.() || aluno();
@@ -44,16 +47,16 @@
   function camada(e) {
     const id = dono(), k = chave(e); if (!k || !id) return null;
     if (!prontas.has(id)) { const c = le(ROUPA, id); prontas.set(id, inteira(c) ? c : null); }
-    const c = prontas.get(id); if (c && (c.k === k || k.endsWith('|?') && c.k.startsWith(k.slice(0, -1)))) return c;
+    const c = prontas.get(id), semCor = s => s.slice(0, s.lastIndexOf('|')); if (c?.k === k) return c;
     if (!k.endsWith('?') && k !== recusada && !espera && w.APMascotArt.ready()) espera = setTimeout(() => { espera = 0; if (dono() === id) prepara(id, e); }, 900);
-    return null;
+    return c && semCor(c.k) === semCor(k) ? c : null; // só a cor do aplicativo mudou: fica a de antes até a nova estar pronta
   }
   function prepara(id, e) { // promessa só quando há uma camada para fazer
     const k = chave(e); if (!k || k === recusada || prontas.get(id)?.k === k) return null; if (fazendo?.k === k && fazendo.id === id) return fazendo.p;
     const p = (async () => {
       const J = await carrega(), corpo = [e.species, M.phase(e.xp).id, M.color(e).id].join('/'), img = await J.carrega(w.APMascotArt.portrait({...e, poses: {}}));
       const c = {k, l: await J.camada.gera({img, rig: J.rigs[corpo], chave: corpo, usa: e.equipped, cor: cor() || '#b5ed43', figuras: J.figuras})}; if (!inteira(c)) throw Error('camada');
-      prontas.set(id, c); if (JSON.stringify(c).length < 4e5) grava(ROUPA, id, c); if (dono() === id) atualiza();
+      prontas.set(id, c); if (folga(JSON.stringify(c).length)) grava(ROUPA, id, c); if (dono() === id) atualiza();
     })().catch(() => { recusada = k; }).finally(() => { fazendo = null; });
     fazendo = {k, id, p}; return p;
   }

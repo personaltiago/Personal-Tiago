@@ -2,8 +2,9 @@
 import json, math, numpy as np
 from scipy.optimize import least_squares
 from PIL import Image, ImageDraw
-R=json.load(open('jogo/rigs.json'))
-CH=['kitten/baby','kitten/teen','kitten/adult','wolf/baby','wolf/teen','wolf/adult','capybara/teen','capybara/adult']
+from pathlib import Path
+AQUI=Path(__file__).resolve().parent; ARTE=str(AQUI/'tmp/png')+'/'; R=json.load(open(AQUI/'../dados/rigs.json')) # ilustrações: node arte/extrai.cjs
+CH=['kitten/baby','kitten/teen','kitten/adult','wolf/baby','wolf/teen','wolf/adult','capybara/baby','capybara/teen','capybara/adult']
 def rot(yaw,pitch,roll):
     cy,sy=math.cos(yaw),math.sin(yaw); cp,sp=math.cos(pitch),math.sin(pitch); cr,sr=math.cos(roll),math.sin(roll)
     # X direita da imagem, Y para quem olha, Z para cima
@@ -38,7 +39,7 @@ def ajusta(k):
             if m is None or q.cost<m.cost: m=q
     return dict(yaw=m.x[0],pitch=m.x[1],roll=m.x[2],cx=m.x[3]*lado,cy=-m.x[4],s=m.x[5],custo=m.cost)
 def desenha(k,h,larg=420):
-    sp,fa=k.split('/'); f=FORMA[sp]; im=Image.open(f'png/image__{sp}__{fa}.webp').convert('RGBA'); 
+    sp,fa=k.split('/'); f=FORMA[sp]; im=Image.open(f'{ARTE}image__{sp}__{fa}.webp').convert('RGBA'); 
     if R[k+'/original']['lado']<0: im=im.transpose(Image.FLIP_LEFT_RIGHT)
     S=im.width; cx=h['cx']*S if R[k+'/original']['lado']>0 else S-h['cx']*S; cy=h['cy']*S; s=h['s']*S
     fundo=Image.new('RGBA',im.size,(120,150,120,255)); fundo.alpha_composite(im); d=ImageDraw.Draw(fundo); M=rot(h['yaw'],h['pitch'],h['roll'])
@@ -55,7 +56,7 @@ def desenha(k,h,larg=420):
     for v in pontos(sp,f): p=P(v); d.ellipse([p[0]-4,p[1]-4,p[0]+4,p[1]+4],outline=(255,255,255,255),width=2)
     r=s*1.55; q=fundo.crop((int(cx-r),int(cy-r*1.1),int(cx+r),int(cy+r*.9))).resize((larg,larg),Image.LANCZOS); ImageDraw.Draw(q).text((6,6),f"{k} yaw {math.degrees(h['yaw']):.0f} pitch {math.degrees(h['pitch']):.0f} roll {math.degrees(h['roll']):.0f}",fill=(255,255,255,255)); return q
 if __name__=='__main__':
-    H={k:ajusta(k) for k in CH}; json.dump(H,open('rig/cabeca3d.json','w'),indent=1)
-    S=Image.new('RGB',(4*420,2*420))
-    for i,k in enumerate(CH): S.paste(desenha(k,H[k]).convert('RGB'),((i%4)*420,(i//4)*420)); print(k,{a:round(b,3) for a,b in H[k].items()})
-    S.save('fitas/cabecas3d.png')
+    H={k:ajusta(k) for k in CH}; json.dump(H,open(AQUI/'cabeca3d.json','w'),indent=1)
+    S=Image.new('RGB',(5*420,2*420))
+    for i,k in enumerate(CH): S.paste(desenha(k,H[k]).convert('RGB'),((i%5)*420,(i//5)*420)); print(k,{a:round(b,3) for a,b in H[k].items()})
+    S.save(AQUI/'tmp/cabecas3d.png')

@@ -1,0 +1,87 @@
+{
+  "versao": "1.12.412",
+  "sequencia": 518,
+  "titulo": "Brincar com o pet",
+  "base": {
+    "referencia": "pacote-1-12-411-sincronizacao-sem-travar",
+    "impressao": "a80b69c2636bc10aa0b272c3bcc6325ef53ea23281b6e239fd0a29754ab85cba"
+  },
+  "pedido": "Tiago, 23/12/2026: \"eu queria ver sobre os meus pets a área do pet [...] eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável dar o play que o bichinho não tava pela tela tem como colocar roupinha tipo de coisa dar comida para trocar os os pontos que a gente vai treinando por comida para alimentar ele acessórios cheio de coisa melhorar as interações\".",
+  "aprovado_por": "Pedido de desenvolvimento em rascunho. Mesclar, assinar, publicar e instalar dependem de aprovação do Tiago.",
+  "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações da capivara, do gato e do lobo são as mesmas da 1.12.411, conferidas uma a uma no teste (148 desenhos). Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro. A fome, a alegria e a camada de roupa ficam só no aparelho; moedas, compras e roupa vestida seguem no mesmo dado do pet que já existia.",
+  "gerador": "tools/gerar-412.cjs sobre a referência 1.12.411/517",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-student-mascot-css",
+      "antes": "9749eb790d07cfd19a56159fcc1218c1a235d9ab2c3960cf5f546baa24c1b336",
+      "depois": "f38b442407e8cf37d0395981d0addc74910459e490f2e0a25f0dbe0745e103ff",
+      "motivo": "Botão \"Brincar\" ao lado de \"Casa\", na cor do aplicativo; a etiqueta de fase e moedas cede espaço a ele. A roupa some enquanto a ilustração da mão ou da reação ocupa o lugar do desenho."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-student-mascot-model",
+      "antes": "9dd93059982ae99e293ed74b0e7fa6c4ab5e7e3a355c49d448a7da8bc85c741d",
+      "depois": "7176665a77a51d8e4f2969f73ba2828024e16130f1b7820906fbb181a91351fa",
+      "motivo": "Itens novos da loja: três comidas, três bolas, quatro peças de cabeça, óculos, três de pescoço; lugares de vestir rosto e pescoço. A bola de tênis, que custava 80, passa a ser de todos. Comprar e servir no mesmo toque vira uma linha no histórico. Moedas, XP, fases, cores, casas, poses e compras antigas não mudam; a versão anterior lê o dado novo sem erro."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-student-mascot-art",
+      "antes": "ac4dc6fb4eb3b0901907435bd6b0e6cd8170c8c74d69b29deddd6f767d20c5b3",
+      "depois": "5844ee14041fea22a734c9b9cfa270712b9d6fef2b953780cf6a53866b6d4171",
+      "motivo": "Depois de desenhar o cartão, chama também o pet jogável (camada de roupa). O desenho do pet não muda."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-teacher-mascot",
+      "antes": "10e358b24c3aab5813aeb0d90fa8c653bf9a68e5e979c818e58b6aa90f911be4",
+      "depois": "5f51b74cfe88a9cc07ff1c729e0f69db7186bb7ae11fbe544cdfea4a455d0f18",
+      "motivo": "Botão \"Brincar\" no cartão do professor, que abre o jogo por cima do painel, e a roupa sobre a ilustração."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-student-mascot",
+      "antes": "73a2328cc98a101363076571a10146d76e0f25ee507f97e3138f29ef3e5550ce",
+      "depois": "b93949ec530396c1077a0ca42fa0f37ff09b9221733b466b63f36de0e150caa1",
+      "motivo": "Botão \"Brincar\" no cartão do aluno; a roupa aparece no cartão, na janela do pet e no aviso de treino concluído; a aba Loja diz onde ficam roupas, comida e brinquedos."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-teacher-mascot-card-css",
+      "antes": "2cf2d67e7d8a5bb4c808cd7013c9e41ca456841991712b9480fd87acb293cde1",
+      "depois": "dce78f0088c151001b317861b9e07ff2f8e3b610829c575dfd79d695ab61bb97",
+      "motivo": "As mesmas regras do botão \"Brincar\" para o cartão do painel, no tamanho de texto escolhido pelo professor."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-pet-jogo",
+      "antes": null,
+      "depois": "4954274dc4f66320bee64b1ae86b6108459e5cd505e40ec274d8c76f7b85a625",
+      "motivo": "Bloco novo. Liga o jogo ao aplicativo: abre, guarda a fome e a alegria no aparelho, compra e veste pelas regras do ap-student-mascot-model, prepara a camada de roupa do cartão. O motor só é carregado ao tocar em \"Brincar\" ou quando o pet tem roupa."
+    },
+    {
+      "pagina": "index.html",
+      "id": "#fora-dos-blocos",
+      "antes": "54fdaa8ed39be1335397e875ea5fe1a31c07fe5109aa9182ee6f27f875f723ab",
+      "depois": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
+      "motivo": "Só a etiqueta de abertura e de fechamento do bloco novo desta página; nenhuma outra marcação mudou."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-jogo-runtime",
+      "antes": null,
+      "depois": "924ff0a1ad270e8a669dc70d1929a6022126e93066e9737c34aac9d4ff0b5f87",
+      "motivo": "Bloco novo, inerte (dados comprimidos, no mesmo formato das ilustrações que já moram nesta página): motor do jogo, 48 esqueletos e figuras de comida e acessórios."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "#fora-dos-blocos",
+      "antes": "86d79bde7e2a70cc86b47ac13a3a33df536ba32d8fd7ddeb809e774e2d7dae7e",
+      "depois": "773c0200e707a3fc85e8d1fbc074416215c525d616e6cc1cb56892f4c3da0545",
+      "motivo": "Só a etiqueta de abertura e de fechamento do bloco novo desta página; nenhuma outra marcação mudou."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
