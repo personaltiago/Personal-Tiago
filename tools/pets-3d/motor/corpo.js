@@ -19,7 +19,7 @@ vec3 lp(vec3 q){vec4 P=vec4(q,1.);return vec3(dot(x_,P),dot(y_,P),dot(z_,P));}ve
   // Luz: sol quente de lado e por trás, céu frio, chão que devolve cor e um preenchimento macio de quem olha. Contas em luz linear.
   const LUZ = `uniform vec3 Ls,Lf,sol,ceu,chaoL,fre;uniform mat4 SM;uniform sampler2D sm;uniform vec4 sp;` + LEITURA + `
 float um(vec2 q,float z){return step(z,le(texture2D(sm,q)));}
-float sombra(vec3 p,vec3 n){if(sp.x<=0.)return 1.;float nl=dot(n,Ls);vec4 q=SM*vec4(p+n*(.016+.030*(1.-clamp(nl,0.,1.))),1.);vec3 s=q.xyz*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;float z=s.z-.0012,a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*6.2832;vec2 r=vec2(cos(a),sin(a))*sp.y,t=vec2(-r.y,r.x);
+float sombra(vec3 p,vec3 n){if(sp.x<=0.)return 1.;float nl=dot(n,Ls);vec4 q=SM*vec4(p+n*(.016+.030*(1.-clamp(nl,0.,1.))),1.);vec3 s=q.xyz*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;float z=min(s.z-.0012,.998),a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*6.2832;vec2 r=vec2(cos(a),sin(a))*sp.y,t=vec2(-r.y,r.x);
 return (um(s.xy+r,z)+um(s.xy-r,z)+um(s.xy+t,z)+um(s.xy-t,z)+um(s.xy+(r+t)*.45,z)+um(s.xy-(r+t)*.45,z))/6.;}
 vec3 lin(vec3 c){return pow(max(c,0.),vec3(2.2));}
 vec3 tela(vec3 c){c=c*(1.+c*.12)/(1.+c*.50);return pow(max(c,0.),vec3(1./2.2));}
@@ -86,12 +86,19 @@ vec2 a2=ab.xy+vec2(.018,.010)*pz.w;float u2=clamp((q.x-.006)/a2.x,-1.,1.),A2=arc
 for(int i=0;i<3;i++){float z=float(i),u0=.97-.135*z,A0=topo(u0),y0=mix(a2.y*A0+fm.z*.6,(mix(-.42,.30,fe)*arco(u0)+(1.-fe)*.04*u0)*ab.y,pi)-.010,a0=(.30+z*.26)*mix(1.,-.5,pi*(1.-fe))-.55*pi*(1.-fe);cc=max(cc,smoothstep(-w,w,cilio(q,vec2(u0*a2.x-.010,y0),a0,fm.w*(1.-.17*z)*pz.w,.030*pz.w)));}
 vec3 fora=mix(PP,lin(tr)*mix(vec3(1.),L,.6),clamp(max(li,cc*step(.05,ab.z+pz.w)),0.,1.));c=mix(fora,c,dentro);gl_FragColor=vec4(tela(c*tom.rgb),1.)*tom.a;}`;
 
-  // chão da demonstração: só a sombra projetada e a de contato (multiplicadas por quem chama, via alfa)
-  const VS_CHAO = `attribute vec2 p;uniform mat4 VP;uniform float raio;varying vec3 P;void main(){P=vec3(p.x*raio,0.,p.y*raio);gl_Position=VP*vec4(P,1.);}`;
-  const FS_CHAO = `precision highp float;varying vec3 P;uniform vec4 pe[4];uniform vec3 corpoS,corS;uniform float raio,forca;uniform vec2 larg;` + LUZ + `
-void main(){vec4 q=SM*vec4(P,1.);vec3 s=q.xyz*.5+.5;float z=s.z-.0015,l=0.;if(sp.x>0.){float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*6.2832;mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a));for(int i=0;i<12;i++){float f=float(i),r=sqrt((f+.5)/12.)*sp.y*2.6,g=f*2.39996;l+=um(s.xy+R*vec2(cos(g),sin(g))*r,z);}l=1.-l/12.;}
+  // chão: só a sombra projetada e a de contato (multiplicadas por quem chama, via alfa). relva: na grama a borda da sombra se desfaz nas folhas
+  const VS_CHAO = `attribute vec2 p;uniform mat4 VP;uniform float raio;varying vec3 P0;void main(){P0=vec3(p.x*raio,0.,p.y*raio);gl_Position=VP*vec4(P0,1.);}`;
+  const FS_CHAO = `precision highp float;varying vec3 P0;uniform vec4 pe[4];uniform vec3 corpoS,corS;uniform float raio,forca,relva,macio,peso;uniform vec2 larg,gi,on;` + LUZ + `
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
+void main(){vec3 P=P0;float fo=1.;if(relva>0.){vec2 w=vec2(P0.x*gi.x+P0.z*gi.y,P0.z*gi.x-P0.x*gi.y)+on;float a=n2(w*vec2(15.,5.))-.5,b=n2(w*vec2(31.,11.)+7.)-.5;w=vec2(a*.10+b*.06,a*.34+b*.22)*relva;P.xz+=vec2(w.x*gi.x-w.y*gi.y,w.y*gi.x+w.x*gi.y);fo=1.-.30*relva*(a+b+.35);}vec4 q=SM*vec4(P,1.);vec3 s=q.xyz*.5+.5;float z=min(s.z-.0015,.998),l=0.;if(sp.x>0.){float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*6.2832;mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a));for(int i=0;i<12;i++){float f=float(i),r=sqrt((f+.5)/12.)*sp.y*2.6*macio,g=f*2.39996;l+=um(s.xy+R*vec2(cos(g),sin(g))*r,z);}l=1.-l/12.;}
 float c=0.;for(int i=0;i<4;i++){vec2 d=(P.xz-pe[i].xy)/larg;c=max(c,exp(-dot(d,d)*1.1)*pe[i].w/(1.+pe[i].z*5.));}vec2 d=(P.xz-corpoS.xy)/vec2(.95,1.75);c=1.-(1.-c*.62)*(1.-.34*exp(-dot(d,d)*1.3)*corpoS.z);
-float bo=1.-smoothstep(raio*.62,raio*.98,length(P.xz)),a=(1.-(1.-l*.46)*(1.-c))*bo*forca;gl_FragColor=vec4(corS*a,a);}`;
+float bo=1.-smoothstep(raio*.62,raio*.98,length(P0.xz)),a=(1.-(1.-l*peso)*(1.-c))*bo*forca*fo;gl_FragColor=vec4(corS*a,a);}`;
+
+  // bola de tênis: mesma luz, mesma câmera e mesma sombra do pet, para as duas coisas estarem no mesmo lugar
+  const VS_BOLA = `attribute vec3 p;uniform mat4 VP;uniform vec4 b;uniform vec3 G[3];uniform vec2 gi;varying vec3 N,O,P;void main(){O=p;vec3 w=G[0]*p.x+G[1]*p.y+G[2]*p.z;N=vec3(w.x*gi.x-w.z*gi.y,w.y,w.z*gi.x+w.x*gi.y);P=b.xyz+N*b.w;gl_Position=VP*vec4(P,1.);}`;
+  const FS_BOLA = `precision highp float;varying vec3 N,O,P;uniform vec4 tom;uniform vec3 olho;uniform float chaoY;` + LUZ + RUIDO + `
+void main(){vec3 n=normalize(N),o=normalize(O),e=normalize(olho-P);float f=abs(o.z*.92+o.x*o.x-o.y*o.y)/length(vec3(2.*o.x,2.*o.y,.92)),li=1.-smoothstep(.028,.050,f),fe=n3(o*24.)*.55+n3(o*57.)*.45,nv=max(0.,dot(n,e));vec3 c=mix(vec3(.60,.70,.10)*(.80+.40*fe),vec3(.86,.86,.80)*(.94+.12*fe),li);
+float ao=mix(1.,.50+.50*smoothstep(-1.,.35,n.y),chaoY),sb=sombra(P,n);c*=luz(n,ao,sb);c+=(sol*sb*.30+ceu*.30+fre*.10)*vec3(.80,.88,.50)*pow(1.-nv,3.)*ao*.30;gl_FragColor=vec4(tela(c*tom.rgb),1.)*tom.a;}`;
 
   // ------------------------------------------------------------------ utilidades
   const norma = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }, cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -174,8 +181,13 @@ float bo=1.-smoothstep(raio*.62,raio*.98,length(P.xz)),a=(1.-(1.-l*.46)*(1.-c))*
     }
     function olhos(o, e) { const p = prog('olho', VS_OLHO, FS_OLHO, ['p', 't', 'n']), u = p.u, c = e.cara, m = o.m, y = m.olho.yaw * Math.PI / 180, C = m.olho.c, h = m.ossos.findIndex(q => q.nome === 'cabeca'), s = m.s, F = c.forma || [.18, .92, .020, .085]; g.useProgram(p.p); geral(u, e); g.uniform4fv(u.M, e.ossos.subarray(h * 12, h * 12 + 12)); g.uniform3f(u.ce, m.olhos[0] + C[0], m.olhos[1] + C[1], m.olhos[2] + C[2]); g.uniform2f(u.gi, Math.cos(y), Math.sin(y)); g.uniform4f(u.ab, c.ab[0], c.ab[1], c.incl, c.quadra === undefined ? .5 : c.quadra); g.uniform4f(u.pz, c.pisca, c.feliz, m.olho.r / s + .008, c.cilios === undefined ? 1 : c.cilios); g.uniform4fv(u.fm, F); g.uniform2fv(u.ir, c.iris); g.uniform3fv(u.ir0, c.cor0); g.uniform3fv(u.ir1, c.cor1); g.uniform3fv(u.ir2, c.cor2); g.uniform3fv(u.tr, c.traco); g.uniform4fv(u.gz, c.mira || [0, 0, 0, 0]); g.uniform1f(u.px, e.px / s); liga([[o.pos, 3], [o.uv, 2], [o.nor, 3, B, true, 4]]); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, o.f); g.drawElements(g.TRIANGLES, o.d.no, g.UNSIGNED_SHORT, o.opaco * 2); }
     // sombra no chão: projetada pelo sol + contato sob cada pata. pes: [[x, z, altura, força] x4], corpo: [x, z, força]
-    function chao(o, e, {pes, corpo, cor = [.10, .11, .20], raio = 6, forca = 1, larg = [.30, .36]}) { const p = prog('chao', VS_CHAO, FS_CHAO, ['p']), u = p.u; g.disable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.useProgram(p.p); geral(u, e); g.uniform1f(u.raio, raio); g.uniform1f(u.forca, forca); g.uniform4fv(u.pe, pes.flat()); g.uniform3fv(u.corpoS, corpo); g.uniform3fv(u.corS, cor); g.uniform2fv(u.larg, larg); liga([[quad, 2]]); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.disable(g.BLEND); }
-    return {carrega, solta, pinta, sombra, desenha, chao, prog, conta: o => ({triangulos: (o.opaco + o.d.no) / 3, vertices: o.d.n, desenhos: 2})};
+    function chao(o, e, {pes, corpo, cor = [.10, .11, .20], raio = 6, forca = 1, larg = [.30, .36], peso = .46, relva = 0, macio = 1, giro = 0, onde = [0, 0]}) { const p = prog('chao', VS_CHAO, FS_CHAO, ['p']), u = p.u; g.disable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.useProgram(p.p); geral(u, e); g.uniform1f(u.raio, raio); g.uniform1f(u.forca, forca); g.uniform1f(u.relva, relva); g.uniform1f(u.macio, macio); g.uniform1f(u.peso, peso); g.uniform2f(u.gi, Math.cos(giro), Math.sin(giro)); g.uniform2fv(u.on, onde); g.uniform4fv(u.pe, pes.flat()); g.uniform3fv(u.corpoS, corpo); g.uniform3fv(u.corS, cor); g.uniform2fv(u.larg, larg); liga([[quad, 2]]); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.disable(g.BLEND); }
+    // bola no espaço do bicho: pos [x, y, z], raio, G: giro da bola no mundo, giro: psi do pet
+    let esf = null; function bola(e, {pos, raio, G, giro, noChao}) {
+      if (!esf) { const p = [], f = [], A = 26, L = 16; for (let j = 0; j <= L; j++) for (let i = 0; i <= A; i++) { const y = j / L * Math.PI, x = i / A * 2 * Math.PI; p.push(Math.sin(y) * Math.cos(x), Math.cos(y), Math.sin(y) * Math.sin(x)); } for (let j = 0; j < L; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; f.push(a, a + 1, b, a + 1, b + 1, b); } esf = {p: buf(new Float32Array(p)), f: buf(new Uint16Array(f), g.ELEMENT_ARRAY_BUFFER), n: f.length}; }
+      const p = prog('bola', VS_BOLA, FS_BOLA, ['p']), u = p.u; g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.depthMask(true); g.disable(g.BLEND); g.useProgram(p.p); geral(u, e); g.uniform4f(u.b, pos[0], pos[1], pos[2], raio); g.uniform3fv(u.G, G); g.uniform2f(u.gi, Math.cos(giro), Math.sin(giro)); g.uniform1f(u.chaoY, noChao); liga([[esf.p, 3]]); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, esf.f); g.drawElements(g.TRIANGLES, esf.n, g.UNSIGNED_SHORT, 0); g.disable(g.DEPTH_TEST); return esf.n / 3;
+    }
+    return {carrega, solta, pinta, sombra, desenha, chao, bola, quad, liga, prog, conta: o => ({triangulos: (o.opaco + o.d.no) / 3, vertices: o.d.n, desenhos: 2})};
   }
   return {criar, expande, solar, canto: cantoDe, NOSSOS};
 })();

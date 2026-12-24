@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Pets em 3D</title>
-<meta name="claude:search" content="Demonstração jogável de três pets em 3D: capivara, lobo e gato. A pessoa escolhe o pet, gira a câmera em volta dele, faz carinho, joga a bola e vê o bicho andar, sentar e dormir sozinho. Palco azul de estúdio em tela cheia, com painel de controles embaixo. Bichinho virtual, mascote 3D.">
+<meta name="claude:search" content="Demonstração jogável de três pets em 3D: capivara, lobo e gato, nos seis ambientes do aplicativo (quintal, bambuzal, floresta, lago, cabana e jardim ao luar) ou num estúdio com câmera livre. A pessoa segura a bola e joga, o pet busca com a boca e traz de volta; também dá para fazer carinho e ver o bicho andar, sentar e dormir sozinho. Bichinho virtual, mascote 3D.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#7f95bd">
+<meta name="theme-color" content="#1b2340">
 <style>
 :root{color-scheme:dark;--tinta:#1b2340;--painel:#232c4d;--linha:#3a4570;--claro:#f6f1ea;--fraco:#b9c2de;--quente:#f2a65a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -14,15 +14,20 @@ body{margin:0;overflow:hidden;background:var(--painel);color:var(--claro);font:1
 main{position:relative;flex:1;min-height:0;background:linear-gradient(#8299c4 0%,#a2b4d6 50%,#8c9cc6 74%,#7686b0 100%);overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
 canvas:active{cursor:grabbing}
-header{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 0 calc(16px + env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;color:var(--tinta)}
-h1{margin:0;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
-#estado{margin:3px 0 0;font-size:15px}
-#medidor{pointer-events:auto;border:0;border-radius:12px;background:#1b2340e0;color:var(--claro);font:inherit;font-size:14px;min-height:44px;padding:8px 14px;text-align:left;font-variant-numeric:tabular-nums;cursor:pointer}
+header{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 0 calc(16px + env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+#onde{background:#1b2340d9;border-radius:12px;padding:8px 14px;min-height:44px}
+h1{margin:0;font-size:17px;line-height:1.2;font-weight:700}
+#estado{margin:1px 0 0;font-size:14px;color:var(--fraco)}
+#medidor{pointer-events:auto;border:0;border-radius:12px;background:#1b2340d9;color:var(--claro);font:inherit;font-size:14px;min-height:44px;padding:8px 14px;text-align:left;font-variant-numeric:tabular-nums;cursor:pointer}
 #medidor b{font-size:17px}
 #medidor dl{display:none;grid-template-columns:auto auto;gap:3px 14px;margin:8px 0 2px;font-size:13px}
 #medidor[aria-expanded=true] dl{display:grid}
-dt{color:var(--fraco)}dd{margin:0;text-align:right}dt,dd{white-space:nowrap}header>div{flex:none}
-#dica{position:absolute;left:16px;right:16px;bottom:14px;margin:0;text-align:center;font-size:15px;text-wrap:balance;color:var(--tinta);pointer-events:none;transition:opacity .5s}
+dt{color:var(--fraco)}dd{margin:0;text-align:right}dt,dd{white-space:nowrap}
+#dica{position:absolute;left:calc(16px + env(safe-area-inset-left,0px));bottom:14px;max-width:calc(100% - 92px);margin:0;padding:10px 14px;border-radius:12px;background:#1b2340d9;font-size:15px;line-height:1.3;text-wrap:balance;pointer-events:none;transition:opacity .5s}
+#cheia{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:14px;width:44px;height:44px;border:0;border-radius:12px;background:#1b2340d9;color:var(--claro);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+#cheia svg{display:block}
+#cheia .volta,#cheia[aria-pressed=true] .abre{display:none}
+#cheia[aria-pressed=true] .volta{display:inline}
 #dica.foi{opacity:0}
 .coracao{position:absolute;left:0;top:0;pointer-events:none}
 nav{flex:none;padding:12px calc(16px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));background:var(--painel)}
@@ -31,6 +36,12 @@ nav>div{max-width:720px;margin:0 auto;display:grid;gap:8px}
 .junto{background:#1a2140;border-radius:14px;gap:4px;padding:4px}
 nav button{min-height:44px;border:0;border-radius:11px;background:var(--linha);color:var(--claro);font:inherit;font-size:15px;padding:0 6px;cursor:pointer;touch-action:manipulation}
 .junto button{background:transparent;color:var(--fraco);min-height:40px}
+#lugares{gap:6px}
+#lugares button{min-height:46px;padding:0;border-radius:11px;background:var(--linha) center/cover no-repeat;box-shadow:inset 0 0 0 1px #ffffff1f}
+#lugares button[aria-pressed=true]{background-color:var(--linha);box-shadow:0 0 0 2px var(--painel),0 0 0 4px var(--quente)}
+#lugares .estudio{background:radial-gradient(ellipse 60% 22% at 50% 78%,#5f7099 0 96%,transparent),linear-gradient(#8299c4,#a2b4d6 55%,#8493bb)}
+.cheia nav>div>*:not(#acoes){display:none}
+[hidden]{display:none!important}
 #pets button{font-weight:650;font-size:16px;min-height:44px}
 nav button[aria-pressed=true]{background:var(--claro);color:var(--tinta)}
 #pets button[aria-pressed=true]{background:var(--quente);color:#2b1705}
@@ -43,24 +54,26 @@ nav .chave[aria-pressed=true]{background:var(--linha);color:var(--claro)}
 .chave[aria-pressed=true] i{background:var(--quente)}.chave[aria-pressed=true] i::after{background:#2b1705;transform:translateX(16px)}
 #aviso{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--tinta);font-size:17px;gap:6px}
 #aviso[hidden]{display:none}
-@media(orientation:landscape) and (max-height:520px){body{flex-direction:row}nav{width:min(46vw,390px);overflow-y:auto;padding-top:calc(12px + env(safe-area-inset-top,0px));display:grid;align-content:center}}
+@media(orientation:landscape) and (max-height:520px){body{flex-direction:row}nav{width:min(44vw,380px);overflow-y:auto;padding-top:calc(12px + env(safe-area-inset-top,0px));display:grid;align-content:center}.cheia nav{width:auto}.cheia #acoes{grid-auto-flow:row}.cheia #acoes button{padding:0 16px}}
 @media(prefers-reduced-motion:reduce){#dica,.chave i,.chave i::after{transition:none}}
 </style>
 </head>
 <body>
 <main>
-  <canvas id="tela" tabindex="0" role="img" aria-label="Pet em 3D. Arraste para girar a câmera, toque no pet ou passe o dedo nele para fazer carinho."></canvas>
+  <canvas id="tela" tabindex="0" role="img" aria-label="Pet em 3D. Toque no chão para ele ir até lá, passe o dedo nele para fazer carinho, segure a bola para jogar."></canvas>
   <header>
-    <div><h1>Pets em 3D</h1><p id="estado" aria-live="off">Abrindo</p></div>
+    <div id="onde"><h1 id="nome">Pets em 3D</h1><p id="estado" aria-live="off">Abrindo</p></div>
     <button id="medidor" aria-expanded="false" aria-label="Indicador técnico"><b id="fps">--</b> FPS<dl id="numeros"></dl></button>
   </header>
-  <p id="dica">Arraste para girar, toque ou faça carinho</p>
+  <p id="dica"></p>
+  <button id="cheia" aria-pressed="false" aria-label="Tela cheia"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="abre" d="M12 3h5v5M17 3l-5.5 5.5M8 17H3v-5M3 17l5.5-5.5"/><path class="volta" d="M16.5 8.5h-5v-5M11.5 8.5 17 3M3.5 11.5h5v5M8.5 11.5 3 17"/></svg></button>
   <div id="aviso" role="status">Abrindo o pet</div>
 </main>
 <nav aria-label="Controles">
   <div>
     <div class="fila junto" id="pets" role="group" aria-label="Escolha do pet"></div>
-    <div class="fila junto" id="vistas" role="group" aria-label="Câmera"></div>
+    <div class="fila" id="lugares" role="group" aria-label="Ambiente"></div>
+    <div class="fila junto" id="vistas" role="group" aria-label="Câmera" hidden></div>
     <div class="fila"><button class="chave" id="movimento" aria-pressed="true">Anda sozinho<i></i></button><button class="chave" id="seguir" aria-pressed="false">Segue o dedo<i></i></button></div>
     <div class="fila" id="acoes"></div>
   </div>
@@ -72,25 +85,35 @@ nav .chave[aria-pressed=true]{background:var(--linha);color:var(--claro)}
   const $ = i => document.getElementById(i), NOME = {Idle: 'Parado', Walk: 'Andando', Run: 'Correndo', Turn: 'Virando', Sit: 'Sentado', LieDown: 'Deitado', Sleep: 'Dormindo', WakeUp: 'Acordando', Stretch: 'Espreguiçando', LookAround: 'Olhando em volta', Curious: 'Curioso', Happy: 'Contente', Angry: 'Irritado', Petting: 'Recebendo carinho', Play: 'Brincando', Follow: 'Seguindo o dedo'};
   const PETS = {capivara: {rotulo: 'Capivara', especie: 'capybara', fase: 'adult', pelagem: 'original'}, lobo: {rotulo: 'Lobo', especie: 'wolf', fase: 'adult', pelagem: 'original'}, gato: {rotulo: 'Gato', especie: 'kitten', fase: 'teen', pelagem: 'ginger'}};
   window.DADOS = {}; for (const k in PETS) DADOS[k] = PETS[k].b = $('dados-' + k).textContent;
+  // a bola tem fala própria: diz o que ele está fazendo com ela
+  const JOGO = {vigia: 'De olho na bola', mira: 'De olho na bola', busca: 'Correndo atrás da bola', pega: 'Pegando a bola', morde: 'Pegando a bola', traz: 'Trazendo a bola', entrega: 'Trazendo a bola', solta: 'Entregando a bola', espera: 'Esperando você jogar'};
+  const LUGARES = {'home-yard': 'Quintal com casinha', 'home-bamboo': 'Bambuzal', 'home-forest': 'Floresta', 'home-lake': 'Lago das capivaras', 'home-cabin': 'Cabana na serra', 'home-night': 'Jardim ao luar', estudio: 'Estúdio'};
   const VISTAS = [['Livre', null], ['Frente', 0], ['Lado', 90], ['Costas', 180]], ACOES = [['Sentar', 'Sit'], ['Dormir', 'Sleep'], ['Esticar', 'Stretch'], ['Bola', 'bola']], calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const guarda = (k, v) => { try { if (v === undefined) return localStorage.getItem('pets3d-' + k); localStorage.setItem('pets3d-' + k, v); } catch (_) { return null; } };
   const botao = (pai, t, f) => { const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', 'false'); b.onclick = () => f(b); pai.append(b); return b; }, marca = (pai, i) => [...pai.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
   const erro = t => { $('aviso').hidden = false; $('aviso').textContent = t; };
-  let P = null;
+  let P = null; const CASAS = {}, MINIS = {}; for (const k in LUGARES) if (k !== 'estudio') { CASAS[k] = $('arte-' + k).textContent.trim(); MINIS[k] = $('mini-' + k).textContent.trim(); }
   function coracao({x, y, n, k}) { for (let i = 0; i < Math.min(n, calmo ? 1 : n); i++) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), t = Math.max(18, Math.min(38, k * .42)) * (.8 + Math.random() * .4); s.setAttribute('viewBox', '-36 -37 72 72'); s.setAttribute('width', t); s.setAttribute('height', t); s.setAttribute('class', 'coracao'); s.innerHTML = '<defs><linearGradient id="gc" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ff8d8a"/><stop offset=".5" stop-color="#ef5560"/><stop offset="1" stop-color="#c93550"/></linearGradient></defs><path fill="url(#gc)" d="M0 33C-13 21-35 7-35-13-35-29-22-36-12-34-5-33-1-28 0-23 1-28 5-33 12-34 22-36 35-29 35-13 35 7 13 21 0 33Z"/><ellipse cx="-17" cy="-20" rx="8" ry="4.6" transform="rotate(-40 -17 -20)" fill="#ffd9d2" opacity=".6"/>';
       $('tela').after(s); const x0 = x - t / 2 + (Math.random() - .5) * k * .9, y0 = y - t, o = (Math.random() - .5) * 26, a = s.animate([{transform: `translate(${x0}px,${y0 + 8}px) scale(.3)`, opacity: 0}, {transform: `translate(${x0 + o * .5}px,${y0 - 18}px) scale(1.06)`, opacity: 1, offset: .22}, {transform: `translate(${x0 + o}px,${y0 - 46}px) scale(1)`, opacity: 1, offset: .62}, {transform: `translate(${x0 + o * 1.3}px,${y0 - 78}px) scale(.92)`, opacity: 0}], {duration: 1300 + Math.random() * 400, easing: 'cubic-bezier(.3,.6,.5,1)'}); a.onfinish = () => s.remove(); } }
-  const avisa = (n, d) => { if (n === 'coracao') coracao(d); else if (n === 'estado') $('estado').textContent = NOME[d.estado]; else if (n === 'mexeu') { $('dica').classList.add('foi'); } else if (n === 'bola') $('acoes').lastChild.setAttribute('aria-pressed', String(d.tem)); else if (n === 'perdeu') erro('Recuperando a imagem'); else if (n === 'voltou') $('aviso').hidden = true; };
-  async function troca(id) { marca($('pets'), Object.keys(PETS).indexOf(id)); if (!P.pet) erro('Abrindo o pet'); try { if (await P.escolhe(id)) { $('aviso').hidden = true; $('estado').textContent = 'Parado'; $('acoes').lastChild.setAttribute('aria-pressed', 'false'); guarda('pet', id); } } catch (e) { erro('Não consegui abrir este pet: ' + e.message); } }
+  let pet = '', seg = 0; const diz = t => { $('estado').textContent = PETS[pet].rotulo + ' · ' + t; };
+  const dica = (t, s = 9) => { clearTimeout(seg); if (t) $('dica').textContent = t; $('dica').classList.toggle('foi', !t); if (t) seg = setTimeout(() => $('dica').classList.add('foi'), s * 1000); }, ensina = () => dica(P.est.seguir ? 'Passe o dedo no chão e ele vai atrás' : P.onde === 'estudio' ? 'Arraste para girar, passe o dedo nele para fazer carinho' : 'Toque no chão e ele vai até lá. Passe o dedo nele para fazer carinho');
+  const bolaBt = () => $('acoes').lastChild, FAZ = {coracao, estado: d => diz(d.estado === 'Play' ? 'Brincando' : NOME[d.estado]), jogo: d => diz(JOGO[d.em] || 'Brincando'), mexeu: () => { if (!P.bola.tem) dica(''); }, jogou: () => { dica(''); guarda('jogou', 1); }, bola: d => { bolaBt().setAttribute('aria-pressed', String(d.tem)); if (d.tem) dica('Segure a bola com o dedo e jogue para qualquer lado', 14); else if (/bola/.test($('dica').textContent)) dica(''); }, perdeu: () => erro('Recuperando a imagem'), voltou: () => { $('aviso').hidden = true; }}, avisa = (n, d) => { if (FAZ[n]) FAZ[n](d); };
+  const daBola = () => { if (P.bola.tem) P.tiraBola(); else P.poeBola(); };
+  async function troca(id) { marca($('pets'), Object.keys(PETS).indexOf(id)); if (!P.pet) erro('Abrindo o pet'); try { if (await P.escolhe(id)) { pet = id; $('aviso').hidden = true; diz('Parado'); guarda('pet', id); } } catch (e) { erro('Não consegui abrir este pet: ' + e.message); } }
+  async function muda(id) { try { if (!await P.ambiente(id)) return; } catch (_) { if (id === 'estudio') return; return muda('estudio'); } marca($('lugares'), Object.keys(LUGARES).indexOf(id)); $('nome').textContent = LUGARES[id]; $('vistas').hidden = id !== 'estudio'; guarda('lugar', id); if (P.pet) { diz('Parado'); ensina(); } }
   for (const id in PETS) botao($('pets'), PETS[id].rotulo, () => troca(id));
+  for (const id in LUGARES) { const b = botao($('lugares'), '', () => muda(id)); b.setAttribute('aria-label', LUGARES[id]); if (id === 'estudio') b.className = 'estudio'; else b.style.backgroundImage = `url(${MINIS[id]})`; }
   VISTAS.forEach(([t, q], i) => botao($('vistas'), t, () => { P.ver(q); marca($('vistas'), i); })); marca($('vistas'), 0);
-  for (const [t, e] of ACOES) { const b = botao($('acoes'), t, () => { if (e !== 'bola') P.pede(e); else if (P.bola.tem) P.tiraBola(); else P.jogaBola(); }); if (e !== 'bola') b.removeAttribute('aria-pressed'); }
-  for (const [id, f] of [['movimento', v => P.movimento(v)], ['seguir', v => P.seguir(v)]]) $(id).onclick = () => { const v = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', String(v)); f(v); if (id === 'seguir') { $('dica').textContent = v ? 'Passe o dedo no chão e o pet vai atrás' : 'Arraste para girar, toque ou faça carinho'; $('dica').classList.remove('foi'); } };
+  for (const [t, e] of ACOES) { const b = botao($('acoes'), t, () => { if (e !== 'bola') P.pede(e); else daBola(); }); if (e !== 'bola') b.removeAttribute('aria-pressed'); }
+  for (const [id, f] of [['movimento', v => P.movimento(v)], ['seguir', v => P.seguir(v)]]) $(id).onclick = () => { const v = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', String(v)); f(v); if (id === 'seguir') ensina(); };
+  $('cheia').onclick = () => { const v = document.body.classList.toggle('cheia'); $('cheia').setAttribute('aria-pressed', String(v)); };
   $('tela').addEventListener('pointermove', () => { if (P && P.cam.trava === null) marca($('vistas'), 0); });
-  $('tela').addEventListener('keydown', e => { const d = {ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 6], ArrowDown: [0, -6]}[e.key]; if (!d) return; e.preventDefault(); P.cam.trava = null; marca($('vistas'), 0); P.cam.g2 += d[0]; P.cam.a2 = Math.max(-3, Math.min(78, P.cam.a2 + d[1])); });
+  $('tela').addEventListener('keydown', e => { const d = {ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 6], ArrowDown: [0, -6]}[e.key]; if (!d) return; e.preventDefault(); if (P.onde !== 'estudio') return P.passeia(d[0] * .005, d[1] * -.008); P.cam.trava = null; marca($('vistas'), 0); P.cam.g2 += d[0]; P.cam.a2 = Math.max(-3, Math.min(78, P.cam.a2 + d[1])); });
   $('medidor').onclick = () => { const a = $('medidor').getAttribute('aria-expanded') !== 'true'; $('medidor').setAttribute('aria-expanded', String(a)); numeros(); };
   const n0 = v => v.toLocaleString('pt-BR', {maximumFractionDigits: 0});
   function numeros() { if (!P || !P.pet) return; const n = P.numeros(); $('fps').textContent = n0(n.fps); if ($('medidor').getAttribute('aria-expanded') !== 'true') return; const L = [['Pior quadro', n0(n.pior) + ' ms'], ['Cálculo', n.cpu.toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' ms'], ['Triângulos', n0(n.triangulos)], ['Desenhos', n.desenhos], ['Imagem', n.largura + ' × ' + n.altura], ['Qualidade', (5 - n.nivel) + ' de 5'], ['Vídeo, estimado', n0(n.memoria / 1048576) + ' MB'], ['Arquivo', n0(n.peso / 1024) + ' KB'], ['Abertura', n0(n.abrir + n.montar) + ' ms'], ['Placa', n.webgl2 ? 'WebGL 2' : 'WebGL 1']]; $('numeros').replaceChildren(...L.flatMap(([a, b]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = a; d.textContent = b; return [t, d]; })); }
-  try { if (typeof DecompressionStream === 'undefined') throw Error('este navegador é antigo demais'); const op = window.PETS3D_TESTE || {}; P = AP_PET_PALCO.criar($('tela'), {dados: PETS, avisa, raio: 5.2, ...op}); window.PETS3D = P; const q = location.hash.slice(1), g = guarda('pet'); troca(PETS[q] ? q : PETS[g] ? g : 'capivara'); setInterval(numeros, 500); setTimeout(() => $('dica')?.classList.add('foi'), 9000); } catch (e) { erro('O 3D não abre neste aparelho (' + e.message + '). No aplicativo, ele continuaria com as ilustrações de hoje.'); }
+  try { if (typeof DecompressionStream === 'undefined') throw Error('este navegador é antigo demais'); const op = window.PETS3D_TESTE || {}; P = AP_PET_PALCO.criar($('tela'), {dados: PETS, casas: CASAS, avisa, raio: 5.2, ...op}); window.PETS3D = P;
+    const [q, l] = location.hash.slice(1).split('/'), g = guarda('pet'), gl = guarda('lugar'); muda(LUGARES[l] ? l : LUGARES[gl] ? gl : 'home-yard').then(() => troca(PETS[q] ? q : PETS[g] ? g : 'capivara')).then(ensina); setInterval(numeros, 500); } catch (e) { erro('O 3D não abre neste aparelho (' + e.message + '). No aplicativo, ele continuaria com as ilustrações de hoje.'); }
 }
 </script>
 </body>
