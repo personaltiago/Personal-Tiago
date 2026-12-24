@@ -1,8 +1,8 @@
 # Agenda Personal — ESTADO
 
-## 23/12/2026 (Claude) · Pet jogável: pacote 1.12.412/518 (rascunho)
+## 23/12/2026 (Claude) · Pet jogável: pacote 1.12.412/518 (rascunho, PR #386)
 
-- **Pedido do Tiago:** “eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável dar o play que o bichinho não tava pela tela tem como colocar roupinha tipo de coisa dar comida para trocar os os pontos que a gente vai treinando por comida para alimentar ele acessórios cheio de coisa melhorar as interações”. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Sem mesclar, assinar, publicar ou instalar:** depende da aprovação dele.
+- **Pedido do Tiago:** “eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável dar o play que o bichinho não tava pela tela tem como colocar roupinha tipo de coisa dar comida para trocar os os pontos que a gente vai treinando por comida para alimentar ele acessórios cheio de coisa melhorar as interações”. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Sem mesclar, assinar, publicar ou instalar:** depende da aprovação dele. O rascunho do PR foi aberto com a autorização dele; mesclar dispara a assinatura.
 - **Arquivo:** `AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json`, 22.402.301 bytes, SHA-256 `8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec`, gerado por `tools/gerar-412.cjs` sobre a referência 1.12.411/517. São 387 KB a mais.
 - **Onde está:** `tools/pet-jogavel/` (motor, arte, bancada e `LEIA-ME.md` com o que mexer para cada mudança).
 
