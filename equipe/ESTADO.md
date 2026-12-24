@@ -1,5 +1,41 @@
 # Agenda Personal — ESTADO
 
+## 23/12/2026 (Claude) · Pet jogável: pacote 1.12.412/518 (aprovado, PR #386)
+
+- **Pedido do Tiago:** “eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável dar o play que o bichinho não tava pela tela tem como colocar roupinha tipo de coisa dar comida para trocar os os pontos que a gente vai treinando por comida para alimentar ele acessórios cheio de coisa melhorar as interações”. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Aprovado por ele em 23/12/2026** (“aprova o 386”) para mesclar e assinar. Instalar e publicar para os alunos continuam dependendo dele. Ele não disse se testou a prévia no celular.
+- **Arquivo:** `AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json`, 22.402.301 bytes, SHA-256 `8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec`, gerado por `tools/gerar-412.cjs` sobre a referência 1.12.411/517. São 387 KB a mais.
+- **Onde está:** `tools/pet-jogavel/` (motor, arte, bancada e `LEIA-ME.md` com o que mexer para cada mudança).
+
+**O que muda:**
+1. **Botão Brincar** no cartão do pet, no app do aluno e no do professor, ao lado de “Casa”. Abre em tela cheia, no cenário que a pessoa já usa.
+2. **O pet se mexe:** passeia sozinho, vai até onde se toca, segue o dedo, reage ao carinho conforme o lugar (cabeça, focinho, corpo), pula com dois toques, dorme se ninguém mexe e comemora quando há treino no dia.
+3. **Comida com as moedas dos treinos:** frutas 25, melancia 30, comidinha 35, peixe 40, coxa 45. Uma ração grátis por dia. Cada bicho tem a preferida. Satisfeito, ele recusa sem gastar.
+4. **Bola:** a de tênis é de todos. Custava 80 e ficou grátis por decisão do Tiago (23/12/2026: “pode deixar a bola de tênis grátis”), sem devolver as moedas a quem já comprou. Basquete 120, praia 150, novelo 180.
+5. **Roupas e acessórios, com prova antes de comprar:** laço 90, faixa 120, gorro 140, boné 150, coroa 400, óculos 150, gravata 90, bandana 100, medalha 200, camiseta 180, moletom 260. Cabeça, rosto, pescoço e corpo podem ser usados juntos. A roupa aparece também no cartão da tela inicial, na janela do pet e no aviso de treino concluído. A camiseta e a faixa seguem a cor do aplicativo.
+
+**O que não muda:** as ilustrações da capivara, do gato e do lobo (148 desenhos comparados com a 1.12.411, iguais); o jeito de ganhar moedas (100 por treino completo) e XP; cores, casas e poses; o que já foi comprado. Descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos e Financeiro ficam byte a byte iguais. `avaliacoes.html` é idêntica.
+
+**Dependências e riscos:**
+- Blocos alterados: `ap-student-mascot-css`, `ap-student-mascot-model`, `ap-student-mascot-art`, `ap-teacher-mascot` e `ap-student-mascot` (`index.html`); `ap-teacher-mascot-card-css` (`professor.html`). Novos: `ap-pet-jogo` (`index.html`) e `ap-pet-jogo-runtime` (`cadastro.html`, dados inertes). Nenhum componente compartilhado.
+- Se o bloco novo falhar, o resto do aplicativo segue: ele só é chamado quando existe. Num aparelho sem WebGL, um aviso diz que não deu para abrir, e nada é gasto.
+- **Guarda só no aparelho, sem conta nem backup:** a fome e a alegria do pet, e a roupa já pronta para o cartão (até 162 mil caracteres; não é guardada se o aparelho já estiver com 3,5 milhões ocupados). Moedas, compras e roupa vestida continuam no dado do pet de sempre.
+- **Aluno com dois aparelhos em versões diferentes:** a 1.12.411 lê o dado novo sem erro, mas descarta os itens que não conhece ao gravar. Ao voltar para a 1.12.412 no aparelho em que foram comprados, eles são devolvidos.
+
+**Limites:**
+- A roupa não aparece nas poses especiais compradas, que são outra ilustração: só na pose original e no jogo. O aplicativo avisa.
+- O filhote de capivara é desenhado sentado; no jogo ele usa o corpo do adolescente, menor.
+- Sem som, de propósito: o pet não disputa o áudio com o alarme do descanso.
+- A loja inteira, fora a comida, custa 2.330 moedas, ou 24 treinos: quem treina três vezes por semana compra tudo em cerca de dois meses.
+
+**Testes** (dados fictícios, sem rede; **Xiaomi e iPhone não testados**, e a fluidez só dá para julgar no celular):
+- **Novos:** `equipe/testes/navegador/pet-jogavel-412/pet-jogavel-chrome.cjs` 83/83 no pacote (cartão de 320 a 412 px, compra, roupa, comida, bola, carinho, botão voltar, troca de conta, versão anterior, pose especial, sem WebGL, painel do professor, desenhos iguais) e `pet-jogavel-webkit.py` 27/27 no motor do Safari (gato, lobo e capivara). `tools/pet-jogavel/prova/testa-modelo.cjs` 24/24 e `recorte.cjs`: as 48 ilustrações remontadas a partir das peças diferem em no máximo 0,93%.
+- **Peso:** abre em 2 a 2,7 s com o processador simulado 4 vezes mais lento; menos de 4 ms de processamento por quadro com ele 6 vezes mais lento, sem contar a placa de vídeo.
+- **Obrigatórios:** verificador aprovado; autoteste 46/46; mecanismo real aprovado; sincronização e marcas de exclusão 33/33; oficiais 18/18; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno aprovada; montagem do site 13/13; manifesto, inventário e raiz (124 arquivos) conferem. O convite do pet (1.12.348) continua aprovado.
+
+**Instalar (depois de assinado):** no app do professor, backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.412. **Os alunos só recebem quando o site for publicado** com esta versão (hoje está na 1.12.402): Actions → “Publicar site do aluno” → `1.12.412`. Para eles, só o pet muda: da 1.12.402 à 1.12.411 as três páginas do aluno são idênticas. **Reverter:** “Restaurar versão anterior” no app do professor; no site, publicar de novo a `1.12.402`. Moedas e casas ficam; os itens novos somem enquanto a versão antiga estiver em uso.
+
+**Conferir no celular antes de publicar para os alunos:** se anda liso, se abre em poucos segundos e se carinho e bola respondem bem ao dedo.
+
 ## 23/12/2026 (Claude) · Registro: “Marcar pago”, Inativos e treino do presencial validados pelo Tiago
 
 - **Evidência:** quatro prints do Tiago, de 23/12/2026 às 17:19 e 17:20, e a confirmação dele em seguida: “ele pagou foi desbloqueado na hora tá tudo certo perfeito”. Os prints não entram no repositório, porque mostram alunos.

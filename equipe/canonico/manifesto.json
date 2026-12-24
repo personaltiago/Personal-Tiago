@@ -122,6 +122,7 @@
   "AgendaPersonal-1.12.402-Evolucao-Por-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2127,6 +2128,23 @@
     "publicado": "não se aplica: só o app do professor muda; o site dos alunos continua na 1.12.402. A página presencial no ar desde 23/12/2026 às 21:06 UTC (#382, execução 51437944135, SHA-256 05cf62ac831fe941cae8095a5958a37d106a01a104551b95af91924ec9ef03ef) é montada sobre ele.",
     "instalado": "sim: Tiago, 23/12/2026: “eu já instalei no verde”, em resposta à pergunta se já tinha instalado a 1.12.411 no app do professor (print de 23/12/2026 às 19:11: “Versão instalada: 1.12.411”; não disse se usa o app em mais de um aparelho).",
     "validado": "em parte: no Xiaomi do Tiago, prints de 23/12/2026 às 17:19 e 17:20: marcar pago no APK, sair do app e já encontrar o aluno de volta no presencial. À noite, sem print: treino e pesos do presencial chegaram ao APK, e o que ele muda no APK chega ao presencial. Falta: treino finalizado com a tela apagada em seguida (não relatado), atraso e aula mudados no APK (não relatados um a um), e engasgos com o app parado. Testes automáticos e Chromium aprovados."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.412",
+   "sequencia": 518,
+   "arquivo": "AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json",
+   "sha256": "8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec",
+   "origem": "main",
+   "titulo": "Brincar com o pet",
+   "status": {
+    "proposto": "sim: Claude, 23/12/2026, pacote completo 1.12.412/518 montado da referência 1.12.411/517. Pet jogável: botão Brincar no cartão do pet (aluno e professor), comida, bolas, roupas e acessórios comprados com as moedas dos treinos, e a roupa também no cartão da tela inicial. Muda cinco blocos do pet em index.html e um em professor.html; nascem ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); avaliacoes.html não muda. As ilustrações do pet são as mesmas da 1.12.411. Pedido do Tiago: \"eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável\". 22.402.301 bytes, SHA-256 8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec. Gerador tools/gerar-412.cjs.",
+    "aprovado": "sim: Tiago, 23/12/2026: \"aprova o 386\", depois de avisado de que aprovar mescla o PR e assina o pacote. PR #386. No mesmo dia decidiu a bola de tênis: \"pode deixar a bola de tênis grátis\". Não disse se testou a prévia no celular.",
+    "assinado": "não.",
+    "publicado": "não. Muda o app do aluno: depois de assinado, o site dos alunos (hoje na 1.12.402) também precisa ser publicado para eles receberem.",
+    "instalado": "não.",
+    "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
    }
   }
  ],
@@ -10805,6 +10823,92 @@
    "depende_de": [
     "base-1.12.273",
     "pacote-1-12-410-sincronizacao-mais-leve"
+   ]
+  },
+  {
+   "id": "pacote-1-12-412-brincar-com-o-pet",
+   "titulo": "Brincar com o pet",
+   "tipo": "pacote-completo",
+   "versao": "1.12.412",
+   "sequencia": 518,
+   "arquivo": "AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-mascot-css",
+     "area": "pets",
+     "antes": "9749eb790d07cfd19a56159fcc1218c1a235d9ab2c3960cf5f546baa24c1b336",
+     "depois": "f38b442407e8cf37d0395981d0addc74910459e490f2e0a25f0dbe0745e103ff"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-mascot-model",
+     "area": "pets",
+     "antes": "9dd93059982ae99e293ed74b0e7fa6c4ab5e7e3a355c49d448a7da8bc85c741d",
+     "depois": "7176665a77a51d8e4f2969f73ba2828024e16130f1b7820906fbb181a91351fa"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-mascot-art",
+     "area": "pets",
+     "antes": "ac4dc6fb4eb3b0901907435bd6b0e6cd8170c8c74d69b29deddd6f767d20c5b3",
+     "depois": "5844ee14041fea22a734c9b9cfa270712b9d6fef2b953780cf6a53866b6d4171"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-teacher-mascot",
+     "area": "pets",
+     "antes": "10e358b24c3aab5813aeb0d90fa8c653bf9a68e5e979c818e58b6aa90f911be4",
+     "depois": "5f51b74cfe88a9cc07ff1c729e0f69db7186bb7ae11fbe544cdfea4a455d0f18"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-student-mascot",
+     "area": "pets",
+     "antes": "73a2328cc98a101363076571a10146d76e0f25ee507f97e3138f29ef3e5550ce",
+     "depois": "b93949ec530396c1077a0ca42fa0f37ff09b9221733b466b63f36de0e150caa1"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-pet-jogo",
+     "area": "geral",
+     "antes": null,
+     "depois": "4954274dc4f66320bee64b1ae86b6108459e5cd505e40ec274d8c76f7b85a625"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "54fdaa8ed39be1335397e875ea5fe1a31c07fe5109aa9182ee6f27f875f723ab",
+     "depois": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-teacher-mascot-card-css",
+     "area": "pets",
+     "antes": "2cf2d67e7d8a5bb4c808cd7013c9e41ca456841991712b9480fd87acb293cde1",
+     "depois": "dce78f0088c151001b317861b9e07ff2f8e3b610829c575dfd79d695ab61bb97"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-pet-jogo-runtime",
+     "area": "geral",
+     "antes": null,
+     "depois": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "86d79bde7e2a70cc86b47ac13a3a33df536ba32d8fd7ddeb809e774e2d7dae7e",
+     "depois": "773c0200e707a3fc85e8d1fbc074416215c525d616e6cc1cb56892f4c3da0545"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-286-recados-no-modo-claro",
+    "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt",
+    "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
    ]
   }
  ],
