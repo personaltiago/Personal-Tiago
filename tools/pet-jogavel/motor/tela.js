@@ -192,9 +192,9 @@ const AP_PET_JOGO = (() => {
     }
     function abreGaveta(k) {
       if (!C || gaveta === k) return fechaGaveta(); calaRecado(); const vinha = gaveta; gaveta = k; escolhido = ''; desfazProva(); lista.scrollLeft = 0; pintaLista(); gavetaEl.hidden = false; if (!vinha) requestAnimationFrame(() => gavetaEl.classList.remove('sai'));
-      raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); op.quieto = k === 'roupas'; C.acorda(); if (k === 'roupas' && !comendo) C.livre(); C.mostra(k === 'roupas'); C.zoom(k === 'roupas' ? 1.42 : 1); mede();
+      raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); op.quieto = k === 'roupas'; C.acorda(); if (k === 'roupas' && !comendo) C.livre(); C.mostra(k === 'roupas'); C.atende(k !== 'roupas'); C.zoom(k === 'roupas' ? 1.42 : 1); mede();
     }
-    function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 900); gaveta = ''; escolhido = ''; desfazProva(); op.quieto = false; gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); C?.mostra(false); C?.zoom(1); mede(); }
+    function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 900); gaveta = ''; escolhido = ''; desfazProva(); op.quieto = false; gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); C?.mostra(false); C?.atende(false); C?.zoom(1); mede(); }
     function desfazProva() { if (prova) { prova = ''; if (C) vestir(roupaDe()); } }
     function escolhe(id) {
       escolhido = id; if (gaveta === 'roupas') { prova = meu(id) ? '' : id; if (!usando(id)) setTimeout(() => { if (vivo && escolhido === id) { vestir(roupaDe(id)); C?.festeja(false); } }, 20); if (meu(id) && !usando(id)) return usa(id); if (usando(id)) vestir(roupaDe()); }

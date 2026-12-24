@@ -30,9 +30,9 @@ const AP_PET_MEXE = (() => {
     const e = {v: 0, w: 0, fase: .05, gal: 0, molaY: 0, molaV: 0, deita: 0, senta: 0, baixa: 0, cab: [0, 0, 0], abana: 0, faseR: 0, rabo: [0, 0], raboV: 0, mexendo: 0, tempo: 0, desce: 0, riso: CALADO ? 0 : 1, labio: 0, pernas, J, ALTO};
     // poses de parado calculadas no próprio corpo: quadril no chão ao sentar, barriga no chão ao deitar, ombro baixo ao comer
     const iL = ix.lombo, iQ = ix.quadril, iP = ix.peito, L0 = P[iL], rx = (v, a) => [v[0], v[1] * cos(a) - v[2] * sin(a), v[1] * sin(a) + v[2] * cos(a)], capi = m.especie === 'capybara', omb = pernas[2].R[0], alcF = (pernas[2].L[0] + pernas[2].L[1]) * .985 + pernas[2].R[2][1];
-    const POSE = {senta: {fq: capi ? -.10 : -.22, fp: capi ? .10 : .26, z: 0}, deita: {pit: capi ? -.03 : -.06, fq: 0, fp: 0, z: 0}, come: {pit: .44, fq: -.06, fp: .10, z: 0}};
+    const POSE = {senta: {fq: capi ? -.10 : -.22, fp: capi ? .10 : .26, z: 0}, deita: {pit: capi ? -.03 : -.06, fq: 0, fp: 0, z: 0}, come: {wolf: {pit: .42, fq: -.06, fp: .10, z: .17, omb: .42}, kitten: {pit: .20, fq: -.04, fp: .10, z: .13, omb: .34}, capybara: {pit: .36, fq: -.04, fp: .08, z: .15, omb: .38}}[m.especie]};
     { const F = m.fundos, q = sub(F[2], L0), A = POSE.senta; let best = -.2; for (let a = -1.02; a < -.2; a += .02) { const L = F[2][3] * .93 + .03 - rx(q, a + A.fq)[1], om = L + rx(sub(omb, L0), a + A.fp)[1]; if (om <= alcF * .97) { best = a; break; } } A.pit = best; A.y = F[2][3] * .93 + .03 - rx(q, best + A.fq)[1] - L0[1]; const om = rx(sub(omb, L0), best + A.fp)[2], hz = rx(q, best + A.fq)[2]; A.z = omb[2] - om - L0[2] - .03 * ALTO; A.mao = -.16 * ALTO; A.pe = L0[2] + A.z + hz + (capi ? .52 : .40) * (pernas[0].L[2] + .55) - pernas[0].pe[2];
-      const D = POSE.deita; D.y = .07 - min(...F.map(f => L0[1] + rx(sub(f, L0), D.pit)[1] - f[3] * .96)); const C = POSE.come; C.y = omb[1] * (capi ? .50 : .45) - rx(sub(omb, L0), C.pit + C.fp)[1] - L0[1]; }
+      const D = POSE.deita; D.y = .07 - min(...F.map(f => L0[1] + rx(sub(f, L0), D.pit)[1] - f[3] * .96)); const C = POSE.come; C.z *= ALTO; C.y = omb[1] * C.omb - rx(sub(omb, L0), C.pit + C.fp)[1] - L0[1]; } // comendo: o gato agacha inteiro; lobo e capivara abaixam o peito; todos inclinam o corpo para a frente e as patas ficam onde estão
     const poeOsso = (i, g, t) => { G[i] = g; T[i] = t; const r = mv(g, P[i]), o = i * 12; for (let k = 0; k < 3; k++) { sai[o + k * 4] = g[k * 3]; sai[o + k * 4 + 1] = g[k * 3 + 1]; sai[o + k * 4 + 2] = g[k * 3 + 2]; sai[o + k * 4 + 3] = t[k] - r[k]; } };
     const filho = (i, pai, g) => poeOsso(i, g, som(T[pai], mv(G[pai], sub(P[i], P[pai]))));
     const ponto = (i, p) => som(T[i], mv(G[i], sub(p, P[i]))); // ponto do bicho parado levado pelo osso i
@@ -64,7 +64,7 @@ const AP_PET_MEXE = (() => {
       let pit = lento * .012 * sin(2 * F + 1) + rapido * J.molejo * -.13 * cos(F - TAU * .34) + (c.noAr ? lim(-c.vAlt * .035, -.20, .16) : 0), rol = lento * .028 * sin(F + .6), flex = rapido * J.molejo * cos(F - TAU * .93) * .20 + (c.noAr ? .12 : 0) - (c.agacha || 0) * .10, gir = lento * .035 * sin(F + 2.0);
       const curva = lim(e.w * .16, -.26, .26); // a coluna entra na curva antes do quadril
       // deitar, sentar, comer
-      const qs = q * (1 - dt_) * (1 - sn), PS = POSE.senta, PD = POSE.deita, PC = POSE.come; pit += PS.pit * sn + PD.pit * dt_ + PC.pit * qs; y += PS.y * sn + PD.y * dt_ + PC.y * qs; flex += PS.fq * sn + PC.fq * qs; const flexP = PS.fp * sn + PC.fp * qs, zc = PS.z * sn;
+      const qs = q * (1 - dt_) * (1 - sn), PS = POSE.senta, PD = POSE.deita, PC = POSE.come; pit += PS.pit * sn + PD.pit * dt_ + PC.pit * qs; y += PS.y * sn + PD.y * dt_ + PC.y * qs; flex += PS.fq * sn + PC.fq * qs; const flexP = PS.fp * sn + PC.fp * qs, zc = PS.z * sn + PC.z * qs;
       const base = eul(pit, 0, rol); poeOsso(iL, base, [0, P[iL][1] + y, P[iL][2] + zc]);
       { const g2 = m3(base, eul(flex, -curva * .7 - gir, 0)); poeOsso(iQ, g2, som(T[iL], mv(g2, sub(P[iQ], P[iL])))); } filho(iP, iL, m3(base, eul(-(flex - PS.fq * sn - PC.fq * qs) * .55 + flexP, curva * .7 + gir * .8, 0)));
       // ------------ pernas: junta por junta, a partir da pata
@@ -78,7 +78,7 @@ const AP_PET_MEXE = (() => {
         const muda = (k, x, z) => { const l = k * (1 - k) * 4; alvo = [mix(alvo[0], x, k), alvo[1] + l * .07 * ALTO, mix(alvo[2], z, k)]; };
         if (dt_ > .001) { if (tr) muda(dt_, p.pe[0] * 1.30 + p.sg * .12, p.pe[2] + .17 * ALTO); else muda(dt_, p.pe[0] * .92, p.pe[2] + .42 * ALTO); }
         if (sn > .001) { if (tr) { muda(sn, p.pe[0] * 1.22 + p.sg * .08, p.pe[2] + PS.pe); yaw += p.sg * .26 * sn; } else muda(sn, p.pe[0] * .92, p.pe[2] + PS.mao); }
-        if (qs > .001 && !tr) alvo = [mix(alvo[0], p.pe[0] * 1.12, qs), alvo[1], alvo[2] + .13 * ALTO * qs];
+        if (qs > .001 && !tr) alvo = [mix(alvo[0], p.pe[0] * 1.14, qs), alvo[1], alvo[2]];
         const chao = alvo[1] < .02; if (tr) {
           const [iC, iN, iF, iD] = p.b, ab = suave(.0, -.42, rel) * (chao ? 1 : .4) * lim(anda, 0, 1); let beta = (p.ar && !c.noAr ? mix(.55, -.15, p.k) * lim(anda, 0, 1) : -rel * (rel < 0 ? 1.25 : .6)) + e.molaY / ALTO * 1.1 - 1.05 * dt_ - 1.08 * sn - .25 * qs + (c.noAr ? mix(.55, -.1, suave(.5, -4, c.vAlt || 0)) : 0); const dedo = chao ? ab * .55 : pa;
           const Rd = eul(dedo, yaw, 0), D = som(alvo, mv(Rd, sub(p.R[3], [p.pe[0], 0, p.pe[2]]))); if (dedo && chao) D[1] += sin(dedo) * m.pes.dedo * .5; const Rf = eul(beta, yaw, 0), H = sub(D, mv(Rf, p.v[2])), polo = mv(Rb, [p.sg * (.22 + .5 * dt_ + .30 * sn), 0, 1]);
@@ -94,7 +94,7 @@ const AP_PET_MEXE = (() => {
       const iN = ix.pescoco, iC = ix.cabeca; let hy = 0, hx = 0; if (c.olha) { const h = som(ponto(iP, P[iC]), [0, .55 * s, .1]), d = sub(c.olha, h); hy = lim(atan2(d[0], d[2]), -1.15, 1.15) * (c.quantoOlha ?? 1); hx = lim(-atan2(d[1], Math.hypot(d[0], d[2])), -.50, .75) * (c.quantoOlha ?? 1); }
       const X = c.extra || {}, H = e.cab, ex = X.cab || [0, 0, 0]; H[0] = per(H[0], hx + lento * .015 * sin(2 * F) + ex[0], 6, dt); H[1] = per(H[1], hy + curva * .9 + ex[1], 5.5, dt); H[2] = per(H[2], ex[2] - curva * .25 + hy * .05, 6, dt);
       const nx = H[0] * .45 + rapido * -.06 * cos(F - TAU * .34) + resp * .010, dorme = per(e.dormeV || 0, c.dorme ? 1 : 0, 2.2, dt) , cx = H[0] * (1 - .75 * q) + q * mix(1.12, .95, dt_) + dorme * dt_ * .16; e.dormeV = dorme;
-      filho(iN, iP, eul(pit * (.45 - .20 * sn) + nx + q * 1.18 + rapido * .10 + dorme * dt_ * 1.12, H[1] * .42, H[2] * .4)); filho(iC, iN, eul(cx, H[1], H[2]));
+      filho(iN, iP, eul(pit * (.45 - .20 * sn) + nx + q * 1.36 + rapido * .10 + dorme * dt_ * 1.12, H[1] * .42, H[2] * .4)); filho(iC, iN, eul(cx, H[1], H[2]));
       e.riso = per(e.riso, c.riso ?? (CALADO ? 0 : 1), 9, dt); { const a = (c.boca || 0) + FECHA * (1 - e.riso); e.labio = lim(a / FECHA, 0, 1); filho(ix.mandibula, iC, m3(G[iC], eul(a * PI / 180, 0, 0))); }
       const oe = X.orelha || [0, 0], atrasO = rapido * .30 + q * .06; for (const [k, sg] of [['orelhaE', 1], ['orelhaD', -1]]) { const a = oe[sg > 0 ? 0 : 1], vib = rapido * .07 * sin(F + 1 + sg * .4) + lento * .02 * sin(2 * F + sg); filho(ix[k], iC, m3(G[iC], eul(-(atrasO + vib + a * .8), a * .35 * sg, -(atrasO * .35 + a * .25) * sg))); }
       // ------------ rabo: abana com atraso de junta em junta e sente a virada do corpo
@@ -104,10 +104,12 @@ const AP_PET_MEXE = (() => {
       return sai;
     }
     const cabeca = p => ponto(ix.cabeca, p);
-    // tabela: abaixar 0..1 -> altura e avanço da boca com o bicho parado
-    const TAB = []; { const x = criar.medindo ? null : (criar.medindo = 1, criar(m)); criar.medindo = 0; if (x) for (let i = 0; i <= 10; i++) { x.e.baixa = i / 10; for (let j = 0; j < 40; j++) x.passa(.05, {v: 0, w: 0, corre: 0, baixa: i / 10}); const b = x.cabeca(m.bocaP); TAB.push([i / 10, b[1], b[2]]); } }
-    const abaixa = h => { for (let i = 1; i < TAB.length; i++) if (TAB[i][1] <= h) { const a = TAB[i - 1], b = TAB[i], k = lim((a[1] - h) / (a[1] - b[1] || 1), 0, 1); return [mix(a[0], b[0], k), mix(a[2], b[2], k)]; } const u = TAB[TAB.length - 1]; return [1, u[2]]; };
-    return {e, m, passa, abaixa, TAB, POSE, ossos: sai, ponto: (nome, p) => ponto(ix[nome], p), cabeca, pernas, G, T, ix, pouso(v) { e.molaV = min(e.molaV, -v); }, zera() { for (const p of pernas) { p.p = [p.pe[0] + p.of[0], 0, p.pe[2] + p.of[1]]; p.yaw = 0; p.ar = 0; } }};
+    // ponta do focinho com a cabeça baixa: o ponto do meio do rosto que chega primeiro à comida
+    const ponta = m.bocaP.slice(); { const q = m.campos && m.campos.pos, E = m.esc; let k = -1e9; if (q) for (let i = 0; i < q.length; i += 3) { const y = q[i + 1] / E, z = q[i + 2] / E, d = z * .90 - y * .436; if (q[i] / E < .10 * s && y > O[1] - 1.2 * s && y < O[1] && z > O[2] && d > k) { k = d; ponta[1] = y; ponta[2] = z; } } }
+    // tabela: abaixar 0..1 -> altura e avanço da boca e da ponta do focinho com o bicho parado
+    const TAB = []; { const x = criar.medindo ? null : (criar.medindo = 1, criar(m)); criar.medindo = 0; if (x) for (let i = 0; i <= 10; i++) { x.e.baixa = i / 10; for (let j = 0; j < 40; j++) x.passa(.05, {v: 0, w: 0, corre: 0, baixa: i / 10}); const b = x.cabeca(m.bocaP), f = x.cabeca(ponta); TAB.push([i / 10, b[1], b[2], f[1], f[2]]); } }
+    const abaixa = (h, fuca) => { const j = fuca ? 3 : 1; for (let i = 1; i < TAB.length; i++) if (TAB[i][j] <= h) { const a = TAB[i - 1], b = TAB[i], k = lim((a[j] - h) / (a[j] - b[j] || 1), 0, 1); return [mix(a[0], b[0], k), mix(a[j + 1], b[j + 1], k)]; } const u = TAB[TAB.length - 1]; return [1, u[j + 1]]; };
+    return {e, m, passa, abaixa, ponta, TAB, POSE, ossos: sai, ponto: (nome, p) => ponto(ix[nome], p), cabeca, pernas, G, T, ix, pouso(v) { e.molaV = min(e.molaV, -v); }, zera() { for (const p of pernas) { p.p = [p.pe[0] + p.of[0], 0, p.pe[2] + p.of[1]]; p.yaw = 0; p.ar = 0; } }};
   }
   return {criar, JEITO, eul, m3, mv, tv, som, sub, esc, nrm, pt, comp, lim, mix, suave, per, frac, volta, TAU};
 })();

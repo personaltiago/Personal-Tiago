@@ -1,8 +1,8 @@
 // Desenho em WebGL: pet (com piscada no fragmento), figuras soltas, cenário ampliado com nitidez e o capim que cobre as patas.
 const AP_PET_GL = (() => {
   'use strict';
-  const VS = `attribute vec2 p;attribute vec2 t;uniform vec4 m;uniform vec2 d;uniform vec2 e;uniform float prof;varying vec2 v;
-void main(){v=t;vec2 q=vec2(m.x*p.x-m.y*p.y,m.y*p.x+m.x*p.y)*m.zw+d;gl_Position=vec4(q.x*e.x-1.,1.-q.y*e.y,prof,1.);}`; // prof: só conta quando o desenho confere a profundidade do bicho 3D
+  const VS = `attribute vec2 p;attribute vec2 t;uniform vec4 m;uniform vec2 d;uniform vec2 e;uniform float prof;uniform vec2 inc;varying vec2 v;
+void main(){v=t;vec2 q=vec2(m.x*p.x-m.y*p.y,m.y*p.x+m.x*p.y)*m.zw+d;gl_Position=vec4(q.x*e.x-1.,1.-q.y*e.y,prof+(t.y-inc.y)*inc.x,1.);}`; // prof: só conta quando o desenho confere a profundidade do bicho 3D; inc: a figura inclina para trás (boca do prato)
   // luz do ambiente + rebatida do gramado, que tinge de leve as patas e a barriga
   const FS_PET = `precision highp float;varying vec2 v;uniform sampler2D s;uniform vec4 luz;uniform vec3 chao;uniform vec2 cy;void main(){vec4 c=texture2D(s,v);float k=1.-smoothstep(0.,.42,(gl_FragCoord.y-cy.x)*cy.y);gl_FragColor=vec4(c.rgb*luz.rgb*mix(vec3(1.),chao,k),c.a)*luz.a;}`;
   // pálpebra: desce de cima (piscada) e, no olho feliz, também sobe de baixo; o traço dos cílios fica na borda
@@ -46,7 +46,7 @@ al=1.-smoothstep(1.-fino,1.+fino*.2,r);gl_FragColor=vec4(o*luz.rgb,1.)*al*luz.a;
     const g = canvas.getContext('webgl', op) || canvas.getContext('experimental-webgl', op); if (!g) return null;
     const pet = programa(g, VS, FS_PET), olho = programa(g, VS, FS_OLHO), fig = programa(g, VS, FS_FIG), cena = programa(g, VS, FS_CENA), cap = programa(g, VS, FS_CAPIM), aro = programa(g, VS, FS_ANEL), esf = programa(g, VS, FS_BOLA), vb = g.createBuffer(), ib = g.createBuffer();
     const plano = () => { g.bindFramebuffer(g.FRAMEBUFFER, null); g.activeTexture(g.TEXTURE0); for (let i = 2; i < 8; i++) g.disableVertexAttribArray(i); g.enableVertexAttribArray(0); g.enableVertexAttribArray(1); g.disable(g.CULL_FACE); g.disable(g.DEPTH_TEST); g.depthMask(true); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); }; plano();
-    let W = 1, H = 1, prof = 0;
+    let W = 1, H = 1, prof = 0, alto = null;
     // quadrilátero x,y (canto) w,h com o programa já em uso
     const placa = (u, x, y, w, h, uv, vira) => { const a = vira < 0 ? uv[2] : uv[0], c = vira < 0 ? uv[0] : uv[2], P = [x, y, a, uv[1], x + w, y, c, uv[1], x, y + h, a, uv[3], x + w, y + h, c, uv[3]]; quad.set(P); g.uniform4f(u.m, 1, 0, 1, 1); g.uniform2f(u.d, 0, 0); g.uniform2f(u.e, 2 / W, 2 / H); g.uniform1f(u.prof, prof); g.bindBuffer(g.ARRAY_BUFFER, vb); g.bufferData(g.ARRAY_BUFFER, quad, g.DYNAMIC_DRAW); g.vertexAttribPointer(0, 2, g.FLOAT, false, 16, 0); g.vertexAttribPointer(1, 2, g.FLOAT, false, 16, 8); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, ib); g.bufferData(g.ELEMENT_ARRAY_BUFFER, qi, g.DYNAMIC_DRAW); g.drawElements(g.TRIANGLES, 6, g.UNSIGNED_SHORT, 0); };
     const quad = new Float32Array(16), qi = new Uint16Array([0, 1, 2, 1, 3, 2]);
@@ -56,9 +56,10 @@ al=1.-smoothstep(1.-fino,1.+fino*.2,r);gl_FragColor=vec4(o*luz.rgb,1.)*al*luz.a;
       limpa(r = 0, v = 0, b = 0, a = 0) { g.clearColor(r, v, b, a); g.clear(g.COLOR_BUFFER_BIT | (cubo ? g.DEPTH_BUFFER_BIT : 0)); },
       plano, // depois do 3D, volta ao desenho plano
       // z: profundidade do bicho 3D (de AP_PET_BICHO.prof); o que estiver mais perto que isso cobre o desenho. null desliga
-      fundo(z) { if (z === null) { g.disable(g.DEPTH_TEST); prof = 0; } else { g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); prof = z; } g.depthMask(z === null); },
+      // `topo`: profundidade na borda de cima da próxima figura, quando ela não é um cartão em pé
+      fundo(z, topo = null) { alto = topo; if (z === null) { g.disable(g.DEPTH_TEST); prof = 0; } else { g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); prof = z; } g.depthMask(z === null); },
       // textura num quadrilátero qualquer da tela (sombra deitada no chão): cantos 0,0 · 1,0 · 0,1 · 1,1
-      quadra(tex, p, luz) { g.useProgram(fig.p); g.uniform4f(fig.u.m, 1, 0, 1, 1); g.uniform2f(fig.u.d, 0, 0); g.uniform2f(fig.u.e, 2 / W, 2 / H); g.uniform1f(fig.u.prof, prof); g.uniform4fv(fig.u.luz, luz); g.bindTexture(g.TEXTURE_2D, tex); for (let i = 0; i < 4; i++) { quad[i * 4] = p[i][0]; quad[i * 4 + 1] = p[i][1]; quad[i * 4 + 2] = i & 1; quad[i * 4 + 3] = i >> 1; } g.bindBuffer(g.ARRAY_BUFFER, vb); g.bufferData(g.ARRAY_BUFFER, quad, g.DYNAMIC_DRAW); g.vertexAttribPointer(0, 2, g.FLOAT, false, 16, 0); g.vertexAttribPointer(1, 2, g.FLOAT, false, 16, 8); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, ib); g.bufferData(g.ELEMENT_ARRAY_BUFFER, qi, g.DYNAMIC_DRAW); g.drawElements(g.TRIANGLES, 6, g.UNSIGNED_SHORT, 0); },
+      quadra(tex, p, luz) { g.useProgram(fig.p); g.uniform4f(fig.u.m, 1, 0, 1, 1); g.uniform2f(fig.u.d, 0, 0); g.uniform2f(fig.u.e, 2 / W, 2 / H); g.uniform1f(fig.u.prof, prof); g.uniform2f(fig.u.inc, 0, 0); g.uniform4fv(fig.u.luz, luz); g.bindTexture(g.TEXTURE_2D, tex); for (let i = 0; i < 4; i++) { quad[i * 4] = p[i][0]; quad[i * 4 + 1] = p[i][1]; quad[i * 4 + 2] = i & 1; quad[i * 4 + 3] = i >> 1; } g.bindBuffer(g.ARRAY_BUFFER, vb); g.bufferData(g.ARRAY_BUFFER, quad, g.DYNAMIC_DRAW); g.vertexAttribPointer(0, 2, g.FLOAT, false, 16, 0); g.vertexAttribPointer(1, 2, g.FLOAT, false, 16, 8); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, ib); g.bufferData(g.ELEMENT_ARRAY_BUFFER, qi, g.DYNAMIC_DRAW); g.drawElements(g.TRIANGLES, 6, g.UNSIGNED_SHORT, 0); },
       textura(fonte, mip) { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, fonte);
         for (const e of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, e, g.CLAMP_TO_EDGE);
         g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR); if (mip) g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, mip ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR); return t; },
@@ -83,7 +84,7 @@ al=1.-smoothstep(1.-fino,1.+fino*.2,r);gl_FragColor=vec4(o*luz.rgb,1.)*al*luz.a;
       figura(tex, x, y, w, h, ang = 0, uv = [0, 0, 1, 1], luz = [1, 1, 1, 1], vira = 1) {
         g.useProgram(fig.p); const c = Math.cos(ang), s = Math.sin(ang), hw = w / 2, hh = h / 2, P = [[-hw, -hh, uv[0], uv[1]], [hw, -hh, uv[2], uv[1]], [-hw, hh, uv[0], uv[3]], [hw, hh, uv[2], uv[3]]];
         for (let i = 0; i < 4; i++) { const q = P[i], X = q[0] * vira; quad[i * 4] = X * c - q[1] * s; quad[i * 4 + 1] = X * s + q[1] * c; quad[i * 4 + 2] = q[2]; quad[i * 4 + 3] = q[3]; }
-        g.uniform4f(fig.u.m, 1, 0, 1, 1); g.uniform2f(fig.u.d, x, y); g.uniform2f(fig.u.e, 2 / W, 2 / H); g.uniform1f(fig.u.prof, prof); g.uniform4fv(fig.u.luz, luz); g.bindTexture(g.TEXTURE_2D, tex);
+        g.uniform4f(fig.u.m, 1, 0, 1, 1); g.uniform2f(fig.u.d, x, y); g.uniform2f(fig.u.e, 2 / W, 2 / H); g.uniform1f(fig.u.prof, prof); g.uniform2f(fig.u.inc, alto === null ? 0 : (prof - alto) / (uv[3] - uv[1]), uv[3]); g.uniform4fv(fig.u.luz, luz); g.bindTexture(g.TEXTURE_2D, tex);
         g.bindBuffer(g.ARRAY_BUFFER, vb); g.bufferData(g.ARRAY_BUFFER, quad, g.DYNAMIC_DRAW); g.vertexAttribPointer(0, 2, g.FLOAT, false, 16, 0); g.vertexAttribPointer(1, 2, g.FLOAT, false, 16, 8); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, ib); g.bufferData(g.ELEMENT_ARRAY_BUFFER, qi, g.DYNAMIC_DRAW); g.drawElements(g.TRIANGLES, 6, g.UNSIGNED_SHORT, 0);
       }
     };

@@ -131,8 +131,8 @@ const AP_PET_TRAJE = (() => {
     band: {_: {k: 1, testa: .70, lado: .16, nuca: .02}, capybara: {k: .95, testa: .80, lado: .20, nuca: .04}},
     bow: {_: {k: 1, a: -.62, e: .98}, capybara: {k: .95, a: -.62, e: .90}},
     shades: {_: {d: 1.10, L: .275, y: .015, z: .010, az: .95, ponte: 0}, 'wolf/baby': {d: 1.12, L: .300, y: .01, z: .010, az: .95, ponte: 0}, 'kitten/baby': {d: 1.12, L: .300, y: .01, z: .010, az: .95, ponte: 0}, capybara: {d: 1.06, L: .285, y: .015, z: .050, az: 1.05, ponte: 0}, 'capybara/adult': {d: 1.10, L: .235, y: .02, z: .075, az: 1.15, ponte: .04}},
-    bandana: {_: {k: .80, y: 0}, capybara: {k: .92, y: -.04}, 'capybara/adult': {k: 1.0, y: -.10}},
-    bowtie: {_: {k: .84, y: -.02}, capybara: {k: .96, y: -.10}, 'capybara/adult': {k: 1.12, y: -.20}, 'wolf/adult': {k: 1.0, y: -.06}, 'kitten/adult': {k: .92, y: -.05}},
+    bandana: {_: {k: .80, y: 0}, 'wolf/baby': {k: .66, y: 0}, 'kitten/baby': {k: .64, y: 0}, 'capybara/baby': {k: .78, y: -.04}, capybara: {k: .92, y: -.04}, 'capybara/adult': {k: 1.0, y: -.10}},
+    bowtie: {_: {k: .84, y: -.02}, capybara: {k: .96, y: -.10}, 'capybara/teen': {k: 1.04, y: -.26}, 'capybara/baby': {k: .92, y: -.36}, 'capybara/adult': {k: 1.12, y: -.20}, 'wolf/adult': {k: 1.0, y: -.06}, 'kitten/adult': {k: .92, y: -.05}},
     medal: {_: {k: .84, y: 0}, 'wolf/baby': {k: .76, y: 0, desce: .30}, 'kitten/baby': {k: .78, y: 0, desce: .32}, 'capybara/baby': {k: .84, y: -.04, desce: .40}, capybara: {k: .92, y: -.04}, 'capybara/adult': {k: 1.05, y: -.10}, 'wolf/adult': {k: 1.0, y: 0}, 'kitten/adult': {k: .95, y: 0}},
     capuz: {_: {k: .80}, 'wolf/adult': {k: 1.0}, 'kitten/adult': {k: .92}, 'capybara/adult': {k: .92}}
   };

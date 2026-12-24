@@ -7,7 +7,7 @@ const AP_PET_PINTORES = (() => {
 float perto_olho(float x,float y){return 1.-passo(1.15,1.75,length((vec2(x,y)-ol.xy)/(ol.zw+vec2(.05,.06))));}
 float traco(float v,float m,float w){return 1.-passo(m-w,m+w,abs(v));}
 void cara(inout vec3 b,vec3 l,float x,float y,float z,float yf){float de=(1.-passo(.012,.024,A.x))*(oB_.y>.1&&tr.x>.9?passo(-.02,.05,y-oB_.y-.075+j*.10+(x-oB_.x)*.12):1.);vec3 pele=mix(cor[4]*.82,cor[4]*1.03,passo(.45,1.0,y)*.6+passo(.62,.95,x)*.4);b=mix(b,pele,de);liso=max(liso,de);float bo=1.-passo(.006,.016,A.y);b=mix(b,cor[5]*.62,bo);liso=max(liso,bo);}
-float peitoral(vec3 p,float a0,float a1,float a2){float x=abs(p.x),fi=degrees(atan(x,p.z-md.z)),t=(p.y-md.x)/(md.y-md.x),lim=mix(a0,a1,passo(.08,.72,t))+a2*passo(.82,1.12,t);return passo(-7.,7.,lim-fi+j*13.)*step(md.x-.02,p.y)*step(md.z-.34,p.z);}`;
+float peitoral(vec3 p,float a0,float a1,float a2){float x=abs(p.x),fi=degrees(atan(x,p.z-md.z)),t=(p.y-md.x)/(md.y-md.x),lim=mix(a0,a1,passo(.08,.72,t))+a2*passo(.82,1.12,t);return passo(-7.,7.,lim-fi+j*13.)*passo(md.x-.04,md.x+.26,p.y+j*.10)*step(md.z-.34,p.z);}`;
   return {
   wolf: COMUM + `
 vec3 marca(vec3 p){float w=0.;vec3 g=cor[0];

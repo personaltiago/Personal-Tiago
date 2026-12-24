@@ -97,10 +97,10 @@ const AP_PET_CENA = (() => {
 
     const folga = (u, v) => { const q = naArea(lugar, u, v, .012); return hypot(q[0] - u, q[1] - v); };
     // quanto baixar a cabeça para a boca chegar à altura h (mundo), e a que distância do corpo ela fica
-    const alcance = (it, h) => pet.mexe.abaixa(h / ku(it.v));
-    const alturaDe = it => it.tipo === 'comida' ? it.c.h * fundo(lugar, it.v) * mistura(.46, .66, it.resta) : it.alt + it.c.raio * fundo(lugar, it.v);
+    const alcance = (it, h) => pet.mexe.abaixa(h / ku(it.v), it.tipo === 'comida'); // na comida quem chega é a ponta do focinho; na bola, a boca
+    const alturaDe = it => it.tipo === 'comida' ? it.c.w * fundo(lugar, it.v) * mistura(.10, .23, it.resta) : it.alt + it.c.raio * fundo(lugar, it.v);
     // centro do prato no chão: a figura é desenhada a partir da borda da frente
-    const centro = it => it.tipo === 'comida' ? it.v - it.c.w * fundo(lugar, it.v) * .36 * sin(inclina(it.v)) : it.v;
+    const centro = it => it.tipo === 'comida' ? it.v - it.c.w * fundo(lugar, it.v) * .31 * sin(inclina(it.v)) : it.v;
     function servir(comida, u, v) { // põe a comida no gramado (de onde o dedo soltou, ou caindo à frente dele) e o bicho vai comer
       const v0 = v; if (u === undefined) { const a = limita(volta(b.psi), -1.45, 1.45), d = 2.9; let m = 1e9; for (let i = -9; i <= 9; i++) { const q = a + i * .17, U = b.u + sin(q) * d * ku(), Y = b.v + cos(q) * d * chao(), n = folga(U, Y) * 40 + abs(i) * .1 + Math.max(0, abs(q) - 1.5) * 3; if (n < m) { m = n; u = U; v = Y; } } }
       [u, v] = naArea(lugar, u, v, .03);
@@ -118,7 +118,7 @@ const AP_PET_CENA = (() => {
       b.come = it; vai(u, y, longe > 5.5, () => { faz('come'); b.mordida = tempo + .75; b.mastiga = 0; }, psi);
     }
     function morde() {
-      const it = b.come; if (!it) return livre(); it.resta = Math.max(0, it.resta - 1 / (it.c.mordidas || 4)); b.mastiga = tempo + .62; b.mordida = tempo + .78; migalhas(5, it.c.cor || [.8, .6, .4], [it.u, it.alt + it.c.h * fundo(lugar, it.v) * .6]);
+      const it = b.come; if (!it) return livre(); it.resta = Math.max(0, it.resta - 1 / (it.c.mordidas || 4)); b.mastiga = tempo + .62; b.mordida = tempo + .78; migalhas(5, it.c.cor || [.8, .6, .4], preso(pet.cabeca(pet.mexe.ponta)));
       if (it.resta <= .01) { b.come = null; const c = it.c; it.some = tempo; b.baixa = 0; b.feliz = tempo + 2.4; b.abana = tempo + 3; faz('contente', 1.9, livre); coracoes(c.favorita ? 7 : 4); if (c.favorita) setTimeout(() => rodando && pula(.9), 420); aviso('comeu', {id: c.id, favorita: !!c.favorita}); }
     }
     function lancar(bola, u, v, alt, vu, vv, va) { let it = itens.find(x => x.tipo === 'bola'); if (!it) it = poe({tipo: 'bola', c: bola, ang: 0}); if (b.segura === it) b.segura = null; Object.assign(it, {u, v, alt, vu, vv, va, parada: false, lancada: tempo}); acorda(); b.deita = b.senta = 0; faz('mira', acaso(.18, .34), () => buscar(it)); return it; }
@@ -134,7 +134,7 @@ const AP_PET_CENA = (() => {
       b.segura = it; b.presa = null; it.pego = tempo; it.parada = true; b.baixa = it.c.empurra ? .62 : 0; b.abana = tempo + 4; aviso('pegou', {});
       faz('nota', .24, () => { const [fu, fv] = lugar.frente, U = limita(cam.u, fu - .12, fu + .12), d = b.u < U ? 1 : -1; vai(U, fv, true, solteBola, d * .42); if (it.c.empurra) b.baixa = .62; });
     }
-    function solteBola() { const it = b.segura; if (!it) return livre(); b.baixa = it.c.empurra ? .7 : .55; faz('solta', .34, () => { const p = pontoBoca(), g = it.c.empurra, r = it.c.raio * fundo(lugar, b.v), [u, v] = noChao(0, 2.0); b.segura = null; Object.assign(it, {u: g ? it.u : p[0], v: g ? it.v : v, alt: g ? 0 : Math.max(.004, v - b.v + p[1] - r), vu: sin(b.psi) * (g ? .16 : .08), vv: .02, va: 0, parada: false}); void u; b.baixa = 0; b.feliz = tempo + 1.4; b.abana = tempo + 5; pula(.7); coracoes(2); aviso('trouxe', {}); faz('espera', 9, livre); }); }
+    function solteBola() { const it = b.segura; if (!it) return livre(); b.baixa = it.c.empurra ? .7 : .55; faz('solta', .34, () => { const p = pontoBoca(), g = it.c.empurra, r = it.c.raio * fundo(lugar, b.v), v = noChao(0, 2.0)[1]; b.segura = null; Object.assign(it, {u: g ? it.u : p[0], v: g ? it.v : v, alt: g ? 0 : Math.max(.004, v - b.v + p[1] - r), vu: sin(b.psi) * (g ? .16 : .08), vv: .02, va: 0, parada: false}); b.baixa = 0; b.feliz = tempo + 1.4; b.abana = tempo + 5; pula(.7); coracoes(2); aviso('trouxe', {}); faz('espera', 9, livre); }); }
 
     // ---- comportamento -----------------------------------------------------------------------------------------
     // anda para onde aponta: velocidade e giro mudam aos poucos, e ele freia antes do ponto
@@ -153,7 +153,7 @@ const AP_PET_CENA = (() => {
       if (b.faz === 'vai' && b.alvo) { if (b.persegue && !b.segura && !b.persegue.parada && !b.persegue.naMao) Object.assign(b.alvo, mirada(b.persegue), {parou: false}); [va, wa] = guia(dt); }
       else {
         if (tempo > b.ate) { const f = b.fim; b.fim = null; if (f) f(); else decide(); }
-        if (b.faz === 'come' && b.come) { const [x, D] = alcance(b.come, alturaDe(b.come)), q = junto(b.come, D); [va, wa] = q; b.baixa = x; if (!q[2] && b.mordida < tempo + .3) b.mordida = tempo + .3; if (tempo > b.mordida) morde(); }
+        if (b.faz === 'come' && b.come) { const [x, D] = alcance(b.come, alturaDe(b.come)), q = junto(b.come, D); [va, wa] = q; b.baixa = x - (b.mastiga > tempo ? .07 : 0); if (!q[2] && b.mordida < tempo + .3) b.mordida = tempo + .3; if (tempo > b.mordida) morde(); }
         else if (b.faz === 'pega' && b.presa) { const it = b.presa, [x, D0] = alcance(it, alturaDe(it)), D = D0 + (it.c.empurra ? it.c.raio * fundo(lugar, it.v) / ku(it.v) * .8 : 0), q = junto(it, D); [va, wa] = q; b.baixa = x; b.perto = q[2] ? b.perto + dt : 0; if (b.perto > .30) { b.fim = null; pegou(it); } }
         else if (b.mostra !== null) wa = limita(volta(b.mostra - b.psi) * 4, -2.6, 2.6); // guarda-roupa: fica de frente para quem escolhe
         else if ((b.faz === 'parado' || b.faz === 'espera' || b.faz === 'contente') && !b.salto && !b.y) { const p = abs(volta(b.psi)); if (p > 1.15 && tempo > b.chamou) b.virando = true; else if (p < .55) b.virando = false; if (b.virando) wa = -Math.sign(volta(b.psi)) * 2.1; } // sem nada para fazer, volta a olhar para você
@@ -166,6 +166,7 @@ const AP_PET_CENA = (() => {
     }
     function decide() {
       if (op.quieto || b.faz === 'carinho') { faz('parado', 2); return; }
+      if (b.atende) { b.deita = b.senta = 0; if (abs(volta(b.psi)) > .62) vira(paraMim(.38), () => faz('parado', 1.6)); else { faz('parado', acaso(1.2, 2.4)); b.abana = tempo + 1.3; } return; } // gaveta de comida ou brinquedo aberta: fica de frente, esperando
       const parado = tempo - b.ativo; if (parado > 26 && !b.segura) { vira(paraMim(.9), () => { b.deita = 1; faz('dorme', acaso(14, 24), livre); }); return; }
       b.deita = b.senta = 0; const s = Math.random();
       if (s < .42) { const v = acaso(l0(), l1()), f = faixa(lugar.area, v), meio = limita(cam.u, f[0], f[1]), larg = W / E() * .44; vai(limita(acaso(meio - larg, meio + larg), f[0], f[1]), v, false); }
@@ -202,7 +203,7 @@ const AP_PET_CENA = (() => {
         if (b.faz === 'carinho') { if (rapido) { if (dedo.regiao === 'nariz') { b.tremeu = tempo + .45; b.piscaEm = tempo; b.feliz = tempo + .8; coracoes(1); faz('contente', .8, livre); } else if (tempo - (dedo.ultToque || -9) < .4) { pula(1); capim(5); b.feliz = tempo + 1; faz('contente', .9, livre); } else { b.feliz = tempo + .9; b.abana = tempo + 1.5; coracoes(1); faz('contente', .9, livre); } dedo.ultToque = tempo; aviso('toque', {regiao: dedo.regiao}); } else { faz('contente', .8, livre); } }
         dedo.regiao = null; return;
       }
-      if (rapido && b.faz !== 'come') { const [u, v] = mundo(x, y); if (b.segura) { const it2 = b.segura; vai(u, v, false, solteBola, limita(b.psi, -.7, .7)); void it2; } else { b.persegue = null; const q = naArea(lugar, u, v, .02); vai(q[0], q[1], distante(q) > 5); marca = {u: q[0], v: q[1], t: tempo}; } }
+      if (rapido && b.faz !== 'come') { const [u, v] = mundo(x, y); if (b.segura) vai(u, v, false, solteBola, limita(b.psi, -.7, .7)); else { b.persegue = null; const q = naArea(lugar, u, v, .02); vai(q[0], q[1], distante(q) > 5); marca = {u: q[0], v: q[1], t: tempo}; } }
     }
     let marca = null; const distante = q => hypot((q[0] - b.u) / ku(), (q[1] - b.v) / chao()); // em unidades do corpo
 
@@ -289,7 +290,8 @@ const AP_PET_CENA = (() => {
       pet.desenha(lugar.luz, lugar.chao, {camadas, pisca: b.pisca || 0, feliz: b.sorri || 0}); G.plano();
       // o que está no gramado confere a profundidade: a pata que está mais perto cobre a tigela, e a tigela cobre o focinho
       const ord = itens.slice().sort((p, q) => p.v - q.v), sf = pet.V.sf, cf = pet.V.cf, prof = it => pet.prof(it.perto != null && it === b.segura ? it.perto : (it.v - b.v) / chao() * cf + (it.tipo === 'bola' ? (it.alt + it.c.raio) / ku() * sf : it.alt / ku() * sf));
-      const poeItem = it => { G.fundo(prof(it)); objeto(it, sombra, S, false); G.fundo(null); }; for (const it of ord) if (it.v < b.v && it !== b.segura) poeItem(it); capimNasPatas(); for (const it of ord) if (it.v >= b.v || it === b.segura) poeItem(it);
+      const {PRATO, BORDA} = AP_PET_OBJETOS, boca = it => { const w = it.c.w * fundo(lugar, it.v) / ku(), z = (it.v - b.v) / chao() - .10 * w, y = it.alt / ku(), f = (y + PRATO.alto * w) * sf + (z + (PRATO.boca - PRATO.pe) * w) * cf, t = f - 2 * PRATO.boca * w * cf; return [pet.prof(y * sf + z * cf), pet.prof(f), pet.prof(f + (t - f) * (1 - BORDA) / (PRATO.tras - BORDA))]; };
+      const poeItem = it => { const p = it.tipo === 'comida' ? boca(it) : null; G.fundo(p ? p[0] : prof(it)); objeto(it, sombra, S, false, p); G.fundo(null); }; for (const it of ord) if (it.v < b.v && it !== b.segura) poeItem(it); capimNasPatas(); for (const it of ord) if (it.v >= b.v || it === b.segura) poeItem(it);
       for (const p of grãos) { const [x, y] = tela(p.u, p.v, p.alt), k = p.em / p.vida, ent = limita(k * 6, 0, 1), a = p.t[0] === 'm' || p.t === 'folha' ? limita((1 - k) * 4, 0, 1) : limita((1 - k) * 2.2, 0, 1) * ent, r = p.r * e * (p.cresce ? (p.cresce === 1 ? Math.sin(Math.min(1, k * 1.15) * Math.PI) : 1 + k * p.cresce) : .55 + .45 * suave(0, .25, k)), c = p.cor, amb = p.t[0] === 'm' || p.t === 'folha' ? lugar.luz : [1, 1, 1]; G.figura(T[p.t], x, y, r * 2 * (p.t === 'folha' ? .6 : 1), r * 2, p.a, undefined, [c[0] * amb[0], c[1] * amb[1], c[2] * amb[2], a]); }
     }
     function capimEm(x, y, w, h, k) { if (!fundoTex) return; const [x0, y0] = tela(0, 0), e = E(); G.capim(T.capim, fundoTex, x, y, w, h, x0, y0, e * 1.5, e, k === 'NF' || k === 'FH' ? -1 : 1); }
@@ -305,10 +307,10 @@ const AP_PET_CENA = (() => {
       const L = pet.mexe.pernas.filter(p => p.onde && p.lev < .06).map(p => { const f = .66 * abs(V.c) + .40 * abs(V.s), q = pet.tela([p.onde[0] - V.s * f, 0, p.onde[2] + V.c * f]); return [q, p.i]; }).sort((p, q) => q[0][2] - p[0][2]);
       for (const [q, i] of L) { G.fundo(q[2]); capimEm(q[0], q[1] + k * .02, k * 1.15, k * .42, i % 2 ? 'NF' : 'NH'); } G.fundo(null);
     }
-    function objeto(it, sombra, S, noChao) { // noChao: só a sombra
+    function objeto(it, sombra, S, noChao, pr) { // noChao: só a sombra; pr: profundidades do prato
       const e = E(), c = it.c, f = fundo(lugar, it.v), [x, y] = tela(it.u, it.v), lz = lugar.luz, L = [lz[0], lz[1], lz[2], 1], perto = limita(1 - it.alt * 3.2, .15, 1);
       if (it.tipo === 'bola') { const r = c.raio * f * e; if (noChao) { if (it !== b.segura || c.empurra) sombra(x, y, r * mistura(3.4, 2.7, perto), r * mistura(1.2, .95, perto), S * 1.5 * perto); return; } const [, yy] = tela(it.u, it.v, it.alt); let sy = 1; if (it.quica && tempo - it.quica < .12) sy = .88; c.desenha(G, x, yy - r * sy, r, it.ang, L, sy); if (it !== b.segura && it.alt < .004) capimEm(x, y + r * .10, r * 2.3, r * .55, 'NH'); return; }
-      const some = it.some ? limita(1 - (tempo - it.some) / .7, 0, 1) : 1, ent = suave(0, .16, tempo - it.nasceu); L[3] = some; if (noChao) { sombra(x, y - c.h * e * f * .02, c.w * f * e * 1.22 * ent, c.w * f * e * .34 * ent, S * 1.25 * perto * some); return; } const [, yy] = tela(it.u, it.v, it.alt); let sy = 1; if (it.quica && tempo - it.quica < .16) sy = 1 - .08 * Math.sin((tempo - it.quica) / .16 * Math.PI); c.desenha(G, x, yy, c.w * f * e * ent, c.h * f * e * ent * sy, it.resta, L); if (it.alt < .004 && some > .9) capimEm(x, y + c.h * f * e * .035, c.w * f * e * 1.1, c.h * f * e * .20, 'NH');
+      const some = it.some ? limita(1 - (tempo - it.some) / .7, 0, 1) : 1, ent = suave(0, .16, tempo - it.nasceu); L[3] = some; if (noChao) { sombra(x, y - c.h * e * f * .02, c.w * f * e * 1.22 * ent, c.w * f * e * .34 * ent, S * 1.25 * perto * some); return; } const [, yy] = tela(it.u, it.v, it.alt); let sy = 1; if (it.quica && tempo - it.quica < .16) sy = 1 - .08 * Math.sin((tempo - it.quica) / .16 * Math.PI); c.desenha(G, x, yy, c.w * f * e * ent, c.h * f * e * ent * sy, it.resta, L, pr); if (pr) G.fundo(pr[1]); if (it.alt < .004 && some > .9) capimEm(x, y + c.h * f * e * .035, c.w * f * e * 1.1, c.h * f * e * .20, 'NH');
     }
 
     // ---- laço --------------------------------------------------------------------------------------------------------
@@ -330,6 +332,7 @@ const AP_PET_CENA = (() => {
       veste(usa, cor) { pet.veste(usa, cor); G.plano(); G.tamanho(W, H, dpr); },
       festeja(gostou = true) { b.veste = tempo; b.abana = tempo + 2; if (gostou) { b.feliz = tempo + 1.2; coracoes(calmo ? 1 : 3); } }, // no guarda-roupa o bicho fica parado, de três quartos, e o dedo gira
       mostra(liga) { b.mostra = liga ? .42 : null; cam.altoAlvo = 0; b.girando = false; if (liga) { b.senta = b.deita = 0; } }, feliz(s = 1) { b.feliz = tempo + s; b.abana = tempo + s + .5; },
+      atende(liga) { b.atende = !!liga; if (!liga || b.segura || b.persegue || b.presa || b.come || itens.some(i => i.tipo === 'comida' && !i.some)) return; b.alvo = null; b.chegou = null; b.baixa = 0; b.fim = null; decide(); },
       regiao: acertou, zoom(v) { cam.perto = v > 1 ? v : null; }, desce, move, solto, passa, desenha, tira, pousa,
       // desenha algo pequeno no mesmo contexto e devolve uma cópia (cartas da loja)
       miniatura(w, h, d, f) { G.tamanho(w, h, d); G.limpa(0, 0, 0, 0); f(G); const c = M.tela(w * d, h * d); c.getContext('2d').drawImage(canvas, 0, 0); G.tamanho(W, H, dpr); if (pet.m) desenha(); return c; },
