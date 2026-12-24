@@ -33,7 +33,7 @@ module.exports = function (t) {
   t = troca(t, 'copy:"Um lanche para o seu companheiro."', 'copy:"Maçã, morango, banana e mirtilo."');
   t = troca(t, 'copy:"Sirva uma refeição ao seu mascote."', 'copy:"Arroz, frango, cenoura e ervilha."');
   t = troca(t, 'copy:"Um detalhe nas cores do seu app."', 'copy:"De treino, na cor do seu app."');
-  t = troca(t, 'copy:"Para os momentos de descanso."', 'copy:"Azul, com capuz e bolso."');
+  t = troca(t, 'copy:"Para os momentos de descanso."', 'copy:"Azul, com capuz e cordão."');
   // lugares de vestir: cabeça, rosto, pescoço e corpo
   t = troca(t, 'E=Object.freeze(["pose-alligator-sit"', 'V=Object.freeze(["head","face","neck","body"]),Q=f.filter(a=>a.kind==="food").map(a=>a.id),E=Object.freeze(["pose-alligator-sit"');
   t = troca(t, 'owned:["home-yard"],food:{fruit:0,bowl:0},equipped:{head:"",body:"",home:"home-yard"}', 'owned:["ball","home-yard"],food:Object.fromEntries(Q.map(s=>[s,0])),equipped:{head:"",face:"",neck:"",body:"",home:"home-yard"}');
@@ -43,6 +43,10 @@ module.exports = function (t) {
   t = troca(t, '["head","body"].includes(i)?(e.equipped[i]=""', 'V.includes(i)?(e.equipped[i]=""');
   // comprar e servir no mesmo toque vira uma linha só no histórico
   t = troca(t, 'e.food[i]?(e.food[i]--,k(e,"Serviu "+n.name.toLocaleLowerCase("pt-BR"),o),', 'e.food[i]?(e.food[i]--,e.events[0]?.at===o||k(e,"Serviu "+n.name.toLocaleLowerCase("pt-BR"),o),');
+  // pose especial é outra ilustração: a roupa aparece na pose original e na cena de brincar
+  t = troca(t, 'message:d.name+" aplicada a "+e.name+"."', 'message:d.name+" aplicada a "+e.name+"."+Y(e)');
+  t = troca(t, 'message:n.name+" comprada e aplicada."', 'message:n.name+" comprada e aplicada."+Y(e)');
+  t = troca(t, 'function k(a,r,s){', 'function Y(a){return a.poses[a.species]&&V.some(r=>a.equipped[r])?" A roupa aparece na pose original e ao brincar.":""}function k(a,r,s){');
   return t;
 };
 module.exports.NOVOS = NOVOS;

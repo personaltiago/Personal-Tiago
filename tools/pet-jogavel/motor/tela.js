@@ -1,6 +1,7 @@
 // Tela do jogo do pet: cena em tela cheia, barra de cima (nome, barriguinha, alegria e moedas) e três gavetas (comida, brinquedos, roupas).
 // Não lê nem grava nada sozinha. Conversa com o aplicativo pelo objeto `casa`:
-//   estado() · aplicar([[ação, item], …]) · catalogo · cuidado() · guardar(obj) · imagem() · fundo · fase · cor · claro · hoje() · fechou()
+//   estado() · aplicar([[ação, item], …]) · catalogo · cuidado() · guardar(obj) · imagem() · fundo · cor · claro · hoje() · fechou()
+//   vestiu(): opcional, chamado quando a roupa pode ter mudado; devolve uma promessa enquanto a roupa da tela inicial está sendo preparada
 const AP_PET_JOGO = (() => {
   'use strict';
   const {limita} = AP_PET_MOTOR, O = AP_PET_OBJETOS, R = AP_PET_ROUPA, K = AP_PET_COSTURA;
@@ -18,7 +19,8 @@ const AP_PET_JOGO = (() => {
     amor: svg('<path d="M12 20S4.300 15.400 4.300 9.700A4.300 4.300 0 0 1 12 7.100a4.300 4.300 0 0 1 7.700 2.600C19.700 15.400 12 20 12 20Z"/>', 2.2)
   };
   const CSS = `
-.apj{--j-a:#b5ed43;--j-ai:#161d10;--j-b:#b5ed43;--j-ch:rgba(19,23,24,.93);--j-pa:#232a2a;--j-tx:#f2f3ee;--j-mu:#b2bdb7;--j-li:#3d4642;position:fixed;inset:0;z-index:2147483200;overflow:hidden;background:#4f6a49 center/cover no-repeat;color:var(--j-tx);font:400 14px/1.35 Arial,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;animation:apj-entra .22s ease-out}
+.apj{--j-a:#b5ed43;--j-ai:#161d10;--j-b:#b5ed43;--j-ch:rgba(19,23,24,.93);--j-pa:#232a2a;--j-tx:#f2f3ee;--j-mu:#b2bdb7;--j-li:#3d4642;position:fixed;inset:0;z-index:2147483200;overflow:hidden;background:#4f6a49 center/cover no-repeat;color:var(--j-tx);font:400 14px/1.35 Arial,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;animation:apj-entra .22s ease-out;transition:opacity .16s ease-in}
+.apj.some,.apj.saindo .apj-topo,.apj.saindo .apj-baixo,.apj.saindo .apj-recado,.apj.saindo .apj-balao{opacity:0!important;pointer-events:none;transition:opacity .16s ease-in}
 .apj.claro{--j-ch:rgba(250,251,247,.96);--j-pa:#e8ece3;--j-tx:#202720;--j-mu:#535f54;--j-li:#cad2c5}
 .apj *{box-sizing:border-box}
 .apj [hidden]{display:none!important}
@@ -96,7 +98,7 @@ const AP_PET_JOGO = (() => {
   function cuidadoAgora(c, agora) { const o = {barriga: 58, alegria: 62, racao: '', dica: 0, bola: 'ball', em: agora, ...(c || {})}, h = Math.max(0, (agora - o.em) / 36e5); for (const k of ['barriga', 'alegria']) { const v = limita(Number(o[k]) || 0, 0, 100); o[k] = v <= PISO[k] ? v : Math.max(PISO[k], v - h * QUEDA[k]); } o.em = agora; return o; }
 
   let aberto = null;
-  function fechar() { return aberto ? (aberto.fecha(), true) : false; }
+  function fechar(ja) { return aberto ? (aberto[ja ? 'sai' : 'fecha'](), true) : false; } // ja: sem esperar nem gravar (a conta mudou)
   // voltar do Android / Esc: primeiro recolhe a gaveta, depois sai
   function voltar() { return aberto ? (aberto.volta(), true) : false; }
 
@@ -195,13 +197,13 @@ const AP_PET_JOGO = (() => {
       if (!C || gaveta === k) return fechaGaveta(); calaRecado(); const vinha = gaveta; gaveta = k; escolhido = ''; desfazProva(); lista.scrollLeft = 0; pintaLista(); gavetaEl.hidden = false; if (!vinha) requestAnimationFrame(() => gavetaEl.classList.remove('sai'));
       raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); op.quieto = k === 'roupas'; C.acorda(); if (k === 'roupas' && !comendo) C.livre(); C.zoom(k === 'roupas' ? 1.42 : 1); mede();
     }
-    function fechaGaveta() { if (!gaveta) return; gaveta = ''; escolhido = ''; desfazProva(); op.quieto = false; gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); C.zoom(1); mede(); }
+    function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 260); gaveta = ''; escolhido = ''; desfazProva(); op.quieto = false; gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); C.zoom(1); mede(); }
     function desfazProva() { if (prova) { prova = ''; if (C) vestir(roupaDe()); } }
     function escolhe(id) {
       escolhido = id; if (gaveta === 'roupas') { prova = meu(id) ? '' : id; if (!usando(id)) setTimeout(() => { if (vivo && escolhido === id) vestir(roupaDe(id)).then(() => vivo && C.festeja(false)); }, 20); if (meu(id) && !usando(id)) return usa(id); if (usando(id)) vestir(roupaDe()); }
       lista.querySelectorAll('.apj-carta').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.item === id))); pintaAcao();
     }
-    function aplica(l) { const r = casa.aplicar(l); if (!r.ok) recado(r.error || 'Não foi possível salvar agora.'); pintaMoedas(); return r.ok; }
+    function aplica(l) { const r = casa.aplicar(l); if (!r.ok) recado(r.error || 'Não foi possível salvar agora.'); else if (r.aviso) setTimeout(() => vivo && recado(r.aviso, 4.5), 40); pintaMoedas(); return r.ok; }
     function usa(id) { if (aplica([['use', id]])) { prova = ''; vestir(roupaDe()).then(() => vivo && C.festeja(true)); } pintaLista(); }
     function age() {
       const id = escolhido; if (!id || acao.disabled) return;
@@ -253,12 +255,19 @@ const AP_PET_JOGO = (() => {
     const visivel = () => { if (!C) return; if (document.hidden) C.desliga(); else C.liga(); };
     tela.addEventListener('webglcontextlost', e => { e.preventDefault(); if (C) C.desliga(); }); tela.addEventListener('webglcontextrestored', () => { if (vivo) monta(); });
     document.addEventListener('visibilitychange', visivel); window.addEventListener('resize', mede); const obs = window.ResizeObserver ? new ResizeObserver(mede) : null;
-    function fecha() {
-      if (!vivo) return; vivo = false; aberto = null; clearTimeout(recadoT); clearTimeout(salvarT); if (comendo) { const c = O.COMIDAS[comendo]; cuidado.barriga = limita(cuidado.barriga + c.enche, 0, 100); cuidado.alegria = limita(cuidado.alegria + c.anima, 0, 100); } cuidado.em = Date.now(); casa.guardar({...cuidado});
-      document.removeEventListener('keydown', teclas, true); document.removeEventListener('visibilitychange', visivel); window.removeEventListener('resize', mede); if (obs) obs.disconnect(); if (C) C.fim(); raiz.remove(); document.documentElement.classList.remove('apj-aberto'); if (foco && foco.isConnected) foco.focus({preventScroll: true}); if (casa.fechou) casa.fechou();
+    let saindo = false;
+    function fecha() { // espera a roupa da tela inicial ficar pronta (no máximo 1,2 s) e sai com uma transição curta
+      if (!vivo || saindo) return; saindo = true; raiz.classList.add('saindo'); clearTimeout(recadoT);
+      const some = () => { if (!vivo) return; if (calmo) return sai(); raiz.classList.add('some'); setTimeout(sai, 170); };
+      setTimeout(() => { if (!vivo) return; const p = casa.vestiu && casa.vestiu(); if (p) Promise.race([p, new Promise(r => setTimeout(r, 1200))]).then(some, some); else some(); }, calmo ? 0 : 40);
+    }
+    function sai(calado) {
+      if (!vivo) return; vivo = false; aberto = null; clearTimeout(recadoT); clearTimeout(salvarT);
+      if (!calado) { if (comendo) { const c = O.COMIDAS[comendo]; cuidado.barriga = limita(cuidado.barriga + c.enche, 0, 100); cuidado.alegria = limita(cuidado.alegria + c.anima, 0, 100); } cuidado.em = Date.now(); casa.guardar({...cuidado}); }
+      document.removeEventListener('keydown', teclas, true); document.removeEventListener('visibilitychange', visivel); window.removeEventListener('resize', mede); if (obs) obs.disconnect(); if (C) C.fim(); raiz.remove(); if (foco && foco.isConnected) foco.focus({preventScroll: true}); if (casa.fechou) casa.fechou();
     }
     document.body.append(raiz); if (obs) obs.observe(raiz); raiz.focus({preventScroll: true}); pintaMedidas(); pintaMoedas(); monta();
-    aberto = {fecha, volta, cena: () => C, cuidado: () => cuidado, raiz, gaveta: abreGaveta, escolhe, age}; return aberto;
+    aberto = {fecha, sai: () => sai(true), volta, cena: () => C, cuidado: () => cuidado, raiz, gaveta: abreGaveta, escolhe, age}; return aberto;
   }
   return {abrir, fechar, voltar, aberto: () => aberto, PRATELEIRA, cuidadoAgora};
 })();
