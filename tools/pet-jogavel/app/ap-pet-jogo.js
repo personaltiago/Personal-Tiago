@@ -71,6 +71,7 @@
     }
     const topo = Math.min(...(c?.l || []).map(p => p.y)); if (topo < Number(raiz.style.getPropertyValue('--pet-head-top') || 0)) raiz.style.setProperty('--pet-head-top', topo.toFixed(3)); // o balão sobe junto com o chapéu
     if (tom) { raiz.style.setProperty('--pet-play', tom); raiz.style.setProperty('--pet-play-ink', tinta(tom)); }
+    const v = raiz.ownerDocument.defaultView; if (v && v !== w && !v.__apPetCores) { v.__apPetCores = true; v.addEventListener('agenda-colors-change', () => w.APteacherMascot?.refreshCard?.()); }
   }
   // Gato e lobo giram a cabeça quando olham para um ponto (APMascotCuriosityMotion). Chapéu e óculos giram junto, com a mesma conta e o mesmo tempo.
   function acompanha() {
@@ -89,7 +90,8 @@
     }});
   }
   function atualiza() {
-    if (document.querySelector('#apMascotHome[data-pet-affection]')) return void setTimeout(atualiza, 600); // no meio de um carinho o cartão é restaurado inteiro ao terminar
+    const cartoes = [document.getElementById('apMascotHome'), document.getElementById('apPreviewTeacher')?.contentDocument?.getElementById('apTeacherMascotOpen')];
+    if (cartoes.some(c => c?.dataset.petAffection)) return void setTimeout(atualiza, 600); // no meio de um carinho o cartão é restaurado inteiro ao terminar
     w.APmascot?.refreshHome?.(); w.APteacherMascot?.refreshCard?.();
     const p = document.getElementById('apMascotArt'); if (p && !document.getElementById('apMascot')?.hidden && quem()) cartao(p.closest('.ap-mascot-stage') || p, w.APmascot.state());
   }
@@ -106,11 +108,12 @@
     return () => { if (w.handleAgendaSystemBack === meu) w.handleAgendaSystemBack = antes; w.removeEventListener('popstate', sai); };
   }
   async function abrir(raiz) {
-    const q = quem(), ocupa = v => raiz?.querySelector('.ap-habitat-play')?.[v ? 'setAttribute' : 'removeAttribute']('aria-busy', 'true');
-    if (!q || q.area?.enabled === false || abrindo || jogo?.aberto() || !estado().species) return false;
-    abrindo = true; ocupa(true); const id = q.storageId, larga = () => { if (q.role === 'teacher') w.APteacherMascot.leave(); };
+    if (abrindo || jogo?.aberto()) return false;
+    const q = quem(), ocupa = v => raiz?.querySelector('.ap-habitat-play')?.[v ? 'setAttribute' : 'removeAttribute']('aria-busy', 'true'), larga = () => { if (q?.role === 'teacher') w.APteacherMascot.leave(); };
+    if (!q || q.area?.enabled === false || !estado().species) { larga(); return false; }
+    abrindo = true; ocupa(true); const id = q.storageId;
     try {
-      const J = await carrega(); if (quem()?.storageId !== id) return false; jogo = J.jogo; devolve(id);
+      const J = await carrega(); if (quem()?.storageId !== id) { larga(); return false; } jogo = J.jogo; devolve(id);
       const e = estado(), fase = M.phase(e.xp).id, sentado = e.species === 'capybara' && fase === 'baby', corpo = [e.species, sentado ? 'teen' : fase, M.color(e).id].join('/'), solta = voltar(); // o filhote de capivara é desenhado sentado: para andar, usa o corpo jovem em tamanho menor
       jogo.abrir({
         chave: corpo, rig: J.rigs[corpo], tamanho: sentado ? .72 : undefined, cabeca: sentado ? 1.18 : undefined, figuras: J.figuras, catalogo: M.catalog, estado, cor: cor() || '#b5ed43', claro: gosto().mode === 'claro',
@@ -133,5 +136,6 @@
     } finally { abrindo = false; ocupa(false); }
   }
   w.addEventListener('ap-account-changed', () => { clearTimeout(espera); espera = 0; prontas.clear(); recusada = ''; jogo?.fechar(true); });
-  w.APPetJogo = Object.freeze({hydrate, cartao, abrir, icone: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.500 5.300v13.400a1.100 1.100 0 0 0 1.670.940l10.900-6.700a1.100 1.100 0 0 0 0-1.880L9.170 4.360a1.100 1.100 0 0 0-1.670.940Z"/></svg>'});
+  // o viewBox fora de 24 × 24 também evita que os temas do professor troquem o ícone pelo desenho metálico, que sumiria sobre a cor do botão
+  w.APPetJogo = Object.freeze({hydrate, cartao, abrir, icone: '<svg viewBox="3 2 20 20" fill="currentColor" aria-hidden="true"><path d="M7.500 5.300v13.400a1.100 1.100 0 0 0 1.670.940l10.900-6.700a1.100 1.100 0 0 0 0-1.880L9.170 4.360a1.100 1.100 0 0 0-1.670.940Z"/></svg>'});
 })(globalThis);

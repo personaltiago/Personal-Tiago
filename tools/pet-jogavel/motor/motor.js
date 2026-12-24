@@ -48,7 +48,7 @@ const AP_PET_MOTOR = (() => {
     const [x0, y0, x1, y1] = rig.caixa.map(v => v / largura), w = x1 - x0, h = y1 - y0;
     const P = a => a.map((v, i) => i % 2 ? y0 + v * h : x0 + v * w), E = a => a.map((v, i) => i % 5 === 0 ? x0 + v * w : i % 5 === 1 ? y0 + v * h : i % 5 === 2 ? v * w : i % 5 === 3 ? v * h : v);
     const r = {lado: rig.lado, pernas: {}, tira: rig.tira && P(rig.tira), w, h};
-    for (const [k, p] of Object.entries(rig.pernas)) r.pernas[k] = {poli: p.poli && P(p.poli), corte: P(p.corte), y0: y0 + p.y0 * h, pata: P(p.pata),
+    for (const [k, p] of Object.entries(rig.pernas)) r.pernas[k] = {poli: p.poli && P(p.poli), segue: p.segue && P(p.segue), corte: P(p.corte), y0: y0 + p.y0 * h, pata: P(p.pata),
       doador: p.doador && {poli: P(p.doador.poli), dx: p.doador.dx * w, dy: p.doador.dy * h, escuro: p.doador.escuro}};
     if (rig.cauda) r.cauda = {poli: P(rig.cauda.poli), base: P(rig.cauda.base), ponta: P(rig.cauda.ponta), comp: rig.cauda.comp * h};
     const c = rig.cabeca;
@@ -83,6 +83,10 @@ const AP_PET_MOTOR = (() => {
     g.drawImage(img, 0, 0, s, s); g.globalCompositeOperation = 'destination-in'; g.drawImage(telaMascara(borra(poligono(d.poli), 1)), 0, 0, s, s);
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(24,14,10,${d.escuro})`; g.fillRect(0, 0, s, s);
     const f = tela(s, s); f.getContext('2d').drawImage(c, d.dx * s, d.dy * s); return f;
+  }
+  function telaSegue(img, m, zona, passo) { // perna escondida pela vizinha: o pelo visível da borda continua por baixo, só dentro da zona
+    const s = img.naturalWidth || img.width, c = tela(s, s), g = c.getContext('2d'), so = camada(img, m.map(v => suave(.6, .9, v))); g.globalCompositeOperation = 'destination-over'; for (let i = 1; i <= 40; i++) g.drawImage(so, i * passo * s / 512, 0); g.globalCompositeOperation = 'source-over'; for (let i = 0; i < 3; i++) g.drawImage(c, 0, 0);
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(telaMascara(borra(poligono(zona), 1)), 0, 0, s, s); return c;
   }
   function limites(c) { // caixa 0..1 do que sobrou visível, com folga
     const s = 128, t = tela(s, s), g = t.getContext('2d', {willReadFrequently: true}); g.drawImage(c, 0, 0, s, s);
@@ -126,7 +130,7 @@ const AP_PET_MOTOR = (() => {
           corpo[i] *= 1 - m[i] * suave(-.006, .012, d);
           if (perto) m[i] *= suave(-.06, -.012, d); // a perna de cá entra no corpo sem emenda
         }
-        soLigado(m, alfa, p.pata[0], p.pata[1] - .02);
+        soLigado(m, alfa, p.pata[0], p.pata[1] - .02); if (p.segue) doador = telaSegue(img, m, p.segue, r.lado);
         for (let y = N - 1; y > 0 && !p.sola; y--) for (let x = 0; x < N; x++) if (m[y * N + x] * alfa[y * N + x] > .5) { p.sola = (y + 1) / N; break; }
       } else m = new Float32Array(N * N);
       p.sola = p.sola || p.pata[1] + .02;
@@ -263,6 +267,20 @@ const AP_PET_MOTOR = (() => {
     const dx = _s[4] - _s[0], dy = _s[5] - _s[1]; return [_s[0], _s[1], Math.atan2(dy, dx), Math.hypot(dx, dy) / .05];
   }
 
-  return {PATAS, pesos, malha, camada, medidas, naImagem, montar, posar, poseNova, ancora, limita, suave, mistura, tela, borra, poligono, telaMascara, linha, N};
+  // toque: que ponto da ilustração parada aparece em (x, y) na pose de agora? null onde não há pelo
+  function toca(pet, x, y) {
+    const r = pet.r, al = pet.moldes.alfa;
+    for (let k = pet.camadas.length - 1; k >= 0; k--) {
+      const c = pet.camadas[k], s = c.sai, q = c.idx, mo = pet.moldes[c.k];
+      for (let i = 0; i < q.length; i += 3) {
+        const a = q[i], b = q[i + 1], d = q[i + 2], x0 = s[a * 4], y0 = s[a * 4 + 1], x1 = s[b * 4] - x0, y1 = s[b * 4 + 1] - y0, x2 = s[d * 4] - x0, y2 = s[d * 4 + 1] - y0, D = x1 * y2 - x2 * y1, u = ((x - x0) * y2 - x2 * (y - y0)) / D, v = (x1 * (y - y0) - (x - x0) * y1) / D;
+        if (!(u >= 0 && v >= 0 && u + v <= 1)) continue; const w = 1 - u - v, X = c.pos[a * 2] * w + c.pos[b * 2] * u + c.pos[d * 2] * v, Y = c.pos[a * 2 + 1] * w + c.pos[b * 2 + 1] * u + c.pos[d * 2 + 1] * v;
+        const o = limita(Math.floor((r.chao - Y) * N), 0, N - 1) * N + limita(Math.floor((r.meio + X * r.lado) * N), 0, N - 1); if (al[o] > .4 && (!mo || mo[o] > .3)) return [X, Y];
+      }
+    }
+    return null;
+  }
+
+  return {PATAS, pesos, malha, camada, medidas, naImagem, montar, posar, poseNova, ancora, toca, limita, suave, mistura, tela, borra, poligono, telaMascara, linha, N};
 })();
 if (typeof module === 'object' && module.exports) module.exports = AP_PET_MOTOR;

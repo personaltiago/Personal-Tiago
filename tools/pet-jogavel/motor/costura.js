@@ -54,11 +54,12 @@ const AP_PET_COSTURA = (() => {
     // detalhe do pelo (claro/escuro local): faz os fios da nuca caírem sobre a gola
     const lum = new Float32Array(tot), fio = new Float32Array(tot); if (F) { for (let i = 0; i < tot; i++) lum[i] = F[i * 4] * .3 + F[i * 4 + 1] * .59 + F[i * 4 + 2] * .11; for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) { const o = y * W + x; let s = 0; for (let j = -3; j <= 3; j += 1) s += lum[o + j * W] + lum[o + j] + lum[o + j * W + j] + lum[o + j * W - j]; fio[o] = limita(((lum[o] * 2 + lum[o - 1] + lum[o + 1] + lum[o - W] + lum[o + W]) / 6 - s / 28) / 13, -1, 1); } }
 
+    const semTronco = (x, y) => { const a = Math.round(x) - X0, b = Math.round(y) - Y0; return a < 0 || b < 0 || a >= W || b >= H ? 0 : 1 - suave(-3, 5, B.d[b * W + a]); }; // atrás da barra o tronco não tem pano: o cotovelo é todo da manga
     const pinta = k => {
       const c = pet.camadas.find(q => q.k === k); if (!c) return; const perna = k !== 'CO', perto = k === 'NF', molde = pet.moldes[k], ax = Math.round(c.uvc[0] * A), ay = Math.round(c.uvc[1] * A), cw = Math.round((c.uvc[2] - c.uvc[0]) * A), ch = Math.round((c.uvc[3] - c.uvc[1]) * A), ox = Math.round(c.caixa[0] * S), oy = Math.round(c.caixa[1] * S);
       const x0 = Math.max(X0, ox), y0 = Math.max(Y0, oy), x1 = Math.min(X1, ox + cw), y1 = Math.min(Y1, oy + ch), w = x1 - x0, h = y1 - y0; if (w < 4 || h < 4) return;
       const I = sg.getImageData(ax + x0 - ox, ay + y0 - oy, w, h), D = I.data, J = pg && pg.createImageData(w, h), Q = J && J.data; let cheio, vol, m = null;
-      if (perna) { cheio = molde.slice(); if (perto) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, f = suave(-.06, -.012, (y + .5) / N - M.linha(nf.corte, (x + .5) / N)); cheio[i] = f > .02 ? Math.min(1, cheio[i] / f) : 0; } for (let i = 0; i < cheio.length; i++) cheio[i] = Math.min(cheio[i], al[i] > .3 ? 1 : al[i] * 3); m = borra(cheio.slice(), 2); vol = infla(cheio); } else { vol = volCorpo; m = contorno(molde, al, i => { const x = (i % N) * S / N + 1 - X0, y = (i / N | 0) * S / N + 1 - Y0; return x >= 0 && y >= 0 && x < W && y < H && G.d[y * W + x] > 0 && B.d[y * W + x] > 0 ? 1 : 0; }); }
+      if (perna) { cheio = molde.slice(); if (perto) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, f = Math.max(semTronco((x + .5) * S / N, (y + .5) * S / N), suave(-.06, -.012, (y + .5) / N - M.linha(nf.corte, (x + .5) / N))); cheio[i] = f > .02 ? Math.min(1, cheio[i] / f) : 0; } for (let i = 0; i < cheio.length; i++) cheio[i] = Math.min(cheio[i], al[i] > .3 ? 1 : al[i] * 3); m = borra(cheio.slice(), 2); vol = infla(cheio); } else { vol = volCorpo; m = contorno(molde, al, i => { const x = (i % N) * S / N + 1 - X0, y = (i / N | 0) * S / N + 1 - Y0; return x >= 0 && y >= 0 && x < W && y < H && G.d[y * W + x] > 0 && B.d[y * W + x] > 0 ? 1 : 0; }); }
       const ln = perna && v[mod.manga][perto ? 0 : 1].map(q => q * S), nx = perna && ln[3] - ln[1], ny = perna && -(ln[2] - ln[0]), nl = perna && Math.hypot(nx, ny), sob = perna ? null : borra(pet.moldes.NF.slice(), 4), ventre = perna ? null : borra(pet.moldes.CO.map((q, i) => (i / N | 0) / N > nf.y0 - .10 ? q : 1), 4);
       // altura do pano
       const T = new Float32Array(w * h), Ds = new Float32Array(w * h);
@@ -76,7 +77,7 @@ const AP_PET_COSTURA = (() => {
       }
       for (let y = 0, o = 0; y < h; y++) for (let x = 0; x < w; x++, o++) {
         const px = x + x0, py = y + y0, q = (py - Y0) * W + px - X0, dg = G.d[q], db = B.d[q], i = o * 4, ds = perna ? Ds[o] : 99, af = D[i + 3] / 255;
-        const solta = mod.capuz ? 1.6 : 2.2, zg = suave(-1.6, 1.6, dg - Math.max(0, fio[q]) * solta), zb = suave(-1, 1, db), zs = perna ? suave(-1, 1, ds) : 1, z = zg * zb * zs;
+        const solta = mod.capuz ? 1.6 : 2.2, zg = suave(-1.6, 1.6, dg - Math.max(0, fio[q]) * solta), zb = suave(-1, 1, perna ? db + S * .05 : db), zs = perna ? suave(-1, 1, ds) : 1, z = zg * zb * zs;
         // sombra do pano no pelo descoberto
         let ap = 1; if (af > 0 && z < 1) { if (db < 0 && dg > -4) ap *= 1 - .42 * Math.exp(db / 5); if (dg < 0 && db > -4) ap *= 1 - .26 * Math.exp(dg / 5); if (perna && ds < 0 && dg > 0) ap *= 1 - .50 * Math.exp(ds / 5.5); }
         if (z <= 0) { if (ap < 1) { D[i] *= ap; D[i + 1] *= ap; D[i + 2] *= ap; if (Q) Q[i + 3] = (1 - ap) * af * 255; } continue; }
@@ -91,7 +92,7 @@ const AP_PET_COSTURA = (() => {
         // oclusões: junto à nuca, atrás da perna de cá, no sovaco e na perna de lá
         luz *= 1 - .30 * Math.exp(-Math.max(0, dg) / (mod.capuz ? 4 : 5)); if (mod.capuz) luz *= 1 - .34 * Math.exp(-Math.pow((dg - lg) / 3.2, 2)); if (sob) luz *= (1 - .34 * le(sob, px, py)) * mistura(.66, 1, suave(.50, .97, le(ventre, px, py))); if (perna && !perto) luz *= .80 - .16 * Math.exp(-Math.max(0, py - r.pernas.FF.y0 * S) / 26);
         R = R * luz + 255 * quente * .52; V = V * luz + 180 * quente * .50; Z = Z * luz + 104 * quente * .46;
-        const ls = le(liso, px, py); let dentro = 1; if (perna) { dentro *= suave(.34, .60, le(m, px, py)); if (perto) dentro *= suave(-.06, -.012, py / S - M.linha(nf.corte, px / S)); } else dentro = suave(.36, .60, le(m, px, py)); const am = perna ? dentro * suave(.36, .60, ls) : dentro; // a barriga do pano termina em borda firme, não no esfumado do pelo
+        const ls = le(liso, px, py); let dentro = 1; if (perna) { dentro *= suave(.34, .60, le(m, px, py)); if (perto) dentro *= Math.max(1 - suave(-3, 5, db), suave(-.06, -.012, py / S - M.linha(nf.corte, px / S))); } else dentro = suave(.36, .60, le(m, px, py)); const am = perna ? dentro * suave(.36, .60, ls) : dentro; // a barriga do pano termina em borda firme, não no esfumado do pelo
         const kf = af * (1 - z), kp = am * z; let a = kf + kp; const t = a || 1; if (Q) { const kq = (perna ? dentro * suave(.10, .30, ls) : suave(.14, .40, le(m, px, py))) * z, q = kq + kf * (1 - ap), u = kq / (q || 1); Q[i] = limita(R, 0, 255) * u; Q[i + 1] = limita(V, 0, 255) * u; Q[i + 2] = limita(Z, 0, 255) * u; Q[i + 3] = q * 255; if (q > a) a = q; }
         D[i] = (D[i] * ap * kf + limita(R, 0, 255) * kp) / t; D[i + 1] = (D[i + 1] * ap * kf + limita(V, 0, 255) * kp) / t; D[i + 2] = (D[i + 2] * ap * kf + limita(Z, 0, 255) * kp) / t; D[i + 3] = a * 255;
       }

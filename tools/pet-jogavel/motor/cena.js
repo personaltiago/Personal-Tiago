@@ -40,7 +40,6 @@ const AP_PET_CENA = (() => {
     g.translate(64, 66); g.scale(1.42, 1.42); const f = () => { g.beginPath(); g.moveTo(0, 33); g.bezierCurveTo(-13, 21, -35, 7, -35, -13); g.bezierCurveTo(-35, -29, -22, -36, -12, -34); g.bezierCurveTo(-5, -33, -1, -28, 0, -23); g.bezierCurveTo(1, -28, 5, -33, 12, -34); g.bezierCurveTo(22, -36, 35, -29, 35, -13); g.bezierCurveTo(35, 7, 13, 21, 0, 33); g.closePath(); };
     const q = g.createLinearGradient(-20, -36, 16, 34); q.addColorStop(0, '#ff8d8a'); q.addColorStop(.5, '#ef5560'); q.addColorStop(1, '#c93550'); f(); g.fillStyle = q; g.fill();
     g.save(); f(); g.clip(); g.globalAlpha = .55; g.filter = 'blur(3px)'; g.fillStyle = '#ffd9d2'; g.beginPath(); g.ellipse(-17, -20, 9, 5.5, -.7, 0, TAU); g.fill(); g.restore(); });
-  const texBrilho = () => pinta(64, 64, g => { g.translate(32, 32); const r = g.createRadialGradient(0, 0, 0, 0, 0, 15); r.addColorStop(0, 'rgba(255,248,214,.9)'); r.addColorStop(1, 'rgba(255,240,180,0)'); g.fillStyle = r; g.fillRect(-32, -32, 64, 64); g.fillStyle = '#fffbea'; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, R = i % 2 ? 3.4 : 28; g.lineTo(Math.cos(a) * R, Math.sin(a) * R); } g.closePath(); g.fill(); });
   const texMigalha = s => pinta(32, 32, g => { let n = s; const r = () => (n = (n * 16807) % 2147483647) / 2147483647; g.beginPath(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + r() * .5, R = 7 + r() * 6; g.lineTo(16 + Math.cos(a) * R, 16 + Math.sin(a) * R * .8); } g.closePath(); const q = g.createLinearGradient(8, 6, 22, 27); q.addColorStop(0, '#fff'); q.addColorStop(.55, '#d9d9d9'); q.addColorStop(1, '#8f8f8f'); g.fillStyle = q; g.fill(); });
   const texFolha = () => pinta(32, 64, g => { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(13, 62); g.quadraticCurveTo(8, 28, 20, 2); g.quadraticCurveTo(21, 32, 19, 62); g.closePath(); g.fill(); });
   const texZ = () => pinta(64, 64, g => { g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = 'rgba(20,28,40,.35)'; g.lineWidth = 13; const f = () => { g.beginPath(); g.moveTo(17, 17); g.lineTo(46, 17); g.lineTo(17, 47); g.lineTo(47, 47); g.stroke(); }; f(); g.strokeStyle = '#f4f7ff'; g.lineWidth = 7.5; f(); });
@@ -52,15 +51,16 @@ const AP_PET_CENA = (() => {
 
   function criar(canvas, op) {
     const G = AP_PET_GL.criar(canvas, op.guarda); if (!G) return null;
-    const aviso = op.aviso || (() => {}), calmo = !!op.calmo, T = {sombra: G.textura(texSombra(), true), coracao: G.textura(texCoracao(), true), brilho: G.textura(texBrilho(), true), mig0: G.textura(texMigalha(11), true), mig1: G.textura(texMigalha(37), true), mig2: G.textura(texMigalha(91), true), folha: G.textura(texFolha(), true), z: G.textura(texZ(), true), capim: G.textura(texCapim(), true)};
+    const aviso = op.aviso || (() => {}), calmo = !!op.calmo, T = {sombra: G.textura(texSombra(), true), coracao: G.textura(texCoracao(), true), mig0: G.textura(texMigalha(11), true), mig1: G.textura(texMigalha(37), true), mig2: G.textura(texMigalha(91), true), folha: G.textura(texFolha(), true), z: G.textura(texZ(), true), capim: G.textura(texCapim(), true)};
     let W = 1, H = 1, dpr = 1, topo = 0, base = 0, lugar = LUGAR['home-yard'], fundoTex = null, rodando = false, quadroId = 0, antes = 0, tempo = 0, corpo = null, corpoTex = null, roupaTex = null, bebe = 1, porte = 1, jeito = JEITO.kitten, tam = .3;
-    const cam = {u: .6, v: .6, z: 1, zAlvo: 1, foco: null}, grãos = [], itens = [];
+    const cam = {u: .6, v: .6, z: 1, opaco: 0, dir: 0, quer: {base: 0, opaco: 0, dir: 0}}, grãos = [], itens = [];
     const b = { // o bichinho
       u: .6, v: .74, lado: 1, vel: 0, dir: 1, fase: 0, alt: 0, vAlt: 0, faz: 'parado', ate: 0, alvo: null, chegou: null, giro: 0, giroT: 0, pisca: 0, piscaT: 2, piscaEm: 0, feliz: 0, abana: 0, olhar: [0, 0], olharAlvo: [0, 0], olhaT: 0, cab: 0, cabAlvo: 0, baixa: 0, baixaAlvo: 0, deita: 0, deitaAlvo: 0, orelha: [0, 0], orelhaT: 3, boca: 0, mastiga: 0, ativo: 0, segura: null, balanca: 0, tremeu: 0, foco: null};
     let pose = M.poseNova();
     const escalaPet = () => tam * fundo(lugar, b.v), E = () => H * cam.z; // px por unidade de mundo
-    const tela = (u, v, alt = 0) => [(u - cam.u) * E() + W / 2, (v - cam.v - alt) * E() + (topo + (H - base - topo) / 2)];
-    const mundo = (x, y) => [(x - W / 2) / E() + cam.u, (y - (topo + (H - base - topo) / 2)) / E() + cam.v];
+    const meioX = () => (W - cam.dir) / 2, meioY = () => topo + (H - base - topo) / 2; // centro da área livre: abaixo da barra, acima (ou ao lado) da gaveta
+    const tela = (u, v, alt = 0) => [(u - cam.u) * E() + meioX(), (v - cam.v - alt) * E() + meioY()];
+    const mundo = (x, y) => [(x - meioX()) / E() + cam.u, (y - meioY()) / E() + cam.v];
 
     // ---- ações -----------------------------------------------------------------------------------------------
     function faz(nome, seg = 1e9, fim) { b.faz = nome; b.ate = tempo + seg; b.fim = fim || null; }
@@ -74,7 +74,6 @@ const AP_PET_CENA = (() => {
     const LIM = 90;
     function solta(t, u, v, alt, o = {}) { if (grãos.length > LIM) return; grãos.push({t, u, v, alt, vu: o.vu || 0, va: o.va || 0, g: o.g || 0, r: o.r ?? .02, a: o.a || 0, va2: o.gira || 0, vida: o.vida || 1, em: 0, cor: o.cor || [1, 1, 1], ond: o.ond || 0, cresce: o.cresce || 0}); }
     function coracoes(n, forca = 1) { const p = pontoCabeca(); for (let i = 0; i < n; i++) solta('coracao', p[0] + acaso(-.05, .05), b.v + .002, p[1] + acaso(.0, .05), {vu: acaso(-.03, .03), va: acaso(.10, .17) * forca, r: acaso(.017, .027), vida: acaso(1.1, 1.7), ond: acaso(.6, 1.4), a: acaso(-.2, .2)}); }
-    function brilhos(n) { const e = escalaPet(); for (let i = 0; i < n; i++) { const a = acaso(0, TAU); solta('brilho', b.u + Math.cos(a) * e * .42, b.v + .003, e * .45 + Math.sin(a) * e * .4, {va: acaso(.02, .06), r: acaso(.012, .024), vida: acaso(.5, 1.0), a: acaso(-.3, .3), gira: acaso(-1, 1), cresce: 1}); } }
     function capim(n, forca = 1) { for (let i = 0; i < n; i++) solta('folha', b.u + acaso(-.04, .04) - b.lado * .05, b.v + .002, .004, {vu: -b.lado * acaso(.02, .16) * forca, va: acaso(.10, .26) * forca, g: .9, r: acaso(.008, .014), vida: .7, a: acaso(-1, 1), gira: acaso(-7, 7), cor: lugar.capim || [.45, .62, .22]}); }
     function migalhas(n, cor, p) { p = p || pontoBoca(); for (let i = 0; i < n; i++) solta('mig' + (i % 3), p[0] + acaso(-.01, .01), b.v + .004, p[1] + acaso(-.01, .01), {vu: acaso(-.08, .08), va: acaso(.02, .13), g: .9, r: acaso(.0030, .0062), vida: .75, a: acaso(0, 6), gira: acaso(-8, 8), cor: cor.map(v => v * acaso(.82, 1.12))}); }
 
@@ -100,7 +99,7 @@ const AP_PET_CENA = (() => {
     }
     function morde() {
       const it = b.come; if (!it) return livre(); it.resta = Math.max(0, it.resta - 1 / (it.c.mordidas || 4)); b.mastiga = tempo + .62; b.mordida = tempo + .74; migalhas(5, it.c.cor || [.8, .6, .4], [it.u, it.alt + .03]);
-      if (it.resta <= .01) { b.come = null; const c = it.c; it.some = tempo; b.baixaAlvo = 0; b.feliz = tempo + 2.4; b.abana = tempo + 3; faz('contente', 1.9, livre); coracoes(c.favorita ? 7 : 4); if (c.favorita) { setTimeout(() => rodando && pula(.9), 420); brilhos(7); } aviso('comeu', {id: c.id, favorita: !!c.favorita}); }
+      if (it.resta <= .01) { b.come = null; const c = it.c; it.some = tempo; b.baixaAlvo = 0; b.feliz = tempo + 2.4; b.abana = tempo + 3; faz('contente', 1.9, livre); coracoes(c.favorita ? 7 : 4); if (c.favorita) setTimeout(() => rodando && pula(.9), 420); aviso('comeu', {id: c.id, favorita: !!c.favorita}); }
     }
     function lancar(bola, u, v, alt, vu, vv, va) { let it = itens.find(x => x.tipo === 'bola'); if (!it) it = poe({tipo: 'bola', c: bola, ang: 0}); if (b.segura === it) b.segura = null; Object.assign(it, {u, v, alt, vu, vv, va, parada: false, lancada: tempo}); acorda(); b.olhaT = tempo + 3; faz('mira', acaso(.16, .34), () => buscar(it)); return it; }
     function pousa(bola) { const l = b.lado, e = escalaPet(), [u, v] = naArea(lugar, b.u + l * e * .62, Math.min(b.v + .05, l1()), .05); const it = poe({tipo: 'bola', c: bola, u, v, alt: .30, vu: l * .02, vv: 0, va: 0, ang: 0, parada: false, mansa: true}); acorda(); b.alvo = null; b.chegou = null; b.persegue = null; b.baixaAlvo = 0; b.deitaAlvo = 0; b.abana = tempo + 5; faz('espera', 14, livre); return it; }
@@ -139,10 +138,12 @@ const AP_PET_CENA = (() => {
 
     // ---- toque -------------------------------------------------------------------------------------------------
     const dedo = {em: false, id: null, x: 0, y: 0, x0: 0, y0: 0, t0: 0, dist: 0, alvo: null, vx: 0, vy: 0, ult: 0, arrasta: null, cora: 0};
-    function acertou(x, y) { // o toque caiu no bicho? devolve a região
-      const e = escalaPet() * E(), [px, py] = tela(b.u, b.v, b.alt), X = (x - px) / e * b.lado, Y = (py - y) / e, m = corpo.medidas, folga = Math.max(0, 26 / e - .06);
-      const c = M.ancora(corpo, pose, m.cabeca[0], m.cabeca[1], true); if (Math.hypot((X - c[0]) / (m.rc[0] * 1.15 + folga), (Y - c[1]) / (m.rc[1] * 1.35 + folga)) < 1) { const n = M.ancora(corpo, pose, m.nariz[0], m.nariz[1], true); return Math.hypot(X - n[0], Y - n[1]) < .055 + folga * .4 ? 'nariz' : 'cabeca'; }
-      return X > -m.largura * .5 - folga && X < m.largura * .42 + folga && Y > -.03 && Y < m.pescoco[1] + .12 ? 'corpo' : null;
+    const RODA = [[0, 0]]; for (let i = 0; i < 8; i++) RODA.push([Math.cos(i * Math.PI / 4), Math.sin(i * Math.PI / 4)]);
+    function acertou(x, y) { // o toque caiu no bicho? vale o desenho na pose de agora, com folga para o dedo; devolve a região
+      const e = escalaPet() * E(), [px, py] = tela(b.u, b.v, b.alt), X = (x - px) / e * b.lado, Y = (py - y) / e, f = Math.max(9, 21 - e * .04) / e, m = corpo.medidas; if (Y < -.05) return null; // deitado, as pernas dobradas ficam abaixo do chão
+      for (const p of corpo.pecas || []) { let x0 = 9, y0 = 9, x1 = -9, y1 = -9; for (let i = 0; i < p.n; i++) { const a = p.sai[i * 4], c = p.sai[i * 4 + 1]; x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, c); y1 = Math.max(y1, c); } if (Math.hypot((X - (x0 + x1) / 2) / (x1 - x0), (Y - (y0 + y1) / 2) / (y1 - y0)) < .42) return Y > m.pescoco[1] ? 'cabeca' : 'corpo'; }
+      for (const [i, j] of RODA) { const q = M.toca(corpo, X + i * f, Y + j * f); if (!q) continue; if (Math.hypot(q[0] - m.nariz[0], q[1] - m.nariz[1]) < .055) return 'nariz'; return Math.hypot((q[0] - m.cabeca[0]) / (m.rc[0] * 1.15), (q[1] - m.cabeca[1]) / (m.rc[1] * 1.35)) < 1 ? 'cabeca' : 'corpo'; }
+      return null;
     }
     function desce(x, y, id) {
       if (dedo.em) return false; Object.assign(dedo, {em: true, id, x, y, x0: x, y0: y, t0: tempo, dist: 0, vx: 0, vy: 0, ult: tempo, arrasta: null}); acorda();
@@ -236,13 +237,15 @@ const AP_PET_CENA = (() => {
 
     // ---- câmera ----------------------------------------------------------------------------------------------------
     function camera(dt) {
-      const e = escalaPet(), z = Math.max(zMin(), cam.base * (cam.perto || 1) * (b.afago > tempo ? 1.12 : 1)); cam.z = persegue(cam.z, z, 3.2, dt);
-      const mu = W / E(), cy = topo + (H - base - topo) / 2; let u = b.u + (b.vel > .3 ? b.lado * .06 : 0), v = cam.perto ? b.v - e * .42 : mistura(b.v - e * .42, .60, .55); // no passeio a câmera quase não sobe e desce
+      const q = cam.quer; base = persegue(base, q.base, 13, dt); cam.dir = persegue(cam.dir, q.dir, 13, dt); cam.opaco = persegue(cam.opaco, q.opaco, 13, dt);
+      const e = escalaPet(), vao = H - q.base - topo, cabe = Math.min(vao * .90 / 1.08, (W - q.dir) * .93) / (e * H); // de perto, o bicho com chapéu tem de caber no vão
+      let z = cam.base * (cam.perto || 1) * (b.afago > tempo ? 1.12 : 1); if (cam.perto) z = Math.min(z, cabe); cam.z = persegue(cam.z, Math.max(zMin(), z), 3.2, dt);
+      const cx = meioX(), cy = meioY(); let u = b.u + (b.vel > .3 ? b.lado * .06 : 0), v = cam.perto ? b.v - e * mistura(.42, .51, suave(.7, 1, cam.z / cabe)) : mistura(b.v - e * .42, .60, .55); // no passeio a câmera quase não sobe e desce
       const bola = itens.find(i => i.tipo === 'bola' && !i.parada && i !== b.segura && !i.naMao); if (bola && !cam.perto) u = mistura(u, bola.u, .35);
       cam.u = persegue(cam.u, u, 3.4, dt); cam.v = persegue(cam.v, v, 3.6, dt); // e nunca mostra além da ilustração
-      cam.u = mu >= 1.5 ? .75 : limita(cam.u, mu / 2, 1.5 - mu / 2); const cima = cy / E(); cam.v = limita(cam.v, cima, Math.max(cima, 1 - (H - cy - (cam.opaco || 0)) / E()));
+      const l = cx / E(), r = 1.5 - (W - cx) / E(); cam.u = l > r ? (l + r) / 2 : limita(cam.u, l, r); const cima = cy / E(); cam.v = limita(cam.v, cima, Math.max(cima, 1 - (H - cy - cam.opaco) / E()));
     }
-    const zMin = () => Math.max((H - (cam.opaco || 0)) / H, W / H / 1.5);
+    const zMin = () => Math.max((H - cam.opaco) / H, W / H / 1.5);
 
     // ---- desenho ---------------------------------------------------------------------------------------------------
     function desenha() {
@@ -278,14 +281,14 @@ const AP_PET_CENA = (() => {
       if (bruto < .2) { lento = mistura(lento, bruto, .04); if (++medidos > 90 && lento > .027 && dpr > 1.25) { dpr = Math.max(1.25, dpr * .8); medidos = 0; lento = 0; G.tamanho(W, H, dpr); } }
     }
     const api = {
-      G, T, cam, b, itens, naArea: (u, v) => naArea(lugar, u, v), mundo, tela, escalaPet, pontoBoca, pontoCabeca, preso, coracoes, brilhos, migalhas, pula, vira, vai, servir, lancar, acorda, livre, faz, tempo: () => tempo, medidas: () => corpo?.medidas, corpo: () => corpo, pose: () => pose,
-      tamanho(w, h, d, t, bs, opaco) { W = w; H = h; topo = t || 0; base = bs || 0; cam.opaco = opaco || 0; if (d) dpr = d; G.tamanho(w, h, dpr); cam.base = Math.max(1, zMin()); if (!cam.pronta) { cam.z = cam.base; cam.pronta = true; } },
+      G, T, cam, b, itens, naArea: (u, v) => naArea(lugar, u, v), mundo, tela, escalaPet, pontoBoca, pontoCabeca, preso, coracoes, migalhas, pula, vira, vai, servir, lancar, acorda, livre, faz, tempo: () => tempo, medidas: () => corpo?.medidas, corpo: () => corpo, pose: () => pose,
+      tamanho(w, h, d, t, bs, opaco, dir) { const ja = !cam.pronta || w !== W || h !== H; topo = t || 0; cam.quer = {base: bs || 0, opaco: opaco || 0, dir: dir || 0}; if (ja || calmo) { base = cam.quer.base; cam.opaco = cam.quer.opaco; cam.dir = cam.quer.dir; } if (ja || d) { W = w; H = h; if (d) dpr = d; G.tamanho(w, h, dpr); } cam.base = Math.max(1, (H - cam.quer.opaco) / H, W / H / 1.5); if (!cam.pronta) { cam.z = cam.base; cam.pronta = true; } },
       cenario(id, img) { lugar = LUGAR[id] || LUGAR['home-yard']; if (fundoTex) G.g.deleteTexture(fundoTex); fundoTex = G.textura(img, false); lugar.capim = corDoChao(img); [b.u, b.v] = lugar.frente; b.alvo = null; cam.u = b.u; cam.v = .6; itens.length = 0; b.segura = null; livre(); },
       bicho(img, rig, chave, tamanho, cabeca) { corpo = M.montar(img, rig); corpo.chave = chave; bebe = cabeca || 1; if (roupaTex) { G.g.deleteTexture(roupaTex); roupaTex = null; } const [esp, fase] = chave.split('/'); jeito = JEITO[esp]; porte = {baby: .80, teen: .94, adult: 1.10}[bebe > 1 ? 'baby' : fase]; tam = jeito.tamanho * (tamanho || FASE[fase]) / .94; if (corpoTex) G.g.deleteTexture(corpoTex); corpoTex = G.textura(corpo.atlas, true); pose = M.poseNova(); pose.ce = bebe; M.posar(corpo, pose); },
       // pecas: malhas de AP_PET_ROUPA.encaixa; atlas: tela costurada por AP_PET_COSTURA (ou null para o pelo à mostra)
       veste(pecas, atlas) { for (const p of corpo.pecas || []) if (p.tex) G.g.deleteTexture(p.tex); corpo.pecas = pecas; for (const p of pecas) p.tex = G.textura(p.img, false); if (atlas !== undefined) { if (roupaTex) { G.g.deleteTexture(roupaTex); roupaTex = null; } if (atlas) roupaTex = G.textura(atlas, true); } M.posar(corpo, pose); },
-      festeja(brilha = true) { b.veste = tempo; b.abana = tempo + 2; if (brilha) { b.feliz = tempo + 1.2; brilhos(calmo ? 4 : 10); } }, feliz(s = 1) { b.feliz = tempo + s; b.abana = tempo + s + .5; },
-      zoom(v) { cam.perto = v > 1 ? v : null; }, desce, move, solto, passa, desenha, tira, pousa,
+      festeja(gostou = true) { b.veste = tempo; b.abana = tempo + 2; if (gostou) { b.feliz = tempo + 1.2; coracoes(calmo ? 1 : 3); } }, feliz(s = 1) { b.feliz = tempo + s; b.abana = tempo + s + .5; },
+      regiao: acertou, zoom(v) { cam.perto = v > 1 ? v : null; }, desce, move, solto, passa, desenha, tira, pousa,
       // desenha algo pequeno no mesmo contexto e devolve uma cópia (cartas da loja)
       miniatura(w, h, d, f) { G.tamanho(w, h, d); G.limpa(0, 0, 0, 0); f(G); const c = M.tela(w * d, h * d); c.getContext('2d').drawImage(canvas, 0, 0); G.tamanho(W, H, dpr); if (corpo) desenha(); return c; },
       liga() { if (rodando) return; rodando = true; antes = performance.now(); quadroId = requestAnimationFrame(quadro); }, desliga() { rodando = false; cancelAnimationFrame(quadroId); },

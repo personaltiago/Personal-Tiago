@@ -13,6 +13,7 @@ const mascote = trocas([
   ["    '<button type=\"button\" class=\"ap-habitat-house\" aria-label=\"Abrir a loja e personalizar o mascote\">' +\n", "    (window.APPetJogo && !APMascotArt.error() ? '<button type=\"button\" class=\"ap-habitat-house ap-habitat-play\" aria-label=\"Brincar com ' + p(state.name) + '\">' + APPetJogo.icone + '<span>Brincar</span></button>' : '') +\n    '<button type=\"button\" class=\"ap-habitat-house\" aria-label=\"Abrir a loja e personalizar o mascote\">' +\n"],
   ["  APMascotPetting.bind(card, () => g(), () => !!d() && !f() && w());\n", "  window.APPetJogo?.cartao(card, state);\n  APMascotPetting.bind(card, () => g(), () => !!d() && !f() && w());\n"],
   ['APMascotHomes.decorate(a("apMascotArt").closest(".ap-mascot-stage"),t),', 'APMascotHomes.decorate(a("apMascotArt").closest(".ap-mascot-stage"),t),window.APPetJogo?.cartao(a("apMascotArt").closest(".ap-mascot-stage"),t),'],
+  ['As opções acompanham a fase do seu mascote.</p>', 'As opções acompanham a fase do seu mascote. Roupas, comida e brinquedos ficam no botão Brincar.</p>'],
   ['a("apWorkoutMotivationArt").innerHTML=A(c,!0),', 'a("apWorkoutMotivationArt").innerHTML=A(c,!0),window.APPetJogo?.cartao(a("apWorkoutMotivationArt"),c),']
 ]);
 
@@ -25,7 +26,7 @@ const professor = trocas([
 
 // "Brincar" é a ação principal do cartão: mesma altura e raio da "Casa", na cor do aplicativo. escala: tamanho de texto escolhido pelo professor
 const css = escala => t => troca(t, 'bottom:8px;max-width:calc(100% - 84px);', 'bottom:8px;max-width:calc(100% - 152px);') +
-  '.ap-habitat .ap-habitat-play{right:64px;width:60px;border-color:#ffffff47!important;background:var(--pet-play,var(--mascot-accent,#b5ed43))!important;color:var(--pet-play-ink,#161d10)!important;font:700 ' + (escala ? 'calc(10px * var(--ap-ts,1))' : '10px') + '/1.1 Arial,sans-serif!important}' +
+  '.ap-habitat .ap-habitat-play{right:64px;width:60px;border-color:#ffffff47!important;background:var(--pet-play,var(--mascot-accent,#b5ed43))!important;color:var(--pet-play-ink,#161d10)!important;font:700 ' + (escala ? 'calc(10px * var(--ap-ts,1))' : '10px') + '/.99 Arial,sans-serif!important}' +
   '.ap-habitat[data-mascot-species=none] .ap-habitat-play{display:none}.ap-habitat-play[aria-busy=true] svg{animation:ap-pet-chama .55s ease-in-out infinite alternate}@keyframes ap-pet-chama{to{transform:scale(.7);opacity:.6}}@media(prefers-reduced-motion:reduce){.ap-habitat-play[aria-busy=true] svg{animation:none;opacity:.6}}' +
   'svg[data-mascot-pose=petting] [data-pet-roupa],svg[data-mascot-pose=reaction] [data-pet-roupa]{display:none}';
 
