@@ -1,5 +1,11 @@
 # Agenda Personal — ESTADO
 
+## 24/12/2026 UTC (Claude) · Registro: regras ativas do Firestore conferidas
+
+- **Regras ativas do Firestore:** iguais, byte a byte, às da `main` `9da62a4` (SHA-256 `a7d9aff2a662c134b763553674375eaa7326baab6d9b5bbfe2b8af43247dbc20`, `saida=0`), em duas consultas no Cloud Shell do Tiago (24/12 às 00:33 UTC, print dele). Só leitura. Não confere Authentication, App Check nem IAM.
+- **Ainda sem confirmação no aparelho:** treino finalizado com a tela apagada em seguida; atraso e aula mudados no APK, um a um; engasgos com o app parado.
+- Só registro: nenhum arquivo de conteúdo, dos sites, das regras nem do Android muda.
+
 ## 23/12/2026 (Claude) · Registro: “Marcar pago”, Inativos e treino do presencial validados pelo Tiago
 
 - **Evidência:** quatro prints do Tiago, de 23/12/2026 às 17:19 e 17:20, e a confirmação dele em seguida: “ele pagou foi desbloqueado na hora tá tudo certo perfeito”. Os prints não entram no repositório, porque mostram alunos.
