@@ -1,5 +1,19 @@
 # Agenda Personal — ESTADO
 
+## 24/12/2026 (Claude) · Pets 3D: patas quietas, os seis ambientes e a bola na mão (falta aprovar)
+
+- **Retorno do Tiago sobre a demonstração:** “visuais ficaram muito bonitos”, e três pedidos: parar as patas quando o pet está parado, sentado ou deitado (“não tem necessidade disso”); testar nos ambientes do aplicativo (“estavam perfeitos não precisam mexer nele”); segurar e jogar a bola com o dedo, com o pet mordendo e trazendo. **O visual está aprovado; movimento, bola e ambientes ainda não.**
+- **O que mudou, só em `tools/pets-3d/`:**
+  1. Patas imóveis fora da caminhada. O defeito era do relógio da passada, que nunca parava (26 levantadas em 5 segundos), e os testes anteriores não mediam isso. Agora medem.
+  2. Os seis ambientes, com a ilustração lida do pacote do aplicativo e igual byte por byte. Quem se ajusta é a câmera, a luz e a sombra do pet.
+  3. A bola fica no dedo e é arremessada para qualquer lado; o pet busca com a boca, traz e solta. Dá para tirar da boca.
+- **Nada do aplicativo mudou:** nenhum pacote, bloco `ap-*`, arquivo do Android, dado, regra do Firestore ou link de aluno. Não há o que instalar.
+- **Aparelho físico (Android do Tiago, versão anterior da demonstração):** 120 FPS, pior quadro de 8 ms, 55 MB de vídeo estimados. Esta versão ainda não foi testada em aparelho; iPhone, em nenhuma.
+- **Testes simulados, três repetições:** 576 de 576 no Chromium, 78 de 78 no WebKitGTK, 2.574 de 2.574 no comportamento e 630 de 630 nos arremessos. Tabela, limites e mudanças feitas nos testes em `equipe/relatorios/2026-12-24-claude-pets-3d-segunda-geracao.md`.
+- **A 1.12.413 (#388) continua com o pelo antigo:** não mesclar. Depois da aprovação ela é refeita com os corpos novos, no mesmo PR.
+- **Falta para integrar:** 6 corpos, 13 pelagens, 11 roupas, comidas e 3 brinquedos no corpo novo, crescimento e ligação com os dados.
+- **Reverter:** apagar `tools/pets-3d/` e o relatório.
+
 ## 24/12/2026 (Claude) · Pets 3D, segunda geração: demonstração independente (falta aprovar)
 
 - **Pedido do Tiago:** “esses fios estão muito estranho”, uma imagem aprovada, o GIF da caminhada e o documento “Pets 3D do Agenda Personal”. A primeira entrega é uma demonstração separada; a integração espera a aprovação visual e funcional dele.
