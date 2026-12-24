@@ -53,7 +53,7 @@ const AP_PET_MOTOR = (() => {
     if (rig.cauda) r.cauda = {poli: P(rig.cauda.poli), base: P(rig.cauda.base), ponta: P(rig.cauda.ponta), comp: rig.cauda.comp * h};
     const c = rig.cabeca;
     r.cabeca = {c: P(c.c), r: [c.r[0] * w, c.r[1] * h], pescoco: P(c.pescoco), olhos: E(c.olhos), nariz: P(c.nariz), boca: P(c.boca), queixo: P(c.queixo), orelhas: P(c.orelhas)};
-    r.chao = y0 + .985 * h; r.meio = x0 + w * .5;
+    r.chao = y0 + (rig.base || .985) * h; r.meio = x0 + w * .5;
     return r;
   }
 

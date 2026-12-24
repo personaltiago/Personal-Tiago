@@ -58,12 +58,13 @@ al=1.-smoothstep(1.-fino,1.+fino*.2,r);gl_FragColor=vec4(o*luz.rgb,1.)*al*luz.a;
         for (const e of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, e, g.CLAMP_TO_EDGE);
         g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR); if (mip) g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, mip ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR); return t; },
       // pet: {camadas}; T = {x, y (tela, px), escala (px por unidade), vira (1/-1)}
-      pet(p, tex, T, pose, luz = [1, 1, 1, 1], so, chao) {
+      pet(p, tex, T, pose, luz = [1, 1, 1, 1], so, chao, pano) { // pano: textura só com o tecido (ou true, sem tecido); o pelo então apenas recorta o que ficaria atrás dele
         g.useProgram(pet.p); const esc = canvas.width / W; g.uniform3fv(pet.u.chao, chao ? chao.cor : [1, 1, 1]); g.uniform2f(pet.u.cy, chao ? canvas.height - chao.y * esc : 0, chao ? 1 / (chao.h * esc) : 0); g.uniform4f(pet.u.m, 1, 0, T.escala * T.vira, -T.escala); g.uniform2f(pet.u.d, T.x, T.y); g.uniform2f(pet.u.e, 2 / W, 2 / H); g.uniform4fv(pet.u.luz, luz);
         g.bindTexture(g.TEXTURE_2D, tex); g.bindBuffer(g.ARRAY_BUFFER, vb); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, ib);
         const desenha = c => { g.bufferData(g.ARRAY_BUFFER, c.sai, g.DYNAMIC_DRAW); g.vertexAttribPointer(0, 2, g.FLOAT, false, 16, 0); g.vertexAttribPointer(1, 2, g.FLOAT, false, 16, 8); g.bufferData(g.ELEMENT_ARRAY_BUFFER, c.idx, g.DYNAMIC_DRAW); g.drawElements(g.TRIANGLES, c.idx.length, g.UNSIGNED_SHORT, 0); };
         const pecas = peito => { let teve = false; for (const q of p.pecas || []) { if (!q.tex || !!q.peito !== peito) continue; teve = true; g.bindTexture(g.TEXTURE_2D, q.tex); g.uniform4fv(pet.u.luz, q.tinge ? [luz[0] * q.cor[0], luz[1] * q.cor[1], luz[2] * q.cor[2], luz[3]] : luz); desenha(q); } if (teve) { g.bindTexture(g.TEXTURE_2D, tex); g.uniform4fv(pet.u.luz, luz); } };
-        for (const c of p.camadas) { if (so && !so(c.k)) continue; desenha(c); if (c.k === 'CO') pecas(true); if (c.k !== 'CB') continue;
+        for (const c of p.camadas) { if (so && !so(c.k)) continue; if (pano) { g.blendFunc(g.ZERO, g.ONE_MINUS_SRC_ALPHA); desenha(c); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); if (pano !== true) { g.blendFunc(g.ONE, g.ONE); g.bindTexture(g.TEXTURE_2D, pano); desenha(c); g.bindTexture(g.TEXTURE_2D, tex); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); } } else desenha(c);
+          if (c.k === 'CO') pecas(true); if (c.k !== 'CB') continue;
           if (pose.pisca > .01) { g.useProgram(olho.p); g.uniform4f(olho.u.m, 1, 0, T.escala * T.vira, -T.escala); g.uniform2f(olho.u.d, T.x, T.y); g.uniform2f(olho.u.e, 2 / W, 2 / H); g.uniform4fv(olho.u.luz, luz); g.uniform1f(olho.u.b, pose.pisca); g.uniform1f(olho.u.h, pose.feliz || 0);
             for (const q of p.olhos) { const t = Math.min(1, q.tom / 110); g.uniform4fv(olho.u.o, q.olho); g.uniform2f(olho.u.k, Math.cos(q.giro), Math.sin(q.giro)); g.uniform1f(olho.u.n, q.incl); g.uniform3f(olho.u.linha, .17 * t, .09 * t, .07 * t); g.uniform1f(olho.u.px, 1 / Math.max(2, q.raio * T.escala * (canvas.width / W))); desenha(q); }
             g.useProgram(pet.p); }

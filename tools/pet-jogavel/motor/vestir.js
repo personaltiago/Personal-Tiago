@@ -4,15 +4,15 @@ const AP_PET_ROUPA = (() => {
   const M = AP_PET_MOTOR, {limita, suave, mistura} = M;
   // onde cada peça prende e o ajuste fino por espécie: [para o lado, para cima, tamanho, giro] em unidades da cabeça (ou do colarinho)
   const PECA = {
-    band:   {onde: 'cabeca', orelhas: .12, tinge: true, aj: {kitten: [0, -.02, 1.02, 0], 'kitten/baby': [-.04, -.02, 1.02, 0], wolf: [-.03, .03, .96, 0], 'wolf/adult': [0, -.16, .98, 0], capybara: [-.04, .09, 1.02, 0], 'capybara/adult': [-.03, .33, .77, .10]}},
-    cap:    {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.06, 1.06, 0], 'kitten/baby': [-.08, -.05, 1.06, .03], wolf: [-.07, .05, 1.0, .03], 'wolf/adult': [.02, .0, .96, 0], capybara: [-.03, .08, 1.0, 0], 'capybara/adult': [.03, .25, .82, .11]}},
-    beanie: {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.08, 1.04, 0], 'kitten/baby': [-.08, -.07, 1.04, .03], wolf: [-.07, .03, .98, .03], 'wolf/adult': [.02, -.02, .92, 0], capybara: [-.04, .0, 1.0, 0], 'capybara/adult': [.02, .30, .80, .10]}},
-    crown:  {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.04, 1.05, -.05], 'kitten/baby': [-.10, -.03, 1.05, .05], wolf: [-.09, .07, 1.0, .05], 'wolf/adult': [.02, .02, 1.0, 0], capybara: [-.02, .0, 1.0, -.05], 'capybara/adult': [.02, .24, .84, .10]}},
+    band:   {onde: 'cabeca', orelhas: .12, tinge: true, aj: {kitten: [0, -.02, 1.02, 0], 'kitten/baby': [-.04, -.02, 1.02, 0], wolf: [-.03, .03, .96, 0], 'wolf/adult': [0, -.16, .98, 0], capybara: [-.04, .09, 1.02, 0], 'capybara/baby': [-.06, .24, 1.0, 0], 'capybara/adult': [-.03, .33, .77, .10]}},
+    cap:    {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.06, 1.06, 0], 'kitten/baby': [-.08, -.05, 1.06, .03], wolf: [-.07, .05, 1.0, .03], 'wolf/adult': [.02, .0, .96, 0], capybara: [-.03, .08, 1.0, 0], 'capybara/baby': [-.10, .27, .96, .02], 'capybara/adult': [.03, .25, .82, .11]}},
+    beanie: {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.08, 1.04, 0], 'kitten/baby': [-.08, -.07, 1.04, .03], wolf: [-.07, .03, .98, .03], 'wolf/adult': [.02, -.02, .92, 0], capybara: [-.04, .0, 1.0, 0], 'capybara/baby': [-.10, .22, .98, .02], 'capybara/adult': [.02, .30, .80, .10]}},
+    crown:  {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.04, 1.05, -.05], 'kitten/baby': [-.10, -.03, 1.05, .05], wolf: [-.09, .07, 1.0, .05], 'wolf/adult': [.02, .02, 1.0, 0], capybara: [-.02, .0, 1.0, -.05], 'capybara/baby': [-.08, .14, .98, 0], 'capybara/adult': [.02, .24, .84, .10]}},
     bow:    {onde: 'orelha', aj: {capybara: [.04, .46, .92, -.1], 'capybara/adult': [.14, .27, .72, .06]}},
-    shades: {onde: 'olhos', aj: {kitten: [0, 0, 1.02, 0], 'kitten/baby': [0, 0, 1.10, 0], 'wolf/baby': [0, .02, 1.10, 0], 'wolf/teen': [0, .02, 1.04, 0], capybara: [0, 0, 1, 0]}},
+    shades: {onde: 'olhos', aj: {kitten: [0, 0, 1.02, 0], 'kitten/baby': [0, 0, 1.10, 0], 'wolf/baby': [0, .02, 1.10, 0], 'wolf/teen': [0, .02, 1.04, 0], capybara: [0, 0, 1, 0], 'capybara/baby': [0, 0, .94, 0]}},
     bandana:{onde: 'colar', linha: .12, ponta: .40, aj: {}},
     bowtie: {onde: 'colar', linha: .17, ponta: .38, aj: {kitten: [0, 0, 1.10, 0], wolf: [0, 0, 1.10, 0], capybara: [0, 0, 1.06, 0]}},
-    medal:  {onde: 'colar', linha: .14, ponta: .28, aj: {}}
+    medal:  {onde: 'colar', linha: .14, ponta: .28, aj: {'capybara/baby': [0, .06, .80, 0]}}
   };
   // centro das lentes no render dos óculos, em unidades da cabeça: [esquerda, direita, altura]
   const LENTE = {f: [-.50, .50, .068], c: [-.115, .849, -.034], p: [.52, 1.10, .05]};
