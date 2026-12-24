@@ -27,9 +27,11 @@ const AP_PET_TRAJE = (() => {
     const le = (T, nl) => (a, y) => { a = abs(a - TAU * Math.round(a / TAU)) / PI * 16; y = lim(y, 0, nl - 1.001); const i = min(15, Math.floor(a)), j = Math.floor(y), u = a - i, v = y - j, q = (x, l) => T[lim(l, 0, nl - 1) * 17 + (x < 0 ? -x : x > 16 ? 32 - x : x)], L = l => CR(q(i - 1, l), q(i, l), q(i + 1, l), q(i + 2, l), u); return CR(L(j - 1), L(j), L(j + 1), L(j + 2), v); };
     const rc = le(bin(V.mapaCab, 120), 16), rp = le(bin(V.cil, 150), 24), cc = V.cc, [n0, ex] = V.eixo, fr = [0, -ex[2], ex[1]];
     const cab = (a, e, o = 0) => { const d = [cos(e) * sin(a), sin(e), cos(e) * cos(a)]; return som(cc, d, rc(a, (e * 180 / PI + 60) / 10) + o); }; // unidades de cabeça
-    const col = (a, h, o = 0) => { const d = [sin(a), fr[1] * cos(a), fr[2] * cos(a)]; return som(som(n0, ex, h), d, rp(a, (h + 1.5) * 10) + o); }; // unidades do corpo
+    const h0 = lim((m.olhos[1] - .80 * m.s - n0[1]) / ex[1], -.12, .42); let hb = h0 + .10; while (hb < .72 && rp(PI, (hb + 1.5) * 10) > rp(PI / 2, (hb + 1.5) * 10) * 1.12 + .04) hb += .02;
+    const teto = max(rp(PI / 2, (h0 + 1.5) * 10), rp(PI, (hb + 1.5) * 10)) * 1.06, raio = (a, h) => { const r = rp(a, (h + 1.5) * 10), k = suave(1.2, 1.9, abs(a - TAU * Math.round(a / TAU))); return k > 0 && r > teto ? mix(r, teto + (1 - Math.exp(-(r - teto) * 3)) * .10, k) : r; }, linha = (a, sobe = 0) => h0 + (hb - h0 + sobe) * (1 - cos(a)) * .5;
+    const col = (a, h, o = 0) => { const d = [sin(a), fr[1] * cos(a), fr[2] * cos(a)]; return som(som(n0, ex, h), d, raio(a, h) + o); }; // unidades do corpo
     const nor = (f, a, h) => { const e = .03, x = sub(f(a + e, h), f(a - e, h)), y = sub(f(a, h + e), f(a, h - e)); return nrm(cruz(x, y)); }, raioDe = p => { const d = sub(p, cc), l = sqrt(pt(d, d)); return l - rc(atan2(d[0], d[2]), (Math.asin(lim(d[1] / l, -1, 1)) * 180 / PI + 60) / 10); };
-    const alt = y => (y - n0[1] - 0) / ex[1]; return {V, cc, cr: V.cr, cab, col, nCab: (a, e) => nor(cab, a, e), nCol: (a, h) => nor(col, a, h), raioDe, n0, ex, fr, rp, rc, alt, s: m.s, O: m.olhos, m};
+    return {V, cc, cr: V.cr, cab, col, nCab: (a, e) => nor(cab, a, e), nCol: (a, h) => nor(col, a, h), h0, hb, linha, raioDe, n0, ex, fr, rp, rc, s: m.s, O: m.olhos, m};
   }
   // chapéu: acha a altura e a inclinação em que a boca dele encosta na cabeça na frente, atrás e dos lados
   function assenta(C, rx, rz, z0, afunda, incl = 0) {
@@ -91,12 +93,12 @@ const AP_PET_TRAJE = (() => {
       tubo(M, [-1, -.5, 0, .5, 1].map(t => { const x = t * (d - L * .94); return [x, y0 + A * .36 + .030 * (1 - t * t), zf(abs(x)) + .015 + aj.ponte * (1 - t * t)]; }), .026 * L / .27, PR, {brilho: .9}, 7);
     }},
     bandana: {onde: 'colo', faz(M, C, aj, cor, fora) {
-      const V = hex('#b3242b'), S = C.s * aj.k, h0 = aj.h, linha = a => h0 + aj.sobe * (1 - cos(a)) * .5, top = 1.35, ponta = .98 * S;
+      const V = hex('#b3242b'), S = C.s * aj.k, h0 = C.h0 + aj.y, linha = a => C.linha(a) + aj.y, top = 1.35, ponta = .98 * S;
       grade(M, (u, v) => { const x = u * 2 - 1, a = x * top, e = pot(v, 1.05), az = a * (1 - e), h = mix(linha(a), h0 - ponta, e), b = sin(v * PI) * (1 - pot(abs(x), 1.6)); return C.col(az, h, fora + .055 + .07 * b * S + .030 * S * sin(x * 9 + v * 2) * (1 - v) * (.4 + .6 * v)); }, 30, 18, (u, v) => [...V, mix(.70, 1, suave(0, .16, v))], {des: FLOR, q: (u, v) => { const x = (u * 2 - 1) * top * (1 - pot(v, 1.05)); return [x * .95, v * 1.25]; }});
       grade(M, (u, v) => { const a = (u - .5) * TAU, w = v * TAU, e = .078 * S * (1 + .13 * sin(w * 2 + a * 9) + .06 * sin(a * 17)), p = C.col(a, linha(a), fora + .045 + e * (1 + cos(w))); return som(p, C.ex, e * sin(w) * 1.05 + .01); }, 64, 9, (u, v) => [...V, cos(v * TAU) < -.3 ? .6 : 1], {des: FLOR, fecha: true, fechaV: true, q: (u, v) => [u * 6, v * .5]});
     }},
     bowtie: {onde: 'colo', faz(M, C, aj, cor, fora) {
-      const N = hex('#213f6e'), E = hex('#1c345c'), S = C.s * aj.k, h0 = aj.h, linha = a => h0 + aj.sobe * (1 - cos(a)) * .5;
+      const N = hex('#24467a'), E = hex('#1e3a68'), S = C.s * aj.k, h0 = C.h0 + aj.y, linha = a => C.linha(a) + aj.y;
       grade(M, (u, v) => { const a = (u - .5) * TAU, w = v * TAU, p = C.col(a, linha(a), fora + .035 + .020 * S * pot(cos(w), .6)); return som(p, C.ex, .055 * S * pot(sin(w), .45)); }, 56, 8, (u, v) => [...E, 1], {des: TECIDO, fecha: true, fechaV: true, q: (u, v) => [u * 20, v]});
       const k0 = M.k; for (const s of [-1, 1]) { grade(M, (u, v) => { const a = v * TAU, x = s * (.045 + .42 * u), h = mix(.085, .225, pot(u, .75)) * (1 + .05 * sin(u * 8)), w = mix(.055, .115, sin(min(1, u * 1.05) * PI * .5)) * (1 - pot(u, 7) * .62), y = pot(sin(a), .70) * h; return [x, y, pot(cos(a), .9) * w - .022 * sin(y * 34) * pot(1 - u, 1.3)]; }, 12, 18, (u, v) => [...N, mix(.62, 1, suave(0, .4, u))], {des: BOLINHA, brilho: .10, fechaV: true, vira: s > 0, q: (u, v) => [u * .42 * s, sin(v * TAU) * .2]});
         grade(M, (u, v) => { const a = v * TAU, h = .225 * u; return [s * (.465 + .012 * (1 - u * u)), pot(sin(a), .7) * h, pot(cos(a), .9) * .046 * u]; }, 3, 18, [...N, .9], {des: BOLINHA, q: (u, v) => [.42 * s, sin(v * TAU) * .2], vira: s > 0}); }
@@ -104,8 +106,8 @@ const AP_PET_TRAJE = (() => {
       const P = C.col(0, h0, fora + .035 + .10 * S), n = nrm(som(C.nCol(0, h0), [0, .10, 0])), up = tira([0, 1, 0], n), x = cruz(up, n), g = v => som(som([x[0] * v[0], x[1] * v[0], x[2] * v[0]], up, v[1]), n, v[2]), k = S * .92; leva(M, k0, p => som(P, g(p), k), g); M.solta.push([k0, M.k]);
     }},
     medal: {onde: 'colo', faz(M, C, aj, cor, fora) {
-      const S = C.s * aj.k, h0 = aj.h, hd = h0 - .52 * S, w = .088 * S;
-      for (const s of [-1, 1]) grade(M, (u, v) => { const t = u, a = s * mix(2.75, .03, pot(t, .85)), h = mix(h0 + aj.sobe, hd, pot(t, 1.35)), q = (v - .5) * 2 * w, p = C.col(a, h, fora + .040 + .010 * (s > 0 ? 1 : 0) * t), f = suave(1.3, .3, abs(a)); return som(som(p, C.ex, q * mix(1, .60, f)), [s * .80 * q * f, 0, 0]); }, 34, 6, (u, v) => [1, 1, 1, 1], {des: LISTRA, brilho: .12, q: (u, v) => [v, u * 12]});
+      const S = C.s * aj.k, h0 = C.h0 + aj.y, hd = h0 - .52 * S, w = .088 * S;
+      for (const s of [-1, 1]) grade(M, (u, v) => { const t = u, a = s * mix(2.75, .03, pot(t, .85)), h = mix(C.hb + .03, hd, pot(t, 1.35)), q = (v - .5) * 2 * w, p = C.col(a, h, fora + .050 + .012 * (s > 0 ? 1 : 0) * t), f = suave(1.3, .3, abs(a)); return som(som(p, C.ex, q * mix(1, .60, f)), [-s * .80 * q * f, 0, 0]); }, 34, 6, (u, v) => [1, 1, 1, 1], {des: LISTRA, brilho: .12, q: (u, v) => [v, u * 12]});
       const k0 = M.k, o = {brilho: .8, metal: 1}, pr = [[0, .030], [.185, .030], [.200, .034], [.212, .050], [.232, .058], [.250, .050], [.258, .020], [.258, -.02], [.24, -.035], [0, -.035]];
       grade(M, (u, v) => { const j = v * 9, i = min(8, Math.floor(j)), r = mix(pr[i][0], pr[i + 1][0], j - i), z = mix(pr[i][1], pr[i + 1][1], j - i), a = u * TAU; return [r * sin(a), r * cos(a), z]; }, 32, 18, [...OURO, 1], {...o, fecha: true, vira: true, eixo: [0, 0, 1]});
       { const st = (r, a, z) => [r * sin(a), r * cos(a), z]; for (let i = 0; i < 10; i++) { const a = i * PI / 5, b = (i + 1) * PI / 5, A = st(i % 2 ? .062 : .150, a, .034), B = st(i % 2 ? .150 : .062, b, .034), T = [0, 0, .080], n = nrm(cruz(sub(B, A), sub(T, A))), nn = n[2] < 0 ? n.map(v => -v) : n, i0 = M.k; for (const p of [A, B, T]) { M.p.push(...p); M.n.push(...nn); M.t.push(1, 0, 0); M.c.push(...OURO.map(v => min(1, v * 1.08)), 1); M.m.push(.6, 1, 0, 0); M.q.push(0, 0); } M.f.push(i0, i0 + 1, i0 + 2); M.k += 3; } }
@@ -114,9 +116,9 @@ const AP_PET_TRAJE = (() => {
     }},
     // capuz caído nas costas e cordões: a parte do moletom que não acompanha o contorno do corpo
     capuz: {onde: 'colo', faz(M, C, aj, cor) {
-      const Z = hex('#3c5f88'), S = C.s * aj.k, h0 = aj.h, linha = a => h0 + aj.sobe * (1 - cos(a)) * .5;
-      grade(M, (u, v) => { const a = (u - .5) * TAU, c = .5 - .5 * cos(a), tr = pot(c, 1.6), w = v * PI * 1.62 - .55, R = mix(.10, .27, tr) * S, cai = mix(.02, .34, tr) * S, e = R * (1 - cos(w)) * .5 * 1.5, k = sin(w) * R * .9 - cai * pot(max(0, 1 - cos(w)) * .5, 1.4), rug = .012 * S * sin(a * 7 + v * 5) + .010 * S * sin(a * 13 - v * 8); return som(C.col(a, linha(a) + k * .92 + .02, .035 + e + rug * suave(0, .3, v)), [0, 0, 0]); }, 60, 16, (u, v) => { const d = v < .22, a = (u - .5) * TAU; return d ? [...cor, mix(.42, .85, v / .22)] : [...Z, 1 - .12 * suave(.8, 1, v) - .10 * (.5 + .5 * sin(a * 7 + v * 5))]; }, {des: TECIDO, fecha: true, q: (u, v) => [u * 30, v * 8]});
-      for (const s of [-1, 1]) { const a = s * .30, h = linha(a) - .06 * S, L = .52 * S, pts = Array.from({length: 9}, (_, i) => { const t = i / 8; return C.col(a * (1 + .18 * t), h - L * t, .13 * S * (1 - t) + .095); }); tubo(M, pts, .017 * S, [...LA, 1], {des: FIO}, 5); const f = pts[8], g = pts[7], d = nrm(sub(f, g)); tubo(M, [f, som(f, d, .09 * S)], .021 * S, [.80, .80, .82, 1], {brilho: .8, metal: 1}, 6); }
+      const Z = hex('#3c5f88'), S = C.s * aj.k, linha = a => C.linha(a) - .10 * S;
+      grade(M, (u, v) => { const a = (u - .5) * TAU, c = .5 - .5 * cos(a), tr = pot(c, 1.6), w = v * PI * 1.62 - .55, R = mix(.10, .27, tr) * S, cai = mix(.02, .34, tr) * S, e = R * (1 - cos(w)) * .5 * 1.5, k = sin(w) * R * .9 - cai * pot(max(0, 1 - cos(w)) * .5, 1.4), rug = .012 * S * sin(a * 7 + v * 5) + .010 * S * sin(a * 13 - v * 8); return som(C.col(a, linha(a) + k * .92 + .02, .035 + e + rug * suave(0, .3, v)), [0, 0, 0]); }, 60, 16, (u, v) => { const d = v < .22, a = (u - .5) * TAU; return d ? [...cor, mix(.55, .92, v / .22)] : [...Z, 1 - .12 * suave(.8, 1, v) - .10 * (.5 + .5 * sin(a * 7 + v * 5))]; }, {des: TECIDO, fecha: true, q: (u, v) => [u * 30, v * 8]});
+      for (const s of [-1, 1]) { const a = s * .30, h = linha(a) - .06 * S, L = .52 * S, pts = Array.from({length: 9}, (_, i) => { const t = i / 8; return C.col(a * (1 + .18 * t), h - L * t, .15 * S * (1 - t) + .118); }); tubo(M, pts, .017 * S, [...LA, 1], {des: FIO}, 5); const f = pts[8], g = pts[7], d = nrm(sub(f, g)); tubo(M, [f, som(f, d, .09 * S)], .021 * S, [.80, .80, .82, 1], {brilho: .8, metal: 1}, 6); }
     }}
   };
   // ajustes por bicho: k tamanho, y afunda, z para trás (negativo), t inclina para trás; colo: h altura da linha no pescoço, sobe quanto sobe atrás
@@ -127,13 +129,15 @@ const AP_PET_TRAJE = (() => {
     band: {_: {k: 1, testa: .70, lado: .16, nuca: .02}, capybara: {k: .95, testa: .80, lado: .20, nuca: .04}},
     bow: {_: {k: 1, a: -.62, e: .98}, capybara: {k: .95, a: -.62, e: .90}},
     shades: {_: {d: 1.10, L: .275, y: .015, z: 0, az: .95, ponte: .0}, 'wolf/baby': {d: 1.12, L: .300, y: .01, z: 0, az: .95, ponte: 0}, 'kitten/baby': {d: 1.12, L: .300, y: .01, z: 0, az: .95, ponte: 0}},
-    colo: {_: {k: .80, sobe: .30}}
+    bandana: {_: {k: .80, y: 0}, capybara: {k: .92, y: -.04}, 'capybara/adult': {k: 1.0, y: -.10}},
+    bowtie: {_: {k: .84, y: -.02}, capybara: {k: .96, y: -.10}, 'capybara/adult': {k: 1.12, y: -.20}, 'wolf/adult': {k: 1.0, y: -.06}, 'kitten/adult': {k: .92, y: -.05}},
+    medal: {_: {k: .84, y: 0}, capybara: {k: .92, y: -.04}, 'capybara/adult': {k: 1.05, y: -.10}, 'wolf/adult': {k: 1.0, y: 0}, 'kitten/adult': {k: .95, y: 0}},
+    capuz: {_: {k: .80}, 'wolf/adult': {k: 1.0}, 'kitten/adult': {k: .92}, 'capybara/adult': {k: .92}}
   };
-  function pano(m, id, cor) {
+  function pano(m, C, id, cor) {
     const V = m.vest, p = V.peito, J = n => m.ossos.find(o => o.nome === n).p, om = J('bracoE'), co = J('antebracoE'), pu = J('maoE'), an = J('coxaE'), mo = id === 'hoodie', L = V.lombo;
-    const plano = (F, K, dentro) => { let n = nrm([0, -(K[2] - F[2]), K[1] - F[1]]), d = -pt(n, F); if (pt(n, dentro) + d < 0) { n = n.map(v => -v); d = -d; } return [...n, d]; }, fundo = p[1] - p[4], zt = mix(om[2], an[2], mo ? .80 : .68), zb = mix(om[2], an[2], mo ? .56 : .45), ys = mo ? mix(co[1], pu[1], .52) : min(fundo - .10, co[1] - .06);
-    const F = [0, p[1] + p[4] * .52, p[2] + p[5] * .86], K = [0, p[1] + p[4] * 1.02, p[2] - p[5] * .52];
-    return {pl: [plano(F, K, [0, p[1] - p[4] * .4, p[2]]), plano([0, L[1] - L[4], zb], [0, L[1] + L[4], zt], [0, p[1], p[2]]), [0, 1, 0, -ys]], fo: mo ? [.060, .050, .16] : [.044, .050, .13], larg: mo ? [.02, .20, .20] : [.070, .075, .065], cor: mo ? hex('#3c5f88') : cor, barra: mo ? hex('#345479') : hex('#2b2d30'), mo, perna: [co[0], co[2]], eixo: [L[1], p[2] - .1], gola: {h: 0}, logo: [0, p[1] + p[4] * .02, .30 * m.s ** .5, p[2] + p[5] * .2]};
+    const plano = (F, K, dentro) => { let n = nrm([0, -(K[2] - F[2]), K[1] - F[1]]), d = -pt(n, F); if (pt(n, dentro) + d < 0) { n = n.map(v => -v); d = -d; } return [...n, d]; }, fundo = p[1] - p[4], F = C.col(0, C.h0 - (mo ? .02 : .05)), K = C.col(PI, C.hb - (mo ? .05 : .03)), zt = min(mix(om[2], an[2], mo ? .80 : .68), K[2] - (mo ? .62 : .46) * m.s ** .5), zb = min(mix(om[2], an[2], mo ? .56 : .45), om[2] - pu[2] * 0 - .42), ys = mo ? mix(co[1], pu[1], .52) : min(fundo - .10, co[1] - .06);
+    return {pl: [plano(F, K, [0, p[1] - p[4] * .4, p[2]]), plano([0, L[1] - L[4], zb], [0, L[1] + L[4], zt], [0, p[1], p[2]]), [0, 1, 0, -ys]], fo: mo ? [.060, .050, .16] : [.044, .050, .13], larg: mo ? [.02, .20, .20] : [.070, .075, .065], cor: mo ? hex('#3c5f88') : cor, barra: mo ? hex('#345479') : hex('#2b2d30'), mo, perna: [co[0], co[2]], eixo: [L[1], p[2] - .1], logo: [0, mix(F[1], fundo, .50), .30 * m.s ** .5, p[2] + p[5] * .2]};
   }
   const ajuste = (id, m) => { const [esp] = [m.especie], ch = m.nome.replace('_', '/'), A = AJ[id] || {}; return {...A._, ...A[esp], ...A[ch]}; };
   return {PECA, AJ, ajuste, pano, contorno, assenta, malha, grade, tubo, esfera, leva, hex, som, sub, pt, nrm, cruz, tira, mix, suave, lim, LISO, FLOR, BOLINHA, CANELADO, FELPA, TECIDO, GOMO, HALTER, LENTE, LISTRA, FIO};

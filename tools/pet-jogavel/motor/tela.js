@@ -120,7 +120,7 @@ const AP_PET_JOGO = (() => {
 <nav class="apj-chapa apj-doca" aria-label="Cuidar do pet">${[['comida', 'Comida'], ['brinquedos', 'Brinquedos'], ['roupas', 'Roupas']].map(([k, t]) => `<button type="button" data-gaveta="${k}" aria-expanded="false">${DES[k]}<span>${t}</span></button>`).join('')}</nav></div>
 <div class="apj-chapa apj-espera"><i></i><span>Chamando ${escapa(nome())}…</span></div>`;
     const $ = s => raiz.querySelector(s); let tela = $('.apj-cena'); const lista = $('.apj-lista'), gavetaEl = $('.apj-gaveta'), acao = $('.apj-faz'), balao = $('.apj-balao'), recadoEl = $('.apj-recado');
-    let C = null, img = null, chave = casa.chave, vivo = true, gaveta = '', escolhido = '', prova = '', cuidado = cuidadoAgora(casa.cuidado(), Date.now()), petisco = null, recadoT = 0, moedasV = casa.estado().coins, minis = {}, comidas = {}, atlas = {}, comendo = null, foco = document.activeElement, salvarT = 0;
+    let C = null, chave = casa.chave, vivo = true, gaveta = '', escolhido = '', prova = '', cuidado = cuidadoAgora(casa.cuidado(), Date.now()), petisco = null, recadoT = 0, moedasV = casa.estado().coins, minis = {}, comidas = {}, comendo = null, foco = document.activeElement, salvarT = 0;
     const op = {calmo, quieto: false, guarda: !!casa.guarda, petisco: () => petisco, aviso: evento, depois: quadro};
 
     // ---- cuidados e recados ------------------------------------------------------------------------------------
@@ -143,7 +143,7 @@ const AP_PET_JOGO = (() => {
     // balão de pensamento: aparece só quando ele quer algo e nenhuma gaveta está aberta
     let querT = 0, quer = '';
     function quadro() {
-      const t = C.tempo(); if (t > querT) { querT = t + .5; const antes = quer; quer = gaveta || comendo || petisco || C.itens.length || C.b.faz === 'dorme' || C.b.vel > 1.2 || t < 3 ? '' : cuidado.barriga < 42 ? 'comida' : cuidado.alegria < 48 ? 'brinquedos' : ''; if (quer !== antes) { balao.classList.toggle('ve', !!quer); if (quer) { balao.innerHTML = quer === 'comida' ? DES.comida : DES.brinquedos; balao.setAttribute('aria-label', quer === 'comida' ? nome() + ' está com fome. Abrir comidas' : nome() + ' quer brincar. Abrir brinquedos'); } } }
+      const t = C.tempo(); if (t > querT) { querT = t + .5; const antes = quer; quer = gaveta || comendo || petisco || C.itens.length || C.b.faz === 'dorme' || C.b.corre > .5 || t < 3 ? '' : cuidado.barriga < 42 ? 'comida' : cuidado.alegria < 48 ? 'brinquedos' : ''; if (quer !== antes) { balao.classList.toggle('ve', !!quer); if (quer) { balao.innerHTML = quer === 'comida' ? DES.comida : DES.brinquedos; balao.setAttribute('aria-label', quer === 'comida' ? nome() + ' está com fome. Abrir comidas' : nome() + ' quer brincar. Abrir brinquedos'); } } }
       if (quer) { const p = C.pontoCabeca(), [x, y] = C.tela(p[0], C.b.v, p[1]); balao.style.transform = `translate(${limita(x + 26, 8, raiz.clientWidth - 64)}px,${Math.max(76, y - 58)}px)`; }
     }
 
@@ -151,12 +151,7 @@ const AP_PET_JOGO = (() => {
     const roupaDe = extra => { const e = casa.estado().equipped || {}, o = {}; for (const l of LUGARES) o[l] = e[l] || ''; if (extra) o[ondeVai(extra)] = extra; return o; };
     const ondeVai = id => (PRATELEIRA.find(p => p[2].includes(id)) || [])[1];
     let vestindo = '';
-    async function vestir(o) {
-      const marca = JSON.stringify(o); if (!C || marca === vestindo) return; vestindo = marca; const pecas = [], v = R.vista(chave), corpo = C.corpo();
-      for (const l of ['neck', 'face', 'head']) { const id = o[l]; if (!id || !figuras.pecas[id]) continue; const f = figuras.pecas[id][v] || figuras.pecas[id].f, i = await figura(f.i); if (vestindo !== marca || !vivo || !C) return; const p = R.encaixa(corpo, chave, id, {img: i, b: f.b}, img); p.cor = rgb(cor); pecas.push(p); }
-      let at = null; if (o.body && K.MODELOS[o.body]) at = atlas[o.body] || (atlas[o.body] = K.veste(corpo, img, chave, o.body, cor));
-      if (vestindo !== marca || !vivo || !C) return; C.veste(pecas, at);
-    }
+    function vestir(o) { const marca = JSON.stringify(o); if (!C || marca === vestindo) return; vestindo = marca; C.veste(o, rgb(cor)); }
     const guardadas = new Map(); function figura(b) { if (!guardadas.has(b)) guardadas.set(b, O.carrega(O.webp(b))); return guardadas.get(b); }
 
     // ---- miniaturas das cartas ---------------------------------------------------------------------------------
@@ -187,7 +182,7 @@ const AP_PET_JOGO = (() => {
     }
     function pintaAcao() {
       const id = escolhido, [t, s] = gavetaEl.querySelectorAll('.apj-acao strong,.apj-acao small'), e = casa.estado(), falta = id ? item(id).price - e.coins : 0; acao.hidden = !id; acao.disabled = false; acao.classList.remove('leve');
-      if (!id) { t.textContent = {comida: 'O que ' + nome() + ' vai comer?', brinquedos: 'Escolha o brinquedo', roupas: 'Vista ' + nome()}[gaveta]; s.textContent = {comida: 'Toque para escolher ou arraste até o gramado.', brinquedos: 'Depois é só arrastar a bola e soltar.', roupas: 'Toque para provar. Só paga se gostar.'}[gaveta]; return; }
+      if (!id) { t.textContent = {comida: 'O que ' + nome() + ' vai comer?', brinquedos: 'Escolha o brinquedo', roupas: 'Vista ' + nome()}[gaveta]; s.textContent = {comida: 'Toque para escolher ou arraste até o gramado.', brinquedos: 'Depois é só arrastar a bola e soltar.', roupas: 'Toque para provar. Passe o dedo para girar.'}[gaveta]; return; }
       t.textContent = item(id).name; s.textContent = item(id).copy;
       const custa = v => { acao.disabled = falta > 0; acao.textContent = falta > 0 ? (falta === 1 ? 'Falta 1 moeda' : 'Faltam ' + falta + ' moedas') : v; if (falta > 0) s.textContent = 'Cada treino completo rende 100 moedas.'; };
       if (gaveta === 'comida') { if (O.COMIDAS[id].favorita === chave.split('/')[0]) s.textContent = 'É a comida preferida de ' + nome() + '.'; if (id === 'racao') { const ja = cuidado.racao === casa.hoje(); acao.disabled = ja; acao.textContent = ja ? 'Volta amanhã' : 'Servir'; } else if (e.food?.[id]) acao.textContent = 'Servir'; else custa('Servir · ' + item(id).price); }
@@ -197,21 +192,21 @@ const AP_PET_JOGO = (() => {
     }
     function abreGaveta(k) {
       if (!C || gaveta === k) return fechaGaveta(); calaRecado(); const vinha = gaveta; gaveta = k; escolhido = ''; desfazProva(); lista.scrollLeft = 0; pintaLista(); gavetaEl.hidden = false; if (!vinha) requestAnimationFrame(() => gavetaEl.classList.remove('sai'));
-      raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); op.quieto = k === 'roupas'; C.acorda(); if (k === 'roupas' && !comendo) C.livre(); C.zoom(k === 'roupas' ? 1.42 : 1); mede();
+      raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); op.quieto = k === 'roupas'; C.acorda(); if (k === 'roupas' && !comendo) C.livre(); C.mostra(k === 'roupas'); C.zoom(k === 'roupas' ? 1.42 : 1); mede();
     }
-    function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 900); gaveta = ''; escolhido = ''; desfazProva(); op.quieto = false; gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); C?.zoom(1); mede(); }
+    function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 900); gaveta = ''; escolhido = ''; desfazProva(); op.quieto = false; gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); C?.mostra(false); C?.zoom(1); mede(); }
     function desfazProva() { if (prova) { prova = ''; if (C) vestir(roupaDe()); } }
     function escolhe(id) {
-      escolhido = id; if (gaveta === 'roupas') { prova = meu(id) ? '' : id; if (!usando(id)) setTimeout(() => { if (vivo && escolhido === id) vestir(roupaDe(id)).then(() => C?.festeja(false)); }, 20); if (meu(id) && !usando(id)) return usa(id); if (usando(id)) vestir(roupaDe()); }
+      escolhido = id; if (gaveta === 'roupas') { prova = meu(id) ? '' : id; if (!usando(id)) setTimeout(() => { if (vivo && escolhido === id) { vestir(roupaDe(id)); C?.festeja(false); } }, 20); if (meu(id) && !usando(id)) return usa(id); if (usando(id)) vestir(roupaDe()); }
       lista.querySelectorAll('.apj-carta').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.item === id))); pintaAcao();
     }
     function aplica(l) { const r = casa.aplicar(l); if (!r.ok) recado(r.error || 'Não foi possível salvar agora.'); else if (r.aviso) setTimeout(() => vivo && recado(r.aviso, 4.5), 40); pintaMoedas(); return r.ok; }
-    function usa(id) { if (aplica([['use', id]])) { prova = ''; vestir(roupaDe()).then(() => C?.festeja(true)); } pintaLista(); }
+    function usa(id) { if (aplica([['use', id]])) { prova = ''; vestir(roupaDe()); C?.festeja(true); } pintaLista(); }
     function age() {
       const id = escolhido; if (!id || acao.disabled) return;
       if (gaveta === 'comida') return serve(id); if (gaveta === 'brinquedos') { if (!meu(id)) { if (!aplica([['buy', id]])) return; pintaLista(); } return joga(id); }
       if (usando(id)) { if (aplica([['remove', ondeVai(id)]])) { vestir(roupaDe()); escolhido = ''; pintaLista(); } return; }
-      if (meu(id)) return usa(id); if (aplica([['buy', id], ['use', id]])) { prova = ''; vestir(roupaDe()).then(() => C?.festeja(true)); sobe('alegria', 6); recado('Ficou bem em ' + nome() + '.'); pintaLista(); }
+      if (meu(id)) return usa(id); if (aplica([['buy', id], ['use', id]])) { prova = ''; vestir(roupaDe()); C?.festeja(true); sobe('alegria', 6); recado('Ficou bem em ' + nome() + '.'); pintaLista(); }
     }
     async function serve(id, u, v) {
       if (!C) return; if (comendo) return recado(nome() + ' ainda está comendo.'); if (cuidado.barriga >= 95) return recado(nome() + ' está satisfeito. Guarde para depois.');
@@ -257,8 +252,8 @@ const AP_PET_JOGO = (() => {
     async function monta() {
       chama();
       try {
-        const [f, i] = await Promise.all([O.carrega(casa.fundo.uri), O.carrega(await casa.imagem())]); if (!vivo) return; img = i; await new Promise(r => setTimeout(r, 30)); if (!vivo) return;
-        const c = AP_PET_CENA.criar(tela, op); if (!c) throw Error('webgl'); c.tamanho(raiz.clientWidth, raiz.clientHeight, Math.min(2, window.devicePixelRatio || 1), 62, 76, 0); c.cenario(casa.fundo.id, f); c.bicho(i, casa.rig, chave, casa.tamanho, casa.cabeca); C = c; vestindo = ''; atlas = {}; comidas = {}; await vestir(roupaDe()); if (!vivo) return;
+        const [f, corpo] = await Promise.all([O.carrega(casa.fundo.uri), casa.corpo()]); if (!vivo) return; await new Promise(r => setTimeout(r, 30)); if (!vivo) return;
+        const c = AP_PET_CENA.criar(tela, op); if (!c) throw Error('webgl'); c.tamanho(raiz.clientWidth, raiz.clientHeight, Math.min(2, window.devicePixelRatio || 1), 62, 76, 0); c.cenario(casa.fundo.id, f); c.bicho(corpo, chave, casa.tamanho); C = c; vestindo = ''; comidas = {}; vestir(roupaDe());
         C.passa(.016); C.desenha(); espera.hidden = true; raiz.classList.add('pronto'); if (!document.hidden) C.liga(); if (!chegou) { chegou = true; chegada(); }
       } catch (e) { if (!vivo) return; C = null; espera.innerHTML = e && e.message === 'webgl' ? '<span>Este aparelho não conseguiu abrir a área de brincar.</span>' : '<span>Não carregou.</span><button type="button" data-tenta="1">Tentar de novo</button>'; if (casa.falhou) casa.falhou(e); }
     }

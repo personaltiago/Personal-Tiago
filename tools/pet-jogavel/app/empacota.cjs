@@ -4,12 +4,12 @@
 // versão do Node comprime de um jeito. `texto()` é sempre refeito das fontes, e `comprimido()` confere que os dois são o mesmo conteúdo.
 // Uso: node tools/pet-jogavel/app/empacota.cjs   (grava o .b85)
 const fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib'), assert = require('node:assert/strict');
-const D = path.join(__dirname, '..'), ALVO = path.join(D, 'dados/pet-jogo-runtime.b85'), ORDEM = ['motor', 'marcha', 'gl', 'vestir', 'costura', 'objetos', 'camada', 'cena', 'tela'];
+const D = path.join(__dirname, '..'), ALVO = path.join(D, 'dados/pet-jogo-runtime.b85'), ORDEM = ['motor', 'gl', 'vestir', 'costura', 'objetos', 'camada', 'pintores', 'caras', 'mexe', 'traje', 'corpo', 'bicho', 'cena', 'tela'];
 const enxuga = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
 function texto() {
   const json = n => JSON.stringify(JSON.parse(fs.readFileSync(path.join(D, 'dados', n), 'utf8')));
   return '(function(){"use strict";\n' + ORDEM.map(n => enxuga(fs.readFileSync(path.join(D, 'motor', n + '.js'), 'utf8'))).join('\n') +
-    '\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,rigs:' + json('rigs.json') + ',figuras:' + json('figuras.json') + '});\n})();';
+    '\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,objetos:AP_PET_OBJETOS,rigs:' + json('rigs.json') + ',figuras:' + json('figuras.json') + '});\n})();';
 }
 function codec(pagina) { const t = /<script id="ap-mascot-asset-codec">([\s\S]*?)<\/script>/.exec(pagina)[1], m = {exports: {}}; new Function('module', 'globalThis', t)(m, {}); return m.exports; }
 function comprimido(pagina) { // pagina: index.html, de onde vem o mesmo decodificador que o aplicativo usa
