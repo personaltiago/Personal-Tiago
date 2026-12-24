@@ -43,8 +43,9 @@ const AP_PET_MEXE = (() => {
       e.tempo += dt; const t = e.tempo; e.v = c.v; e.w = c.w; e.gal = per(e.gal, c.corre, 6, dt); const g = suave(.05, .95, e.gal), anda = lim(abs(e.v) / (J.passo * ALTO * J.cad), 0, 1.15);
       const passada = mix(J.passo, J.corre, g) * ALTO, apoio = mix(.64, m.especie === 'capybara' ? .46 : .36, g), des = g < .5 || m.especie === 'capybara' ? [0, .5, mix(.25, .48, suave(.0, .5, g)), mix(.75, .98, suave(.0, .5, g))] : [0, mix(.5, .13, suave(.5, 1, g)), mix(.48, .47, suave(.5, 1, g)), mix(.98, .60, suave(.5, 1, g))];
       // relógio da passada: anda com a velocidade; parado, só roda se alguma pata está fora do lugar (vira no lugar com passinhos)
-      let erro = 0; for (const p of pernas) if (!p.ar) erro = max(erro, Math.hypot(p.p[0] - p.pe[0], p.p[2] - p.pe[2]) / (ALTO * .16), abs(volta(p.yaw)) / .30);
-      const noAr = pernas.some(p => p.ar), cad = max(abs(e.v) / (passada * mix(.58, 1, min(1, anda))), abs(e.w) * .62, (erro > 1 || (noAr && erro > .0)) && !c.noAr ? 1.25 : 0); e.mexendo = cad; e.fase += cad * dt;
+      let erro = 0, longe = 0; const solo_ = !c.noAr; for (const p of pernas) if (!p.ar) longe = max(longe, (p.pe[2] - p.p[2]) * Math.sign(e.v || 1) / ALTO); // ficou para trás demais na arrancada: apressa o passo
+      for (const p of pernas) if (!p.ar) erro = max(erro, Math.hypot(p.p[0] - p.pe[0], p.p[2] - p.pe[2]) / (ALTO * .16), abs(volta(p.yaw)) / .30);
+      const noAr = pernas.some(p => p.ar), cad = max(abs(e.v) / (passada * mix(.58, 1, min(1, anda))), abs(e.w) * .62, (erro > 1 || (noAr && erro > .0)) && !c.noAr ? 1.25 * (1 - min(1, anda * 2.5)) + .55 * min(1, anda * 2.5) : 0) + (g < .1 && solo_ ? max(0, longe - J.passo * .335) * 7 : 0); e.mexendo = cad; e.fase += cad * dt;
       const Tap = cad > .05 ? apoio / cad : .5, solo = !c.noAr;
       for (const p of pernas) { // pata apoiada fica cravada no chão: no espaço do bicho, ela recua enquanto o corpo avança
         const leva = q => { const x = q[0], z = q[2] - e.v * dt, a = -e.w * dt; return [x * cos(a) + z * sin(a), q[1], z * cos(a) - x * sin(a)]; };

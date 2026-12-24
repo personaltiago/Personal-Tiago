@@ -10,7 +10,8 @@ async function abre(n, o = {}) {
   p.on('pageerror', e => p.erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.erros.push(m.text()); }); p.on('request', r => p.pedidos.push(r.url()));
   await p.addInitScript(o => { window.PETS3D_TESTE = {nivel: o.nivel ?? 4, guarda: true}; window.CORACOES = 0; const f = Element.prototype.animate; Element.prototype.animate = function (...a) { if (this.classList.contains('coracao')) CORACOES++; return f.apply(this, a); };
     // conta o que fica vivo na placa de vídeo
-    window.VIVOS = {}; for (const T of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) if (T) for (const k of ['Texture', 'Buffer', 'Framebuffer', 'Renderbuffer', 'Program']) { const c = T.prototype['create' + k], d = T.prototype['delete' + k]; T.prototype['create' + k] = function () { VIVOS[k] = (VIVOS[k] || 0) + 1; return c.call(this); }; T.prototype['delete' + k] = function (x) { if (x) VIVOS[k]--; return d.call(this, x); }; }
+    window.VIVOS = {}; document.addEventListener('webglcontextlost', () => { for (const k in VIVOS) VIVOS[k] = 0; }, true); // quando a imagem se perde, a placa já soltou tudo
+    for (const T of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) if (T) for (const k of ['Texture', 'Buffer', 'Framebuffer', 'Renderbuffer', 'Program']) { const c = T.prototype['create' + k], d = T.prototype['delete' + k]; T.prototype['create' + k] = function () { VIVOS[k] = (VIVOS[k] || 0) + 1; return c.call(this); }; T.prototype['delete' + k] = function (x) { if (x) VIVOS[k]--; return d.call(this, x); }; }
     if (o.antes) (0, eval)(o.antes); }, o);
   await p.goto((o.url || URL_) + (o.pet ? '#' + o.pet : ''), {timeout: 90000}); if (!o.solto) await p.waitForFunction(() => window.PETS3D && PETS3D.pet, null, {timeout: 90000}); return p;
 }

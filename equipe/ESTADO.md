@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 24/12/2026 (Claude) · Pets 3D, segunda geração: demonstração independente (falta aprovar)
+
+- **Pedido do Tiago:** “esses fios estão muito estranho”, uma imagem aprovada, o GIF da caminhada e o documento “Pets 3D do Agenda Personal”. A primeira entrega é uma demonstração separada; a integração espera a aprovação visual e funcional dele.
+- **O que é:** capivara, lobo e gato com corpo 3D novo, câmera de 360°, comportamento próprio com 16 estados, toque, carinho e bola. Fica em `tools/pets-3d/` (`LEIA-ME.md` explica); `node demo/monta.cjs` gera a página única.
+- **Nada do aplicativo mudou:** nenhum pacote, bloco `ap-*`, arquivo do Android, dado, regra do Firestore ou link de aluno. Versão e sequência continuam as mesmas; não há o que instalar.
+- **A 1.12.413 (#388) ainda tem o pelo antigo, que o Tiago não quer.** Não mesclar: a mesclagem assina o pacote. Depois da aprovação, ela é refeita com os corpos novos, no mesmo PR.
+- **Falta para integrar:** 6 corpos, 13 pelagens, 11 roupas, comidas e 3 brinquedos no corpo novo, crescimento e ligação com os dados.
+- **Testes simulados:** 228 de 228 no Chromium, 65 de 65 no WebKitGTK e 225 de 225 no comportamento. **Aparelho físico: nenhum.** Diagnóstico, números, limites e reversão em `equipe/relatorios/2026-12-24-claude-pets-3d-segunda-geracao.md`.
+- **Reverter:** apagar `tools/pets-3d/` e o relatório.
+
 ## 24/12/2026 (Claude) · Pet em 3D: pacote 1.12.413/519 (para revisar)
 
 - **Pedido do Tiago:** “os animais às vezes faz os movimentos estranhos então eu quero que você analise bem […] para fazer um 3D bom […] tem hora que ele fica andando de lado então você tem que fazer os outros ângulos de frente lá por cima […] quando ele for pular para ele perder o formato você tem sempre que tirar a medida do da cabeça”. Viu a prévia (“tá ficando muito bom”) e pediu: “pode montar a 1.12.413 com o pet em 3D”. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**

@@ -22,7 +22,7 @@ h1{margin:0;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.01em
 #medidor dl{display:none;grid-template-columns:auto auto;gap:3px 14px;margin:8px 0 2px;font-size:13px}
 #medidor[aria-expanded=true] dl{display:grid}
 dt{color:var(--fraco)}dd{margin:0;text-align:right}dt,dd{white-space:nowrap}header>div{flex:none}
-#dica{position:absolute;left:16px;right:16px;bottom:14px;margin:0;text-align:center;font-size:15px;color:var(--tinta);pointer-events:none;transition:opacity .5s}
+#dica{position:absolute;left:16px;right:16px;bottom:14px;margin:0;text-align:center;font-size:15px;text-wrap:balance;color:var(--tinta);pointer-events:none;transition:opacity .5s}
 #dica.foi{opacity:0}
 .coracao{position:absolute;left:0;top:0;pointer-events:none}
 nav{flex:none;padding:12px calc(16px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));background:var(--painel)}
@@ -54,7 +54,7 @@ nav .chave[aria-pressed=true]{background:var(--linha);color:var(--claro)}
     <div><h1>Pets em 3D</h1><p id="estado" aria-live="off">Abrindo</p></div>
     <button id="medidor" aria-expanded="false" aria-label="Indicador técnico"><b id="fps">--</b> FPS<dl id="numeros"></dl></button>
   </header>
-  <p id="dica">Arraste para girar. Passe o dedo no pet para fazer carinho.</p>
+  <p id="dica">Arraste para girar, toque ou faça carinho</p>
   <div id="aviso" role="status">Abrindo o pet</div>
 </main>
 <nav aria-label="Controles">
@@ -84,7 +84,7 @@ nav .chave[aria-pressed=true]{background:var(--linha);color:var(--claro)}
   for (const id in PETS) botao($('pets'), PETS[id].rotulo, () => troca(id));
   VISTAS.forEach(([t, q], i) => botao($('vistas'), t, () => { P.ver(q); marca($('vistas'), i); })); marca($('vistas'), 0);
   for (const [t, e] of ACOES) { const b = botao($('acoes'), t, () => { if (e !== 'bola') P.pede(e); else if (P.bola.tem) P.tiraBola(); else P.jogaBola(); }); if (e !== 'bola') b.removeAttribute('aria-pressed'); }
-  for (const [id, f] of [['movimento', v => P.movimento(v)], ['seguir', v => P.seguir(v)]]) $(id).onclick = () => { const v = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', String(v)); f(v); if (id === 'seguir') { $('dica').textContent = v ? 'Passe o dedo no chão: o pet vai atrás.' : 'Arraste para girar. Passe o dedo no pet para fazer carinho.'; $('dica').classList.remove('foi'); } };
+  for (const [id, f] of [['movimento', v => P.movimento(v)], ['seguir', v => P.seguir(v)]]) $(id).onclick = () => { const v = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', String(v)); f(v); if (id === 'seguir') { $('dica').textContent = v ? 'Passe o dedo no chão e o pet vai atrás' : 'Arraste para girar, toque ou faça carinho'; $('dica').classList.remove('foi'); } };
   $('tela').addEventListener('pointermove', () => { if (P && P.cam.trava === null) marca($('vistas'), 0); });
   $('tela').addEventListener('keydown', e => { const d = {ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 6], ArrowDown: [0, -6]}[e.key]; if (!d) return; e.preventDefault(); P.cam.trava = null; marca($('vistas'), 0); P.cam.g2 += d[0]; P.cam.a2 = Math.max(-3, Math.min(78, P.cam.a2 + d[1])); });
   $('medidor').onclick = () => { const a = $('medidor').getAttribute('aria-expanded') !== 'true'; $('medidor').setAttribute('aria-expanded', String(a)); numeros(); };
