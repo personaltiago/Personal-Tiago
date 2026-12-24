@@ -10,7 +10,7 @@
 1. **Botão Brincar** no cartão do pet, no app do aluno e no do professor, ao lado de “Casa”. Abre em tela cheia, no cenário que a pessoa já usa.
 2. **O pet se mexe:** passeia sozinho, vai até onde se toca, segue o dedo, reage ao carinho conforme o lugar (cabeça, focinho, corpo), pula com dois toques, dorme se ninguém mexe e comemora quando há treino no dia.
 3. **Comida com as moedas dos treinos:** frutas 25, melancia 30, comidinha 35, peixe 40, coxa 45. Uma ração grátis por dia. Cada bicho tem a preferida. Satisfeito, ele recusa sem gastar.
-4. **Bola:** a de tênis é de todos (custava 80). Basquete 120, praia 150, novelo 180.
+4. **Bola:** a de tênis é de todos. Custava 80 e ficou grátis por decisão do Tiago (23/12/2026: “pode deixar a bola de tênis grátis”), sem devolver as moedas a quem já comprou. Basquete 120, praia 150, novelo 180.
 5. **Roupas e acessórios, com prova antes de comprar:** laço 90, faixa 120, gorro 140, boné 150, coroa 400, óculos 150, gravata 90, bandana 100, medalha 200, camiseta 180, moletom 260. Cabeça, rosto, pescoço e corpo podem ser usados juntos. A roupa aparece também no cartão da tela inicial, na janela do pet e no aviso de treino concluído. A camiseta e a faixa seguem a cor do aplicativo.
 
 **O que não muda:** as ilustrações da capivara, do gato e do lobo (148 desenhos comparados com a 1.12.411, iguais); o jeito de ganhar moedas (100 por treino completo) e XP; cores, casas e poses; o que já foi comprado. Descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos e Financeiro ficam byte a byte iguais. `avaliacoes.html` é idêntica.
