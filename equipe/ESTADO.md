@@ -4,7 +4,7 @@
 
 - **Pedido do Tiago:** “os animais às vezes faz os movimentos estranhos então eu quero que você analise bem […] para fazer um 3D bom […] tem hora que ele fica andando de lado então você tem que fazer os outros ângulos de frente lá por cima […] quando ele for pular para ele perder o formato você tem sempre que tirar a medida do da cabeça”. Viu a prévia (“tá ficando muito bom”) e pediu: “pode montar a 1.12.413 com o pet em 3D”. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
 - **Arquivo:** `AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json`, 23.954.312 bytes, SHA-256 `2ebcc63ff82523efe97f98b8e1f051f623b81df6aa25002bf7632405e931ca2d`, gerado por `tools/gerar-413.cjs` sobre a referência 1.12.412/518. São 1,55 MB a mais.
-- **Onde está:** `tools/pet-jogavel/` (motor, corpos, bancada e `LEIA-ME.md`).
+- **Onde está:** `tools/pet-jogavel/` (motor, corpos, bancada e `LEIA-ME.md`). Imagem: `equipe/relatorios/2026-12-24-claude-pet-3d.webp`.
 
 **O que muda, só na tela de brincar:**
 1. **Corpo 3D próprio** para cada bicho e fase (nove corpos, 16 pelagens, 48 combinações), com frente, costas, lados e vista de cima. A cabeça é a unidade de medida de cada corpo.
@@ -35,7 +35,7 @@
 - **Bancada:** regras da loja 25/25; as 48 ilustrações remontadas a partir das peças diferem em no máximo 0,93%; as 48 combinações de bicho, fase e pelagem e as 11 peças de roupa fotografadas e revisadas.
 - **Obrigatórios:** verificador aprovado (352 blocos iguais, 2 alterados, 1 novo, nenhum removido); autoteste 46/46; mecanismo real aprovado, com a referência e com o pacote; oficiais 18/18; sincronização e marcas de exclusão 33/33; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno e convite do pet aprovados; fumaça de navegador aprovada; backup e restauração 16 casos (os mesmos 4 achados); montagem do site 13/13; manifesto, inventário e raiz (125 arquivos) conferem.
 
-**Instalar (depois de assinado):** no app do professor, backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.413. Vale pular a 1.12.412: este pacote leva tudo o que ela tem. **Alunos:** só recebem quando o site for publicado com esta versão (hoje está na 1.12.402): Actions → “Publicar site do aluno” → `1.12.413`. **Reverter:** “Restaurar versão anterior” no app do professor; voltar à 1.12.412 não perde moedas, compras nem roupas, porque o dado é o mesmo.
+**Instalar (depois de assinado):** no app do professor, backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.413. Vale pular a 1.12.412: este pacote leva tudo o que ela tem. **Alunos:** só recebem quando o site for publicado com esta versão (hoje está na 1.12.402): Actions → “Publicar site do aluno” → `1.12.413`. **Reverter:** “Restaurar versão anterior” no app do professor; voltar à 1.12.412 não perde moedas, compras nem roupas, porque o dado é o mesmo. A 1.12.411 e as anteriores, inclusive a 1.12.402 do site, mantêm moedas e casas, mas descartam ao gravar as roupas e bolas novas; o aparelho em que foram compradas as devolve, sem cobrar, quando atualiza de novo.
 
 **Conferir no celular antes de publicar para os alunos:** se anda liso, se abre em poucos segundos, se o celular não esquenta em alguns minutos de jogo e se carinho e bola respondem bem ao dedo.
 
