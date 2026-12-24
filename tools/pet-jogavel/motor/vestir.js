@@ -1,0 +1,68 @@
+// Guarda-roupa: encaixa cada acessório na cabeça, no rosto, na orelha ou no colarinho do bicho e costura camiseta/moletom sobre a própria ilustração.
+const AP_PET_ROUPA = (() => {
+  'use strict';
+  const M = AP_PET_MOTOR, {limita, suave, mistura} = M;
+  // onde cada peça prende e o ajuste fino por espécie: [para o lado, para cima, tamanho, giro] em unidades da cabeça (ou do colarinho)
+  const PECA = {
+    band:   {onde: 'cabeca', orelhas: .12, tinge: true, aj: {kitten: [0, -.02, 1.02, 0], 'kitten/baby': [-.04, -.02, 1.02, 0], wolf: [-.03, .03, .96, 0], 'wolf/adult': [0, -.16, .98, 0], capybara: [-.04, .09, 1.02, 0], 'capybara/adult': [-.03, .33, .77, .10]}},
+    cap:    {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.06, 1.06, 0], 'kitten/baby': [-.08, -.05, 1.06, .03], wolf: [-.07, .05, 1.0, .03], 'wolf/adult': [.02, .0, .96, 0], capybara: [-.03, .08, 1.0, 0], 'capybara/adult': [.03, .25, .82, .11]}},
+    beanie: {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.08, 1.04, 0], 'kitten/baby': [-.08, -.07, 1.04, .03], wolf: [-.07, .03, .98, .03], 'wolf/adult': [.02, -.02, .92, 0], capybara: [-.04, .0, 1.0, 0], 'capybara/adult': [.02, .30, .80, .10]}},
+    crown:  {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.04, 1.05, -.05], 'kitten/baby': [-.10, -.03, 1.05, .05], wolf: [-.09, .07, 1.0, .05], 'wolf/adult': [.02, .02, 1.0, 0], capybara: [-.02, .0, 1.0, -.05], 'capybara/adult': [.02, .24, .84, .10]}},
+    bow:    {onde: 'orelha', aj: {capybara: [.04, .46, .92, -.1], 'capybara/adult': [.14, .27, .72, .06]}},
+    shades: {onde: 'olhos', aj: {kitten: [0, 0, 1.02, 0], 'kitten/baby': [0, 0, 1.10, 0], 'wolf/baby': [0, .02, 1.10, 0], 'wolf/teen': [0, .02, 1.04, 0], capybara: [0, 0, 1, 0]}},
+    bandana:{onde: 'colar', linha: .12, ponta: .40, aj: {}},
+    bowtie: {onde: 'colar', linha: .17, ponta: .38, aj: {kitten: [0, 0, 1.10, 0], wolf: [0, 0, 1.10, 0], capybara: [0, 0, 1.06, 0]}},
+    medal:  {onde: 'colar', linha: .14, ponta: .28, aj: {}}
+  };
+  // centro das lentes no render dos óculos, em unidades da cabeça: [esquerda, direita, altura]
+  const LENTE = {f: [-.50, .50, .068], c: [-.115, .849, -.034], p: [.52, 1.10, .05]};
+  const vista = chave => chave.startsWith('capybara/adult') ? 'p' : chave.startsWith('capybara') ? 'c' : 'f';
+  // base do encaixe no espaço do pet: {x, y, s, a}
+  function base(pet, chave, peca) {
+    const r = pet.r, m = pet.medidas, [esp, fase] = chave.split('/'), aj = peca.aj[esp + '/' + fase] || peca.aj[esp] || [0, 0, 1, 0], P = (u, v) => [(u - r.meio) * r.lado, r.chao - v];
+    let x, y, s, a;
+    if (peca.onde === 'colar') { [x, y] = P(r.g3[0], r.g3[1]); s = r.g3[2]; a = r.g3[3]; }
+    else { [x, y] = P(r.h3[0], r.h3[1]); s = r.h3[2]; a = r.h3[3]; }
+    if (peca.onde === 'orelha') { const o = m.orelhas.slice().sort((p, q) => p.base[0] - q.base[0])[0]; x = mistura(o.base[0], o.ponta[0], .02) + s * .10; y = mistura(o.base[1], o.ponta[1], .02) + s * .02; a += .22; s *= .62; }
+    if (peca.onde === 'olhos' && m.olhos.length > 1) { const [p, q] = m.olhos.map(e => e.c).sort((p, q) => p[0] - q[0]), d = Math.hypot(q[0] - p[0], q[1] - p[1]); x = (p[0] + q[0]) / 2; y = (p[1] + q[1]) / 2; a = Math.atan2(q[1] - p[1], q[0] - p[0]); s = d; }
+    // colarinho: a peça desce até a linha em que a cabeça passa por cima do peito, para o queixo nunca cobrir o laço ou a medalha
+    if (peca.onde === 'colar') { const g = r.v.gola, q = []; for (let i = 0; i < g.length; i += 2) q.push([g[i], g[i + 1]]); q.sort((p, k) => p[0] - k[0]); y = r.chao - M.linha(q.flat(), r.g3[0]) - peca.linha * s; }
+    s *= aj[2]; a += aj[3]; const c = Math.cos(a), z = Math.sin(a), leva = (dx, dy) => { x += s * (dx * c - dy * z); y += s * (dx * z + dy * c); };
+    if (peca.onde === 'olhos') { const l = LENTE[vista(chave)]; if (m.olhos.length > 1) { s /= l[1] - l[0]; leva(-(l[0] + l[1]) / 2, -l[2]); } else { [x, y] = m.olhos[0].c; s *= .80; leva(-l[0], -l[2]); } }
+    leva(aj[0], aj[1]); return {x, y, s, a};
+  }
+  // peça: malha 8x8 presa à cabeça (rígida) ou ao peito (acompanha o pelo). fig: {img, b:[x0,y0,x1,y1] em unidades da cabeça}
+  const noPeito_ = p => p.onde === 'colar';
+  function encaixa(pet, chave, id, fig, fonte) {
+    const peca = PECA[id], q = base(pet, chave, peca), [a0, b0, a1, b1] = fig.b, n = noPeito_(peca) ? 12 : 8, tot = (n + 1) * (n + 1), pos = new Float32Array(tot * 2), uv = new Float32Array(tot * 2), P = new Float32Array(tot * 8), idx = [], c = Math.cos(q.a), z = Math.sin(q.a), noPeito = peca.onde === 'colar';
+    const r = pet.r, gola = []; if (noPeito) { const g = r.v.gola; for (let i = 0; i < g.length; i += 2) gola.push([g[i], g[i + 1]]); gola.sort((p, k) => p[0] - k[0]); }
+    const plana = gola.flat(), lim = vista(chave) === 'p' ? [.70, .82] : [.96, .96], puxa = a => { if (!noPeito) return 0; const m = a < 0 ? lim[0] : lim[1], e = Math.min(1.1, Math.abs(a) / m), A = Math.sign(a) * m, x = q.x + q.s * A, y = r.chao - M.linha(plana, r.meio + x * r.lado), alto = ((y - q.y) * c - (x - q.x) * z) / q.s; return limita(alto + .10 - peca.ponta, 0, .7) * Math.pow(suave(.12, 1, e), 1.2); }; // pontas da coleira sobem até a linha da gola e somem sob o queixo
+    for (let j = 0, i = 0; j <= n; j++) for (let k = 0; k <= n; k++, i++) {
+      const a = mistura(a0, a1, k / n), b = mistura(b1, b0, j / n) + puxa(a); pos[i * 2] = q.x + q.s * (a * c - b * z); pos[i * 2 + 1] = q.y + q.s * (a * z + b * c); uv[i * 2] = k / n; uv[i * 2 + 1] = j / n;
+      if (noPeito) M.pesos(P, i * 8, pos[i * 2], pos[i * 2 + 1], 'CO', null, pet.r, pet.medidas); else { P[i * 8 + 1] = 1; P[i * 8 + 5] = peca.onde === 'olhos' ? .92 : .25; }
+      if (j < n && k < n) { const w = n + 1; idx.push(i, i + 1, i + w, i + 1, i + w + 1, i + w); }
+    }
+    return {k: 'AC', n: tot, pos, uv, P, idx: new Uint16Array(idx), sai: new Float32Array(tot * 4), img: apara(pet, chave, peca, q, fig, fonte), tinge: !!peca.tinge, peito: noPeito, id};
+  }
+  // recorta a peça para o bicho: orelha na frente, sombra só onde existe pelo e pontas da coleira escondidas nos tufos
+  function apara(pet, chave, peca, q, fig, fonte) {
+    const [a0, b0, a1, b1] = fig.b, w = fig.img.naturalWidth || fig.img.width, h = fig.img.naturalHeight || fig.img.height, t = M.tela(w, h), g = t.getContext('2d', {willReadFrequently: true}), c = Math.cos(q.a), z = Math.sin(q.a); g.drawImage(fig.img, 0, 0, w, h);
+    const X = p => { const dx = (p[0] - q.x) / q.s, dy = (p[1] - q.y) / q.s, a = dx * c + dy * z, b = -dx * z + dy * c; return [(a - a0) / (a1 - a0) * w, (b1 - b) / (b1 - b0) * h]; };
+    if (fonte) {
+      const r = pet.r, O = X([(0 - r.meio) * r.lado, r.chao]), U = X([(1 - r.meio) * r.lado, r.chao]), V = X([(0 - r.meio) * r.lado, r.chao - 1]), s = M.tela(w, h), k = s.getContext('2d', {willReadFrequently: true}); k.setTransform(U[0] - O[0], U[1] - O[1], V[0] - O[0], V[1] - O[1], O[0], O[1]); k.drawImage(fonte, 0, 0, 1, 1);
+      const S = k.getImageData(0, 0, w, h).data, I = g.getImageData(0, 0, w, h), D = I.data, haste = peca.onde === 'olhos' && vista(chave) !== 'f' ? (LENTE[vista(chave)][0] - .36 - a0) / (a1 - a0) * w : -1;
+      const ponta = x => peca.onde === 'colar' && Math.abs(x / w * (a1 - a0) + a0) > .5; // tira da coleira não passa do contorno do pelo
+      for (let i = 0, y = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (D[i + 3]) { const fora = 1 - S[i + 3] / 255; if (fora > .02) { const claro = Math.max(D[i], D[i + 1], D[i + 2]); if (x < haste || ponta(x)) D[i + 3] *= 1 - fora; else if (D[i + 3] < 235 && claro < 60) D[i + 3] *= 1 - fora * limita((60 - claro) / 30, 0, 1); } }
+      g.putImageData(I, 0, 0);
+    }
+    g.globalCompositeOperation = 'destination-out';
+    if (peca.orelhas) for (const o of contornoOrelhas(pet, chave, peca.orelhas)) { const pts = o.map(X), f = w * (chave.startsWith('capybara') ? .005 : .010); for (let k = 5; k >= 0; k--) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.lineJoin = 'round'; g.globalAlpha = k ? .30 : 1; g.lineWidth = k * f; if (k) g.stroke(); else g.fill(); } }
+    return t;
+  }
+  // contorno aproximado das orelhas que passam na frente, a partir da ponta e da base (na capivara, só a de cá)
+  function contornoOrelhas(pet, chave, desde = .06) {
+    const [esp, fase] = chave.split('/'), L = esp === 'wolf' ? (fase === 'adult' ? .31 : .40) : esp === 'kitten' ? .45 : .52, redonda = esp === 'capybara', l0 = pet.medidas.orelhas.slice().sort((p, q) => p.base[0] - q.base[0]);
+    return (esp === 'capybara' ? l0.slice(0, 1) : l0).map(o => { const [tx, ty] = o.ponta, [bx, by] = o.base, dx = tx - bx, dy = ty - by, l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l, pt = (t, s) => [bx + dx * t + nx * s * l, by + dy * t + ny * s * l], p = redonda ? [pt(desde, -L * .8), pt(.30, -L * 1.02), pt(.62, -L * .98), pt(.90, -L * .60), pt(1.03, 0), pt(.90, L * .60), pt(.62, L * .98), pt(.30, L * 1.02), pt(desde, L * .8)] : [pt(desde, -L), pt(.35, -L * .92), pt(.72, -L * .55), pt(1.02, 0), pt(.72, L * .55), pt(.35, L * .92), pt(desde, L)]; return p; });
+  }
+  return {PECA, vista, encaixa, contornoOrelhas};
+})();

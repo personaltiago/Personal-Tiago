@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,viewport-fit=cover"><style>html,body{margin:0;height:100%;background:#131718;color:#eee;font:14px Arial}</style><p>app por baixo</p>
+<script src="integra/modelo-novo.js"></script><script src="motor.js"></script><script src="marcha.js"></script><script src="gl.js"></script><script src="vestir.js"></script><script src="costura.js"></script><script src="objetos.js"></script><script src="cena.js"></script><script src="tela.js"></script>
+<script>
+// casa de teste: regras reais do app, dados só na memória
+window.abre=o=>{const M=APMascotModel,hoje=()=>o.dia||'2026-12-24';window.ESTADO=M.read({schema:1,name:o.nome||'Nino',species:o.chave.split('/')[0],coins:o.moedas??500,owned:o.tem||[],food:o.comida||{},equipped:o.usa||{},rewards:o.treinou?[{key:'x',day:hoje(),week:hoje(),xp:100,coins:100}]:[]});window.GUARDA=o.cuidado||null;window.LOG=[];
+return !!AP_PET_JOGO.abrir({estado:()=>ESTADO,catalogo:M.catalog,aplicar(l){let s=ESTADO,r,t=Date.now();for(const[a,i]of l){r=M.change(s,a,i,t);LOG.push(a+' '+i+' '+(r.ok?'ok':r.error));if(!r.ok)return r;s=r.state}ESTADO=s;return r},cuidado:()=>GUARDA,guardar:c=>{GUARDA=c},imagem:async()=>o.bicho,fundo:{id:o.casa,uri:o.fundo},chave:o.chave,rig:o.rig,tamanho:o.tamanho,cabeca:o.cabeca,figuras:o.fig,cor:o.cor||'#b5ed43',claro:!!o.claro,guarda:true,hoje,fechou(){LOG.push('fechou')},falhou(e){LOG.push('falhou '+(e.stack||e))}})};
+</script>
