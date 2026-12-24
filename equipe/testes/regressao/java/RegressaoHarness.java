@@ -100,8 +100,23 @@ public final class RegressaoHarness {
             String primeiro = RegressaoBase.refusal(ref, patches.get(COMP));
             check(primeiro != null && !RegressaoBase.PRESENT.equals(primeiro) && primeiro.contains("ap-feedback-student"), "O primeiro complemento, já continuado pelo seguinte, devia ser recusado por conflito na referência, mas: " + primeiro);
         }
+        // A Raposinha traz cópias antigas dos blocos dos mascotes. O motivo de sempre é o modelo (o antigo, com o Galo): sozinho, ele já tem de ser recusado.
+        // Inteira, o app cita o primeiro bloco em conflito na ordem dele: até o 1.12.411 só o modelo; desde o 1.12.412 (pet jogável), também ap-student-mascot-art.
+        JSONArray mudRaposa = patches.get(RAPOSA).getJSONArray("changes"), soModelo = new JSONArray();
+        List<String> conflitos = new ArrayList<>();
+        for (int i = 0; i < mudRaposa.length(); i++) {
+            JSONObject m = mudRaposa.getJSONObject(i);
+            String atual = blockHash(ref.getJSONObject("files").getString(m.getString("page")), m.getString("id"));
+            if (!atual.equals(m.getString("before")) && !atual.equals(m.getString("after"))) conflitos.add(m.getString("id"));
+            if (m.getString("id").equals("ap-student-mascot-model")) soModelo.put(new JSONObject(m.toString()));
+        }
+        check(conflitos.contains("ap-student-mascot-model") && soModelo.length() == 1, "O modelo da Raposinha devia estar em conflito com a referência; em conflito: " + conflitos);
+        String modelo = RegressaoBase.refusal(ref, new JSONObject(patches.get(RAPOSA).toString()).put("changes", soModelo));
+        check(modelo != null && modelo.startsWith("Conflito em ap-student-mascot-model."), "O modelo da Raposinha, sozinho, devia ser recusado por conflito em ap-student-mascot-model, mas: " + modelo);
         String raposa = RegressaoBase.refusal(ref, patches.get(RAPOSA));
-        check(raposa != null && raposa.contains("ap-student-mascot-model"), "A Raposinha devia ser recusada por conflito em ap-student-mascot-model, mas: " + raposa);
+        boolean citaConflito = false;
+        for (String id : conflitos) if (raposa != null && raposa.startsWith("Conflito em " + id + ".")) citaConflito = true;
+        check(citaConflito, "A Raposinha devia ser recusada por conflito em um destes blocos: " + conflitos + ", mas: " + raposa);
         JSONObject stale = new JSONObject(patches.get(P01).toString());
         stale.getJSONArray("changes").getJSONObject(0).put("before", "f".repeat(64));
         String divergente = RegressaoBase.refusal(s288, stale);
