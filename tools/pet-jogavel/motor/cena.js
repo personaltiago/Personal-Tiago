@@ -11,11 +11,11 @@ const AP_PET_CENA = (() => {
 
   // área onde o bicho pisa em cada cenário: linhas [v, uEsquerda, uDireita]; luz: tinta do ambiente sobre o bicho; chao: rebatida do gramado
   const LUGAR = {
-    'home-yard':   {area: [[.60, .16, .72], [.70, .10, .92], [.80, .08, 1.12], [.90, .10, 1.30]], luz: [1.02, 1, .95], chao: [.96, 1, .91], sombra: .62, frente: [.62, .74]},
-    'home-bamboo': {area: [[.62, .14, .82], [.72, .10, 1.02], [.82, .10, 1.00], [.90, .12, 1.02]], luz: [.97, 1, .95], chao: [.93, .99, .91], sombra: .56, frente: [.58, .74]},
-    'home-forest': {area: [[.58, .12, .72], [.68, .10, .86], [.78, .10, .78], [.88, .20, .74]], luz: [1.02, 1, .93], chao: [.96, 1, .90], sombra: .62, frente: [.50, .72]},
-    'home-lake':   {area: [[.60, .12, .56], [.70, .10, .80], [.80, .10, .98], [.90, .12, 1.06]], luz: [1.03, 1, .93], chao: [.96, 1, .90], sombra: .56, frente: [.55, .74]},
-    'home-cabin':  {area: [[.66, .14, .84], [.74, .10, 1.10], [.82, .30, 1.20], [.89, .30, 1.10]], luz: [1.03, .97, .92], chao: [.96, .98, .90], sombra: .60, frente: [.70, .77]},
+    'home-yard':   {area: [[.60, .16, .72], [.70, .10, .92], [.80, .08, 1.12], [.90, .10, 1.30]], luz: [1.03, 1, .985], chao: [.96, 1, .91], sombra: .62, frente: [.62, .74]},
+    'home-bamboo': {area: [[.62, .14, .82], [.72, .10, 1.02], [.82, .10, 1.00], [.90, .12, 1.02]], luz: [.99, 1, .97], chao: [.93, .99, .91], sombra: .56, frente: [.58, .74]},
+    'home-forest': {area: [[.58, .12, .72], [.68, .10, .86], [.78, .10, .78], [.88, .20, .74]], luz: [1.03, 1, .97], chao: [.96, 1, .90], sombra: .62, frente: [.50, .72]},
+    'home-lake':   {area: [[.60, .12, .56], [.70, .10, .80], [.80, .10, .98], [.90, .12, 1.06]], luz: [1.03, 1, .97], chao: [.96, 1, .90], sombra: .56, frente: [.55, .74]},
+    'home-cabin':  {area: [[.66, .14, .84], [.74, .10, 1.10], [.82, .30, 1.20], [.89, .30, 1.10]], luz: [1.04, .98, .95], chao: [.96, .98, .90], sombra: .60, frente: [.70, .77]},
     'home-night':  {area: [[.62, .14, .78], [.70, .10, .92], [.80, .10, .84], [.87, .12, .72]], luz: [.66, .72, .92], chao: [.86, .94, .93], sombra: .70, frente: [.48, .73]}
   };
   function faixa(area, v) {
@@ -215,7 +215,7 @@ const AP_PET_CENA = (() => {
         if (it === b.segura) {
           const r = it.c.raio * fundo(lugar, b.v), u0 = it.u, v0 = it.v; let u, v, alt = 0;
           if (it.c.empurra) { [u, v] = noChao(0, alcance({v: b.v}, r)[1] + r / ku() * .8); it.perto = null; } // grande demais para a boca: vai rolando na frente do focinho
-          else { const f = pet.focinho, R = r / ku(), q = preso(pet.cabeca([0, f[1] - R * .34, f[2] + R * .22])); u = q[0]; v = b.v; alt = q[1] - r; it.perto = q[2] + R * .55; } // presa entre os dentes, um terço para dentro
+          else { const f = pet.focinho, R = r / ku(), q = preso(pet.cabeca([0, f[1] - R * (pet.m.especie === 'kitten' ? .80 : .48), f[2] + R * .22])); u = q[0]; v = b.v; alt = q[1] - r; it.perto = q[2] + R * .55; } // presa entre os dentes, um terço para dentro
           const k = suave(0, .16, tempo - it.pego); it.u = mistura(it.u, u, k); it.v = mistura(it.v, v, k); it.alt = mistura(it.alt, alt, k); if (it.c.empurra) it.ang += ((it.u - u0) + (it.v - v0) * .4) / r; continue; }
         if (it.tipo === 'bola') {
           if (it.parada) continue; const r = it.c.raio, ar = it.c.ar || 0; it.va -= 2.4 * (1 - ar * .72) * dt; if (ar) { const f = Math.exp(-ar * 1.6 * dt); it.vu *= f; it.vv *= f; it.va *= Math.exp(-ar * 1.2 * dt); } it.alt += it.va * dt; it.u += it.vu * dt; it.v += it.vv * dt; it.ang += it.vu * dt / r;
@@ -231,7 +231,7 @@ const AP_PET_CENA = (() => {
 
     // ---- pose do quadro ------------------------------------------------------------------------------------------
     function anima(dt) {
-      const mx = pet.mexe, k = ku(), quieto = b.vel === 0 && b.w === 0 && !b.y, J = mx.e.J, extra = {cab: [0, 0, 0], orelha: [0, 0], rabo: 0};
+      const mx = pet.mexe, quieto = b.vel === 0 && b.w === 0 && !b.y, J = mx.e.J, extra = {cab: [0, 0, 0], orelha: [0, 0], rabo: 0};
       // olhar: a cabeça acompanha o alvo até onde o pescoço alcança; os olhos fazem o resto
       const alvo = olhaPara(), c = {v: b.vel, w: b.w, corre: b.corre, alt: b.y, noAr: b.y > 0, vAlt: b.vy, agacha: b.salto && tempo > b.salto.ini ? suave(0, .13, tempo - b.salto.ini) : 0, deita: b.deita, senta: b.senta, baixa: b.baixa, dorme: b.faz === 'dorme' && mx.e.deita > .5 ? 1 : 0, abana: b.abana > tempo ? 1 : 0, olha: alvo, quantoOlha: b.faz === 'dorme' || b.baixa > .3 ? 0 : .86, boca: 0, extra};
       // carinho: encosta a cabeça na mão, fecha os olhos e abaixa as orelhas
@@ -242,16 +242,18 @@ const AP_PET_CENA = (() => {
       if (b.tremeu > tempo) { const t = (b.tremeu - tempo) / .45, z = sin(t * 30) * t; extra.cab[2] += z * .16; extra.orelha[0] += z * .7; extra.orelha[1] -= z * .7; }
       if (b.veste && tempo - b.veste < .62) { const t = (tempo - b.veste) / .62, z = sin(t * PI * 4) * (1 - t); extra.cab[2] += z * .09; extra.cab[0] += z * .05; } // sacode a cabeça ao provar
       if (b.faz === 'nota') extra.orelha = [-.35, -.35];
+      // parado e de olho em quem brinca, inclina a cabeça de vez em quando
+      if (tempo > (b.tombaT || 0)) { b.tombaT = tempo + acaso(2.4, 5.5); b.tomba = sorteia([-1, 1, 0, -1, 1]) * acaso(.12, .21); } if (quieto && b.baixa < .1 && !c.dorme && q < .1) extra.cab[2] += b.tomba;
       if (b.faz === 'come' && b.mastiga > tempo) { const t = sin((b.mastiga - tempo) * 21); c.boca = 5 + 6 * t; extra.cab[0] += .035 * t; }
       else if (b.faz === 'fareja') { extra.cab[0] += .05 * sin(tempo * 12); extra.cab[1] += .22 * sin(tempo * 1.9); }
       else if (b.segura && !b.segura.c.empurra) c.boca = 9; else if (b.folego > 1.5 && J.arfa) c.boca = 4 * J.arfa * (1 + sin(tempo * 13)); // arfa depois de correr
+      if (b.feliz > tempo || q > .2 || b.corre > .5 || b.abana > tempo || b.faz === 'come' || b.segura || b.folego > 1.5) c.riso = c.dorme ? 0 : 1; else if (c.dorme) c.riso = 0;
       mx.passa(dt, c); poeVista(); pet.olha(alvo && b.faz !== 'dorme' ? alvo : mx.cabeca([0, pet.m.olhos[1], pet.m.olhos[2] + 9]), dt);
       // olhos: pisca, sorri e dorme
       if (tempo > b.piscaT) { b.piscaEm = tempo; b.piscaT = tempo + (Math.random() < .18 ? .28 : acaso(2.2, 5.6)); }
       const t = tempo - b.piscaEm, pis = t < .07 ? t / .07 : t < .11 ? 1 : t < .24 ? 1 - (t - .11) / .13 : 0; b.felizV = persegue(b.felizV, b.feliz > tempo || b.afago > tempo ? 1 : 0, 14, dt); b.sono = persegue(b.sono, c.dorme, 9, dt);
       b.pisca = limita(Math.max(pis, b.felizV, b.sono), 0, 1); b.sorri = b.felizV > .1 && !c.dorme ? 1 : 0;
       if (c.dorme && b.sono > .9 && Math.random() < dt * .7) { const h = pontoCabeca(); solta('z', h[0] + .01, b.v + .002, h[1] + .01, {va: .06, vu: .014, r: .013, vida: 2.2, ond: .8, cresce: .6, a: -.1}); }
-      void quieto; void k;
     }
     function poeVista() { const [x, y] = tela(b.u, b.v); pet.vista(x, y, ku() * E(), b.psi, inclina(b.v) + cam.alto, W, H, dpr); }
     function olhaPara() { // alvo no espaço do bicho, ou null para olhar em frente

@@ -42,9 +42,8 @@ const AP_PET_BICHO = (() => {
       camera: () => [DIST * V.R[2], DIST * V.R[6], DIST * V.R[10]], // no espaço dele
       // luz do lugar: tom (cor do ambiente) e rebatida do chão; op.camadas controla o custo do pelo
       desenha(luz, chao, op) {
-        const R = V.R, r3 = v => [R[0] * v[0] + R[1] * v[1] + R[2] * v[2], R[4] * v[0] + R[5] * v[1] + R[6] * v[2], R[8] * v[0] + R[9] * v[1] + R[10] * v[2]];
-        C.desenha(o, {tex, ossos: mexe.ossos, VP: V.VP, olho: api.camera(), camadas: op.camadas, cai: [0, -1, 0], px: 1 / (V.k * V.dpr), cara: {...base, pisca: max(op.pisca, 0), feliz: op.feliz, mira},
-          luz: {dir: r3([-.46, .62, .64]), tras: r3([-.80, .35, -.48]), sol: [.27, .265, .25], ceu: [.86, .86, .87], chao: [.74 * chao[0], .70 * chao[1], .69 * chao[2]], borda: [1.25, .86, .62], tom: [luz[0], luz[1], luz[2], 1]}});
+        C.desenha(o, {tex, ossos: mexe.ossos, VP: V.VP, olho: api.camera(), camadas: op.camadas, cai: [0, -1, 0], labio: mexe.e.labio, px: 1 / (V.k * V.dpr), cara: {...base, pisca: max(op.pisca, 0), feliz: op.feliz, mira},
+          luz: AP_PET_CORPO.luzDe(m.especie, V.R, {chao, tom: luz})});
       }
     };
     return api;

@@ -18,13 +18,16 @@ const AP_PET_MEXE = (() => {
     capybara: {passo: .92, cad: .92, corre: 1.30, cadC: 2.15, molejo: .75, rabo: 0, abana: 0, vabana: 0, salta: .62, arfa: .4}
   };
   const NOMES = ['TE', 'TD', 'FE', 'FD'];
+  // parado como na ilustração: patas desencontradas (lado, frente; em alturas de perna) e a cauda em S, junta por junta
+  const PISA = {TE: [.02, -.11], TD: [.02, .09], FE: [.015, .10], FD: [.015, -.07]}, CAUDA = {'kitten/baby': [-.04, 0, .18, -.95], 'kitten/teen': [-.04, 0, .20, -1.05], 'kitten/adult': [-.02, 0, .20, -1.0], 'wolf/baby': [0, 0, .04, -.75], 'wolf/teen': [0, 0, .04, -.80], 'wolf/adult': [0, .04, .08, .70]};
 
   function criar(m) {
     const ix = {}, P = m.ossos.map(o => o.p); m.ossos.forEach((o, i) => { ix[o.nome] = i; }); const J = JEITO[m.especie], n = m.ossos.length, G = new Array(n), T = new Array(n), sai = new Float32Array(26 * 12), O = m.olhos, s = m.s;
     // pernas: frente (ombro, cotovelo, pulso) e trás (anca, joelho, jarrete, dedos); chão sob a pata
-    const pernas = NOMES.map((k, i) => { const l = k[1], tras = i < 2, b = tras ? ['coxa', 'canela', 'pe', 'dedos'].map(q => ix[q + l]) : ['braco', 'antebraco', 'mao'].map(q => ix[q + l]), R = b.map(q => P[q]), chao = tras ? m.pes.tras : m.pes.frente, sg = l === 'E' ? 1 : -1, pe = [chao[0] * sg, 0, chao[2]], v = R.slice(1).map((q, j) => sub(q, R[j])); return {nome: k, i, tras, sg, b, R, pe, v, L: v.map(comp), u: v.map(nrm), alto: R[0][1], p: pe.slice(), yaw: 0, ar: 0, p0: pe.slice(), y0: 0, rola: 0, lev: 0, chao: 1}; });
-    const ALTO = (pernas[0].alto + pernas[2].alto) / 2, frenteZ = P[ix.peito][2];
-    const e = {v: 0, w: 0, fase: .05, gal: 0, molaY: 0, molaV: 0, deita: 0, senta: 0, baixa: 0, cab: [0, 0, 0], abana: 0, faseR: 0, rabo: [0, 0], raboV: 0, mexendo: 0, tempo: 0, desce: 0, pernas, J, ALTO};
+    const pernas = NOMES.map((k, i) => { const l = k[1], tras = i < 2, b = tras ? ['coxa', 'canela', 'pe', 'dedos'].map(q => ix[q + l]) : ['braco', 'antebraco', 'mao'].map(q => ix[q + l]), R = b.map(q => P[q]), chao = tras ? m.pes.tras : m.pes.frente, sg = l === 'E' ? 1 : -1, pe = [chao[0] * sg, 0, chao[2]], v = R.slice(1).map((q, j) => sub(q, R[j])); return {nome: k, i, tras, sg, b, R, pe, v, L: v.map(comp), u: v.map(nrm), alto: R[0][1], of: [PISA[k][0] * sg, PISA[k][1]], p: pe.slice(), yaw: 0, ar: 0, p0: pe.slice(), y0: 0, rola: 0, lev: 0, chao: 1}; });
+    const ALTO = (pernas[0].alto + pernas[2].alto) / 2, frenteZ = P[ix.peito][2], CD = CAUDA[m.nome] || [0, 0, 0, 0], CALADO = !!(m.pose && m.pose.mandibula), FECHA = {wolf: -17, kitten: -18, capybara: -15}[m.especie]; // graus da mandíbula com a boca fechada; o corpo foi esculpido sorrindo
+     for (const p of pernas) { p.of = p.of.map(v => v * ALTO); p.p = [p.pe[0] + p.of[0], 0, p.pe[2] + p.of[1]]; }
+    const e = {v: 0, w: 0, fase: .05, gal: 0, molaY: 0, molaV: 0, deita: 0, senta: 0, baixa: 0, cab: [0, 0, 0], abana: 0, faseR: 0, rabo: [0, 0], raboV: 0, mexendo: 0, tempo: 0, desce: 0, riso: CALADO ? 0 : 1, labio: 0, pernas, J, ALTO};
     // poses de parado calculadas no próprio corpo: quadril no chão ao sentar, barriga no chão ao deitar, ombro baixo ao comer
     const iL = ix.lombo, iQ = ix.quadril, iP = ix.peito, L0 = P[iL], rx = (v, a) => [v[0], v[1] * cos(a) - v[2] * sin(a), v[1] * sin(a) + v[2] * cos(a)], capi = m.especie === 'capybara', omb = pernas[2].R[0], alcF = (pernas[2].L[0] + pernas[2].L[1]) * .985 + pernas[2].R[2][1];
     const POSE = {senta: {fq: capi ? -.10 : -.22, fp: capi ? .10 : .26, z: 0}, deita: {pit: capi ? -.03 : -.06, fq: 0, fp: 0, z: 0}, come: {pit: .44, fq: -.06, fp: .10, z: 0}};
@@ -50,7 +53,7 @@ const AP_PET_MEXE = (() => {
         const quer = cad > .02 && f >= apoio;
         if (!p.ar && quer && f < apoio + (1 - apoio) * .6) { p.ar = 1; p.p0 = p.p.slice(); p.y0 = p.yaw; p.s0 = (f - apoio) / (1 - apoio); }
         if (p.ar) { let k = (f - apoio) / (1 - apoio); if (f < apoio) k = 1; k = lim((k - (p.s0 || 0)) / (1 - (p.s0 || 0)), 0, 1);
-          const resta = (1 - k) * (1 - apoio) / max(cad, .05), q = resta + Tap * mix(.5, .56, g), al = lim(e.w * q, -1.1, 1.1), an = e.v * q, x0 = p.pe[0], z0 = p.pe[2], alvo = [x0 * cos(al) + z0 * sin(al) + an * sin(al / 2), 0, z0 * cos(al) - x0 * sin(al) + an * cos(al / 2)];
+          const resta = (1 - k) * (1 - apoio) / max(cad, .05), q = resta + Tap * mix(.5, .56, g), al = lim(e.w * q, -1.1, 1.1), an = e.v * q, pa0 = 1 - min(1, anda * 1.6), x0 = p.pe[0] + p.of[0] * pa0, z0 = p.pe[2] + p.of[1] * pa0, alvo = [x0 * cos(al) + z0 * sin(al) + an * sin(al / 2), 0, z0 * cos(al) - x0 * sin(al) + an * cos(al / 2)];
           const h = k * k * (3 - 2 * k), H = ALTO * mix(.13, p.tras ? .20 : .26, g) * lim(anda * .8 + abs(e.w) * .3 + .35, 0, 1); p.p = [mix(p.p0[0], alvo[0], h), H * Math.pow(sin(PI * Math.pow(k, .85)), 1.1), mix(p.p0[2], alvo[2], h)]; p.yaw = mix(p.y0, al, h); p.k = k; if (k >= 1) { p.ar = 0; p.p[1] = 0; } }
       }
       // ------------ corpo
@@ -92,10 +95,10 @@ const AP_PET_MEXE = (() => {
       const X = c.extra || {}, H = e.cab, ex = X.cab || [0, 0, 0]; H[0] = per(H[0], hx + lento * .015 * sin(2 * F) + ex[0], 6, dt); H[1] = per(H[1], hy + curva * .9 + ex[1], 5.5, dt); H[2] = per(H[2], ex[2] - curva * .25 + hy * .05, 6, dt);
       const nx = H[0] * .45 + rapido * -.06 * cos(F - TAU * .34) + resp * .010, dorme = per(e.dormeV || 0, c.dorme ? 1 : 0, 2.2, dt) , cx = H[0] * (1 - .75 * q) + q * mix(1.12, .95, dt_) + dorme * dt_ * .16; e.dormeV = dorme;
       filho(iN, iP, eul(pit * (.45 - .20 * sn) + nx + q * 1.18 + rapido * .10 + dorme * dt_ * 1.12, H[1] * .42, H[2] * .4)); filho(iC, iN, eul(cx, H[1], H[2]));
-      filho(ix.mandibula, iC, m3(G[iC], eul((c.boca ?? 0) * PI / 180, 0, 0)));
+      e.riso = per(e.riso, c.riso ?? (CALADO ? 0 : 1), 9, dt); { const a = (c.boca || 0) + FECHA * (1 - e.riso); e.labio = lim(a / FECHA, 0, 1); filho(ix.mandibula, iC, m3(G[iC], eul(a * PI / 180, 0, 0))); }
       const oe = X.orelha || [0, 0], atrasO = rapido * .30 + q * .06; for (const [k, sg] of [['orelhaE', 1], ['orelhaD', -1]]) { const a = oe[sg > 0 ? 0 : 1], vib = rapido * .07 * sin(F + 1 + sg * .4) + lento * .02 * sin(2 * F + sg); filho(ix[k], iC, m3(G[iC], eul(-(atrasO + vib + a * .8), a * .35 * sg, -(atrasO * .35 + a * .25) * sg))); }
       // ------------ rabo: abana com atraso de junta em junta e sente a virada do corpo
-      if (J.rabo) { e.abana = per(e.abana, c.abana || 0, 4, dt); e.faseR += dt * mix(1.7, J.vabana, e.abana); e.raboV = per(e.raboV, -e.w * .22, 5, dt); const am = (.10 + e.abana * .30 * J.abana + (1 - J.abana) * .06) * (c.dorme ? .15 : 1), so = (X.rabo || 0) + rapido * .32 - (PS.pit + PS.fq) * sn - .25 * dt_ - PC.pit * .6 * qs, enrola = (c.dorme ? .55 : .22) * dt_ + .30 * sn; for (let i = 0; i < 4; i++) { const a = am * (.55 + .30 * i) * sin(e.faseR - i * .75) + e.raboV * (.4 + .25 * i) + enrola * (i ? 1 : .5), b = so * (i ? (sn + qs > .3 ? 0 : .20) : 1) + .05 * sin(t * 1.3 - i * .8) + rapido * .10 * sin(F - i * .8), pai = i ? ix['rabo' + i] : iQ, eu = ix['rabo' + (i + 1)]; let g3 = m3(G[pai], eul(b, a, 0)); // nunca entra no chão
+      if (J.rabo) { e.abana = per(e.abana, c.abana || 0, 4, dt); e.faseR += dt * mix(1.7, J.vabana, e.abana); e.raboV = per(e.raboV, -e.w * .22, 5, dt); const am = (.10 + e.abana * .30 * J.abana + (1 - J.abana) * .06) * (c.dorme ? .15 : 1), so = (X.rabo || 0) + rapido * .32 - (PS.pit + PS.fq) * sn - .25 * dt_ - PC.pit * .6 * qs, enrola = (c.dorme ? .55 : .22) * dt_ + .30 * sn; for (let i = 0; i < 4; i++) { const a = am * (.55 + .30 * i) * sin(e.faseR - i * .75) + e.raboV * (.4 + .25 * i) + enrola * (i ? 1 : .5), b = so * (i ? (sn + qs > .3 ? 0 : .20) : 1) + CD[i] * (1 - dt_) * (1 - .55 * rapido) + .05 * sin(t * 1.3 - i * .8) + rapido * .10 * sin(F - i * .8), pai = i ? ix['rabo' + i] : iQ, eu = ix['rabo' + (i + 1)]; const cai = [.04, .10, .18, .46][i] * (CAUDA[m.nome] ? 1 : 0) * sin(t * .42 + 1.1) * (1 - .8 * rapido) * (1 - dt_); let g3 = m3(G[pai], eul(b, a, cai)); // a ponta cai ora para um lado, ora para o outro; nunca entra no chão
         const A0 = som(T[pai], mv(G[pai], sub(P[eu], P[pai]))), d0 = sub(i < 3 ? P[ix['rabo' + (i + 2)]] : som(P[eu], sub(P[eu], P[ix.rabo3])), P[eu]), d1 = mv(g3, d0), l1 = comp(d1), piso = .20 + .10 * (i < 2 ? 1 : .4); if (A0[1] + d1[1] < piso) { const hz = Math.hypot(d1[0], d1[2]) || 1e-3, vy = lim((piso - A0[1]) / l1, -.98, .98), k = sqrt(1 - vy * vy) / hz; g3 = m3(arco(nrm(d1), [d1[0] * k, vy, d1[2] * k]), g3); } filho(eu, pai, g3); } }
       else for (let i = 1; i <= 4; i++) filho(ix['rabo' + i], iQ, G[iQ]);
       return sai;
@@ -104,7 +107,7 @@ const AP_PET_MEXE = (() => {
     // tabela: abaixar 0..1 -> altura e avanço da boca com o bicho parado
     const TAB = []; { const x = criar.medindo ? null : (criar.medindo = 1, criar(m)); criar.medindo = 0; if (x) for (let i = 0; i <= 10; i++) { x.e.baixa = i / 10; for (let j = 0; j < 40; j++) x.passa(.05, {v: 0, w: 0, corre: 0, baixa: i / 10}); const b = x.cabeca(m.bocaP); TAB.push([i / 10, b[1], b[2]]); } }
     const abaixa = h => { for (let i = 1; i < TAB.length; i++) if (TAB[i][1] <= h) { const a = TAB[i - 1], b = TAB[i], k = lim((a[1] - h) / (a[1] - b[1] || 1), 0, 1); return [mix(a[0], b[0], k), mix(a[2], b[2], k)]; } const u = TAB[TAB.length - 1]; return [1, u[2]]; };
-    return {e, m, passa, abaixa, TAB, POSE, ossos: sai, ponto: (nome, p) => ponto(ix[nome], p), cabeca, pernas, G, T, ix, pouso(v) { e.molaV = min(e.molaV, -v); }, zera() { for (const p of pernas) { p.p = p.pe.slice(); p.yaw = 0; p.ar = 0; } }};
+    return {e, m, passa, abaixa, TAB, POSE, ossos: sai, ponto: (nome, p) => ponto(ix[nome], p), cabeca, pernas, G, T, ix, pouso(v) { e.molaV = min(e.molaV, -v); }, zera() { for (const p of pernas) { p.p = [p.pe[0] + p.of[0], 0, p.pe[2] + p.of[1]]; p.yaw = 0; p.ar = 0; } }};
   }
   return {criar, JEITO, eul, m3, mv, tv, som, sub, esc, nrm, pt, comp, lim, mix, suave, per, frac, volta, TAU};
 })();

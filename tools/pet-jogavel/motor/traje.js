@@ -84,11 +84,13 @@ const AP_PET_TRAJE = (() => {
       const P = C.cab(aj.a, aj.e, .02), n = nrm(som(nrm(som(C.nCab(aj.a, aj.e), [0, 0, .75])), [0, .10, 0])), up = tira([Math.sign(-aj.a) * .22, 1, 0], n), x = cruz(up, n), g = v => som(som([x[0] * v[0], x[1] * v[0], x[2] * v[0]], up, v[1]), n, v[2]); leva(M, k0, p => som(P, g(p), k), g);
     }},
     shades: {onde: 'cabeca', faz(M, C, aj) {
-      const o = C.m.olho, s = C.s, ex = o.c[0] / s, ey = o.c[1] / s, ez = o.c[2] / s + o.r / s, d = ex * aj.d, L = aj.L, A = L * .82, PR = [.085, .085, .095, 1], zf = x => ez + .045 + aj.z - .42 * max(0, x - .06) ** 2, y0 = ey + aj.y;
+      const o = C.m.olho, s = C.s, ex = o.c[0] / s, ey = o.c[1] / s, d = ex * aj.d, L = aj.L, A = L * .82, PR = [.085, .085, .095, 1], gi = o.yaw * PI / 180, R = o.r / s, curva = x => -.42 * max(0, x - .06) ** 2 - max(0, Math.tan(gi) - .27) * max(0, x - ex * .55), base = o.c[2] / s + R * cos(gi) + aj.z - curva(ex + R * sin(gi)), zf = x => base + curva(x), // a lente passa logo à frente do olho, seja qual for o ângulo dele
+        y0 = ey + aj.y;
       const cont = (t, sd, e = 1) => { const c = cos(t), q = sin(t), nn = 2.9, r = Math.pow(pot(abs(c), nn) + pot(abs(q), nn), -1 / nn); let x = c * r * L * e, y = q * r * A * e; x *= 1 + .10 * (y / A); y += .03 * (x * sd / L) * (y > 0 ? 1 : .2); return [x, y]; };
       for (const sd of [-1, 1]) { const cx = sd * d, W = (x, y, dz = 0) => { const X = cx + x; return [X, y0 + y, zf(abs(X)) + dz]; };
         tubo(M, Array.from({length: 40}, (_, i) => { const [x, y] = cont(i / 40 * TAU, sd); return W(x, y, .012); }), .034 * L / .27, PR, {brilho: .9, anel: true}, 8);
-        grade(M, (u, v) => { const [x, y] = cont(u * TAU, sd, v); return W(x, y, .016 + .022 * (1 - v * v)); }, 32, 4, [.10, .09, .10, 1], {brilho: 1, des: LENTE, fecha: true, q: (u, v) => { const [x, y] = cont(u * TAU, sd, v); return [x / L, y / A]; }, eixo: [0, 0, 1]});
+        const i0 = M.k; grade(M, (u, v) => { const [x, y] = cont(u * TAU, sd, v); return W(x, y, .016 + .022 * (1 - v * v)); }, 32, 4, [.10, .09, .10, 1], {brilho: 1, des: LENTE, fecha: true, q: (u, v) => { const [x, y] = cont(u * TAU, sd, v); return [x / L, y / A]; }, eixo: [0, 0, 1]});
+        for (let i = i0; i < M.k; i++) { const n = nrm([M.q[i * 2] * .16 + sd * .22, M.q[i * 2 + 1] * .16, 1]); for (let j = 0; j < 3; j++) M.n[i * 3 + j] = n[j]; } // vidro liso até o centro
         const a0 = W(sd * L * 1.0, A * .52), pts = [a0]; for (let i = 1; i <= 7; i++) { const az = mix(aj.az, 1.75, i / 7) * sd, e = Math.asin(lim((y0 + A * .52 - C.cc[1]) / .8, -.6, .6)); const p = C.cab(az, e, .035); pts.push(i === 1 ? [0, 1, 2].map(j => mix(a0[j], p[j], .6)) : p); } tubo(M, pts, .022, PR, {brilho: .8}, 6); }
       tubo(M, [-1, -.5, 0, .5, 1].map(t => { const x = t * (d - L * .94); return [x, y0 + A * .36 + .030 * (1 - t * t), zf(abs(x)) + .015 + aj.ponte * (1 - t * t)]; }), .026 * L / .27, PR, {brilho: .9}, 7);
     }},
@@ -106,17 +108,17 @@ const AP_PET_TRAJE = (() => {
       const P = C.col(0, h0, fora + .035 + .10 * S), n = nrm(som(C.nCol(0, h0), [0, .10, 0])), up = tira([0, 1, 0], n), x = cruz(up, n), g = v => som(som([x[0] * v[0], x[1] * v[0], x[2] * v[0]], up, v[1]), n, v[2]), k = S * .92; leva(M, k0, p => som(P, g(p), k), g); M.solta.push([k0, M.k]);
     }},
     medal: {onde: 'colo', faz(M, C, aj, cor, fora) {
-      const S = C.s * aj.k, h0 = C.h0 + aj.y, hd = h0 - .52 * S, w = .088 * S;
+      const S = C.s * aj.k, h0 = C.h0 + aj.y, hd = h0 - (aj.desce || .52) * S, w = .088 * S;
       for (const s of [-1, 1]) grade(M, (u, v) => { const t = u, a = s * mix(2.75, .03, pot(t, .85)), h = mix(C.hb + .03, hd, pot(t, 1.35)), q = (v - .5) * 2 * w, p = C.col(a, h, fora + .050 + .012 * (s > 0 ? 1 : 0) * t), f = suave(1.3, .3, abs(a)); return som(som(p, C.ex, q * mix(1, .60, f)), [-s * .80 * q * f, 0, 0]); }, 34, 6, (u, v) => [1, 1, 1, 1], {des: LISTRA, brilho: .12, q: (u, v) => [v, u * 12]});
       const k0 = M.k, o = {brilho: .8, metal: 1}, pr = [[0, .030], [.185, .030], [.200, .034], [.212, .050], [.232, .058], [.250, .050], [.258, .020], [.258, -.02], [.24, -.035], [0, -.035]];
       grade(M, (u, v) => { const j = v * 9, i = min(8, Math.floor(j)), r = mix(pr[i][0], pr[i + 1][0], j - i), z = mix(pr[i][1], pr[i + 1][1], j - i), a = u * TAU; return [r * sin(a), r * cos(a), z]; }, 32, 18, [...OURO, 1], {...o, fecha: true, vira: true, eixo: [0, 0, 1]});
       { const st = (r, a, z) => [r * sin(a), r * cos(a), z]; for (let i = 0; i < 10; i++) { const a = i * PI / 5, b = (i + 1) * PI / 5, A = st(i % 2 ? .062 : .150, a, .034), B = st(i % 2 ? .150 : .062, b, .034), T = [0, 0, .080], n = nrm(cruz(sub(B, A), sub(T, A))), nn = n[2] < 0 ? n.map(v => -v) : n, i0 = M.k; for (const p of [A, B, T]) { M.p.push(...p); M.n.push(...nn); M.t.push(1, 0, 0); M.c.push(...OURO.map(v => min(1, v * 1.08)), 1); M.m.push(.6, 1, 0, 0); M.q.push(0, 0); } M.f.push(i0, i0 + 1, i0 + 2); M.k += 3; } }
       tubo(M, Array.from({length: 16}, (_, i) => { const a = i / 16 * TAU; return [.075 * cos(a), .300 + .075 * sin(a), .005]; }), .018, [...OURO, 1], {...o, anel: true}, 6);
-      const P = C.col(0, hd - .27 * S, fora + .075), n = nrm(som(C.nCol(0, hd - .27 * S), [0, .25, .35])), up = tira([0, 1, 0], n), x = cruz(up, n), g = v => som(som([x[0] * v[0], x[1] * v[0], x[2] * v[0]], up, v[1]), n, v[2]), k = S * .86; leva(M, k0, p => som(P, g(p), k), g); M.solta.push([k0, M.k]);
+      const P = C.col(0, hd - .27 * S, fora + .075), n = nrm(som(C.nCol(0, hd - .27 * S), [0, .40, .55])), up = tira([0, 1, 0], n), x = cruz(up, n), g = v => som(som([x[0] * v[0], x[1] * v[0], x[2] * v[0]], up, v[1]), n, v[2]), k = S * .86; leva(M, k0, p => som(P, g(p), k), g); M.solta.push([k0, M.k]);
     }},
     // capuz caído nas costas e cordões: a parte do moletom que não acompanha o contorno do corpo
     capuz: {onde: 'colo', faz(M, C, aj, cor) {
-      const Z = hex('#3c5f88'), S = C.s * aj.k, linha = a => C.linha(a) - .10 * S;
+      const Z = hex('#3c5f88'), S = C.s * aj.k, linha = a => C.linha(a) - (.10 + .10 * (.5 + .5 * cos(a))) * S; // na frente a gola desce, para o queixo ficar livre
       grade(M, (u, v) => { const a = (u - .5) * TAU, c = .5 - .5 * cos(a), tr = pot(c, 1.6), w = v * PI * 1.62 - .55, R = mix(.10, .27, tr) * S, cai = mix(.02, .34, tr) * S, e = R * (1 - cos(w)) * .5 * 1.5, k = sin(w) * R * .9 - cai * pot(max(0, 1 - cos(w)) * .5, 1.4), rug = .012 * S * sin(a * 7 + v * 5) + .010 * S * sin(a * 13 - v * 8); return som(C.col(a, linha(a) + k * .92 + .02, .035 + e + rug * suave(0, .3, v)), [0, 0, 0]); }, 60, 16, (u, v) => { const d = v < .22, a = (u - .5) * TAU; return d ? [...cor, mix(.55, .92, v / .22)] : [...Z, 1 - .12 * suave(.8, 1, v) - .10 * (.5 + .5 * sin(a * 7 + v * 5))]; }, {des: TECIDO, fecha: true, q: (u, v) => [u * 30, v * 8]});
       for (const s of [-1, 1]) { const a = s * .30, h = linha(a) - .06 * S, L = .52 * S, pts = Array.from({length: 9}, (_, i) => { const t = i / 8; return C.col(a * (1 + .18 * t), h - L * t, .15 * S * (1 - t) + .118); }); tubo(M, pts, .017 * S, [...LA, 1], {des: FIO}, 5); const f = pts[8], g = pts[7], d = nrm(sub(f, g)); tubo(M, [f, som(f, d, .09 * S)], .021 * S, [.80, .80, .82, 1], {brilho: .8, metal: 1}, 6); }
     }}
@@ -128,15 +130,15 @@ const AP_PET_TRAJE = (() => {
     crown: {_: {k: 1, y: 0, z: -.04, t: .10}},
     band: {_: {k: 1, testa: .70, lado: .16, nuca: .02}, capybara: {k: .95, testa: .80, lado: .20, nuca: .04}},
     bow: {_: {k: 1, a: -.62, e: .98}, capybara: {k: .95, a: -.62, e: .90}},
-    shades: {_: {d: 1.10, L: .275, y: .015, z: 0, az: .95, ponte: .0}, 'wolf/baby': {d: 1.12, L: .300, y: .01, z: 0, az: .95, ponte: 0}, 'kitten/baby': {d: 1.12, L: .300, y: .01, z: 0, az: .95, ponte: 0}},
+    shades: {_: {d: 1.10, L: .275, y: .015, z: .010, az: .95, ponte: 0}, 'wolf/baby': {d: 1.12, L: .300, y: .01, z: .010, az: .95, ponte: 0}, 'kitten/baby': {d: 1.12, L: .300, y: .01, z: .010, az: .95, ponte: 0}, capybara: {d: 1.06, L: .285, y: .015, z: .050, az: 1.05, ponte: 0}, 'capybara/adult': {d: 1.10, L: .235, y: .02, z: .075, az: 1.15, ponte: .04}},
     bandana: {_: {k: .80, y: 0}, capybara: {k: .92, y: -.04}, 'capybara/adult': {k: 1.0, y: -.10}},
     bowtie: {_: {k: .84, y: -.02}, capybara: {k: .96, y: -.10}, 'capybara/adult': {k: 1.12, y: -.20}, 'wolf/adult': {k: 1.0, y: -.06}, 'kitten/adult': {k: .92, y: -.05}},
-    medal: {_: {k: .84, y: 0}, capybara: {k: .92, y: -.04}, 'capybara/adult': {k: 1.05, y: -.10}, 'wolf/adult': {k: 1.0, y: 0}, 'kitten/adult': {k: .95, y: 0}},
+    medal: {_: {k: .84, y: 0}, 'wolf/baby': {k: .76, y: 0, desce: .30}, 'kitten/baby': {k: .78, y: 0, desce: .32}, 'capybara/baby': {k: .84, y: -.04, desce: .40}, capybara: {k: .92, y: -.04}, 'capybara/adult': {k: 1.05, y: -.10}, 'wolf/adult': {k: 1.0, y: 0}, 'kitten/adult': {k: .95, y: 0}},
     capuz: {_: {k: .80}, 'wolf/adult': {k: 1.0}, 'kitten/adult': {k: .92}, 'capybara/adult': {k: .92}}
   };
   function pano(m, C, id, cor) {
     const V = m.vest, p = V.peito, J = n => m.ossos.find(o => o.nome === n).p, om = J('bracoE'), co = J('antebracoE'), pu = J('maoE'), an = J('coxaE'), mo = id === 'hoodie', L = V.lombo;
-    const plano = (F, K, dentro) => { let n = nrm([0, -(K[2] - F[2]), K[1] - F[1]]), d = -pt(n, F); if (pt(n, dentro) + d < 0) { n = n.map(v => -v); d = -d; } return [...n, d]; }, fundo = p[1] - p[4], F = C.col(0, C.h0 - (mo ? .02 : .05)), K = C.col(PI, C.hb - (mo ? .05 : .03)), zt = min(mix(om[2], an[2], mo ? .80 : .68), K[2] - (mo ? .62 : .46) * m.s ** .5), zb = min(mix(om[2], an[2], mo ? .56 : .45), om[2] - pu[2] * 0 - .42), ys = mo ? mix(co[1], pu[1], .52) : min(fundo - .10, co[1] - .06);
+    const plano = (F, K, dentro) => { let n = nrm([0, -(K[2] - F[2]), K[1] - F[1]]), d = -pt(n, F); if (pt(n, dentro) + d < 0) { n = n.map(v => -v); d = -d; } return [...n, d]; }, fundo = p[1] - p[4], F = C.col(0, C.h0 - (mo ? .11 : .05)), K = C.col(PI, C.hb - (mo ? .05 : .03)), zt = min(mix(om[2], an[2], mo ? .80 : .68), K[2] - (mo ? .62 : .46) * m.s ** .5), zb = min(mix(om[2], an[2], mo ? .56 : .45), om[2] - pu[2] * 0 - .42), ys = mo ? mix(co[1], pu[1], .52) : min(fundo - .10, co[1] - .06);
     return {pl: [plano(F, K, [0, p[1] - p[4] * .4, p[2]]), plano([0, L[1] - L[4], zb], [0, L[1] + L[4], zt], [0, p[1], p[2]]), [0, 1, 0, -ys]], fo: mo ? [.060, .050, .16] : [.044, .050, .13], larg: mo ? [.02, .20, .20] : [.070, .075, .065], cor: mo ? hex('#3c5f88') : cor, barra: mo ? hex('#345479') : hex('#2b2d30'), mo, perna: [co[0], co[2]], eixo: [L[1], p[2] - .1], logo: [0, mix(F[1], fundo, .50), .30 * m.s ** .5, p[2] + p[5] * .2]};
   }
   const ajuste = (id, m) => { const [esp] = [m.especie], ch = m.nome.replace('_', '/'), A = AJ[id] || {}; return {...A._, ...A[esp], ...A[ch]}; };
