@@ -23,7 +23,13 @@ const AP_PET_COMIDA = (() => {
   function torno(M, pf, cor, mt = {}, nu = 40, sub_ = 2) { const n = pf.length - 1, L = (v, j) => { const s = lim(v, 0, 1) * n, i = min(n - 1, floor(s)), t = s - i, q = k => pf[lim(k, 0, n)][j]; return .5 * (2 * q(i) + (q(i + 1) - q(i - 1)) * t + (2 * q(i - 1) - 5 * q(i) + 4 * q(i + 1) - q(i + 2)) * t * t + (3 * q(i) - q(i - 1) - 3 * q(i + 1) + q(i + 2)) * t * t * t); }; grade(M, (u, v) => { const a = u * TAU, r = max(0, L(v, 0)); return [r * sin(a), L(v, 1), r * cos(a)]; }, nu, n * sub_, cor, {fecha: true, vira: true, ...mt}); }
   // molde: uma peça pequena copiada muitas vezes
   const molde = faz => { const m = malha(); faz(m); return m; };
-  function clona(M, m, p, R, e, cor) { const E = typeof e === 'number' ? [e, e, e] : e, k0 = M.k; for (let i = 0; i < m.k; i++) { const v = [m.p[i * 3] * E[0], m.p[i * 3 + 1] * E[1], m.p[i * 3 + 2] * E[2]], n = nrm([m.n[i * 3] / E[0], m.n[i * 3 + 1] / E[1], m.n[i * 3 + 2] / E[2]]); M.p.push(...som(p, R(v))); M.n.push(...R(n)); M.t.push(...R([m.t[i * 3], m.t[i * 3 + 1], m.t[i * 3 + 2]])); const c = cor || [m.c[i * 4], m.c[i * 4 + 1], m.c[i * 4 + 2]]; M.c.push(c[0], c[1], c[2], m.c[i * 4 + 3]); for (let j = 0; j < 4; j++) M.m.push(m.m[i * 4 + j]); M.q.push(m.q[i * 2], m.q[i * 2 + 1]); } for (const f of m.f) M.f.push(k0 + f); M.k += m.k; }
+  function clona(M, m, p, R, e, cor) {
+    const E = typeof e === 'number' ? [e, e, e] : e, k0 = M.k, X = R([1, 0, 0]), Y = R([0, 1, 0]), Z = R([0, 0, 1]), G = (L, x, y, z, a, b, c) => L.push(X[0] * x + Y[0] * y + Z[0] * z + a, X[1] * x + Y[1] * y + Z[1] * z + b, X[2] * x + Y[2] * y + Z[2] * z + c);
+    for (let i = 0; i < m.k; i++) { const a = i * 3, b = i * 4, x = m.n[a] / E[0], y = m.n[a + 1] / E[1], z = m.n[a + 2] / E[2], l = Math.hypot(x, y, z) || 1; G(M.p, m.p[a] * E[0], m.p[a + 1] * E[1], m.p[a + 2] * E[2], p[0], p[1], p[2]); G(M.n, x / l, y / l, z / l, 0, 0, 0); G(M.t, m.t[a], m.t[a + 1], m.t[a + 2], 0, 0, 0); if (cor) M.c.push(cor[0], cor[1], cor[2], m.c[b + 3]); else M.c.push(m.c[b], m.c[b + 1], m.c[b + 2], m.c[b + 3]); M.m.push(m.m[b], m.m[b + 1], m.m[b + 2], m.m[b + 3]); M.q.push(m.q[i * 2], m.q[i * 2 + 1]); }
+    for (const f of m.f) M.f.push(k0 + f); M.k += m.k;
+  }
+  // o que é igual em todos os pratos (louça, salada, cesto) é feito uma vez e copiado
+  const feitas = {}, mesma = (M, k, faz) => clona(M, feitas[k] || (feitas[k] = molde(faz)), [0, 0, 0], v => v, 1);
 
   // ---- louça
   const BOCA_Y = .56; // altura da borda
@@ -67,7 +73,7 @@ const AP_PET_COMIDA = (() => {
       fatia([-.24, 1.20, .22], rot(-.20, .24, .14), .98, round(s * 4) === 1); if (n > 1) fatia([.32, 1.24, -.10], rot(-.14, -.26, -.20), 1.0); if (n > 2) fatia([-.06, 1.24, -.42], rot(-.03, .05, .06), .98);
     },
     fish(M, s) {
-      const lv = round(s * 4), AZ = hex('#3f7c9f'), LA = hex('#b4d0da'), BA = hex('#f6f1e6'), NA = hex('#7aa6ba'); salada(M);
+      const lv = round(s * 4), AZ = hex('#3f7c9f'), LA = hex('#b4d0da'), BA = hex('#f6f1e6'), NA = hex('#7aa6ba'); mesma(M, 'salada', salada);
       const um = (p, R, e, meio) => { const k0 = M.k, t0 = meio ? .46 : 0, raio = t => t < .10 ? .245 * sqrt(max(0, 1 - (1 - t / .10) ** 2)) * mix(.8, 1, t / .10) : max(.056, mix(.245, .39, suave(.10, .42, t)) * mix(1, .15, suave(.42, 1.0, t))), cz = t => .03 * sin(t * 3);
         grade(M, (u, v) => { const t = mix(t0, 1, u), a = v * TAU, q = raio(t); return [mix(-1, .86, t), q * sin(a) + cz(t), q * .58 * cos(a)]; }, meio ? 16 : 34, 22, (u, v) => { const y = sin(v * TAU), c = y > .15 ? LA.map((c, j) => mix(c, AZ[j], suave(.15, .85, y))) : BA.map((c, j) => mix(c, LA[j], suave(-.55, .15, y))); return [...c, 1]; }, {des: ESCAMA, brilho: .62, fechaV: true, q: (u, v) => [mix(t0, 1, u) * 21, v * 26]});
         const c0 = M.k; if (meio) { grade(M, (u, v) => { const a = u * TAU, q = raio(t0) * v; return [mix(-1, .86, t0) - .04 * (1 - v * v), q * sin(a) + cz(t0), q * .56 * cos(a)]; }, 20, 4, (u, v) => { const c = hex('#eda796'), d = hex('#f6d3c4'); return [...c.map((x, j) => mix(d[j], x, abs(sin(v * 9)))), 1]; }, {des: POLPA, brilho: .4, fecha: true}); for (let i = c0; i < M.k; i++) { M.n[i * 3] = -1; M.n[i * 3 + 1] = M.n[i * 3 + 2] = 0; } }
@@ -79,16 +85,16 @@ const AP_PET_COMIDA = (() => {
       const A = [[-.02, .74, .20], rot(-.30, .10, -.05)], B = [[.06, .80, -.24], rot(.26, PI + .22, .05)]; if (lv > 1) um(A[0], A[1], .92); else if (lv === 1) um(A[0], A[1], .92, true); if (lv > 3) um(B[0], B[1], .84); else if (lv === 3) um(B[0], B[1], .84, true);
     },
     meat(M, s) {
-      salada(M); const OS = [...hex('#f4ead6'), 1], CA = hex('#b8672f'), k0 = M.k, corte = mix(.82, -1.3, s), R = rot(.05, .16, -.10);
+      mesma(M, 'salada', salada); const OS = [...hex('#f4ead6'), 1], CA = hex('#b8672f'), k0 = M.k, corte = mix(.82, -1.3, s), R = rot(.05, .16, -.10);
       if (s > 0) { grade(M, (u, v) => { const x = mix(-.80, .80, u), a = v * TAU, q = 1 + .10 * sin(x * 3.1 + a) * cos(a * 2 + x * 2) + .04 * sin(a * 3 + x * 7), f = mix(.30, 1, suave(corte - .02, corte + .20 + .10 * sin(a * 3 + 1), x)), r = .46 * pot(sin(PI * min(1, max(0, u * .90 + .05))), .42) * (1 + .05 * sin(u * 9)) * q * f; return [x, r * sin(a) * .94, r * cos(a)]; }, 34, 22, (u, v) => { const x = mix(-.80, .80, u); const m = 1 - suave(corte + .02, corte + .28, x), D = hex('#9c5a3c'); return [...CA.map((c, j) => mix(c, D[j], m)), 1]; }, {des: ASSADO, brilho: .46, fechaV: true}); for (let i = k0; i < M.k; i++) if (M.n[i * 3 + 1] * M.p[i * 3 + 1] + M.n[i * 3 + 2] * M.p[i * 3 + 2] < 0) for (let j = 0; j < 3; j++) M.n[i * 3 + j] *= -1; }
       const o0 = M.k; tubo(M, [[-1.12, 0, 0], [-.6, 0, 0], [0, 0, 0], [.6, 0, 0], [1.12, 0, 0]], .105, OS, {brilho: .3}, 12); for (const x of [-1, 1]) for (const [y, z] of [[.055, .085], [-.045, -.085]]) esfera(M, [x * 1.16, y, z], .135, OS, {brilho: .3}, 12, 8); poe(M, k0, [0, .84, .03], R, .96);
     },
     fruit(M, s) {
       const lv = round(s * 4), V1 = hex('#c79251'), V2 = hex('#a26d38'), Y = BOCA_Y / .635, S = 22, H = 7;
-      for (let k = 0; k < H; k++) { const y = (.05 + k * .083) * Y, r0 = mix(.62, .90, pot(k / (H - 1), .8)); tubo(M, Array.from({length: 88}, (_, i) => { const a = i / 88 * TAU, r = r0 + .030 * cos(a * S + k * PI); return [r * sin(a), y, r * cos(a)]; }), .046, [...(k % 2 ? V1 : V2), 1], {des: VIME, anel: true}, 6); }
+      mesma(M, 'cesto', M => { for (let k = 0; k < H; k++) { const y = (.05 + k * .083) * Y, r0 = mix(.62, .90, pot(k / (H - 1), .8)); tubo(M, Array.from({length: 88}, (_, i) => { const a = i / 88 * TAU, r = r0 + .030 * cos(a * S + k * PI); return [r * sin(a), y, r * cos(a)]; }), .046, [...(k % 2 ? V1 : V2), 1], {des: VIME, anel: true}, 6); }
       for (let i = 0; i < S; i++) { const a = i / S * TAU; tubo(M, [[.58, .01], [.76, .26], [.89, .50], [.92, .60]].map(([r, y]) => [r * sin(a), y * Y, r * cos(a)]), .026, [...V2.map(c => c * .82), 1], {des: VIME}, 5); }
       for (const f of [0, 1]) tubo(M, Array.from({length: 112}, (_, i) => { const a = i / 112 * TAU, w = a * 14 + f * PI, r = .93 + .036 * cos(w); return [r * sin(a), .635 * Y + .036 * sin(w), r * cos(a)]; }), .046, [...(f ? V1 : V2.map(c => c * 1.12)), 1], {des: VIME, anel: true}, 6);
-      torno(M, [[0, .04], [.60, .05], [.76, .28], [.88, .55]].map(([r, y]) => [r, y * Y]), [...V2, .7], {des: VIME, vira: false}, 30, 2);
+      torno(M, [[0, .04], [.60, .05], [.76, .28], [.88, .55]].map(([r, y]) => [r, y * Y]), [...V2, .7], {des: VIME, vira: false}, 30, 2); });
       const alto = lv > 2 ? .50 : lv > 0 ? .42 : .30, rp = mix(.56, .845, pot(alto / .56, .85)); /* o pano cabe dentro do cesto na altura dele */ torno(M, [[rp, alto - .03], [rp * .86, alto + .03], [.48, alto + .05], [.24, alto + .04], [0, alto + .045]], [1, 1, 1], {des: XADREZ, vira: false}, 40, 3); for (let i = 0, k = M.k - 41 * 13; i < 41 * 13; i++, k++) { const x = M.p[k * 3], z = M.p[k * 3 + 2]; M.p[k * 3 + 1] += .020 * sin(x * 9 + 1) * cos(z * 8); M.q[k * 2] = x; M.q[k * 2 + 1] = z; }
       if (!lv) return; const FO = hex('#569c3c'), CB = [...hex('#5a3a1e'), 1];
       const maca = (p, r, R) => { const k0 = M.k; torno(M, [[0, -.80], [.18, -.86], [.45, -.84], [.72, -.62], [.92, -.22], [1.0, .18], [.95, .54], [.74, .80], [.46, .90], [.22, .84], [.08, .70], [0, .62]], (u, v) => [...hex('#cf2620'), mix(1, .5, suave(.84, .98, v))], {des: MACA, brilho: .80, q: (u, v) => [u, v]}, 30, 2); tubo(M, [[0, .62, 0], [.02, .82, 0], [.06, 1.0, .02], [.13, 1.18, .03]], .045, CB, {}, 6); poe(M, k0, p, R, r); folha(M, som(p, R([.06 * r, .95 * r, 0])), v => R(rot(-.30, 1.9, 0)(v)), .62 * r, FO); };
@@ -102,14 +108,17 @@ const AP_PET_COMIDA = (() => {
   };
 
   // sombra entre as peças: um mapa de alturas visto de cima diz quanto de céu cada ponto perde para os vizinhos
+  const MEIOS = [[.33, .33], [.5, .5], [.5, 0], [0, .5]];
   function assa(M) {
-    const N = 112, L = 1.35, H = new Float32Array(N * N).fill(0), i = v => lim(floor((v / L + 1) * .5 * N), 0, N - 1); for (let k = 0; k < M.f.length; k += 3) { const [a, b, c] = [M.f[k] * 3, M.f[k + 1] * 3, M.f[k + 2] * 3]; for (const [u, v] of [[1, 0], [0, 1], [0, 0], [.33, .33], [.5, .5], [.5, 0], [0, .5]]) { const w = 1 - u - v, x = M.p[a] * u + M.p[b] * v + M.p[c] * w, y = M.p[a + 1] * u + M.p[b + 1] * v + M.p[c + 1] * w, z = M.p[a + 2] * u + M.p[b + 2] * v + M.p[c + 2] * w, q = i(z) * N + i(x); if (y > H[q]) H[q] = y; } }
-    const D = []; for (const [r, n, p] of [[.045, 6, .7], [.11, 8, 1], [.24, 8, .9]]) for (let k = 0; k < n; k++) { const a = (k + r * 7) / n * TAU; D.push([r * sin(a), r * cos(a), r, p / n / 2.6]); }
-    for (let k = 0; k < M.k; k++) { const x = M.p[k * 3] + M.n[k * 3] * .02, y = M.p[k * 3 + 1] + M.n[k * 3 + 1] * .02, z = M.p[k * 3 + 2] + M.n[k * 3 + 2] * .02; let s = 0; for (const [a, b, r, p] of D) s += p * lim((H[i(z + b) * N + i(x + a)] - y) / r - .06, 0, 1.25) / 1.25; const chao = M.n[k * 3 + 1] < 0 ? .22 * -M.n[k * 3 + 1] : 0; M.c[k * 4 + 3] = lim(M.c[k * 4 + 3] * (1 - .80 * min(1, s * 1.25)) * (1 - chao), .06, 1); }
+    const N = 112, L = 1.35, B = 20, W = N + B * 2, E = N / 2 / L, H = new Float32Array(W * W), i = v => lim(floor((v + L) * E), 0, N - 1) + B, sobe = (x, y, z) => { const q = i(z) * W + i(x); if (y > H[q]) H[q] = y; }; // B: moldura vazia, para as amostras não saírem do mapa
+    for (let k = 0; k < M.k; k++) sobe(M.p[k * 3], M.p[k * 3 + 1], M.p[k * 3 + 2]);
+    for (let k = 0; k < M.f.length; k += 3) { const a = M.f[k] * 3, b = M.f[k + 1] * 3, c = M.f[k + 2] * 3, P = M.p, x = P[a], z = P[a + 2]; if (max(abs(P[b] - x), abs(P[c] - x), abs(P[b + 2] - z), abs(P[c + 2] - z)) * E < 1) continue; for (const [u, v] of MEIOS) { const w = 1 - u - v; sobe(x * u + P[b] * v + P[c] * w, P[a + 1] * u + P[b + 1] * v + P[c + 1] * w, z * u + P[b + 2] * v + P[c + 2] * w); } }
+    const D = [], R = [], K = []; for (const [r, n, p] of [[.045, 6, .7], [.11, 8, 1], [.24, 8, .9]]) for (let k = 0; k < n; k++) { const a = (k + r * 7) / n * TAU; D.push(round(r * cos(a) * E) * W + round(r * sin(a) * E)); R.push(1 / r); K.push(p / n / 2.6 / 1.25); }
+    for (let k = 0; k < M.k; k++) { const a = k * 3, y = M.p[a + 1] + M.n[a + 1] * .02, q = i(M.p[a + 2] + M.n[a + 2] * .02) * W + i(M.p[a] + M.n[a] * .02); let s = 0; for (let j = 0; j < D.length; j++) { const h = (H[q + D[j]] - y) * R[j] - .06; if (h > 0) s += K[j] * (h < 1.25 ? h : 1.25); } const n = M.n[a + 1], chao = n < 0 ? -.22 * n : 0; M.c[k * 4 + 3] = lim(M.c[k * 4 + 3] * (1 - .80 * min(1, s * 1.25)) * (1 - chao), .06, 1); }
   }
   // a malha pronta para a placa, com a tigela do tamanho pedido. resta: 0 a 1
   function monta(id, resta, raio = RAIO) {
-    const M = malha(), c = COMIDAS[id], s = lim(round(resta * MORDIDAS) / MORDIDAS, 0, 1); if (!c.cesta) tigela(M); F[id](M, s); assa(M); const p = new Float32Array(M.p.map(v => v * raio)); if (M.k > 65535) throw Error('comida grande demais'); return {id: 'comida-' + id, n: M.k, p, nor: M.n, tan: M.t, cor: M.c, mat: M.m, q: M.q, f: new Uint16Array(M.f)};
+    const M = malha(), c = COMIDAS[id], s = lim(round(resta * MORDIDAS) / MORDIDAS, 0, 1); if (!c.cesta) mesma(M, 'tigela', tigela); F[id](M, s); assa(M); const p = new Float32Array(M.p.map(v => v * raio)); if (M.k > 65535) throw Error('comida grande demais'); return {id: 'comida-' + id, n: M.k, p, nor: M.n, tan: M.t, cor: M.c, mat: M.m, q: M.q, f: new Uint16Array(M.f)};
   }
   return {COMIDAS, RAIO, MORDIDAS, BOCA_Y, monta, molde, clona, torno, rot, poe};
 })();
