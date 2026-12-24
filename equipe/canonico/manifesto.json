@@ -2135,11 +2135,11 @@
    "versao": "1.12.412",
    "sequencia": 518,
    "arquivo": "AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json",
-   "sha256": "de05a079557426f308aa062ba535364f59aa47920710b7e54ba47446a45cb91a",
+   "sha256": "8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec",
    "origem": "main",
    "titulo": "Brincar com o pet",
    "status": {
-    "proposto": "sim: Claude, 23/12/2026, pacote completo 1.12.412/518 montado da referência 1.12.411/517. Pet jogável: botão Brincar no cartão do pet (aluno e professor), comida, bolas, roupas e acessórios comprados com as moedas dos treinos, e a roupa também no cartão da tela inicial. Muda cinco blocos do pet em index.html e um em professor.html; nascem ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); avaliacoes.html não muda. As ilustrações do pet são as mesmas da 1.12.411. Pedido do Tiago: \"eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável\". 22.402.131 bytes, SHA-256 de05a079557426f308aa062ba535364f59aa47920710b7e54ba47446a45cb91a. Gerador tools/gerar-412.cjs.",
+    "proposto": "sim: Claude, 23/12/2026, pacote completo 1.12.412/518 montado da referência 1.12.411/517. Pet jogável: botão Brincar no cartão do pet (aluno e professor), comida, bolas, roupas e acessórios comprados com as moedas dos treinos, e a roupa também no cartão da tela inicial. Muda cinco blocos do pet em index.html e um em professor.html; nascem ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); avaliacoes.html não muda. As ilustrações do pet são as mesmas da 1.12.411. Pedido do Tiago: \"eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável\". 22.402.301 bytes, SHA-256 8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec. Gerador tools/gerar-412.cjs.",
     "aprovado": "não: depende do Tiago.",
     "assinado": "não.",
     "publicado": "não. Muda o app do aluno: depois de assinado, o site dos alunos (hoje na 1.12.402) também precisa ser publicado para eles receberem.",
@@ -10894,7 +10894,7 @@
      "id": "ap-pet-jogo-runtime",
      "area": "geral",
      "antes": null,
-     "depois": "924ff0a1ad270e8a669dc70d1929a6022126e93066e9737c34aac9d4ff0b5f87"
+     "depois": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445"
     },
     {
      "pagina": "cadastro.html",

@@ -73,7 +73,10 @@ const AP_PET_CENA = (() => {
     // ---- partículas --------------------------------------------------------------------------------------------
     const LIM = 90;
     function solta(t, u, v, alt, o = {}) { if (grãos.length > LIM) return; grãos.push({t, u, v, alt, vu: o.vu || 0, va: o.va || 0, g: o.g || 0, r: o.r ?? .02, a: o.a || 0, va2: o.gira || 0, vida: o.vida || 1, em: 0, cor: o.cor || [1, 1, 1], ond: o.ond || 0, cresce: o.cresce || 0}); }
-    function coracoes(n, forca = 1) { const p = pontoCabeca(); for (let i = 0; i < n; i++) solta('coracao', p[0] + acaso(-.05, .05), b.v + .002, p[1] + acaso(.0, .05), {vu: acaso(-.03, .03), va: acaso(.10, .17) * forca, r: acaso(.017, .027), vida: acaso(1.1, 1.7), ond: acaso(.6, 1.4), a: acaso(-.2, .2)}); }
+    function coracoes(n, forca = 1) { // com a câmera perto, o coração fica do mesmo tamanho na tela e se apaga antes de chegar à barra do alto
+      const p = pontoCabeca(), e = E(), k = Math.min(1, H * cam.base * 1.12 / e), livre = (tela(p[0], b.v, p[1])[1] - topo) / e;
+      for (let i = 0; i < n; i++) { const vida = acaso(1.1, 1.7), alto = acaso(0, .05) * k, r = acaso(.017, .027) * k; solta('coracao', p[0] + acaso(-.05, .05), b.v + .002, p[1] + alto, {vu: acaso(-.03, .03) * k, va: Math.min(acaso(.10, .17) * forca, Math.max(.02, livre - alto - r) / vida), r, vida, ond: acaso(.6, 1.4), a: acaso(-.2, .2)}); }
+    }
     function capim(n, forca = 1) { for (let i = 0; i < n; i++) solta('folha', b.u + acaso(-.04, .04) - b.lado * .05, b.v + .002, .004, {vu: -b.lado * acaso(.02, .16) * forca, va: acaso(.10, .26) * forca, g: .9, r: acaso(.008, .014), vida: .7, a: acaso(-1, 1), gira: acaso(-7, 7), cor: lugar.capim || [.45, .62, .22]}); }
     function migalhas(n, cor, p) { p = p || pontoBoca(); for (let i = 0; i < n; i++) solta('mig' + (i % 3), p[0] + acaso(-.01, .01), b.v + .004, p[1] + acaso(-.01, .01), {vu: acaso(-.08, .08), va: acaso(.02, .13), g: .9, r: acaso(.0030, .0062), vida: .75, a: acaso(0, 6), gira: acaso(-8, 8), cor: cor.map(v => v * acaso(.82, 1.12))}); }
 
