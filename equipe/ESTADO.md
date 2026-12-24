@@ -1,8 +1,8 @@
 # Agenda Personal — ESTADO
 
-## 23/12/2026 (Claude) · Pet jogável: pacote 1.12.412/518 (rascunho, PR #386)
+## 23/12/2026 (Claude) · Pet jogável: pacote 1.12.412/518 (aprovado, PR #386)
 
-- **Pedido do Tiago:** “eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável dar o play que o bichinho não tava pela tela tem como colocar roupinha tipo de coisa dar comida para trocar os os pontos que a gente vai treinando por comida para alimentar ele acessórios cheio de coisa melhorar as interações”. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Sem mesclar, assinar, publicar ou instalar:** depende da aprovação dele. O rascunho do PR foi aberto com a autorização dele; mesclar dispara a assinatura.
+- **Pedido do Tiago:** “eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável dar o play que o bichinho não tava pela tela tem como colocar roupinha tipo de coisa dar comida para trocar os os pontos que a gente vai treinando por comida para alimentar ele acessórios cheio de coisa melhorar as interações”. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Aprovado por ele em 23/12/2026** (“aprova o 386”) para mesclar e assinar. Instalar e publicar para os alunos continuam dependendo dele. Ele não disse se testou a prévia no celular.
 - **Arquivo:** `AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json`, 22.402.301 bytes, SHA-256 `8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec`, gerado por `tools/gerar-412.cjs` sobre a referência 1.12.411/517. São 387 KB a mais.
 - **Onde está:** `tools/pet-jogavel/` (motor, arte, bancada e `LEIA-ME.md` com o que mexer para cada mudança).
 
@@ -32,9 +32,9 @@
 - **Peso:** abre em 2 a 2,7 s com o processador simulado 4 vezes mais lento; menos de 4 ms de processamento por quadro com ele 6 vezes mais lento, sem contar a placa de vídeo.
 - **Obrigatórios:** verificador aprovado; autoteste 46/46; mecanismo real aprovado; sincronização e marcas de exclusão 33/33; oficiais 18/18; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno aprovada; montagem do site 13/13; manifesto, inventário e raiz (124 arquivos) conferem. O convite do pet (1.12.348) continua aprovado.
 
-**Instalar (depois de aprovado e assinado):** no app do professor, backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.412. **Os alunos só recebem quando o site for publicado** com esta versão (hoje está na 1.12.402): Actions → “Publicar site do aluno” → `1.12.412`. Para eles, só o pet muda: da 1.12.402 à 1.12.411 as três páginas do aluno são idênticas. **Reverter:** “Restaurar versão anterior” no app do professor; no site, publicar de novo a `1.12.402`. Moedas e casas ficam; os itens novos somem enquanto a versão antiga estiver em uso.
+**Instalar (depois de assinado):** no app do professor, backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.412. **Os alunos só recebem quando o site for publicado** com esta versão (hoje está na 1.12.402): Actions → “Publicar site do aluno” → `1.12.412`. Para eles, só o pet muda: da 1.12.402 à 1.12.411 as três páginas do aluno são idênticas. **Reverter:** “Restaurar versão anterior” no app do professor; no site, publicar de novo a `1.12.402`. Moedas e casas ficam; os itens novos somem enquanto a versão antiga estiver em uso.
 
-**Conferir no celular antes de aprovar:** se anda liso, se abre em poucos segundos e se carinho e bola respondem bem ao dedo.
+**Conferir no celular antes de publicar para os alunos:** se anda liso, se abre em poucos segundos e se carinho e bola respondem bem ao dedo.
 
 ## 23/12/2026 (Claude) · Registro: “Marcar pago”, Inativos e treino do presencial validados pelo Tiago
 

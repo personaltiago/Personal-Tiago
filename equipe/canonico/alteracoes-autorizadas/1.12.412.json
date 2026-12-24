@@ -7,7 +7,7 @@
     "impressao": "a80b69c2636bc10aa0b272c3bcc6325ef53ea23281b6e239fd0a29754ab85cba"
   },
   "pedido": "Tiago, 23/12/2026: \"eu queria ver sobre os meus pets a área do pet [...] eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável dar o play que o bichinho não tava pela tela tem como colocar roupinha tipo de coisa dar comida para trocar os os pontos que a gente vai treinando por comida para alimentar ele acessórios cheio de coisa melhorar as interações\".",
-  "aprovado_por": "Pedido de desenvolvimento em rascunho. Mesclar, assinar, publicar e instalar dependem de aprovação do Tiago.",
+  "aprovado_por": "Tiago, 23/12/2026: \"aprova o 386\", para mesclar e assinar. Instalar e publicar para os alunos continuam dependendo dele.",
   "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações da capivara, do gato e do lobo são as mesmas da 1.12.411, conferidas uma a uma no teste (148 desenhos). Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro. A fome, a alegria e a camada de roupa ficam só no aparelho; moedas, compras e roupa vestida seguem no mesmo dado do pet que já existia.",
   "gerador": "tools/gerar-412.cjs sobre a referência 1.12.411/517",
   "alteracoes": [

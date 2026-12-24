@@ -936,7 +936,7 @@
     },
     "1.12.412": {
       "proposto": "sim: Claude, 23/12/2026, pacote completo 1.12.412/518 montado da referência 1.12.411/517. Pet jogável: botão Brincar no cartão do pet (aluno e professor), comida, bolas, roupas e acessórios comprados com as moedas dos treinos, e a roupa também no cartão da tela inicial. Muda cinco blocos do pet em index.html e um em professor.html; nascem ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); avaliacoes.html não muda. As ilustrações do pet são as mesmas da 1.12.411. Pedido do Tiago: \"eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável\". 22.402.301 bytes, SHA-256 8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec. Gerador tools/gerar-412.cjs.",
-      "aprovado": "não: depende do Tiago.",
+      "aprovado": "sim: Tiago, 23/12/2026: \"aprova o 386\", depois de avisado de que aprovar mescla o PR e assina o pacote. PR #386. No mesmo dia decidiu a bola de tênis: \"pode deixar a bola de tênis grátis\". Não disse se testou a prévia no celular.",
       "assinado": "não.",
       "publicado": "não. Muda o app do aluno: depois de assinado, o site dos alunos (hoje na 1.12.402) também precisa ser publicado para eles receberem.",
       "instalado": "não.",
