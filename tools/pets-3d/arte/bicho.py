@@ -6,7 +6,7 @@ ORD=['quadril','lombo','peito','pescoco','cabeca','mandibula','orelhaE','orelhaD
 PAI=dict(quadril=None,lombo='quadril',peito='lombo',pescoco='peito',cabeca='pescoco',mandibula='cabeca',orelha='cabeca',rabo1='quadril',rabo2='rabo1',rabo3='rabo2',rabo4='rabo3',braco='peito',antebraco='braco',mao='antebraco',coxa='quadril',canela='coxa',pe='canela',dedos='pe')
 class Bicho: pass
 def cria(nome,K):
-    E=Bicho(); E.NOME=nome; E.ORD=ORD; s=K['s']; H=K['cab']; C=K['corpo']; O=E.O=V(*K['O']); OL=H['olho']; EO=rot(0,OL['yaw'],0); oc=V(*OL['c']); F=dict(cab=1.,corpo=1.,juba=1.,rabo=1.,halo=1.,perna=1.); F.update(K.get('pelo',{})); capi=K['especie']=='capybara'
+    E=Bicho(); E.LARGO=False; E.NOME=nome; E.ORD=ORD; s=K['s']; H=K['cab']; C=K['corpo']; O=E.O=V(*K['O']); OL=H['olho']; EO=rot(0,OL['yaw'],0); oc=V(*OL['c']); F=dict(cab=1.,corpo=1.,juba=1.,rabo=1.,halo=1.,perna=1.); F.update(K.get('pelo',{})); capi=K['especie']=='capybara'
     E.TRI=K.get('tri',(3000,2600)); E.DENS=1.45
     # ---------------- cabeça (em unidades de cabeça)
     or_=H['orelha']; oB=V(*or_['B']); oT=V(*or_['T']); oL=np.linalg.norm(oT-oB); oA=norm(oT-oB); oN=norm(V(*or_['N'])-oA*(V(*or_['N'])@oA)); oW=np.cross(oA,oN); oW=oW*np.sign(oW[0])
@@ -20,7 +20,7 @@ def cria(nome,K):
     def labio(q): # altura da linha da boca e posição ao longo dela (0 no meio, 1 no canto)
         ss=np.arctan2(np.abs(q[...,0]),np.maximum(q[...,2]-bo['zc'],1e-3))/np.radians(bo['ang']); u=np.clip(ss,0,1.6)
         return bo['y']+bo['bico']*(1-suave(0,.20,u))-bo['desce']*np.sin(np.pi*np.clip(u/.72,0,1))+bo['sobe']*suave(.30,1.25,u),ss
-    def vao(d,ss): return (.011+.62*np.clip(-d-.022,0,.15))*np.sqrt(np.clip(1-ss*ss,0,1)) # meia abertura: mínima na pele, larga lá dentro
+    def vao(d,ss): return ((.034 if E.LARGO else bo.get('fio',.011))+.62*np.clip(-d-.022,0,.15))*np.sqrt(np.clip(1-ss*ss,0,1)) # meia abertura: mínima na pele, larga lá dentro
     def prim(q,t):
         if t[0]=='e': return elip(q,t[1],t[2],*( [t[3]] if len(t)>3 else []))
         if t[0]=='b': return caixa(q,*t[1:])
@@ -41,14 +41,14 @@ def cria(nome,K):
         if not orel: return d
         o,dent=orelha(q); d=smin(d,o,.09)
         return (d,dict(boca=cav,dentro=dent)) if partes else d
-    E.cabeca=lambda p:cab(p/s)*s; E.CX_CAB=tuple(tuple(c*s for c in b) for b in H['caixa'])
+    E.cabeca=lambda p:cab(p/s)*s; E.cab_cheia=lambda p:cab(p/s,lisa=True)*s; E.CX_CAB=tuple(tuple(c*s for c in b) for b in H['caixa'])
     E.cab_aux=lambda p:{k:v*s for k,v in cab(p/s,True)[1].items()}; E.OLHO=dict(c=[float(c*s) for c in oc],r=OL['r']*s,yaw=OL['yaw'])
     # ---------------- corpo
     def pata(q,c,l,a,f,n=4):
-        c=V(*c); d=elip(q,c+V(0,a*.96,-.03),(l*.90,a*1.02,f*.86)); g=None; xs=np.linspace(-1,1,n)*l*.70
+        c=V(*c); d=elip(q,c+V(0,a*1.02,-.05),(l*.84,a*1.04,f*.80)); g=None; xs=np.linspace(-1,1,n)*l*.735
         for i,x in enumerate(xs):
-            fr=f*(.74 if abs(i-(n-1)/2)<1 else .56); d=smin(d,elip(q,c+V(x,a*.66,fr),(l*.285,a*.66,f*.40)),.026)
-            e=(elip(q,c+V(x,a*.34,fr+f*.32),(l*.17,a*.30,f*.20)) if capi else cone(q,c+V(x,a*.84,fr+f*.325),c+V(x,a*.26,fr+f*.375),l*.105,l*.060)); g=e if g is None else np.minimum(g,e)
+            fr=f*(.74 if abs(i-(n-1)/2)<1 else .56); d=smin(d,elip(q,c+V(x,a*.74,fr),(l*.300,a*.74,f*.42)),.022)
+            e=(elip(q,c+V(x,a*.40,fr+f*.33),(l*.19,a*.36,f*.17)) if capi else cone(q,c+V(x,a*.86,fr+f*.335),c+V(x,a*.24,fr+f*.405),l*.100,l*.066)); g=e if g is None else np.minimum(g,e)
         return smax(d,-(q[...,1]-c[1]),.04),(g if K['especie']!='kitten' else g*0+1.)
     fr=C['frente']; tr=C['tras']; P={k:V(*v) for k,v in dict(ombro=fr['o'],cotovelo=fr['c'],punho=fr['p'],mao=fr['m'],anca=tr['q'],joelho=tr['j'],jarrete=tr['t'],dedo=tr['d'],pe=tr['m']).items()}
     RAB=curva(C['rabo'],60) if C.get('rabo') else None; RN=curva(C['rabo'],15) if C.get('rabo') else None; TG=norm(np.gradient(RAB,axis=0)) if RAB is not None else None
@@ -63,7 +63,7 @@ def cria(nome,K):
             r=np.interp(np.linspace(0,1,15),*C['rabo_r']); G['rabo1']=tubo(q,RN[:5],r[:5]); G['rabo2']=tubo(q,RN[4:8],r[4:8]); G['rabo3']=tubo(q,RN[7:11],r[7:11]); G['rabo4']=tubo(q,RN[10:],r[10:])
         a,b,c=fr['r']; G['braco']=cone(q,P['ombro'],P['cotovelo'],a,b); G['antebraco']=cone(q,P['cotovelo'],P['punho'],b*.99,c); m,g1=pata(q,P['mao'],*fr['pata']); G['mao']=m
         a,b,c=tr['r']; G['coxa']=smin(cone(q,P['anca'],P['joelho'],a,b),elip(q,*tr['musc']),.12); G['canela']=cone(q,P['joelho'],P['jarrete'],b*.98,c); G['pe']=cone(q,P['jarrete'],P['dedo'],c,c*1.10); h,g2=pata(q,P['pe'],*tr['pata']); G['dedos']=h
-        KS=dict(peito=0,lombo=.30,quadril=.30,pescoco=.30,rabo1=.10,rabo2=.12,rabo3=.12,rabo4=.12,braco=.20,antebraco=.10,mao=.10,coxa=.20,canela=.10,pe=.08,dedos=.08); d=None
+        KS=dict(peito=0,lombo=.30,quadril=.30,pescoco=.30,rabo1=.10,rabo2=.12,rabo3=.12,rabo4=.12,braco=.20,antebraco=.10,mao=.10,coxa=.36 if capi else .20,canela=.10,pe=.08,dedos=.08); d=None
         for k,v in G.items(): d=v if d is None else smin(d,v,KS[k])
         gar=np.minimum(g1,g2); d=smin(d,gar,.008); return (d,G,gar) if partes else d
     E.corpo=corpo; E.CX_CORPO=C['caixa']; E.garras=lambda p:corpo(p,True)[2]
@@ -94,6 +94,9 @@ def cria(nome,K):
         for sg,k in((1,'orelhaE'),(-1,'orelhaD')): W[:,IX[k]]=e*(p[:,0]*sg>=0)
         W[:,IX['cabeca']]=np.clip(1-W.sum(1),0,1); return W
     E.pesos_cab=pesos_cab
+    def fecha_labio(v): # a malha nasce com os lábios bem separados (não se fundem) e aqui eles encostam
+        l=v/s; yl,ss=labio(l); g=np.sqrt(np.clip(1-ss*ss,0,1)); larg=.034-bo.get('fio',.011); W=pesos_cab(v)[:,IX['mandibula']]; topo=yl-2*.034*g; q=v.copy(); q[:,1]+=2*larg*g*W*np.exp(-np.clip(topo-l[:,1],0,9)/.15)*s; return q
+    E.fecha_labio=fecha_labio
     # ---------------- peças da cara
     def extras():
         L=[]
@@ -106,11 +109,12 @@ def cria(nome,K):
         for c,r,os in H.get('dentes',[]): v,n,t=bola(c,1,5,r); L.append(('dente',v*s,n,t,2,os))
         v,n,t=calota(oc,OL['r']+.006,EO); u=norm(v-oc); an=np.degrees(np.arccos(np.clip(u@EO[:,2],-1,1))); r0=OL['r']+.006; rs=np.full(len(v),r0,F32); f=lambda q:cab(q,lisa=True)
         for _ in range(60): rs=rs-np.clip(f(oc+u*rs[:,None]),-.02,.02)
-        rs=np.clip(rs,r0*.80,r0*1.9)+.003; ai=np.degrees(np.arcsin(min(.95,max(OL['ab'])/OL['r']))); fora=suave(ai*.95,ai*1.45,an); r=r0+(np.maximum(r0,rs)-r0)*fora; r=r+(rs-r)*suave(56,72,an); v=(oc+u*r[:,None]).astype(F32); g=grad(f,v); k=suave(ai*.95,ai*1.7,an)[:,None]; n=norm(u*(1-k)+g*k); L.append(('palpebra',v*s,n,t,5,'cabeca')); return L
+        rs=np.clip(rs,r0*.80,r0*1.9)+.003; ai=np.degrees(np.arcsin(min(.95,max(OL['ab'])/OL['r']))); fora=suave(ai*.95,ai*1.45,an); r=r0+(np.maximum(r0,rs)-r0)*fora; r=r+(rs-r)*suave(56,72,an); r=np.where(u[:,0]<-.05,np.minimum(r,(oc[0]-.012)/np.maximum(-u[:,0],.05)),r); v=(oc+u*r[:,None]).astype(F32); g=grad(f,v); k=suave(ai*.95,ai*1.7,an)[:,None]; n=norm(u*(1-k)+g*k); L.append(('palpebra',v*s,n,t,5,'cabeca')); return L
     E.extras=extras; E.EIXO=EO
     # ---------------- pelo
     def do_olho(l): e=(np.stack([np.abs(l[:,0]),l[:,1],l[:,2]],1)-oc)@EO; return np.hypot(e[:,0]/(OL['ab'][0]+.05),e[:,1]/(OL['ab'][1]+.06))
     E.do_olho=do_olho
+    CR=float(np.linalg.norm(np.diff(RAB,axis=0),axis=1).sum()) if RAB is not None else 0.
     def rabo_de(p): D=((p[:,None]-RAB[None])**2).sum(-1); return D.argmin(1)
     def regiao(p): # quanto de cada parte do corpo há no ponto
         G=corpo(p,True)[1]; m=np.min(np.stack(list(G.values())),0); w={k:np.exp(-np.maximum(d-m,0)/.07) for k,d in G.items()}; t=sum(w.values()); return {k:v/t for k,v in w.items()}
@@ -146,17 +150,50 @@ def cria(nome,K):
         if a.any():
             l=((p-O)/s)[a]; x,y,z=np.abs(l[:,0]),l[:,1],l[:,2]; tr=suave(GO['z0'],GO['z0']-.42,z); boch=suave(.30,-.25,y)*suave(.35,.62,x)
             rn=np.random.default_rng(5).uniform(-1,1,len(l)); gB=GO['cB']*boch; Lh=(.34+.46*tr*(.45+.55*boch)+.30*gB)*s*GO['cab']; Wh=(.070+.082*tr*(.45+.55*boch)+.050*gB)*s*GO['cab']; ot_=orelha_t(l); perto_o=(ot_>-.04)&(np.linalg.norm(np.stack([x,y,z],1)-oB-oA*(np.clip(ot_,0,1)*oL)[:,None],axis=1)<or_['w']*1.10+.06)&(y>oB[1]-.10); fora=(z>GO['z0']+GO['zb']*boch+.07*rn)|perto_o|(do_olho(l)<1.80)|(y<bo['y']-.10)
+            if GO.get('fcab') is not None: fora=fora|True
             L[a],W[a]=Lh,np.where(fora,0,Wh); lev[a]=(.030+.050*tr)*s; gro[a]=.20*Wh
         b=~a
         if b.any():
             q=p[b]; R=regiao(q); n=grad(corpo,q); x,y,z=np.abs(q[:,0]),q[:,1],q[:,2]; per=R['antebraco']+R['canela']+R['pe']+R['mao']+R['dedos']; coxa=R['coxa']+R['braco']; rb=sum(R.get('rabo%d'%i,0) for i in(1,2,3,4)); zc=C['peito'][0][0][2]
             fren=suave(-.15,.30,n[:,2])*suave(zc-.10,zc+.25,z); baixo=suave(-.25,-.62,n[:,1]); alto=suave(ya+.05,ya+.75,y); k=.78+.22*alto; k=k*(1-.25*coxa); yc=C['peito'][0][0][1]; jb=np.maximum(suave(yc-.10,yc+.45,y)*suave(-.95,-.25,z-zc),fren*suave(ya-.1,ya+.5,y))*(rb<.4)
             Lb=GO['L']*k*(1-.10*fren)*(1+(GO['juba']-1)*jb); Wb=GO['W']*k*(1-.14*fren)*(GO['peito']*fren+1-fren)*(1+(GO['juba']-1)*jb); lb=GO['lev']*(1+.5*fren)*(1+(GO['jlev']-1)*jb); fora=(per>.30)|(baixo>.5)|(y<ya*.80)|(E.cabeca(q-O)<.02)|((coxa>.55)&(x<.30)&(y<ya*1.15))|((coxa>.22)&(coxa<.80)&(y<ya*1.45)&(np.abs(n[:,0])<.75)&(n[:,1]<.1))
-            if RAB is not None: i=rabo_de(q)/59.; rr=np.interp(i,*C['rabo_r']); pt=suave(.99,.80,i); r_=(rb>.5); Lb=np.where(r_,GO['L']*GO['cauda']*GO['cL']*(.55+.45*suave(.05,.35,i))*(.55+.45*pt),Lb); Wb=np.where(r_,np.minimum(GO['W']*GO['cauda'],rr*.62)*(.60+.40*pt),Wb); lb=np.where(r_,GO['lev']*GO['cauda']*(1.6*pt+.2),lb); fora=np.where(r_,(i<.04)|(i>.97)|(GO['cauda']<=0),fora)
+            if RAB is not None: i=rabo_de(q)/59.; rr=np.interp(i,*C['rabo_r']); pt=suave(.99,.80,i); r_=(rb>.5); Lb=np.where(r_,GO['L']*GO['cauda']*GO['cL']*(.55+.45*suave(.05,.35,i))*(.55+.45*pt),Lb); Wb=np.where(r_,np.minimum(GO['W']*GO['cauda'],rr*.62)*(.60+.40*pt),Wb); lb=np.where(r_,GO['lev']*GO['cauda']*(1.5*suave(.95,.60,i)+.05),lb); resta=(1-i)*CR+.10; Lb=np.where(r_,np.minimum(Lb,resta),Lb); Wb=np.where(r_,np.minimum(Wb,Lb*.30),Wb); fora=np.where(r_,(i<.04)|(i>.90)|(GO['cauda']<=0),fora)
+            if GO.get('fpesc'): e_=E.eixo_pesc; fora=fora|((((q-e_[0])@e_[1])>GO['hmin'])&(rb<.3))
+            if GO.get('flanco',1)==0: fora=fora|(rb<.5)
             L[b],W[b],lev[b],gro[b]=Lb,np.where(fora,0,Wb),lb,GO['gro']*Wb/GO['W']
         return dict(L=L,W=W,pl=L*.40/GO['junto'],pw=W*1.50/GO['junto'],lev=lev,gro=gro,dens=dens,ordem=np.zeros(N))
     E.gomo=gomo
-    def tufos(): # pelo claro dentro da orelha: nasce na borda de dentro e aponta para cima e para fora
+    def fileiras(): # raízes escolhidas em anéis: na cabeça em volta do eixo do rosto, no corpo em volta do pescoço
+        r=np.random.default_rng(17); Q=[]
+        for k,(z0,tomba,a0,a1,n,L_,W_,lv,*m) in enumerate(GO.get('fcab',[])): # ângulos: 90 topo, 0 lado, -90 queixo; meia volta espelhada com sorteio próprio
+            yc=m[0] if m else -.10
+            for sg in(1,-1):
+                for i in range(n):
+                    a=np.radians(a0+(a1-a0)*(i+.5*(k%2)*(1 if n>1 else 0)+r.uniform(-.16,.16))/max(n-1,1)); u=V(np.cos(a),np.sin(a),0); u=u/np.linalg.norm(u); z=z0-tomba*np.sin(a)+r.uniform(-.03,.03); g=r.uniform(.88,1.12)
+                    if u[0]<0.02 and sg<0: continue
+                    q,_=ate(lambda x:cab(x,orel=False),[V(0,yc,z)],[u],1.6); t_=float(orelha_t(q)[0]); perto=t_>-.10 and np.linalg.norm(q[0]-oB-oA*np.clip(t_,0,1)*oL)<or_['w']*1.05+.10
+                    if perto: continue
+                    Q.append((q[0]*V(sg,1,1)*s+O,1,L_*g*s,W_*r.uniform(.90,1.10)*s,lv*s))
+        n0=V(*C['pescoco'][0]); e=norm(V(*C['pescoco'][1])-n0); f_=V(0,-e[2],e[1]); f_=f_*np.sign(f_[2])
+        for k,(h_,a0,n,L_,W_,lv) in enumerate(GO.get('fpesc',[])): # ângulos: 0 frente, 180 nuca; a0 = até onde vai para cada lado
+            cheio=a0>=180; m_=n
+            for i in range(m_):
+                a=np.radians((-a0+2*a0*(i+.5*(k%2)+r.uniform(-.14,.14))/(m_ if cheio else m_-1))); u=norm(V(1,0,0)*np.sin(a)+f_*np.cos(a)); q,_=ate(corpo,[n0+e*(h_+r.uniform(-.04,.04))],[u],1.9); g=r.uniform(.88,1.12); Q.append((q[0],0,L_*g,W_*r.uniform(.90,1.10),lv))
+        if not Q: return None
+        p=np.array([q[0] for q in Q],F32); h=np.array([q[1] for q in Q]); return dict(p=p,parte=h,L=np.array([q[2] for q in Q],F32),W=np.array([q[3] for q in Q],F32),lev=np.array([q[4] for q in Q],F32))
+    E.fileiras=fileiras; E.eixo_pesc=(V(*C['pescoco'][0]),norm(V(*C['pescoco'][1])-V(*C['pescoco'][0]))); E.GO=GO
+    def tufos():
+        Q=orelhudos(); r=np.random.default_rng(31)
+        for z,a,L_,W_,ab,*m in GO.get('fora',[]): # tufos soltos do rosto: altura em z, ângulo, tamanho, abertura para fora
+            for sg in(1,-1):
+                a_=np.radians(a+r.uniform(-4,4)); u=V(np.cos(a_),np.sin(a_),0); q,_=ate(lambda x:cab(x,orel=False),[V(0,m[0] if m else -.10,z+r.uniform(-.02,.02))],[u],1.6); g=grad(lambda x:cab(x,orel=False),q)[0]; d_=u*ab+V(0,-.22 if a<60 else .1,-1+ab*.5); f_=lambda v:v*V(sg,1,1); k=r.uniform(.88,1.12)
+                Q.append((O+f_(q[0]-g*.10-norm(d_)*.13)*s,f_(g),f_(d_),(L_+.13)*k*s,W_*s,.02*s,0))
+        if RAB is not None and GO['cauda']>0:
+            for i0,n_,L_ in((49,6,.62),(53,5,.46)):
+                c=RAB[i0]; t=TG[i0]; rr=float(np.interp(i0/59.,*C['rabo_r'])); a_=norm(np.cross(t,V(1,0,0))); b_=np.cross(t,a_); alvo_=RAB[-1]+TG[-1]*.16
+                for k in range(n_): w=2*np.pi*(k+.5*(i0>50))/n_; o_=a_*np.cos(w)+b_*np.sin(w); p_=c+o_*rr*.92; dd_=norm(alvo_-p_); Q.append((p_,norm(o_-dd_*float(o_@dd_)),dd_,float(np.linalg.norm(alvo_-p_))*r.uniform(.92,1.10),rr*.72,.02,0,0))
+        return Q
+    def orelhudos(): # pelo claro dentro da orelha: nasce na borda de dentro e aponta para cima e para fora
         if or_.get('redonda') or not GO.get('tufo',1): return []
         r=np.random.default_rng(21); Q=[]; w=or_['w']
         for sg in(1,-1):

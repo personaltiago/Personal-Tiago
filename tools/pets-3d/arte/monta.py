@@ -41,9 +41,9 @@ def grava(saida,B,meta):
 ESC=4900. # posição em inteiros de 16 bits
 def monta(E,saida,passo=.022,det=1.0):
     t0=time.time(); O=E.O; ORD=E.ORD; IX={k:i for i,k in enumerate(ORD)}
-    hv,ht,hn=meia(E.cabeca,E.CX_CAB,passo*.64,int(E.TRI[0]*det)); cv,ct,cn=meia(E.corpo,E.CX_CORPO,passo,int(E.TRI[1]*det)); dc=E.cabeca(cv-O); ct=ct[(dc[ct]>-.10).any(1)]; usa=np.unique(ct); mp_=-np.ones(len(cv),int); mp_[usa]=np.arange(len(usa)); cv,cn,ct=cv[usa],cn[usa],mp_[ct]; P=[]; vazio=lambda n:np.full((n,4),.12,F32)
+    E.LARGO=True; hv,ht,hn=meia(E.cabeca,E.CX_CAB,passo*.64,int(E.TRI[0]*det)); hW=E.pesos_cab(hv); ha=E.cab_aux(hv); hv=E.fecha_labio(hv); E.LARGO=False; cv,ct,cn=meia(E.corpo,E.CX_CORPO,passo,int(E.TRI[1]*det)); dc=E.cab_cheia(cv-O); ct=ct[(dc[ct]>-.06).any(1)]; usa=np.unique(ct); mp_=-np.ones(len(cv),int); mp_[usa]=np.arange(len(usa)); cv,cn,ct=cv[usa],cn[usa],mp_[ct]; P=[]; vazio=lambda n:np.full((n,4),.12,F32)
     def soma(v,n,t,parte,mat,W,aux=None): P.append(dict(v=v.astype(F32),n=n.astype(F32),t=np.asarray(t),parte=np.full(len(v),parte),mat=np.full(len(v),mat),aux=aux if aux is not None else vazio(len(v)),W=W.astype(F32)))
-    a=vazio(len(hv)); d=E.cab_aux(hv); a[:,0]=d['dentro']; a[:,1]=d['boca']; soma(hv+O,hn,ht,1,0,E.pesos_cab(hv),a)
+    a=vazio(len(hv)); d=ha; a[:,0]=d['dentro']; a[:,1]=d['boca']; soma(hv+O,hn,ht,1,0,hW,a)
     a=vazio(len(cv)); a[:,2]=E.garras(cv); soma(cv,cn,ct,0,0,E.pesos_corpo(cv),a)
     um=lambda n,k:np.eye(len(ORD),dtype=F32)[np.full(n,IX[k])]
     for nome,v,n,t,mat,osso in E.extras(): soma(v+O,n,t,1,mat,um(len(v),osso))
@@ -54,7 +54,7 @@ def monta(E,saida,passo=.022,det=1.0):
     cb,rabo=E.pente(J['v'],J['n'],J['parte'])
     # gomos de pelo dos dois lados (sem espelho: peito e juba não podem sair simétricos)
     fp=f[pele[f[:,0]]]; S=semeia(J['v'],fp,J['parte'],E); G=junta(folhas(S,E),soltos(E.tufos(),E)); guv,dpx=cartela(G,2048,1024); um_=lambda n,k:np.eye(len(ORD),dtype=F32)[np.full(n,IX[k])]
-    gW=np.where((G['parte']==1)[:,None],np.where((G['tipo']==7)[:,None],np.where((G['v'][:,:1]>0),um_(len(G['v']),'orelhaE'),um_(len(G['v']),'orelhaD')),um_(len(G['v']),'cabeca')),E.pesos_corpo(G['cen']*.65+G['v']*.35)); gW=np.where(gW<.02,0,gW); gi=np.argsort(-gW,1)[:,:4]; gw=np.take_along_axis(gW,gi,1); gw=gw/gw.sum(1,keepdims=True); gw8=np.round(gw*255); gw8[:,0]+=255-gw8.sum(1)
+    gW=np.where((G['parte']==1)[:,None],np.where((G['tipo']==7)[:,None],np.where((G['v'][:,:1]>0),um_(len(G['v']),'orelhaE'),um_(len(G['v']),'orelhaD')),um_(len(G['v']),'cabeca')),E.pesos_corpo(G['cen']*.65*G['t'][:,None].clip(0,.5)*2+G['v']*(1-.65*G['t'][:,None].clip(0,.5)*2))); gW=np.where(gW<.02,0,gW); gi=np.argsort(-gW,1)[:,:4]; gw=np.take_along_axis(gW,gi,1); gw=gw/gw.sum(1,keepdims=True); gw8=np.round(gw*255); gw8[:,0]+=255-gw8.sum(1)
     # atlas: a cabeça ganha mais resolução
     esc=np.where(J['parte']==1,E.DENS,1.)[:,None]; Pm=(J['v']*esc).astype(F32); Nm=J['n'].copy(); pp=J['mat']==5; e=((J['v'][pp]-O)/E.META['s']-np.array(E.OLHO['c'],F32)/E.META['s'])@E.EIXO; e=e/np.linalg.norm(e,axis=1,keepdims=True); rr=np.arccos(np.clip(e[:,2],-1,1))/np.maximum(np.hypot(e[:,0],e[:,1]),1e-6); Pm[pp]=np.stack([e[:,0]*rr,e[:,1]*rr,0*rr],1)*E.OLHO['r']*E.DENS+V(9,0,0); Nm[pp]=V(0,0,1); at=xatlas.Atlas(); at.add_mesh(Pm,f,Nm); co=xatlas.ChartOptions(); co.max_iterations=3; co.max_cost=4.; po=xatlas.PackOptions(); po.resolution=1024; po.padding=4; po.bilinear=True; at.generate(co,po); m,fi,uv=at[0]
     inv=np.zeros(len(J['v']),int); inv[m]=np.arange(len(m)) # qualquer cópia serve de raiz

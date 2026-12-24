@@ -12,13 +12,19 @@ def semeia(v,t,parte,E,sem=7,n0=90000):
     k=r.choice(len(t),n0,p=ar/ar.sum()); u=r.random((n0,2)); u=np.where(u.sum(1,keepdims=True)>1,1-u,u); p=(a[k]+(b[k]-a[k])*u[:,:1]+(c[k]-a[k])*u[:,1:]).astype(F32)
     h=parte[t[k,0]]; lado=np.where(r.random(n0)<.5,-1.,1.); p[:,0]*=lado
     M=E.gomo(p,h); ok=(M['W']>0)&(r.random(n0)<=M['dens']); p,h=p[ok],h[ok]; M={k:x[ok] for k,x in M.items()}
-    if not len(p): return None
+    X=E.fileiras()
     n=E.normal(p,h); d=E.sentido(p,n,h); x=np.cross(n,d); pl,pw=M['pl'],M['pw']; T=cKDTree(p); vivo=np.ones(len(p),bool); fica=[]
     ordem=np.argsort(M['ordem']+r.random(len(p))*.35)
     for i in ordem:
         if not vivo[i]: continue
         fica.append(i); q=np.array(T.query_ball_point(p[i],max(pl[i],pw[i]))); D=p[q]-p[i]; vivo[q[((D@d[i])/pl[i])**2+((D@x[i])/pw[i])**2+((D@n[i])/pw[i])**2<1]]=False
-    f=np.array(fica); return dict(p=p[f],n=n[f],d=d[f],parte=h[f],**{k:M[k][f] for k in M})
+    f=np.array(fica,int); S=dict(p=p[f],n=n[f],d=d[f],parte=h[f],**{k:M[k][f] for k in M})
+    if X is not None:
+        X['n']=E.normal(X['p'],X['parte']); X['d']=E.sentido(X['p'],X['n'],X['parte']); X['gro']=X['W']*.22; S={k:np.concatenate([S[k],X[k]]) for k in('p','n','d','parte','L','W','lev','gro')}
+    return S
+def alinha(P,DD): # o risco do pelo segue a folha já levantada, não a pele debaixo dela
+    c=[q[:,q.shape[1]//2] for q in P]
+    for i in range(len(P)): DD[i]=np.repeat(norm(c[min(i+1,len(P)-1)]-c[max(i-1,0)])[:,None],P[i].shape[1],1)
 def folhas(S,E,sem=11):
     """Raízes -> malha. Devolve vértices, normais, sentido, centro do gomo, t ao longo, s de lado, sorteio e faces."""
     r=np.random.default_rng(sem); N=len(S['p']); K=len(T_); j=lambda a:1+r.uniform(-a,a,N)
@@ -32,20 +38,21 @@ def folhas(S,E,sem=11):
     alt=lambda t:lev*t**1.35
     for i in range(K):
         t=T_[i]; b=np.cross(Nn[i],Dd[i]); des=ponta*W*(t**1.6); eixo=C[i]+b*des[:,None]; pend=norm(Nn[i]-Dd[i]*(lev/L*.8*max(t,.05)**.35)[:,None]); nasce=suave(.05,.60,t)
-        if i==K-1: P.append((eixo+Nn[i]*(alt(1.)+gro*.10)[:,None])[:,None]); NN.append(pend[:,None]); DD.append(Dd[i][:,None]); TT.append(np.full((N,1),1.)); SS.append(np.zeros((N,1))); continue
+        if i==K-1: P.append((eixo+Nn[i]*(alt(1.)+gro*.10+.085*suave(.0,.10,E.cabeca(eixo-E.O)-E.corpo(eixo))*(h==1))[:,None])[:,None]); NN.append(pend[:,None]); DD.append(Dd[i][:,None]); TT.append(np.full((N,1),1.)); SS.append(np.zeros((N,1))); continue
         lin_p,lin_n=[],[]
         for s in(-1.,0.,1.):
             q=eixo+b*(s*W*FORMA[i])[:,None]
             if s:
                 for _ in range(2): q=q-E.grad(q)*np.clip(f(q),-.08,.08)[:,None]
-            h_=alt(t)-.030*(1-nasce)+(gro*nasce*(1-.35*t) if s==0 else -.004); q=q+(E.grad(q) if s else Nn[i])*np.asarray(h_)[:,None]; lin_p.append(q); lin_n.append(norm(pend+b*(s*.40*nasce)))
+            sobe=.085*suave(.0,.10,E.cabeca(q-E.O)-E.corpo(q))*(h==1)*nasce
+            h_=sobe+alt(t)-.030*(1-nasce)+(gro*nasce*(1-.35*t) if s==0 else -.004); q=q+(E.grad(q) if s else Nn[i])*np.asarray(h_)[:,None]; lin_p.append(q); lin_n.append(norm(pend+b*(s*.40*nasce)))
         P.append(np.stack(lin_p,1)); NN.append(np.stack(lin_n,1)); DD.append(np.repeat(Dd[i][:,None],3,1)); TT.append(np.full((N,3),t)); SS.append(np.tile([-1.,0.,1.],(N,1)))
     v=np.concatenate(P,1); nv=v.shape[1]; F=[]
     for i in range(K-2):
         a=i*3
         for s in(0,1): F+=[[a+s,a+s+1,a+s+3],[a+s+1,a+s+4,a+s+3]]
     a=(K-2)*3; F+=[[a,a+1,a+3],[a+1,a+2,a+3]]; F=(np.array(F)[None]+np.arange(N)[:,None,None]*nv).reshape(-1,3)
-    cen=np.repeat(C[1][:,None],nv,1); raiz=np.repeat(S['p'][:,None],nv,1); R=lambda x:np.concatenate(x,1).reshape(N*nv,*x[0].shape[2:]).astype(F32)
+    alinha(P,DD); cen=np.repeat(C[1][:,None],nv,1); raiz=np.repeat(S['p'][:,None],nv,1); R=lambda x:np.concatenate(x,1).reshape(N*nv,*x[0].shape[2:]).astype(F32)
     return dict(v=R(P),n=norm(R(NN)),d=R(DD),t=R(TT),s=R(SS),cen=cen.reshape(-1,3).astype(F32),raiz=raiz.reshape(-1,3).astype(F32),sorte=np.repeat(r.random(N),nv).astype(F32),parte=np.repeat(h,nv),tipo=np.zeros(N*nv,int),L=L,W=W,N=N,nv=nv,f=F)
 def soltos(Q,E,sem=5):
     """Gomos postos à mão (dentro da orelha): não acompanham a pele, só curvam. Q: lista de (raiz, normal, sentido, L, W, levanta, tipo)."""
@@ -59,8 +66,8 @@ def soltos(Q,E,sem=5):
     for i in range(K-2):
         a=i*3
         for x in(0,1): F+=[[a+x,a+x+1,a+x+3],[a+x+1,a+x+4,a+x+3]]
-    a=(K-2)*3; F+=[[a,a+1,a+3],[a+1,a+2,a+3]]; F=(np.array(F)[None]+np.arange(N)[:,None,None]*nv).reshape(-1,3); R=lambda x:np.concatenate(x,1).reshape(N*nv,*x[0].shape[2:]).astype(F32); cen=np.repeat((p+d*(L*.3)[:,None])[:,None],nv,1).reshape(-1,3).astype(F32)
-    return dict(v=R(P),n=norm(R(NN)),d=R(DD),t=R(TT),s=R(SS),cen=cen,raiz=cen,sorte=np.repeat(r.random(N),nv).astype(F32),parte=np.full(N*nv,1),tipo=np.repeat(tp.astype(int),nv),L=L.astype(F32),W=W.astype(F32),N=N,nv=nv,f=F)
+    a=(K-2)*3; F+=[[a,a+1,a+3],[a+1,a+2,a+3]]; F=(np.array(F)[None]+np.arange(N)[:,None,None]*nv).reshape(-1,3); alinha(P,DD); R=lambda x:np.concatenate(x,1).reshape(N*nv,*x[0].shape[2:]).astype(F32); cen=np.repeat((p+d*(L*.3)[:,None])[:,None],nv,1).reshape(-1,3).astype(F32)
+    return dict(v=R(P),n=norm(R(NN)),d=R(DD),t=R(TT),s=R(SS),cen=cen,raiz=cen,sorte=np.repeat(r.random(N),nv).astype(F32),parte=np.repeat([q[7] if len(q)>7 else 1 for q in Q],nv),tipo=np.repeat(tp.astype(int),nv),L=L.astype(F32),W=W.astype(F32),N=N,nv=nv,f=F)
 def junta(A,B):
     if B is None: return A
     R={k:np.concatenate([A[k],B[k]]) for k in A if k not in('N','nv','f')}; R.update(N=A['N']+B['N'],nv=A['nv'],f=np.concatenate([A['f'],B['f']+len(A['v'])])); return R
