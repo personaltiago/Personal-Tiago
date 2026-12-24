@@ -2,8 +2,9 @@
 //   node prova/bola.cjs [arremessos por lugar] [semente] [quadros por segundo] [pet]
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'); globalThis.AP_PET_MEXE = require('../motor/mexe.js'); const L = globalThis.AP_PET_LUGAR = require('../motor/lugar.js'), A = require('../motor/alma.js'), B = require('../motor/bola.js'), N = +(process.argv[2] || 40), seme = +(process.argv[3] || 1), HZ = +(process.argv[4] || 60), SO = process.argv[5];
 const TY = {'<f4': Float32Array, '|u1': Uint8Array, '<u2': Uint16Array, '<i2': Int16Array, '|i1': Int8Array}, corpo = n => { const H = JSON.parse(fs.readFileSync(path.join(R, 'dados/corpos', n + '.json'))), b = new Uint8Array(fs.readFileSync(path.join(R, 'dados/corpos', n + '.bin'))).buffer, m = {...H, campos: {}}; for (const [k, w] of Object.entries(H.campos)) m.campos[k] = new TY[w.t](b, w.o, w.q); return m; };
+const NOVE = fs.readdirSync(path.join(R, 'dados/corpos')).filter(f => /\.json$/.test(f)).map(f => f.slice(0, -5));
 let falhas = 0, total = 0; const confere = (ok, t) => { total++; if (!ok) { falhas++; if (falhas < 30) console.log('  FALHOU', t); } };
-for (const n of ['capybara_adult', 'wolf_adult', 'kitten_teen']) {
+for (const n of NOVE) {
   if (SO && !n.startsWith(SO)) continue;
   const m = corpo(n), [, fase] = n.split('_'), T = A.TEMPER[m.especie]; let s = 1; const sorte = () => ((s = (s * 48271) % 2147483647) / 2147483647), entre = (a, b) => a + (b - a) * sorte();
   for (const [i, id] of ['estudio', ...Object.keys(L.CASAS)].entries()) {

@@ -98,11 +98,11 @@ const AP_PET_ALMA = (() => {
           else if (jogo.posto) { const [x, z] = jogo.posto; if (hypot(x - S.x, z - S.z) < .40 || vb > 1.6) jogo.posto = null; else alvo = {x, z, corre: false, topo: VA, k: 1, folga: .30}; } // bola embaixo dele: sai de cima, depois se vira para ela
           else if (b.y < b.r + .3 && vb < .9 && d < m.D + .42) { alvo = null; baixa = d > 1.4 ? .2 : 0; const tras = L.sobra(S.x, S.z, -sin(S.psi), -cos(S.psi)) > m.D - d - .1; if (d < 1.1 || (abs(er) < .5 && !tras)) jogo.posto = [m.x, m.z]; else if (abs(er) < .5) vez('pega', 4.5); else gira(er, 1.6); }
           else if (vem && d < m.D + 2.2) { alvo = null; baixa = .25; if (abs(er) > .2) gira(er, 1.7); }
-          else { baixa = .34 * degrau(m.D + 1.7, m.D + .5, d); alvo = {x: m.x, z: m.z, corre: true, topo: lim(m.d * 1.7 + .5, VA, VB), k: 1, folga: .10}; } }
+          else { baixa = .34 * degrau(m.D + 1.7, m.D + .5, d); alvo = {x: m.x, z: m.z, corre: true, topo: bi.m.fase ? lim(m.d * 1.7 + .5, VA, VB) : lim(m.d * 1.35 + .2, VA * .9, VB), k: 1, folga: .10}; } }
         else if (jogo.em === 'pega') { // abaixa e ajusta com passinhos até a boca encostar de verdade na bola
           const [bx, D_] = bi.abaixa(b.y, 2), h = bi.cabeca(bi.presa), falta = d - D_, g = hypot(h[0] - q[0], h[1] - q[1], h[2] - q[2]); baixa = bx * degrau(-.9, -.35, falta); olhar = noMundo([0, b.y, max(q[2], D_)]); jogo.lado = lim(jogo.lado + (q[0] - h[0]) * dt * 5, -.5, .5); extra.cab = [0, jogo.lado, 0]; // de perto, o pescoço leva a boca para o lado certo
           if (abs(falta) > .03 && abs(er) < .7) vq = lim(falta * 3.4, -VA * .5, VA * .7); if (abs(er) > .03) wq = lim(er * 4, -2.2, 2.2); alvoBoca = 20 * degrau(1.0, .35, g);
-          if ((g < .12 && J_ > .20) || (g < .24 && J_ > 3)) morde(); else if (vb > 1.6 || falta > 1.4 || fim) { if (++jogo.vezes > 6) desiste(); else vez('busca'); } }
+          if ((g < .12 && J_ > .20) || (g < .205 && J_ > 2.6)) morde(); else if (vb > 1.6 || falta > 1.4 || fim) { if (++jogo.vezes > 6) desiste(); else vez('busca'); } }
         else if (jogo.em === 'morde') { baixa = J_ < .10 ? bi.e.baixa : 0; alvoBoca = 9; if (fim) vez('traz'); }
         else if (jogo.em === 'traz') { const p = jogo.onde ? {x: jogo.onde[0], z: jogo.onde[1]} : visor(), f = hypot(p.x - S.x, p.z - S.z); olhar = null; alvoBoca = 9; if (f < .32) vez('entrega'); else alvo = {x: p.x, z: p.z, corre: true, topo: lim(f * 1.5 + .4, VA, VC), k: 1, folga: .25}; }
         else if (jogo.em === 'entrega') { const v = praVoce(), a = volta(S.psi - v), al = abs(a) < .55 ? 0 : volta(v + Math.sign(a) * .40 - S.psi); olhar = visor().olho || null; alvoBoca = 9; if (al) gira(al, 1.7); if (J_ > .15 && abs(al) < .12 && abs(S.v) < .1) vez('solta', .36); else if (J_ > 5) vez('solta', .36); }
@@ -111,7 +111,7 @@ const AP_PET_ALMA = (() => {
       }
       if (olhar && S.t < olharAte && olhar[1] < 1 && E !== 'Play' && !bravo) atento = .7;
       // ---------------- andar: vira primeiro, anda depois; acelera e freia; a curva abre com a velocidade
-      if (alvo) { const dx = alvo.x - S.x, dz = alvo.z - S.z, d = hypot(dx, dz), er = volta(atan2(dx, dz) - S.psi), topo = alvo.topo || (alvo.corre ? VC : VA * alvo.k), TV = T.vira * (pressa > 1 ? 1.6 : 1);
+      if (alvo) { const dx = alvo.x - S.x, dz = alvo.z - S.z, d = hypot(dx, dz), er = volta(atan2(dx, dz) - S.psi), topo = alvo.topo || (alvo.corre ? VC : VA * alvo.k), TV = T.vira * (pressa > 1 ? 1.6 : 1) * (bi.m.fase === 0 ? .86 : 1); // filhote tem perna curta: vira um pouco mais aberto
         if (d < alvo.folga) { const f = chegou; alvo = null; chegou = null; if (f) f(); else if (['Walk', 'Run'].includes(S.estado)) parado(); }
         else { const reto = degrau(1.25, .35, abs(er)); vq = topo * reto * lim(d / (topo * topo / (2 * T.freia) + .15) , .16, 1); if (alvo.folga > .8) vq = topo * max(.55, reto); if (abs(er) > 1.25 && S.v < .35) vq = 0; wq = lim(er * 2.4, -TV, TV) * (S.v > VA * 1.3 ? 1.25 : 1); if (d < .8) wq *= degrau(.05, .8, d);
           if (['Walk', 'Run', 'Turn'].includes(S.estado)) { const vira = abs(er) > 1.25 && S.v < .35, novo = vira ? 'Turn' : alvo.corre ? 'Run' : 'Walk'; if (novo !== S.estado) { const a = ate; muda(novo); ate = a; } } } }

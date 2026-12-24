@@ -110,9 +110,13 @@ def cria(nome,K):
             k=Nz['k']*.24; v,t,n=meia(nz,((-k,c[1]-k*.75,c[2]-k*.75),(k,c[1]+k*.75,c[2]+k*.75)),.010*Nz['k'],200); L.append(('nariz',v*s,n,t,4,'cabeca'))
         li=H['lingua']; v,n,t=bola(li[0],1,10,li[1],rot(li[2],0,0)); k=v[t][:,:,0].min(1)>=-1e-5; v[:,0]=np.where(np.abs(v[:,0])<1e-5,0,v[:,0]); n[v[:,0]==0,0]=0; L.append(('lingua',v*s,n,t[k],1,'mandibula'))
         for c,r,os in H.get('dentes',[]): v,n,t=bola(c,1,5,r); L.append(('dente',v*s,n,t,2,os))
-        v,n,t=calota(oc,OL['r']+.006,EO); u=norm(v-oc); an=np.degrees(np.arccos(np.clip(u@EO[:,2],-1,1))); r0=OL['r']+.006; rs=np.full(len(v),r0,F32); f=lambda q:cab(q,lisa=True)
+        ca=OL.get('casca',74); v,n,t=calota(oc,OL['r']+.006,EO,ca); u=norm(v-oc); an=np.degrees(np.arccos(np.clip(u@EO[:,2],-1,1))); r0=OL['r']+.006; rs=np.full(len(v),r0,F32); f=lambda q:cab(q,lisa=True)
         for _ in range(60): rs=rs-np.clip(f(oc+u*rs[:,None]),-.02,.02)
-        rs=np.clip(rs,r0*.80,r0*1.9)+.003; ai=np.degrees(np.arcsin(min(.95,max(OL['ab'])/OL['r']))); fora=suave(ai*.95,ai*1.45,an); r=r0+(np.maximum(r0,rs)-r0)*fora; r=r+(rs-r)*suave(56,72,an); r=np.where(u[:,0]<-.05,np.minimum(r,(oc[0]-.012)/np.maximum(-u[:,0],.05)),r); v=(oc+u*r[:,None]).astype(F32); g=grad(f,v); k=suave(ai*.95,ai*1.7,an)[:,None]; n=norm(u*(1-k)+g*k); L.append(('palpebra',v*s,n,t,5,'cabeca')); return L
+        rs=np.clip(rs,r0*.80,r0*1.9)+.003
+        if 'casca' in OL: dg=np.arccos(np.clip(u@u.T,-1,1)); rs=(rs[None]+.60*dg).min(1).astype(F32)
+        ai=np.degrees(np.arcsin(min(.95,max(OL['ab'])/OL['r']))); fora=suave(ai*.95,ai*1.45,an); r=r0+(np.maximum(r0,rs)-r0)*fora; r=r+(rs-r)*suave(ca-18,ca-2,an)
+        if 'casca' in OL: q0=ai*1.45; me=q0+(ca-q0)*.42; r=np.where(an>q0,rs+.010-(.010+.045)*suave(q0,ca,an)-.004*(an>me),r)
+        r=np.where(u[:,0]<-.05,np.minimum(r,(oc[0]-.012)/np.maximum(-u[:,0],.05)),r); v=(oc+u*r[:,None]).astype(F32); g=grad(f,v); k=suave(ai*.95,ai*1.7,an)[:,None]; n=norm(u*(1-k)+g*k); L.append(('palpebra',v*s,n,t,5,'cabeca')); return L
     E.extras=extras; E.EIXO=EO
     # ---------------- pelo
     def do_olho(l): e=(np.stack([np.abs(l[:,0]),l[:,1],l[:,2]],1)-oc)@EO; return np.hypot(e[:,0]/(OL['ab'][0]+.05),e[:,1]/(OL['ab'][1]+.06))
@@ -122,11 +126,13 @@ def cria(nome,K):
     def regiao(p): # quanto de cada parte do corpo há no ponto
         G=corpo(p,True)[1]; m=np.min(np.stack(list(G.values())),0); w={k:np.exp(-np.maximum(d-m,0)/.07) for k,d in G.items()}; t=sum(w.values()); return {k:v/t for k,v in w.items()}
     GO=dict(cB=0.,zb=.10,cai=.80,juba=1.,jlev=1.,cauda=1.,cL=1.,face=.0,L=.92,W=.150,lev=.050,gro=.030,z0=-.36,cab=1.,peito=1.,rabo=1.,junto=1.); GO.update(K.get('gomo',{}))
-    foc=V(*H['focinho'])
+    foc=V(*H['focinho']); cc0,cr0=V(*H['massas'][0][1][0][1][1]),V(*H['massas'][0][1][0][1][2])
     def pente(p,n,parte):
         d=np.zeros_like(p); h=parte==1; rab=np.zeros(len(p),F32); m=np.sign(p[:,0]+1e-9)[:,None]
         if h.any():
-            l=((p-O)/s)[h]; x=np.abs(l[:,0]); r=norm(l-foc); b=suave(.45,.8,x)*suave(.35,.0,l[:,1]); r=r+V(0,0,-.35)+np.stack([0*b,-.42*b,0*b],1); e=(suave(-.12,.12,orelha_t(l))*suave(oB[1]-.17,oB[1]+.13,l[:,1])*suave(oB[0]-.55,oB[0]-.25,x))[:,None]; mm=m[h]; A=oA*np.concatenate([mm,mm*0+1,mm*0+1],1); d[h]=r*(1-e)+A*e
+            l=((p-O)/s)[h]; x=np.abs(l[:,0]); r=norm(l-foc); b=suave(.45,.8,x)*suave(.35,.0,l[:,1]); r=r+V(0,0,-.35)+np.stack([0*b,-.42*b,0*b],1)
+            if GO.get('nuca'): kn=suave(.05,-.50,(l[:,2]-cc0[2])/cr0[2])[:,None]; r=norm(r)*(1-kn)+V(0,-1,-.10)*kn
+            e=(suave(-.12,.12,orelha_t(l))*suave(oB[1]-.17,oB[1]+.13,l[:,1])*suave(oB[0]-.55,oB[0]-.25,x))[:,None]; mm=m[h]; A=oA*np.concatenate([mm,mm*0+1,mm*0+1],1); d[h]=r*(1-e)+A*e
         b=~h
         if b.any():
             q=p[b]; R=regiao(q); x,y,z=q[:,0],q[:,1],q[:,2]; Z=0*x; nn=n[b]; zc=C['peito'][0][0][2]; cost=np.stack([Z,-GO['cai']+Z,-1+Z],1); fre=np.stack([.22*np.sign(x),-1+Z,.05+Z],1); k=suave(-.1,.55,nn[:,2]*(z>zc-.4))[:,None]; tor=cost*(1-k)+fre*k
@@ -153,7 +159,10 @@ def cria(nome,K):
         if a.any():
             l=((p-O)/s)[a]; x,y,z=np.abs(l[:,0]),l[:,1],l[:,2]; tr=suave(GO['z0'],GO['z0']-.42,z); boch=suave(.30,-.25,y)*suave(.35,.62,x)
             rn=np.random.default_rng(5).uniform(-1,1,len(l)); gB=GO['cB']*boch; Lh=(.34+.46*tr*(.45+.55*boch)+.30*gB)*s*GO['cab']; Wh=(.070+.082*tr*(.45+.55*boch)+.050*gB)*s*GO['cab']; ot_=orelha_t(l); perto_o=(ot_>-.04)&(np.linalg.norm(np.stack([x,y,z],1)-oB-oA*(np.clip(ot_,0,1)*oL)[:,None],axis=1)<or_['w']*1.10+.06)&(y>oB[1]-.10); fora=(z>GO['z0']+GO['zb']*boch+.07*rn)|perto_o|(do_olho(l)<1.80)|(y<bo['y']-.10)
-            if GO.get('fcab') is not None: fora=fora|True
+            if GO.get('fcab') is not None:
+                fora=fora|True
+                if GO.get('nuca'): # escamas também atrás da cabeça: comprimento, largura, altura da ponta (unidades de cabeça) e onde começam
+                    nL,nW,nl,nz=GO['nuca']; fora=(z>nz+.05*rn)|perto_o|(y>cc0[1]+cr0[1]*.93)|(E.corpo(p[a])<.03); Lh=nL*s*(1+0*z); Wh=nW*s*(1+0*z); tr=(nl/.050-.6)*(1+0*z)
             L[a],W[a]=Lh,np.where(fora,0,Wh); lev[a]=(.030+.050*tr)*s; gro[a]=.20*Wh
         b=~a
         if b.any():
@@ -191,6 +200,8 @@ def cria(nome,K):
             for sg in(1,-1):
                 a_=np.radians(a+r.uniform(-4,4)); u=V(np.cos(a_),np.sin(a_),0); q,_=ate(lambda x:cab(x,orel=False),[V(0,m[0] if m else -.10,z+r.uniform(-.02,.02))],[u],1.6); g=grad(lambda x:cab(x,orel=False),q)[0]; d_=u*ab+V(0,-.22 if a<60 else .1,-1+ab*.5); f_=lambda v:v*V(sg,1,1); k=r.uniform(.88,1.12)
                 Q.append((O+f_(q[0]-g*.10-norm(d_)*.13)*s,f_(g),f_(d_),(L_+.13)*k*s,W_*s,.02*s,0))
+        for x0,z0,L_,W_,ix_,iz_ in GO.get('topete',[]): # posição no alto, tamanho e para onde a ponta cai (x, z)
+            q,_=ate(lambda x:cab(x,orel=False),[V(x0,.2,z0)],[V(0,1,0)],1.6); d_=norm(V(ix_,1,iz_)); n_=norm(V(-ix_*.3,.25,1)); Q.append((O+(q[0]-d_*.10)*s,n_,d_,(L_+.10)*s*r.uniform(.94,1.06),W_*s,-.10*s,0))
         if RAB is not None and GO['cauda']>0:
             for i0,n_,L_ in((49,6,.62),(53,5,.46)):
                 c=RAB[i0]; t=TG[i0]; rr=float(np.interp(i0/59.,*C['rabo_r'])); a_=norm(np.cross(t,V(1,0,0))); b_=np.cross(t,a_); alvo_=RAB[-1]+TG[-1]*.16
