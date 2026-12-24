@@ -15,7 +15,7 @@ const AP_PET_ALMA = (() => {
   function criar(bi, op) {
     const T = TEMPER[op.especie], X = AP_PET_MEXE, J = X.JEITO[op.especie], L = op.lugar, visor = op.visor || (() => L.entrega()), dentro = L.dentro, ALTO = bi.e.ALTO, sorte = op.sorte || Math.random, entre = (a, b) => a + (b - a) * sorte(), VA = J.passo * J.cad * ALTO, VC = J.corre * J.cadC * ALTO * .62, VB = VC * 1.25;
     const S = {x: 0, z: 0, psi: 0, v: 0, w: 0, estado: 'Idle', desde: 0, t: 0, livre: true, energia: .9, visto: [], toques: 0, bateu: 0, percorrido: 0, trouxe: 0, historico: {}};
-    let ate = 3.4, alvo = null, chegou = null, rumo = null, olhar = null, olharAte = 0, mao = null, gesto = {orelha: [0, 0], cab: [0, 0, 0]}, pisca = {em: 1.5, f: 0, dupla: 0}, raiva = 0, feliz = 0, abana = 0, boca = 0, riso = 1, cora = 0, seguir = null, bola = null, etapa = 0, fecha = 0, sorri = 0, lado = 1;
+    let ate = 3.4, alvo = null, chegou = null, rumo = null, olhar = null, olharAte = 0, mao = null, gesto = {orelha: [0, 0], cab: [0, 0, 0]}, pisca = {em: 1.5, f: 0, dupla: 0}, raiva = 0, feliz = 0, abana = 0, boca = 0, riso = 1, cora = 0, seguir = null, bola = null, etapa = 0, fecha = 0, sorri = 0, lado = 1, meigo = 0;
     const eventos = [], diz = (n, d) => eventos.push({nome: n, ...(d || {})});
     const muda = (e, seg) => { if (e !== 'Turn') rumo = null; if (e !== 'Play' && bola && bola.boca) cai(); if (S.estado !== e) { S.estado = e; S.desde = S.t; S.historico[e] = (S.historico[e] || 0) + 1; diz('estado', {estado: e}); } ate = S.t + (seg ?? 1e9); };
     const noMundo = l => [S.x + l[0] * cos(S.psi) + l[2] * sin(S.psi), l[1], S.z + l[2] * cos(S.psi) - l[0] * sin(S.psi)], noBicho = p => { const a = p[0] - S.x, b = p[2] - S.z; return [a * cos(S.psi) - b * sin(S.psi), p[1], b * cos(S.psi) + a * sin(S.psi)]; };
@@ -71,7 +71,7 @@ const AP_PET_ALMA = (() => {
 
     // ---------------- um passo de tempo
     function passa(dt) {
-      S.t += dt; const e = S.estado, dt_ = S.t - S.desde; let senta = 0, deita = 0, estica = 0, baixa = 0, dorme = 0, extra = {cab: [0, 0, 0], orelha: [0, 0], rabo: 0}, alvoPisca = 0, alvoFeliz = 0, alvoAbana = 0, alvoBoca = 0, alvoRiso = 1, bravo = 0, vq = 0, wq = 0, forca = 1, pressa = 1;
+      S.t += dt; const e = S.estado, dt_ = S.t - S.desde; let senta = 0, deita = 0, estica = 0, baixa = 0, dorme = 0, extra = {cab: [0, 0, 0], orelha: [0, 0], rabo: 0}, alvoPisca = 0, alvoFeliz = 0, alvoAbana = 0, alvoBoca = 0, alvoRiso = 1, bravo = 0, vq = 0, wq = 0, forca = 1, pressa = 1, tetoCab = .34, atento = 0; // tetoCab: só olhando, a cabeça inclina até uns 24 graus e os olhos fazem o resto (mais que isso, visto de frente, parece bravo)
       S.energia = lim(S.energia + dt * (e === 'Sleep' ? .05 : deitado() ? .03 : e === 'Sit' ? .012 : e === 'Run' ? -.035 * T.cansa : e === 'Walk' ? -.012 * T.cansa : .002), .05, 1);
       if (S.t > ate) { // terminou o que estava fazendo
         if (e === 'LieDown' && S.livre && (S.energia < .62 || sorte() < .45)) muda('Sleep', entre(12, 24)); else if (e === 'Sleep') acorda(sorte() < .6 ? () => FAZ.Stretch() : null); else if (e === 'WakeUp') { const f = chegou; chegou = null; if (f) f(); else parado(1.2); } else if (e === 'Angry') { raiva = 0; if (S.volta) { const v = S.volta; S.volta = null; if (v === 'Follow' && seguir) muda('Follow'); else if (bola) { if (jogo.quer) joga('busca'); else joga('espera', 5); } else parado(1); } else if (S.antes) muda(S.antes, fica([4, 8])); else parado(entre(1.2, 2.4)); } else if (e === 'Happy' && S.antes) muda(S.antes, fica([4, 8])); else if (e === 'Idle') decide(); else parado(); }
@@ -89,7 +89,7 @@ const AP_PET_ALMA = (() => {
       else if (E === 'Angry') { senta = S.antes === 'Sit' ? 1 : 0; deita = S.antes === 'LieDown' ? 1 : 0; const k = degrau(0, .09, D) * (1 - degrau(T.raiva * .72, T.raiva * 1.05, D)), treme = sin(D * 34) * Math.exp(-D * 5) * .05; alvoPisca = .58 * k; bravo = k; extra.cab = [.12 * k, (.34 * k + treme) * lado, .10 * k * lado]; extra.orelha = [.95 * k, .95 * k]; alvoRiso = 1 - k; extra.rabo = -.18 * k; alvoAbana = op.especie === 'kitten' ? .9 * k : 0; forca = 1 - .8 * k; }
       else if (E === 'Follow' && seguir) { const d = hypot(seguir[0] - S.x, seguir[2] - S.z); olhar = [seguir[0], .5, seguir[2]]; olharAte = S.t + .3; if (d > T.corpo + .9) { const a = atan2(seguir[0] - S.x, seguir[2] - S.z), k = d - T.corpo - .3, [x, z] = dentro(S.x + sin(a) * k, S.z + cos(a) * k); alvo = {x, z, corre: d > 4.6 || (alvo && alvo.corre && d > 3.0), k: 1, folga: .35}; } else if (S.v < .1) { alvo = null; const er = volta(atan2(seguir[0] - S.x, seguir[2] - S.z) - S.psi); if (abs(er) > .5 && d > .8) wq = lim(er * 2.2, -T.vira, T.vira); else if (D > 2 && !wq) senta = 1; } alvoAbana = .5; }
       else if (E === 'Play' && bola) {
-        const b = bola, q = noBicho([b.x, b.y, b.z]), d = hypot(q[0], q[2]), er = atan2(q[0], q[2]), vb = hypot(b.vx, b.vz), J_ = S.t - jogo.ini, fim = S.t > jogo.ate, gira = (a, k) => { wq = lim(a * 2.8, -T.vira * k, T.vira * k); }; pressa = 1.9; alvoAbana = .9; alvoRiso = 1.2; extra.orelha = [-.20, -.20]; olhar = [b.x, b.y, b.z]; olharAte = S.t + .3;
+        const b = bola, q = noBicho([b.x, b.y, b.z]), d = hypot(q[0], q[2]), er = atan2(q[0], q[2]), vb = hypot(b.vx, b.vz), J_ = S.t - jogo.ini, fim = S.t > jogo.ate, gira = (a, k) => { wq = lim(a * 2.8, -T.vira * k, T.vira * k); }; pressa = 1.9; alvoAbana = .9; alvoRiso = 1.2; extra.orelha = [-.20, -.20]; olhar = [b.x, b.y, b.z]; olharAte = S.t + .3; if (['vigia', 'mira', 'espera'].includes(jogo.em)) { atento = 1; alvoPisca = -.12; tetoCab = .24; } else tetoCab = .75;
         if (b.mao && jogo.em !== 'vigia') vez('vigia');
         if (jogo.em === 'vigia') { if (!b.mao) vez('mira', .2); else { if (abs(er) > 1) jogo.vira = 1; else if (abs(er) < .3) jogo.vira = 0; if (jogo.vira) gira(er, 1.5); } }
         else if (jogo.em === 'mira') { if (abs(er) > .9) gira(er, 1.9); if (fim) vez('busca'); }
@@ -109,6 +109,7 @@ const AP_PET_ALMA = (() => {
         else if (jogo.em === 'solta') { baixa = .55; alvoBoca = J_ < .22 ? 9 : 16; if (fim) { cai(); feliz = 1; jogo.quer = false; jogo.onde = null; S.trouxe++; diz('trouxe'); vez('espera', 9); jogo.amor = S.t + .55; } }
         else { if (jogo.amor && S.t > jogo.amor) { jogo.amor = 0; diz('coracao', {n: 2}); } const o = visor().olho; if (o && J_ % 3.6 < 2) olhar = o; alvoFeliz = J_ > .3 && J_ < 1.5 ? 1 : 0; if (J_ > 2.8) senta = 1; if (senta) alvoAbana = .6; if (jogo.quer) vez('busca'); else if (fim) { jogo.foi = S.t; if (senta) muda('Sit', fica(T.senta)); else parado(); } }
       }
+      if (olhar && S.t < olharAte && olhar[1] < 1 && E !== 'Play' && !bravo) atento = .7;
       // ---------------- andar: vira primeiro, anda depois; acelera e freia; a curva abre com a velocidade
       if (alvo) { const dx = alvo.x - S.x, dz = alvo.z - S.z, d = hypot(dx, dz), er = volta(atan2(dx, dz) - S.psi), topo = alvo.topo || (alvo.corre ? VC : VA * alvo.k), TV = T.vira * (pressa > 1 ? 1.6 : 1);
         if (d < alvo.folga) { const f = chegou; alvo = null; chegou = null; if (f) f(); else if (['Walk', 'Run'].includes(S.estado)) parado(); }
@@ -123,13 +124,13 @@ const AP_PET_ALMA = (() => {
       // ---------------- pequenos gestos: piscar, mexer a orelha
       pisca.em -= dt; if (pisca.em <= 0) { pisca.f = .19; pisca.dupla = sorte() < .16 ? 1 : 0; pisca.em = entre(...T.pisca); } let pk = 0; if (pisca.f > 0) { pisca.f -= dt; pk = sin(PI * lim(1 - pisca.f / .19, 0, 1)); if (pisca.f <= 0 && pisca.dupla) { pisca.dupla = 0; pisca.f = .17; } }
       if (!gesto.t || S.t > gesto.t) { gesto.t = S.t + entre(2.5, 7); gesto.ini = S.t; gesto.q = sorte() < .5 ? 0 : 1; gesto.f = entre(.25, .6); } const g = S.t - gesto.ini; if (g < .5 && !['Angry', 'Petting'].includes(E)) extra.orelha[gesto.q] += sin(g * 25) * Math.exp(-g * 7) * gesto.f;
-      fecha = per(fecha, alvoPisca, E === 'Angry' ? 22 : 7, dt); sorri = per(sorri, alvoFeliz, 7, dt); boca = per(boca, alvoBoca, 9, dt); riso = per(riso, alvoRiso, 10, dt); abana = per(abana, alvoAbana, 4, dt);
+      fecha = per(fecha, alvoPisca, E === 'Angry' ? 22 : 7, dt); sorri = per(sorri, alvoFeliz, 7, dt); boca = per(boca, alvoBoca, 9, dt); riso = per(riso, alvoRiso, 10, dt); abana = per(abana, alvoAbana, 4, dt); meigo = per(meigo, atento, 5, dt);
       const lo = olhar && S.t < olharAte ? noBicho(olhar) : null, frente = lo && (lo[2] > -.6 || abs(lo[0]) > .8);
-      const c = {v: S.v, w: S.w, corre: lim((S.v - VA * 1.12) / (VC - VA * 1.12), 0, 1), senta, deita, estica, baixa, dorme, boca, abana, riso, extra, olha: frente && !dorme ? lo : null, quantoOlha: forca * (E === 'Petting' ? .2 : 1)};
+      const c = {v: S.v, w: S.w, corre: lim((S.v - VA * 1.12) / (VC - VA * 1.12), 0, 1), senta, deita, estica, baixa, dorme, boca, abana, riso, extra, olha: frente && !dorme ? lo : null, quantoOlha: forca * (E === 'Petting' ? .2 : 1), tetoCab};
       bi.passa(dt, c); S.c = c;
       // na boca: presa entre os dentes, vira junto com a cabeça
       if (bola && bola.boca) { const b = bola, p = naBoca(), k = degrau(0, .16, S.t - b.pego), M = X.m3(giroCabeca(), b.W0); b.x = mix(b.de[0], p[0], k); b.y = mix(b.de[1], p[1], k); b.z = mix(b.de[2], p[2], k); b.G = [0, 1, 2].flatMap(i => X.mv(M, b.G0.slice(i * 3, i * 3 + 3))); }
-      S.cara = {bravo, riso, pisca: lim(max(fecha, pk), -.12, 1), feliz: sorri, mira: lo && !dorme ? lo : null, forca}; return S;
+      S.cara = {bravo, meigo, riso, pisca: lim(max(fecha, pk), -.12, 1), feliz: sorri, mira: lo && !dorme ? lo : null, forca}; return S;
     }
     function vaiPara(x, z) { if (S.estado === 'Play' && bola && bola.boca) { jogo.onde = dentro(x, z); return vez('traz'); } if (!S.livre) return olha([x, .2, z], 2.2); const f = () => { const d = hypot(x - S.x, z - S.z); muda('Walk'); vai(x, z, {corre: d > 5.5, fim: () => parado(2.5)}); }; if (dormindo()) return acorda(f); if (!ocupado()) { jogo.quer = false; f(); } }
     return {S, passa, vaiPara, toque, carinho, largou, olha, segue, brinca, vigia, recebe, corpo, jogo, pede, livre, acorda, noMundo, noBicho, eventos: () => eventos.splice(0), bola: () => bola, lugar: L, T, VA, VC, VB};
