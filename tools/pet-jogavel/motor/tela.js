@@ -253,7 +253,7 @@ const AP_PET_JOGO = (() => {
       chama();
       try {
         const [f, corpo] = await Promise.all([O.carrega(casa.fundo.uri), casa.corpo()]); if (!vivo) return; await new Promise(r => setTimeout(r, 30)); if (!vivo) return;
-        const c = AP_PET_CENA.criar(tela, op); if (!c) throw Error('webgl'); c.tamanho(raiz.clientWidth, raiz.clientHeight, Math.min(2, window.devicePixelRatio || 1), 62, 76, 0); c.cenario(casa.fundo.id, f); c.bicho(corpo, chave, casa.tamanho); C = c; vestindo = ''; comidas = {}; vestir(roupaDe());
+        const c = AP_PET_CENA.criar(tela, op); if (!c) throw Error('webgl'); c.tamanho(raiz.clientWidth, raiz.clientHeight, Math.min(2, window.devicePixelRatio || 1), 62, 76, 0); c.cenario(casa.fundo.id, f); c.bicho(corpo, chave); C = c; vestindo = ''; comidas = {}; vestir(roupaDe());
         C.passa(.016); C.desenha(); espera.hidden = true; raiz.classList.add('pronto'); if (!document.hidden) C.liga(); if (!chegou) { chegou = true; chegada(); }
       } catch (e) { if (!vivo) return; C = null; espera.innerHTML = e && e.message === 'webgl' ? '<span>Este aparelho não conseguiu abrir a área de brincar.</span>' : '<span>Não carregou.</span><button type="button" data-tenta="1">Tentar de novo</button>'; if (casa.falhou) casa.falhou(e); }
     }

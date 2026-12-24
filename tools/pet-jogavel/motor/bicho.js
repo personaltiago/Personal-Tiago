@@ -4,8 +4,8 @@ const AP_PET_BICHO = (() => {
   'use strict';
   const X = AP_PET_MEXE, {sin, cos, abs, max, min, hypot, PI} = Math, DIST = 22, FOLGA = 8.5; // distância da câmera, em unidades do corpo
   const TIPO = {'<f4': Float32Array, '|u1': Uint8Array, '<u2': Uint16Array, '<i2': Int16Array, '|i1': Int8Array};
-  // corpo guardado: {...ficha, dados: base64 do arquivo de malha}
-  function abre(c) { const s = atob(c.dados), u = new Uint8Array(s.length), m = {...c.ficha, campos: {}}; for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); for (const k in c.ficha.campos) { const q = c.ficha.campos[k]; m.campos[k] = new TIPO[q.t](u.buffer, q.o, q.q); } return m; }
+  // corpo guardado: {ficha, dados}; dados são os bytes da malha (no aplicativo) ou o base64 deles (na bancada e na prévia)
+  function abre(c) { const u = typeof c.dados === 'string' ? Uint8Array.from(atob(c.dados), s => s.charCodeAt(0)) : c.dados, m = {...c.ficha, campos: {}}; for (const k in c.ficha.campos) { const q = c.ficha.campos[k]; m.campos[k] = new TIPO[q.t](u.buffer, u.byteOffset + q.o, q.q); } return m; }
   const mul = (a, b) => { const r = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; r[i * 4 + j] = s; } return r; };
 
   // um por contexto de desenho; `poe` troca de bicho

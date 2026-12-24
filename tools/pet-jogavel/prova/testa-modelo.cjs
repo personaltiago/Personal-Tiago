@@ -1,7 +1,7 @@
 // Regras da loja do pet (compras, comida, roupa, dado antigo e volta à versão anterior). node prova/testa-modelo.cjs
-const vm=require('vm'),assert=require('assert/strict');const a=require('./artes.cjs').bloco('index.html','ap-student-mascot-model').texto,d=require('../app/modelo.cjs')(a);
+const vm=require('vm'),assert=require('assert/strict');const P=require('./artes.cjs'),a=P.bloco('index.html','ap-student-mascot-model',P.ANTES).texto,d=P.bloco('index.html','ap-student-mascot-model').texto; // antes e depois da loja: 1.12.411 e referência atual
 const roda=t=>{const b={Math,Object,Array,Number,String,JSON,Set,Date,Error};b.globalThis=b;vm.createContext(b);vm.runInContext(t,b);return b.APMascotModel};const A=roda(a),D=roda(d);
-let n=0;const ok=(c,m)=>{n++;assert.ok(c,m)};
+let n=0;const ok=(c,m)=>{n++;assert.ok(c,m)};ok(a!==d,'são versões diferentes da loja');
 // dado antigo com compras antigas continua valendo e volta a aparecer
 const old={schema:1,species:'wolf',name:'Rex',xp:950,xpSpent:100,coins:340,colors:{wolf:'white'},owned:['home-yard','color-wolf-white','ball','band','shirt'],food:{fruit:3,bowl:1},equipped:{head:'band',body:'shirt',home:'home-yard'}};
 const s=D.read(old),sa=A.read(old);for(const k of['name','xp','xpSpent','coins','species'])ok(JSON.stringify(s[k])===JSON.stringify(sa[k]),k);ok(s.equipped.head==='band'&&s.equipped.body==='shirt'&&s.food.fruit===3&&s.food.bowl===1,'itens antigos');ok(sa.owned.every(i=>s.owned.includes(i)),'nada perdido');

@@ -123,6 +123,7 @@
   "AgendaPersonal-1.12.410-Sincronizacao-Leve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2144,6 +2145,23 @@
     "assinado": "sim: execução 51495987743, pré-lançamento conteudo-51495987743-1, AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar-Assinado.agenda.json, 22.402.666 bytes, SHA-256 e69c01456f01c8125cbddce0c3b85bf973b79e2056173de8b8a9a9c4cd44c0e5; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
     "publicado": "não: o site dos alunos continua na 1.12.402. Este pacote muda o app do aluno (só o pet); eles recebem quando o Tiago publicar, depois de instalar e testar.",
     "instalado": "não: ainda sem confirmação do Tiago.",
+    "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.413",
+   "sequencia": 519,
+   "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
+   "sha256": "2ebcc63ff82523efe97f98b8e1f051f623b81df6aa25002bf7632405e931ca2d",
+   "origem": "main",
+   "titulo": "Pet em 3D",
+   "status": {
+    "proposto": "sim: Claude, 24/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto): aponta para onde anda, vira em curva e mantém a forma no pulo. Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, a loja, as moedas e a roupa do cartão são as da 1.12.412. Pedido do Tiago: \"faça análise pode ser uma análise detalhada para fazer um 3D bom\" e \"pode montar a 1.12.413 com o pet em 3D\". 23.954.312 bytes, SHA-256 2ebcc63ff82523efe97f98b8e1f051f623b81df6aa25002bf7632405e931ca2d. Gerador tools/gerar-413.cjs.",
+    "aprovado": "não: o Tiago aprovou montar para revisar (24/12/2026); falta aprovar o merge e a assinatura.",
+    "assinado": "não.",
+    "publicado": "não: o site dos alunos continua na 1.12.402.",
+    "instalado": "não.",
     "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
    }
   }
@@ -10963,6 +10981,47 @@
     "pacote-1-12-286-recados-no-modo-claro",
     "pacote-1-12-334-treinos-evolucao-e-feedback-saem-do-servidor-do-chatgpt",
     "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
+   ]
+  },
+  {
+   "id": "pacote-1-12-413-pet-em-3d",
+   "titulo": "Pet em 3D",
+   "tipo": "pacote-completo",
+   "versao": "1.12.413",
+   "sequencia": 519,
+   "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-pet-jogo",
+     "area": "geral",
+     "antes": "4954274dc4f66320bee64b1ae86b6108459e5cd505e40ec274d8c76f7b85a625",
+     "depois": "a7c5141ca71960bfddc2c8f85ee67829979128815725c1d43b8c7a5d119c50cb"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-pet-jogo-runtime",
+     "area": "geral",
+     "antes": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
+     "depois": "37ee7af1183f85d2c39b04477a8f198911cdc8bc42721da54aa3ee2e34e84e2b"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-pet-corpos",
+     "area": "geral",
+     "antes": null,
+     "depois": "bd1eed69f0293dc92093b6be224e13da9fe524a6f012684bdb9a267303a477f7"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "773c0200e707a3fc85e8d1fbc074416215c525d616e6cc1cb56892f4c3da0545",
+     "depois": "15f6572c7bb419d35ee09f28ed683081707c36ee6b6cb579ee9fedd9b5ff37ec"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-412-brincar-com-o-pet"
    ]
   }
  ],

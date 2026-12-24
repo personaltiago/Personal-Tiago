@@ -257,7 +257,8 @@ const AP_PET_CENA = (() => {
       b.pisca = limita(Math.max(pis, b.felizV, b.sono), 0, 1); b.sorri = b.felizV > .1 && !c.dorme ? 1 : 0;
       if (c.dorme && b.sono > .9 && Math.random() < dt * .7) { const h = pontoCabeca(); solta('z', h[0] + .01, b.v + .002, h[1] + .01, {va: .06, vu: .014, r: .013, vida: 2.2, ond: .8, cresce: .6, a: -.1}); }
     }
-    function poeVista() { const [x, y] = tela(b.u, b.v); pet.vista(x, y, ku() * E(), b.psi, inclina(b.v) + cam.alto, W, H, dpr); }
+    // visto mais de cima, o que está mais perto de quem olha desce na tela: o bicho sobe a mesma medida e não entra atrás da gaveta
+    function poeVista() { const [x, y] = tela(b.u, b.v), k = ku() * E(), f = inclina(b.v), F = pet.m.fundos, r = F[2][3], beira = abs(cos(b.psi)) * (Math.max(F[0][2], -F[2][2]) + r) + abs(sin(b.psi)) * r; pet.vista(x, y - k * beira * (sin(f + cam.alto) - sin(f)), k, b.psi, f + cam.alto, W, H, dpr); }
     function olhaPara() { // alvo no espaço do bicho, ou null para olhar em frente
       if (b.faz === 'dorme' || b.faz === 'come' || b.faz === 'fareja') return null; const s = pet.m.s;
       const bola = itens.find(i => i.tipo === 'bola' && i !== b.segura && (i.naMao || !i.parada || b.faz === 'espera' || b.faz === 'pega')); if (bola) return local(bola.u, bola.v, bola.alt + bola.c.raio);
@@ -328,7 +329,7 @@ const AP_PET_CENA = (() => {
       tamanho(w, h, d, t, bs, opaco, dir) { const ja = !cam.pronta || w !== W || h !== H; topo = t || 0; cam.quer = {base: bs || 0, opaco: opaco || 0, dir: dir || 0}; if (ja || calmo) { base = cam.quer.base; cam.opaco = cam.quer.opaco; cam.dir = cam.quer.dir; } if (ja || d) { W = w; H = h; if (d) dpr = d; G.tamanho(w, h, dpr); } cam.base = Math.max(1, (H - cam.quer.opaco) / H, W / H / 1.5); if (!cam.pronta) { cam.z = cam.base; cam.pronta = true; } },
       cenario(id, img) { lugar = LUGAR[id] || LUGAR['home-yard']; if (fundoTex) G.g.deleteTexture(fundoTex); fundoTex = G.textura(img, false); lugar.capim = corDoChao(img); [b.u, b.v] = lugar.frente; b.alvo = null; cam.u = b.u; cam.v = .6; itens.length = 0; b.segura = b.come = b.presa = null; livre(); },
       // corpo: {ficha, dados} de dados/corpos; chave: especie/fase/pelagem
-      bicho(corpo, chave, tamanho) { const [esp, fase] = chave.split('/'); pet.poe(corpo, chave); G.plano(); G.tamanho(W, H, dpr); porte = PORTE[fase]; tam = TAMANHO[esp] * (tamanho || FASE[fase]) / .94; const {J, ALTO} = pet.mexe.e, L = sqrt(ALTO * 1.95); V = {anda: J.passo * J.cad * L, corre: J.corre * J.cadC * L}; b.psi = .42; poeVista(); },
+      bicho(corpo, chave) { const [esp, fase] = chave.split('/'); pet.poe(corpo, chave); G.plano(); G.tamanho(W, H, dpr); porte = PORTE[fase]; tam = TAMANHO[esp] * FASE[fase] / .94; const {J, ALTO} = pet.mexe.e, L = sqrt(ALTO * 1.95); V = {anda: J.passo * J.cad * L, corre: J.corre * J.cadC * L}; b.psi = .42; poeVista(); },
       // usa: {head, face, neck, body} com os nomes da loja; cor: a cor do aplicativo, em 0..1
       veste(usa, cor) { pet.veste(usa, cor); G.plano(); G.tamanho(W, H, dpr); },
       festeja(gostou = true) { b.veste = tempo; b.abana = tempo + 2; if (gostou) { b.feliz = tempo + 1.2; coracoes(calmo ? 1 : 3); } }, // no guarda-roupa o bicho fica parado, de três quartos, e o dedo gira

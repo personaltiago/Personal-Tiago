@@ -1,7 +1,7 @@
 'use strict';
 // Mede, na cena de verdade, o que o Tiago apontou no corpo 2D: andar de lado, cabeça que muda de forma, perna que estica e pata que escorrega.
 //   node prova/passeio.cjs [segundos simulados, padrão 240]        (nove corpos: passeio livre + pulos, corridas e voltas)
-const {roteiros} = require('./roteiro.cjs'), N = +process.argv[2] || 240, F = ['wolf', 'kitten', 'capybara'].flatMap(e => ['baby', 'teen', 'adult'].map(f => e + '/' + f + '/original'));
+const N = +process.argv[2] || 240, F = ['wolf', 'kitten', 'capybara'].flatMap(e => ['baby', 'teen', 'adult'].map(f => e + '/' + f + '/original'));
 const QUADRO = `const m=C.pet.m,x=C.pet.mexe,E=C.tela(1,0)[0]-C.tela(0,0)[0];S.n=(S.n||0)+1;
 const dist=(a,c)=>Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2]),O=m.olhos,s=m.s;
 // cabeça: três medidas entre pontos dela, na pose
@@ -16,8 +16,9 @@ S.p=S.p||[];x.pernas.forEach((p,i)=>{const c=Math.cos(b.psi),k=Math.sin(b.psi),o
 const g=C.naArea(b.u,b.v);S.fora=Math.max(S.fora||0,Math.hypot(g[0]-b.u,g[1]-b.v));S.est=S.est||{};S.est[b.faz]=(S.est[b.faz]||0)+dt;
 if(!isFinite(b.u+b.v+b.psi+x.T[4][1]))S.nan=1;`;
 const MEDE = `const g=180/Math.PI;return {cabeca:+(S.cab*100).toFixed(4),pernas:+(S.per*100).toFixed(4),desvio:+(S.a/S.d*g).toFixed(2),desvioMax:+(S.amax*g).toFixed(1),andou:+S.d.toFixed(0),paraOFundo:+((S.fundo||0)/S.d*100).toFixed(0),recuo:+(S.re||0).toFixed(1),escorregaMax:+S.escM.toFixed(2),escorregaPorc:+(S.escV/S.andou/4*100).toFixed(2),fora:+S.fora.toFixed(3),nan:S.nan||0,tempos:Object.fromEntries(Object.entries(S.est).map(([k,v])=>[k,Math.round(v)]))}`;
-(async () => {
+module.exports = {QUADRO, MEDE};
+if (require.main === module) (async () => {
   const faz = []; for (let t = 5; t < N; t += 11) { faz.push([t, 'C.pula(1)']); if (t % 33 === 5) faz.push([t + 4, 'C.vai(b.u<.6?1:.2,.62+Math.random()*.24,true)']); faz.push([t + 6, 'b.ativo=C.tempo()']); }
-  const R = await roteiros(F.map((chave, i) => ({chave, semente: 11 + i * 7, lado: 40, faz, em: [N], quadro: QUADRO, mede: MEDE, tela: [390, 844]}))); let ruim = 0;
+  const {roteiros} = require('./roteiro.cjs'), R = await roteiros(F.map((chave, i) => ({chave, semente: 11 + i * 7, lado: 40, faz, em: [N], quadro: QUADRO, mede: MEDE, tela: [390, 844]}))); let ruim = 0;
   R.forEach((r, i) => { const m = r.mede, ok = !r.erros.length && !m.nan && m.cabeca < .01 && m.pernas < .01 && m.desvio < 3 && m.fora < .05; if (!ok) ruim++; console.log((ok ? 'ok   ' : 'RUIM ') + F[i].replace('/original', '').padEnd(16), JSON.stringify(m), r.erros.join(' | ')); }); process.exit(ruim ? 1 : 0);
 })();

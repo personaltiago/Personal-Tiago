@@ -2,9 +2,9 @@
 // Tira de quadros da cena com o tempo simulado (não espera em tempo real): abre um bicho por página, roda o roteiro e fotografa os instantes pedidos.
 //   node prova/roteiro.cjs saida.png '[{"chave":"wolf/teen/original","casa":"home-yard","usa":{},"lado":300,"cols":6,"faz":[[0,"C.vai(.9,.8,true)"]],"em":[0,.3,.6],"tela":[390,844],"zoom":1.5,"mede":"return C.b.faz"}]'
 // `faz`: [segundo, código com C (cena) e b (bicho)]; `em`: segundos fotografados; `zoom`: recorte em volta do bicho (0 = tela toda). Cada item vira uma faixa.
-const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'), os = require('node:os'), {chromium} = require('playwright'), A = require('./artes.cjs'), {texto} = require('../app/empacota.cjs'), modelo = require('../app/modelo.cjs'), {corpo} = require('./cena.cjs');
+const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'), os = require('node:os'), {chromium} = require('playwright'), A = require('./artes.cjs'), {texto} = require('../app/empacota.cjs'), {corpo} = require('./cena.cjs');
 async function roteiros(L) {
-  const nav = await chromium.launch({args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), motor = texto(), loja = modelo(A.bloco('index.html', 'ap-student-mascot-model').texto), R = [], fila = L.map((o, i) => [o, i]);
+  const nav = await chromium.launch({args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), motor = texto(), loja = A.loja(), R = [], fila = L.map((o, i) => [o, i]);
   await Promise.all(Array.from({length: Math.min(4, L.length)}, async () => { while (fila.length) {
     const [o, i] = fila.shift(), [w, h] = o.tela || [390, 844], p = await nav.newPage({viewport: {width: w, height: h}, deviceScaleFactor: o.dpr || 1}), erros = []; p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error' || (/webgl/i.test(m.text()) && !/Performance|ReadPixels/.test(m.text()))) erros.push(m.text().slice(0, 300)); });
     await p.setContent('<!doctype html><body style="margin:0"></body>'); await p.addScriptTag({content: loja}); await p.addScriptTag({content: motor}); const [especie, fase] = o.chave.split('/');

@@ -1,6 +1,7 @@
-/* Pet jogável. O botão "Brincar" do cartão do pet abre uma cena em tela cheia. O motor da cena fica comprimido em cadastro.html
-   (ap-pet-jogo-runtime), junto da arte do pet, e só é aberto quando precisa. Este bloco liga a cena ao que já existe (moedas, compras e
-   aparência do pet do aluno ou do professor) e põe a roupa escolhida por cima da ilustração do cartão, sem mudar a ilustração.
+/* Pet jogável. O botão "Brincar" do cartão do pet abre uma cena em tela cheia, com o pet em 3D. O motor da cena (ap-pet-jogo-runtime) e os
+   nove corpos (ap-pet-corpos) ficam comprimidos em cadastro.html, junto da arte do pet, e só são abertos quando precisa. Este bloco liga a
+   cena ao que já existe (moedas, compras e aparência do pet do aluno ou do professor) e põe a roupa escolhida por cima da ilustração do
+   cartão, sem mudar a ilustração. A pose escolhida fica no cartão; o corpo 3D entra quando ele vai brincar.
    Guarda só neste aparelho: a fome e a alegria do pet, a camada de roupa pronta e a lista de compras novas. */
 (function (w) {
   'use strict';
@@ -22,18 +23,25 @@
   const tinta = c => { const n = parseInt(c.slice(1), 16); return (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255 > .5 ? '#161d10' : '#ffffff'; };
 
   // ---- motor ------------------------------------------------------------------------------------------------------
-  let texto = '', motor = null;
-  function hydrate(doc) { texto = doc.getElementById('ap-pet-jogo-runtime')?.textContent || texto; }
+  let texto = '', malhas = '', motor = null;
+  function hydrate(doc) { texto = doc.getElementById('ap-pet-jogo-runtime')?.textContent || texto; malhas = doc.getElementById('ap-pet-corpos')?.textContent || malhas; }
+  const abre = t => new Response(new Blob([w.APMascotAssetCodec.decode(t)]).stream().pipeThrough(new DecompressionStream('gzip')));
   function carrega() {
     return motor || (motor = (async () => {
       if (!w.APMascotArt.ready() && !await w.APMascotArt.load()) throw Error('arte');
       if (!texto) throw Error('motor');
       const s = document.createElement('script');
-      s.textContent = await new Response(new Blob([w.APMascotAssetCodec.decode(texto)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      s.textContent = await abre(texto).text();
       document.head.append(s); s.remove();
       if (!w.AP_PET_BRINCAR) throw Error('motor');
       texto = ''; return w.AP_PET_BRINCAR;
     })().catch(e => { motor = null; throw e; }));
+  }
+  // corpo 3D do pet na fase em que ele está ("especie/fase"): só esse é aberto. Por dentro: tamanho da ficha (4 bytes), ficha, malha
+  async function corpo(qual) {
+    const i = malhas.indexOf('\n' + qual + ' '), a = i + qual.length + 2; if (i < 0) throw Error('corpo');
+    const b = await abre(malhas.slice(a, malhas.indexOf('\n', a))).arrayBuffer(), n = new DataView(b).getUint32(0, true);
+    return {ficha: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), dados: new Uint8Array(b, 4 + n)};
   }
 
   // ---- roupa por cima da ilustração parada --------------------------------------------------------------------------
@@ -54,8 +62,8 @@
   function prepara(id, e) { // promessa só quando há uma camada para fazer
     const k = chave(e); if (!k || k === recusada || prontas.get(id)?.k === k) return null; if (fazendo?.k === k && fazendo.id === id) return fazendo.p;
     const p = (async () => {
-      const J = await carrega(), corpo = [e.species, M.phase(e.xp).id, M.color(e).id].join('/'), img = await J.carrega(w.APMascotArt.portrait({...e, poses: {}}));
-      const c = {k, l: await J.camada.gera({img, rig: J.rigs[corpo], chave: corpo, usa: e.equipped, cor: cor() || '#b5ed43', figuras: J.figuras})}; if (!inteira(c)) throw Error('camada');
+      const J = await carrega(), qual = [e.species, M.phase(e.xp).id, M.color(e).id].join('/'), img = await J.carrega(w.APMascotArt.portrait({...e, poses: {}}));
+      const c = {k, l: await J.camada.gera({img, rig: J.rigs[qual], chave: qual, usa: e.equipped, cor: cor() || '#b5ed43', figuras: J.figuras})}; if (!inteira(c)) throw Error('camada');
       prontas.set(id, c); if (folga(JSON.stringify(c).length)) grava(ROUPA, id, c); if (dono() === id) atualiza();
     })().catch(() => { recusada = k; }).finally(() => { fazendo = null; });
     fazendo = {k, id, p}; return p;
@@ -117,10 +125,10 @@
     abrindo = true; ocupa(true); const id = q.storageId;
     try {
       const J = await carrega(); if (quem()?.storageId !== id) { larga(); return false; } jogo = J.jogo; devolve(id);
-      const e = estado(), fase = M.phase(e.xp).id, sentado = e.species === 'capybara' && fase === 'baby', corpo = [e.species, sentado ? 'teen' : fase, M.color(e).id].join('/'), solta = voltar(); // o filhote de capivara é desenhado sentado: para andar, usa o corpo jovem em tamanho menor
+      const e = estado(), qual = e.species + '/' + M.phase(e.xp).id, solta = voltar();
       jogo.abrir({
-        chave: corpo, rig: J.rigs[corpo], tamanho: sentado ? .72 : undefined, cabeca: sentado ? 1.18 : undefined, figuras: J.figuras, catalogo: M.catalog, estado, cor: cor() || '#b5ed43', claro: gosto().mode === 'claro',
-        imagem: async () => w.APMascotArt.portrait({...e, xp: sentado ? 600 : e.xp, poses: {}}), fundo: {id: e.equipped.home, uri: w.APMascotHomes.scene(e.equipped.home)}, hoje: () => M.dateKey(Date.now()),
+        chave: qual + '/' + M.color(e).id, corpo: () => corpo(qual), figuras: J.figuras, catalogo: M.catalog, estado, cor: cor() || '#b5ed43', claro: gosto().mode === 'claro',
+        fundo: {id: e.equipped.home, uri: w.APMascotHomes.scene(e.equipped.home)}, hoje: () => M.dateKey(Date.now()),
         cuidado: () => le(CUIDADO, id), guardar: c => grava(CUIDADO, id, c),
         aplicar(l) {
           if (quem()?.storageId !== id) return {ok: false, error: 'Sua conta mudou. Abra de novo.'};

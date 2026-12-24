@@ -3,7 +3,7 @@
 //   node prova/cena.cjs saida.png colunas '[{"chave":"wolf/adult/original","usa":{"body":"hoodie"},"casa":"home-lake","faz":"C.faz('dorme')","espera":900,"recorte":"pet"}]'
 //   node prova/cena.cjs saida.png colunas --todas '{"usa":{"head":"cap","body":"shirt"},"recorte":"pet"}'      (as 48 combinações de pet, fase e pelagem)
 // Outros campos: tela [390,844], dpr, claro, calmo, cor, moedas, cuidado, premios, gaveta, item, lado (tamanho de cada recorte na folha). `faz` recebe C (cena) e J (jogo aberto).
-const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), cp = require('node:child_process'), {chromium} = require('playwright'), A = require('./artes.cjs'), {texto} = require('../app/empacota.cjs'), modelo = require('../app/modelo.cjs');
+const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), cp = require('node:child_process'), {chromium} = require('playwright'), A = require('./artes.cjs'), {texto} = require('../app/empacota.cjs');
 const FOLHA = `
 import sys
 from PIL import Image
@@ -14,7 +14,7 @@ for i, f in enumerate(F): S.paste(f, (i % c * w, i // c * h))
 S.save(sys.argv[1])`;
 const corpo = (e, f) => { const n = path.join(__dirname, '../dados/corpos', e + '_' + f); return {ficha: JSON.parse(fs.readFileSync(n + '.json', 'utf8')), dados: fs.readFileSync(n + '.bin').toString('base64')}; };
 async function provas(L, {nav, paralelo = 4} = {}) {
-  const b = nav || await chromium.launch({args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), motor = texto(), loja = modelo(A.bloco('index.html', 'ap-student-mascot-model').texto), R = [], fila = L.map((o, i) => [o, i]);
+  const b = nav || await chromium.launch({args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), motor = texto(), loja = A.loja(), R = [], fila = L.map((o, i) => [o, i]);
   await Promise.all(Array.from({length: Math.min(paralelo, L.length)}, async () => { while (fila.length) {
     const [o, i] = fila.shift(), [w, h] = o.tela || [390, 844], ctx = await b.newContext({viewport: {width: w, height: h}, deviceScaleFactor: o.dpr || 1, hasTouch: true, isMobile: true, reducedMotion: o.calmo ? 'reduce' : 'no-preference'}), p = await ctx.newPage(), erros = [];
     p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error' || (/webgl/i.test(m.text()) && !/Performance/.test(m.text()))) erros.push(m.text().slice(0, 200)); });

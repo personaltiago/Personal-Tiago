@@ -941,6 +941,14 @@
       "publicado": "não: o site dos alunos continua na 1.12.402. Este pacote muda o app do aluno (só o pet); eles recebem quando o Tiago publicar, depois de instalar e testar.",
       "instalado": "não: ainda sem confirmação do Tiago.",
       "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
+    },
+    "1.12.413": {
+      "proposto": "sim: Claude, 24/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto): aponta para onde anda, vira em curva e mantém a forma no pulo. Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, a loja, as moedas e a roupa do cartão são as da 1.12.412. Pedido do Tiago: \"faça análise pode ser uma análise detalhada para fazer um 3D bom\" e \"pode montar a 1.12.413 com o pet em 3D\". 23.954.312 bytes, SHA-256 2ebcc63ff82523efe97f98b8e1f051f623b81df6aa25002bf7632405e931ca2d. Gerador tools/gerar-413.cjs.",
+      "aprovado": "não: o Tiago aprovou montar para revisar (24/12/2026); falta aprovar o merge e a assinatura.",
+      "assinado": "não.",
+      "publicado": "não: o site dos alunos continua na 1.12.402.",
+      "instalado": "não.",
+      "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
     }
   },
   "pendencias": [

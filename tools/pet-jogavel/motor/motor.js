@@ -1,5 +1,5 @@
-// Motor do bichinho: transforma a ilustração parada em um boneco articulado (malha + camadas) desenhado em WebGL.
-// Nada aqui conhece moedas, loja ou tela: recebe a imagem + o esqueleto e devolve vértices para cada pose.
+// A ilustração do cartão recortada em peças (malha + camadas), para a roupa do cartão se encaixar nela: é a base de AP_PET_CAMADA. Na tela de
+// brincar o bicho é outro, em 3D (AP_PET_BICHO). Nada aqui conhece moedas, loja ou tela: recebe a imagem + o esqueleto e devolve vértices.
 const AP_PET_MOTOR = (() => {
   'use strict';
   const PATAS = ['FH', 'FF', 'NH', 'NF'], N = 256;
@@ -95,24 +95,6 @@ const AP_PET_MOTOR = (() => {
     return [Math.max(0, x0 - 2) / s, Math.max(0, y0 - 2) / s, Math.min(s, x1 + 2) / s, Math.min(s, y1 + 2) / s];
   }
 
-  // pálpebra: preenche o olho com o pelo em volta (extensão harmônica das cores do contorno), sem o traço escuro nem o brilho da íris
-  function palpebra(img, o, fora) {
-    const s = img.naturalWidth || img.width, cx = o[0] * s, cy = o[1] * s, rx = o[2] * s, ry = o[3] * s, co = Math.cos(o[4]), si = Math.sin(o[4]), R = Math.ceil(Math.max(rx, ry) * 1.9) + 2, T = R * 2, x0 = Math.round(cx) - R, y0 = Math.round(cy) - R;
-    const c = tela(T, T), g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(img, -x0, -y0, s, s); const I = g.getImageData(0, 0, T, T), d = I.data, A = 48, cor = [];
-    for (let a = 0; a < A; a++) { const an = a / A * Math.PI * 2, l = [];
-      for (let r = 1.14; r < 1.46; r += .045) { const ex = Math.cos(an) * rx * r, ey = Math.sin(an) * ry * r, X = Math.round(cx + ex * co - ey * si - x0), Y = Math.round(cy + ex * si + ey * co - y0), i = (Y * T + X) * 4; if (X < 0 || Y < 0 || X >= T || Y >= T || d[i + 3] < 200) continue; l.push([d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11, d[i], d[i + 1], d[i + 2]]); }
-      l.sort((p, q) => p[0] - q[0]); const m = l.slice(Math.floor(l.length * .4), Math.max(1, Math.ceil(l.length * .9))); cor.push(l.length ? [0, 1, 2, 3].map(k => m.reduce((t, v) => t + v[k], 0) / m.length) : null); }
-    for (let a = 0; a < A; a++) if (!cor[a]) for (let k = 1; k < A; k++) { const v = cor[(a + k) % A] || cor[(a - k + A) % A]; if (v) { cor[a] = v.slice(); break; } }
-    const med = cor.map((v, a) => { const j = []; for (let k = -5; k <= 5; k++) j.push(cor[(a + k + A) % A][0]); return j.sort((p, q) => p - q)[5]; });
-    const limpo = cor.map((v, a) => { if (v[0] > med[a] - 14) return v; for (let k = 1; k < A; k++) for (const q of [a + k, a - k + A * 2]) if (cor[q % A][0] > med[q % A] - 14) return cor[q % A]; return v; });
-    const F = []; for (let n = 0; n < 6; n++) { const v = [0, 0, 0, 0, 0, 0]; for (let a = 0; a < A; a++) { const an = a / A * Math.PI * 2 * n; for (let k = 0; k < 3; k++) { v[k] += limpo[a][k + 1] * Math.cos(an); v[k + 3] += limpo[a][k + 1] * Math.sin(an); } } F.push(v.map(x => x * (n ? 2 : 1) / A)); }
-    for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) { const i = (y * T + x) * 4, ux = x + .5 + x0 - cx, uy = y + .5 + y0 - cy, ex = (ux * co + uy * si) / rx, ey = (-ux * si + uy * co) / ry, r = Math.hypot(ex, ey), an = Math.atan2(ey, ex), q = Math.min(1, r / 1.25), gr = ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1) * 5;
-      for (let k = 0; k < 3; k++) { let v = F[0][k], p = 1; for (let n = 1; n < 6; n++) { p *= q; v += p * (F[n][k] * Math.cos(n * an) + F[n][k + 3] * Math.sin(n * an)); } d[i + k] = limita(v + gr, 0, 255); }
-      { const k = 1 + .38 * Math.pow(Math.max(0, Math.cos(an) * fora), 4); d[i + 3] = Math.min(d[i + 3], 255 * (1 - suave(1.12 * k, 1.36 * k, r))); } }
-    g.clearRect(0, 0, T, T); g.putImageData(I, 0, 0);
-    return {c, caixa: [x0 / s, y0 / s, (x0 + T) / s, (y0 + T) / s], tom: limpo.reduce((t, v) => t + v[0], 0) / A};
-  }
-
   function montar(img, r) {
     const partes = {}, moldes = {}, doadores = {}, corpo = new Float32Array(N * N).fill(1), alfa = alfaDe(img);
     // abaixo da linha da barriga não há corpo, só pernas
@@ -173,13 +155,7 @@ const AP_PET_MOTOR = (() => {
       g.drawImage(c, b[0] * c.width, b[1] * c.height, (b[2] - b[0]) * c.width, (b[3] - b[1]) * c.height, x, y, w, h);
       return {k, caixa: b, uv: [x / A, y / A, (x + w) / A, (y + h) / A]};
     });
-    const olhos = [], O = r.cabeca.olhos, meioX = O.length > 5 ? (O[0] + O[5]) / 2 : r.cabeca.nariz[0], inclina = O.length > 5 ? Math.atan2(O[6] - O[1], O[5] - O[0]) : O[4] * .3;
-    for (let i = 0; i < O.length; i += 5) {
-      const o = O.slice(i, i + 5), p = palpebra(img, o, Math.sign(o[0] - meioX)), w = p.c.width, h = p.c.height, [x, y] = vaga(w, h); g.drawImage(p.c, x, y);
-      const uv = [x / A, y / A, (x + w) / A, (y + h) / A], c = malha({k: 'CO', caixa: p.caixa, uv}, r, 6), e = (uv[2] - uv[0]) / (p.caixa[2] - p.caixa[0]);
-      c.k = 'OL'; c.olho = [uv[0] + (o[0] - p.caixa[0]) * e, uv[1] + (o[1] - p.caixa[1]) * e, o[2] * e, o[3] * e]; c.giro = o[4]; c.incl = Math.tan((inclina - o[4]) * .85) * o[2] / o[3]; c.raio = o[3]; c.tom = p.tom; olhos.push(c);
-    }
-    return {atlas, moldes, camadas: camadas.map(c => malha(c, r)), olhos, r, medidas: medidas(r)};
+    return {atlas, moldes, camadas: camadas.map(c => malha(c, r)), r, medidas: medidas(r)};
   }
 
   // espaço do pet: +x para a frente do bicho, +y para cima, unidade = lado da imagem, origem no chão entre as patas
@@ -257,30 +233,8 @@ const AP_PET_MOTOR = (() => {
   const COXAS = [[6, 'NH'], [7, 'NF']];
   function posar(pet, p) {
     const m = pet.medidas, b = {c: Math.cos(p.ang), z: Math.sin(p.ang)};
-    for (const c of pet.camadas.concat(p.pisca > .01 ? pet.olhos : [], pet.pecas || [])) for (let i = 0; i < c.n; i++) { transforma(b, m, p, c.P, i * 8, c.pos[i * 2], c.pos[i * 2 + 1], c.k === 'OL' || c.k === 'AC' || c.k === 'CB' ? 'CO' : c.k, c.sai, i * 4); c.sai[i * 4 + 2] = c.uv[i * 2]; c.sai[i * 4 + 3] = c.uv[i * 2 + 1]; }
+    for (const c of pet.camadas.concat(pet.pecas || [])) for (let i = 0; i < c.n; i++) { transforma(b, m, p, c.P, i * 8, c.pos[i * 2], c.pos[i * 2 + 1], c.k === 'AC' || c.k === 'CB' ? 'CO' : c.k, c.sai, i * 4); c.sai[i * 4 + 2] = c.uv[i * 2]; c.sai[i * 4 + 3] = c.uv[i * 2 + 1]; }
   }
-  // posição de um ponto preso à cabeça/corpo depois da pose (âncora de acessório): devolve [x, y, ângulo, escala]
-  const _w = new Float32Array(8), _s = new Float32Array(8);
-  function ancora(pet, p, x, y, naCabeca) {
-    const m = pet.medidas, b = {c: Math.cos(p.ang), z: Math.sin(p.ang)}; _w.fill(0); if (naCabeca) _w[1] = 1;
-    transforma(b, m, p, _w, 0, x, y, 'AN', _s, 0); transforma(b, m, p, _w, 0, x + .05, y, 'AN', _s, 4);
-    const dx = _s[4] - _s[0], dy = _s[5] - _s[1]; return [_s[0], _s[1], Math.atan2(dy, dx), Math.hypot(dx, dy) / .05];
-  }
-
-  // toque: que ponto da ilustração parada aparece em (x, y) na pose de agora? null onde não há pelo
-  function toca(pet, x, y) {
-    const r = pet.r, al = pet.moldes.alfa;
-    for (let k = pet.camadas.length - 1; k >= 0; k--) {
-      const c = pet.camadas[k], s = c.sai, q = c.idx, mo = pet.moldes[c.k];
-      for (let i = 0; i < q.length; i += 3) {
-        const a = q[i], b = q[i + 1], d = q[i + 2], x0 = s[a * 4], y0 = s[a * 4 + 1], x1 = s[b * 4] - x0, y1 = s[b * 4 + 1] - y0, x2 = s[d * 4] - x0, y2 = s[d * 4 + 1] - y0, D = x1 * y2 - x2 * y1, u = ((x - x0) * y2 - x2 * (y - y0)) / D, v = (x1 * (y - y0) - (x - x0) * y1) / D;
-        if (!(u >= 0 && v >= 0 && u + v <= 1)) continue; const w = 1 - u - v, X = c.pos[a * 2] * w + c.pos[b * 2] * u + c.pos[d * 2] * v, Y = c.pos[a * 2 + 1] * w + c.pos[b * 2 + 1] * u + c.pos[d * 2 + 1] * v;
-        const o = limita(Math.floor((r.chao - Y) * N), 0, N - 1) * N + limita(Math.floor((r.meio + X * r.lado) * N), 0, N - 1); if (al[o] > .4 && (!mo || mo[o] > .3)) return [X, Y];
-      }
-    }
-    return null;
-  }
-
-  return {PATAS, pesos, malha, camada, medidas, naImagem, montar, posar, poseNova, ancora, toca, limita, suave, mistura, tela, borra, poligono, telaMascara, linha, N};
+  return {PATAS, pesos, malha, camada, medidas, naImagem, montar, posar, poseNova, limita, suave, mistura, tela, borra, poligono, telaMascara, linha, N};
 })();
 if (typeof module === 'object' && module.exports) module.exports = AP_PET_MOTOR;

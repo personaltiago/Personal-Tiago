@@ -1,16 +1,10 @@
-// Desenho em WebGL: pet (com piscada no fragmento), figuras soltas, cenário ampliado com nitidez e o capim que cobre as patas.
+// Desenho plano em WebGL: a ilustração recortada (roupa do cartão), figuras soltas, cenário ampliado com nitidez e o capim que cobre as patas.
 const AP_PET_GL = (() => {
   'use strict';
   const VS = `attribute vec2 p;attribute vec2 t;uniform vec4 m;uniform vec2 d;uniform vec2 e;uniform float prof;uniform vec2 inc;varying vec2 v;
 void main(){v=t;vec2 q=vec2(m.x*p.x-m.y*p.y,m.y*p.x+m.x*p.y)*m.zw+d;gl_Position=vec4(q.x*e.x-1.,1.-q.y*e.y,prof+(t.y-inc.y)*inc.x,1.);}`; // prof: só conta quando o desenho confere a profundidade do bicho 3D; inc: a figura inclina para trás (boca do prato)
   // luz do ambiente + rebatida do gramado, que tinge de leve as patas e a barriga
   const FS_PET = `precision highp float;varying vec2 v;uniform sampler2D s;uniform vec4 luz;uniform vec3 chao;uniform vec2 cy;void main(){vec4 c=texture2D(s,v);float k=1.-smoothstep(0.,.42,(gl_FragCoord.y-cy.x)*cy.y);gl_FragColor=vec4(c.rgb*luz.rgb*mix(vec3(1.),chao,k),c.a)*luz.a;}`;
-  // pálpebra: desce de cima (piscada) e, no olho feliz, também sobe de baixo; o traço dos cílios fica na borda
-  const FS_OLHO = `precision highp float;varying vec2 v;uniform sampler2D s;uniform vec4 luz,o;uniform vec3 linha;uniform vec2 k;uniform float b,h,px,n;
-void main(){vec2 d=v-o.xy;d=vec2(d.x*k.x+d.y*k.y,d.y*k.x-d.x*k.y)/o.zw;float x=d.x/1.04,a=sqrt(max(0.,1.-x*x)),L=mix(.34,-.34,h),w=px*1.2;
-float g=x*n*b,c=mix(-1.2,L,b)*max(a,.02)+g,f=mix(1.2,L,max(h*b,smoothstep(.7,1.,b)))*max(a,.02)+g;float cobre=max(1.-smoothstep(c-w,c+w,d.y),smoothstep(f-w,f+w,d.y));cobre*=mix(smoothstep(1.,.78,abs(x)),1.,smoothstep(.6,1.,b));if(abs(x)>=1.)cobre=smoothstep(.75,1.,b);
-vec4 q=texture2D(s,v);float e=(.035+.085*a)*mix(.7,1.,b),t=1.-smoothstep(e-w,e+w,abs(d.y-c));t*=smoothstep(1.02,.94,abs(x))*smoothstep(.03,.2,b);
-vec4 r=q*cobre;r=mix(r,vec4(linha,1.),t*.94);gl_FragColor=vec4(r.rgb*luz.rgb,r.a)*luz.a;}`;
   const FS_FIG = `precision mediump float;varying vec2 v;uniform sampler2D s;uniform vec4 luz;void main(){vec4 c=texture2D(s,v);gl_FragColor=vec4(c.rgb*luz.rgb,c.a)*luz.a;}`;
   // cenário: a ilustração tem 640 px de altura e a tela até 1.800. Amplia com Catmull-Rom (borda firme) e devolve textura fina ao gramado, em perspectiva
   const FS_CENA = `precision highp float;varying vec2 v;uniform sampler2D s;uniform vec4 luz;uniform vec2 px;uniform vec3 gr;
@@ -44,7 +38,7 @@ al=1.-smoothstep(1.-fino,1.+fino*.2,r);gl_FragColor=vec4(o*luz.rgb,1.)*al*luz.a;
   function criar(canvas, guarda, cubo) { // guarda: mantém o quadro para foto (cartão da Home e testes); cubo: a cena tem o bicho em 3D
     const op = {alpha: true, premultipliedAlpha: true, antialias: !!cubo, depth: !!cubo, stencil: false, preserveDrawingBuffer: !!guarda, powerPreference: 'default'};
     const g = canvas.getContext('webgl', op) || canvas.getContext('experimental-webgl', op); if (!g) return null;
-    const pet = programa(g, VS, FS_PET), olho = programa(g, VS, FS_OLHO), fig = programa(g, VS, FS_FIG), cena = programa(g, VS, FS_CENA), cap = programa(g, VS, FS_CAPIM), aro = programa(g, VS, FS_ANEL), esf = programa(g, VS, FS_BOLA), vb = g.createBuffer(), ib = g.createBuffer();
+    const pet = programa(g, VS, FS_PET), fig = programa(g, VS, FS_FIG), cena = programa(g, VS, FS_CENA), cap = programa(g, VS, FS_CAPIM), aro = programa(g, VS, FS_ANEL), esf = programa(g, VS, FS_BOLA), vb = g.createBuffer(), ib = g.createBuffer();
     const plano = () => { g.bindFramebuffer(g.FRAMEBUFFER, null); g.activeTexture(g.TEXTURE0); for (let i = 2; i < 8; i++) g.disableVertexAttribArray(i); g.enableVertexAttribArray(0); g.enableVertexAttribArray(1); g.disable(g.CULL_FACE); g.disable(g.DEPTH_TEST); g.depthMask(true); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); }; plano();
     let W = 1, H = 1, prof = 0, alto = null;
     // quadrilátero x,y (canto) w,h com o programa já em uso
@@ -71,9 +65,6 @@ al=1.-smoothstep(1.-fino,1.+fino*.2,r);gl_FragColor=vec4(o*luz.rgb,1.)*al*luz.a;
         const pecas = peito => { let teve = false; for (const q of p.pecas || []) { if (!q.tex || !!q.peito !== peito) continue; teve = true; g.bindTexture(g.TEXTURE_2D, q.tex); g.uniform4fv(pet.u.luz, q.tinge ? [luz[0] * q.cor[0], luz[1] * q.cor[1], luz[2] * q.cor[2], luz[3]] : luz); desenha(q); } if (teve) { g.bindTexture(g.TEXTURE_2D, tex); g.uniform4fv(pet.u.luz, luz); } };
         for (const c of p.camadas) { if (so && !so(c.k)) continue; if (pano) { g.blendFunc(g.ZERO, g.ONE_MINUS_SRC_ALPHA); desenha(c); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); if (pano !== true) { g.blendFunc(g.ONE, g.ONE); g.bindTexture(g.TEXTURE_2D, pano); desenha(c); g.bindTexture(g.TEXTURE_2D, tex); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); } } else desenha(c);
           if (c.k === 'CO') pecas(true); if (c.k !== 'CB') continue;
-          if (pose.pisca > .01) { g.useProgram(olho.p); g.uniform4f(olho.u.m, 1, 0, T.escala * T.vira, -T.escala); g.uniform2f(olho.u.d, T.x, T.y); g.uniform2f(olho.u.e, 2 / W, 2 / H); g.uniform4fv(olho.u.luz, luz); g.uniform1f(olho.u.b, pose.pisca); g.uniform1f(olho.u.h, pose.feliz || 0);
-            for (const q of p.olhos) { const t = Math.min(1, q.tom / 110); g.uniform4fv(olho.u.o, q.olho); g.uniform2f(olho.u.k, Math.cos(q.giro), Math.sin(q.giro)); g.uniform1f(olho.u.n, q.incl); g.uniform3f(olho.u.linha, .17 * t, .09 * t, .07 * t); g.uniform1f(olho.u.px, 1 / Math.max(2, q.raio * T.escala * (canvas.width / W))); desenha(q); }
-            g.useProgram(pet.p); }
           pecas(false); }
       },
       cenario(tex, x, y, w, h, t, lugar) { g.useProgram(cena.p); g.disable(g.BLEND); g.uniform4f(cena.u.luz, 1, 1, 1, 1); g.uniform2f(cena.u.px, 960, 640); g.uniform3f(cena.u.gr, lugar.area[0][0] - .05, 0, lugar.capimFino ?? .34); g.bindTexture(g.TEXTURE_2D, tex); placa(cena.u, x, y, w, h, [0, 0, 1, 1], 1); if (y + h < H - .5) placa(cena.u, x, y + h - .5, w, h * .45, [0, .999, 1, .55], 1); g.enable(g.BLEND); }, // por baixo da gaveta o gramado continua espelhado

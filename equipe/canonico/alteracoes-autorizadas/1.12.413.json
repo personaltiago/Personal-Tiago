@@ -1,0 +1,45 @@
+{
+  "versao": "1.12.413",
+  "sequencia": 519,
+  "titulo": "Pet em 3D",
+  "base": {
+    "referencia": "pacote-1-12-412-brincar-com-o-pet",
+    "impressao": "cd45df375a862f5c66f48dcecaba403b75c92b431556f5782f7fc31163370648"
+  },
+  "pedido": "Tiago, 24/12/2026, sobre o jogo da 1.12.412: \"os animais às vezes faz os movimentos estranhos então eu quero que você analise bem [...] para fazer um 3D bom entendeu o animal óleo de frente para mim tem hora que ele fica andando de lado então você tem que fazer os outros ângulos de frente lá por cima entendeu e quando ele for pular para ele perder o formato você tem sempre que tirar a medida do da cabeça\". Depois de ver a prévia: \"tá ficando muito bom\" e \"pode montar a 1.12.413 com o pet em 3D\".",
+  "aprovado_por": "Tiago, 24/12/2026: \"pode montar a 1.12.413 com o pet em 3D\", para revisar antes de assinar. Mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.",
+  "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações da capivara, do gato e do lobo são as mesmas da 1.12.412, conferidas uma a uma no teste (148 desenhos), e continuam no cartão com a pose escolhida; o corpo 3D só entra na tela de brincar. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro. Moedas, compras e roupa vestida seguem no mesmo dado do pet, sem campo novo.",
+  "gerador": "tools/gerar-413.cjs sobre a referência 1.12.412/518",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-pet-jogo",
+      "antes": "4954274dc4f66320bee64b1ae86b6108459e5cd505e40ec274d8c76f7b85a625",
+      "depois": "a7c5141ca71960bfddc2c8f85ee67829979128815725c1d43b8c7a5d119c50cb",
+      "motivo": "O jogo abre com o corpo 3D do bicho na fase em que ele está, em vez da ilustração recortada. Sai o remendo que punha o filhote de capivara no corpo da adolescente: agora ele tem o dele. Compras, comida, fome, alegria, roupa do cartão, botão voltar e troca de conta não mudam."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-jogo-runtime",
+      "antes": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
+      "depois": "37ee7af1183f85d2c39b04477a8f198911cdc8bc42721da54aa3ee2e34e84e2b",
+      "motivo": "Bloco inerte (dados comprimidos). O motor passa a desenhar, mover, vestir e iluminar corpos 3D: o pet aponta para onde anda, vira em curva e mantém a forma no pulo. A camada de roupa do cartão da tela inicial sai igual à da 1.12.412 (conferida no teste)."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-corpos",
+      "antes": null,
+      "depois": "bd1eed69f0293dc92093b6be224e13da9fe524a6f012684bdb9a267303a477f7",
+      "motivo": "Bloco novo, inerte (dados comprimidos, no mesmo formato das ilustrações que já moram nesta página): os nove corpos 3D, três bichos em três fases. O aplicativo só abre o que vai entrar em cena."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "#fora-dos-blocos",
+      "antes": "773c0200e707a3fc85e8d1fbc074416215c525d616e6cc1cb56892f4c3da0545",
+      "depois": "15f6572c7bb419d35ee09f28ed683081707c36ee6b6cb579ee9fedd9b5ff37ec",
+      "motivo": "Só a etiqueta de abertura e de fechamento do bloco novo desta página; nenhuma outra marcação mudou."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

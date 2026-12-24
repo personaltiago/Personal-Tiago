@@ -7,7 +7,7 @@ const fs = require('node:fs'), path = require('node:path');
 const RAIZ = path.resolve(__dirname, '../../../..'), P = require(path.join(RAIZ, 'tools/pet-jogavel/prova/abrir.cjs')), args = process.argv.slice(2);
 const L = require(path.join(RAIZ, 'equipe/canonico/lib.cjs')), arq = args.find(a => a.endsWith('.agenda.json')), opcao = n => args.find(a => a.startsWith('--' + n + '='))?.slice(n.length + 3);
 const TELAS = opcao('telas'), SO = opcao('cena')?.split(','); if (arq) P.usa(L.lerJson(path.resolve(arq)).files); if (TELAS) fs.mkdirSync(TELAS, {recursive: true});
-const ANTES = require(path.join(RAIZ, 'tools/pet-jogavel/prova/artes.cjs')).pagina;
+const ARTES = require(path.join(RAIZ, 'tools/pet-jogavel/prova/artes.cjs')), ANTES = n => ARTES.pagina(n, ARTES.ANTES); // a 1.12.411
 const espera = ms => new Promise(r => setTimeout(r, ms)), jogando = p => p.evaluate(() => !!document.getElementById('apPetJogo')), fechou = p => p.waitForFunction(() => !document.getElementById('apPetJogo'), null, {timeout: 20000});
 const pet = p => p.evaluate(() => { const s = APmascot.state(); return {moedas: s.coins, tem: s.owned, usa: s.equipped, comida: s.food, pose: APMascotModel.pose(s).id, xp: s.xp, historia: s.events.map(e => e.text)}; });
 const cuidado = (p, id = 'aluno-teste') => p.evaluate(id => JSON.parse(localStorage.getItem('agenda_pet_brincar_v1_' + encodeURIComponent(id)) || 'null'), id);
