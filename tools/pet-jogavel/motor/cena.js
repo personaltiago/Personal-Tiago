@@ -101,7 +101,8 @@ const AP_PET_CENA = (() => {
     const alturaDe = it => it.tipo === 'comida' ? it.c.w * fundo(lugar, it.v) * mistura(.10, .23, it.resta) : it.alt + it.c.raio * fundo(lugar, it.v);
     // centro do prato no chão: a figura é desenhada a partir da borda da frente
     const centro = it => it.tipo === 'comida' ? it.v - it.c.w * fundo(lugar, it.v) * .31 * sin(inclina(it.v)) : it.v;
-    function servir(comida, u, v) { // põe a comida no gramado (de onde o dedo soltou, ou caindo à frente dele) e o bicho vai comer
+    function servir(comida, u, v, nele) { // põe a comida no gramado (de onde o dedo soltou, ou caindo à frente dele) e o bicho vai comer
+      if (u !== undefined) { const [x, , z] = local(u, v); if (nele || (abs(x) < 1.7 && z > -2.3 && z < 1.3)) u = v = undefined; } // solta em cima dele: cai à frente, senão ele teria de dar a volta no prato
       const v0 = v; if (u === undefined) { const a = limita(volta(b.psi), -1.45, 1.45), d = 2.9; let m = 1e9; for (let i = -9; i <= 9; i++) { const q = a + i * .17, U = b.u + sin(q) * d * ku(), Y = b.v + cos(q) * d * chao(), n = folga(U, Y) * 40 + abs(i) * .1 + Math.max(0, abs(q) - 1.5) * 3; if (n < m) { m = n; u = U; v = Y; } } }
       [u, v] = naArea(lugar, u, v, .03);
       comida = {...comida, w: comida.w * porte, h: comida.h * porte}; const it = poe({tipo: 'comida', c: comida, u, v, alt: v0 === undefined ? .34 : limita(v - v0 + .04, .04, .5), va: 0, vu: 0, vv: 0, ang: 0, resta: 1, cai: true, nasceu: tempo});

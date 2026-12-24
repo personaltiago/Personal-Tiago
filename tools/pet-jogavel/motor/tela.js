@@ -208,11 +208,11 @@ const AP_PET_JOGO = (() => {
       if (usando(id)) { if (aplica([['remove', ondeVai(id)]])) { vestir(roupaDe()); escolhido = ''; pintaLista(); } return; }
       if (meu(id)) return usa(id); if (aplica([['buy', id], ['use', id]])) { prova = ''; vestir(roupaDe()); C?.festeja(true); sobe('alegria', 6); recado('Ficou bem em ' + nome() + '.'); pintaLista(); }
     }
-    async function serve(id, u, v) {
+    async function serve(id, u, v, nele) {
       if (!C) return; if (comendo) return recado(nome() + ' ainda está comendo.'); if (cuidado.barriga >= 95) return recado(nome() + ' está satisfeito. Guarde para depois.');
       if (id === 'racao') { if (cuidado.racao === casa.hoje()) return recado('A ração de hoje já foi servida.'); cuidado.racao = casa.hoje(); salva(); }
       else if (!aplica(casa.estado().food?.[id] ? [['use', id]] : [['buy', id], ['use', id]])) return;
-      comendo = id; const c = await (comidas[id] || (comidas[id] = O.comida(C.G, figuras, id, chave.split('/')[0]))); if (!vivo || !C) return; fechaGaveta(); C.servir(c, u, v);
+      comendo = id; const c = await (comidas[id] || (comidas[id] = O.comida(C.G, figuras, id, chave.split('/')[0]))); if (!vivo || !C) return; fechaGaveta(); C.servir(c, u, v, nele);
     }
     function joga(id) { if (!C) return; cuidado.bola = id; salva(); const velha = C.itens.find(i => i.tipo === 'bola'); if (velha) C.tira(velha); fechaGaveta(); C.pousa(O.bola(id)); recado('Arraste a bola e solte para jogar.', 3.2); }
 
@@ -234,7 +234,7 @@ const AP_PET_JOGO = (() => {
     ouveCena();
     let arr = null; lista.addEventListener('pointerdown', e => { const c = e.target.closest('.apj-carta'); arr = c && gaveta === 'comida' ? {id: c.dataset.item, x: e.clientX, y: e.clientY, p: e.pointerId, el: null} : null; });
     const levando = e => { if (!arr || e.pointerId !== arr.p) return; const dx = e.clientX - arr.x, dy = e.clientY - arr.y; if (!arr.el) { if (dy > -16 || -dy < Math.abs(dx) * 1.1) return; escolhe(arr.id); if (acao.disabled || comendo || cuidado.barriga >= 95) { arr = null; return; } arr.el = document.createElement('img'); arr.el.className = 'apj-leva'; arr.el.alt = ''; arr.el.src = O.webp(figuras.comida[arr.id + '-2'].i); raiz.append(arr.el); gavetaEl.classList.add('leva'); } const [x, y] = xy(e); petisco = [x, y - 24]; arr.el.style.transform = `translate(${x - 56}px,${y - 84}px)`; e.preventDefault(); };
-    const largou = e => { if (!arr || e.pointerId !== arr.p) return; const a = arr; arr = null; petisco = null; if (!a.el) return; a.el.remove(); gavetaEl.classList.remove('leva'); raiz.dataset.levou = '1'; setTimeout(() => delete raiz.dataset.levou, 60); if (e.type === 'pointercancel') return; const [x, y] = xy(e); if (y > gavetaEl.getBoundingClientRect().top - tela.getBoundingClientRect().top - 6) return; serve(a.id, ...C.mundo(x, y)); };
+    const largou = e => { if (!arr || e.pointerId !== arr.p) return; const a = arr; arr = null; petisco = null; if (!a.el) return; a.el.remove(); gavetaEl.classList.remove('leva'); raiz.dataset.levou = '1'; setTimeout(() => delete raiz.dataset.levou, 60); if (e.type === 'pointercancel') return; const [x, y] = xy(e); if (y > gavetaEl.getBoundingClientRect().top - tela.getBoundingClientRect().top - 6) return; serve(a.id, ...C.mundo(x, y), !!C.regiao(x, y)); };
     raiz.addEventListener('pointermove', levando, {passive: false}); raiz.addEventListener('pointerup', largou); raiz.addEventListener('pointercancel', largou);
     raiz.addEventListener('touchmove', e => { if ((arr && arr.el) || !e.target.closest('.apj-lista')) e.preventDefault(); }, {passive: false}); // a página de trás não rola
     raiz.addEventListener('wheel', e => { e.preventDefault(); const l = e.target.closest('.apj-lista'); if (l) l.scrollLeft += e.deltaY + e.deltaX; }, {passive: false}); // no computador, a roda desliza a lista
