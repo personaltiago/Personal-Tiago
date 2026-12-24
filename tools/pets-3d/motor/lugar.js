@@ -26,6 +26,8 @@ const AP_PET_LUGAR = (() => {
   };
   // tamanho de cada espécie e fase, em alturas da ilustração; uma unidade do corpo vale 1/5,12 dele
   const TAMANHO = {kitten: .325, wolf: .335, capybara: .325}, FASE = {baby: .74, teen: .88, adult: 1}, LONGE = .80, PERTO = 1.14;
+  // do centro do corpo até a ponta do focinho: de lado, na beira da ilustração, a cabeça inteira continua na tela (a câmera não passa da borda)
+  const FOCINHO = {capybara: 2.65, wolf: 2.35, kitten: 1.70};
 
   // corpo: distância do centro do pet até a borda. O centro anda até `m` unidades para dentro do limite
   function estudio(R, corpo) {
@@ -46,7 +48,7 @@ const AP_PET_LUGAR = (() => {
     const hz = v0 - LONGE * (v1 - v0) / (PERTO - LONGE), vm = c.frente[1], al = atan((vm + .106) / 2.34), F = (vm - hz) / tan(al), D = F / ku(vm), sa = sin(al), ca = cos(al);
     const naArte = (x, z, y = 0) => { const d = D - y * sa - z * ca; return [.75 + F * x / d, vm - F * (y * ca - z * sa) / d, d]; }, noMundo = (u, v) => { const q = v - vm, z = q * D / (F * sa + q * ca); return [(u - .75) * (D - z * ca) / F, z]; };
     const faixa = v => { if (v <= v0) return [a[0][1], a[0][2]]; for (let i = 1; i < a.length; i++) if (v <= a[i][0]) { const t = (v - a[i - 1][0]) / (a[i][0] - a[i - 1][0]); return [mix(a[i - 1][1], a[i][1], t), mix(a[i - 1][2], a[i][2], t)]; } const f = a[a.length - 1]; return [f[1], f[2]]; };
-    const prende = (u, v, m) => { const du = m * ku(lim(v, v0, v1)), dv = du * sa, V = lim(v, v0 + dv, v1 - dv), [e, d] = faixa(V); return [lim(u, e + du, max(e + du, d - du)), V]; }, dentro = (x, z, m = 0) => { const [u, v] = naArte(x, z), [U, V] = prende(u, v, m); return U === u && V === v ? [x, z] : noMundo(U, V); };
+    const prende = (u, v, m) => { const du = m * ku(lim(v, v0, v1)), dv = du * sa, V = lim(v, v0 + dv, v1 - dv), [e0, d0] = faixa(V), nariz = (FOCINHO[especie] + .35) * ku(V), e = max(e0, nariz), d = min(d0, 1.5 - nariz); return [lim(u, e + du, max(e + du, d - du)), V]; }, dentro = (x, z, m = 0) => { const [u, v] = naArte(x, z), [U, V] = prende(u, v, m); return U === u && V === v ? [x, z] : noMundo(U, V); };
     const [fx, fz] = noMundo(...c.frente);
     return {
       id, casa: c, luz: LUZ[id], un, al, F, D, vm, hz, ku, naArte, noMundo, faixa, dentro, alcance: 4.2, forca: 1, mostra: true, centro: noMundo((a[1][1] + a[1][2]) / 2, vm),

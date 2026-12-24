@@ -12,7 +12,7 @@ def ok(v, t, x=''):
     if v: certas += 1
     else: falhas += 1
     print(('  certo  ' if v else '  FALHOU ') + t + (f'  [{x}]' if x != '' else ''), flush=True)
-g = WebKit2.UserContentManager(); g.add_script(WebKit2.UserScript.new('window.PETS3D_TESTE={nivel:4,guarda:true};window.__erros=[];addEventListener("error",e=>__erros.push(e.message));addEventListener("unhandledrejection",e=>__erros.push("promessa: "+(e.reason&&e.reason.message)))', WebKit2.UserContentInjectedFrames.TOP_FRAME, WebKit2.UserScriptInjectionTime.START, None, None))
+g = WebKit2.UserContentManager(); g.add_script(WebKit2.UserScript.new('window.PETS3D_TESTE={nivel:4,guarda:true};try{localStorage.setItem("pets3d-jogou","1")}catch(_){};window.__erros=[];addEventListener("error",e=>__erros.push(e.message));addEventListener("unhandledrejection",e=>__erros.push("promessa: "+(e.reason&&e.reason.message)))', WebKit2.UserContentInjectedFrames.TOP_FRAME, WebKit2.UserScriptInjectionTime.START, None, None))
 w = WebKit2.WebView(web_context=WebKit2.WebContext.new_ephemeral(), user_content_manager=g); s = w.get_settings(); s.set_enable_webgl(True); s.set_hardware_acceleration_policy(WebKit2.HardwareAccelerationPolicy.ALWAYS)
 s.set_user_agent('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1')
 j = Gtk.Window(); j.set_decorated(False); j.set_default_size(390, 780); j.add(w); j.show_all(); laco = GLib.MainLoop(); w.connect('load-changed', lambda v, e: e == WebKit2.LoadEvent.FINISHED and laco.quit()); w.load_uri(PAG); GLib.timeout_add_seconds(60, laco.quit); laco.run()
