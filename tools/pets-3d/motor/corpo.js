@@ -28,7 +28,7 @@ vec3 luz(vec3 n,float ao,float sb){float d=dot(n,Ls),k=clamp((d+.22)/1.22,0.,1.)
   // ------------------------------------------------------------------ pele e gomos
   const VS = `attribute vec3 p,n,c;attribute vec2 t;attribute vec4 k;uniform mat4 VP;uniform vec3 olho;uniform float canto;` + OSSOS + `varying vec2 v;varying vec3 N,C,V_,P;varying vec4 K;void main(){ossos();vec3 q=lp(p+vec3(0.,canto*k.z*step(k.z,.85)*1.275,0.));N=lv(n);C=lv(c);P=q;v=t;K=k;V_=olho-q;gl_Position=VP*vec4(q,1.);}`;
   const FS = `precision highp float;varying vec2 v;varying vec3 N,C,V_,P;varying vec4 K;uniform sampler2D s;uniform vec4 tom;uniform vec3 fresta;uniform float labio;` + LUZ + `
-void main(){if(K.w>.9&&K.w<1.1&&labio>.55)discard;vec4 f=texture2D(s,v,-.7);vec3 e=normalize(V_),n=normalize(N),t=normalize(C);float ao=.20+.80*f.a,gomo=K.y;
+void main(){if(K.w>.9&&K.w<1.1&&labio>.55)discard;vec4 f=texture2D(s,v,-.7);vec3 e=normalize(V_),n=normalize(N),t=normalize(C);float ao=.20+.80*f.a,gomo=K.y;if(K.w>.1&&K.w<.2)ao=mix(ao,1.,.42);
 if(!gl_FrontFacing&&gomo>0.)ao*=.80;
 vec3 b=lin(f.rgb);b=mix(b,lin(fresta),labio*step(.3,K.w)*step(K.w,.7));if(K.z>.9){b=vec3(.88,.84,.80);ao=1.;}
 float sb=sombra(P,n),nv=max(0.,dot(n,e));vec3 c=b*luz(n,ao,sb);
@@ -48,7 +48,7 @@ void main(){if(l<=.02)discard;float w=floor(l*7.*peso+.5)/255.,z=q.z-.0010,e=.00
   const VS_TELA = `attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
   // junta cor e oclusão (com um borrão curto, só entre pontos pintados)
   const FS_JUNTA = `precision highp float;varying vec2 v;uniform sampler2D s,r;uniform vec2 px;void main(){vec4 c=texture2D(s,v);if(c.a<.25){gl_FragColor=vec4(0.);return;}float a=0.,b=0.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){vec2 o=vec2(float(i),float(j))*px*1.3;vec4 q=texture2D(r,v+o);if(texture2D(s,v+o).a>.25){a+=q.r;b+=q.g;}}float k=b>0.?a/b:1.;k=max(k,(1.-c.a)*2.*.94);gl_FragColor=vec4(c.rgb,.02+.98*clamp(k*1.06,0.,1.));}`;
-  const FS_COBRE = `precision highp float;varying vec2 v;uniform sampler2D s;uniform vec2 px;void main(){vec4 c=texture2D(s,v);if(c.a<.01){vec4 m=vec4(0.);float n=0.;for(int i=0;i<8;i++){float a=float(i)*.7854;vec4 q=texture2D(s,v+vec2(cos(a),sin(a))*px*1.42);if(q.a>.01){m+=q;n+=1.;}}if(n>.5)c=m/n;}gl_FragColor=c;}`;
+  const FS_COBRE = `precision highp float;varying vec2 v;uniform sampler2D s;uniform vec2 px;void main(){vec4 c=texture2D(s,v);if(c.a<.01){vec4 m=vec4(0.);float n=0.;for(int i=0;i<8;i++){float a=float(i)*.7854;vec4 q=texture2D(s,v+floor(vec2(cos(a),sin(a))*1.42+.5)*px);if(q.a>.01){m+=q;n+=1.;}}if(n>.5)c=m/n;}gl_FragColor=c;}`;
 
   // ------------------------------------------------------------------ pelagem pintada no espaço do bicho parado
   const VS_PINTA = `attribute vec2 t;attribute vec3 p,c,q;attribute vec4 a,e,g;varying vec3 P,C,Q;varying vec4 A,E,G;void main(){P=p;C=c;Q=q;A=a*.14-.02;E=e*255.;G=g;gl_Position=vec4(t*2.-1.,0.,1.);}`;
@@ -100,6 +100,9 @@ float bo=1.-smoothstep(raio*.62,raio*.98,length(P.xz)),a=(1.-(1.-l*.46)*(1.-c))*
   function programa(g, vs, fs, at) { const p = g.createProgram(); for (const [t, f] of [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]]) { const s = g.createShader(t); g.shaderSource(s, f); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS) && !g.isContextLost()) throw Error(g.getShaderInfoLog(s) + f.slice(0, 80)); g.attachShader(p, s); }
     at.forEach((n, i) => g.bindAttribLocation(p, i, n)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS) && !g.isContextLost()) throw Error(g.getProgramInfoLog(p)); const u = {}, n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS) || 0; for (let i = 0; i < n; i++) { const a = g.getActiveUniform(p, i), k = a.name.replace('[0]', ''); u[k] = g.getUniformLocation(p, a.name); } return {p, u}; }
 
+  // canto da boca: quanto cada ponto da cabeça parada acompanha o sorriso (vai em k.z)
+  const cantoDe = m => { const [y0, , de, so, zc, ang] = m.labio, Oh = m.olhos, esc = m.s, sv = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }; return p => { const x = p[0] / esc, y = (p[1] - Oh[1]) / esc, z = (p[2] - Oh[2]) / esc, u = Math.atan2(Math.abs(x), Math.max(z - zc, 1e-3)) / (ang * Math.PI / 180), yl = y0 - de * Math.sin(Math.PI * Math.min(1, u / .72)) + so * sv(.30, 1.25, u); return sv(.30, .95, u) * (1 - sv(1.15, 1.75, u)) * Math.exp(-(((y - yl) / .19) ** 2)); }; };
+
   // do arquivo compacto (meio bicho + gomos inteiros) para os arranjos da placa
   function expande(m) {
     const c = m.campos, n = m.n, E = m.esc, nome = {}, par = [], ng = m.ng; m.ossos.forEach((o, i) => { nome[o.nome] = i; }); m.ossos.forEach((o, i) => { const f = o.nome.slice(-1), b = o.nome.slice(0, -1); par[i] = f === 'E' && nome[b + 'D'] !== undefined ? nome[b + 'D'] : f === 'D' && nome[b + 'E'] !== undefined ? nome[b + 'E'] : i; });
@@ -110,13 +113,12 @@ float bo=1.-smoothstep(raio*.62,raio*.98,length(P.xz)),a=(1.-(1.-l*.46)*(1.-c))*
     const naOrelha = i => { let w = 0; for (let j = 0; j < 4; j++) if (c.oss[i * 4 + j] === nome.orelhaE || c.oss[i * 4 + j] === nome.orelhaD) w += c.pes[i * 4 + j] / 255; return w; };
     // o pelo da cabeça sai do nariz para trás; na metade de trás ele desce pela nuca, igual dos dois lados
     const penteia = (p, nn, a, i) => { const l = Math.hypot(nn[1], nn[2]), k = sv(.35, -.30, lugar(p)[0]) * sv(.12, .45, l) * (1 - sv(.05, .45, naOrelha(i))); if (k < .01) return a; const v = [a[0] * (1 - k), a[1] * (1 - k) + nn[2] / l * k, a[2] * (1 - k) - nn[1] / l * k], q = v[0] * nn[0] + v[1] * nn[1] + v[2] * nn[2]; return norma(v.map((x, j) => x - nn[j] * q)); };
-    // canto da boca: quanto cada ponto acompanha o sorriso (k.z)
-    const canto = p => { const [y0, , de, so, zc, ang] = m.labio, x = p[0] / esc, y = (p[1] - Oh[1]) / esc, z = (p[2] - Oh[2]) / esc, u = Math.atan2(Math.abs(x), Math.max(z - zc, 1e-3)) / (ang * Math.PI / 180), yl = y0 - de * Math.sin(Math.PI * Math.min(1, u / .72)) + so * sv(.30, 1.25, u); return sv(.30, .95, u) * (1 - sv(1.15, 1.75, u)) * Math.exp(-(((y - yl) / .19) ** 2)); };
+    const canto = m.labio && cantoDe(m);
     for (let s = 0; s < 2; s++) for (let i = 0; i < n; i++) { const q = s * n + i, sg = s ? -1 : 1, mat = c.ext[i * 4 + 3] % 16, p = [0, 1, 2].map(j => c.pos[i * 3 + j] / E), nn = normal(i); let cb = [0, 1, 2].map(j => c.cb[i * 3 + j]); if (c.ext[i * 4 + 3] >= 16 && mat === 0) cb = penteia(p, nn, cb.map(v => v / 127), i).map(v => Math.round(v * 127));
       for (let j = 0; j < 3; j++) { const g = j ? 1 : sg; o.cen[q * 3 + j] = o.pos[q * 3 + j] = p[j] * g; o.nor[q * 4 + j] = Math.round(nn[j] * 127) * g; o.cb[q * 4 + j] = cb[j] * g; } o.uv[q * 2] = c.uv[i * 2] / 65535 * .5 + s * .5; o.uv[q * 2 + 1] = c.uv[i * 2 + 1] / 65535 * .5;
       for (let j = 0; j < 4; j++) { o.oss[q * 4 + j] = s ? par[c.oss[i * 4 + j]] : c.oss[i * 4 + j]; o.pes[q * 4 + j] = c.pes[i * 4 + j]; o.ext[q * 4 + j] = c.ext[i * 4 + j]; o.aux[q * 4 + j] = c.aux[i * 4 + j]; }
-      o.k[q * 4] = mat === 4 ? 255 : mat === 1 ? 130 : mat === 2 ? 200 : c.ext[i * 4 + 3] < 16 && c.aux[i * 4 + 2] < 60 ? 150 : c.aux[i * 4 + 1] < 56 ? 60 : 0; o.k[q * 4 + 3] = mat === 1 ? 128 : mat === 2 ? 255 : 0; if (mat === 0 && c.ext[i * 4 + 3] >= 16 && m.labio) o.k[q * 4 + 2] = Math.round(200 * canto(p)); }
-    // k: x brilho · y gomo · z livre · w língua (meio) e dente (cheio), escondidos com a boca fechada
+      o.k[q * 4] = mat === 4 ? 255 : mat === 1 ? 130 : mat === 2 ? 200 : c.ext[i * 4 + 3] < 16 && c.aux[i * 4 + 2] < 60 ? 150 : c.aux[i * 4 + 1] < 56 ? 60 : 0; o.k[q * 4 + 3] = mat === 1 ? 128 : mat === 2 ? 255 : mat === 0 && c.ext[i * 4 + 3] < 16 ? 40 : 0; if (mat === 0 && c.ext[i * 4 + 3] >= 16 && m.labio) o.k[q * 4 + 2] = Math.round(200 * canto(p)); }
+    // k: x brilho · y gomo · z canto da boca · w pele do corpo (pouco: a sombra assada pesa menos, porque os gomos se abrem quando ele senta), língua (meio) e dente (cheio), escondidos com a boca fechada
     for (let i = 0; i < ng; i++) { const q = 2 * n + i; for (let j = 0; j < 3; j++) { o.pos[q * 3 + j] = c.gpos[i * 3 + j] / E; o.cen[q * 3 + j] = c.gcen[i * 3 + j] / E; o.nor[q * 4 + j] = c.gnor[i * 3 + j]; o.cb[q * 4 + j] = c.gdir[i * 3 + j]; } o.uv[q * 2] = c.guv[i * 2] / 65535; o.uv[q * 2 + 1] = .5 + c.guv[i * 2 + 1] / 65535 * .5; for (let j = 0; j < 4; j++) { o.oss[q * 4 + j] = c.goss[i * 4 + j]; o.pes[q * 4 + j] = c.gpes[i * 4 + j]; o.aux[q * 4 + j] = 255; o.g[q * 4 + j] = j < 3 ? c.gext[i * 4 + j] : 255; } o.ext[q * 4] = 0; o.ext[q * 4 + 1] = 255; o.ext[q * 4 + 2] = m.rab ? 0 : 0; o.ext[q * 4 + 3] = c.gext[i * 4 + 3]; o.k[q * 4 + 1] = 255; }
     const G = {pele: [], liso: [], olho: []}; for (let i = 0; i < c.f.length; i += 3) { const a = c.f[i], b = c.f[i + 1], d = c.f[i + 2], mat = c.ext[a * 4 + 3] % 16, L = mat === 0 ? G.pele : mat === 5 ? G.olho : G.liso; L.push(a, b, d, a + n, d + n, b + n); }
     const gf = []; for (let i = 0; i < c.gf.length; i += 3) gf.push(c.gf[i] + 2 * n, c.gf[i + 2] + 2 * n, c.gf[i + 1] + 2 * n);
@@ -133,7 +135,7 @@ float bo=1.-smoothstep(raio*.62,raio*.98,length(P.xz)),a=(1.-(1.-l*.46)*(1.-c))*
     function alvo(W, H, prof, perto) { const t = g.createTexture(), f = g.createFramebuffer(), r = {t, f, W, H}; g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, W, H, 0, g.RGBA, U, null); for (const e of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, e, perto ? g.NEAREST : g.LINEAR); for (const e of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, e, g.CLAMP_TO_EDGE); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); if (prof) { r.z = g.createRenderbuffer(); g.bindRenderbuffer(g.RENDERBUFFER, r.z); g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT16, W, H); g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, r.z); } return r; }
     const larga = (a, tex) => { g.deleteFramebuffer(a.f); if (a.z) g.deleteRenderbuffer(a.z); if (tex) g.deleteTexture(a.t); };
 
-    function carrega(m) { const d = expande(m), o = {m, d}; for (const k of ['pos', 'cen', 'nor', 'cb', 'uv', 'oss', 'pes', 'k', 'ext', 'aux', 'g']) o[k] = buf(d[k]); o.f = buf(d.f, g.ELEMENT_ARRAY_BUFFER); o.opaco = d.np + d.ng + d.nl + d.nb; o.semBigode = d.np + d.ng + d.nl; return o; }
+    function carrega(m) { const d = m.pronto || expande(m), o = {m, d}; for (const k of ['pos', 'cen', 'nor', 'cb', 'uv', 'oss', 'pes', 'k', 'ext', 'aux', 'g']) o[k] = buf(d[k]); o.f = buf(d.f, g.ELEMENT_ARRAY_BUFFER); o.opaco = d.np + d.ng + d.nl + d.nb; o.semBigode = d.np + d.ng + d.nl; return o; }
     function solta(o) { for (const k of ['pos', 'cen', 'nor', 'cb', 'uv', 'oss', 'pes', 'k', 'ext', 'aux', 'g', 'f']) g.deleteBuffer(o[k]); if (o.oclui) g.deleteTexture(o.oclui); o.oclui = null; }
 
     // oclusão: o bicho parado visto de 72 direções; cada ponto do atlas conta de quantas ele enxerga o céu
@@ -146,11 +148,18 @@ float bo=1.-smoothstep(raio*.62,raio*.98,length(P.xz)),a=(1.-(1.-l*.46)*(1.-c))*
     // pelagem: pintada uma vez; o alfa leva a oclusão
     function pinta(o, especie, pelagem, T = 2048) {
       if (!o.oclui) o.oclui = oclui(o, T / 2);
+      if (o.m.imagem) { const A = alvo(T, T), t = g.createTexture(); tex0(0, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, U, o.m.imagem); for (const e of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, e, g.LINEAR); for (const e of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, e, g.CLAMP_TO_EDGE); const r = acaba(o, A, alvo(T, T), T, t); g.deleteTexture(t); return r; } // cor pintada fora (GLB); a oclusão continua sendo calculada aqui
       const q = pint[especie] || (pint[especie] = programa(g, VS_PINTA, PINTA0 + pintores[especie] + PINTA1, ['t', 'p', 'c', 'a', 'e', 'q', 'g'])), m = o.m; let A = alvo(T, T), D = alvo(T, T); g.bindFramebuffer(g.FRAMEBUFFER, A.f); g.viewport(0, 0, T, T); for (const e of [g.BLEND, g.DEPTH_TEST, g.CULL_FACE]) g.disable(e); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
       g.useProgram(q.p); const z = m.olho.c.map(v => v / m.s), U3 = (n, v) => q.u[n] && g.uniform3fv(q.u[n], v), U4 = (n, v) => q.u[n] && g.uniform4fv(q.u[n], v), [n0, ex] = m.vest.eixo; U3('O', m.olhos); U3('cor', pelagem.cor.flat()); U3('tc', m.trufa[0]); U3('tr', m.trufa[1]); U3('oB_', m.oB); U3('oT_', especie === 'capybara' ? [9, 9, 9] : m.vest.orelha.T); U3('ex_', [ex[2] / ex[1], n0[1], n0[2]]); U3('nar', m.nar); U4('md', m.md); U4('mp', m.mp); U4('ol', [z[0], z[1], pelagem.ab[0], pelagem.ab[1]]); U4('bo_', [m.boca, m.fase, {wolf: .42, kitten: .12, capybara: .20}[especie], 0]); if (q.u.fl_) g.uniform2f(q.u.fl_, m.filtro[0], m.filtro[1]); g.uniform1f(q.u.s_, m.s); g.uniform1f(q.u.dy, m.dy); g.uniform1f(q.u.jeito, pelagem.jeito || 0);
       liga([[o.uv, 2], [o.pos, 3], [o.cb, 3, B, true, 4], [o.aux, 4, U, true], [o.ext, 4, U, true], [o.cen, 3], [o.g, 4, U, true]]); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, o.f); g.drawElements(g.TRIANGLES, o.semBigode, g.UNSIGNED_SHORT, 0); g.drawElements(g.TRIANGLES, o.d.no, g.UNSIGNED_SHORT, o.opaco * 2);
+      return acaba(o, A, D, T);
+    }
+    // junta cor e oclusão, cobre as beiradas do atlas e gera as versões menores
+    function acaba(o, A, D, T, cor) {
+      for (const e of [g.BLEND, g.DEPTH_TEST, g.CULL_FACE]) g.disable(e); g.viewport(0, 0, T, T);
       const tela = (p, D, px) => { g.useProgram(p.p); g.uniform2f(p.u.px, px, px); g.uniform1i(p.u.s, 0); if (p.u.r) g.uniform1i(p.u.r, 1); liga([[quad, 2]]); g.bindFramebuffer(g.FRAMEBUFFER, D.f); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); };
-      tex0(1, o.oclui); tex0(0, A.t); tela(prog('junta', VS_TELA, FS_JUNTA, ['p']), D, 2 / T); [A, D] = [D, A]; for (let i = 0; i < 6; i++) { tex0(0, A.t); tela(prog('cobre', VS_TELA, FS_COBRE, ['p']), D, 1 / T); [A, D] = [D, A]; }
+      tex0(1, o.oclui); tex0(0, cor || A.t); tela(prog('junta', VS_TELA, FS_JUNTA, ['p']), D, 2 / T); [A, D] = [D, A]; for (const r of [1, 1, 1, 1, 2, 3, 5, 8, 13, 21, 34]) { tex0(0, A.t); tela(prog('cobre', VS_TELA, FS_COBRE, ['p']), D, r / T); // sem vão no atlas: nas versões menores a cor de fora não vira pontinho escuro na emenda
+        [A, D] = [D, A]; }
       g.bindFramebuffer(g.FRAMEBUFFER, null); larga(A); larga(D, true); tex0(0, A.t); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4); return A.t;
     }
 
@@ -168,6 +177,6 @@ float bo=1.-smoothstep(raio*.62,raio*.98,length(P.xz)),a=(1.-(1.-l*.46)*(1.-c))*
     function chao(o, e, {pes, corpo, cor = [.10, .11, .20], raio = 6, forca = 1, larg = [.30, .36]}) { const p = prog('chao', VS_CHAO, FS_CHAO, ['p']), u = p.u; g.disable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.useProgram(p.p); geral(u, e); g.uniform1f(u.raio, raio); g.uniform1f(u.forca, forca); g.uniform4fv(u.pe, pes.flat()); g.uniform3fv(u.corpoS, corpo); g.uniform3fv(u.corS, cor); g.uniform2fv(u.larg, larg); liga([[quad, 2]]); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.disable(g.BLEND); }
     return {carrega, solta, pinta, sombra, desenha, chao, prog, conta: o => ({triangulos: (o.opaco + o.d.no) / 3, vertices: o.d.n, desenhos: 2})};
   }
-  return {criar, expande, solar, NOSSOS};
+  return {criar, expande, solar, canto: cantoDe, NOSSOS};
 })();
 if (typeof module === 'object' && module.exports) module.exports = AP_PET_CORPO;

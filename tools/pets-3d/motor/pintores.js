@@ -42,7 +42,7 @@ vec3 marca(vec3 p){vec3 g=cor[0];
 if(cab>.5){vec3 l=(p-O)/s_;float x=abs(l.x),y=l.y,z=l.z,jj=j*.60,top=ol.y+ol.w,po=perto_olho(x,y)*step(-.7,z);livre=po;liso=max(liso,po*.55);
  float d=length((vec3(x,y,z)-tc)/tr),tru=1.-passo(.84,1.10,d+jj*.16);
  float claro=passo(-.35,-1.20,y+jj*.16)*passo(-.95,-.30,z)*.95+passo(1.45,1.02,d)*.45;claro=max(claro,(1.-passo(.55,1.45,length((vec2(x,y)-ol.xy-vec2(.02,-.03))/(ol.zw+vec2(.14,.15)))+jj*.25))*step(-.7,z)*.62);if(G.w>.5)claro*=.45;g=mix(cor[0],cor[1],clamp(claro+jj*.14,0.,1.));g=mix(g,cor[2],clamp((passo(.05,.45,y)*.30+passo(-.4,-1.1,z)*.25)*(1.-claro)+jj*.10,0.,1.));
- float ore=passo(.02,.12,dot(vec3(x,y,z)-vec3(oB_.x,oB_.y,oB_.z),vec3(.42,.90,0.)))*step(oB_.y-.05,y)*step(z,oB_.z+.45);g=mix(g,mix(cor[2],cor[11],.45),ore*.70);
+ float ore=passo(.02,.12,dot(vec3(x,y,z)-vec3(oB_.x,oB_.y,oB_.z),vec3(.42,.90,0.)))*step(oB_.y-.05,y)*passo(oB_.z+.48,oB_.z+.16,z+jj*.10)*passo(oB_.x-.30,oB_.x-.06,x+jj*.06);g=mix(g,mix(cor[2],cor[11],.45),ore*.70);
  float r=length((vec2(x,y)-vec2(.62,-.62))/vec2(.24,.20));g=mix(g,cor[10],passo(1.05,.30,r)*.55*step(-.9,z)*(bo_.y>1.5?.0:1.));
  vec3 tb=cor[11]*(1.+.10*(n3(p*34.)-.5)+.12*(risco(p,normalize(c+.4*vec3(n3(p*5.)-.5,n3(p*5.+7.)-.5,0.)),60.,.05)-.5));tb=mix(tb*.86,tb*1.16,passo(-.8,.55,(y-tc.y)/tr.y));tb=mix(tb,cor[11]*.24,1.-passo(.50,1.10,length((vec3(x,y,z)-nar)/vec3(.080,.095,.17))));vec3 b=mix(g,tb,tru);liso=max(liso,tru*.85);
  float x0=ol.x-.165,t=clamp((x-x0)/.250,0.,1.),yc=top+.095+.070*sin(t*2.6)-.045*t,es=.030*(1.-pow(abs(t*2.-1.),2.4))+.003,so=(1.-passo(es-.010,es+.010,abs(y-yc)+jj*.012))*step(x0-.01,x)*step(x,x0+.255)*step(-.75,z);b=mix(b,cor[3],so*.92);

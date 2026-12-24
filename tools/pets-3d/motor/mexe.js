@@ -93,7 +93,7 @@ const AP_PET_MEXE = (() => {
       }
       if (c.noAr) falta = aperta = 0; e.desce = falta > e.desce ? falta : per(e.desce, falta, 14, dt); { const v = e.desce - max(0, aperta); for (const i of [iL, iQ, iP]) { T[i][1] -= v; sai[i * 12 + 7] -= v; } for (const p of pernas) p.S[1] -= v; } for (const f of fecha) f();
       // ------------ pescoço e cabeça: a cabeça fica nivelada enquanto o corpo balança
-      const iN = ix.pescoco, iC = ix.cabeca; let hy = 0, hx = 0; if (c.olha) { const h = som(ponto(iP, P[iC]), [0, .55 * s, .1]), d = sub(c.olha, h); hy = lim(atan2(d[0], d[2]), -1.15, 1.15) * (c.quantoOlha ?? 1); hx = lim(-atan2(d[1], Math.hypot(d[0], d[2])), -.50, .75) * (c.quantoOlha ?? 1); }
+      const iN = ix.pescoco, iC = ix.cabeca; let hy = 0, hx = 0; if (c.olha) { const h = som(ponto(iP, P[iC]), [0, .55 * s, .1]), d = sub(c.olha, h); hy = lim(atan2(d[0], d[2]), -1.15, 1.15) * (c.quantoOlha ?? 1) * .76; hx = lim(-atan2(d[1], Math.hypot(d[0], d[2])), -.50, .75) * (c.quantoOlha ?? 1) * .84; } // a cabeça vai até quase lá; os olhos fazem o resto
       const X = c.extra || {}, H = e.cab, ex = X.cab || [0, 0, 0]; H[0] = per(H[0], hx + lento * J.cabeceia * sin(2 * F) + ex[0], 6, dt); H[1] = per(H[1], hy + curva * .9 + ex[1] - gir * .5, 5.5, dt); H[2] = per(H[2], ex[2] - curva * .25 + hy * .05, 6, dt);
       const nx = H[0] * .45 + rapido * -.06 * cos(F - TAU * .34) + resp * .010, dorme = per(e.dormeV || 0, c.dorme ? 1 : 0, 2.2, dt) , cx = H[0] * (1 - .75 * q) + q * mix(1.12, .95, dt_) + dorme * dt_ * .16; e.dormeV = dorme;
       filho(iN, iP, eul(pit * (.45 - .20 * sn) - (PE.pit + PE.fp) * 1.15 * es + nx + q * (PC.nuca || 1.36) + rapido * .10 + dorme * dt_ * 1.12, H[1] * .42, H[2] * .4)); filho(iC, iN, eul(cx, H[1], H[2]));

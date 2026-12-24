@@ -86,7 +86,10 @@ def cria(nome,K):
     def pesos_corpo(p):
         G1=grupos(p); W=np.zeros((len(p),len(ORD)),F32); m=np.min(np.stack(list(G1.values())),0)
         for k,d in G1.items(): W[:,IX[k]]=np.exp(-np.maximum(d-m,0)/.085)
-        return W
+        # a pele e o pelo encostados na cabeça vão com ela (e, debaixo do queixo, com a mandíbula): a garganta não aparece dentro da boca aberta
+        l=p-O; k_=suave(.34,.02,E.cab_cheia(l)/s)[:,None]; Wc=pesos_cab(l)
+        for q in('orelhaE','orelhaD'): Wc[:,IX['cabeca']]+=Wc[:,IX[q]]; Wc[:,IX[q]]=0
+        return W/W.sum(1,keepdims=True)*(1-k_)+Wc*k_
     E.pesos_corpo=pesos_corpo
     def orelha_t(l): return ((l*V(0,1,1)+np.abs(l)*V(1,0,0))-oB)@oA/oL
     def pesos_cab(p):

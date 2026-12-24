@@ -37,8 +37,8 @@ void main(){vec3 n=normalize(N),o=normalize(O);float f=abs(o.z*.92+o.x*o.x-o.y*o
     const poePele = () => { const T = min(NIVEL[nivel].tex, g.getParameter(g.MAX_TEXTURE_SIZE)); if (pet.tex) g.deleteTexture(pet.tex); pet.tex = C.pinta(pet.M, pet.m.especie, pet.cara, T); pet.T = T; if (pet.M.oclui) { g.deleteTexture(pet.M.oclui); pet.M.oclui = null; } };
     function larga() { if (!pet) return; if (g && !g.isContextLost()) { C.solta(pet.M); g.deleteTexture(pet.tex); } pet = null; }
     async function escolhe(id) {
-      const vez = ++trocando, t0 = performance.now(), d = op.dados[id], m = await abre(id, op.dados); if (vez !== trocando || morto) return false; const t1 = performance.now();
-      larga(); const M = C.carrega(m), cara = K.de(d.especie, d.fase, d.pelagem), bi = AP_PET_MEXE.criar(m), alma = AP_PET_ALMA.criar(bi, {especie: d.especie, raio: R, sorte: op.sorte}); pet = {id, m, M, cara, bi, alma, tex: null, gz: [0, 0, 0, 0], d}; poePele(); g.finish(); alma.livre(est.movimento); bola.tem = false; Object.assign(cam, {alvo: [0, altura(), 0]}); med.trocas++; med.abrir = round(t1 - t0); med.montar = round(performance.now() - t1); avisa('pet', {id}); return true;
+      const vez = ++trocando, t0 = performance.now(), d = op.dados[id], m0 = await abre(id, op.dados), m = d.glb ? await AP_PET_GLB.ler(d.glb, m0) : m0; if (vez !== trocando || morto) return false; const t1 = performance.now();
+      larga(); const M = C.carrega(m), cara = K.de(d.especie, d.fase, d.pelagem), bi = AP_PET_MEXE.criar(m), alma = AP_PET_ALMA.criar(bi, {especie: d.especie, raio: R, sorte: op.sorte}); pet = {id, m, M, cara, bi, alma, tex: null, gz: [0, 0, 0, 0], d}; poePele(); g.finish(); alma.livre(est.movimento); alma.passa(.001); bola.tem = false; Object.assign(cam, {alvo: [0, altura(), 0]}); med.trocas++; med.abrir = round(t1 - t0); med.montar = round(performance.now() - t1); avisa('pet', {id}); return true;
     }
     const altura = () => pet.m.olhos[1] * .56;
 
