@@ -1,10 +1,61 @@
 # Agenda Personal — ESTADO
 
-## 24/12/2026 UTC (Claude) · Registro: regras ativas do Firestore conferidas
+## 24/12/2026 (Claude) · Registro: treino com a tela apagada validado e regras ativas do Firestore conferidas
 
+- **Treino finalizado com a tela apagada em seguida:** pedido ao Tiago: finalizar no presencial, desligar a tela na hora, esperar uns 10 segundos e procurar o treino no APK. Resposta dele, na noite de 24/12: “já fiz teste realmente com 10 segundos já apareceu”. Sem print, e ele não disse a versão do APK. Valida no aparelho o que o #382 publicou no presencial.
 - **Regras ativas do Firestore:** iguais, byte a byte, às da `main` `9da62a4` (SHA-256 `a7d9aff2a662c134b763553674375eaa7326baab6d9b5bbfe2b8af43247dbc20`, `saida=0`), em duas consultas no Cloud Shell do Tiago (24/12 às 00:33 UTC, print dele). Só leitura. Não confere Authentication, App Check nem IAM.
-- **Ainda sem confirmação no aparelho:** treino finalizado com a tela apagada em seguida; atraso e aula mudados no APK, um a um; engasgos com o app parado.
+- **`COMPARAR-REGRAS-CLOUD-SHELL.md`:** a tabela chamava de “`main` atual” a versão anterior à 1.12.382. Entra a linha da atual e o link que abre o terminal no celular, usado nesta conferência.
+- **Ainda sem relato no aparelho:** atraso e aula mudados no APK, um a um; engasgos com o app parado.
 - Só registro: nenhum arquivo de conteúdo, dos sites, das regras nem do Android muda.
+
+## 23/12/2026 (Claude) · Registro: pet jogável (1.12.412/518) assinado
+
+- **#386:** aprovado pelo Tiago (“aprova o 386”, avisado de que isso mescla o PR e assina o pacote), mesclado (`cafe7cc`) com as quatro verificações do CI aprovadas e assinado (execução 51495987743, `conteudo-51495987743-1`, 22.402.666 bytes, SHA-256 `e69c01456f01c8125cbddce0c3b85bf973b79e2056173de8b8a9a9c4cd44c0e5`; sem a assinatura, idêntico ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo.
+- **Passa a ser a referência:** 1.12.412/518; a próxima livre é 1.12.413/519. Pacote montado da 1.12.411 perderia o pet jogável e as roupas.
+- **Instalação ainda não confirmada.** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.412. Em todos os aparelhos do professor: a 1.12.411 lê o pet sem erro, mas descarta ao gravar os itens novos.
+- **Alunos: nada mudou.** O site deles continua na 1.12.402. Mesclar este registro não publica nada: a rotina que acompanhava o app de 15 em 15 minutos (`sincronizar-site-aluno.yml`) está desativada desde 03/12. Recebem quando o Tiago usar “Publicar para os alunos” no app, que dispara na hora o fluxo “Publicar site do aluno” (`publicar-site-aluno.yml`), ou quando o fluxo for rodado à mão com `1.12.412`; ele só aceita a versão com este registro na `main`. Para eles, só o pet muda.
+- **App presencial (#350):** montado sobre a 1.12.411, não precisa ser refeito. Ele não tem a tela do pet e só carrega o registro do pet do professor como veio.
+- **Falta validar no aparelho:** se o pet anda liso, se o jogo abre em poucos segundos e se carinho e bola respondem ao dedo. Xiaomi e iPhone não testados.
+- **Retorno do Tiago (24/12/2026):** “ficou bom só que tem como melhorar […] os animais às vezes faz os movimentos estranhos”: o pet anda de lado virado para a tela e perde o formato no pulo. Não disse se viu na prévia ou no aplicativo. A causa é o desenho único de frente. Um pet em 3D, com todos os ângulos, está em prévia (`tools/pet-jogavel/` na branch `claude/festive-edison-q94z9g`) e vira a 1.12.413 se ele aprovar o visual. Até lá, a recomendação do Claude é não publicar a 1.12.412 para os alunos.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda. O canônico continua 1.12.411.
+- **Um teste muda junto, com o aval do Tiago** (24/12/2026: “pode abrir e mesclar o registro da 1.12.412”, em resposta à pergunta que citava esta mudança; item 10 das proibições do `COMO-ATUALIZAR.md`). Com a 1.12.412 como referência, `mecanismo-real.py` reprovou: ele exige que o app recuse a antiga correção da Raposinha citando `ap-student-mascot-model`. O app continua recusando, mas cita primeiro `ap-student-mascot-art`, que o pet jogável também mudou. A exigência passa a ser calculada pela referência, como já era com o último complemento: o modelo antigo, sozinho, tem de ser recusado pelo bloco dele; a correção inteira, por um bloco que esteja mesmo em conflito. Aprova com a 1.12.411 e com a 1.12.412 e reprova dois defeitos de propósito (referência com o modelo antigo; recusa por um bloco sem conflito). Sem isso, o CI reprovaria todo PR depois deste registro. Só `equipe/testes/regressao/java/RegressaoHarness.java`; nada do aplicativo.
+- **Testes com a referência nova:** manifesto, inventário e raiz (124 arquivos) conferem; autoteste do verificador 45/45 (um caso a menos: já não há pacote proposto à frente da referência); mecanismo real aprovado, com o teste acima; sincronização e marcas de exclusão 33/33; oficiais 18/18; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno aprovada; fumaça de navegador aprovada, com os controles negativos; backup e restauração 16 casos (os mesmos 4 achados); montagem do site 13/13.
+
+## 23/12/2026 (Claude) · Pet jogável: pacote 1.12.412/518 (aprovado, PR #386)
+
+- **Pedido do Tiago:** “eu queria ver se a gente consegue melhorar aquela parte ficar tipo jogável dar o play que o bichinho não tava pela tela tem como colocar roupinha tipo de coisa dar comida para trocar os os pontos que a gente vai treinando por comida para alimentar ele acessórios cheio de coisa melhorar as interações”. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Aprovado por ele em 23/12/2026** (“aprova o 386”) para mesclar e assinar. Instalar e publicar para os alunos continuam dependendo dele. Ele não disse se testou a prévia no celular.
+- **Arquivo:** `AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json`, 22.402.301 bytes, SHA-256 `8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec`, gerado por `tools/gerar-412.cjs` sobre a referência 1.12.411/517. São 387 KB a mais.
+- **Onde está:** `tools/pet-jogavel/` (motor, arte, bancada e `LEIA-ME.md` com o que mexer para cada mudança).
+
+**O que muda:**
+1. **Botão Brincar** no cartão do pet, no app do aluno e no do professor, ao lado de “Casa”. Abre em tela cheia, no cenário que a pessoa já usa.
+2. **O pet se mexe:** passeia sozinho, vai até onde se toca, segue o dedo, reage ao carinho conforme o lugar (cabeça, focinho, corpo), pula com dois toques, dorme se ninguém mexe e comemora quando há treino no dia.
+3. **Comida com as moedas dos treinos:** frutas 25, melancia 30, comidinha 35, peixe 40, coxa 45. Uma ração grátis por dia. Cada bicho tem a preferida. Satisfeito, ele recusa sem gastar.
+4. **Bola:** a de tênis é de todos. Custava 80 e ficou grátis por decisão do Tiago (23/12/2026: “pode deixar a bola de tênis grátis”), sem devolver as moedas a quem já comprou. Basquete 120, praia 150, novelo 180.
+5. **Roupas e acessórios, com prova antes de comprar:** laço 90, faixa 120, gorro 140, boné 150, coroa 400, óculos 150, gravata 90, bandana 100, medalha 200, camiseta 180, moletom 260. Cabeça, rosto, pescoço e corpo podem ser usados juntos. A roupa aparece também no cartão da tela inicial, na janela do pet e no aviso de treino concluído. A camiseta e a faixa seguem a cor do aplicativo.
+
+**O que não muda:** as ilustrações da capivara, do gato e do lobo (148 desenhos comparados com a 1.12.411, iguais); o jeito de ganhar moedas (100 por treino completo) e XP; cores, casas e poses; o que já foi comprado. Descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos e Financeiro ficam byte a byte iguais. `avaliacoes.html` é idêntica.
+
+**Dependências e riscos:**
+- Blocos alterados: `ap-student-mascot-css`, `ap-student-mascot-model`, `ap-student-mascot-art`, `ap-teacher-mascot` e `ap-student-mascot` (`index.html`); `ap-teacher-mascot-card-css` (`professor.html`). Novos: `ap-pet-jogo` (`index.html`) e `ap-pet-jogo-runtime` (`cadastro.html`, dados inertes). Nenhum componente compartilhado.
+- Se o bloco novo falhar, o resto do aplicativo segue: ele só é chamado quando existe. Num aparelho sem WebGL, um aviso diz que não deu para abrir, e nada é gasto.
+- **Guarda só no aparelho, sem conta nem backup:** a fome e a alegria do pet, e a roupa já pronta para o cartão (até 162 mil caracteres; não é guardada se o aparelho já estiver com 3,5 milhões ocupados). Moedas, compras e roupa vestida continuam no dado do pet de sempre.
+- **Aluno com dois aparelhos em versões diferentes:** a 1.12.411 lê o dado novo sem erro, mas descarta os itens que não conhece ao gravar. Ao voltar para a 1.12.412 no aparelho em que foram comprados, eles são devolvidos.
+
+**Limites:**
+- A roupa não aparece nas poses especiais compradas, que são outra ilustração: só na pose original e no jogo. O aplicativo avisa.
+- O filhote de capivara é desenhado sentado; no jogo ele usa o corpo do adolescente, menor.
+- Sem som, de propósito: o pet não disputa o áudio com o alarme do descanso.
+- A loja inteira, fora a comida, custa 2.330 moedas, ou 24 treinos: quem treina três vezes por semana compra tudo em cerca de dois meses.
+
+**Testes** (dados fictícios, sem rede; **Xiaomi e iPhone não testados**, e a fluidez só dá para julgar no celular):
+- **Novos:** `equipe/testes/navegador/pet-jogavel-412/pet-jogavel-chrome.cjs` 83/83 no pacote (cartão de 320 a 412 px, compra, roupa, comida, bola, carinho, botão voltar, troca de conta, versão anterior, pose especial, sem WebGL, painel do professor, desenhos iguais) e `pet-jogavel-webkit.py` 27/27 no motor do Safari (gato, lobo e capivara). `tools/pet-jogavel/prova/testa-modelo.cjs` 24/24 e `recorte.cjs`: as 48 ilustrações remontadas a partir das peças diferem em no máximo 0,93%.
+- **Peso:** abre em 2 a 2,7 s com o processador simulado 4 vezes mais lento; menos de 4 ms de processamento por quadro com ele 6 vezes mais lento, sem contar a placa de vídeo.
+- **Obrigatórios:** verificador aprovado; autoteste 46/46; mecanismo real aprovado; sincronização e marcas de exclusão 33/33; oficiais 18/18; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno aprovada; montagem do site 13/13; manifesto, inventário e raiz (124 arquivos) conferem. O convite do pet (1.12.348) continua aprovado.
+
+**Instalar (depois de assinado):** no app do professor, backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.412. **Os alunos só recebem quando o site for publicado** com esta versão (hoje está na 1.12.402): Actions → “Publicar site do aluno” → `1.12.412`. Para eles, só o pet muda: da 1.12.402 à 1.12.411 as três páginas do aluno são idênticas. **Reverter:** “Restaurar versão anterior” no app do professor; no site, publicar de novo a `1.12.402`. Moedas e casas ficam; os itens novos somem enquanto a versão antiga estiver em uso.
+
+**Conferir no celular antes de publicar para os alunos:** se anda liso, se abre em poucos segundos e se carinho e bola respondem bem ao dedo.
 
 ## 23/12/2026 (Claude) · Registro: “Marcar pago”, Inativos e treino do presencial validados pelo Tiago
 

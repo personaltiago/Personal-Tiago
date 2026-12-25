@@ -7,6 +7,8 @@ e pode ser enviada ao Claude ou ao ChatGPT.
 
 ## Passo a passo (cerca de 2 minutos)
 
+No celular, <https://shell.cloud.google.com/?project=agenda-personal-bdb58&show=terminal> abre direto o terminal, no lugar dos passos 1 e 2.
+
 1. No computador, entre em <https://console.cloud.google.com> com a conta dona do projeto e escolha o projeto
    `agenda-personal-bdb58`.
 2. Clique no ícone **Ativar Cloud Shell** (`>_`, no canto superior direito). Se aparecer "Autorizar o Cloud Shell",
@@ -45,7 +47,8 @@ Versões conhecidas de `firebase/firestore.rules` (SHA-256 do arquivo em cada co
 
 | SHA-256 | Versão |
 | --- | --- |
-| `accf96843094060eb796b0748883f4a8d076328a355f1b7ed883ffc21b12cacc` | `main` atual: inclui as regras da exclusão definitiva do aluno (08/12, #208). |
+| `a7d9aff2a662c134b763553674375eaa7326baab6d9b5bbfe2b8af43247dbc20` | `main` desde 17/12 (1.12.382, #319): o aluno corrige o próprio cadastro. Conferida no ar em 24/12/2026. |
+| `accf96843094060eb796b0748883f4a8d076328a355f1b7ed883ffc21b12cacc` | Exclusão definitiva do aluno (08/12, #208), sem a correção do cadastro pelo aluno. |
 | `0dcb0ee04968c7902be88c82592dae8632ed3e35110ed6c73f46ee1df515faf4` | Sons do treino pelo Firestore (1.12.339, 02/12), sem as regras da exclusão. |
 | `bca125f8de658c80c447844a2e3826395f86e1b37dd950d8bc050e9115034a7d` | Foto do aluno pelo Firestore (1.12.338, 02/12). |
 | `27845bb36dba6c59d24004ba8e6aabc96bac14d0a94a4c2a5d4b5eef431c2001` | Etapa 1 (ramo `claude/sair-chatgpt-etapa1`, publicada em 02/12 às 14:46). |

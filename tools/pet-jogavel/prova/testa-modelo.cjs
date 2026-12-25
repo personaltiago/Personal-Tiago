@@ -1,0 +1,13 @@
+// Regras da loja do pet (compras, comida, roupa, dado antigo e volta à versão anterior). node prova/testa-modelo.cjs
+const vm=require('vm'),assert=require('assert/strict');const a=require('./artes.cjs').bloco('index.html','ap-student-mascot-model').texto,d=require('../app/modelo.cjs')(a);
+const roda=t=>{const b={Math,Object,Array,Number,String,JSON,Set,Date,Error};b.globalThis=b;vm.createContext(b);vm.runInContext(t,b);return b.APMascotModel};const A=roda(a),D=roda(d);
+let n=0;const ok=(c,m)=>{n++;assert.ok(c,m)};
+// dado antigo com compras antigas continua valendo e volta a aparecer
+const old={schema:1,species:'wolf',name:'Rex',xp:950,xpSpent:100,coins:340,colors:{wolf:'white'},owned:['home-yard','color-wolf-white','ball','band','shirt'],food:{fruit:3,bowl:1},equipped:{head:'band',body:'shirt',home:'home-yard'}};
+const s=D.read(old),sa=A.read(old);for(const k of['name','xp','xpSpent','coins','species'])ok(JSON.stringify(s[k])===JSON.stringify(sa[k]),k);ok(s.equipped.head==='band'&&s.equipped.body==='shirt'&&s.food.fruit===3&&s.food.bowl===1,'itens antigos');ok(sa.owned.every(i=>s.owned.includes(i)),'nada perdido');
+let e=D.read({...old,coins:1000});const faz=(ac,it,at=1)=>{const r=D.change(e,ac,it,at);if(r.ok)e=r.state;return r};
+ok(faz('buy','fish',5).ok&&e.coins===960&&e.food.fish===1,'compra comida');ok(faz('use','fish',5).ok&&e.food.fish===0,'serve');ok(e.events.length===1,'uma linha no histórico: '+e.events.length);ok(faz('use','fruit',9).ok&&e.events.length===2,'servir do estoque registra');
+ok(faz('buy','crown').ok&&faz('use','crown').ok&&e.equipped.head==='crown','coroa troca a faixa');ok(faz('buy','shades').ok&&faz('use','shades').ok&&e.equipped.face==='shades'&&e.equipped.head==='crown','óculos em lugar próprio');ok(faz('buy','medal').ok&&faz('use','medal').ok&&e.equipped.neck==='medal','medalha');
+ok(faz('remove','face').ok&&e.equipped.face==='','tira');ok(!faz('remove','home').ok,'casa não se tira');ok(e.coins===210&&faz('buy','cap').ok&&e.coins===60,'saldo');const antes=JSON.stringify(e);ok(!faz('buy','hoodie').ok&&JSON.stringify(e)===antes,'sem moedas não compra nem mexe');ok(!faz('buy','ball').ok,'bola já é de todos');ok(D.fresh(3).owned.join()==='ball,home-yard','bola de graça');ok(JSON.stringify(D.read(D.fresh(3)))===JSON.stringify(D.fresh(3)),'leitura estável');{const l=D.read(e),m=x=>JSON.stringify({...x,owned:[...x.owned].sort()});ok(m(l)===m(e),'ida e volta');ok(JSON.stringify(D.read(l))===JSON.stringify(l),'leitura repetida igual')}
+// versão antiga lendo o dado novo: mantém moedas, casa e o que conhece
+const v=A.read(e);ok(v.coins===e.coins&&v.equipped.head===''&&v.equipped.body==='shirt','volta à versão antiga sem erro');console.log('modelo ok',n,'| antes',a.length,'depois',d.length);
