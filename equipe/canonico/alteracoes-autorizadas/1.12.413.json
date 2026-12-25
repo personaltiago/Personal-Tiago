@@ -22,7 +22,7 @@
       "pagina": "cadastro.html",
       "id": "ap-pet-jogo-runtime",
       "antes": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
-      "depois": "c93fba55ad02ccb8cd57ecc8f9dddac581d973d621a445aa38f4e699c6d9573d",
+      "depois": "e0c335f8e150667617d19a93c1cdcf19a493927c7d12adb1b6e782e347e8c3f2",
       "motivo": "Bloco inerte (dados comprimidos). Entra o motor 3D (tools/pets-3d): corpos esculpidos, pelagens, roupas, comidas e brinquedos em 3D, os seis ambientes com a mesma arte, movimento próprio, bola que se segura e se joga com o dedo, e três chamados sem texto nos cantos da cena: abajur (aceso, anoitece e ele dorme; apagado, acorda e se espreguiça), setinha (ele senta e presta atenção) e círculo (ele segue o dedo). A camada de roupa do cartão da tela inicial é o mesmo código da 1.12.412, com o mesmo resultado (conferido peça por peça no teste)."
     },
     {
