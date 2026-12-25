@@ -63,6 +63,14 @@
 
 **Conferir no celular antes de publicar para os alunos:** se anda liso, se abre em poucos segundos, se o celular não esquenta em alguns minutos de jogo e se carinho e bola respondem bem ao dedo.
 
+## 24/12/2026 (Claude) · Registro: treino com a tela apagada validado e regras ativas do Firestore conferidas
+
+- **Treino finalizado com a tela apagada em seguida:** pedido ao Tiago: finalizar no presencial, desligar a tela na hora, esperar uns 10 segundos e procurar o treino no APK. Resposta dele, na noite de 24/12: “já fiz teste realmente com 10 segundos já apareceu”. Sem print, e ele não disse a versão do APK. Valida no aparelho o que o #382 publicou no presencial.
+- **Regras ativas do Firestore:** iguais, byte a byte, às da `main` `9da62a4` (SHA-256 `a7d9aff2a662c134b763553674375eaa7326baab6d9b5bbfe2b8af43247dbc20`, `saida=0`), em duas consultas no Cloud Shell do Tiago (24/12 às 00:33 UTC, print dele). Só leitura. Não confere Authentication, App Check nem IAM.
+- **`COMPARAR-REGRAS-CLOUD-SHELL.md`:** a tabela chamava de “`main` atual” a versão anterior à 1.12.382. Entra a linha da atual e o link que abre o terminal no celular, usado nesta conferência.
+- **Ainda sem relato no aparelho:** atraso e aula mudados no APK, um a um; engasgos com o app parado.
+- Só registro: nenhum arquivo de conteúdo, dos sites, das regras nem do Android muda.
+
 ## 23/12/2026 (Claude) · Registro: pet jogável (1.12.412/518) assinado
 
 - **#386:** aprovado pelo Tiago (“aprova o 386”, avisado de que isso mescla o PR e assina o pacote), mesclado (`cafe7cc`) com as quatro verificações do CI aprovadas e assinado (execução 51495987743, `conteudo-51495987743-1`, 22.402.666 bytes, SHA-256 `e69c01456f01c8125cbddce0c3b85bf973b79e2056173de8b8a9a9c4cd44c0e5`; sem a assinatura, idêntico ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217). Não precisa de APK novo.
