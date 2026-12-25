@@ -1,13 +1,14 @@
-// Encaixe na tela: em 10 telas × 9 corpos × 6 ambientes, com e sem cada gaveta, o pet inteiro (do chapéu mais alto às patas) na parte livre, e a ilustração cobrindo tudo o que se vê.
+// Encaixe na tela: em 16 telas × 9 corpos × 6 ambientes, com e sem cada gaveta, o pet inteiro (do chapéu mais alto às patas) na parte livre, e a ilustração cobrindo tudo o que se vê.
 // No gramado, também deitado e se espreguiçando de frente na linha mais baixa: a ponta das patas acima da barra.
 // Também os três chamados dos cantos (abajur, setinha e círculo): inteiros na tela, com 44 pontos ou mais, sem encostar em barra, botão ou aviso, e fora de cena com a gaveta aberta. O estúdio, que só existe na demonstração, entra só com o enquadramento.
 //   node prova/encaixe.cjs [pagina.html] [telas: 0,1,2…]   (antes: node demo/monta.cjs)
 // Cada gaveta abre com o pet num canto do gramado, e o item é tocado na hora, antes de ele chegar. Metade das vezes há uma bola no canto oposto: parada, ou com ele buscando quando o guarda-roupa abre.
 // O jogo anda sem desenhar, em passos de 50 ms: o que se mede é onde a câmera e o pet param, não a velocidade desta máquina.
 const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const args = process.argv.slice(2), ARQ = args.find(a => a.endsWith('.html')) || path.join(__dirname, '../demo/pets-3d.html'), QUAIS = args.find(a => /^\d(,\d)*$/.test(a));
-const TELAS = [[320, 568, true], [360, 640, true], [390, 844, true], [412, 915, true], [844, 390, true], [667, 375, true], [820, 1180, true], [1280, 800, false], [1366, 650, false], [1536, 730, false]];
-const PETS = ['capybara', 'wolf', 'kitten'], FASES = ['baby', 'teen', 'adult'], CASAS = ['home-yard', 'home-bamboo', 'home-forest', 'home-lake', 'home-cabin', 'home-night'];
+const args = process.argv.slice(2), ARQ = args.find(a => a.endsWith('.html')) || path.join(__dirname, '../demo/pets-3d.html'), QUAIS = args.find(a => /^\d+(,\d+)*$/.test(a));
+const TELAS = [[320, 568, true], [360, 640, true], [390, 844, true], [412, 915, true], [844, 390, true], [667, 375, true], [820, 1180, true], [1280, 800, false], [1366, 650, false], [1536, 730, false],
+  [740, 304, true], [800, 280, true], [667, 331, true], [568, 320, true], [390, 844, true, [47, 0, 34, 0]], [844, 390, true, [0, 47, 21, 47]]]; // deitado com a barra do navegador (as quatro mais baixas) e iPhone com a faixa do sistema: em cima, à direita, embaixo e à esquerda
+const so = (k, l) => process.env[k] ? process.env[k].split(',') : l, PETS = ['capybara', 'wolf', 'kitten'], FASES = so('FASES', ['baby', 'teen', 'adult']), CASAS = so('CASAS', ['home-yard', 'home-bamboo', 'home-forest', 'home-lake', 'home-cabin', 'home-night']); // FASES=adult CASAS=home-cabin: uma conferida rápida
 const GAVETAS = {comida: 'racao', brinquedos: 'basket', roupas: 'hoodie'}; // em cada gaveta, o item de descrição mais comprida: é com ele que ela fica mais alta
 
 // dentro da página: um corpo, os seis ambientes
@@ -58,14 +59,15 @@ const ESTUDIO = async ([especie, fase]) => {
   const s = http.createServer((q, w) => { w.setHeader('content-type', 'text/html; charset=utf-8'); w.end(fs.readFileSync(ARQ)); }); await new Promise(r => s.listen(0, '127.0.0.1', r)); let certas = 0, falhas = 0;
   const n = await chromium.launch({args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
   for (const i of (QUAIS || TELAS.map((_, i) => i).join()).split(',').map(Number)) {
-    const [w, h, movel] = TELAS[i], t0 = Date.now(), c = await n.newContext({viewport: {width: w, height: h}, deviceScaleFactor: 1, hasTouch: true, isMobile: movel}), p = await c.newPage(), erros = [], folga = {}, ruins = []; p.on('pageerror', e => erros.push(e.message));
+    const [w, h, movel, faixa] = TELAS[i], t0 = Date.now(), c = await n.newContext({viewport: {width: w, height: h}, deviceScaleFactor: 1, hasTouch: true, isMobile: movel}), p = await c.newPage(), erros = [], folga = {}, ruins = []; p.on('pageerror', e => erros.push(e.message));
+    if (faixa) { const [top, right, bottom, left] = faixa; await (await c.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride', {insets: {top, topMax: top, right, rightMax: right, bottom, bottomMax: bottom, left, leftMax: left}}); }
     await p.goto(`http://127.0.0.1:${s.address().port}/?guarda&nivel=4`); await p.waitForFunction(() => window.DEMO && DEMO.P && DEMO.P.pet && DEMO.P.pet.alma, null, {timeout: 120000}); await p.addStyleTag({content: '*,*::before,*::after{transition:none!important;animation:none!important}'});
     for (const e of PETS) for (const f of FASES) for (const q of await p.evaluate(UM, [e, f, CASAS, GAVETAS])) {
       const o = folga[q.g] = folga[q.g] || {embaixo: 1e9, encima: 1e9, lado: 1e9}; for (const k in o) if (k in q) o[k] = Math.min(o[k], Math.round(q[k])); if (Math.min(q.embaixo, q.encima ?? 0, q.lado ?? 0, q.arte ?? 0) >= 0) certas++; else { falhas++; ruins.push(`${e}/${f}, ${q.lugar}, ${q.g} (${q.em}): embaixo ${q.embaixo.toFixed(0)}, ${q.arte === undefined ? '' : `em cima ${q.encima.toFixed(0)}, dos lados ${q.lado.toFixed(0)}, ilustração ${q.arte.toFixed(1)}`}`); } }
     for (const [q, v] of await p.evaluate(CANTOS_)) if (v === true) certas++; else { falhas++; ruins.push('chamados, ' + q + ': ' + v); }
     for (const e of PETS) for (const f of FASES) { const v = await p.evaluate(ESTUDIO, [e, f]); if (v === true) certas++; else { falhas++; ruins.push(`${e}/${f}, estúdio: ${v}`); } }
     if (erros.length) { falhas++; ruins.push(erros[0]); }
-    console.log(`${ruins.length ? '  FALHOU ' : '  certo  '}${w} × ${h}: 9 corpos, 6 ambientes, gramado e 3 gavetas  [menor folga, em pontos: ${Object.entries(folga).map(([g, o]) => `${g} ${o.embaixo} embaixo` + (o.encima < 1e9 ? `, ${o.encima} em cima, ${o.lado} dos lados` : '')).join('; ')}]  ${Math.round((Date.now() - t0) / 1000)} s`); for (const r of ruins) console.log('           ' + r); await c.close();
+    console.log(`${ruins.length ? '  FALHOU ' : '  certo  '}${w} × ${h}${faixa ? ' com a faixa do iPhone' : ''}: ${PETS.length * FASES.length} corpos, ${CASAS.length} ambientes, gramado e 3 gavetas  [menor folga, em pontos: ${Object.entries(folga).map(([g, o]) => `${g} ${o.embaixo} embaixo` + (o.encima < 1e9 ? `, ${o.encima} em cima, ${o.lado} dos lados` : '')).join('; ')}]  ${Math.round((Date.now() - t0) / 1000)} s`); for (const r of ruins) console.log('           ' + r); await c.close();
   }
   await n.close(); s.close(); console.log(`encaixe: ${certas} certas, ${falhas} falhas`); process.exit(falhas ? 1 : 0);
 })();

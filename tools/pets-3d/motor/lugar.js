@@ -32,6 +32,9 @@ const AP_PET_LUGAR = (() => {
   // do centro do corpo até a bola quando ele morde: a bola nunca para mais longe do que isto da beira
   const ALCANCE = {capybara: {baby: 1.52, teen: 1.57, adult: 1.95}, wolf: {baby: 1.81, teen: 1.76, adult: 2.06}, kitten: {baby: 1.58, teen: 1.55, adult: 1.86}};
 
+  // do meio das patas até a ponta das orelhas, andando, e do meio até a pata mais perto: na tela baixa ele só vai até onde cabe inteiro entre as barras
+  const ALTURA = {capybara: {baby: 4.2, teen: 4.75, adult: 4.9}, wolf: {baby: 4.6, teen: 4.8, adult: 5.3}, kitten: {baby: 4.35, teen: 4.6, adult: 5.05}}, SOLA = .64;
+
   // corpo: distância do centro do pet até a borda. O centro anda até `m` unidades para dentro do limite
   function estudio(R, corpo) {
     const r0 = R - corpo;
@@ -54,14 +57,15 @@ const AP_PET_LUGAR = (() => {
     const beira = FOCINHO[especie][fase] + .50, alc = beira - ALCANCE[especie][fase] + .06, prende = (u, v, m) => { const du = m * ku(lim(v, v0, v1)), dv = du * sa, V = lim(v, v0 + dv, max(v0 + .03, min(v1, vb - PATAS * ku(v1))) - dv), [e0, d0] = faixa(V), nariz = beira * ku(V), e = max(e0, nariz), d = min(d0, 1.5 - nariz); return [lim(u, e + du, max(e + du, d - du)), V]; }, dentro = (x, z, m = 0) => { const [u, v] = naArte(x, z), [U, V] = prende(u, v, m); return U === u && V === v ? [x, z] : noMundo(U, V); };
     let vb = 9; const [fx, fz] = noMundo(...c.frente); // vb: até que linha da ilustração a barra de baixo deixa ver; as patas da frente e a bola ficam acima dela
     return {
-      id, casa: c, luz: LUZ[id], un, al, F, D, vm, hz, ku, naArte, noMundo, faixa, dentro, alcance: 4.2, forca: 1, mostra: true, centro: noMundo((a[1][1] + a[1][2]) / 2, vm),
-      vista(v) { v -= RECUO[fase] * ku(v1); const mudou = abs(v - vb) > .002; vb = v; return mudou; },
+      id, casa: c, luz: LUZ[id], un, al, F, D, vm, hz, ku, naArte, noMundo, faixa, dentro, altura: ALTURA[especie][fase], sola: SOLA, alcance: 4.2, forca: 1, mostra: true, centro: noMundo((a[1][1] + a[1][2]) / 2, vm),
+      // v: última linha que a barra de baixo deixa ver. livre: quanto da ilustração cabe entre as barras, na altura
+      vista(v, livre = 9) { const k = livre / (ALTURA[especie][fase] + SOLA) / un, cabe = v0 + (k - LONGE) / (PERTO - LONGE) * (v1 - v0); v = min(v - RECUO[fase] * ku(v1), cabe + PATAS * ku(v1)); const mudou = abs(v - vb) > .002; vb = v; return mudou; },
       // quanto falta até a borda naquela direção. Quem já está de fora (a tela mudou de tamanho e a área encolheu) pode andar para dentro
       sobra(x, z, dx, dz) { let s = 0; const fora = q => { const [u, v] = naArte(x + dx * q, z + dz * q), [U, V] = prende(u, v, -.25); return hypot(U - u, V - v); }, f0 = fora(0); if (f0) return fora(.1) < f0 ? 5 : 0; while (s < 5 && !fora(s + .35)) s += .35; if (s < 5) for (let p = .175; p > .01; p /= 2) if (!fora(s + p)) s += p; /* afina: em degraus de .35 ele pararia de uma vez */ return s; },
       ponto(entre) { const v = entre(v0 + .02, max(v0 + .03, min(v1, vb - PATAS * ku(v1))) - .01), [e, d] = faixa(v); return noMundo(entre(e + .03, d - .03), v); },
       prende(b) { const [u, v] = naArte(b.x, b.z), V = lim(v, v0, max(v0 + .04, min(v1 + .015, vb - b.r * ku(v1) * .75))), [e, d] = faixa(V), U = lim(u, max(e - .02, alc * ku(V)), min(d + .02, 1.5 - alc * ku(V))); if (U !== u || V !== v) { [b.x, b.z] = noMundo(U, V); if (V > v) b.vz = abs(b.vz) * .25; else if (V < v) b.vz = -abs(b.vz) * .25; if (U > u) b.vx = abs(b.vx) * .22; else if (U < u) b.vx = -abs(b.vx) * .22; }
         const [px, pz] = dentro(b.x, b.z), dx = b.x - px, dz = b.z - pz, q = hypot(dx, dz), m = ALCANCE[especie][fase] + .04; if (q > m) { const nx = dx / q, nz = dz / q, k = b.vx * nx + b.vz * nz; b.x = px + nx * m; b.z = pz + nz * m; if (k > 0) { b.vx -= 1.25 * k * nx; b.vz -= 1.25 * k * nz; } } }, // no canto, longe de duas beiras ao mesmo tempo, a boca também tem de alcançar
-      entrega(u) { const [x, z] = u === undefined ? [fx, fz] : noMundo(lim(u, c.frente[0] - .12, c.frente[0] + .12), c.frente[1]); return {x, z, psi: 0}; }
+      entrega(u) { const [x, z] = dentro(...(u === undefined ? [fx, fz] : noMundo(lim(u, c.frente[0] - .12, c.frente[0] + .12), c.frente[1]))); return {x, z, psi: 0}; } // sempre no gramado à vista: na tela baixa o lugar de costume fica atrás da barra, e ele empurraria a borda sem chegar
     };
   }
 

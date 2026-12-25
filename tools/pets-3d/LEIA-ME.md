@@ -34,7 +34,7 @@ node prova/mede.cjs                       # articulações, tamanho dos ossos e 
 No navegador, com a demonstração (depois de `demo/monta.cjs`):
 ```
 node prova/tudo.cjs 1 pasta/              # repetição 1 de todas as partes, duas por vez
-node prova/encaixe.cjs [telas: 0,1…9]     # 10 telas × 9 corpos × 6 ambientes × 3 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os três chamados sem encostar em nada
+node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 6 ambientes × 3 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os três chamados sem encostar em nada
 node prova/demo.cjs bola 3 wolf           # uma parte só: gestos, vida, chamados, noite, bola, comida, roupas, loja, trocas, casas, quedas, telas, girar, antigo, rede
 xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 prova/webkit.py 3
 ```

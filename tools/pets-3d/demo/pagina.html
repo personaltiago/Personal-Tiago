@@ -19,7 +19,9 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 #abre svg{width:20px;height:20px}
 @media(max-width:639px),(min-height:561px) and (max-width:899px){.apj .apj-recado{top:calc(122px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(116px + env(safe-area-inset-top,0px))}}
 @media(min-width:900px),(max-height:560px) and (min-width:640px){#abre{top:calc(14px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(62px + env(safe-area-inset-top,0px))}}
-@media(max-width:359px){body:has(.apj-gaveta:not([hidden]):not(.sai)) #abre{visibility:hidden}}
+@media(max-height:360px) and (min-width:640px){#abre{top:calc(6px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(54px + env(safe-area-inset-top,0px))}}
+@media(max-height:360px) and (min-width:520px) and (max-width:639px){#abre{top:calc(56px + env(safe-area-inset-top,0px))}.apj .apj-recado{top:calc(56px + env(safe-area-inset-top,0px));right:150px}body .apj .apj-senta{top:calc(104px + env(safe-area-inset-top,0px))}}
+@media(max-width:359px),(max-height:360px) and (max-width:639px){body:has(.apj-gaveta:not([hidden]):not(.sai)) #abre{visibility:hidden}}
 #painel{position:fixed;z-index:2147483400;left:0;right:0;bottom:0;max-height:min(64vh,560px);display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:var(--ch);border:1px solid var(--li);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(8,14,10,.28);transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s}
 #painel.fora{transform:translateY(105%);visibility:hidden;transition:transform .2s ease-in,visibility 0s .2s}
 #painel>header{flex:none;display:flex;align-items:center;gap:12px;padding:12px 12px 10px 18px;border-bottom:1px solid var(--li)}
@@ -118,7 +120,7 @@ dt{color:var(--mu)}dd{margin:0}
   const P = () => J && J.pronto() && J.palco(), quer = {movimento: true}, comandos = () => { const p = P(); if (p) p.movimento(quer.movimento); };
   $('movimento').onclick = () => { quer.movimento = !quer.movimento; $('movimento').setAttribute('aria-pressed', String(quer.movimento)); comandos(); };
   // o painel cobre parte da tela: o pet passa para o meio do que sobra
-  function abre_(l) { const p = P(); if (!p) return; const r = $('painel').getBoundingClientRect(), lado = innerWidth >= 900 || innerHeight <= 560; if (l) p.margens(lado ? {topo: 62, base: 76, opaco: 0, dir: r.width} : {topo: 62, base: r.height, opaco: r.height, dir: 0}); else dispatchEvent(new Event('resize')); }
+  function abre_(l) { const p = P(); if (!p) return; const r = $('painel').getBoundingClientRect(), lado = innerWidth >= 900 || innerHeight <= 560, doca = Math.ceil(innerHeight - document.querySelector('.apj-doca').getBoundingClientRect().top) + 2; if (l) p.margens(lado ? {base: doca, opaco: 0, dir: r.width} : {base: r.height, opaco: r.height, dir: 0}); else dispatchEvent(new Event('resize')); }
   function mostra(l) { painel = l; $('painel').classList.toggle('fora', !l); $('abre').hidden = l || !J; $('pronto').textContent = J ? 'Pronto' : 'Brincar'; if (!J) $('capa').style.backgroundImage = v.lugar === 'estudio' ? '' : `url(${casa ? casa.fundo.uri : ''})`; pinta(); abre_(l); (l ? $('pronto') : $('abre')).focus({preventScroll: true}); }
   $('abre').onclick = () => { if (AP_PET_JOGO.aberto() && document.querySelector('.apj-gaveta:not(.sai)')) J.volta(); mostra(true); };
   $('pronto').onclick = async () => { if (!J) await joga(); mostra(false); };
