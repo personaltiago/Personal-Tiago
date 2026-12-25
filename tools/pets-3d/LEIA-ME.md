@@ -30,6 +30,7 @@ node prova/mesa.cjs 8 1 60 [corpo]        # comida: 8 pratos por ambiente, sorte
 node prova/bola.cjs 40 1 60 [corpo] [ball|basket|beach|yarn]
 node prova/beira.cjs [corpo] 5            # bola parada em todo o gramado, nas beiras e nos cantos, com o celular em pé e deitado
 node prova/quina.cjs [corpo] 100          # cantos para dentro do gramado: dedo, toque e bola do outro lado; contorna em vez de ficar encostado na beira
+node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer: ele aparece na parte livre e fica ali
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
 ```
 No navegador, com a demonstração (depois de `demo/monta.cjs`):
