@@ -1,12 +1,10 @@
 'use strict';
-// Gera o pacote completo 1.12.412/518 (sem assinatura): a REFERÊNCIA 1.12.411/517 com o pet jogável (tools/pet-jogavel/app/412/mudancas.cjs).
+// Gera o pacote completo 1.12.412/518 (sem assinatura): a REFERÊNCIA 1.12.411/517 com o pet jogável (tools/pet-jogavel/app/aplica.cjs).
 // É pacote completo porque nascem dois blocos (ap-pet-jogo em index.html e ap-pet-jogo-runtime em cadastro.html), que uma correção por área
 // não cria, e porque o site dos alunos só publica pacote completo. avaliacoes.html não muda.
-// As fontes desses dois blocos seguiram para o pet em 3D (1.12.413). O conteúdo que saiu nesta versão é lido do próprio pacote, já assinado e
-// imutável (SHA-256 no manifesto); as fontes daquele dia estão no commit cafe7cc, em tools/pet-jogavel/.
 // Uso: node tools/gerar-412.cjs [--conferir]
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
-const L = require('../equipe/canonico/lib.cjs'), {BLOCOS, NOVOS, novo} = require('./pet-jogavel/app/412/mudancas.cjs');
+const L = require('../equipe/canonico/lib.cjs'), {BLOCOS, NOVOS, novo} = require('./pet-jogavel/app/aplica.cjs');
 const VERSAO = '1.12.412', SEQUENCIA = 518, NOME = 'AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json';
 const m = L.lerJson(path.join(L.RAIZ, 'equipe/canonico/manifesto.json'));
 const REF = {arquivo: 'AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json', versao_efetiva: '1.12.411', sequencia_efetiva: 517};
@@ -23,7 +21,6 @@ const MOTIVOS = {
   'index.html|ap-pet-jogo': 'Bloco novo. Liga o jogo ao aplicativo: abre, guarda a fome e a alegria no aparelho, compra e veste pelas regras do ap-student-mascot-model, prepara a camada de roupa do cartão. O motor só é carregado ao tocar em "Brincar" ou quando o pet tem roupa.',
   'cadastro.html|ap-pet-jogo-runtime': 'Bloco novo, inerte (dados comprimidos, no mesmo formato das ilustrações que já moram nesta página): motor do jogo, 48 esqueletos e figuras de comida e acessórios.'
 };
-const pronto = L.lerJson(path.join(L.RAIZ, NOME)), saiu = (pagina, id) => { const p = pronto.files[pagina], b = L.blocos(p).get(id); return p.slice(b.inicio, b.fim); };
 const files = {...base.files}, alteracoes = [], tocadas = new Set(), foraAntes = {};
 for (const p of L.PAGINAS) foraAntes[p] = L.blocos(files[p]).get(L.FORA).hash;
 for (const [pagina, lista] of Object.entries(BLOCOS)) for (const [id, f] of Object.entries(lista)) {
@@ -32,7 +29,7 @@ for (const [pagina, lista] of Object.entries(BLOCOS)) for (const [id, f] of Obje
   alteracoes.push({pagina, id, antes: L.sha256(antes), depois: L.sha256(depois), motivo: MOTIVOS[pagina + '|' + id]});
 }
 for (const [pagina, q] of Object.entries(NOVOS)) {
-  assert(!L.blocos(files[pagina]).has(q.id), q.id + ' já existe'); const conteudo = saiu(pagina, q.id); files[pagina] = novo(files[pagina], q.abre, conteudo); tocadas.add(pagina);
+  assert(!L.blocos(files[pagina]).has(q.id), q.id + ' já existe'); const conteudo = q.conteudo(files); files[pagina] = novo(files[pagina], q.abre, conteudo); tocadas.add(pagina);
   const b = L.blocos(files[pagina]).get(q.id); assert.equal(b.hash, L.sha256(conteudo));
   alteracoes.push({pagina, id: q.id, antes: null, depois: b.hash, motivo: MOTIVOS[pagina + '|' + q.id]}, {pagina, id: L.FORA, antes: foraAntes[pagina], depois: L.blocos(files[pagina]).get(L.FORA).hash, motivo: FORA});
 }

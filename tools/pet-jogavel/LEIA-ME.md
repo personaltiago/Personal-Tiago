@@ -1,98 +1,39 @@
 # Pet jogável
 
 Botão **Brincar** no cartão do pet (aluno e professor): o pet anda pelo cenário, come, busca a bola e veste roupas compradas com as moedas dos treinos.
-
-| Versão | Estado | Pet |
-|---|---|---|
-| 1.12.412/518, `tools/gerar-412.cjs` | assinada em 23/12/2026 | 2D: a ilustração recortada em peças |
-| 1.12.413/519, `tools/gerar-413.cjs` | montada em 24/12/2026 para o Tiago revisar | **3D**: corpo próprio, com todos os ângulos |
-
-O motor 2D do 1.12.412 está no próprio pacote assinado; esta pasta tem o 3D. No aplicativo ele ocupa três blocos:
-
-| Bloco | Página | O que é |
-|---|---|---|
-| `ap-pet-jogo` | `index.html` | botão Brincar, abrir e fechar, guardar (`app/ap-pet-jogo.js`) |
-| `ap-pet-jogo-runtime` | `cadastro.html` | motor comprimido, inerte até alguém brincar |
-| `ap-pet-corpos` | `cadastro.html` | os nove corpos, um por linha; só o que vai entrar em cena é aberto |
-
-**Mudou algo em `motor/` ou `dados/`? Rode `node app/empacota.cjs` antes de gerar o pacote.**
-
-## Por que 3D
-
-O Tiago apontou movimentos estranhos no 1.12.412. Medido em `prova/passeio.cjs`, cerca de quatro minutos simulados por corpo:
-
-| | 2D (1.12.412) | 3D |
-|---|---|---|
-| Corpo apontando para onde anda (erro médio) | 64° | 0,2 a 0,5° |
-| Cabeça ao pular | muda até 12,4 pontos percentuais de altura | 0 |
-| Cabeça ao virar | fica 26% mais estreita | 0 |
-| Pernas ao correr | esticam até 98% | 0 |
-| Caminho andado para o fundo com o desenho virado para quem olha | 45% | 0 (mostra as costas) |
-| Pata que escorrega no chão, por quadro | não medido | até 0,65 px |
-
-A causa era uma só: existia **um** desenho por bicho, meio de lado, com o rosto de frente. Virar, correr e pular eram esticar esse desenho. Não havia ajuste que resolvesse.
+Pacote 1.12.412/518, gerado por `tools/gerar-412.cjs`. Pedido do Tiago em 23/12/2026.
 
 ## Como funciona
 
-- **Corpo:** nove corpos (3 bichos × 3 fases) esculpidos em Python a partir das medidas das ilustrações. **A cabeça é a unidade de medida** do corpo inteiro (`s` na ficha).
-- **Movimento (`motor/mexe.js`): só gira juntas.** Nenhum osso muda de comprimento, então cabeça, pernas e tronco não têm como deformar. A pata apoiada fica cravada no chão e o corpo avança sobre ela. O corpo só abaixa até onde a perna dobra.
-- **Rumo:** o pet anda para onde aponta e vira em arco, com passos. Não existe mais imagem espelhada.
-- **Pelagem:** 48 combinações pintadas por regra na placa de vídeo, uma vez, ao abrir. Pelo em 5 camadas, com mechas finas no peito, cabeça, nuca, cauda e orelhas.
-- **Roupa:** cada peça é construída sobre o contorno do próprio bicho, então assenta nos nove corpos e aparece certa por trás e por cima.
-- **As ilustrações do aplicativo não mudam.** O cartão da tela inicial continua com elas; a roupa entra nele por duas camadas transparentes (`camada`, `vestir`, `costura` e `motor`, com os esqueletos de `rigs.json`).
-- **Moedas, compras e roupa vestida** continuam no dado do pet que já existia, pelas regras de `ap-student-mascot-model`.
+- **As ilustrações do aplicativo não mudam.** O jogo recorta cada uma em peças (corpo, quatro patas, cauda, pálpebras), monta um boneco articulado e o desenha em WebGL. Cada ilustração tem o próprio esqueleto: 3 bichos × 3 fases × as pelagens = 48.
+- **Roupa:** acessórios são renders 3D encaixados na cabeça, no focinho ou no pescoço. Camiseta e moletom são pintados sobre o próprio pelo, com dobra, gola e sombra, na cor do aplicativo. A mesma roupa sai em duas camadas transparentes (corpo e cabeça) para o cartão da tela inicial.
+- **Moedas, compras e roupa vestida** continuam no dado do pet que já existia, pelas regras de `ap-student-mascot-model`. O jogo não tem regra de dinheiro própria.
 - **Fome e alegria** ficam só no aparelho e não punem: caem devagar, têm piso, e o pet não adoece nem perde nada por descanso.
-- **Tamanho:** o pacote tem de ficar abaixo de 24 MiB (o gerador confere). Um bicho novo completo pesa cerca de 2,8 MB, 2,3 de ilustrações e 0,5 de corpo 3D, e não cabe na folga atual de 1,21 MB.
-- **Peso:** 67 a 77 mil triângulos e 20 chamadas por quadro sem roupa; com uma peça em cada lugar do corpo, 84 a 93 mil e 25. Se o aparelho não acompanha, o jogo tira camadas do pelo e depois baixa a resolução.
+- O filhote de capivara é desenhado sentado. Para andar, ele usa o corpo do adolescente, menor e com a cabeça maior.
 
 ## Pastas
 
 | Pasta | O que tem |
 |---|---|
-| `app/` | O que entra no aplicativo: `ap-pet-jogo.js` (bloco de `index.html`), `empacota.cjs` (junta e comprime o motor e os corpos), `aplica.cjs` (põe os três blocos na referência). `412/`: o que o 1.12.412 mudou na loja e no cartão; só `tools/gerar-412.cjs` usa |
-| `motor/` | 3D: `corpo` (malha, pelo, olhos, luz), `pintores` e `caras` (pelagens e olhos), `mexe` (movimento), `traje` (roupa), `bicho` (junta tudo). Cena: `gl`, `objetos` (comida e bolas), `cena` (comportamento), `tela` (botões e gavetas). Cartão: `camada`, `vestir`, `costura`, `motor`. `esqueleto` só é usado por `arte/gera-rigs.cjs` |
-| `dados/` | `corpos/` (nove malhas), `figuras.json` (renders em WebP), `rigs.json` (esqueletos do cartão) e, prontos para `cadastro.html`, `pet-jogo-runtime.b85` (motor) e `pet-corpos.b85` (corpos) |
-| `arte/` | Programas que geram `dados/`: `corpos/` esculpe os bichos; Blender para comidas e acessórios; Python para o encaixe das pelagens |
-| `prova/` | Bancada de fotos, medidas e regras da loja |
+| `app/` | O que entra no aplicativo: `ap-pet-jogo.js` (bloco novo de `index.html`), `aplica.cjs` (as mudanças nos blocos que já existem), `modelo.cjs` (itens e preços), `empacota.cjs` (junta e comprime o motor) |
+| `motor/` | O jogo: `motor` e `marcha` (boneco e movimento), `gl` (desenho), `vestir` e `costura` (roupa), `objetos` (comida e bolas), `camada` (roupa do cartão), `cena` (comportamento), `tela` (botões e gavetas). `esqueleto.js` só é usado por `arte/gera-rigs.cjs` |
+| `dados/` | `rigs.json` (esqueletos), `figuras.json` (renders em WebP) e `pet-jogo-runtime.b85` (motor e dados comprimidos, como vão para `cadastro.html`) |
+| `arte/` | Programas que geram `dados/`: Blender para comidas e acessórios, Python para o encaixe das pelagens |
+| `prova/` | Bancada: abrir o aplicativo real com dados fictícios, folhas de cenas, prova do recorte e das regras da loja |
 | `previa/` | Página solta para experimentar o jogo fora do aplicativo |
 
 ## Mudanças comuns
 
-- **Preço, nome ou texto de um item:** bloco `ap-student-mascot-model` de `index.html`, que já está na referência. Mude com uma correção por área ou no gerador do próximo pacote.
+- **Preço, nome ou texto de um item:** `app/modelo.cjs`. Os itens que já existiam na loja (tigela, fruta, faixa, camiseta, moletom) são trocados no mesmo arquivo.
 - **Quanto a comida enche, ou a preferida de cada bicho:** `COMIDAS` em `motor/objetos.js`.
-- **Postura de comer, sentar ou deitar:** `POSE` em `motor/mexe.js`. Passada, abano e pulo por espécie: `JEITO`.
-- **Encaixe de uma roupa num bicho:** os números de `AJ` em `motor/traje.js`.
-- **Cor de uma pelagem:** `motor/caras.js`. Manchas: `motor/pintores.js`.
-- **Proporção de um corpo:** a ficha dele em `arte/corpos/fichas.py`, e depois `python arte/corpos/fichas.py wolf/teen` (sem nome, refaz os nove; usa numpy, scipy, scikit-image, pyfqmr e xatlas).
+- **Acessório novo:** desenhar em `arte/acessorios.py`, juntar com `arte/embala.py`, dizer onde prende em `PECA` (`motor/vestir.js`) e pôr o item em `app/modelo.cjs`.
+- **Encaixe de um acessório num bicho:** os números `aj` de `PECA`. Conferir com `node prova/cena.cjs saida.png 8 --todas '{"usa":{"head":"cap"},"recorte":"pet"}'`.
 
-## Bancada
+Depois de mexer em `motor/` ou `dados/*.json`: `node tools/pet-jogavel/app/empacota.cjs`. O gerador recusa se o arquivo comprimido não corresponder às fontes.
 
-```
-node prova/passeio.cjs 60                    # nove corpos passeando: cabeça, pernas, rumo e escorregão; reprova se deformar
-node prova/corpo3d/mede.cjs                  # juntas, ossos e patas, sem navegador
-node prova/roteiro.cjs saida.png '[...]'     # tira de quadros de uma cena, com tempo simulado
-node prova/corpo3d/poses.cjs saida.png '{}'  # um bicho em qualquer pose e ângulo
-node prova/cena.cjs saida.png 8 --todas '{"recorte":"pet"}'       # as 48 combinações
-node previa/monta.cjs && node prova/previa.cjs pasta claro        # a prévia com toque de verdade: claro, escuro, roupa, deitado, queda
-node prova/testa-modelo.cjs                  # regras da loja, dado antigo e volta à versão anterior
-node prova/recorte.cjs                       # peças do cartão = ilustração (reprova acima de 1%)
-```
+## Refazer a arte
 
-Dentro do aplicativo de verdade, com o pacote pronto (aluno, professor, 3D e o que já existia no 1.12.412):
-
-```
-node equipe/testes/navegador/pet-3d-413/pet-3d-chrome.cjs <pacote.agenda.json>
-node equipe/testes/navegador/pet-jogavel-412/pet-jogavel-chrome.cjs <pacote.agenda.json>
-xvfb-run -a /usr/bin/python3 equipe/testes/navegador/pet-jogavel-412/pet-jogavel-webkit.py <pacote.agenda.json>
-```
-
-`node prova/paginas.cjs <pasta>` monta as páginas com o que está nesta pasta, sem gerar pacote: `PAGINAS=<pasta>` nos dois testes do Chrome.
-
-Precisam do Playwright (`export NODE_PATH=$(npm root -g)`). Usam placa de vídeo simulada: não medem a fluidez nem substituem o celular.
-
-## Refazer comidas, acessórios e esqueletos do cartão
-
-Os arquivos temporários ficam em `arte/tmp/`, fora do git.
+Só é preciso para mudar a arte. Os arquivos temporários ficam em `arte/tmp/`, fora do git.
 
 ```
 node arte/extrai.cjs                                    # tira as ilustrações do pacote de referência
@@ -106,3 +47,14 @@ node arte/gera-rigs.cjs                                 # dados/rigs.json
 ```
 
 `embala.py` lê todos os renders de `arte/tmp/render`: gere todos antes, ou os que faltarem somem de `figuras.json`.
+
+## Testes
+
+```
+node tools/pet-jogavel/prova/testa-modelo.cjs           # regras da loja, dado antigo e volta à versão anterior
+node tools/pet-jogavel/prova/recorte.cjs                # peças montadas = ilustração (reprova acima de 1%)
+node equipe/testes/navegador/pet-jogavel-412/pet-jogavel-chrome.cjs <pacote>
+xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 equipe/testes/navegador/pet-jogavel-412/pet-jogavel-webkit.py <pacote>
+```
+
+Os testes de navegador precisam do Playwright (`export NODE_PATH=$(npm root -g)`) ou do WebKitGTK. Usam placa de vídeo simulada: não medem a fluidez nem substituem o celular.

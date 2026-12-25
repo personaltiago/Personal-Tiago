@@ -179,7 +179,7 @@ const CADEIA = [
   // Gerado pelo Claude (24/12/2026, tools/gerar-413.cjs): a referência 1.12.412 com o pet do jogo em 3D (tools/pet-jogavel/). Pacote completo porque
   // nasce um bloco (ap-pet-corpos, em cadastro.html) e porque o site dos alunos só publica pacote completo. Só index.html e cadastro.html mudam.
   // Proposta para o Tiago revisar.
-  ['1.12.413', 'AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json', '2ebcc63ff82523efe97f98b8e1f051f623b81df6aa25002bf7632405e931ca2d', 'main'],
+  ['1.12.413', 'AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json', 'b5a3b8cc920dd4ff3e8a4ca76d42a7ac0303be99658ca3f887a1df005c1cfbac', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

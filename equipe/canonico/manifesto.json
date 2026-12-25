@@ -2153,12 +2153,12 @@
    "versao": "1.12.413",
    "sequencia": 519,
    "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
-   "sha256": "2ebcc63ff82523efe97f98b8e1f051f623b81df6aa25002bf7632405e931ca2d",
+   "sha256": "b5a3b8cc920dd4ff3e8a4ca76d42a7ac0303be99658ca3f887a1df005c1cfbac",
    "origem": "main",
    "titulo": "Pet em 3D",
    "status": {
-    "proposto": "sim: Claude, 24/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto): aponta para onde anda, vira em curva e mantém a forma no pulo. Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, a loja, as moedas e a roupa do cartão são as da 1.12.412. Pedido do Tiago: \"faça análise pode ser uma análise detalhada para fazer um 3D bom\" e \"pode montar a 1.12.413 com o pet em 3D\". 23.954.312 bytes, SHA-256 2ebcc63ff82523efe97f98b8e1f051f623b81df6aa25002bf7632405e931ca2d. Gerador tools/gerar-413.cjs.",
-    "aprovado": "não: o Tiago aprovou montar para revisar (24/12/2026); falta aprovar o merge e a assinatura.",
+    "proposto": "sim: Claude, 24 e 25/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518 e refeito no mesmo rascunho com os corpos que o Tiago aprovou na demonstração. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto; 16 pelagens): anda, come no prato, busca a bola que o dedo joga e veste as peças da loja em 3D. Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, a loja, os preços, as moedas e a roupa do cartão são os da 1.12.412. Pedidos do Tiago: \"pode montar a 1.12.413 com o pet em 3D\" e, sobre os corpos novos, \"Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro\". 24.063.749 bytes, SHA-256 b5a3b8cc920dd4ff3e8a4ca76d42a7ac0303be99658ca3f887a1df005c1cfbac. Gerador tools/gerar-413.cjs.",
+    "aprovado": "não: o Tiago aprovou corpos, movimento, ambientes e bola na demonstração (24/12/2026) e pediu para completar; falta ver o jogo completo e aprovar o merge e a assinatura.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
     "instalado": "não.",
@@ -10996,21 +10996,21 @@
      "id": "ap-pet-jogo",
      "area": "geral",
      "antes": "4954274dc4f66320bee64b1ae86b6108459e5cd505e40ec274d8c76f7b85a625",
-     "depois": "a7c5141ca71960bfddc2c8f85ee67829979128815725c1d43b8c7a5d119c50cb"
+     "depois": "c88766d6bd2ddff01bb7b9fe650ee4b1c36e26c4f50d9f44a3c51c8a7cd9cca1"
     },
     {
      "pagina": "cadastro.html",
      "id": "ap-pet-jogo-runtime",
      "area": "geral",
      "antes": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
-     "depois": "37ee7af1183f85d2c39b04477a8f198911cdc8bc42721da54aa3ee2e34e84e2b"
+     "depois": "976b78da36cf319b4a5ccfded1900749cba793d3f87264bb3365683959fb0f61"
     },
     {
      "pagina": "cadastro.html",
      "id": "ap-pet-corpos",
      "area": "geral",
      "antes": null,
-     "depois": "bd1eed69f0293dc92093b6be224e13da9fe524a6f012684bdb9a267303a477f7"
+     "depois": "894bcd6ab68b2b5c969d5cc4e061dd237f7e1b81ec825f1e7b4be2bd6b1d2c1c"
     },
     {
      "pagina": "cadastro.html",

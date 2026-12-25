@@ -14,9 +14,10 @@
   window.claude?.hot?.snapshot?.(() => v);
   const pelo = () => M.color(v.pet).id, especie = () => v.pet.species;
   const claro = () => { const t = document.documentElement.dataset.theme; return t ? t === 'light' : matchMedia('(prefers-color-scheme: light)').matches; };
-  const corpo = async () => { const e = especie(), f = v.fase; await arquivo('corpo-' + e); return CORPOS[e][f]; };
+  // o filhote de capivara do aplicativo está sentado; para andar ele usa o corpo do adolescente, menor e com a cabeça maior
+  const corpo = () => { const capi = especie() === 'capybara' && v.fase === 'baby'; return {chave: especie() + '/' + (capi ? 'teen' : v.fase) + '/' + pelo(), tamanho: capi ? .72 : undefined, cabeca: capi ? 1.18 : undefined}; };
   const parado = () => especie() + '/' + v.fase + '/' + pelo(); // ilustração do cartão
-  const arte = async chave => { await arquivo('arte-' + especie()); const k = chave.split('/'); return ARTE[k[0]][k[1] + '/' + k[2]]; };
+  const arte = async chave => { await arquivo('arte-' + especie()); const k = chave.split('/'); return ARTE[k[0]][k[1] + '/' + k[2]]; }, foto = () => arte(corpo().chave);
 
   async function pinta() {
     const cor = v.cor, n = parseInt(cor.slice(1), 16), luz = ((n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) / 255;
@@ -52,9 +53,9 @@
   $('brincar').onclick = async () => {
     if (abrindo) return; abrindo = true; $('brincar').setAttribute('aria-busy', 'true');
     try {
-      await Promise.all([arquivo('figuras'), arquivo('lugares'), corpo()]);
+      await Promise.all([arquivo('esqueletos'), arquivo('figuras'), arquivo('lugares'), foto()]); const c = corpo();
       AP_PET_JOGO.abrir({
-        chave: parado(), corpo, figuras: FIGURAS, catalogo: M.catalog, cor: v.cor, claro: claro(), hoje, fundo: {id: v.pet.equipped.home, uri: LUGAR_FOTO[v.pet.equipped.home]},
+        ...c, rig: ESQUELETOS[c.chave], figuras: FIGURAS, catalogo: M.catalog, cor: v.cor, claro: claro(), hoje, imagem: foto, fundo: {id: v.pet.equipped.home, uri: LUGAR_FOTO[v.pet.equipped.home]},
         estado: () => v.pet, cuidado: () => v.cuidado, guardar(c) { v.cuidado = c; grava(); },
         aplicar(l) { let s = v.pet, r; const t = Date.now(); for (const [a, i] of l) { r = M.change(s, a, i, t); if (!r.ok) return r; s = r.state; } v.pet = s; grava(); return r; },
         vestiu: () => veste().catch(() => {}), fechou: pinta

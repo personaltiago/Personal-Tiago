@@ -1,36 +1,22 @@
 'use strict';
-// O que o pet leva para cadastro.html, já comprimido, em dois blocos inertes (gzip + base85, o mesmo formato das ilustrações que já moram lá):
-//   ap-pet-jogo-runtime  motor, esqueletos da camada de roupa do cartão e figuras (dados/pet-jogo-runtime.b85)
-//   ap-pet-corpos        os nove corpos 3D, um por linha: "especie/fase <base85>" (dados/pet-corpos.b85). Cada um é comprimido sozinho, para o
-//                        aplicativo abrir só o que vai entrar em cena. Por dentro: tamanho da ficha (4 bytes), ficha em JSON, malha.
-// As versões comprimidas ficam no repositório para o pacote sair igual em qualquer máquina: o zlib de cada versão do Node comprime de um jeito.
-// `runtime()` e `corpos()` conferem que elas são o conteúdo das fontes. Uso: node tools/pet-jogavel/app/empacota.cjs   (grava os dois .b85)
+// Junta motor, esqueletos e figuras num só arquivo e guarda a versão comprimida (dados/pet-jogo-runtime.b85), que vai para o bloco
+// ap-pet-jogo-runtime de cadastro.html. A versão comprimida fica no repositório para o pacote sair igual em qualquer máquina: o zlib de cada
+// versão do Node comprime de um jeito. `texto()` é sempre refeito das fontes, e `comprimido()` confere que os dois são o mesmo conteúdo.
+// Uso: node tools/pet-jogavel/app/empacota.cjs   (grava o .b85)
 const fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib'), assert = require('node:assert/strict');
-const D = path.join(__dirname, '..'), RUNTIME = path.join(D, 'dados/pet-jogo-runtime.b85'), CORPOS = path.join(D, 'dados/pet-corpos.b85');
-const ORDEM = ['motor', 'gl', 'vestir', 'costura', 'objetos', 'camada', 'pintores', 'caras', 'mexe', 'traje', 'corpo', 'bicho', 'cena', 'tela'];
-const QUAIS = ['kitten', 'wolf', 'capybara'].flatMap(e => ['baby', 'teen', 'adult'].map(f => e + '/' + f));
-const le = (n, c) => fs.readFileSync(path.join(D, n), c), enxuga = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
+const D = path.join(__dirname, '..'), ALVO = path.join(D, 'dados/pet-jogo-runtime.b85'), ORDEM = ['motor', 'marcha', 'gl', 'vestir', 'costura', 'objetos', 'camada', 'cena', 'tela'];
+const enxuga = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
 function texto() {
-  const json = n => JSON.stringify(JSON.parse(le('dados/' + n, 'utf8')));
-  return '(function(){"use strict";\n' + ORDEM.map(n => enxuga(le('motor/' + n + '.js', 'utf8'))).join('\n') +
-    '\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,objetos:AP_PET_OBJETOS,rigs:' + json('rigs.json') + ',figuras:' + json('figuras.json') + '});\n})();';
+  const json = n => JSON.stringify(JSON.parse(fs.readFileSync(path.join(D, 'dados', n), 'utf8')));
+  return '(function(){"use strict";\n' + ORDEM.map(n => enxuga(fs.readFileSync(path.join(D, 'motor', n + '.js'), 'utf8'))).join('\n') +
+    '\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,rigs:' + json('rigs.json') + ',figuras:' + json('figuras.json') + '});\n})();';
 }
-function corpo(qual) { // a malha começa num múltiplo de 4 bytes, como os campos dela pedem
-  const n = 'dados/corpos/' + qual.replace('/', '_'); let f = JSON.stringify(JSON.parse(le(n + '.json', 'utf8'))); while (Buffer.byteLength(f) % 4) f += ' ';
-  const t = Buffer.alloc(4); t.writeUInt32LE(Buffer.byteLength(f)); return Buffer.concat([t, Buffer.from(f), le(n + '.bin')]);
-}
-// pagina: index.html, de onde vem o mesmo decodificador que o aplicativo usa
 function codec(pagina) { const t = /<script id="ap-mascot-asset-codec">([\s\S]*?)<\/script>/.exec(pagina)[1], m = {exports: {}}; new Function('module', 'globalThis', t)(m, {}); return m.exports; }
-const abre = (C, t) => zlib.gunzipSync(Buffer.from(C.decode(t))), VELHO = n => `dados/${path.basename(n)} não corresponde às fontes: rode node tools/pet-jogavel/app/empacota.cjs`;
-function runtime(pagina) { const t = fs.readFileSync(RUNTIME, 'utf8').trim(); assert.equal(abre(codec(pagina), t).toString('utf8'), texto(), VELHO(RUNTIME)); return t; }
-function corpos(pagina) {
-  const C = codec(pagina), t = fs.readFileSync(CORPOS, 'utf8'), l = t.split('\n').filter(Boolean).map(l => l.split(' ')); assert.deepEqual(l.map(q => q[0]), QUAIS, VELHO(CORPOS));
-  for (const [k, z] of l) assert(abre(C, z).equals(corpo(k)), VELHO(CORPOS) + ' (' + k + ')'); return '\n' + t; // começa e termina com quebra de linha: é por ela que o aplicativo acha cada corpo
+function comprimido(pagina) { // pagina: index.html, de onde vem o mesmo decodificador que o aplicativo usa
+  const b = fs.readFileSync(ALVO, 'utf8').trim(), t = zlib.gunzipSync(Buffer.from(codec(pagina).decode(b))).toString('utf8'); assert.equal(t, texto(), 'dados/pet-jogo-runtime.b85 não corresponde às fontes: rode node tools/pet-jogavel/app/empacota.cjs'); return b;
 }
-module.exports = {texto, corpo, runtime, corpos, ORDEM, QUAIS};
+module.exports = {texto, comprimido, ORDEM};
 if (require.main === module) {
-  const pagina = require('../prova/artes.cjs').pagina('index.html'), C = codec(pagina), t = texto(); new (require('node:vm').Script)(t);
-  const fecha = b => { const z = zlib.gzipSync(b, {level: 9, memLevel: 9}); z[9] = 255; return C.encode(new Uint8Array(z)); }; // sistema "desconhecido" no cabeçalho
-  fs.writeFileSync(RUNTIME, fecha(Buffer.from(t)) + '\n'); fs.writeFileSync(CORPOS, QUAIS.map(q => q + ' ' + fecha(corpo(q)) + '\n').join(''));
-  runtime(pagina); corpos(pagina); console.log('motor', t.length, '→', fs.statSync(RUNTIME).size, '| corpos', QUAIS.reduce((a, q) => a + corpo(q).length, 0), '→', fs.statSync(CORPOS).size);
+  const t = texto(); new (require('node:vm').Script)(t); const {pagina} = require('../prova/artes.cjs'), z = zlib.gzipSync(Buffer.from(t), {level: 9, memLevel: 9}); z[9] = 255; // sistema "desconhecido" no cabeçalho
+  fs.writeFileSync(ALVO, codec(pagina('index.html')).encode(new Uint8Array(z)) + '\n'); comprimido(pagina('index.html')); console.log('fonte', t.length, 'gzip', z.length, 'base85', fs.statSync(ALVO).size);
 }

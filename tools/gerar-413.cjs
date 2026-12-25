@@ -1,18 +1,18 @@
 'use strict';
-// Gera o pacote completo 1.12.413/519 (sem assinatura): a REFERÊNCIA 1.12.412/518 com o pet do jogo em 3D (tools/pet-jogavel/app/aplica.cjs).
+// Gera o pacote completo 1.12.413/519 (sem assinatura): a REFERÊNCIA 1.12.412/518 com o pet do jogo em 3D (tools/pets-3d/app/aplica.cjs).
 // É pacote completo porque nasce um bloco (ap-pet-corpos em cadastro.html), que uma correção por área não cria, e porque o site dos alunos só
 // publica pacote completo. Mudam só index.html (ap-pet-jogo) e cadastro.html; professor.html e avaliacoes.html saem iguais.
 // Uso: node tools/gerar-413.cjs [--conferir]
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
-const L = require('../equipe/canonico/lib.cjs'), {aplica} = require('./pet-jogavel/app/aplica.cjs');
+const L = require('../equipe/canonico/lib.cjs'), {aplica} = require('./pets-3d/app/aplica.cjs');
 const VERSAO = '1.12.413', SEQUENCIA = 519, NOME = 'AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json';
 const m = L.lerJson(path.join(L.RAIZ, 'equipe/canonico/manifesto.json'));
 const REF = {arquivo: 'AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json', versao_efetiva: '1.12.412', sequencia_efetiva: 518};
 const base = L.referenciaEfetiva({...m, referencia: {...REF, sha256: m.pacotes.find(p => p.arquivo === REF.arquivo).sha256}});
 assert(!base.agendaSignature); assert.equal(base.version, REF.versao_efetiva);
 const MOTIVOS = {
-  'index.html|ap-pet-jogo': 'O jogo abre com o corpo 3D do bicho na fase em que ele está, em vez da ilustração recortada. Sai o remendo que punha o filhote de capivara no corpo da adolescente: agora ele tem o dele. Compras, comida, fome, alegria, roupa do cartão, botão voltar e troca de conta não mudam.',
-  'cadastro.html|ap-pet-jogo-runtime': 'Bloco inerte (dados comprimidos). O motor passa a desenhar, mover, vestir e iluminar corpos 3D: o pet aponta para onde anda, vira em curva e mantém a forma no pulo. A camada de roupa do cartão da tela inicial sai igual à da 1.12.412 (conferida no teste).',
+  'index.html|ap-pet-jogo': 'Ao tocar em Brincar, o jogo abre com o corpo 3D do bicho na fase e na pelagem em que ele está, em vez da ilustração recortada. Sai o remendo que punha o filhote de capivara no corpo da adolescente: agora ele tem o dele. Moedas, compras, fome, alegria, roupa do cartão, botão voltar, troca de conta e painel do professor seguem pelo mesmo caminho de antes.',
+  'cadastro.html|ap-pet-jogo-runtime': 'Bloco inerte (dados comprimidos). Entra o motor 3D (tools/pets-3d): corpos esculpidos, pelagens, roupas, comidas e brinquedos em 3D, os seis ambientes com a mesma arte, movimento próprio, bola que se segura e se joga com o dedo. A camada de roupa do cartão da tela inicial é o mesmo código da 1.12.412, com o mesmo resultado (conferido peça por peça no teste).',
   'cadastro.html|ap-pet-corpos': 'Bloco novo, inerte (dados comprimidos, no mesmo formato das ilustrações que já moram nesta página): os nove corpos 3D, três bichos em três fases. O aplicativo só abre o que vai entrar em cena.',
   ['cadastro.html|' + L.FORA]: 'Só a etiqueta de abertura e de fechamento do bloco novo desta página; nenhuma outra marcação mudou.'
 };
@@ -25,12 +25,12 @@ for (const p of ['professor.html', 'avaliacoes.html']) assert.equal(files[p], ba
 for (const a of alteracoes) assert(a.motivo = MOTIVOS[a.pagina + '|' + a.id], a.id); assert.equal(alteracoes.length, Object.keys(MOTIVOS).length);
 const pacote = {...base, version: VERSAO, sequence: SEQUENCIA,
   notes: 'Pet em 3D:\n' +
-    '• Ao tocar em Brincar, o pet aparece em 3D, com frente, costas, lados e vista de cima. Ele aponta para onde anda e vira em curva.\n' +
-    '• No pulo, na corrida e na virada o corpo mantém a forma, e a cabeça, o tamanho.\n' +
-    '• Cada bicho tem corpo próprio como filhote, adolescente e adulto.\n' +
-    '• Em Roupas, arraste o dedo para girar o pet e ver a peça por todos os lados.\n' +
-    'A pose escolhida continua na tela inicial. Moedas, compras, roupas e fases não mudam.',
-  update: {category: 'general', title: 'Pet em 3D', summary: 'Ao brincar, o pet aparece em 3D, de todos os ângulos, e mantém a forma ao andar, virar e pular.'},
+    '• Ao tocar em Brincar, o pet aparece em 3D, com corpo próprio como filhote, adolescente e adulto, e em todas as pelagens.\n' +
+    '• Ele anda, corre, senta, deita, dorme e se espreguiça por conta própria. Toque no gramado para chamar e passe o dedo para fazer carinho.\n' +
+    '• Bola: segure com o dedo e jogue para qualquer lado; ele busca, morde e traz.\n' +
+    '• Comidas, brinquedos e roupas da loja também em 3D. Em Roupas, arraste o dedo para girar o pet e ver a peça por todos os lados.\n' +
+    'A pose escolhida continua na tela inicial. Moedas, preços, compras e fases não mudam.',
+  update: {category: 'general', title: 'Pet em 3D', summary: 'Ao brincar, o pet aparece em 3D: anda, come, veste as roupas da loja e busca a bola que você jogar.'},
   files};
 const json = JSON.stringify(pacote), alvo = path.join(L.RAIZ, NOME);
 assert(Buffer.byteLength(json) + 2048 < 24 * 1024 * 1024, 'acima de 24 MiB: o fluxo de assinatura e a tela "Publicar para os alunos" recusam'); // 2 KB para a assinatura
@@ -42,9 +42,9 @@ if (require.main === module) {
     assert.equal(m.referencia.arquivo, REF.arquivo, 'a referência mudou: refaça a autorização');
     fs.writeFileSync(path.join(L.RAIZ, `equipe/canonico/alteracoes-autorizadas/${VERSAO}.json`), JSON.stringify({versao: VERSAO, sequencia: SEQUENCIA, titulo: pacote.update.title,
       base: {referencia: m.referencia.id, impressao: m.referencia.impressao},
-      pedido: 'Tiago, 24/12/2026, sobre o jogo da 1.12.412: "os animais às vezes faz os movimentos estranhos então eu quero que você analise bem [...] para fazer um 3D bom entendeu o animal óleo de frente para mim tem hora que ele fica andando de lado então você tem que fazer os outros ângulos de frente lá por cima entendeu e quando ele for pular para ele perder o formato você tem sempre que tirar a medida do da cabeça". Depois de ver a prévia: "tá ficando muito bom" e "pode montar a 1.12.413 com o pet em 3D".',
-      aprovado_por: 'Tiago, 24/12/2026: "pode montar a 1.12.413 com o pet em 3D", para revisar antes de assinar. Mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.',
-      observacao: 'Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações da capivara, do gato e do lobo são as mesmas da 1.12.412, conferidas uma a uma no teste (148 desenhos), e continuam no cartão com a pose escolhida; o corpo 3D só entra na tela de brincar. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro. Moedas, compras e roupa vestida seguem no mesmo dado do pet, sem campo novo.',
+      pedido: 'Tiago, 24/12/2026, sobre o jogo da 1.12.412: "os animais às vezes faz os movimentos estranhos então eu quero que você analise bem [...] para fazer um 3D bom"; "pode montar a 1.12.413 com o pet em 3D"; sobre a primeira versão em 3D: "eu queria que da sua melhorada nos modelos 3D esses fios estão muito estranho [...] eu quero uns padrão dos modelos dos bonecos em 3D naquele padrão lá"; sobre a segunda, na demonstração: "ficou bom uns boneco ficou top [...] quando eles estiverem parado não tem necessidade dele ficarem mexendo as patas [...] aqueles ambientes que você fez estavam perfeitos não precisam mexer nele [...] eu seguisse para a bola no dia de jogar ela para um lado para o outro"; e, depois desses acertos: "Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro".',
+      aprovado_por: 'Tiago, 24/12/2026, aprovou os corpos, o movimento, os ambientes e a bola na demonstração ("Nossa ficou perfeito") e pediu para completar com o que o jogo já tinha. O pacote é para revisar: a tela completa dentro do aplicativo ainda precisa do aval visual dele. Mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.',
+      observacao: 'Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações da capivara, do gato e do lobo são as mesmas da 1.12.412, conferidas uma a uma no teste (148 desenhos), e continuam no cartão com a pose escolhida; o corpo 3D só entra na tela de brincar. A arte dos seis ambientes é a do aplicativo, sem alteração. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro. Moedas, compras e roupa vestida seguem no mesmo dado do pet, sem campo novo; a qualidade de imagem em que o aparelho parou fica só no aparelho, junto da fome e da alegria.',
       gerador: 'tools/gerar-413.cjs sobre a referência 1.12.412/518',
       alteracoes, remocoes: [], reversoes: []}, null, 2) + '\n');
   }
