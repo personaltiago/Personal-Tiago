@@ -30,7 +30,7 @@ const AP_PET_LUGAR = (() => {
   // do centro do corpo até a ponta do focinho: de lado, na beira da ilustração, a cabeça inteira continua na tela (a câmera não passa da borda)
   const FOCINHO = {capybara: {baby: 2.15, teen: 2.12, adult: 2.65}, wolf: {baby: 2.02, teen: 2.05, adult: 2.35}, kitten: {baby: 1.72, teen: 1.70, adult: 1.95}};
   // do centro do corpo até a bola quando ele morde: a bola nunca para mais longe do que isto da beira
-  const ALCANCE = {capybara: {baby: 1.52, teen: 1.57, adult: 1.95}, wolf: {baby: 1.81, teen: 1.76, adult: 2.06}, kitten: {baby: 1.58, teen: 1.50, adult: 1.79}};
+  const ALCANCE = {capybara: {baby: 1.52, teen: 1.57, adult: 1.95}, wolf: {baby: 1.81, teen: 1.76, adult: 2.06}, kitten: {baby: 1.58, teen: 1.55, adult: 1.86}};
 
   // corpo: distância do centro do pet até a borda. O centro anda até `m` unidades para dentro do limite
   function estudio(R, corpo) {
@@ -59,7 +59,8 @@ const AP_PET_LUGAR = (() => {
       // quanto falta até a borda naquela direção. Quem já está de fora (a tela mudou de tamanho e a área encolheu) pode andar para dentro
       sobra(x, z, dx, dz) { let s = 0; const fora = q => { const [u, v] = naArte(x + dx * q, z + dz * q), [U, V] = prende(u, v, -.25); return hypot(U - u, V - v); }, f0 = fora(0); if (f0) return fora(.1) < f0 ? 5 : 0; while (s < 5 && !fora(s + .35)) s += .35; if (s < 5) for (let p = .175; p > .01; p /= 2) if (!fora(s + p)) s += p; /* afina: em degraus de .35 ele pararia de uma vez */ return s; },
       ponto(entre) { const v = entre(v0 + .02, max(v0 + .03, min(v1, vb - PATAS * ku(v1))) - .01), [e, d] = faixa(v); return noMundo(entre(e + .03, d - .03), v); },
-      prende(b) { const [u, v] = naArte(b.x, b.z), V = lim(v, v0, max(v0 + .04, min(v1 + .015, vb - b.r * ku(v1) * .75))), [e, d] = faixa(V), U = lim(u, max(e - .02, alc * ku(V)), min(d + .02, 1.5 - alc * ku(V))); if (U === u && V === v) return; [b.x, b.z] = noMundo(U, V); if (V > v) b.vz = abs(b.vz) * .25; else if (V < v) b.vz = -abs(b.vz) * .25; if (U > u) b.vx = abs(b.vx) * .22; else if (U < u) b.vx = -abs(b.vx) * .22; },
+      prende(b) { const [u, v] = naArte(b.x, b.z), V = lim(v, v0, max(v0 + .04, min(v1 + .015, vb - b.r * ku(v1) * .75))), [e, d] = faixa(V), U = lim(u, max(e - .02, alc * ku(V)), min(d + .02, 1.5 - alc * ku(V))); if (U !== u || V !== v) { [b.x, b.z] = noMundo(U, V); if (V > v) b.vz = abs(b.vz) * .25; else if (V < v) b.vz = -abs(b.vz) * .25; if (U > u) b.vx = abs(b.vx) * .22; else if (U < u) b.vx = -abs(b.vx) * .22; }
+        const [px, pz] = dentro(b.x, b.z), dx = b.x - px, dz = b.z - pz, q = hypot(dx, dz), m = ALCANCE[especie][fase] + .04; if (q > m) { const nx = dx / q, nz = dz / q, k = b.vx * nx + b.vz * nz; b.x = px + nx * m; b.z = pz + nz * m; if (k > 0) { b.vx -= 1.25 * k * nx; b.vz -= 1.25 * k * nz; } } }, // no canto, longe de duas beiras ao mesmo tempo, a boca também tem de alcançar
       entrega(u) { const [x, z] = u === undefined ? [fx, fz] : noMundo(lim(u, c.frente[0] - .12, c.frente[0] + .12), c.frente[1]); return {x, z, psi: 0}; }
     };
   }

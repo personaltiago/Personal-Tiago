@@ -27,11 +27,13 @@ Sem navegador, em tempo simulado:
 node prova/alma.cjs 10 1 [corpo]          # comportamento: 10 minutos, sorteio 1; patas, borda do gramado, chamado, celular girado
 node prova/mesa.cjs 8 1 60 [corpo]        # comida: 8 pratos por ambiente, sorteio 1, 60 quadros por segundo
 node prova/bola.cjs 40 1 60 [corpo] [ball|basket|beach|yarn]
+node prova/beira.cjs [corpo] 5            # bola parada em todo o gramado, nas beiras e nos cantos, com o celular em pé e deitado
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
 ```
 No navegador, com a demonstração (depois de `demo/monta.cjs`):
 ```
 node prova/tudo.cjs 1 pasta/              # repetição 1 de todas as partes, duas por vez
+node prova/encaixe.cjs [telas: 0,1…9]     # 10 telas × 9 corpos × 6 ambientes × 3 gavetas: o pet inteiro na parte livre
 node prova/demo.cjs bola 3 wolf           # uma parte só: gestos, vida, bola, comida, roupas, loja, trocas, casas, quedas, telas, girar, antigo, rede
 xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 prova/webkit.py 3
 ```
