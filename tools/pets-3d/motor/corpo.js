@@ -261,11 +261,11 @@ void main(){vec3 n=normalize(Nn),c=normalize(C-n*dot(n,C)),b=cross(n,c);float h=
       const p = prog('bola', VS_BOLA, FS_BOLA, ['p']), u = p.u; g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.depthMask(true); g.disable(g.BLEND); g.useProgram(p.p); geral(u, e); g.uniform4f(u.b, pos[0], pos[1], pos[2], raio); g.uniform3fv(u.G, G); g.uniform2f(u.gi, Math.cos(giro), Math.sin(giro)); g.uniform1f(u.chaoY, noChao); liga([[esf.p, 3]]); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, esf.f); g.drawElements(g.TRIANGLES, esf.n, g.UNSIGNED_SHORT, 0); g.disable(g.DEPTH_TEST); return esf.n / 3;
     }
     // pede a compilação sem esperar por ela. Antes do pet: o que o primeiro quadro usa; depois dele, o que a gaveta e o prato vão usar
-    const pedir = (k, vs, fs, at) => { if (!P[k] && !pedidos[k]) pedidos[k] = pede(g, vs, fs, at); };
+    const pedir = (k, vs, fs, at) => { if (!P[k] && !pedidos[k]) pedidos[k] = pede(g, vs, fs, at); }, junto = g.getExtension('KHR_parallel_shader_compile'), feito = k => !!P[k] || !!pedidos[k] && (!junto || g.getProgramParameter(pedidos[k].p, junto.COMPLETION_STATUS_KHR)); // feito: já dá para usar sem parar a tela esperando a compilação
     function adianta(especie) { pedir('pinta-' + especie, VS_PINTA, PINTA0 + pintores[especie] + PINTA1, ['t', 'p', 'c', 'a', 'e', 'q', 'g']); pedir('z0', VS_Z0, FS_Z, ['p', 'n', 'g']); pedir('ao', VS_AO, FS_AO, ['t', 'p', 'n', 'g']); pedir('junta', VS_TELA, FS_JUNTA, ['p']); pedir('cobre', VS_TELA, FS_COBRE, ['p']); pedir('z', VS_Z, FS_Z, ['p', 'o', 'w']); pedir('pele', VS, FS, ['p', 'n', 'c', 't', 'o', 'w', 'k', 'r']); pedir('olho', VS_OLHO, FS_OLHO, ['p', 't', 'n', 'c', 'r']); pedir('chao', VS_CHAO, FS_CHAO, ['p']); }
     const PECAS = [2, 1, 4, 'bola']; function adiantaPeca() { const G = PECAS.shift(); if (G === 'bola') pedir('bola', VS_BOLA, FS_BOLA, ['p']); else if (G) pedir('peca' + G, VS_PECA, fsPeca(G), AT_PECA); return PECAS.length > 0; }
-    return {adianta, adiantaPeca, carrega, solta, pinta, veste, despe, pecas, soltos, peca, largaPeca, sombra, desenha, chao, bola, quad, liga, prog, conta: o => ({triangulos: (o.opaco + o.d.no) / 3, vertices: o.d.n, desenhos: 2})};
+    return {adianta, adiantaPeca, pedir, feito, carrega, solta, pinta, veste, despe, pecas, soltos, peca, largaPeca, sombra, desenha, chao, bola, quad, liga, prog, geral, conta: o => ({triangulos: (o.opaco + o.d.no) / 3, vertices: o.d.n, desenhos: 2})};
   }
-  return {criar, expande, solar, canto: cantoDe, NOSSOS};
+  return {criar, expande, solar, canto: cantoDe, NOSSOS, LUZ, RUIDO};
 })();
 if (typeof module === 'object' && module.exports) module.exports = AP_PET_CORPO;

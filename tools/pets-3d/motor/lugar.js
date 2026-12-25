@@ -24,9 +24,9 @@ const AP_PET_LUGAR = (() => {
     'home-cabin': {sol: [-.80, .52, .10], corSol: [1.42, 1.03, .62], ceu: [.41, .42, .49], chao: [.28, .29, .15], frente: [.41, .38, .35], tom: [1.01, .985, .955, 1], corSombra: [.040, .056, .020], escuro: .92},
     'home-night': {sol: [-.52, .78, .06], corSol: [.37, .49, .82], ceu: [.112, .158, .285], chao: [.045, .072, .072], frente: [.245, .172, .115], deOnde: [.78, .26, .56], tom: [1, 1, 1.01, 1], corSombra: [.006, .014, .020], escuro: .92}
   };
-  // PATAS: quanto as patas da frente avançam para quem olha, com ele de frente
+  // PATAS: quanto as patas da frente avançam para quem olha, com ele de frente e de pé. RECUO: o que falta quando ele deita ou se espreguiça de frente, para elas nunca ficarem atrás da barra
   // tamanho de cada espécie e fase, em alturas da ilustração; uma unidade do corpo vale 1/5,12 dele
-  const PATAS = .82, TAMANHO = {kitten: .325, wolf: .335, capybara: .325}, FASE = {baby: .74, teen: .88, adult: 1}, LONGE = .80, PERTO = 1.14;
+  const PATAS = .82, RECUO = {baby: 0, teen: .14, adult: .25}, TAMANHO = {kitten: .325, wolf: .335, capybara: .325}, FASE = {baby: .74, teen: .88, adult: 1}, LONGE = .80, PERTO = 1.14;
   // do centro do corpo até a ponta do focinho: de lado, na beira da ilustração, a cabeça inteira continua na tela (a câmera não passa da borda)
   const FOCINHO = {capybara: {baby: 2.15, teen: 2.12, adult: 2.65}, wolf: {baby: 2.02, teen: 2.05, adult: 2.35}, kitten: {baby: 1.72, teen: 1.70, adult: 1.95}};
   // do centro do corpo até a bola quando ele morde: a bola nunca para mais longe do que isto da beira
@@ -55,7 +55,7 @@ const AP_PET_LUGAR = (() => {
     let vb = 9; const [fx, fz] = noMundo(...c.frente); // vb: até que linha da ilustração a barra de baixo deixa ver; as patas da frente e a bola ficam acima dela
     return {
       id, casa: c, luz: LUZ[id], un, al, F, D, vm, hz, ku, naArte, noMundo, faixa, dentro, alcance: 4.2, forca: 1, mostra: true, centro: noMundo((a[1][1] + a[1][2]) / 2, vm),
-      vista(v) { const mudou = abs(v - vb) > .002; vb = v; return mudou; },
+      vista(v) { v -= RECUO[fase] * ku(v1); const mudou = abs(v - vb) > .002; vb = v; return mudou; },
       // quanto falta até a borda naquela direção. Quem já está de fora (a tela mudou de tamanho e a área encolheu) pode andar para dentro
       sobra(x, z, dx, dz) { let s = 0; const fora = q => { const [u, v] = naArte(x + dx * q, z + dz * q), [U, V] = prende(u, v, -.25); return hypot(U - u, V - v); }, f0 = fora(0); if (f0) return fora(.1) < f0 ? 5 : 0; while (s < 5 && !fora(s + .35)) s += .35; if (s < 5) for (let p = .175; p > .01; p /= 2) if (!fora(s + p)) s += p; /* afina: em degraus de .35 ele pararia de uma vez */ return s; },
       ponto(entre) { const v = entre(v0 + .02, max(v0 + .03, min(v1, vb - PATAS * ku(v1))) - .01), [e, d] = faixa(v); return noMundo(entre(e + .03, d - .03), v); },
@@ -69,17 +69,19 @@ const AP_PET_LUGAR = (() => {
   // atrás da gaveta a tela passa um pouco da borda: ali o gramado se repete espelhado, sem emenda
   // a ilustração tem 640 px de altura e a tela até 1.800: amplia com borda firme (Catmull-Rom) e devolve textura fina ao gramado, em perspectiva
   const VS_CENA = `attribute vec2 p;uniform vec4 r;varying vec2 v_;void main(){v_=r.xy+vec2(p.x*.5+.5,.5-p.y*.5)*r.zw;gl_Position=vec4(p,0.,1.);}`;
-  const FS_CENA = `precision highp float;varying vec2 v_;uniform sampler2D s;uniform vec4 luz;uniform vec2 px;uniform vec3 gr;
+  // com o abajur aceso a mesma ilustração anoitece (nt: cor da noite e quanto dela) e recebe a luz dele no gramado (fo: onde ele está na ilustração, alcance e força). Apagado, nada muda: a ilustração sai como veio
+  const NOITE = `uniform vec4 nt,fo;vec3 noite(vec3 r,vec2 v){if(nt.w<=0.&&fo.w<=0.)return r;vec3 l=pow(max(r,0.),vec3(2.2));vec2 d=vec2((v.x-fo.x)*1.5,(v.y-fo.y)*mix(1.25,2.3,step(fo.y,v.y)))/fo.z;float f=fo.w/(1.+dot(d,d)*6.5)*smoothstep(2.5,.5,length(d));l=mix(l,l*nt.rgb,nt.w)+l*vec3(1.,.60,.27)*f;return pow(l,vec3(1./2.2));}`;
+  const FS_CENA = `precision highp float;varying vec2 v_;uniform sampler2D s;uniform vec4 luz;uniform vec2 px;uniform vec3 gr;` + NOITE + `
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){vec2 v=1.-abs(1.-v_),w0=v*px,c=floor(w0-.5)+.5,f=w0-c,a=f*(-.5+f*(1.-.5*f)),b=1.+f*f*(-2.5+1.5*f),d=f*(.5+f*(2.-1.5*f)),e=f*f*(-.5+.5*f),m=b+d,o=(c+d/m)/px,i=(c-1.)/px,j=(c+2.)/px;
 vec3 r=texture2D(s,vec2(o.x,i.y)).rgb*m.x*a.y+texture2D(s,vec2(i.x,o.y)).rgb*a.x*m.y+texture2D(s,o).rgb*m.x*m.y+texture2D(s,vec2(j.x,o.y)).rgb*e.x*m.y+texture2D(s,vec2(o.x,j.y)).rgb*m.x*e.y;
 float w=m.x*a.y+a.x*m.y+m.x*m.y+e.x*m.y+m.x*e.y;r=clamp(r/w,0.,1.);
 float g=v.y-gr.x;if(g>0.&&gr.z>0.){float z=1./(g+.10),l=dot(r,vec3(.3,.59,.11)),verde=smoothstep(-.02,.10,r.g-max(r.r*.86,r.b*1.05)),x=(v.x-.5)*z;vec2 e0=vec2(x*118.+z*9.,z*21.-x*13.),e1=vec2(x*232.-z*15.,z*37.+x*31.);float k=n(e0)*.58+n(e1+19.)*.42-.5;r*=1.+k*gr.z*verde*smoothstep(.02,.16,g)*(.55+.45*smoothstep(.1,.5,l));}
-gl_FragColor=vec4(r*luz.rgb,1.);}`;
+gl_FragColor=vec4(noite(r*luz.rgb,v),1.);}`;
   // tufo de capim na frente da pata: o recorte das folhas; a cor é a do próprio cenário no mesmo ponto da tela
   const VS_CAPIM = `attribute vec2 p;uniform vec4 q;uniform float z,vira;varying vec2 v;void main(){v=vec2(p.x*vira*.5+.5,.5-p.y*.5);gl_Position=vec4(q.xy+p*q.zw,z,1.);}`;
-  const FS_CAPIM = `precision highp float;varying vec2 v;uniform sampler2D s,cf;uniform vec4 r;uniform vec2 tm;void main(){float a=texture2D(s,v).a;vec2 q=r.xy+vec2(gl_FragCoord.x/tm.x,1.-gl_FragCoord.y/tm.y)*r.zw;vec3 c=texture2D(cf,q).rgb*(.80+.34*a*(1.-v.y));gl_FragColor=vec4(c,1.)*a;}`;
+  const FS_CAPIM = `precision highp float;varying vec2 v;uniform sampler2D s,cf;uniform vec4 r;uniform vec2 tm;` + NOITE + `void main(){float a=texture2D(s,v).a;vec2 q=r.xy+vec2(gl_FragCoord.x/tm.x,1.-gl_FragCoord.y/tm.y)*r.zw;vec3 c=texture2D(cf,q).rgb*(.80+.34*a*(1.-v.y));gl_FragColor=vec4(noite(c,q),1.)*a;}`;
   function tufo() { // máscara: 74 folhas, sempre as mesmas
     const w = 256, h = 128, t = document.createElement('canvas'); t.width = w; t.height = h; const g = t.getContext('2d'); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 74; i++) { const x = 10 + r() * (w - 20), p = 1 - Math.pow(abs(x / w - .5) * 2, 2.2), a = (26 + r() * 74) * p + 8, l = 2.6 + r() * 3.4, k = (r() - .5) * 26; g.globalAlpha = .72 + r() * .28; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - l, h); g.quadraticCurveTo(x - l * .6 + k * .3, h - a * .6, x + k, h - a); g.quadraticCurveTo(x + l * .8 + k * .3, h - a * .55, x + l, h); g.closePath(); g.fill(); }

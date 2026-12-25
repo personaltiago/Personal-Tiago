@@ -16,13 +16,14 @@ const AP_PET_JOGO = (() => {
     brinquedos: svg('<circle cx="12" cy="12" r="9"/><path d="M5.700 5.600c3.300 3.500 3.300 9.300 0 12.800M18.300 5.600c-3.300 3.500-3.300 9.300 0 12.800"/>'),
     roupas: svg('<path d="M8.600 3.500 3 6.600l1.800 4.300 2.200-.9v10.500h10V10l2.200.9L21 6.600l-5.600-3.100c-.5 1.700-1.800 2.600-3.400 2.600s-2.900-.9-3.400-2.600Z"/>'),
     tigela: svg('<path d="M3 10h18c0 4.300-2.300 7.400-5.300 8.500H8.300C5.300 17.400 3 14.300 3 10Z"/>', 2.2),
+    senta: svg('<path d="M12 5.500v12.500M6.500 12.500 12 18l5.500-5.500"/>', 2.1),
     amor: svg('<path d="M12 20S4.300 15.400 4.300 9.700A4.300 4.300 0 0 1 12 7.100a4.300 4.300 0 0 1 7.700 2.600C19.700 15.400 12 20 12 20Z"/>', 2.2)
   };
   const DE_LADO = '(max-height:560px) and (min-width:640px),(max-height:780px) and (min-width:900px)'; // celular deitado e janela de notebook: sobra largura e falta altura, então a gaveta abre à direita
   const CSS = `
-.apj{--j-a:#b5ed43;--j-ai:#161d10;--j-b:#b5ed43;--j-ch:rgba(19,23,24,.93);--j-pa:#232a2a;--j-tx:#f2f3ee;--j-mu:#b2bdb7;--j-li:#3d4642;position:fixed;inset:0;z-index:2147483200;overflow:hidden;background:#4f6a49 center/cover no-repeat;color:var(--j-tx);font:400 14px/1.35 Arial,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;animation:apj-entra .22s ease-out;transition:opacity .16s ease-in}
-.apj.some,.apj.saindo .apj-topo,.apj.saindo .apj-baixo,.apj.saindo .apj-recado,.apj.saindo .apj-balao{opacity:0!important;pointer-events:none;transition:opacity .16s ease-in}
-.apj.claro{--j-ch:rgba(250,251,247,.96);--j-pa:#e8ece3;--j-tx:#202720;--j-mu:#535f54;--j-li:#cad2c5}
+.apj{--j-a:#b5ed43;--j-ai:#161d10;--j-b:#b5ed43;--j-ch:rgba(19,23,24,.93);--j-pa:#232a2a;--j-tx:#f2f3ee;--j-mu:#b2bdb7;--j-li:#3d4642;--j-di:rgba(19,23,24,.60);--j-be:rgba(242,243,238,.26);position:fixed;inset:0;z-index:2147483200;overflow:hidden;background:#4f6a49 center/cover no-repeat;color:var(--j-tx);font:400 14px/1.35 Arial,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;animation:apj-entra .22s ease-out;transition:opacity .16s ease-in}
+.apj.some,.apj.saindo .apj-topo,.apj.saindo .apj-baixo,.apj.saindo .apj-recado,.apj.saindo .apj-balao,.apj.saindo .apj-canto{opacity:0!important;pointer-events:none;transition:opacity .16s ease-in}
+.apj.claro{--j-ch:rgba(250,251,247,.96);--j-pa:#e8ece3;--j-tx:#202720;--j-mu:#535f54;--j-li:#cad2c5;--j-di:rgba(250,251,247,.80);--j-be:rgba(32,39,32,.20)}
 .apj *{box-sizing:border-box}
 .apj:focus{outline:0}
 .apj [hidden]{display:none!important}
@@ -44,8 +45,8 @@ const AP_PET_JOGO = (() => {
 .apj-med b{display:block;height:100%;border-radius:3px;background:var(--m);transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .apj .apj-moedas{flex:none;display:flex;align-items:center;gap:6px;padding:0 13px 0 11px;font:700 15px/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
 .apj-moedas svg{width:19px;height:19px;color:var(--j-b)}
-.apj-recado{position:absolute;left:50%;top:calc(72px + env(safe-area-inset-top,0px));width:max-content;max-width:min(420px,calc(100% - 40px));margin:0;padding:10px 15px;font:700 13px/1.35 Arial,sans-serif;text-align:center;transform:translate(-50%,-6px);opacity:0;transition:opacity .18s,transform .18s;pointer-events:none}
-.apj-recado.ve{opacity:1;transform:translate(-50%,0)}
+.apj-recado{position:absolute;left:12px;right:68px;top:calc(72px + env(safe-area-inset-top,0px));width:fit-content;margin:0 auto;padding:10px 15px;font:700 13px/1.35 Arial,sans-serif;text-align:center;text-wrap:balance;transform:translateY(-6px);opacity:0;transition:opacity .18s,transform .18s;pointer-events:none}
+.apj-recado.ve{opacity:1;transform:none}
 .apj-espera{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:13px 18px;font:700 14px/1.3 Arial,sans-serif}
 .apj-espera i{width:18px;height:18px;border-radius:50%;border:2.500px solid var(--j-li);border-top-color:var(--j-b);animation:apj-gira .8s linear infinite}
 .apj .apj-espera button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--j-a);color:var(--j-ai);font-weight:700}
@@ -88,11 +89,28 @@ const AP_PET_JOGO = (() => {
 .apj-balao::before,.apj-balao::after{content:"";position:absolute;border-radius:50%;background:#faf6f1;border:1px solid #e5ded6}
 .apj-balao::before{width:13px;height:13px;left:3px;bottom:-8px}
 .apj-balao::after{width:7px;height:7px;left:-5px;bottom:-15px}
+.apj .apj-canto{position:absolute;display:grid;place-items:center;width:48px;height:48px;padding:4px;border-radius:50%;color:var(--j-tx);transition:opacity .2s,transform .16s,visibility 0s}
+.apj:not(.pronto) .apj-canto,.apj.aberta .apj-canto,.apj .apj-canto.cede{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,visibility 0s .16s}
+.apj .apj-senta,.apj .apj-guia{background:var(--j-di) content-box;transition:opacity .2s,transform .16s,background-color .16s,color .16s}
+.apj .apj-senta::before,.apj .apj-guia::before{content:"";position:absolute;inset:4px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--j-be)}
+.apj .apj-senta{right:calc(8px + env(safe-area-inset-right,0px));top:calc(68px + env(safe-area-inset-top,0px))}
+.apj .apj-guia{right:max(calc(22px + env(safe-area-inset-right,0px)),calc(50% - 190px));bottom:calc(86px + env(safe-area-inset-bottom,0px));touch-action:none}
+.apj-senta:active,.apj-guia:active{transform:scale(.93)}
+.apj .apj-senta[aria-pressed=true],.apj .apj-guia[aria-pressed=true]{background-color:var(--j-a);color:var(--j-ai)}
+.apj-senta svg{width:20px;height:20px;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.apj-senta[aria-pressed=true] svg{transform:rotate(180deg)}
+.apj-guia i{width:17px;height:17px;border-radius:50%;border:2.300px solid currentColor;transition:transform .18s}
+.apj-guia.foi i{transform:scale(.36)}
+.apj .apj-abajur{left:max(calc(8px + env(safe-area-inset-left,0px)),calc(50% - 200px));bottom:calc(78px + env(safe-area-inset-bottom,0px));width:76px;height:92px;padding:0;border-radius:18px;touch-action:manipulation}
+.apj .apj-abajur:focus-visible{outline-offset:-3px}
 .apj-coracao{position:absolute;left:0;top:0;pointer-events:none}
 .apj-leva{position:absolute;left:0;top:0;width:112px;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 7px rgba(10,18,8,.35))}
 @keyframes apj-entra{from{opacity:0}}
 @keyframes apj-gira{to{transform:rotate(360deg)}}
 @media ${DE_LADO}{.apj-baixo{flex-direction:row-reverse;align-items:flex-end}.apj .apj-doca{margin:0 auto}.apj .apj-doca button{min-width:76px;min-height:46px}.apj .apj-gaveta{max-width:min(520px,54vw)}}
+@media (max-height:580px) and (max-width:619px){.apj .apj-abajur{width:62px;height:76px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}.apj .apj-guia{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+@media (min-width:620px){.apj .apj-abajur{left:calc(10px + env(safe-area-inset-left,0px));bottom:0;width:78px;height:98px}.apj .apj-senta{top:calc(11px + env(safe-area-inset-top,0px))}.apj .apj-guia{right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(17px + env(safe-area-inset-bottom,0px))}.apj-recado{left:20px;right:20px;max-width:420px}}
+@media (min-width:620px) and (min-height:640px){.apj .apj-abajur{left:calc(18px + env(safe-area-inset-left,0px));width:112px;height:142px}.apj .apj-senta,.apj .apj-guia{width:56px;height:56px}.apj .apj-guia{bottom:calc(17px + env(safe-area-inset-bottom,0px))}.apj-senta svg{width:23px;height:23px}.apj-guia i{width:20px;height:20px}}
 @media (max-height:580px) and (max-width:639px){.apj .apj-doca button{min-height:46px}.apj .apj-carta{min-height:104px;padding:6px 6px 7px}.apj-fig{height:46px}.apj-fig img,.apj-fig canvas{max-height:46px}.apj-lista{padding-top:9px}.apj-acao{min-height:0;padding:7px 12px 9px}}
 @media (prefers-reduced-motion:reduce){.apj,.apj *{animation-duration:.01s!important;transition-duration:.01s!important}}`;
 
@@ -133,11 +151,12 @@ const AP_PET_JOGO = (() => {
 <header class="apj-topo"><button type="button" class="apj-chapa apj-fecha" aria-label="Sair da brincadeira">${DES.fecha}</button><div class="apj-chapa apj-placa"><strong>${escapa(nome())}</strong><div class="apj-meds">${med('barriga', 'Barriguinha', DES.tigela, '#eaa23a')}${med('alegria', 'Alegria', DES.amor, '#ec6469')}</div></div><button type="button" class="apj-chapa apj-moedas">${DES.moeda}<span></span></button></header>
 <p class="apj-chapa apj-recado" role="status" aria-live="polite"></p>
 <button type="button" class="apj-balao" aria-label=""></button>
+<button type="button" class="apj-canto apj-abajur" data-canto="abajur" role="switch" aria-checked="false"></button><button type="button" class="apj-canto apj-senta" data-canto="senta" aria-pressed="false">${DES.senta}</button><button type="button" class="apj-canto apj-guia" data-canto="guia" aria-pressed="false"><i></i></button>
 <div class="apj-baixo"><div class="apj-chapa apj-gaveta sai" hidden><div class="apj-lista"></div><div class="apj-acao"><div><strong></strong><small></small></div><button type="button" class="apj-faz"></button></div><p class="apj-devolve" aria-hidden="true">Solte no gramado para servir<small>ou aqui para desistir</small></p></div>
 <nav class="apj-chapa apj-doca" aria-label="Cuidar do pet">${[['comida', 'Comida'], ['brinquedos', 'Brinquedos'], ['roupas', 'Roupas']].map(([k, t]) => `<button type="button" data-gaveta="${k}" aria-expanded="false">${DES[k]}<span>${t}</span></button>`).join('')}</nav></div>
 <div class="apj-chapa apj-espera"><i></i><span>Chamando ${escapa(nome())}…</span></div>`;
     const $ = s => raiz.querySelector(s); let tela = $('.apj-cena'); const topo = $('.apj-topo'), lista = $('.apj-lista'), gavetaEl = $('.apj-gaveta'), acao = $('.apj-faz'), balao = $('.apj-balao'), recadoEl = $('.apj-recado'), doca = $('.apj-doca');
-    let P = null, pronto = false, vivo = true, gaveta = '', escolhido = '', prova = '', cuidado = cuidadoAgora(casa.cuidado(), Date.now()), recadoT = 0, moedasV = casa.estado().coins, minis = {}, comendo = null, levando_ = false, foco = document.activeElement, salvarT = 0, vez = 0;
+    let P = null, pronto = false, vivo = true, gaveta = '', escolhido = '', prova = '', cuidado = cuidadoAgora(casa.cuidado(), Date.now()), recadoT = 0, saindo = false, moedasV = casa.estado().coins, minis = {}, comendo = null, levando_ = false, foco = document.activeElement, salvarT = 0, vez = 0;
     const alma = () => P && P.pet && P.pet.alma;
 
     // ---- cuidados e recados ------------------------------------------------------------------------------------
@@ -160,9 +179,29 @@ const AP_PET_JOGO = (() => {
     let querT = 0, quer = '', chegouEm = 0;
     function quadro(t) {
       if (!pronto) return; if (!chegouEm) chegouEm = t;
-      if (t > querT) { querT = t + .5; const antes = quer, S = alma().S, quieto = ['Idle', 'Walk', 'Turn', 'Sit', 'LieDown', 'LookAround', 'Curious', 'Stretch'].includes(S.estado); quer = gaveta || comendo || levando_ || P.bola.tem || !quieto || t - chegouEm < 3 ? '' : cuidado.barriga < 42 ? 'comida' : cuidado.alegria < 48 ? 'brinquedos' : ''; if (quer !== antes) { balao.classList.toggle('ve', !!quer); if (quer) { balao.innerHTML = quer === 'comida' ? DES.comida : DES.brinquedos; balao.setAttribute('aria-label', quer === 'comida' ? nome() + ' está com fome. Abrir comidas' : nome() + ' quer brincar. Abrir brinquedos'); } } }
-      if (quer) { const [x, y] = P.topo(); balao.style.transform = `translate(${limita(x + 26, 8, raiz.clientWidth - 64)}px,${Math.max(76, y - 52)}px)`; }
+      if (t > querT) { querT = t + .5; const antes = quer, S = alma().S, quieto = ['Idle', 'Walk', 'Turn', 'Sit', 'LieDown', 'LookAround', 'Curious', 'Stretch'].includes(S.estado); quer = gaveta || comendo || levando_ || P.bola.tem || S.noite || S.ouve || !quieto || t - chegouEm < 3 ? '' : cuidado.barriga < 42 ? 'comida' : cuidado.alegria < 48 ? 'brinquedos' : ''; if (quer !== antes) { balao.classList.toggle('ve', !!quer); if (quer) { balao.innerHTML = quer === 'comida' ? DES.comida : DES.brinquedos; balao.setAttribute('aria-label', quer === 'comida' ? nome() + ' está com fome. Abrir comidas' : nome() + ' quer brincar. Abrir brinquedos'); } } }
+      if (quer) { const [x, y] = P.topo(), Y = Math.max(76, y - 52); balao.style.transform = `translate(${limita(x + 26, 8, raiz.clientWidth - (Y < 176 ? 122 : 64))}px,${Y}px)`; }
+      const S = alma().S; poe_(abajur, 'aria-checked', S.noite); poe_(seta, 'aria-pressed', S.ouve > 0); poe_(aro, 'aria-pressed', P.est.seguir); aro.classList.toggle('foi', P.guia.on);
+      if (t > cedeT) { cedeT = t + .2; let mudou = false; for (const b of [abajur, seta, aro]) { const l = embaixo(b); if (l !== b.classList.contains('cede')) { b.classList.toggle('cede', l); mudou = mudou || b === abajur; } } if (mudou) poeAbajur(); }
     }
+
+    // ---- abajur, setinha e círculo: três chamados sem texto, nos cantos da cena --------------------------------
+    // abajur: aceso, anoitece e ele dorme; apagado, ele acorda e se espreguiça · setinha: ele senta e presta atenção; de novo, dispensa · círculo: puxado, ele segue o dedo enquanto o dedo estiver na tela; tocado, todo dedo no gramado o conduz, até tocar de novo
+    // quem sabe como o pet está é o motor: a cada quadro os botões só mostram isso. Bola parada embaixo de um deles: ele sai da frente
+    const abajur = $('.apj-abajur'), seta = $('.apj-senta'), aro = $('.apj-guia'), dito = {}, poe_ = (b, k, l) => { if (b.getAttribute(k) !== String(l)) b.setAttribute(k, l); }, ensina = (k, t) => { if (!dito[k]) { dito[k] = 1; recado(t, 3.6); } }; let cedeT = 0, puxa = null;
+    const embaixo = b => { const B = P.bola; if (!B.tem || B.mao || B.boca || !B.parada) return false; const [x, y] = P.projeta([B.x, B.y, B.z]), r = b.getBoundingClientRect(), c = tela.getBoundingClientRect(), X = x + c.left, Y = y + c.top; return Math.hypot(Math.max(r.left - X, X - r.right, 0), Math.max(r.top - Y, Y - r.bottom, 0)) < 24; };
+    function poeAbajur() { if (!P) return; if (!pronto || gaveta || saindo || abajur.classList.contains('cede')) return P.abajur(null); const r = abajur.getBoundingClientRect(), c = tela.getBoundingClientRect(); P.abajur({x: r.left - c.left + r.width / 2, y: r.bottom - c.top - r.width * .2, w: r.width * .94}); }
+    function nomeia() { const n = nome(); abajur.setAttribute('aria-label', 'Abajur: aceso, ' + n + ' dorme; apagado, ' + n + ' acorda'); seta.setAttribute('aria-label', 'Chamar a atenção: ' + n + ' senta e olha para você'); aro.setAttribute('aria-label', n + ' segue o dedo'); }
+    function toca(k) {
+      if (!pronto || gaveta) return; const S = alma().S, n = nome(); if (k !== 'guia') P.seguir(false);
+      if (k === 'abajur') { const l = !S.noite; P.dorme(l); if (l && S.noite) ensina(k, 'Boa noite, ' + n + '. Para acordar, apague o abajur.'); }
+      else if (k === 'senta') { const l = !S.ouve; P.atento(l); if (l && S.ouve) ensina(k, n + ' está prestando atenção em você.'); }
+      else { const l = !P.est.seguir; P.seguir(l); if (l) ensina(k, 'Passe o dedo no gramado: ' + n + ' vai atrás.'); }
+    }
+    // o círculo fica a mais de 40 pontos da borda da tela: arrastar de mais perto dela é o gesto de voltar do Android
+    aro.addEventListener('pointerdown', e => { if (!pronto || puxa) return; puxa = {p: e.pointerId, x: e.clientX, y: e.clientY, foi: false}; try { aro.setPointerCapture(e.pointerId); } catch (_) {} });
+    aro.addEventListener('pointermove', e => { if (!puxa || e.pointerId !== puxa.p || !pronto) return; if (!puxa.foi && Math.hypot(e.clientX - puxa.x, e.clientY - puxa.y) < 10) return; puxa.foi = true; const c = tela.getBoundingClientRect(); P.conduz(e.clientX - c.left, e.clientY - c.top); });
+    for (const t of ['pointerup', 'pointercancel']) aro.addEventListener(t, e => { if (!puxa || e.pointerId !== puxa.p) return; const foi = puxa.foi; puxa = null; if (!foi) return; if (P) P.conduz(); raiz.dataset.levou = '1'; setTimeout(() => delete raiz.dataset.levou, 60); }); // soltou: o clique que vem junto não liga o círculo
 
     // ---- guarda-roupa ------------------------------------------------------------------------------------------
     const roupaDe = extra => { const e = casa.estado().equipped || {}, o = {}; for (const l of LUGARES) o[l] = e[l] || ''; if (extra) o[ondeVai(extra)] = extra; return o; };
@@ -205,10 +244,10 @@ const AP_PET_JOGO = (() => {
       else if (meu(id)) acao.textContent = 'Usar'; else { custa('Comprar · ' + item(id).price); if (falta <= 0) s.textContent = 'Provando. ' + item(id).copy; }
     }
     function abreGaveta(k) {
-      if (!pronto || gaveta === k) return fechaGaveta(); calaRecado(); const vinha = gaveta, A = alma(); gaveta = k; escolhido = ''; desfazProva(); gavetaEl.classList.remove('leva'); gavetaEl.style.height = ''; lista.scrollLeft = 0; pintaLista(); gavetaEl.hidden = false; if (!vinha) requestAnimationFrame(() => gavetaEl.classList.remove('sai'));
+      if (!pronto || gaveta === k) return fechaGaveta(); calaRecado(); const vinha = gaveta, A = alma(); gaveta = k; escolhido = ''; desfazProva(); gavetaEl.classList.remove('leva'); gavetaEl.style.height = ''; lista.scrollLeft = 0; pintaLista(); gavetaEl.hidden = false; raiz.classList.add('aberta'); P.seguir(false); if (!vinha) requestAnimationFrame(() => gavetaEl.classList.remove('sai'));
       raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); if (k !== 'roupas' && A.S.estado === 'Sleep') A.acorda(); mede(); P.prova(k === 'roupas'); P.atende(k !== 'roupas'); querT = 0;
     }
-    function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 900); gaveta = ''; escolhido = ''; desfazProva(); gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); mede(); if (P) { P.prova(false); P.atende(false); } }
+    function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 900); gaveta = ''; escolhido = ''; desfazProva(); raiz.classList.remove('aberta'); gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); mede(); if (P) { P.prova(false); P.atende(false); } }
     function desfazProva() { if (prova) { prova = ''; vestir(roupaDe()); } }
     function escolhe(id) {
       escolhido = id; if (gaveta === 'roupas') { prova = meu(id) ? '' : id; if (!usando(id)) setTimeout(() => { if (vivo && P && escolhido === id) { vestir(roupaDe(id)); alma().festeja(false); } }, 20); if (meu(id) && !usando(id)) return usa(id); if (usando(id)) vestir(roupaDe()); } else if (P) P.prepara(id);
@@ -239,7 +278,7 @@ const AP_PET_JOGO = (() => {
     // o aparelho derrubou o gráfico (falta de memória, app em segundo plano): espera voltar; se não voltar, começa de novo em outra tela
     let perdeuT = 0;
     function perdeu() { if (!vivo) return; pronto = false; fechaGaveta(); balao.classList.remove('ve'); quer = ''; raiz.classList.remove('pronto'); chama(); clearTimeout(perdeuT); perdeuT = setTimeout(() => { if (!vivo) return; const velho = P; P = null; comeu(); if (velho) velho.fim(); novaTela(); monta(); }, 4000); }
-    function voltou() { if (!vivo) return; clearTimeout(perdeuT); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); }
+    function voltou() { if (!vivo) return; clearTimeout(perdeuT); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); poeAbajur(); }
     function novaTela() { const n = tela.cloneNode(false); tela.replaceWith(n); tela = n; ouveCena(); }
     ouveCena();
     let arr = null; lista.addEventListener('pointerdown', e => { const c = e.target.closest('.apj-carta'); arr = c && gaveta === 'comida' ? {id: c.dataset.item, x: e.clientX, y: e.clientY, p: e.pointerId, el: null} : null; });
@@ -251,16 +290,16 @@ const AP_PET_JOGO = (() => {
     raiz.addEventListener('pointermove', levando, {passive: false}); raiz.addEventListener('pointerup', largou); raiz.addEventListener('pointercancel', largou);
     raiz.addEventListener('touchmove', e => { if ((arr && arr.el) || !e.target.closest('.apj-lista')) e.preventDefault(); }, {passive: false}); // a página de trás não rola
     raiz.addEventListener('wheel', e => { e.preventDefault(); const l = e.target.closest('.apj-lista'); if (l) l.scrollLeft += e.deltaY + e.deltaX; }, {passive: false}); // no computador, a roda desliza a lista
-    raiz.addEventListener('click', e => { if (raiz.dataset.levou) return; const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('apj-fecha')) fecha(); else if (b.dataset.gaveta) abreGaveta(b.dataset.gaveta); else if (b.dataset.item) escolhe(b.dataset.item); else if (b === acao) age(); else if (b === balao) abreGaveta(quer || 'comida'); else if (b.classList.contains('apj-moedas')) recado('Cada treino completo rende 100 moedas.'); else if (b.dataset.tenta) { if (P) { P.fim(); P = null; novaTela(); } monta(); } });
+    raiz.addEventListener('click', e => { if (raiz.dataset.levou) return; const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('apj-fecha')) fecha(); else if (b.dataset.gaveta) abreGaveta(b.dataset.gaveta); else if (b.dataset.canto) toca(b.dataset.canto); else if (b.dataset.item) escolhe(b.dataset.item); else if (b === acao) age(); else if (b === balao) abreGaveta(quer || 'comida'); else if (b.classList.contains('apj-moedas')) recado('Cada treino completo rende 100 moedas.'); else if (b.dataset.tenta) { if (P) { P.fim(); P = null; novaTela(); } monta(); } });
     const teclas = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); volta(); } else if (e.key === 'Tab') { const l = [...raiz.querySelectorAll('button:not(:disabled)')].filter(b => b.getClientRects().length && !(b === balao && !quer)), a = l[0], z = l[l.length - 1]; if (e.shiftKey && (document.activeElement === a || document.activeElement === raiz)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && (document.activeElement === z || !raiz.contains(document.activeElement))) { e.preventDefault(); a.focus(); } } }; document.addEventListener('keydown', teclas, true);
     function volta() { if (gaveta) fechaGaveta(); else fecha(); }
 
     // primeiras visitas: uma dica por vez, depois nunca mais
-    function dica() { if (pronto && cuidado.dica === 0) { cuidado.dica = 1; salva(); setTimeout(() => vivo && !gaveta && recado('Passe o dedo nele para fazer carinho.', 4), 2600); } }
+    function dica() { if (pronto && cuidado.dica === 0) { cuidado.dica = 1; setTimeout(() => { if (!vivo || cuidado.dica !== 1) return; const S = pronto && !gaveta && alma().S; if (!S || S.noite || S.ouve || P.est.seguir) { cuidado.dica = 0; return; } /* ocupado com outra coisa: fica para o próximo toque */ salva(); recado('Passe o dedo nele para fazer carinho.', 4); }, 2600); } }
 
     // ---- montagem ----------------------------------------------------------------------------------------------
     // o que as chapas cobrem: o pet fica no meio do que sobra
-    function mede() { if (!P) return; const w = raiz.clientWidth, deitado = matchMedia(DE_LADO).matches, b = gaveta && !deitado ? gavetaEl.offsetHeight + doca.offsetHeight + 20 : deitado ? 72 : 76; P.margens({topo: 62, doca: deitado ? 72 : 76, base: b, opaco: gaveta && !deitado && w <= 640 ? b : 0, dir: gaveta && deitado ? gavetaEl.offsetWidth + 20 : 0}); }
+    function mede() { if (!P) return; const w = raiz.clientWidth, deitado = matchMedia(DE_LADO).matches, b = gaveta && !deitado ? gavetaEl.offsetHeight + doca.offsetHeight + 20 : deitado ? 72 : 76; P.margens({topo: 62, doca: deitado ? 72 : 76, base: b, opaco: gaveta && !deitado && w <= 640 ? b : 0, dir: gaveta && deitado ? gavetaEl.offsetWidth + 20 : 0}); poeAbajur(); }
     const espera = $('.apj-espera'), chama = () => { espera.hidden = false; espera.innerHTML = `<i></i><span>Chamando ${escapa(nome())}…</span>`; };
     let chegou = false;
     async function monta() {
@@ -268,7 +307,7 @@ const AP_PET_JOGO = (() => {
       try {
         let p = P; if (!p) { try { p = AP_PET_PALCO.criar(tela, {dados, casas, lugar: casa.fundo.id, guarda: !!casa.guarda, nivel: casa.nivel, comeca: cuidado.nivel ? cuidado.nivel - 1 : 0 /* um degrau acima de onde parou: tenta melhorar sem recomeçar do zero */, avisa: (n, d) => { if (vivo && P === p && FAZ[n]) FAZ[n](d); }, depois: quadro}); } catch (_) { throw Error('webgl'); } P = p; }
         const [a, b] = await Promise.all([p.ambiente(casa.fundo.id), p.escolhe('pet')]); if (!vivo || minha !== vez) return; if (!a || !b) throw Error('troca');
-        vestindo = ''; vestir(roupaDe()); mede(); p.enquadra(); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); if (!chegou) { chegou = true; chegada(); }
+        vestindo = ''; vestir(roupaDe()); p.seguir(false); mede(); p.enquadra(); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); nomeia(); poeAbajur(); if (!chegou) { chegou = true; chegada(); }
       } catch (e) { if (!vivo || minha !== vez) return; pronto = false; espera.innerHTML = e && e.message === 'webgl' ? '<span>Este aparelho não conseguiu abrir a área de brincar.</span>' : '<span>Não carregou.</span><button type="button" data-tenta="1">Tentar de novo</button>'; if (casa.falhou) casa.falhou(e); }
     }
     function chegada() {
@@ -278,9 +317,8 @@ const AP_PET_JOGO = (() => {
     }
     window.addEventListener('resize', mede); const obs = window.ResizeObserver ? new ResizeObserver(() => { if (!gavetaEl.style.height) mede(); }) : null; // a gaveta cresce quando a descrição do item ocupa mais linhas; durante o arrasto a altura é fixa
     function comeu() { if (!comendo) return; const c = COMIDAS[comendo]; comendo = null; cuidado.barriga = limita(cuidado.barriga + c.enche, 0, 100); cuidado.alegria = limita(cuidado.alegria + c.anima, 0, 100); pintaMedidas(); } // prato pela metade vale como comido
-    let saindo = false;
     function fecha() { // espera a roupa da tela inicial ficar pronta (no máximo 1,2 s) e sai com uma transição curta
-      if (!vivo || saindo) return; saindo = true; raiz.classList.add('saindo'); clearTimeout(recadoT);
+      if (!vivo || saindo) return; saindo = true; raiz.classList.add('saindo'); clearTimeout(recadoT); poeAbajur();
       const some = () => { if (!vivo) return; if (calmo) return sai(); raiz.classList.add('some'); setTimeout(sai, 170); };
       setTimeout(() => { if (!vivo) return; const p = casa.vestiu && casa.vestiu(); if (p) Promise.race([p, new Promise(r => setTimeout(r, 1200))]).then(some, some); else some(); }, calmo ? 0 : 40);
     }
