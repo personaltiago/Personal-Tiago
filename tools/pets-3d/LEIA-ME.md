@@ -27,7 +27,7 @@ Sem navegador, em tempo simulado:
 node prova/alma.cjs 10 1 [corpo]          # comportamento: 10 minutos, sorteio 1; patas, borda do gramado, chamado, celular girado
 node prova/chamados.cjs [corpo] 1 3       # abajur, setinha e círculo: 28 situações × 7 lugares, o que acontece no meio, e 3 minutos ao acaso por lugar
 node prova/mesa.cjs 8 1 60 [corpo]        # comida: 8 pratos por ambiente, sorteio 1, 60 quadros por segundo
-node prova/bola.cjs 40 1 60 [corpo] [ball|basket|beach|yarn]
+node prova/bola.cjs 40 1 60 [corpo] [ball|basket|beach|yarn]   # metade dos arremessos sai de fora do gramado: ela volta em curva, sem mudar de lugar de um passo para o outro
 node prova/beira.cjs [corpo] 5            # bola parada em todo o gramado, nas beiras e nos cantos, com o celular em pé e deitado
 node prova/quina.cjs [corpo] 100          # cantos para dentro do gramado: dedo, toque e bola do outro lado; contorna em vez de ficar encostado na beira
 node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer, e celular girado com ela aberta: ele aparece na parte livre e fica ali
@@ -39,6 +39,8 @@ No navegador, com a demonstração (depois de `demo/monta.cjs`):
 node prova/tudo.cjs 1 pasta/              # repetição 1 de todas as partes, duas por vez
 node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 6 ambientes × 3 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os três chamados sem encostar em nada
 node prova/acaso.cjs 1 60 9               # jogadas ao acaso na tela de verdade, sorteio 1: o que está aceso é o que ele faz, ele está à vista e a moeda só sai pelo preço do botão
+node prova/mao.cjs [especie_fase] 390 780  # a bola na mão em 147 pontos da tela × 7 lugares: sempre no dedo, sai da mão sem pular e volta para o gramado em 2 s
+node prova/salto.cjs capybara 1 30        # nada pula: o jogo quadro a quadro, 30 jogadas ao acaso em 7 telas, sorteio 1; mede câmera, pet, cabeça, virada e bola, com limite para cada um
 node prova/demo.cjs bola 3 wolf           # uma parte só: gestos, vida, chamados, noite, bola, comida, roupas, loja, trocas, casas, quedas, telas, girar, antigo, rede
 xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 prova/webkit.py 3
 ```

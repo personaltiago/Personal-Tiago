@@ -2153,11 +2153,11 @@
    "versao": "1.12.413",
    "sequencia": 519,
    "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
-   "sha256": "94e17acf85787e4148fc17ca999d82114aa9f9709956f0bedad2a3231d2ee1e0",
+   "sha256": "7095ff8420ee2b5b73af26ad523b5ef375ba36302a56ba078a3f0114410219b8",
    "origem": "main",
    "titulo": "Pet em 3D",
    "status": {
-    "proposto": "sim: Claude, 24 e 25/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518 e refeito no mesmo rascunho com os corpos que o Tiago aprovou na demonstração. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto; 16 pelagens): anda, come no prato, busca a bola que o dedo joga, veste as peças da loja em 3D, e três chamados sem texto nos cantos da cena fazem ele dormir (abajur), sentar atento (setinha) e seguir o dedo (círculo). Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, a loja, os preços, as moedas e a roupa do cartão são os da 1.12.412. Pedidos do Tiago: \"pode montar a 1.12.413 com o pet em 3D\" e, sobre os corpos novos, \"Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro\"; em 25/12/2026, \"vamos disfarçar esses botão\" (abajur, setinha para baixo e círculo nos cantos, no lugar de botões com texto). 24.079.000 bytes, SHA-256 94e17acf85787e4148fc17ca999d82114aa9f9709956f0bedad2a3231d2ee1e0. Gerador tools/gerar-413.cjs.",
+    "proposto": "sim: Claude, 24 e 25/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518 e refeito no mesmo rascunho com os corpos que o Tiago aprovou na demonstração. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto; 16 pelagens): anda, come no prato, busca a bola que o dedo joga, veste as peças da loja em 3D, e três chamados sem texto nos cantos da cena fazem ele dormir (abajur), sentar atento (setinha) e seguir o dedo (círculo). Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, a loja, os preços, as moedas e a roupa do cartão são os da 1.12.412. Pedidos do Tiago: \"pode montar a 1.12.413 com o pet em 3D\" e, sobre os corpos novos, \"Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro\"; em 25/12/2026, \"vamos disfarçar esses botão\" (abajur, setinha para baixo e círculo nos cantos, no lugar de botões com texto). 24.080.090 bytes, SHA-256 7095ff8420ee2b5b73af26ad523b5ef375ba36302a56ba078a3f0114410219b8. Gerador tools/gerar-413.cjs.",
     "aprovado": "não: o Tiago aprovou corpos, movimento, ambientes e bola na demonstração (24/12/2026) e pediu para completar; falta ver o jogo completo e aprovar o merge e a assinatura.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
@@ -11003,7 +11003,7 @@
      "id": "ap-pet-jogo-runtime",
      "area": "geral",
      "antes": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
-     "depois": "a8a9d903f4c9fbdb1d3257e3f25545b2131b1f561696f1312a9139a36da76aaa"
+     "depois": "b487cc9d4355f9813d5ef7fc1dabce910ac34c2f639507dac408780a1d3013a3"
     },
     {
      "pagina": "cadastro.html",
