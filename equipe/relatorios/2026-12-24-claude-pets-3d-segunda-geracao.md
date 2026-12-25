@@ -1,5 +1,7 @@
 # Pets 3D, segunda geração: diagnóstico e relatório da demonstração
 
+> **Atualização de 25/12/2026:** movimento, bola e ambientes foram aprovados e o jogo completo está na 1.12.413 para revisar: [relatório novo](2026-12-25-claude-pets-3d-jogo-completo.md), que também corrige dois números deste.
+
 24/12/2026, segunda rodada. Demonstração independente com capivara, lobo e gato. **Nada foi integrado ao aplicativo, assinado ou publicado para alunos.** O Tiago aprovou o visual dos três (“visuais ficaram muito bonitos”). Falta a aprovação dele para movimento, bola e ambientes.
 
 ## O que o Tiago pediu nesta rodada

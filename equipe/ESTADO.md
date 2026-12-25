@@ -1,67 +1,26 @@
 # Agenda Personal — ESTADO
 
-## 24/12/2026 (Claude) · Pets 3D: patas quietas, os seis ambientes e a bola na mão (falta aprovar)
+## 25/12/2026 (Claude) · Pet em 3D: pacote 1.12.413/519 refeito com os corpos aprovados e o jogo completo (para revisar)
 
-- **Retorno do Tiago sobre a demonstração:** “visuais ficaram muito bonitos”, e três pedidos: parar as patas quando o pet está parado, sentado ou deitado (“não tem necessidade disso”); testar nos ambientes do aplicativo (“estavam perfeitos não precisam mexer nele”); segurar e jogar a bola com o dedo, com o pet mordendo e trazendo. **O visual está aprovado; movimento, bola e ambientes ainda não.**
-- **O que mudou, só em `tools/pets-3d/`:**
-  1. Patas imóveis fora da caminhada. O defeito era do relógio da passada, que nunca parava (26 levantadas em 5 segundos), e os testes anteriores não mediam isso. Agora medem.
-  2. Os seis ambientes, com a ilustração lida do pacote do aplicativo e igual byte por byte. Quem se ajusta é a câmera, a luz e a sombra do pet.
-  3. A bola fica no dedo e é arremessada para qualquer lado; o pet busca com a boca, traz e solta. Dá para tirar da boca.
-- **Nada do aplicativo mudou:** nenhum pacote, bloco `ap-*`, arquivo do Android, dado, regra do Firestore ou link de aluno. Não há o que instalar.
-- **Aparelho físico (Android do Tiago, versão anterior da demonstração):** 120 FPS, pior quadro de 8 ms, 55 MB de vídeo estimados. Esta versão ainda não foi testada em aparelho; iPhone, em nenhuma.
-- **Testes simulados, três repetições:** 576 de 576 no Chromium, 78 de 78 no WebKitGTK, 2.574 de 2.574 no comportamento e 630 de 630 nos arremessos. Tabela, limites e mudanças feitas nos testes em `equipe/relatorios/2026-12-24-claude-pets-3d-segunda-geracao.md`.
-- **A 1.12.413 (#388) continua com o pelo antigo:** não mesclar. Depois da aprovação ela é refeita com os corpos novos, no mesmo PR.
-- **Falta para integrar:** 6 corpos, 13 pelagens, 11 roupas, comidas e 3 brinquedos no corpo novo, crescimento e ligação com os dados.
-- **Reverter:** apagar `tools/pets-3d/` e o relatório.
+- **Pedido do Tiago:** “Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro”. Corpos, movimento, ambientes e bola estão aprovados na demonstração; a tela completa dentro do aplicativo ainda precisa do aval dele. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
+- **Arquivo:** `AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json`, 24.066.094 bytes, SHA-256 `23acab8543fddcf387fa63cb99d963447917dc02a067f593616d570d4a590fba`, gerado por `tools/gerar-413.cjs` sobre a referência 1.12.412/518. Substitui, no mesmo rascunho (#388), a primeira versão em 3D, cujo pelo ele recusou.
+- **O que muda, só na tela de brincar (aluno e professor):** nove corpos 3D (três bichos, três fases) em 16 pelagens, as 11 roupas, as 6 comidas e os 4 brinquedos da loja em 3D, movimento próprio, bola que se segura e se joga com o dedo. Preços, moedas, XP, compras, fome, alegria e ambientes são os da 1.12.412, com o mesmo dado salvo.
+- **O que não muda:** o cartão da tela inicial (ilustração, pose e roupa), as 148 ilustrações, `professor.html` e `avaliacoes.html`, descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos, Financeiro, regras do Firestore e links dos alunos.
+- **Blocos:** alterados `ap-pet-jogo` (`index.html`) e `ap-pet-jogo-runtime` (`cadastro.html`); novo `ap-pet-corpos` (`cadastro.html`, dados inertes). Nenhum removido, nenhum componente compartilhado. É pacote completo porque nasce um bloco e porque o site dos alunos só publica pacote completo.
+- **Fonte:** `tools/pets-3d/` (`LEIA-ME.md` explica). `tools/pet-jogavel/`, `tools/gerar-412.cjs` e os testes da 1.12.412 voltaram a ser iguais aos da `main`: este PR não mexe mais neles.
+- **Tamanho:** o limite que vale é 24 MiB (fluxo que assina e “Publicar para os alunos”). A folga cai de 2,76 para 1,10 MB; um quarto bicho completo (cerca de 2,8 MB) não cabe sem recomprimir as ilustrações ou rever o limite.
+- **Testes simulados** (dados fictícios): comportamento 84.996 de 84.996; 304.028 posições da bola parada e 31.485 pratos, todos certos; encaixe em dez telas 2.160 de 2.160; demonstração três vezes (590, 586 e 594 verificações, nenhuma falha); dentro do aplicativo 137 de 137 e, nas cenas críticas, 121 de 121 mais duas vezes; motor do Safari 30 de 30, três vezes no aplicativo e três na demonstração; testes da 1.12.412 no pacote novo 78 de 78; obrigatórios aprovados. Tabela, defeitos corrigidos, limites e números em `equipe/relatorios/2026-12-25-claude-pets-3d-jogo-completo.md`.
+- **Aparelho físico:** esta versão, nenhum. A demonstração anterior rodou a 120 FPS no Android do Tiago. iPhone, nunca.
+- **Instalar (depois de aprovado, mesclado e assinado):** no app do professor, backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.413. **Alunos:** só recebem com o site publicado nesta versão; hoje está na 1.12.402. **Reverter:** “Restaurar versão anterior”. Moedas, compras e roupas ficam, porque o dado é o mesmo; a 1.12.411 e as anteriores descartam roupas e bolas ao gravar, e o aparelho em que foram compradas as devolve quando atualiza de novo.
 
-## 24/12/2026 (Claude) · Pets 3D, segunda geração: demonstração independente (falta aprovar)
+## 24/12/2026 (Claude) · Pets 3D, segunda geração: demonstração independente (corpos, movimento, ambientes e bola aprovados)
 
-- **Pedido do Tiago:** “esses fios estão muito estranho”, uma imagem aprovada, o GIF da caminhada e o documento “Pets 3D do Agenda Personal”. A primeira entrega é uma demonstração separada; a integração espera a aprovação visual e funcional dele.
-- **O que é:** capivara, lobo e gato com corpo 3D novo, câmera de 360°, comportamento próprio com 16 estados, toque, carinho e bola. Fica em `tools/pets-3d/` (`LEIA-ME.md` explica); `node demo/monta.cjs` gera a página única.
-- **Nada do aplicativo mudou:** nenhum pacote, bloco `ap-*`, arquivo do Android, dado, regra do Firestore ou link de aluno. Versão e sequência continuam as mesmas; não há o que instalar.
-- **A 1.12.413 (#388) ainda tem o pelo antigo, que o Tiago não quer.** Não mesclar: a mesclagem assina o pacote. Depois da aprovação, ela é refeita com os corpos novos, no mesmo PR.
-- **Falta para integrar:** 6 corpos, 13 pelagens, 11 roupas, comidas e 3 brinquedos no corpo novo, crescimento e ligação com os dados.
-- **Testes simulados:** 228 de 228 no Chromium, 65 de 65 no WebKitGTK e 225 de 225 no comportamento. **Aparelho físico: nenhum.** Diagnóstico, números, limites e reversão em `equipe/relatorios/2026-12-24-claude-pets-3d-segunda-geracao.md`.
-- **Reverter:** apagar `tools/pets-3d/` e o relatório.
+- Demonstração separada do aplicativo, em `tools/pets-3d/`, com capivara, lobo e gato adultos ou adolescentes: comportamento próprio, seis ambientes com a ilustração igual byte por byte, bola que se segura e se arremessa. O Tiago aprovou: “Nossa ficou perfeito”.
+- Nada do aplicativo mudou nesta etapa. Diagnóstico, decisões de arquitetura e testes em `equipe/relatorios/2026-12-24-claude-pets-3d-segunda-geracao.md`.
 
-## 24/12/2026 (Claude) · Pet em 3D: pacote 1.12.413/519 (para revisar)
+## 24/12/2026 (Claude) · Pet em 3D: primeira versão da 1.12.413 (recusada e substituída)
 
-- **Pedido do Tiago:** “os animais às vezes faz os movimentos estranhos então eu quero que você analise bem […] para fazer um 3D bom […] tem hora que ele fica andando de lado então você tem que fazer os outros ângulos de frente lá por cima […] quando ele for pular para ele perder o formato você tem sempre que tirar a medida do da cabeça”. Viu a prévia (“tá ficando muito bom”) e pediu: “pode montar a 1.12.413 com o pet em 3D”. É o pedido específico que o item 5 do `CLAUDE.md` exige para mexer em mascotes. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
-- **Arquivo:** `AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json`, 23.954.312 bytes, SHA-256 `2ebcc63ff82523efe97f98b8e1f051f623b81df6aa25002bf7632405e931ca2d`, gerado por `tools/gerar-413.cjs` sobre a referência 1.12.412/518. São 1,55 MB a mais.
-- **Onde está:** `tools/pet-jogavel/` (motor, corpos, bancada e `LEIA-ME.md`). Imagem: `equipe/relatorios/2026-12-24-claude-pet-3d.webp`.
-
-**O que muda, só na tela de brincar:**
-1. **Corpo 3D próprio** para cada bicho e fase (nove corpos, 16 pelagens, 48 combinações), com frente, costas, lados e vista de cima. A cabeça é a unidade de medida de cada corpo.
-2. **Anda para onde aponta** e vira em curva, com passos. Antes havia um desenho só, meio de lado, e o corpo apontava em média 64° fora do caminho; agora, 0,2° a 0,5°.
-3. **Pulo, corrida e virada só giram juntas:** cabeça e pernas mantêm a medida. Antes as pernas esticavam até 98% na corrida.
-4. **Roupas** construídas sobre o corpo de cada bicho: aparecem certas por trás e por cima. Em “Roupas”, arrastar o dedo gira o pet.
-5. O filhote de capivara ganhou corpo próprio; na 1.12.412 ele usava o da adolescente.
-
-**O que não muda:** o cartão da tela inicial, com a ilustração e a pose escolhida (o 3D só entra ao tocar em Brincar); as 148 ilustrações; loja, preços, moedas, XP, comida, bolas e casas; o dado do pet, sem campo novo. Descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos e Financeiro ficam byte a byte iguais. `professor.html` e `avaliacoes.html` são idênticas (o jogo do professor usa os mesmos blocos).
-
-**Dependências e riscos:**
-- Blocos alterados: `ap-pet-jogo` (`index.html`) e `ap-pet-jogo-runtime` (`cadastro.html`). Novo: `ap-pet-corpos` (`cadastro.html`, dados inertes, um corpo por linha; só o que vai entrar em cena é aberto). Nenhum componente compartilhado. É pacote completo porque uma correção por área não cria bloco e porque o site dos alunos só publica pacote completo.
-- Corpo danificado ou aparelho sem WebGL: um aviso diz que não deu para abrir, o jogo fecha e nada é gasto.
-- **Abertura do aplicativo:** as ilustrações do pet ficam prontas 132 ms depois com o processador simulado 4 vezes mais lento (1.522 → 1.654 ms), por causa do 1,55 MB a mais; é em segundo plano.
-- **Tamanho do pacote:** o limite que vale é 24 MiB (25.165.824 bytes), do fluxo que assina e da tela “Publicar para os alunos”; o instalador do Android aceita 32. A folga cai de 2,76 para 1,21 MB. No ritmo normal (cerca de 7 KB por versão) isso dura muito, mas **um quarto bicho completo não cabe**: hoje cada um ocupa por volta de 2,3 MB em ilustrações (pelagens, poses e reações) e 0,5 MB de corpo 3D. Antes dele seria preciso recomprimir as ilustrações ou mudar o limite, decisão do Tiago. O pet já é 10,2 dos 23,8 MB das quatro páginas. O gerador recusa pacote acima do limite.
-- **Internet do aluno:** `cadastro.html` passa de cerca de 7,2 para 8,5 MB comprimida. O site manda o navegador conferir a versão a cada abertura (`no-cache`) e só baixar de novo quando ela muda.
-- **Placa de vídeo:** 67 a 77 mil triângulos e 20 chamadas por quadro sem roupa; com uma peça em cada lugar do corpo, 84 a 93 mil e 25. Se o aparelho não acompanha, o jogo tira camadas do pelo e depois baixa a resolução.
-
-**Limites:**
-- O 3D foi esculpido a partir das ilustrações, que só mostram um ângulo: costas e topo são interpretação minha, coerente com a pelagem, não cópia de um desenho do Tiago.
-- As poses especiais compradas continuam só no cartão.
-- **Xiaomi e iPhone não testados.** Fluidez e aquecimento só dá para julgar no celular.
-
-**Testes** (dados fictícios, sem rede):
-- **Jogo dentro do aplicativo, neste pacote:** a suíte da 1.12.412 passou inteira, 83/83, sem mudar nenhuma exigência (cartão, cor, roupa, comida, bola, carinho, botão voltar, troca de conta, versão anterior, pose, sem WebGL, painel do professor e os 148 desenhos iguais). Nela só mudou de onde vem a página antiga da comparação: a 1.12.411 agora é pedida pelo nome, porque a referência passou a ser a 1.12.412.
-- **Suíte nova, só do 3D:** `equipe/testes/navegador/pet-3d-413/pet-3d-chrome.cjs`, 80/80: os nove corpos, abrindo só o que vai ser usado; andar, correr, virar e pular medidos quadro a quadro nos nove (cabeça e pernas sem mudança); pose só no cartão; girar em “Roupas”; corpo danificado; queda da placa de vídeo; camada de roupa do cartão idêntica à da 1.12.412 em 123 combinações, com as 11 peças.
-- **WebKit, o motor do Safari:** 27/27 (gato, lobo e capivara), no Linux; não é o iPhone.
-- **Bancada:** regras da loja 25/25; as 48 ilustrações remontadas a partir das peças diferem em no máximo 0,93%; as 48 combinações de bicho, fase e pelagem e as 11 peças de roupa fotografadas e revisadas.
-- **Obrigatórios:** verificador aprovado (352 blocos iguais, 2 alterados, 1 novo, nenhum removido); autoteste 46/46; mecanismo real aprovado, com a referência e com o pacote; oficiais 18/18; sincronização e marcas de exclusão 33/33; funcionalidades sem falha (2 avisos já existentes); inicialização do aluno e convite do pet aprovados; fumaça de navegador aprovada; backup e restauração 16 casos (os mesmos 4 achados); montagem do site 13/13; manifesto, inventário e raiz (125 arquivos) conferem.
-
-**Instalar (depois de assinado):** no app do professor, backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.413. Vale pular a 1.12.412: este pacote leva tudo o que ela tem. **Alunos:** só recebem quando o site for publicado com esta versão (hoje está na 1.12.402): Actions → “Publicar site do aluno” → `1.12.413`. **Reverter:** “Restaurar versão anterior” no app do professor; voltar à 1.12.412 não perde moedas, compras nem roupas, porque o dado é o mesmo. A 1.12.411 e as anteriores, inclusive a 1.12.402 do site, mantêm moedas e casas, mas descartam ao gravar as roupas e bolas novas; o aparelho em que foram compradas as devolve, sem cobrar, quando atualiza de novo.
-
-**Conferir no celular antes de publicar para os alunos:** se anda liso, se abre em poucos segundos, se o celular não esquenta em alguns minutos de jogo e se carinho e bola respondem bem ao dedo.
+- O primeiro pacote 1.12.413 (23.954.312 bytes, SHA-256 `2ebcc63f…931ca2d`) nunca foi mesclado, assinado nem instalado. O Tiago pediu outro visual (“esses fios estão muito estranho”) e o arquivo foi refeito no mesmo rascunho; a entrada de 25/12 é a que vale.
 
 ## 24/12/2026 (Claude) · Registro: treino com a tela apagada validado e regras ativas do Firestore conferidas
 
