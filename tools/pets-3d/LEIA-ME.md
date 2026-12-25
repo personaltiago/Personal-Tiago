@@ -45,6 +45,8 @@ Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/`.
 ## Ambientes
 A arte não é alterada: quem se ajusta é a câmera. `lugar.js` refaz a conta de tamanho do jogo da 1.12.412 (menor no fundo, maior na frente) com uma câmera de verdade, para o chão 3D cair em cima do chão pintado. O pet anda só na área de grama já definida no jogo e para antes de a cabeça passar da borda da ilustração. A sombra do corpo usa a direção do sol de cada pintura.
 
+O que as chapas cobrem é medido na tela, nunca escrito em número fixo: `mede()`, no `tela.js`, lê onde elas estão (a faixa do sistema no iPhone, a letra aumentada e o celular deitado com a barra do navegador mudam isso) e passa ao palco. `lugar.vista(linha, altura livre)` encurta o gramado para o pet caber inteiro entre elas. Quem mexer no tamanho das chapas roda `prova/encaixe.cjs`, que compara orelhas e patas com a posição real delas.
+
 ## Abajur, setinha e círculo
 São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, setinha e círculo”). Quem manda é o motor: a cada quadro os botões só mostram o que o pet está fazendo, então apagam sozinhos quando outra coisa o acorda ou o chama. Nada é gravado.
 
