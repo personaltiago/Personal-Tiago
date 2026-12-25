@@ -2153,11 +2153,11 @@
    "versao": "1.12.413",
    "sequencia": 519,
    "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
-   "sha256": "b5a3b8cc920dd4ff3e8a4ca76d42a7ac0303be99658ca3f887a1df005c1cfbac",
+   "sha256": "11b574994e7830a3a679c9da535600a5273ced49999a38742030a2f29d3e5786",
    "origem": "main",
    "titulo": "Pet em 3D",
    "status": {
-    "proposto": "sim: Claude, 24 e 25/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518 e refeito no mesmo rascunho com os corpos que o Tiago aprovou na demonstração. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto; 16 pelagens): anda, come no prato, busca a bola que o dedo joga e veste as peças da loja em 3D. Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, a loja, os preços, as moedas e a roupa do cartão são os da 1.12.412. Pedidos do Tiago: \"pode montar a 1.12.413 com o pet em 3D\" e, sobre os corpos novos, \"Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro\". 24.063.749 bytes, SHA-256 b5a3b8cc920dd4ff3e8a4ca76d42a7ac0303be99658ca3f887a1df005c1cfbac. Gerador tools/gerar-413.cjs.",
+    "proposto": "sim: Claude, 24 e 25/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518 e refeito no mesmo rascunho com os corpos que o Tiago aprovou na demonstração. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto; 16 pelagens): anda, come no prato, busca a bola que o dedo joga e veste as peças da loja em 3D. Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, a loja, os preços, as moedas e a roupa do cartão são os da 1.12.412. Pedidos do Tiago: \"pode montar a 1.12.413 com o pet em 3D\" e, sobre os corpos novos, \"Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro\". 24.064.359 bytes, SHA-256 11b574994e7830a3a679c9da535600a5273ced49999a38742030a2f29d3e5786. Gerador tools/gerar-413.cjs.",
     "aprovado": "não: o Tiago aprovou corpos, movimento, ambientes e bola na demonstração (24/12/2026) e pediu para completar; falta ver o jogo completo e aprovar o merge e a assinatura.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
@@ -11003,7 +11003,7 @@
      "id": "ap-pet-jogo-runtime",
      "area": "geral",
      "antes": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
-     "depois": "976b78da36cf319b4a5ccfded1900749cba793d3f87264bb3365683959fb0f61"
+     "depois": "f85cb59cb26f4f449c3c941a69dea672906831edee7a130645eebe868b1c3689"
     },
     {
      "pagina": "cadastro.html",
