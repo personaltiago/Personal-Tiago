@@ -1,7 +1,7 @@
-// Molde para o Blender: node arte/molde.cjs capybara_adult [saida.glb] [textura 1024|2048]
+// Molde para o Blender: node arte/molde.cjs capybara_adult [saida.glb] [textura 1024|2048] [pelagem]   (os nove corpos: capybara, wolf e kitten em baby, teen e adult)
 // GLB com o corpo do pet, os 26 ossos com nome, os pesos, os materiais e a pelagem pintada pelo motor. Serve de base para esculpir por cima e voltar pelo motor/glb.js.
-const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), [nome = 'capybara_adult', saida = `/tmp/${nome}.glb`, tam = '2048'] = process.argv.slice(2);
-const PEL = {capybara_adult: ['capybara', 'adult', 'original'], wolf_adult: ['wolf', 'adult', 'original'], kitten_teen: ['kitten', 'teen', 'ginger']}[nome];
+const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), [nome = 'capybara_adult', saida = `/tmp/${nome}.glb`, tam = '2048', pelagem = 'original'] = process.argv.slice(2);
+const PEL = [...nome.split('_'), pelagem];
 (async () => {
   const n = await chromium.launch({args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), p = await n.newPage(); p.on('pageerror', e => { console.log('ERRO', e.message); process.exit(1); });
   const codigo = ['corpo', 'pintores', 'caras', 'mexe', 'luz'].map(m => fs.readFileSync(path.join(R, 'motor', m + '.js'))).join('\n'); await p.setContent('<canvas id=c></canvas><script>' + codigo + '</script>');

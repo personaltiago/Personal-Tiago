@@ -148,7 +148,7 @@ const AP_PET_JOGO = (() => {
       comeu(d) { const c = COMIDAS[d.id]; if (!comendo) return; comendo = null; sobe('barriga', c.enche); sobe('alegria', c.anima + (d.favorita ? 8 : 0)); recado(d.favorita ? nome() + ' adorou! É a comida preferida.' : nome() + ' comeu tudo.'); },
       trouxe: () => sobe('alegria', 9),
       carinho() { sobe('alegria', 2.5); if (cuidado.dica < 2) { cuidado.dica = 2; salva(); } },
-      estado: () => { querT = 0; }, bola: () => { if (gaveta === 'brinquedos') pintaLista(); }, perdeu, voltou
+      estado: () => { querT = 0; }, bola: () => { if (gaveta === 'brinquedos') pintaLista(); }, nivel(d) { cuidado.nivel = d.nivel; salva(); }, perdeu, voltou
     };
 
     // balão de pensamento: aparece só quando ele quer algo e nenhuma gaveta está aberta
@@ -258,7 +258,7 @@ const AP_PET_JOGO = (() => {
     async function monta() {
       const minha = ++vez; chama(); pronto = false; chegouEm = 0;
       try {
-        let p = P; if (!p) { try { p = AP_PET_PALCO.criar(tela, {dados, casas, lugar: casa.fundo.id, guarda: !!casa.guarda, nivel: casa.nivel, avisa: (n, d) => { if (vivo && P === p && FAZ[n]) FAZ[n](d); }, depois: quadro}); } catch (_) { throw Error('webgl'); } P = p; }
+        let p = P; if (!p) { try { p = AP_PET_PALCO.criar(tela, {dados, casas, lugar: casa.fundo.id, guarda: !!casa.guarda, nivel: casa.nivel, comeca: cuidado.nivel ? cuidado.nivel - 1 : 0 /* um degrau acima de onde parou: tenta melhorar sem recomeçar do zero */, avisa: (n, d) => { if (vivo && P === p && FAZ[n]) FAZ[n](d); }, depois: quadro}); } catch (_) { throw Error('webgl'); } P = p; }
         const [a, b] = await Promise.all([p.ambiente(casa.fundo.id), p.escolhe('pet')]); if (!vivo || minha !== vez) return; if (!a || !b) throw Error('troca');
         vestindo = ''; vestir(roupaDe()); mede(); p.enquadra(); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); if (!chegou) { chegou = true; chegada(); }
       } catch (e) { if (!vivo || minha !== vez) return; pronto = false; espera.innerHTML = e && e.message === 'webgl' ? '<span>Este aparelho não conseguiu abrir a área de brincar.</span>' : '<span>Não carregou.</span><button type="button" data-tenta="1">Tentar de novo</button>'; if (casa.falhou) casa.falhou(e); }
