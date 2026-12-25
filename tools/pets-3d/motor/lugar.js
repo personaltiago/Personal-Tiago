@@ -24,8 +24,9 @@ const AP_PET_LUGAR = (() => {
     'home-cabin': {sol: [-.80, .52, .10], corSol: [1.42, 1.03, .62], ceu: [.41, .42, .49], chao: [.28, .29, .15], frente: [.41, .38, .35], tom: [1.01, .985, .955, 1], corSombra: [.040, .056, .020], escuro: .92},
     'home-night': {sol: [-.52, .78, .06], corSol: [.37, .49, .82], ceu: [.112, .158, .285], chao: [.045, .072, .072], frente: [.245, .172, .115], deOnde: [.78, .26, .56], tom: [1, 1, 1.01, 1], corSombra: [.006, .014, .020], escuro: .92}
   };
+  // PATAS: quanto as patas da frente avançam para quem olha, com ele de frente
   // tamanho de cada espécie e fase, em alturas da ilustração; uma unidade do corpo vale 1/5,12 dele
-  const TAMANHO = {kitten: .325, wolf: .335, capybara: .325}, FASE = {baby: .74, teen: .88, adult: 1}, LONGE = .80, PERTO = 1.14;
+  const PATAS = .82, TAMANHO = {kitten: .325, wolf: .335, capybara: .325}, FASE = {baby: .74, teen: .88, adult: 1}, LONGE = .80, PERTO = 1.14;
   // do centro do corpo até a ponta do focinho: de lado, na beira da ilustração, a cabeça inteira continua na tela (a câmera não passa da borda)
   const FOCINHO = {capybara: {baby: 2.15, teen: 2.12, adult: 2.65}, wolf: {baby: 2.02, teen: 2.05, adult: 2.35}, kitten: {baby: 1.72, teen: 1.70, adult: 1.95}};
   // do centro do corpo até a bola quando ele morde: a bola nunca para mais longe do que isto da beira
@@ -50,13 +51,14 @@ const AP_PET_LUGAR = (() => {
     const hz = v0 - LONGE * (v1 - v0) / (PERTO - LONGE), vm = c.frente[1], al = atan((vm + .106) / 2.34), F = (vm - hz) / tan(al), D = F / ku(vm), sa = sin(al), ca = cos(al);
     const naArte = (x, z, y = 0) => { const d = D - y * sa - z * ca; return [.75 + F * x / d, vm - F * (y * ca - z * sa) / d, d]; }, noMundo = (u, v) => { const q = v - vm, z = q * D / (F * sa + q * ca); return [(u - .75) * (D - z * ca) / F, z]; };
     const faixa = v => { if (v <= v0) return [a[0][1], a[0][2]]; for (let i = 1; i < a.length; i++) if (v <= a[i][0]) { const t = (v - a[i - 1][0]) / (a[i][0] - a[i - 1][0]); return [mix(a[i - 1][1], a[i][1], t), mix(a[i - 1][2], a[i][2], t)]; } const f = a[a.length - 1]; return [f[1], f[2]]; };
-    const beira = FOCINHO[especie][fase] + .35, alc = beira - ALCANCE[especie][fase] + .06, prende = (u, v, m) => { const du = m * ku(lim(v, v0, v1)), dv = du * sa, V = lim(v, v0 + dv, v1 - dv), [e0, d0] = faixa(V), nariz = beira * ku(V), e = max(e0, nariz), d = min(d0, 1.5 - nariz); return [lim(u, e + du, max(e + du, d - du)), V]; }, dentro = (x, z, m = 0) => { const [u, v] = naArte(x, z), [U, V] = prende(u, v, m); return U === u && V === v ? [x, z] : noMundo(U, V); };
-    const [fx, fz] = noMundo(...c.frente);
+    const beira = FOCINHO[especie][fase] + .35, alc = beira - ALCANCE[especie][fase] + .06, prende = (u, v, m) => { const du = m * ku(lim(v, v0, v1)), dv = du * sa, V = lim(v, v0 + dv, min(v1, vb - PATAS * ku(v1)) - dv), [e0, d0] = faixa(V), nariz = beira * ku(V), e = max(e0, nariz), d = min(d0, 1.5 - nariz); return [lim(u, e + du, max(e + du, d - du)), V]; }, dentro = (x, z, m = 0) => { const [u, v] = naArte(x, z), [U, V] = prende(u, v, m); return U === u && V === v ? [x, z] : noMundo(U, V); };
+    let vb = 9; const [fx, fz] = noMundo(...c.frente); // vb: até que linha da ilustração a barra de baixo deixa ver; as patas da frente e a bola ficam acima dela
     return {
       id, casa: c, luz: LUZ[id], un, al, F, D, vm, hz, ku, naArte, noMundo, faixa, dentro, alcance: 4.2, forca: 1, mostra: true, centro: noMundo((a[1][1] + a[1][2]) / 2, vm),
+      vista(v) { vb = v; },
       sobra(x, z, dx, dz) { let s = 0; const fora = q => { const [u, v] = naArte(x + dx * q, z + dz * q), [U, V] = prende(u, v, -.25); return U !== u || V !== v; }; while (s < 5 && !fora(s + .35)) s += .35; return s; },
-      ponto(entre) { const v = entre(v0 + .02, v1 - .01), [e, d] = faixa(v); return noMundo(entre(e + .03, d - .03), v); },
-      prende(b) { const [u, v] = naArte(b.x, b.z), V = lim(v, v0, v1 + .015), [e, d] = faixa(V), U = lim(u, max(e - .02, alc * ku(V)), min(d + .02, 1.5 - alc * ku(V))); if (U === u && V === v) return; [b.x, b.z] = noMundo(U, V); if (V > v) b.vz = abs(b.vz) * .25; else if (V < v) b.vz = -abs(b.vz) * .25; if (U > u) b.vx = abs(b.vx) * .22; else if (U < u) b.vx = -abs(b.vx) * .22; },
+      ponto(entre) { const v = entre(v0 + .02, min(v1, vb - PATAS * ku(v1)) - .01), [e, d] = faixa(v); return noMundo(entre(e + .03, d - .03), v); },
+      prende(b) { const [u, v] = naArte(b.x, b.z), V = lim(v, v0, min(v1 + .015, vb - b.r * ku(v1) * .75)), [e, d] = faixa(V), U = lim(u, max(e - .02, alc * ku(V)), min(d + .02, 1.5 - alc * ku(V))); if (U === u && V === v) return; [b.x, b.z] = noMundo(U, V); if (V > v) b.vz = abs(b.vz) * .25; else if (V < v) b.vz = -abs(b.vz) * .25; if (U > u) b.vx = abs(b.vx) * .22; else if (U < u) b.vx = -abs(b.vx) * .22; },
       entrega(u) { const [x, z] = u === undefined ? [fx, fz] : noMundo(lim(u, c.frente[0] - .12, c.frente[0] + .12), c.frente[1]); return {x, z, psi: 0}; }
     };
   }

@@ -252,7 +252,7 @@ const AP_PET_JOGO = (() => {
 
     // ---- montagem ----------------------------------------------------------------------------------------------
     // o que as chapas cobrem: o pet fica no meio do que sobra
-    function mede() { if (!P) return; const w = raiz.clientWidth, h = raiz.clientHeight, deitado = h <= 560 && w >= 640, b = gaveta && !deitado ? gavetaEl.offsetHeight + doca.offsetHeight + 20 : deitado ? 72 : 76; P.margens({topo: 62, base: b, opaco: gaveta && !deitado ? (w > 640 ? b * .45 : b) : 0, dir: gaveta && deitado ? gavetaEl.offsetWidth + 20 : 0}); }
+    function mede() { if (!P) return; const w = raiz.clientWidth, h = raiz.clientHeight, deitado = h <= 560 && w >= 640, b = gaveta && !deitado ? gavetaEl.offsetHeight + doca.offsetHeight + 20 : deitado ? 72 : 76; P.margens({topo: 62, doca: deitado ? 72 : 76, base: b, opaco: gaveta && !deitado ? (w > 640 ? b * .45 : b) : 0, dir: gaveta && deitado ? gavetaEl.offsetWidth + 20 : 0}); }
     const espera = $('.apj-espera'), chama = () => { espera.hidden = false; espera.innerHTML = `<i></i><span>Chamando ${escapa(nome())}…</span>`; };
     let chegou = false;
     async function monta() {
