@@ -17,7 +17,7 @@ def corte(e): # caminho de menor diferença, de cima para baixo
         if i: l=max(0,j-1); j=l+int(c[i-1,l:j+2].argmin())
     return m
 def faz(n):
-    im=cv2.imread(os.path.join(DE,n+'.webp')); H,W=im.shape[:2]; x0,x1,y0=FONTE[n]; f=im[y0:H-2,x0:x1]; f=np.hstack([f,f[:,::-1]]); f=cv2.resize(f,None,fx=1.18,fy=1.18,interpolation=cv2.INTER_CUBIC); rng=np.random.default_rng(3)
+    im=cv2.imread(os.path.join(DE,n+'.webp')); H,W=im.shape[:2]; x0,x1,y0=FONTE[n]; f=im[y0:H-2,x0:x1]; f=np.hstack([f,f[:,::-1]]); f=cv2.resize(f,None,fx=1.18,fy=1.18,interpolation=cv2.INTER_CUBIC); rng=np.random.default_rng(3); g=f.astype(np.int16); flor=cv2.dilate(((g.min(2)>120)&(g.max(2)-g.min(2)<70)).astype(np.uint8),np.ones((5,5),np.uint8)); soma=cv2.integral(flor); meio=f.shape[1]//2 # no Quintal são poucas flores, e repetidas denunciam a emenda; retalho em cima do espelho sai simétrico. Nos outros, com flor por todo lado, é melhor sem esta regra
     T=np.zeros((O+ALT+B,W+B,3),np.uint8); ok=np.zeros(T.shape[:2],np.uint8); T[:O,:W]=im[H-O:]; T[:O,W:]=im[H-O:,W-B:][:, ::-1]; ok[:O]=1; usados=[]; T0=T.copy().astype(np.float32); masc=np.zeros(T.shape[:2],np.float32)
     for y in range(0,ALT+O,PASSO):
         for x in range(0,W,PASSO):
@@ -26,7 +26,8 @@ def faz(n):
             al=T[y:y+h,x:x+w]; mk=ok[y:y+h,x:x+w]
             # nas primeiras linhas o que já existe pode ser pedra ou folha do canto: compara com a luz também borrada
             d=cv2.matchTemplate(f.astype(np.float32),al.astype(np.float32),cv2.TM_SQDIFF,mask=np.repeat(mk[...,None],3,2).astype(np.float32)); d=np.maximum(np.nan_to_num(d,nan=1e9,posinf=1e9),0)
-            for (a,b) in usados[-60:]: d[max(0,a-14):a+15,max(0,b-14):b+15]+=d.mean()*.6
+            if n=='yard': A,B_=np.mgrid[0:d.shape[0],0:d.shape[1]]; d[(soma[A+h,B_+w]-soma[A,B_+w]-soma[A+h,B_]+soma[A,B_]>0)|((B_<meio-4)&(B_+w>meio+4))]+=1e12
+            for (a,b) in usados[-60:]: d[max(0,a-14):a+15,max(0,b-14):b+15]+=(np.median(d) if n=='yard' else d.mean())*.6
             k=d.min()*1.08+1e3; c=np.argwhere(d<=k); a,b=c[rng.integers(len(c))]; usados.append((a,b)); q=f[a:a+h,b:b+w].astype(np.float32); e=((q-al)**2).sum(2)*mk
             m=np.ones((h,w),np.float32)
             if x>0: m[:,:O]=np.minimum(m[:,:O],corte(e[:,:O]))
