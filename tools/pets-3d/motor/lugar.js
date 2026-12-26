@@ -3,7 +3,7 @@
 // Ilustração: u e v em alturas da imagem (v 0 no topo, 1 embaixo; u de 0 a 1,5). Mundo: unidades do corpo do pet, x para a direita, z para quem olha, chão em y = 0.
 const AP_PET_LUGAR = (() => {
   'use strict';
-  const {sin, cos, tan, atan, min, max, abs, hypot, sqrt, PI} = Math, lim = (v, a, b) => min(b, max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+  const {sin, cos, tan, atan, atan2, min, max, abs, hypot, sqrt, PI} = Math, lim = (v, a, b) => min(b, max(a, v)), mix = (a, b, t) => a + (b - a) * t;
   // as medidas do jogo anterior: linhas [v, uEsquerda, uDireita] onde ele pisa, ponto onde entrega a bola e força da sombra
   // luz: sol (direção de onde vem, no mundo), cor do sol, do céu, do chão que rebate e de quem olha
   const CASAS = {
@@ -32,6 +32,13 @@ const AP_PET_LUGAR = (() => {
   // do centro do corpo até a bola quando ele morde: a bola nunca para mais longe do que isto da beira
   const ALCANCE = {capybara: {baby: 1.52, teen: 1.57, adult: 1.95}, wolf: {baby: 1.81, teen: 1.76, adult: 2.06}, kitten: {baby: 1.58, teen: 1.55, adult: 1.86}};
 
+  // casinhas. PINTADA: a do Quintal já está na ilustração, e daqui só saem as linhas dela (pontos da arte, 960 × 640): a base da fachada, a base da porta, o vão por onde se vê lá dentro e o contorno da frente
+  const PINTADA = {'home-yard': {base: [[690, 430], [848, 451]], porta: [[720.5, 434.5], [806, 447.4]], vao: [[728, 422.6], [728, 335], [729, 328], [731, 320], [739, 310], [745, 305], [753, 302], [762, 300.7], [771, 301.7], [780.5, 305.5], [790.5, 312.2], [796.7, 318.3], [801.7, 325.5], [805, 333.3], [806.4, 340.5], [806.5, 431.7]], fora: [[690, 430], [690, 318], [660, 309], [751, 202], [856, 312], [848, 324], [848, 451]]}};
+  // SITIO: onde a casinha comprada assenta: meio da porta (u, v) e para que lado ela olha, em graus. A fachada fica virada para o lado do sol
+  const SITIO = {'home-yard': [.45, .63, -14], 'home-bamboo': [.41, .665, 14], 'home-forest': [.33, .61, 14], 'home-lake': [.38, .625, -14], 'home-cabin': [.53, .695, -14], 'home-night': [.31, .66, -14]};
+  // dormindo com o rosto para fora: do meio do corpo até a parede da frente. CURVA: quanto cada fase abaixa a cabeça para passar na porta. TRAS: do meio do corpo até a ponta de trás, para saber quando ele sumiu lá dentro
+  const ROSTO = {capybara: {baby: .15, teen: .60, adult: 1.10}, wolf: {baby: .32, teen: .52, adult: .64}, kitten: {baby: .28, teen: .50, adult: .72}}, CURVA = {baby: .15, teen: .62, adult: .74}, TRAS = {capybara: {baby: 1.5, teen: 2.0, adult: 2.2}, wolf: {baby: 2.3, teen: 2.7, adult: 2.8}, kitten: {baby: 2.4, teen: 2.8, adult: 3.0}};
+
   // do meio das patas até a ponta das orelhas, andando, e do meio até a pata mais perto: na tela baixa ele só vai até onde cabe inteiro entre as barras
   const ALTURA = {capybara: {baby: 4.2, teen: 4.75, adult: 4.9}, wolf: {baby: 4.6, teen: 4.8, adult: 5.3}, kitten: {baby: 4.35, teen: 4.6, adult: 5.05}}, SOLA = .64;
 
@@ -48,22 +55,45 @@ const AP_PET_LUGAR = (() => {
     };
   }
 
-  function casa(id, especie, fase) {
+  function casa(id, especie, fase, den) {
     const c = CASAS[id], a = c.area, v0 = a[0][0], v1 = a[a.length - 1][0], un = TAMANHO[especie] * FASE[fase] / .94 / 5.12, ku = v => un * mix(LONGE, PERTO, (v - v0) / (v1 - v0)); // alturas da ilustração por unidade do corpo, na linha v
     // o pet cresce em linha reta de v0 a v1: isso fixa a linha do horizonte. A inclinação é a do jogo anterior, na linha do meio; dela saem a lente e a distância
     const hz = v0 - LONGE * (v1 - v0) / (PERTO - LONGE), vm = c.frente[1], al = atan((vm + .106) / 2.34), F = (vm - hz) / tan(al), D = F / ku(vm), sa = sin(al), ca = cos(al);
     const naArte = (x, z, y = 0) => { const d = D - y * sa - z * ca; return [.75 + F * x / d, vm - F * (y * ca - z * sa) / d, d]; }, noMundo = (u, v) => { const q = v - vm, z = q * D / (F * sa + q * ca); return [(u - .75) * (D - z * ca) / F, z]; };
     const faixa = v => { if (v <= v0) return [a[0][1], a[0][2]]; for (let i = 1; i < a.length; i++) if (v <= a[i][0]) { const t = (v - a[i - 1][0]) / (a[i][0] - a[i - 1][0]); return [mix(a[i - 1][1], a[i][1], t), mix(a[i - 1][2], a[i][2], t)]; } const f = a[a.length - 1]; return [f[1], f[2]]; };
-    const beira = FOCINHO[especie][fase] + .50, alc = beira - ALCANCE[especie][fase] + .06, prende = (u, v, m) => { const du = m * ku(lim(v, v0, v1)), dv = du * sa, V = lim(v, v0 + dv, max(v0 + .03, min(v1, vb - PATAS * ku(v1))) - dv), [e0, d0] = faixa(V), nariz = beira * ku(V), e = max(e0, nariz), d = min(d0, 1.5 - nariz); return [lim(u, e + du, max(e + du, d - du)), V]; }, dentro = (x, z, m = 0) => { const [u, v] = naArte(x, z), [U, V] = prende(u, v, m); return U === u && V === v ? [x, z] : noMundo(U, V); };
+    const beira = FOCINHO[especie][fase] + .50, alc = beira - ALCANCE[especie][fase] + .06, preso = (u, v, m) => { const du = m * ku(lim(v, v0, v1)), dv = du * sa, V = lim(v, v0 + dv, max(v0 + .03, min(v1, vb - PATAS * ku(v1))) - dv), [e0, d0] = faixa(V), nariz = beira * ku(V), e = max(e0, nariz), d = min(d0, 1.5 - nariz); return [lim(u, e + du, max(e + du, d - du)), V]; };
+    // a casinha comprada ocupa o canto de trás da área: ele fica na frente ou ao lado dela, nunca atrás nem com o focinho dentro da parede. dir e frente: até onde ela vale, para o lado e para a frente da porta
+    const tam = TAMANHO.capybara / .94 / 5.12 / un, nariz = FOCINHO[especie][fase]; let muro = null;
+    const eixos = (x, z) => { const a = x - muro.x, b = z - muro.z; return [a * muro.r[0] + b * muro.r[1], a * muro.n[0] + b * muro.n[1]]; }, ocupa = (x, z, m = 0) => { if (!muro) return false; const [a, b] = eixos(x, z); return a < muro.dir + m - 1e-6 && b < muro.frente + m - 1e-6; };
+    // sai do canto que a casinha ocupa (a < A e b < B, nas medidas dela) pelo lado mais perto. A beira do gramado pode empurrar de volta para lá: repete as duas até servirem juntas; onde o gramado se estreita, vale o ponto da beira dela mais perto que esteja à vista
+    const livra = (x, z, A, B, area) => { const dela = (x, z) => { const [a, b] = eixos(x, z); return a < A - 1e-6 && b < B - 1e-6; }; if (!dela(x, z)) return null; let k = null;
+      for (const [i, n, ate] of [[0, muro.r, A], [1, muro.n, B]]) { let X = x, Z = z; for (let j = 0; j < 14 && dela(X, Z); j++) { const d = (ate - eixos(X, Z)[i]) * (1 + j * .3) + .01; [X, Z] = area(X + n[0] * d, Z + n[1] * d); } const c = hypot(X - x, Z - z) + (dela(X, Z) ? 99 : 0); if (!k || c < k.c) k = {c, X, Z}; }
+      if (k.c >= 99) for (let j = 0; j < 50; j++) for (const [a, b] of [[.01, -j * .3], [-j * .3, .01]]) { const [X, Z] = deCasa(A + a, B + b), p = area(X, Z), c = hypot(X - x, Z - z); if (c < k.c && hypot(p[0] - X, p[1] - Z) < 1e-6) k = {c, X, Z}; }
+      return [k.X, k.Z]; };
+    const noGramado = (x, z, m) => { const [u, v] = naArte(x, z), [U, V] = preso(u, v, m); return U === u && V === v ? [x, z] : noMundo(U, V); }, dentro = (x, z, m = 0) => { const p = noGramado(x, z, m); return muro && livra(p[0], p[1], muro.dir + m, muro.frente + m, (x, z) => noGramado(x, z, m)) || p; };
+    // a bola e o prato: até onde o gramado vale para eles
+    const daCoisa = (u, v, r) => { const V = lim(v, v0, max(v0 + .04, min(v1 + .015, vb - r * ku(v1) * .75))), [e, d] = faixa(V); return [lim(u, max(e - .02, alc * ku(V)), min(d + .02, 1.5 - alc * ku(V))), V]; };
+    // toca: uma casinha onde ele pode entrar. x, z: meio da porta no chão · psi: para onde ela olha · tam: uma medida da casinha em medidas dele · fora: onde ele se vira para a porta · rosto: a que distância da parede ele deita · fundo: onde já sumiu no escuro
+    const toca = (id_, x, z, psi, mais) => ({id: id_, x, z, psi, tam, n: [sin(psi), cos(psi)], r: [cos(psi), -sin(psi)], fora: nariz + .50, rosto: ROSTO[especie][fase], curva: CURVA[fase], fundo: TRAS[especie][fase] + .75, ...mais}), tocas = [];
+    { const p = PINTADA[id]; if (p) { const W = q => noMundo(q[0] / 640, q[1] / 640), [A, B] = p.base.map(W), l = hypot(B[0] - A[0], B[1] - A[1]), r = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], n = [-r[1], r[0]], ao = q => { const [x, z] = W(q); return (x - A[0]) * r[0] + (z - A[1]) * r[1]; }, m = (ao(p.porta[0]) + ao(p.porta[1])) / 2, x = A[0] + r[0] * m, z = A[1] + r[1] * m;
+      // o ponto da fachada (recuada s) que aparece naquele ponto da ilustração, na medida da casinha: para o lado e para cima
+      const no = (q, s) => { const a = (q[0] / 640 - .75) / F, b = (vm - q[1] / 640) / F, d = (s * tam + n[0] * x + n[1] * z - n[1] * ca * D) / (n[0] * a - n[1] * sa * b - n[1] * ca), X = a * d, Y = ca * b * d + sa * (D - d), Z = -sa * b * d + ca * (D - d); return [((X - x) * r[0] + (Z - z) * r[1]) / tam, Y / tam]; }; tocas.push(toca('pintada', x, z, atan2(n[0], n[1]), {pintada: {vao: p.vao.map(q => no(q, -.15)), fora: p.fora.map(q => no(q, 0))}})); } }
+    // põe, troca ou tira a casinha comprada. meia: metade da largura dela. Na tela muito baixa a barra de baixo cobre boa parte do gramado: ela gira o que falta para ele passar da frente para o lado, e chega para a esquerda se sobrar pouco chão
+    const poe = (d, meia = 2.2) => { muro = null; const i = tocas.findIndex(t => !t.pintada), velha = i >= 0 ? tocas.splice(i, 1)[0] : null; if (!d) return null; const [u, v, G] = SITIO[id]; let t, melhor = null;
+      const cabe = (du, g) => { const [x, z] = noMundo(u - du, v); t = toca(d, x, z, g * PI / 180, {meia}); muro = {x, z, n: t.n, r: t.r, larg: meia * tam, dir: meia * tam + nariz + .25, frente: nariz + .35}; const [U, V] = naArte(...deCasa(muro.dir + .35, muro.frente + .35)), p = preso(U, V, .1); return hypot(p[0] - U, p[1] - V) < .002; };
+      const chao = () => { let n = 0, m = 0; for (let j = 0; j < 15; j++) for (let k = 0; k < 9; k++) { const U = .05 + .1 * j, V = v0 + (v1 - v0) * k / 8, p = preso(U, V, 0); if (hypot(p[0] - U, p[1] - V) > .001) continue; m++; if (!ocupa(...noMundo(U, V))) n++; } return n / max(1, m); };
+      for (const du of [0, .03, .06, .09, .12]) { let g = G; while (!cabe(du, g) && g < 22) g += 2; const c = chao(); if (!melhor || c > melhor.c) melhor = {c, du, g}; if (c > .24) break; }
+      cabe(melhor.du, melhor.g); if (velha && velha.id === d) t = Object.assign(velha, t); tocas.push(t); return t; }, deCasa = (a, b) => [muro.x + muro.r[0] * a + muro.n[0] * b, muro.z + muro.r[1] * a + muro.n[1] * b], quina = (m = 0) => muro && dentro(...deCasa(muro.dir + m, muro.frente + m), .2); // quina: por onde se dá a volta na casinha, a m dela
     let vb = 9; const [fx, fz] = noMundo(...c.frente); // vb: até que linha da ilustração a barra de baixo deixa ver; as patas da frente e a bola ficam acima dela
     return {
-      id, casa: c, luz: LUZ[id], un, al, F, D, vm, hz, ku, naArte, noMundo, faixa, dentro, altura: ALTURA[especie][fase], sola: SOLA, alcance: 4.2, forca: 1, mostra: true, centro: noMundo((a[1][1] + a[1][2]) / 2, vm),
+      id, casa: c, luz: LUZ[id], tocas, poe, ocupa, quina, muro: () => muro, tam, un, al, F, D, vm, hz, ku, naArte, noMundo, faixa, dentro, altura: ALTURA[especie][fase], sola: SOLA, alcance: 4.2, forca: 1, mostra: true, centro: noMundo((a[1][1] + a[1][2]) / 2, vm),
       // v: última linha que a barra de baixo deixa ver. livre: quanto da ilustração cabe entre as barras, na altura
       vista(v, livre = 9) { const k = livre / (ALTURA[especie][fase] + SOLA) / un, cabe = v0 + (k - LONGE) / (PERTO - LONGE) * (v1 - v0); v = min(v - RECUO[fase] * ku(v1), cabe + PATAS * ku(v1)); const mudou = abs(v - vb) > .002; vb = v; return mudou; },
       // quanto falta até a borda naquela direção. Quem já está de fora (a tela mudou de tamanho e a área encolheu) pode andar para dentro
-      sobra(x, z, dx, dz) { let s = 0; const fora = q => { const [u, v] = naArte(x + dx * q, z + dz * q), [U, V] = prende(u, v, -.25); return hypot(U - u, V - v); }, f0 = fora(0); if (f0) return fora(.1) < f0 ? 5 : 0; while (s < 5 && !fora(s + .35)) s += .35; if (s < 5) for (let p = .175; p > .01; p /= 2) if (!fora(s + p)) s += p; /* afina: em degraus de .35 ele pararia de uma vez */ return s; },
-      ponto(entre) { const v = entre(v0 + .02, max(v0 + .03, min(v1, vb - PATAS * ku(v1))) - .01), [e, d] = faixa(v); return noMundo(entre(e + .03, d - .03), v); },
-      prende(b) { const [u, v] = naArte(b.x, b.z), V = lim(v, v0, max(v0 + .04, min(v1 + .015, vb - b.r * ku(v1) * .75))), [e, d] = faixa(V), U = lim(u, max(e - .02, alc * ku(V)), min(d + .02, 1.5 - alc * ku(V))); if (U !== u || V !== v) { [b.x, b.z] = noMundo(U, V); if (V > v) b.vz = abs(b.vz) * .25; else if (V < v) b.vz = -abs(b.vz) * .25; if (U > u) b.vx = abs(b.vx) * .22; else if (U < u) b.vx = -abs(b.vx) * .22; }
+      sobra(x, z, dx, dz) { let s = 0; const fora = q => { const X = x + dx * q, Z = z + dz * q, p = dentro(X, Z, -.25); return hypot(p[0] - X, p[1] - Z); }, f0 = fora(0); if (f0) return fora(.1) < f0 ? 5 : 0; while (s < 5 && !fora(s + .35)) s += .35; if (s < 5) for (let p = .175; p > .01; p /= 2) if (!fora(s + p)) s += p; /* afina: em degraus de .35 ele pararia de uma vez */ return s; },
+      ponto(entre) { const v = entre(v0 + .02, max(v0 + .03, min(v1, vb - PATAS * ku(v1))) - .01), [e, d] = faixa(v), p = noMundo(entre(e + .03, d - .03), v); return muro ? dentro(...p) : p; },
+      prende(b) { const [u, v] = naArte(b.x, b.z), [U, V] = daCoisa(u, v, b.r); if (U !== u || V !== v) { [b.x, b.z] = noMundo(U, V); if (V > v) b.vz = abs(b.vz) * .25; else if (V < v) b.vz = -abs(b.vz) * .25; if (U > u) b.vx = abs(b.vx) * .22; else if (U < u) b.vx = -abs(b.vx) * .22; }
+        const q0 = muro && livra(b.x, b.z, muro.larg + b.r + .1, b.r + .1, (x, z) => { const [u, v] = naArte(x, z), [U, V] = daCoisa(u, v, b.r); return U === u && V === v ? [x, z] : noMundo(U, V); }); if (q0) { const nx = q0[0] - b.x, nz = q0[1] - b.z, l = hypot(nx, nz) || 1, k = (b.vx * nx + b.vz * nz) / l; [b.x, b.z] = q0; if (k < 0) { b.vx -= 1.3 * k * nx / l; b.vz -= 1.3 * k * nz / l; } } // bateu na casinha: volta mansa
         const [px, pz] = dentro(b.x, b.z), dx = b.x - px, dz = b.z - pz, q = hypot(dx, dz), m = ALCANCE[especie][fase] + .04; if (q > m) { const nx = dx / q, nz = dz / q, k = b.vx * nx + b.vz * nz; b.x = px + nx * m; b.z = pz + nz * m; if (k > 0) { b.vx -= 1.25 * k * nx; b.vz -= 1.25 * k * nz; } } }, // no canto, longe de duas beiras ao mesmo tempo, a boca também tem de alcançar
       entrega(u) { const [x, z] = dentro(...(u === undefined ? [fx, fz] : noMundo(lim(u, c.frente[0] - .12, c.frente[0] + .12), c.frente[1]))); return {x, z, psi: 0}; } // sempre no gramado à vista: na tela baixa o lugar de costume fica atrás da barra, e ele empurraria a borda sem chegar
     };
@@ -74,7 +104,7 @@ const AP_PET_LUGAR = (() => {
   // a ilustração tem 640 px de altura e a tela até 1.800: amplia com borda firme (Catmull-Rom) e devolve textura fina ao gramado, em perspectiva
   const VS_CENA = `attribute vec2 p;uniform vec4 r;varying vec2 v_;void main(){v_=r.xy+vec2(p.x*.5+.5,.5-p.y*.5)*r.zw;gl_Position=vec4(p,0.,1.);}`;
   // com o abajur aceso a mesma ilustração anoitece (nt: cor da noite e quanto dela) e recebe a luz dele no gramado (fo: onde ele está na ilustração, alcance e força). Apagado, nada muda: a ilustração sai como veio
-  const NOITE = `uniform vec4 nt,fo;vec3 noite(vec3 r,vec2 v){if(nt.w<=0.&&fo.w<=0.)return r;vec3 l=pow(max(r,0.),vec3(2.2));vec2 d=vec2((v.x-fo.x)*1.5,(v.y-fo.y)*mix(1.25,2.3,step(fo.y,v.y)))/fo.z;float f=fo.w/(1.+dot(d,d)*6.5)*smoothstep(2.5,.5,length(d));l=mix(l,l*nt.rgb,nt.w)+l*vec3(1.,.60,.27)*f;return pow(l,vec3(1./2.2));}`;
+  const NOITE = `uniform vec4 nt,fo,fl;vec3 noite(vec3 r,vec2 v){if(nt.w<=0.&&fo.w<=0.&&fl.w<=0.)return r;vec3 l=pow(max(r,0.),vec3(2.2));vec2 d=vec2((v.x-fo.x)*1.5,(v.y-fo.y)*mix(1.25,2.3,step(fo.y,v.y)))/fo.z;float f=fo.w/(1.+dot(d,d)*6.5)*smoothstep(2.5,.5,length(d));vec2 k=vec2((v.x-fl.x)*1.5,(v.y-fl.y)*2.3)/fl.z;f+=fl.w/(1.+dot(k,k)*6.5)*smoothstep(1.6,.3,length(k));l=mix(l,l*nt.rgb,nt.w)+l*vec3(1.,.60,.27)*f;return pow(l,vec3(1./2.2));}`;
   const FS_CENA = `precision highp float;varying vec2 v_;uniform sampler2D s;uniform vec4 luz;uniform vec2 px;uniform vec3 gr;` + NOITE + `
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -91,6 +121,6 @@ gl_FragColor=vec4(noite(r*luz.rgb,v),1.);}`;
     for (let i = 0; i < 74; i++) { const x = 10 + r() * (w - 20), p = 1 - Math.pow(abs(x / w - .5) * 2, 2.2), a = (26 + r() * 74) * p + 8, l = 2.6 + r() * 3.4, k = (r() - .5) * 26; g.globalAlpha = .72 + r() * .28; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - l, h); g.quadraticCurveTo(x - l * .6 + k * .3, h - a * .6, x + k, h - a); g.quadraticCurveTo(x + l * .8 + k * .3, h - a * .55, x + l, h); g.closePath(); g.fill(); }
     g.globalCompositeOperation = 'destination-in'; const q = g.createLinearGradient(0, h, 0, h - 34); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(1, '#000'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(0, 0, w, h); return t;
   }
-  return {CASAS, LUZ, estudio, casa, tufo, VS_CENA, FS_CENA, VS_CAPIM, FS_CAPIM};
+  return {CASAS, LUZ, SITIO, estudio, casa, tufo, VS_CENA, FS_CENA, VS_CAPIM, FS_CAPIM};
 })();
 if (typeof module === 'object' && module.exports) module.exports = AP_PET_LUGAR;

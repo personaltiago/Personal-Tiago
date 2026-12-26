@@ -8,14 +8,14 @@
 const fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib'), assert = require('node:assert/strict'), MALHA = require('../motor/malha.js');
 const D = path.join(__dirname, '..'), CARTAO = path.join(D, '../pet-jogavel'), RUNTIME = path.join(D, 'dados/pet-jogo-runtime.b85'), CORPOS = path.join(D, 'dados/pet-corpos.b85');
 // a roupa do cartão (ilustração parada) é a da 1.12.412, com o mesmo código e os mesmos esqueletos; o jogo é o motor desta pasta
-const ROUPA = ['motor', 'gl', 'vestir', 'costura', 'objetos', 'camada'], JOGO = ['malha', 'corpo', 'pintores', 'caras', 'mexe', 'luz', 'lugar', 'traje', 'comida', 'brinquedo', 'prato', 'bola', 'abajur', 'alma', 'palco', '../cartao/tinta', 'tela'];
+const ROUPA = ['motor', 'gl', 'vestir', 'costura', 'objetos', 'camada'], JOGO = ['malha', 'corpo', 'pintores', 'caras', 'mexe', 'luz', 'lugar', 'traje', 'comida', 'brinquedo', 'prato', 'bola', 'abajur', 'casinha', 'alma', 'palco', '../cartao/tinta', 'tela'];
 const QUAIS = ['kitten', 'wolf', 'capybara'].flatMap(e => ['baby', 'teen', 'adult'].map(f => e + '/' + f));
 const enxuga = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n'), json = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 // figuras das roupas: as da 1.12.412, as novas e a máscara do pano de cada uma
 function figuras() { const a = json(path.join(CARTAO, 'dados/figuras.json')), b = json(path.join(D, 'dados/roupas.json')); return {pecas: {...a.pecas, ...b.pecas}, avulsas: {...a.avulsas, ...b.avulsas}, mascaras: b.mascaras}; }
 function texto() {
   const le = (raiz, l) => l.map(n => enxuga(fs.readFileSync(path.join(raiz, 'motor', n + '.js'), 'utf8'))).join('\n');
-  return '(function(){"use strict";\n' + le(CARTAO, ROUPA) + '\n' + le(D, JOGO) + '\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,rigs:' + JSON.stringify(json(path.join(CARTAO, 'dados/rigs.json'))) +
+  return '(function(){"use strict";\n' + le(CARTAO, ROUPA) + '\n' + le(D, JOGO) + '\nAP_PET_CASINHA.recebe(' + JSON.stringify(json(path.join(D, 'dados/casinhas.json'))) + ');\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,rigs:' + JSON.stringify(json(path.join(CARTAO, 'dados/rigs.json'))) +
     ',figuras:' + JSON.stringify(figuras()) + ',vitrine:' + JSON.stringify(json(path.join(D, 'dados/vitrine.json')).itens) + '});\n})();';
 }
 function corpo(qual) { // a malha começa num múltiplo de 4 bytes, como os campos dela pedem
