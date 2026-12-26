@@ -1,6 +1,18 @@
 # Agenda Personal — ESTADO
 
+## 26/12/2026 (Claude) · Pet em 3D: casinha no canto e mais espaço, no mesmo rascunho da 1.12.413/519 (para revisar)
+
+- **Pedido do Tiago**, com duas capturas do celular dele: afastar mais a câmera; casinha num canto, fora do caminho do pet; no Quintal, a comprada substituir a pintada; e ele só entrar com o toque. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
+- **Arquivo:** `AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json`, 24.523.118 bytes, SHA-256 `5d6f48428a50e52b56342921f3d572ecd91baad4b4780779b4a3895fa92b002d`, gerado por `tools/gerar-413.cjs` sobre a referência 1.12.412/518. Folga para o limite de 24 MiB: 0,64 MB.
+- **O que muda sobre o registro abaixo:** em pé, a câmera abre a 80% e vai até 70% com dois dedos; a ilustração ganha gramado embaixo na tela de brincar (o arquivo dela não muda); a casinha fica atrás da linha do gramado nos seis ambientes; o espaço para andar com casinha sobe entre 1,8 e 3,7 vezes.
+- **Blocos:** os mesmos do registro abaixo; o conteúdo novo está em `ap-pet-jogo-runtime` (`cadastro.html`). Nenhum removido, nenhum compartilhado, nenhum dado novo.
+- **Testes:** simulados e em navegador, com dados fictícios; críticos três vezes. Dentro do aplicativo 202 de 202, 186 de 186 e 186 de 186; motor do Safari sem falha; obrigatórios aprovados. Seis ressalvas, tabela e provas que mudaram em `equipe/relatorios/2026-12-26-claude-pets-3d-mais-espaco.md`.
+- **Aparelho físico:** esta versão, nenhum. O Tiago usou a anterior, com casinhas, na demonstração, no Android dele. iPhone, nunca.
+- **Instalar e reverter:** como no registro do dia 25.
+
 ## 26/12/2026 (Claude) · Pet em 3D: cores nas roupas, casinhas e roupas novas, no mesmo rascunho da 1.12.413/519 (para revisar)
+
+> Arquivo substituído no mesmo dia pelo do registro acima, no mesmo rascunho.
 
 - **Pedido do Tiago**, depois de testar a demonstração (“tá bem perfeito assim”): trocar de pet só pela Casa, nunca dentro do ambiente; um painel de cor no que é pano; casinhas para comprar, em que o pet entra, deita e dorme com o rosto para fora, sem perder o dormir no chão; e outros tipos de roupa. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
 - **Por que no mesmo pacote:** a 1.12.413 não foi mesclada nem assinada, os blocos são os mesmos e a funcionalidade é a mesma; separar exigiria duas instalações. Se ele preferir, a versão anterior (SHA-256 `911e51ac…3e18d58`, commit `e6ce63a`) sai como 1.12.413 e esta vira a 1.12.414.

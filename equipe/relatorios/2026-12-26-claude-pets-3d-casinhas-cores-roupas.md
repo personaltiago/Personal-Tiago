@@ -1,5 +1,7 @@
 # Pet 3D: cores, casinhas e roupas novas (26/12/2026, Claude)
 
+> A posição das casinhas, a câmera e o pacote mudaram no mesmo dia: ver `2026-12-26-claude-pets-3d-mais-espaco.md`.
+
 ![Painel de cor, roupas novas, casinha de dia e de noite, e o cartão da tela inicial](2026-12-26-claude-pets-3d-casinhas.webp)
 
 Continua `2026-12-25-claude-pets-3d-jogo-completo.md`. O Tiago testou a demonstração (“tá bem perfeito assim”) e pediu quatro coisas. Entraram no mesmo rascunho da 1.12.413 (#388), que não foi mesclado nem assinado: os blocos são os mesmos e fica uma instalação só.
