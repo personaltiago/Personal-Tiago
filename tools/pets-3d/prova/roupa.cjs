@@ -1,4 +1,5 @@
 // Roupas sem navegador: as onze peças nos nove corpos, nas posições do jogo. Pelo ou pele atravessando o pano, peça afundada no corpo, costura aberta e malha inválida reprovam.
+// Gravata e medalha, com e sem roupa por baixo, também reprovam se uma dobra do corpo ou o pano as engole, ou se viram ou pulam de um quadro para o outro. A ponta do capuz tem de se apoiar nas costas: presa ao pescoço, ela sobe em gancho quando ele abaixa a cabeça.
 // node prova/roupa.cjs [corpo ...]   (sem corpo: os nove) · DIZ=1 mostra onde
 global.atob = s => Buffer.from(s, 'base64').toString('binary');
 const fs = require('fs'), path = require('path'), X = require('../motor/mexe.js'), T = require('../motor/traje.js'), C = require('../motor/corpo.js'), PASTA = path.join(__dirname, '../dados/corpos');
@@ -19,7 +20,7 @@ function olha(W, tri, pecas, [gi, al], rente, vao = 0) { const g = gi * Math.PI 
 let falhas = 0, itens = 0; const exige = (ok, diz) => { itens++; if (!ok) { falhas++; console.log('  FALHOU', diz); } };
 const nomes = process.argv.slice(2).map(s => s.replace('/', '_')), todos = fs.readdirSync(PASTA).filter(f => /\.json$/.test(f)).map(f => f.slice(0, -5));
 for (const nome of nomes.length ? nomes : todos) {
-  const m = le(nome), d = C.expande(m), J = X.JEITO[m.especie], qds = {}; let pior = {fura: [0, ''], afunda: [0, '']}, ms = 0;
+  const m = le(nome), d = C.expande(m), J = X.JEITO[m.especie], qds = {}; let pior = {fura: [0, ''], afunda: [0, ''], some: [0, ''], vira: [0, '']}, ms = 0;
   const quadros = {}; for (const [k, [t0, t1, f]] of Object.entries(POSES)) { const bi = X.criar(m), S = {}, dt = 1 / 120, L = []; let prox = t0; for (let t = 0; t < t1; t += dt) { bi.passa(dt, {v: 0, w: 0, corre: 0, ...f(t, J, bi.e.ALTO, bi, S)}); if (t >= prox) { L.push(Float32Array.from(bi.ossos)); prox += k === 'pula' ? .14 : .10; } } quadros[k] = L; }
   for (const [onde, L] of Object.entries(PECAS)) for (const id of L) {
     const t0 = performance.now(), R = T.monta(m, d, {[onde]: id}, COR); ms = Math.max(ms, performance.now() - t0);
@@ -38,6 +39,18 @@ for (const nome of nomes.length ? nomes : todos) {
       for (const [k, L] of Object.entries(quadros)) { let mx = 0, on = '', px = 0, tot = 0; for (const [qi, B] of L.entries()) { const W = todosEm(B, d.oss, d.pes, R.pos, d.n), Y = R.pecas.map(x => [T.posiciona(x, B), x.f]); for (const v of LADOS) { const r = olha(W, tri, Y, v, .10); px += r[0]; tot += r[3]; if (r[0] > mx) { mx = r[0]; on = `lado ${v[0]}/${v[1]} quadro ${qi} em ${r[2]}`; } } } if (mx > pior.afunda[0]) pior.afunda = [mx, id + ' ' + k]; exige(px / tot < .03, `${nome} ${id} ${k}: ${(px / tot * 100).toFixed(1)}% da peça escondida logo abaixo da pele, ${mx} pontos na pior vista, ${on}`); }
     }
   }
-  console.log(`${nome}: pelo sobre o pano na pior vista: ${pior.fura[0]} pontos (${pior.fura[1]}) · colar afundado: ${pior.afunda[0]} pontos (${pior.afunda[1]}) · peça mais lenta ${ms.toFixed(0)} ms`);
+  // o que pende do pescoço: visto de frente, o próprio corpo (sem contar a cabeça e as patas) e a roupa não podem engolir a peça, por mais fundo que ela esteja; e ela acompanha o corpo sem tranco quando ele deita, dorme, acorda e come
+  const G = d.G, seu = v => { const s = v < d.base ? v : G.sob[v - d.base]; if (s < 0 || G.cab[s]) return false; for (let j = 0; j < 4; j++) if (d.oss[s * 4 + j] > 12 && d.oss[s * 4 + j] < 18 && d.pes[s * 4 + j] > 60) return false; return true; }, sobe = (t, a, b) => Math.max(0, Math.min(1, (t - a) / b));
+  for (const id of ['bowtie', 'medal']) for (const body of ['', 'shirt', 'hoodie']) {
+    const R = T.monta(m, d, {neck: id, body}, COR), x = R.pecas.find(y => y.move), panos = R.pecas.filter(y => !y.move && (y.pano || y.id === 'capuz' || y.id === body)), com = body ? id + ' com ' + body : id, tri = []; for (let i = 0; i < R.f.length; i += 3) { const [a, b, c] = [R.f[i], R.f[i + 1], R.f[i + 2]]; tri.push(a, b, c, i < R.np + R.ng && seu(a) && seu(b) && seu(c) ? 1 : 2); }
+    let v0 = d.n; for (const y of panos) { for (let i = 0; i < y.f.length; i += 3) tri.push(y.f[i] + v0, y.f[i + 1] + v0, y.f[i + 2] + v0, 1); v0 += y.n; }
+    let mx = 0, on = ''; for (const [k, L] of Object.entries(quadros)) for (const [qi, B] of L.entries()) { const W = new Float32Array(v0 * 3); W.set(todosEm(B, d.oss, d.pes, R.pos, d.n)); let o = d.n * 3; for (const y of panos) { W.set(T.posiciona(y, B), o); o += y.n * 3; } for (const v of [[0, 8], [0, 20], [30, 12], [-30, 12]]) { const r = olha(W, tri, [[T.posiciona(x, B), x.f]], v, 0), q = r[0] / (r[3] || 1); if (q > mx) { mx = q; on = `${k}, lado ${v[0]}/${v[1]} quadro ${qi}`; } } }
+    if (mx > pior.some[0]) pior.some = [mx, com]; exige(mx < .20, `${nome} ${com}: ${(mx * 100).toFixed(0)}% da peça engolida pelo corpo ou pela roupa (${on})`);
+    const bi = X.criar(m), c = [0, 1, 2].map(j => { let s = 0; for (let i = 0; i < x.n; i++) s += x.p[i * 3 + j]; return s / x.n; }), pe = m.ossos.findIndex(b => b.nome === 'peito') * 12; let a = null, vira = 0, anda = 0, q1 = 0, q2 = 0;
+    for (let t = 0; t < 16; t += 1 / 60) { bi.passa(1 / 60, {v: 0, w: 0, corre: 0, ...(t < 6 ? {deita: sobe(t, 1, .9), dorme: sobe(t, 2, 1.2)} : t < 11 ? {deita: 1 - sobe(t, 7.4, .9), dorme: 1 - sobe(t, 6.2, .9)} : {baixa: sobe(t, 11.5, .5) - sobe(t, 14, .5)})}); const B = bi.ossos, O = x.move(B), p = [0, 1, 2].map(j => pt([O[j * 4], O[j * 4 + 1], O[j * 4 + 2]], c) + O[j * 4 + 3] - B[pe + j * 4 + 3]), z = [O[2], O[6], O[10]], u = [O[1], O[5], O[9]]; if (a) { const g = Math.acos(Math.min(1, Math.min(pt(z, a[1]), pt(u, a[2])))) * 57.3, e = Math.hypot(...sub(p, a[0])); if (g > vira) { vira = g; q1 = t; } if (e > anda) { anda = e; q2 = t; } } a = [p, z, u]; }
+    if (vira > pior.vira[0]) pior.vira = [vira, com]; exige(vira < 15 && anda < .07, `${nome} ${com}: num quadro só virou ${vira.toFixed(0)}° (aos ${q1.toFixed(1)} s) e andou ${anda.toFixed(3)} (aos ${q2.toFixed(1)} s)`);
+  }
+  { const z = T.monta(m, d, {body: 'hoodie'}, COR).pecas.find(y => y.id === 'capuz'), pes = m.ossos.findIndex(b => b.nome === 'pescoco'); let q = 0, n = 0; for (const u of [0, 1, 2, 82, 83]) for (let v = 12; v < 17; v++, n++) for (let j = 0; j < 4; j++) if (z.os[(u * 19 + v) * 4 + j] === pes) q += z.pe[(u * 19 + v) * 4 + j] / 255; exige(q / n < .35, `${nome} capuz: a ponta está ${(q / n * 100).toFixed(0)}% presa ao pescoço e sobe em gancho com a cabeça baixa`); }
+  console.log(`${nome}: pelo sobre o pano na pior vista: ${pior.fura[0]} pontos (${pior.fura[1]}) · colar afundado: ${pior.afunda[0]} pontos (${pior.afunda[1]}) · peça engolida: ${(pior.some[0] * 100).toFixed(0)}% (${pior.some[1]}) · maior giro num quadro: ${pior.vira[0].toFixed(0)}° (${pior.vira[1]}) · peça mais lenta ${ms.toFixed(0)} ms`);
 }
 console.log(falhas ? `${falhas} falha(s) em ${itens}` : `${itens}/${itens} certas`); process.exit(falhas ? 1 : 0);
