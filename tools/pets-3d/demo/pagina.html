@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pets em 3D</title>
+<meta name="claude:search" content="Demonstração jogável dos pets em 3D de um aplicativo de treinos: capivara, lobo e gato, de filhote a adulto, com 16 pelagens. O pet anda pelos seis ambientes do aplicativo (quintal, bambuzal, floresta, lago, cabana e jardim ao luar), come no prato, busca a bola com a boca, veste roupas e acessórios comprados com moedas de treino e recebe carinho. Bichinho virtual, tamagotchi, mascote 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2c4034">
+<style>
+:root{color-scheme:dark;--ch:#131718;--pa:#232a2a;--tx:#f2f3ee;--mu:#b2bdb7;--li:#3d4642;--a:#b5ed43;--ai:#161d10;--fundo:#2c4034}
+:root.claro{color-scheme:light;--ch:#fafbf7;--pa:#e8ece3;--tx:#202720;--mu:#535f54;--li:#cad2c5;--fundo:#a9bb9c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--fundo);color:var(--tx);font:400 15px/1.4 Arial,Helvetica,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+[hidden]{display:none!important}
+#abre{position:fixed;z-index:2147483300;right:calc(12px + env(safe-area-inset-right,0px));top:calc(68px + env(safe-area-inset-top,0px));min-height:44px;padding:0 15px 0 12px;display:flex;align-items:center;gap:8px;border-radius:14px;background:var(--ch);border:1px solid var(--li);box-shadow:0 5px 16px rgba(8,14,10,.20);font-weight:700;font-size:13px}
+#abre svg{width:20px;height:20px}
+@media(max-width:639px),(min-height:561px) and (max-width:899px){.apj .apj-recado{top:calc(122px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(116px + env(safe-area-inset-top,0px))}}
+@media(min-width:900px),(max-height:560px) and (min-width:640px){#abre{top:calc(14px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(62px + env(safe-area-inset-top,0px))}}
+@media(max-height:560px) and (min-width:640px) and (max-width:779px){body .apj .apj-topo{justify-content:flex-start}}
+@media(max-height:360px) and (min-width:640px){#abre{top:calc(6px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(54px + env(safe-area-inset-top,0px))}}
+@media(max-height:360px) and (min-width:520px) and (max-width:639px){#abre{top:calc(56px + env(safe-area-inset-top,0px))}.apj .apj-recado{top:calc(56px + env(safe-area-inset-top,0px));right:150px}body .apj .apj-senta{top:calc(104px + env(safe-area-inset-top,0px))}}
+@media(max-width:359px),(max-height:360px) and (max-width:639px){body:has(.apj-gaveta:not([hidden]):not(.sai)) #abre{visibility:hidden}}
+#painel{position:fixed;z-index:2147483400;left:0;right:0;bottom:0;max-height:min(64vh,560px);display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:var(--ch);border:1px solid var(--li);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(8,14,10,.28);transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s}
+#painel.fora{transform:translateY(105%);visibility:hidden;transition:transform .2s ease-in,visibility 0s .2s}
+#painel>header{flex:none;display:flex;align-items:center;gap:12px;padding:12px 12px 10px 18px;border-bottom:1px solid var(--li)}
+h1{flex:1;margin:0;font:700 17px/1.25 Arial,Helvetica,sans-serif}
+#pronto{min-height:44px;padding:0 20px;border-radius:14px;background:var(--a);color:var(--ai);font-weight:700}
+.rola{overflow-y:auto;overscroll-behavior:contain;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:18px;touch-action:pan-y}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin:0 0 8px;font-size:13px;color:var(--mu)}
+.op{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.op button,.solta button{min-height:46px;padding:0 4px;border-radius:13px;background:var(--pa);border:2px solid transparent;font-size:min(15px,4.1vw)}
+.solta{display:flex;flex-wrap:wrap;gap:8px}
+.solta button{display:flex;align-items:center;gap:8px;padding:0 13px 0 11px}
+.solta i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #8886}
+[aria-pressed=true]{border-color:var(--a)!important;font-weight:700}
+#lugares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#lugares button{position:relative;height:72px;border-radius:13px;border:2px solid transparent;background:var(--pa) center/cover;overflow:hidden}
+#lugares span{position:absolute;inset:auto 0 0;padding:16px 5px 4px;background:linear-gradient(transparent,#07120ee0);color:#fff;font:700 11px/1.15 Arial,sans-serif}
+#lugares .estudio{background:radial-gradient(ellipse 60% 22% at 50% 70%,#5f7099 0 96%,transparent),linear-gradient(#8299c4,#a2b4d6 55%,#8493bb)}
+body.no-estudio .apj{background:linear-gradient(#7d93bf,#a3b4d6 46%,#93a5cd 58%,#8092bc)}
+#cores{display:flex;flex-wrap:wrap;gap:10px}
+#cores button{width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid transparent;background-clip:padding-box}
+#cores [aria-pressed=true]{border-color:var(--tx)!important}
+.linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.linha b{font-size:19px;font-variant-numeric:tabular-nums;min-width:64px}
+.chave{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:0 13px!important}
+.chave i{flex:none;width:38px;height:22px;border-radius:11px;background:var(--li);position:relative;transition:background .15s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--tx);transition:transform .15s}
+.chave[aria-pressed=true]{border-color:transparent!important;font-weight:400}
+.chave[aria-pressed=true] i{background:var(--a)}.chave[aria-pressed=true] i::after{background:var(--ai);transform:translateX(16px)}
+.op+.op{margin-top:8px}
+small{display:block;font-size:13px;line-height:1.35;color:var(--mu)}
+#medidas{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0;font-size:13px;font-variant-numeric:tabular-nums}
+dt{color:var(--mu)}dd{margin:0}
+#capa{position:fixed;inset:0;background:center/cover}
+@media(min-width:900px){#painel{left:auto;top:0;width:390px;max-height:none;border-radius:20px 0 0 20px;border-bottom:1px solid var(--li);border-right:0}#painel.fora{transform:translateX(105%)}}
+@media(max-height:560px) and (max-width:899px){#painel{left:auto;top:0;width:min(400px,56vw);max-height:none;border-radius:20px 0 0 20px}#painel.fora{transform:translateX(105%)}}
+@media(prefers-reduced-motion:reduce){#painel,.chave i,.chave i::after{transition:none}}
+</style>
+</head>
+<body>
+<div id="capa"></div>
+<button id="abre" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M18.500 7H20M4 17h1.500M11 17h9"/><circle cx="15.700" cy="7" r="2.500"/><circle cx="8.300" cy="17" r="2.500"/></svg>Trocar pet</button>
+<section id="painel" class="fora" aria-label="Trocar pet e ambiente">
+  <header><h1>Pets em 3D</h1><button id="pronto" type="button">Brincar</button></header>
+  <div class="rola">
+    <fieldset><legend>Pet</legend><div class="op" id="especies"></div></fieldset>
+    <fieldset><legend>Fase</legend><div class="op" id="fases"></div></fieldset>
+    <fieldset><legend>Pelagem</legend><div class="solta" id="pelos"></div></fieldset>
+    <fieldset><legend>Ambiente</legend><div id="lugares"></div></fieldset>
+    <fieldset><legend>Cor do aplicativo (camiseta, faixa e botões)</legend><div id="cores"></div></fieldset>
+    <fieldset><legend>Moedas de teste</legend><div class="linha"><b id="moedas"></b><span class="solta"><button type="button" id="treino">Simular treino (+100)</button><button type="button" id="zera">Recomeçar</button></span></div><small style="margin-top:8px">No aplicativo elas só vêm de treino completo.</small></fieldset>
+    <fieldset><legend>Para testar</legend><div class="op"><button type="button" class="chave" id="movimento" aria-pressed="true">Anda sozinho<i></i></button></div></fieldset>
+    <fieldset><legend>Neste aparelho</legend><dl id="medidas"></dl></fieldset>
+  </div>
+</section>
+<!--PRIMEIRO-->
+<!--CODIGO-->
+<script>
+{
+  const M = APMascotModel, $ = i => document.getElementById(i), raiz = document.documentElement, CHAVE = 'pets3d-jogo-v1', E = {capybara: 'Capivara', wolf: 'Lobo', kitten: 'Gato'}, FASES = [['baby', 'Filhote', 0], ['teen', 'Adolescente', 700], ['adult', 'Adulto', 1900]], CORES = ['#b5ed43', '#f52283', '#f0444a', '#ff942e', '#ffd43d', '#06d0d2', '#138cff', '#8f35df'];
+  const LUGARES = {'home-yard': 'Quintal', 'home-bamboo': 'Bambuzal', 'home-forest': 'Floresta', 'home-lake': 'Lago', 'home-cabin': 'Cabana', 'home-night': 'Luar', estudio: 'Estúdio'}, claro = matchMedia('(prefers-color-scheme: light)').matches; raiz.classList.toggle('claro', claro);
+  // os blocos de dados que vêm depois na página ainda podem estar chegando
+  const bloco = id => new Promise(ok => { const v = () => { const e = $(id); if (e && (e.nextElementSibling || document.readyState !== 'loading')) ok(e.textContent.trim()); else setTimeout(v, 50); }; v(); });
+  const inicio = () => ({fase: 'adult', cor: CORES[0], lugar: 'home-yard', pet: {...M.fresh(3), species: 'capybara', coins: 1500, owned: ['ball', ...Object.keys(LUGARES).filter(l => l !== 'estudio')], xpSpent: 0}, cuidado: null});
+  let v = null; try { v = JSON.parse(localStorage.getItem(CHAVE)); } catch (_) {} if (!v || !v.pet || !LUGARES[v.lugar] || !E[v.pet.species]) v = inicio(); const relê = () => { v.pet = M.read({...v.pet, xp: FASES.find(f => f[0] === v.fase)[2]}); }; relê();
+  const grava = () => { try { localStorage.setItem(CHAVE, JSON.stringify(v)); } catch (_) {} }, pelo = () => M.color(v.pet).id, hoje = () => M.dateKey(Date.now());
+  async function corpo() { // abre só o corpo do pet escolhido
+    const s = atob(await bloco('corpo-' + v.pet.species + '-' + v.fase)), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); medidas.peso = u.length;
+    const b = await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(b).getUint32(0, true); return {ficha: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), dados: new Uint8Array(b, 4 + n)};
+  }
+  const medidas = {peso: 0}; let J = null, casa = null, painel = false, vez = 0;
+  async function fundo() { return {id: v.lugar, uri: v.lugar === 'estudio' ? '' : await bloco('arte-' + v.lugar)}; }
+  async function joga() {
+    if (AP_PET_JOGO.aberto()) return; casa = {
+      chave: v.pet.species + '/' + v.fase + '/' + pelo(), corpo, figuras: JSON.parse(await bloco('figuras')), vitrine: JSON.parse(await bloco('vitrine')), catalogo: M.catalog, cor: v.cor, claro, hoje, fundo: await fundo(), guarda: /[?&]guarda/.test(location.search), nivel: /[?&]nivel=(\d)/.test(location.search) ? +RegExp.$1 : undefined,
+      estado: () => v.pet, cuidado: () => v.cuidado, guardar(c) { v.cuidado = c; grava(); },
+      aplicar(l) { let s = v.pet, r = {ok: false}; const t = Date.now(); for (const [a, i] of l) { r = M.change(s, a, i, t); if (!r.ok) return r; s = r.state; } v.pet = s; grava(); pinta(); return r; },
+      fechou() { J = null; mostra(true); }
+    }; J = AP_PET_JOGO.abrir(casa); $('abre').hidden = false;
+  }
+  // mudou o pet, a pelagem, o ambiente ou a cor: a mesma tela troca o que precisa
+  async function aplica() { grava(); pinta(); if (!J) return; const minha = ++vez, f = await fundo(); if (minha !== vez || !J) return; Object.assign(casa, {chave: v.pet.species + '/' + v.fase + '/' + pelo(), cor: v.cor, fundo: f}); await J.troca(); abre_(painel); comandos(); }
+  const botoes = (id, L, qual) => { $(id).innerHTML = L.map(([k, t, c]) => `<button type="button" data-k="${k}" aria-pressed="${k === qual}"${c ? ` style="--c:${c}"` : ''}${id === 'cores' ? ` aria-label="${t}"` : ''}>${id === 'cores' ? '' : (c ? '<i></i>' : '') + t}</button>`).join(''); };
+  function pinta() { document.body.classList.toggle('no-estudio', v.lugar === 'estudio');
+    const n = parseInt(v.cor.slice(1), 16); raiz.style.setProperty('--a', v.cor); raiz.style.setProperty('--ai', ((n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) / 255 > .5 ? '#161d10' : '#fff');
+    botoes('especies', Object.entries(E), v.pet.species); botoes('fases', FASES, v.fase); $('fases').querySelectorAll('i').forEach(i => i.remove()); botoes('pelos', M.colorsFor(v.pet.species).map(c => [c.id, c.name, c.swatch]), pelo()); botoes('cores', CORES.map((c, i) => [c, 'Cor ' + (i + 1), c]), v.cor); $('moedas').textContent = v.pet.coins.toLocaleString('pt-BR');
+    for (const b of $('lugares').children) b.setAttribute('aria-pressed', String(b.dataset.k === v.lugar));
+  }
+  for (const id in LUGARES) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.dataset.k = id; s.textContent = LUGARES[id]; b.append(s); if (id === 'estudio') b.className = id; else bloco('mini-' + id).then(u => { b.style.backgroundImage = `url(${u})`; }); $('lugares').append(b); }
+  const ouve = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-pressed') !== 'true') { f(b.dataset.k); aplica(); } });
+  ouve('especies', k => { v.pet = {...v.pet, species: k}; }); ouve('fases', k => { v.fase = k; relê(); }); ouve('lugares', k => { v.lugar = k; if (k !== 'estudio') v.pet = M.read({...v.pet, equipped: {...v.pet.equipped, home: k}}); }); ouve('cores', k => { v.cor = k; });
+  ouve('pelos', k => { const e = v.pet.species, id = M.colorItemId(e, k); v.pet = M.read({...v.pet, owned: k === 'original' || v.pet.owned.includes(id) ? v.pet.owned : [...v.pet.owned, id], colors: {...v.pet.colors, [e]: k === 'original' ? undefined : k}}); });
+  $('treino').onclick = () => { v.pet = {...v.pet, coins: v.pet.coins + 100, rewards: [{key: 'teste', day: hoje(), week: M.weekKey(Date.now()), xp: 0, coins: 100}]}; grava(); pinta(); if (J) J.moedas(); const A = P() && P().pet.alma; if (A) A.festeja(true); };
+  $('zera').onclick = () => { v = inicio(); relê(); aplica(); };
+  // comandos do pet
+  const P = () => J && J.pronto() && J.palco(), quer = {movimento: true}, comandos = () => { const p = P(); if (p) p.movimento(quer.movimento); };
+  $('movimento').onclick = () => { quer.movimento = !quer.movimento; $('movimento').setAttribute('aria-pressed', String(quer.movimento)); comandos(); };
+  // o painel cobre parte da tela: o pet passa para o meio do que sobra
+  function abre_(l) { const p = P(); if (!p) return; const r = $('painel').getBoundingClientRect(), lado = innerWidth >= 900 || innerHeight <= 560, doca = Math.ceil(innerHeight - document.querySelector('.apj-doca').getBoundingClientRect().top) + 2; if (l) p.margens(lado ? {base: doca, opaco: 0, dir: r.width} : {base: r.height, opaco: r.height, dir: 0}); else dispatchEvent(new Event('resize')); }
+  function mostra(l) { painel = l; $('painel').classList.toggle('fora', !l); $('abre').hidden = l || !J; $('pronto').textContent = J ? 'Pronto' : 'Brincar'; if (!J) $('capa').style.backgroundImage = v.lugar === 'estudio' ? '' : `url(${casa ? casa.fundo.uri : ''})`; pinta(); abre_(l); (l ? $('pronto') : $('abre')).focus({preventScroll: true}); }
+  $('abre').onclick = () => { if (AP_PET_JOGO.aberto() && document.querySelector('.apj-gaveta:not(.sai)')) J.volta(); mostra(true); };
+  $('pronto').onclick = async () => { if (!J) await joga(); mostra(false); };
+  // medições deste aparelho, só com o painel aberto
+  const mb = n => (n / 1048576).toFixed(0) + ' MB'; setInterval(() => { const p = P(); if (!painel || !p || !p.pet) return; const n = p.numeros(); $('medidas').innerHTML = [['Quadros por segundo', n.fps.toFixed(0)], ['Pior quadro', n.pior.toFixed(0) + ' ms'], ['Triângulos', n.triangulos.toLocaleString('pt-BR')], ['Memória de vídeo', mb(n.memoria) + ' (estimada)'], ['Qualidade', (5 - n.nivel) + ' de 5'], ['Tela', n.largura + ' × ' + n.altura]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); }, 700);
+  window.DEMO = {get J() { return J; }, get P() { return P(); }, get v() { return v; }, mostra, joga, aplica, M};
+  pinta(); joga();
+}
+</script>
+<!--RESTO-->
+</body>
+</html>

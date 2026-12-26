@@ -1,0 +1,72 @@
+# Pets 3D
+
+O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo próprio como filhote, adolescente e adulto, em 16 pelagens. Ele anda, come, veste as roupas da loja, busca a bola e recebe carinho nos seis ambientes do aplicativo. É a tela de brincar da **1.12.413** (`tools/gerar-413.cjs`). O jogo da 1.12.412 continua inteiro em `tools/pet-jogavel/`; dele, aqui só se usa a camada de roupa do cartão da tela inicial, sem mudar uma linha.
+
+| Pasta | O que tem |
+|---|---|
+| `arte/` | Escultura e montagem dos corpos (Python). `fichas.py` guarda as medidas de cada bicho e fase; `bicho.py`, a forma; `gomos.py`, as mechas de pelo; `monta.py`, a malha e o arquivo final; `molde.cjs` exporta o molde para o Blender. |
+| `dados/` | `corpos/`: nove corpos prontos, um `.json` (cabeçalho) e um `.bin` por bicho e fase. `vitrine.json`: figuras das comidas e brinquedos na loja, fotografadas do próprio 3D. `*.b85`: o que vai para o aplicativo, já comprimido. |
+| `motor/` | `corpo` desenha, `pintores` pinta a pelagem, `caras` cuida dos olhos e cores, `mexe` move os ossos, `luz` faz sol e sombra, `lugar` tem as medidas e a luz de cada ambiente, `traje` veste, `comida` e `brinquedo` modelam os itens, `prato` e `bola` são a física, `abajur` é o abajur do canto da tela, `alma` decide o que o pet faz, `palco` junta câmera, toque, qualidade e memória, `tela` é a interface (gavetas, moedas, cuidados, provador). `glb` lê modelos do Blender e não vai no aplicativo. |
+| `app/` | `ap-pet-jogo.js` liga o jogo ao aplicativo; `empacota.cjs` comprime motor e corpos; `aplica.cjs` troca os blocos nas páginas; `paginas.cjs` gera as páginas para testar; `vitrine.cjs` fotografa as figuras da loja. |
+| `demo/` | Demonstração sem o aplicativo: `pagina.html` é a fonte e `monta.cjs` gera `pets-3d.html`, um arquivo só, que funciona sem internet. Ilustrações dos ambientes, loja e preços são lidos do pacote de referência na hora de montar. |
+| `prova/` | Testes, fotos e vídeo. |
+
+## Refazer
+```
+python arte/fichas.py capybara/adult      # um corpo; precisa de numpy, scipy, scikit-image, pyfqmr e xatlas
+node app/vitrine.cjs                      # figuras das comidas e brinquedos (--conferir só compara)
+node app/empacota.cjs                     # os dois .b85 do aplicativo
+node demo/monta.cjs                       # demo/pets-3d.html
+node ../gerar-413.cjs                     # o pacote (--conferir prova que o arquivo é o gerado)
+```
+Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-413.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
+
+## Testar
+Sem navegador, em tempo simulado:
+```
+node prova/alma.cjs 10 1 [corpo]          # comportamento: 10 minutos, sorteio 1; patas, borda do gramado, chamado, celular girado
+node prova/chamados.cjs [corpo] 1 3       # abajur, setinha e círculo: 28 situações × 7 lugares, o que acontece no meio, e 3 minutos ao acaso por lugar
+node prova/mesa.cjs 8 1 60 [corpo]        # comida: 8 pratos por ambiente, sorteio 1, 60 quadros por segundo
+node prova/bola.cjs 40 1 60 [corpo] [ball|basket|beach|yarn]   # metade dos arremessos sai de fora do gramado: ela volta em curva, sem mudar de lugar de um passo para o outro
+node prova/beira.cjs [corpo] 5            # bola parada em todo o gramado, nas beiras e nos cantos, com o celular em pé e deitado
+node prova/quina.cjs [corpo] 100          # cantos para dentro do gramado: dedo, toque e bola do outro lado; contorna em vez de ficar encostado na beira
+node prova/borda.cjs [corpo] 40 1          # chamado de um lado para o outro sem tempo de chegar: quanto passa da linha do gramado antes de frear
+node prova/noar.cjs [corpo] 80 1           # bola solta em cima dele, com ele encostado na beira: não fica parada no ar, entalada entre o corpo e a beira, e volta para o gramado
+node prova/cabeca.cjs [corpo] 40 1         # a cabeça para a bola: as esferas do motor acompanham a malha dos nove corpos, e a bola quica no rosto em vez de passar por dentro
+node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer, e celular girado com ela aberta: ele aparece na parte livre e fica ali
+node prova/mistura.cjs [corpo] 6 1        # tudo misturado, 6 minutos por ambiente, sorteio 1: não fica preso, não some, dorme, senta, come, entrega a bola e volta à vida dele; e nenhuma ponta do corpo (26 ossos) salta de um quadro para o outro
+node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
+node prova/roupa.cjs [corpo]              # as 11 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas
+```
+No navegador, com a demonstração (depois de `demo/monta.cjs`):
+```
+node prova/tudo.cjs 1 pasta/              # repetição 1 de todas as partes, duas por vez
+node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 6 ambientes × 3 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os três chamados sem encostar em nada
+node prova/acaso.cjs 1 60 9               # jogadas ao acaso na tela de verdade, sorteio 1: o que está aceso é o que ele faz, ele está à vista e a moeda só sai pelo preço do botão
+node prova/mao.cjs [especie_fase] 390 780  # a bola na mão em 147 pontos da tela × 7 lugares: desliza até o dedo, fica nele, sai sem pular e volta para o gramado em 2 s; e o dedo a tira da boca com o pet correndo
+node prova/salto.cjs capybara 1 30        # nada pula: o jogo quadro a quadro, 30 jogadas ao acaso em 7 telas, sorteio 1; mede câmera, pet, cabeça, virada e bola, com limite para cada um
+node prova/demo.cjs bola 3 wolf           # uma parte só: gestos, vida, chamados, noite, bola, comida, roupas, loja, trocas, casas, quedas, telas, girar, antigo, rede
+xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 prova/webkit.py 3
+```
+Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/`.
+
+`prova/foto.cjs` fotografa corpo e roupa em qualquer pose e ângulo. `prova/video.cjs` grava uma jogada quadro a quadro: o tempo do vídeo é o do jogo, não o da máquina.
+
+## Ambientes
+A arte não é alterada: quem se ajusta é a câmera. `lugar.js` refaz a conta de tamanho do jogo da 1.12.412 (menor no fundo, maior na frente) com uma câmera de verdade, para o chão 3D cair em cima do chão pintado. O pet anda só na área de grama já definida no jogo e para antes de a cabeça passar da borda da ilustração. A sombra do corpo usa a direção do sol de cada pintura.
+
+O que as chapas cobrem é medido na tela, nunca escrito em número fixo: `mede()`, no `tela.js`, lê onde elas estão (a faixa do sistema no iPhone, a letra aumentada e o celular deitado com a barra do navegador mudam isso) e passa ao palco. `lugar.vista(linha, altura livre)` encurta o gramado para o pet caber inteiro entre elas. Quem mexer no tamanho das chapas roda `prova/encaixe.cjs`, que compara orelhas e patas com a posição real delas.
+
+## Abajur, setinha e círculo
+São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, setinha e círculo”). Quem manda é o motor: a cada quadro os botões só mostram o que o pet está fazendo, então apagam sozinhos quando outra coisa o acorda ou o chama. Nada é gravado.
+
+- **Abajur:** `alma.dorme(sim ou não)`. A noite é a `lume` do `palco.js`: escurece a ilustração, o capim, o pet e as sombras, e na segunda metade a luz passa a vir do abajur. Apagado, a cena sai igual à ilustração. Cores e força em `NOITE`; o desenho, em `abajur.js`.
+- **Setinha:** `alma.atento(sim ou não)`. Vale 40 segundos.
+- **Círculo:** `palco.conduz(x, y)` enquanto o dedo está na tela; sem argumento quando ele sai. O ponto no gramado é refeito a cada quadro, porque a câmera acompanha o pet. Chegando, ele senta virado para o dedo; se o dedo está parado há 0,7 s atrás dele, vira quase de frente para a pessoa, para não ficar de costas. O círculo fica longe da borda por causa do gesto de voltar do Android.
+
+## Trazer um modelo do Blender
+1. `node arte/molde.cjs capybara_adult capivara.glb` cria o molde: malha, 26 ossos com nome, pesos, materiais e textura.
+2. No Blender, esculpir e pintar em cima dele. **Manter os nomes dos ossos** e os dos materiais: `pelo`, `gomo` (mecha solta), `brilho` (nariz e garras), `lingua`, `dente`, `bigode`, `olho` (área lisa onde o motor desenha o olho).
+3. Exportar GLB (glTF 2.0) com pesos, normais e UV, sem Draco nem Meshopt. Até 65.535 vértices.
+4. Na entrada `dados` do `palco.js`, passar o arquivo em `glb` e carregar `motor/glb.js`. A animação, a sombra e a oclusão são as mesmas.
+5. Conferir: `node prova/glb.cjs saida.png capybara_adult=capivara.glb`. `prova/blender.py` faz a ida e volta pelo Blender (`bpy`).

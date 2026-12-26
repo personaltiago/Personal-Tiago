@@ -1,0 +1,45 @@
+{
+  "versao": "1.12.413",
+  "sequencia": 519,
+  "titulo": "Pet em 3D",
+  "base": {
+    "referencia": "pacote-1-12-412-brincar-com-o-pet",
+    "impressao": "cd45df375a862f5c66f48dcecaba403b75c92b431556f5782f7fc31163370648"
+  },
+  "pedido": "Tiago, 24/12/2026, sobre o jogo da 1.12.412: \"os animais às vezes faz os movimentos estranhos então eu quero que você analise bem [...] para fazer um 3D bom\"; \"pode montar a 1.12.413 com o pet em 3D\"; sobre a primeira versão em 3D: \"eu queria que da sua melhorada nos modelos 3D esses fios estão muito estranho [...] eu quero uns padrão dos modelos dos bonecos em 3D naquele padrão lá\"; sobre a segunda, na demonstração: \"ficou bom uns boneco ficou top [...] quando eles estiverem parado não tem necessidade dele ficarem mexendo as patas [...] aqueles ambientes que você fez estavam perfeitos não precisam mexer nele [...] eu seguisse para a bola no dia de jogar ela para um lado para o outro\"; e, depois desses acertos: \"Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro\". Em 25/12/2026, sobre os botões de sentar, dormir e seguir da demonstração: \"pode deixar esses botões fora do aplicativo [...] vamos disfarçar [...] o sono para dormir coloca um abajurzinho no canto [...] e aí quando tirar o abajur para ele acordar ele vai acordar [...] aí fica uma animação [...] Na parte de sentar [...] como se fosse para ele prestar atenção [...] uma setinha para baixo num canto [...] e para seguir com o dedo [...] outro botãozinho em outro canto [...] tipo um círculozinho\".",
+  "aprovado_por": "Tiago, 24/12/2026, aprovou os corpos, o movimento, os ambientes e a bola na demonstração (\"Nossa ficou perfeito\") e pediu para completar com o que o jogo já tinha. O pacote é para revisar: a tela completa dentro do aplicativo ainda precisa do aval visual dele. Mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.",
+  "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações da capivara, do gato e do lobo são as mesmas da 1.12.412, conferidas uma a uma no teste (148 desenhos), e continuam no cartão com a pose escolhida; o corpo 3D só entra na tela de brincar. A arte dos seis ambientes é a do aplicativo, sem alteração. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro. Moedas, compras e roupa vestida seguem no mesmo dado do pet, sem campo novo; a qualidade de imagem em que o aparelho parou fica só no aparelho, junto da fome e da alegria. Abajur, setinha e círculo não gravam nada: ao sair e voltar, é dia e ele está acordado.",
+  "gerador": "tools/gerar-413.cjs sobre a referência 1.12.412/518",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-pet-jogo",
+      "antes": "4954274dc4f66320bee64b1ae86b6108459e5cd505e40ec274d8c76f7b85a625",
+      "depois": "c88766d6bd2ddff01bb7b9fe650ee4b1c36e26c4f50d9f44a3c51c8a7cd9cca1",
+      "motivo": "Ao tocar em Brincar, o jogo abre com o corpo 3D do bicho na fase e na pelagem em que ele está, em vez da ilustração recortada. Sai o remendo que punha o filhote de capivara no corpo da adolescente: agora ele tem o dele. Moedas, compras, fome, alegria, roupa do cartão, botão voltar, troca de conta e painel do professor seguem pelo mesmo caminho de antes."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-jogo-runtime",
+      "antes": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
+      "depois": "b88e656572cc8cf621bd43522e0bc61137bd9ee4c7aa1c43c14cdc2769ed0603",
+      "motivo": "Bloco inerte (dados comprimidos). Entra o motor 3D (tools/pets-3d): corpos esculpidos, pelagens, roupas, comidas e brinquedos em 3D, os seis ambientes com a mesma arte, movimento próprio, bola que se segura e se joga com o dedo, e três chamados sem texto nos cantos da cena: abajur (aceso, anoitece e ele dorme; apagado, acorda e se espreguiça), setinha (ele senta e presta atenção) e círculo (ele segue o dedo). A camada de roupa do cartão da tela inicial é o mesmo código da 1.12.412, com o mesmo resultado (conferido peça por peça no teste)."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-corpos",
+      "antes": null,
+      "depois": "894bcd6ab68b2b5c969d5cc4e061dd237f7e1b81ec825f1e7b4be2bd6b1d2c1c",
+      "motivo": "Bloco novo, inerte (dados comprimidos, no mesmo formato das ilustrações que já moram nesta página): os nove corpos 3D, três bichos em três fases. O aplicativo só abre o que vai entrar em cena."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "#fora-dos-blocos",
+      "antes": "773c0200e707a3fc85e8d1fbc074416215c525d616e6cc1cb56892f4c3da0545",
+      "depois": "15f6572c7bb419d35ee09f28ed683081707c36ee6b6cb579ee9fedd9b5ff37ec",
+      "motivo": "Só a etiqueta de abertura e de fechamento do bloco novo desta página; nenhuma outra marcação mudou."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

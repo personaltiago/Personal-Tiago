@@ -176,6 +176,10 @@ const CADEIA = [
   // dois blocos (ap-pet-jogo e ap-pet-jogo-runtime) e porque o site dos alunos só publica pacote completo. avaliacoes.html não muda.
   // PR #386, assinado (execução 51495987743), instalação ainda não confirmada.
   ['1.12.412', 'AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json', '8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec', 'main'],
+  // Gerado pelo Claude (24 e 25/12/2026, tools/gerar-413.cjs): a referência 1.12.412 com o pet do jogo em 3D (tools/pets-3d/). Pacote completo porque
+  // nasce um bloco (ap-pet-corpos, em cadastro.html) e porque o site dos alunos só publica pacote completo. Só index.html e cadastro.html mudam.
+  // Proposta para o Tiago revisar.
+  ['1.12.413', 'AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json', '911e51ac78062831f6280d39df6b6556952d9cfc732101db9bc50e06c3e18d58', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
