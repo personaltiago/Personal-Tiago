@@ -1,4 +1,4 @@
-// Tela do jogo do pet: cena em tela cheia, barra de cima (nome, barriguinha, alegria e moedas) e três gavetas (comida, brinquedos, roupas).
+// Tela do jogo do pet: cena em tela cheia, barra de cima (nome, barriguinha, alegria e moedas) e quatro gavetas (comida, brinquedos, roupas, casinha).
 // Não lê nem grava nada sozinha. Conversa com o aplicativo pelo objeto `casa`:
 //   estado() · aplicar([[ação, item], …]) · catalogo · cuidado() · guardar(obj) · corpo() · chave · fundo · figuras · vitrine · cor · claro · hoje() · fechou()
 //   vestiu(): opcional, chamado quando a roupa pode ter mudado; devolve uma promessa enquanto a roupa da tela inicial está sendo preparada
@@ -13,6 +13,7 @@ const AP_PET_JOGO = (() => {
     moeda: svg('<circle cx="12" cy="12" r="9"/><path d="m12 6 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>', 1.6),
     comida: svg('<path d="M3 11.500h18c0 4-2.300 6.900-5.300 8H8.300C5.300 18.400 3 15.500 3 11.500ZM9 8c0-1.600 1.300-1.700 1.300-3.300M13.700 8c0-1.600 1.300-1.700 1.300-3.300"/>'),
     brinquedos: svg('<circle cx="12" cy="12" r="9"/><path d="M5.700 5.600c3.300 3.500 3.300 9.300 0 12.800M18.300 5.600c-3.300 3.500-3.300 9.300 0 12.800"/>'),
+    casinha: svg('<path d="M3.300 11.400 12 4l8.700 7.400M6 9.300v10.400h12V9.300M9.500 19.700v-4.100a2.500 2.500 0 0 1 5 0v4.100"/>'),
     roupas: svg('<path d="M8.600 3.500 3 6.600l1.800 4.300 2.200-.9v10.500h10V10l2.200.9L21 6.600l-5.600-3.100c-.5 1.700-1.800 2.600-3.400 2.600s-2.900-.9-3.400-2.600Z"/>'),
     tigela: svg('<path d="M3 10h18c0 4.300-2.300 7.400-5.300 8.500H8.300C5.300 17.400 3 14.300 3 10Z"/>', 2.2),
     senta: svg('<path d="M12 5.500v12.500M6.500 12.500 12 18l5.500-5.500"/>', 2.1),
@@ -50,7 +51,7 @@ const AP_PET_JOGO = (() => {
 .apj-espera i{width:18px;height:18px;border-radius:50%;border:2.500px solid var(--j-li);border-top-color:var(--j-b);animation:apj-gira .8s linear infinite}
 .apj .apj-espera button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--j-a);color:var(--j-ai);font-weight:700}
 .apj-baixo{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));pointer-events:none}
-.apj .apj-doca{pointer-events:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;max-width:400px;padding:5px;border-radius:20px}
+.apj .apj-doca{pointer-events:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:400px;padding:5px;border-radius:20px}
 .apj .apj-doca button{min-height:54px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 12px/1.1 Arial,sans-serif;transition:background .15s,color .15s}
 .apj-doca svg{width:23px;height:23px}
 .apj .apj-doca button[aria-expanded=true]{background:var(--j-a);color:var(--j-ai)}
@@ -161,7 +162,7 @@ const AP_PET_JOGO = (() => {
 <button type="button" class="apj-balao" aria-label=""></button>
 <button type="button" class="apj-canto apj-abajur" data-canto="abajur" role="switch" aria-checked="false"></button><button type="button" class="apj-canto apj-senta" data-canto="senta" aria-pressed="false">${DES.senta}</button><button type="button" class="apj-canto apj-guia" data-canto="guia" aria-pressed="false"><i></i></button>
 <div class="apj-baixo"><div class="apj-chapa apj-gaveta sai" hidden><div class="apj-lista"></div><div class="apj-cores" role="group" aria-label="Cor da peça" hidden></div><div class="apj-acao"><div><strong></strong><small></small></div><button type="button" class="apj-faz"></button></div><p class="apj-devolve" aria-hidden="true">Solte no gramado para servir<small>ou aqui para desistir</small></p></div>
-<nav class="apj-chapa apj-doca" aria-label="Cuidar do pet">${[['comida', 'Comida'], ['brinquedos', 'Brinquedos'], ['roupas', 'Roupas']].map(([k, t]) => `<button type="button" data-gaveta="${k}" aria-expanded="false">${DES[k]}<span>${t}</span></button>`).join('')}</nav></div>
+<nav class="apj-chapa apj-doca" aria-label="Cuidar do pet">${[['comida', 'Comida'], ['brinquedos', 'Brinquedos'], ['roupas', 'Roupas'], ['casinha', 'Casinha']].map(([k, t]) => `<button type="button" data-gaveta="${k}" aria-expanded="false">${DES[k]}<span>${t}</span></button>`).join('')}</nav></div>
 <div class="apj-chapa apj-espera"><i></i><span>Chamando ${escapa(nome())}…</span></div>`;
     const $ = s => raiz.querySelector(s); let tela = $('.apj-cena'); const topo = $('.apj-topo'), lista = $('.apj-lista'), coresEl = $('.apj-cores'), gavetaEl = $('.apj-gaveta'), acao = $('.apj-faz'), balao = $('.apj-balao'), recadoEl = $('.apj-recado'), doca = $('.apj-doca');
     let P = null, pronto = false, vivo = true, gaveta = '', escolhido = '', prova = '', tinta = {}, cuidado = cuidadoAgora(casa.cuidado(), Date.now()), recadoT = 0, saindo = false, moedasV = casa.estado().coins, minis = {}, comendo = null, levando_ = false, foco = document.activeElement, salvarT = 0, vez = 0;
@@ -214,6 +215,8 @@ const AP_PET_JOGO = (() => {
     // ---- guarda-roupa ------------------------------------------------------------------------------------------
     const roupaDe = extra => { const e = casa.estado().equipped || {}, o = {}; for (const l of LUGARES) o[l] = e[l] || ''; if (extra) o[ondeVai(extra)] = extra; return o; };
     const ondeVai = id => (item(id) || {}).kind, daPrateleira = k => casa.catalogo.filter(i => i.kind === k).map(i => i.id);
+    // a casinha que está no gramado: a comprada, ou a que ele está olhando na gaveta. `ja` põe sem esperar o pet sair da frente
+    const minhaCasinha = () => (casa.estado().equipped || {}).den || '', poeCasinha = (id = minhaCasinha(), ja) => { if (P) P.casinha(id, ja, id && item(id).dye ? rgb(hexDe(id)) : null); };
     let vestindo = '';
     // cor do pano: a guardada com a peça ou, na que ainda não é sua, a que está em prova. Sem escolha, a de fábrica; faixa e camiseta, de fábrica, são da cor do aplicativo
     const FABRICA = AP_PET_TRAJE.TOM, tomDe = id => (meu(id) ? (casa.estado().dyes || {})[id] : tinta[id]) || '', corDe = t => casa.tintas.find(c => c.id === t), hexDe = id => (corDe(tomDe(id)) || {}).hex || FABRICA[id] || cor;
@@ -221,17 +224,17 @@ const AP_PET_JOGO = (() => {
     // a fila de cores da peça escolhida: primeiro a de fábrica, depois as da lista, sem repetir a que é quase igual a ela
     const longe = (a, b) => Math.hypot(...a.map((v, j) => v - b[j])) > .10, coresDe = id => [{id: '', name: FABRICA[id] ? 'Cor original' : 'Cor do seu aplicativo', hex: FABRICA[id] || cor}, ...casa.tintas.filter(t => longe(rgb(t.hex), rgb(FABRICA[id] || cor)))];
     function pintaCores() {
-      const id = gaveta === 'roupas' ? escolhido : '', tem = !!id && !!item(id).dye, t = tem && tomDe(id); if (coresEl.dataset.de !== (tem ? id : '')) { coresEl.dataset.de = tem ? id : ''; coresEl.scrollLeft = 0; if (tem) coresEl.innerHTML = coresDe(id).map(c => `<button type="button" class="apj-cor" data-cor="${c.id}" aria-label="${escapa(c.name)}" style="--c:${c.hex};--p:${claridade(c.hex) > .55 ? '#23282a' : '#f4f2ea'}"></button>`).join(''); }
+      const id = ['roupas', 'casinha'].includes(gaveta) ? escolhido : '', tem = !!id && !!item(id).dye, t = tem && tomDe(id); if (coresEl.dataset.de !== (tem ? id : '')) { coresEl.dataset.de = tem ? id : ''; coresEl.scrollLeft = 0; if (tem) coresEl.innerHTML = coresDe(id).map(c => `<button type="button" class="apj-cor" data-cor="${c.id}" aria-label="${escapa(c.name)}" style="--c:${c.hex};--p:${claridade(c.hex) > .55 ? '#23282a' : '#f4f2ea'}"></button>`).join(''); }
       coresEl.hidden = !tem; if (!tem) return; const achou = coresEl.querySelector(`[data-cor="${t}"]`); coresEl.querySelectorAll('.apj-cor').forEach(b => b.setAttribute('aria-pressed', String(b === (achou || coresEl.firstElementChild))));
       if (achou && (achou.offsetLeft < coresEl.scrollLeft || achou.offsetLeft + 44 > coresEl.scrollLeft + coresEl.clientWidth)) coresEl.scrollLeft = achou.offsetLeft - coresEl.clientWidth / 2 + 22;
     }
-    function colore(t) { const id = escolhido; if (!pronto || !id || t === tomDe(id)) return; if (!meu(id)) tinta[id] = t; else if (!aplica([['dye', id + ':' + t]])) return; vestir(roupaDe(id)); const f = lista.querySelector(`[data-item="${id}"] .apj-fig`); if (f) mini(id).then(c => { if (f.isConnected) f.replaceChildren(c); }).catch(() => {}); pintaAcao(); }
+    function colore(t) { const id = escolhido; if (!pronto || !id || t === tomDe(id)) return; if (!meu(id)) tinta[id] = t; else if (!aplica([['dye', id + ':' + t]])) return; if (gaveta === 'casinha') poeCasinha(id, true); else vestir(roupaDe(id)); const f = lista.querySelector(`[data-item="${id}"] .apj-fig`); if (f) mini(id).then(c => { if (f.isConnected) f.replaceChildren(c); }).catch(() => {}); pintaAcao(); }
 
     // ---- figuras das cartas ------------------------------------------------------------------------------------
     // comida e brinquedo: fotografia do próprio modelo, já pronta. Roupa: a figura da peça, recortada e na cor escolhida
     async function mini(id) {
-      const q = figuras.mascaras[id] && figuras.mascaras[id].f, tom = q && (tomDe(id) || !FABRICA[id]) ? hexDe(id) : '', chave = id + tom; if (minis[chave]) return minis[chave]; if (casa.vitrine[id]) { const i = await imagem(webp(casa.vitrine[id])); i.alt = ''; i.draggable = false; i.style.width = (COMIDAS[id] ? 76 : 52) + 'px'; return minis[chave] = i; }
-      const S = 2, i = await imagem(webp((figuras.avulsas[id] || figuras.pecas[id].f).i)), w = i.width, h = i.height, c = document.createElement('canvas'), g = c.getContext('2d'), t = document.createElement('canvas'); t.width = w; t.height = h; const k = t.getContext('2d', {willReadFrequently: true}); if (tom) { k.drawImage(await imagem(webp(q.m)), 0, 0); } const M = tom && k.getImageData(0, 0, w, h).data; k.clearRect(0, 0, w, h); k.drawImage(i, 0, 0); const D = k.getImageData(0, 0, w, h), d = D.data; if (M) AP_PET_TINTA.figura(d, M, id, q.t, rgb(tom)); let x0 = w, y0 = h, x1 = 0, y1 = 0;
+      const V = casa.vitrine[id], q = V ? casa.vitrine[id + ':m'] && {m: casa.vitrine[id + ':m'], t: FABRICA[id]} : figuras.mascaras[id] && figuras.mascaras[id].f, tom = q && (tomDe(id) || !FABRICA[id]) ? hexDe(id) : '', chave = id + tom; if (minis[chave]) return minis[chave]; if (V && !tom) { const i = await imagem(webp(V)); i.alt = ''; i.draggable = false; i.style.width = (BOLAS[id] ? 52 : 76) + 'px'; return minis[chave] = i; }
+      const S = 2, i = await imagem(webp(V || (figuras.avulsas[id] || figuras.pecas[id].f).i)), w = i.width, h = i.height, c = document.createElement('canvas'), g = c.getContext('2d'), t = document.createElement('canvas'); t.width = w; t.height = h; const k = t.getContext('2d', {willReadFrequently: true}); if (tom) { k.drawImage(await imagem(webp(q.m)), 0, 0); } const M = tom && k.getImageData(0, 0, w, h).data; k.clearRect(0, 0, w, h); k.drawImage(i, 0, 0); const D = k.getImageData(0, 0, w, h), d = D.data; if (M) AP_PET_TINTA.figura(d, M, id, q.t, rgb(tom)); if (V) { k.putImageData(D, 0, 0); t.style.width = '76px'; return minis[chave] = t; } let x0 = w, y0 = h, x1 = 0, y1 = 0;
       for (let y = 0, o = 0; y < h; y++) for (let x = 0; x < w; x++, o += 4) { if (d[o + 3] < 240 && Math.max(d[o], d[o + 1], d[o + 2]) < 70) d[o + 3] = 0; if (d[o + 3] > 90) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
       k.putImageData(D, 0, 0);
       const lw = x1 - x0 + 1, lh = y1 - y0 + 1, e = Math.min(74 * S / lw, 56 * S / lh, 1.6); c.width = Math.round(lw * e); c.height = Math.round(lh * e); g.imageSmoothingQuality = 'high'; g.drawImage(t, x0, y0, lw, lh, 0, 0, c.width, c.height); c.style.width = c.width / S + 'px'; return minis[chave] = c;
@@ -245,39 +248,42 @@ const AP_PET_JOGO = (() => {
       if (COMIDAS[id]) return s.food?.[id] ? `<b class="apj-tem">Tem ${s.food[id]}</b>` : m;
       return id === 'ball' ? 'Grátis' : meu(id) ? 'Já tem' : m;
     }
-    function carta(id) { const uso = !COMIDAS[id] && (BOLAS[id] ? emJogo(id) : usando(id)), p = uso ? (BOLAS[id] ? 'Em jogo' : 'Usando') : preco(id); return `<button type="button" class="apj-carta" data-item="${id}" aria-pressed="${id === escolhido}"><span class="apj-fig"></span><b>${escapa(item(id).name)}</b><span class="apj-preco${uso ? ' uso meu' : p === 'Já tem' ? ' meu' : ''}">${p}</span></button>`; }
+    function carta(id) { const uso = !COMIDAS[id] && (BOLAS[id] ? emJogo(id) : usando(id)), p = uso ? (BOLAS[id] ? 'Em jogo' : item(id).kind === 'den' ? 'No gramado' : 'Usando') : preco(id); return `<button type="button" class="apj-carta" data-item="${id}" aria-pressed="${id === escolhido}"><span class="apj-fig"></span><b>${escapa(item(id).name)}</b><span class="apj-preco${uso ? ' uso meu' : p === 'Já tem' ? ' meu' : ''}">${p}</span></button>`; }
     function pintaLista() {
-      const rolagem = lista.scrollLeft, G = gaveta === 'comida' ? [['', Object.keys(COMIDAS)]] : gaveta === 'brinquedos' ? [['', Object.keys(BOLAS)]] : PRATELEIRA.map(p => [p[0], daPrateleira(p[1])]).filter(p => p[1].length);
+      const rolagem = lista.scrollLeft, G = gaveta === 'comida' ? [['', Object.keys(COMIDAS)]] : gaveta === 'brinquedos' ? [['', Object.keys(BOLAS)]] : gaveta === 'casinha' ? [['', daPrateleira('den')]] : PRATELEIRA.map(p => [p[0], daPrateleira(p[1])]).filter(p => p[1].length);
       lista.innerHTML = G.map(([t, l]) => `<div class="apj-grupo">${t ? `<span>${t}</span>` : ''}<div>${l.map(carta).join('')}</div></div>`).join('');
       lista.querySelectorAll('.apj-carta').forEach(e => mini(e.dataset.item).then(c => { if (e.isConnected) e.querySelector('.apj-fig').append(c); }).catch(() => {})); lista.scrollLeft = rolagem; pintaAcao();
     }
     function pintaAcao() {
       pintaCores(); const id = escolhido, [t, s] = gavetaEl.querySelectorAll('.apj-acao strong,.apj-acao small'), e = casa.estado(), falta = id ? item(id).price - e.coins : 0; acao.hidden = !id; acao.disabled = false; acao.classList.remove('leve');
-      if (!id) { t.textContent = {comida: 'O que ' + nome() + ' vai comer?', brinquedos: 'Escolha o brinquedo', roupas: 'Vista ' + nome()}[gaveta]; s.textContent = {comida: 'Toque para escolher ou arraste até o gramado.', brinquedos: 'Depois é só segurar a bola e jogar.', roupas: 'Toque para provar. Passe o dedo para girar.'}[gaveta]; return; }
+      if (!id) { t.textContent = {comida: 'O que ' + nome() + ' vai comer?', brinquedos: 'Escolha o brinquedo', roupas: 'Vista ' + nome(), casinha: 'Uma casinha para ' + nome()}[gaveta]; s.textContent = {comida: 'Toque para escolher ou arraste até o gramado.', brinquedos: 'Depois é só segurar a bola e jogar.', roupas: 'Toque para provar. Passe o dedo para girar.', casinha: 'Toque para ver no gramado.'}[gaveta]; return; }
       t.textContent = item(id).name; s.textContent = item(id).copy;
       const custa = v => { acao.disabled = falta > 0; acao.textContent = falta > 0 ? (falta === 1 ? 'Falta 1 moeda' : 'Faltam ' + falta + ' moedas') : v; if (falta > 0) s.textContent = 'Cada treino completo rende 100 moedas.'; };
       if (gaveta === 'comida') { if (COMIDAS[id].favorita === especie) s.textContent = 'É a comida preferida de ' + nome() + '.'; if (id === 'racao') { const ja = cuidado.racao === casa.hoje(); acao.disabled = ja; acao.textContent = ja ? 'Volta amanhã' : 'Servir'; } else if (e.food?.[id]) acao.textContent = 'Servir'; else custa('Servir · ' + item(id).price); }
       else if (gaveta === 'brinquedos') { if (emJogo(id)) { acao.textContent = 'Guardar'; acao.classList.add('leve'); s.textContent = 'Está no gramado. Segure a bola e jogue.'; } else if (meu(id)) acao.textContent = 'Brincar'; else custa('Comprar · ' + item(id).price); }
-      else if (usando(id)) { acao.textContent = 'Tirar'; acao.classList.add('leve'); s.textContent = !item(id).dye ? nome() + ' está usando.' : tomDe(id) ? 'Cor: ' + corDe(tomDe(id)).name.toLowerCase() + '.' : 'Toque numa cor para trocar.'; }
+      else if (usando(id)) { acao.textContent = 'Tirar'; acao.classList.add('leve'); s.textContent = !item(id).dye ? gaveta === 'casinha' ? 'Toque nela e ' + nome() + ' vai dormir lá dentro.' : nome() + ' está usando.' : tomDe(id) ? 'Cor: ' + corDe(tomDe(id)).name.toLowerCase() + '.' : 'Toque numa cor para trocar.'; }
+      else if (gaveta === 'casinha' && !meu(id)) custa('Comprar · ' + item(id).price);
       else if (meu(id)) acao.textContent = 'Usar'; else { custa('Comprar · ' + item(id).price); if (falta <= 0) s.textContent = tomDe(id) ? 'Provando em ' + corDe(tomDe(id)).name.toLowerCase() + '.' : 'Provando. ' + item(id).copy; }
+      if (gaveta === 'casinha' && P && !P.cabeToca()) s.textContent = 'Nesta posição do celular ela não cabe. Vire em pé para ver.';
     }
     function abreGaveta(k) {
       if (!pronto || gaveta === k) return fechaGaveta(); calaRecado(); const vinha = gaveta, A = alma(); gaveta = k; escolhido = ''; desfazProva(); gavetaEl.classList.remove('leva'); gavetaEl.style.height = ''; lista.scrollLeft = 0; pintaLista(); gavetaEl.hidden = false; raiz.classList.add('aberta'); P.seguir(false); if (!vinha) requestAnimationFrame(() => gavetaEl.classList.remove('sai'));
-      raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); if (k !== 'roupas' && A.S.estado === 'Sleep') A.acorda(); mede(); P.prova(k === 'roupas'); P.atende(k !== 'roupas'); querT = 0;
+      raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); const dele = k !== 'roupas' && k !== 'casinha'; if (dele && A.S.estado === 'Sleep') A.acorda(); mede(); P.vitrine(k === 'casinha'); P.prova(k === 'roupas'); P.atende(dele); /* olhando casinhas, ele fica onde está */ querT = 0;
     }
-    function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 900); gaveta = ''; escolhido = ''; desfazProva(); raiz.classList.remove('aberta'); gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); mede(); if (P) { P.prova(false); P.atende(false); } }
-    function desfazProva() { tinta = {}; if (prova) { prova = ''; vestir(roupaDe()); } }
+    function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 900); gaveta = ''; escolhido = ''; desfazProva(); raiz.classList.remove('aberta'); gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); mede(); if (P) { P.vitrine(false); P.prova(false); P.atende(false); } }
+    function desfazProva() { tinta = {}; if (!prova) return; const den = item(prova).kind === 'den'; prova = ''; if (den) poeCasinha(); else vestir(roupaDe()); }
     function escolhe(id) {
-      escolhido = id; if (gaveta === 'roupas') { prova = meu(id) ? '' : id; if (!usando(id)) setTimeout(() => { if (vivo && P && escolhido === id) { vestir(roupaDe(id)); alma().festeja(false); } }, 20); if (meu(id) && !usando(id)) return usa(id); if (usando(id)) vestir(roupaDe()); } else if (P) P.prepara(id);
-      lista.querySelectorAll('.apj-carta').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.item === id))); pintaAcao();
+      escolhido = id; if (gaveta === 'roupas') { prova = meu(id) ? '' : id; if (!usando(id)) setTimeout(() => { if (vivo && P && escolhido === id) { vestir(roupaDe(id)); alma().festeja(false); } }, 20); if (meu(id) && !usando(id)) return usa(id); if (usando(id)) vestir(roupaDe()); } else if (gaveta === 'casinha') { prova = meu(id) ? '' : id; if (meu(id) && !usando(id)) return usa(id); poeCasinha(id); } else if (P) P.prepara(id);
+      lista.querySelectorAll('.apj-carta').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.item === id))); pintaAcao(); aVista();
     }
+    function aVista() { const c = lista.querySelector('.apj-carta[aria-pressed=true]'); if (!c) return; const a = lista.getBoundingClientRect(), b = c.getBoundingClientRect(), d = b.left < a.left + 12 ? b.left - a.left - 12 : b.right > a.right - 12 ? b.right - a.right + 12 : 0; if (Math.abs(d) > 1) lista.scrollBy({left: d, behavior: calmo ? 'auto' : 'smooth'}); } // a carta tocada aparece inteira
     function aplica(l) { const r = casa.aplicar(l); if (!r.ok) recado(r.error || 'Não foi possível salvar agora.'); else if (r.aviso) setTimeout(() => vivo && recado(r.aviso, 4.5), 40); pintaMoedas(); return r.ok; }
-    function usa(id) { if (aplica([['use', id]])) { prova = ''; vestir(roupaDe()); if (alma()) alma().festeja(true); } pintaLista(); }
+    function usa(id) { if (aplica([['use', id]])) { prova = ''; if (item(id).kind === 'den') { poeCasinha(); return pintaLista(); } vestir(roupaDe()); if (alma()) alma().festeja(true); } pintaLista(); }
     function age() {
       const id = escolhido; if (!id || acao.disabled || !pronto) return;
       if (gaveta === 'comida') return serve(id); if (gaveta === 'brinquedos') { if (emJogo(id)) { P.tiraBola(); return fechaGaveta(); } if (!meu(id)) { if (!aplica([['buy', id]])) return; pintaLista(); } return joga(id); }
-      if (usando(id)) { if (aplica([['remove', ondeVai(id)]])) { vestir(roupaDe()); escolhido = ''; pintaLista(); } return; }
-      if (meu(id)) return usa(id); if (aplica([['buy', id], ['use', id], ...(tinta[id] ? [['dye', id + ':' + tinta[id]]] : [])])) { prova = ''; vestir(roupaDe()); alma().festeja(true); sobe('alegria', 6); pintaLista(); }
+      if (usando(id)) { if (aplica([['remove', ondeVai(id)]])) { if (gaveta === 'casinha') poeCasinha(); else vestir(roupaDe()); escolhido = ''; pintaLista(); } return; }
+      if (meu(id)) return usa(id); if (aplica([['buy', id], ['use', id], ...(tinta[id] ? [['dye', id + ':' + tinta[id]]] : [])])) { prova = ''; sobe('alegria', 6); if (gaveta === 'casinha') { fechaGaveta(); poeCasinha(); P.visita(); return recado('Toque na casinha: ' + nome() + ' entra e dorme lá dentro.', 4.5); } vestir(roupaDe()); alma().festeja(true); pintaLista(); }
     }
     function serve(id, x, y) {
       if (!pronto) return; if (comendo) return recado(nome() + ' ainda está comendo.'); if (cuidado.barriga >= 95) return recado(nome() + ' está satisfeito. Guarde para depois.');
@@ -325,7 +331,7 @@ const AP_PET_JOGO = (() => {
       try {
         let p = P; if (!p) { try { p = AP_PET_PALCO.criar(tela, {dados, casas, lugar: casa.fundo.id, guarda: !!casa.guarda, nivel: casa.nivel, comeca: cuidado.nivel ? cuidado.nivel - 1 : 0 /* um degrau acima de onde parou: tenta melhorar sem recomeçar do zero */, avisa: (n, d) => { if (vivo && P === p && FAZ[n]) FAZ[n](d); }, depois: quadro}); } catch (_) { throw Error('webgl'); } P = p; }
         const [a, b] = await Promise.all([p.ambiente(casa.fundo.id), p.escolhe('pet')]); if (!vivo || minha !== vez) return; if (!a || !b) throw Error('troca');
-        vestindo = ''; vestir(roupaDe()); p.seguir(false); mede(); p.enquadra(); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); nomeia(); poeAbajur(); if (!chegou) { chegou = true; chegada(); }
+        vestindo = ''; vestir(roupaDe()); poeCasinha(minhaCasinha(), true); p.seguir(false); mede(); p.enquadra(); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); nomeia(); poeAbajur(); if (!chegou) { chegou = true; chegada(); }
       } catch (e) { if (!vivo || minha !== vez) return; pronto = false; espera.innerHTML = e && e.message === 'webgl' ? '<span>Este aparelho não conseguiu abrir a área de brincar.</span>' : '<span>Não carregou.</span><button type="button" data-tenta="1">Tentar de novo</button>'; if (casa.falhou) casa.falhou(e); }
     }
     function chegada() {
