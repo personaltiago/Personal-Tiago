@@ -67,6 +67,8 @@ const AP_PET_ALMA = (() => {
     // chamado lá de dentro: acorda, sai de cabeça baixa e só então faz o que pediram. Ainda do lado de fora, desiste e volta
     function chamaPraFora(depois) { casinha.depois = depois || null; casinha.chamou = true; if (S.toca === 'dentro') { if (S.estado !== 'WakeUp') { alvo = null; muda('WakeUp', 1.45); chegou = () => etapaToca('sai'); } } else if (['linha', 'vira'].includes(S.toca)) etapaToca('volta'); }
     const saiu = () => { S.toca = ''; const f = casinha.depois; casinha.t = casinha.depois = null; diz('toca', {em: ''}); if (f) f(); else parado(1.2); };
+    // a casinha saiu de cena com ele dentro (o celular girou e ela não cabe naquela tela): ele já está no gramado, deitado se estava deitado
+    function despeja() { const [x, z] = dentro(S.x, S.z); Object.assign(S, {x, z, v: 0, w: 0, toca: '', some: false}); casinha.t = casinha.quer = casinha.depois = null; diz('toca', {em: ''}); if (!deitado()) { if (S.noite) cama(); else parado(.6); } }
     // tocaram na casinha: ele vai dormir lá. Com o abajur aceso, dorme até apagarem; se já dormia na grama, muda de cama sem apagar. Tocaram de novo com ele lá: sai
     function entra(t) { if (S.toca) { if (S.toca === 'dentro') acorda(() => FAZ.Stretch()); return; } if (['Eat', 'Show'].includes(S.estado)) return; const n = S.noite, f = () => { S.noite = n; casinha.quer = t; aPorta(); }; seguir = null; outro(); S.noite = n; jogo.quer = false; casinha.chamou = false; if (S.estado === 'WakeUp') { chegou = f; return; } if (dormindo()) return acorda(f, n); if (['Petting', 'Angry', 'Happy'].includes(S.estado)) { casinha.quer = t; S.antes = null; return; } f(); }
     // abajur (S.noite): vira o rosto para quem olha, deita, boceja e dorme até apagarem; apagado, acorda e se espreguiça. Atenção (S.ouve: até que hora): senta de frente e não tira o olho, até dispensarem ou cansar
@@ -143,6 +145,7 @@ const AP_PET_ALMA = (() => {
       vale(x, z); if (m.mal) for (const d of [.4, .8, 1.2, 1.6, 2.1, 2.7, 3.4]) { if (m.n < d) break; for (let j = 0; j < 20; j++) vale(x + sin(j * PI / 10) * d, z + cos(j * PI / 10) * d); } return [m.x, m.z]; }
     // a área mudou de tamanho (celular girado, janela redimensionada): quem ficou de fora vem para dentro, e o prato vai para onde ainda dá para comer
     function arruma() {
+      if (casinha.quer && !L.tocas.includes(casinha.quer)) { casinha.quer = null; if (['Walk', 'Run', 'Turn'].includes(S.estado)) parado(.5); }
       const [x, z] = S.toca ? [S.x, S.z] : dentro(S.x, S.z), dx = x - S.x, dz = z - S.z, saiu = hypot(dx, dz) > .3, mordendo = S.estado === 'Eat' && ['come', 'fim'].includes(mesa.em); if (saiu) { S.x = x; S.z = z; }
       if (prato && mordendo) { if (saiu) { prato.x += dx; prato.z += dz; } } else if (prato) { const [px, pz] = ondeServe(prato.x, prato.z, prato.r, prato.id); if (hypot(px - prato.x, pz - prato.z) > .05) { prato.x = px; prato.z = pz; } if (S.estado === 'Eat') aMesa(); }
       if (alvo && S.estado !== 'Eat' && !S.toca) [alvo.x, alvo.z] = dentro(alvo.x, alvo.z); if (jogo.onde) jogo.onde = dentro(...jogo.onde); jogo.posto = null;
@@ -199,7 +202,7 @@ const AP_PET_ALMA = (() => {
       }
       else if (E === 'Follow' && seguir) {
         const G = guiado, d = hypot(seguir[0] - S.x, seguir[2] - S.z), a = atan2(seguir[0] - S.x, seguir[2] - S.z); olhar = [seguir[0], .5, seguir[2]]; olharAte = S.t + .3; alvoAbana = .5;
-        if (d > T.corpo + .9) { const k = d - T.corpo - .3, [x, z] = dentro(S.x + sin(a) * k, S.z + cos(a) * k); alvo = {x, z, corre: d > 4.6 || (alvo && alvo.corre && d > 3.0), k: 1, folga: .35}; G.fundo = G.gira = G.senta = 0; }
+        if (d > T.corpo + .9) { const k = d - T.corpo - .3, X = S.x + sin(a) * k, Z = S.z + cos(a) * k, q = L.quina && L.ocupa(X, Z) && L.quina(1), r = q && atan2(q[0] - seguir[0], q[1] - seguir[2]), [x, z] = q ? dentro(seguir[0] + sin(r) * (T.corpo + .3), seguir[2] + cos(r) * (T.corpo + .3)) : dentro(X, Z); /* a casinha no caminho: chega no dedo pelo lado da quina */ alvo = {x, z, corre: d > 4.6 || (alvo && alvo.corre && d > 3.0), k: 1, folga: .35}; G.fundo = G.gira = G.senta = 0; }
         else if (S.v < .1) { // chegou: vira para o dedo e senta. Dedo parado ao fundo, ou em cima dele: em vez de ficar de costas, vira quase de frente e olha para a pessoa
           alvo = null; const calmo = S.t - G.t > .7, v = praVoce(), q = volta(a - v); G.fundo = (calmo || G.fundo) && (abs(q) > (G.fundo ? .95 : 1.2) || d < (G.fundo ? 1.1 : .8)) ? G.fundo || (q < 0 ? -1 : 1) : 0; if (G.fundo) olhar = visor().olho || olhar;
           const er = volta((G.fundo ? v + G.fundo * .45 : a) - S.psi); G.gira = (d > .8 || G.fundo) && abs(er) > (G.gira ? .12 : .5) ? 1 : 0; if (G.gira) { wq = lim(er * 2.2, -T.vira, T.vira); G.senta = 0; } else if (D > 2 && (calmo || G.senta)) senta = G.senta = 1;
@@ -242,8 +245,8 @@ const AP_PET_ALMA = (() => {
       if (S.salta && !salto && levantado() && abs(S.v) < .3 && !baixa) { pula(S.salta); S.salta = 0; }
       if (olhar && S.t < olharAte && olhar[1] < 1 && !['Play', 'Eat'].includes(E) && !bravo) atento = .7;
       // ---------------- andar: vira primeiro, anda depois; acelera e freia; a curva abre com a velocidade
-      // o gramado pode ter um canto para dentro: se a beira corta o caminho até o dedo ou a bola, ou se ele parou encostado nela, dá a volta por um ponto mais para o meio
-      if (!alvo || !L.mostra || !['Play', 'Follow'].includes(E)) { via = null; preso = 0; }
+      // o gramado pode ter um canto para dentro: se a beira corta o caminho até o dedo ou a bola (ou a casinha, o caminho até o prato ou até o que ele foi espiar), ou se ele parou encostado nela, dá a volta por um ponto mais para o meio
+      if (!alvo || !L.mostra || !(['Play', 'Follow'].includes(E) || (E === 'Curious' || E === 'Eat' && mesa.em === 'vai') && L.quina && L.quina())) { via = null; preso = 0; }
       else { if (via && (S.t > via.ate || hypot(via.x - S.x, via.z - S.z) < .6 || hypot(via.X - alvo.x, via.Z - alvo.z) > 1.2)) via = null; preso = S.v < .05 && abs(S.w) < .08 && levantado() && (via || hypot(alvo.x - S.x, alvo.z - S.z) > alvo.folga + .15) ? preso + dt : 0; if (preso > .45 || (!via && corta(S.x, S.z, alvo.x, alvo.z) > .3)) { const [x, z] = desvio(alvo.x, alvo.z, 1); via = {x, z, X: alvo.x, Z: alvo.z, ate: S.t + 6}; preso = 0; } }
       if (alvo) { const p = via || alvo, dx = p.x - S.x, dz = p.z - S.z, d = hypot(dx, dz), er = volta(atan2(dx, dz) - S.psi), topo = alvo.topo || (alvo.corre ? VC : VA * alvo.k), TV = T.vira * (pressa > 1 ? 1.6 : 1) * (bi.m.fase === 0 ? .86 : 1); // filhote tem perna curta: vira um pouco mais aberto
         if (!via && d < alvo.folga) { const f = chegou; alvo = null; chegou = null; if (f) f(); else if (['Walk', 'Run'].includes(S.estado)) parado(); }
@@ -272,7 +275,7 @@ const AP_PET_ALMA = (() => {
     function vaiPara(x, z) { if (S.estado === 'Eat' || S.estado === 'Show') return; if (S.estado === 'Play' && bola && bola.boca) { jogo.onde = dentro(x, z); return vez('traz'); } if (!S.livre) return olha([x, .2, z], 2.2); const d0 = recolhido(); outro(); const f = () => { const d = hypot(x - S.x, z - S.z); muda('Walk'); vai(x, z, {corre: d > 5.5, fim: () => parado(2.5)}); }; if (d0) return acorda(f); if (ocupado()) espera = {x, z, ate: S.t + 4}; else { jogo.quer = false; f(); } }
     // a casinha nova vai ficar onde ele está: sai andando para o gramado livre
     function desocupa() { if (S.estado === 'Eat' || S.toca) return; const [x, z] = dentro(S.x, S.z), f = () => { muda('Walk'); vai(x, z, {folga: .2, fim: () => parado(2)}); }; if (deitado()) return acorda(f, S.noite); f(); }
-    return {S, passa, vaiPara, entra, casinha, desocupa, sossega: () => parado(1.2), toque, carinho, largou, olha, segue, dorme, atento, brinca, vigia, recebe, come, lugarDoPrato, ondeServe, corpo, jogo, mesa, pede, livre, acorda, pula, festeja, arruma, mostra: mostra_, gira: gira_, atende: atende_, confere, prato: () => prato, noMundo, noBicho, eventos: () => eventos.splice(0), bola: () => bola, lugar: L, T, VA, VC, VB};
+    return {S, passa, vaiPara, entra, casinha, despeja, desocupa, sossega: () => parado(1.2), toque, carinho, largou, olha, segue, dorme, atento, brinca, vigia, recebe, come, lugarDoPrato, ondeServe, corpo, jogo, mesa, pede, livre, acorda, pula, festeja, arruma, mostra: mostra_, gira: gira_, atende: atende_, confere, prato: () => prato, noMundo, noBicho, eventos: () => eventos.splice(0), bola: () => bola, lugar: L, T, VA, VC, VB};
   }
   return {criar, ESTADOS, TEMPER, CABECA};
 })();
