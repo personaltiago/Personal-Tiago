@@ -6,7 +6,7 @@ const AP_PET_TINTA = (() => {
   // o que acontece com o desenho de cada peça, conforme a cor: devolve a cor dele, ou nada se ele fica como está
   const RISCO = {
     cap: (c, l) => l > .62 ? ESCURO : c, shirt: (c, l) => l < .30 ? CLARO : null, tank: (c, l) => l < .30 ? CLARO : null,
-    bandana: (c, l) => l > .70 ? [c[0] * .52, c[1] * .58, c[2] * .70] : null, bowtie: (c, l) => l > .70 ? [c[0] * .52, c[1] * .58, c[2] * .70] : null, beanie: (c, l) => l > .70 ? [c[0] * .70, c[1] * .68, c[2] * .65] : null
+    cape: (c, l) => l > .70 ? [c[0] * .52, c[1] * .58, c[2] * .70] : null, bandana: (c, l) => l > .70 ? [c[0] * .52, c[1] * .58, c[2] * .70] : null, bowtie: (c, l) => l > .70 ? [c[0] * .52, c[1] * .58, c[2] * .70] : null, beanie: (c, l) => l > .70 ? [c[0] * .70, c[1] * .68, c[2] * .65] : null
   };
   // d: pontos RGBA da figura e m: os da máscara, do mesmo tamanho; de: cor do pano na figura (#hex); para: cor escolhida, de 0 a 1
   function figura(d, m, id, de, para) {

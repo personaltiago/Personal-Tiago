@@ -24,7 +24,7 @@ for f in sorted(os.listdir(D)):
     elif f.startswith('mk-'):
         n,v=f[3:-4].split('-'); m=Image.open(D+f).convert('RGBA'); q=F['pecas'].get(n,{}).get(v)
         if not q: # peça nova: a figura sai do render, recortada no que aparece
-            im=Image.open(D+f'ac-{n}-{v}.png').convert('RGBA'); j=json.load(open(D+f'ac-{n}-{v}.json')); L=j['lar']; z=j['centro'][2]; W=im.width; bb=im.getchannel('A').point(lambda x:255 if x>6 else 0).getbbox(); bb=(max(0,bb[0]-3),max(0,bb[1]-3),min(W,bb[2]+3),min(im.height,bb[3]+3)); c=im.crop(bb); e=min(1,230/max(c.size)); c=c.resize((round(c.width*e),round(c.height*e)),Image.LANCZOS); d=webp(c,quality=80,alpha_quality=88); tam+=len(d)
+            im=Image.open(D+f'ac-{n}-{v}.png').convert('RGBA'); j=json.load(open(D+f'ac-{n}-{v}.json')); L=j['lar']; z=j['centro'][2]; W=im.width; bb=im.getchannel('A').point(lambda x:255 if x>30 else 0).getbbox(); bb=(max(0,bb[0]-3),max(0,bb[1]-3),min(W,bb[2]+3),min(im.height,bb[3]+3)); c=im.crop(bb); e=min(1,230/max(c.size)); c=c.resize((round(c.width*e),round(c.height*e)),Image.LANCZOS); d=webp(c,quality=80,alpha_quality=88); tam+=len(d)
             q=out['pecas'].setdefault(n,{})[v]={'i':b64(d),'b':[round(bb[0]/W*L-L/2,4),round(z+L/2-bb[3]/W*L,4),round(bb[2]/W*L-L/2,4),round(z+L/2-bb[1]/W*L,4)]}
         fig=abre(q['i']); mk=preta(recorta(m,f'ac-{n}-{v}',q['b']).resize(fig.size,Image.LANCZOS))
         if np.asarray(mk)[...,0].max()<200: continue # sem pano (óculos)

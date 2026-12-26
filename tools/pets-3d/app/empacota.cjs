@@ -7,8 +7,8 @@
 // `runtime()` e `corpos()` conferem que elas são o conteúdo das fontes. Uso: node tools/pets-3d/app/empacota.cjs   (grava os dois .b85)
 const fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib'), assert = require('node:assert/strict'), MALHA = require('../motor/malha.js');
 const D = path.join(__dirname, '..'), CARTAO = path.join(D, '../pet-jogavel'), RUNTIME = path.join(D, 'dados/pet-jogo-runtime.b85'), CORPOS = path.join(D, 'dados/pet-corpos.b85');
-// a roupa do cartão (ilustração parada) é a da 1.12.412, com o mesmo código e os mesmos esqueletos; o jogo é o motor desta pasta
-const ROUPA = ['motor', 'gl', 'vestir', 'costura', 'objetos', 'camada'], JOGO = ['malha', 'corpo', 'pintores', 'caras', 'mexe', 'luz', 'lugar', 'traje', 'comida', 'brinquedo', 'prato', 'bola', 'abajur', 'casinha', 'alma', 'palco', '../cartao/tinta', 'tela'];
+// a roupa do cartão (ilustração parada) usa o recorte e os esqueletos da 1.12.412 (tools/pet-jogavel) e a costura desta versão (cartao/): cor por peça, regata, capa e meias; o jogo é o motor desta pasta
+const ROUPA = ['motor', 'gl', '../../pets-3d/cartao/tinta', '../../pets-3d/cartao/vestir', '../../pets-3d/cartao/costura', 'objetos', '../../pets-3d/cartao/novas', '../../pets-3d/cartao/camada'], JOGO = ['malha', 'corpo', 'pintores', 'caras', 'mexe', 'luz', 'lugar', 'traje', 'comida', 'brinquedo', 'prato', 'bola', 'abajur', 'casinha', 'alma', 'palco', 'tela'];
 const QUAIS = ['kitten', 'wolf', 'capybara'].flatMap(e => ['baby', 'teen', 'adult'].map(f => e + '/' + f));
 const enxuga = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n'), json = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 // figuras das roupas: as da 1.12.412, as novas e a máscara do pano de cada uma

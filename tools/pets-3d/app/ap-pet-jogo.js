@@ -6,8 +6,8 @@
 (function (w) {
   'use strict';
   if (w.__AP_PUBLIC_REGISTER) return;
-  const M = w.APMascotModel, LUGARES = ['head', 'face', 'neck', 'body'], CUIDADO = 'agenda_pet_brincar_v1_', ROUPA = 'agenda_pet_roupa_v1_', COMPRAS = 'agenda_pet_compras_v1_';
-  const NOVOS = M.catalog.filter(i => (LUGARES.includes(i.kind) || i.kind === 'toy') && i.price > 0).map(i => i.id);
+  const M = w.APMascotModel, LUGARES = ['head', 'face', 'neck', 'body', 'back', 'feet'], CUIDADO = 'agenda_pet_brincar_v1_', ROUPA = 'agenda_pet_roupa_v1_', COMPRAS = 'agenda_pet_compras_v1_';
+  const NOVOS = M.catalog.filter(i => ([...LUGARES, 'toy', 'den'].includes(i.kind)) && i.price > 0).map(i => i.id);
   const le = (k, id) => { try { return JSON.parse(localStorage.getItem(k + encodeURIComponent(id)) || 'null'); } catch (_) { return null; } };
   const grava = (k, id, v) => { try { localStorage.setItem(k + encodeURIComponent(id), JSON.stringify(v)); } catch (_) {} };
 
@@ -48,22 +48,24 @@
   // Só na pose original. As duas partes (corpo e cabeça) são geradas uma vez por combinação de pet, fase, pelagem e roupa, e ficam guardadas.
   const prontas = new Map(); let fazendo = null, recusada = '', espera = 0;
   const inteira = c => !!c && typeof c.k === 'string' && Array.isArray(c.l) && c.l.length > 0 && c.l.every(p => ['corpo', 'cabeca'].includes(p?.parte) && ['x', 'y', 'w', 'h'].every(i => Number.isFinite(p[i]) && Math.abs(p[i]) <= 1.3) && /^data:image\/(?:webp|png);base64,[A-Za-z0-9+/=]+$/.test(p.uri || ''));
+  const tons = e => { const r = {}; for (const l of LUGARES) { const i = e.equipped?.[l], t = i && M.dyes.find(t => t.id === e.dyes?.[i]); if (t) r[i] = t.hex; } return r; }; // peça vestida → cor escolhida para ela
   function chave(e) {
     const u = e?.equipped || {}; if (!e?.species || !LUGARES.some(l => u[l]) || M.pose(e).id !== 'default') return '';
-    return ['1', e.species, M.phase(e.xp).id, M.color(e).id, ...LUGARES.map(l => u[l] || '-'), u.head === 'band' || u.body ? cor() || '?' : ''].join('|');
+    const tom = tons(e); // a cor do aplicativo só entra na chave quando alguma peça a usa
+    return ['2', e.species, M.phase(e.xp).id, M.color(e).id, ...LUGARES.map(l => u[l] ? u[l] + (tom[u[l]] || '') : '-'), u.head === 'band' && !tom.band || ['shirt', 'hoodie'].includes(u.body) && !tom[u.body] ? cor() || '?' : ''].join('|');
   }
   function camada(e) {
     const id = dono(), k = chave(e); if (!k || !id) return null;
     if (!prontas.has(id)) { const c = le(ROUPA, id); prontas.set(id, inteira(c) ? c : null); }
-    const c = prontas.get(id), semCor = s => s.slice(0, s.lastIndexOf('|')); if (c?.k === k) return c;
+    const c = prontas.get(id), semCor = s => s.replace(/#[0-9a-f]{6}|\?/g, ''); if (c?.k === k) return c;
     if (!k.endsWith('?') && k !== recusada && !espera && w.APMascotArt.ready()) espera = setTimeout(() => { espera = 0; if (dono() === id) prepara(id, e); }, 900);
-    return c && semCor(c.k) === semCor(k) ? c : null; // só a cor do aplicativo mudou: fica a de antes até a nova estar pronta
+    return c && semCor(c.k) === semCor(k) ? c : null; // só a cor mudou: fica a de antes até a nova estar pronta
   }
   function prepara(id, e) { // promessa só quando há uma camada para fazer
     const k = chave(e); if (!k || k === recusada || prontas.get(id)?.k === k) return null; if (fazendo?.k === k && fazendo.id === id) return fazendo.p;
     const p = (async () => {
       const J = await carrega(), qual = [e.species, M.phase(e.xp).id, M.color(e).id].join('/'), img = await J.carrega(w.APMascotArt.portrait({...e, poses: {}}));
-      const c = {k, l: await J.camada.gera({img, rig: J.rigs[qual], chave: qual, usa: e.equipped, cor: cor() || '#b5ed43', figuras: J.figuras})}; if (!inteira(c)) throw Error('camada');
+      const c = {k, l: await J.camada.gera({img, rig: J.rigs[qual], chave: qual, usa: e.equipped, cor: cor() || '#b5ed43', cores: tons(e), figuras: J.figuras})}; if (!inteira(c)) throw Error('camada');
       prontas.set(id, c); if (folga(JSON.stringify(c).length)) grava(ROUPA, id, c); if (dono() === id) atualiza();
     })().catch(() => { recusada = k; }).finally(() => { fazendo = null; });
     fazendo = {k, id, p}; return p;
