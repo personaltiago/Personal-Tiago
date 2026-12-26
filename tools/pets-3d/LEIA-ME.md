@@ -32,6 +32,7 @@ node prova/beira.cjs [corpo] 5            # bola parada em todo o gramado, nas b
 node prova/quina.cjs [corpo] 100          # cantos para dentro do gramado: dedo, toque e bola do outro lado; contorna em vez de ficar encostado na beira
 node prova/borda.cjs [corpo] 40 1          # chamado de um lado para o outro sem tempo de chegar: quanto passa da linha do gramado antes de frear
 node prova/noar.cjs [corpo] 80 1           # bola solta em cima dele, com ele encostado na beira: não fica parada no ar, entalada entre o corpo e a beira, e volta para o gramado
+node prova/cabeca.cjs [corpo] 40 1         # a cabeça para a bola: as esferas do motor acompanham a malha dos nove corpos, e a bola quica no rosto em vez de passar por dentro
 node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer, e celular girado com ela aberta: ele aparece na parte livre e fica ali
 node prova/mistura.cjs [corpo] 6 1        # tudo misturado, 6 minutos por ambiente, sorteio 1: não fica preso, não some, dorme, senta, come, entrega a bola e volta à vida dele; e nenhuma ponta do corpo (26 ossos) salta de um quadro para o outro
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega

@@ -11,13 +11,20 @@ const AP_PET_ALMA = (() => {
     kitten: {quer: {Walk: 26, Sit: 17, LieDown: 11, LookAround: 12, Stretch: 10, Run: 7, Curious: 20}, anda: [.78, 1.12], acel: 2.6, freia: 3.4, vira: 2.1, para: [1.2, 3.6], senta: [4, 10], deita: [8, 16], cansa: 1.0, pisca: [2.0, 5.5], raiva: 1.0, corpo: 1.45, brinca: .15}
   };
 
+  // a cabeça para a bola: crânio, focinho e, na capivara adulta, que tem a cabeça comprida, a nuca. Cada esfera é [altura, frente, raio] a partir dos olhos, na medida de cada corpo e encaixada na malha: a bola encosta a 0,1 dela, em média
+  const CABECA = {
+    'capybara/baby': [[-.29, -.45, .92], [-.40, .07, .58]], 'capybara/teen': [[-.30, -.47, .92], [-.37, .05, .60]], 'capybara/adult': [[-.47, -.29, .80], [-.71, .53, .48], [-.50, -.85, .84]],
+    'wolf/baby': [[-.14, -.49, .84], [-.27, .08, .40]], 'wolf/teen': [[-.20, -.50, .86], [-.29, .06, .47]], 'wolf/adult': [[-.29, -.46, .85], [-.44, .16, .49]],
+    'kitten/baby': [[-.16, -.56, .86], [-.37, -.21, .42]], 'kitten/teen': [[-.16, -.55, .84], [-.35, -.15, .40]], 'kitten/adult': [[-.17, -.52, .82], [-.44, -.16, .39]]
+  };
+
   // bi: corpo em movimento (AP_PET_MEXE.criar) · op: {especie, lugar, sorte: () => 0..1, visor: () => ({x, z, psi, olho})} · visor: onde entregar a bola e de onde a pessoa olha
   // fome: entre uma mordida e outra (s) · mastiga: quanto tempo a boca trabalha
   const FOME = {espera: .70, entre: .80, mastiga: .62}, SALTO = {forca: 10.1, peso: 47};
   function criar(bi, op) {
     const T = TEMPER[op.especie], X = AP_PET_MEXE, J = X.JEITO[op.especie], L = op.lugar, visor = op.visor || (() => L.entrega()), dentro = L.dentro, ALTO = bi.e.ALTO, sorte = op.sorte || Math.random, entre = (a, b) => a + (b - a) * sorte(), VA = J.passo * J.cad * ALTO, VC = J.corre * J.cadC * ALTO * .62, VB = VC * 1.25;
     const S = {noite: false, ouve: 0, estica: false, x: 0, z: 0, y: 0, psi: 0, v: 0, w: 0, estado: 'Idle', desde: 0, t: 0, livre: true, energia: .9, acordou: 0, visto: [], toques: 0, bateu: 0, percorrido: 0, trouxe: 0, historico: {}};
-    L.pet = () => ({x: S.x, z: S.z, psi: S.psi, corpo: T.corpo, baixo: ['Sit', 'LieDown', 'Sleep'].includes(S.estado)}); // para a bola: ela passa entre as patas dele ou, com ele sentado ou deitado, dá a volta
+    L.pet = () => ({x: S.x, z: S.z, psi: S.psi, corpo: T.corpo, tras: bi.m.fundos[2][2], frente: CAB[1][0][2], baixo: ['Sit', 'LieDown', 'Sleep'].includes(S.estado)}); // para a bola: ela passa entre as patas dele ou, com ele sentado ou deitado, dá a volta
     let ate = 3.4, alvo = null, chegou = null, rumo = null, olhar = null, olharAte = 0, mao = null, gesto = {orelha: [0, 0], cab: [0, 0, 0]}, pisca = {em: 1.5, f: 0, dupla: 0}, raiva = 0, feliz = 0, abana = 0, boca = 0, riso = 1, cora = 0, seguir = null, bola = null, prato = null, salto = null, vy = 0, etapa = 0, fecha = 0, sorri = 0, lado = 1, meigo = 0, espera = null, guiado = {x: 0, z: 0, t: 0, fundo: 0, gira: 0, senta: 0}, via = null, preso = 0; // via: por onde contornar a beira, quando o destino muda a cada quadro (dedo, bola) · preso: há quanto tempo está encostado nela · espera: chamado feito enquanto ele estava bravo ou recebendo carinho
     const eventos = [], diz = (n, d) => eventos.push({nome: n, ...(d || {})});
     const muda = (e, seg) => { if (e !== 'Turn') rumo = null; if (!['Happy', 'Show'].includes(e)) S.salta = 0; if (e !== 'Play' && bola && bola.boca) cai(); if (S.estado === 'Eat' && e !== 'Eat' && prato && !(prato.resta > 0)) acabou(); if (S.estado !== e) { S.estado = e; S.desde = S.t; S.historico[e] = (S.historico[e] || 0) + 1; diz('estado', {estado: e}); } ate = S.t + (seg ?? 1e9); };
@@ -75,7 +82,7 @@ const AP_PET_ALMA = (() => {
     function brinca(b) { if (b) outro(); bola = b; jogo.quer = !!b; jogo.vezes = 0; jogo.onde = null; jogo.nao = null; if (!b) { if (S.estado === 'Play') parado(1); return; } if (dormindo()) return acorda(() => bola && joga('mira', .3)); if (S.estado !== 'WakeUp' && !ocupado()) joga('mira', entre(.18, .34)); } // jogaram: vai buscar
     function vigia(b) { bola = b; if (S.estado !== 'WakeUp' && !dormindo() && !ocupado()) { outro(); joga('vigia'); } } // está na mão de quem brinca: não tira o olho
     function recebe(b) { outro(); bola = b; jogo.quer = false; if (dormindo()) return acorda(() => bola && joga('espera', 12)); if (S.estado !== 'WakeUp' && !ocupado()) joga('espera', 12); } // puseram a bola no chão: chama para jogar
-    function cai() { const b = bola, k = S.v * .5 + (b.empurra ? 1.9 : .9); b.solta(sin(S.psi) * k, 0, cos(S.psi) * k); }
+    function cai() { const b = bola, k = S.v * .5 + (b.empurra ? 1.9 : .9); b.solta(sin(S.psi) * k, 0, cos(S.psi) * k); b.daBoca = true; }
     // até onde o focinho (ou a boca) chega com a bola no chão: [quanto abaixa, distância do meio do corpo ao meio da bola]. A bola grande demais para a boca é empurrada
     const alcance = b => { if (!b.empurra) return bi.abaixa(b.r, 2); const h = b.r * 1.25, [x, z] = bi.abaixa(h, 1); return [x, z + Math.sqrt(b.r * b.r - (h - b.r) ** 2) - .03]; };
     function encosta() { const b = bola; b.boca = true; b.parada = true; b.pego = S.t; b.de = [b.x, b.y, b.z]; diz('pegou'); vez('traz'); }
@@ -85,11 +92,14 @@ const AP_PET_ALMA = (() => {
     function mirada(b) { const [, D] = alcance(b), f = b.parada ? 0 : .24, bx = b.x + b.vx * f, bz = b.z + b.vz * f, q = atan2(bx - S.x, bz - S.z); let m = null; for (let i = -11; i <= 11; i++) { const a = q + i * .28, x = bx - sin(a) * D, z = bz - cos(a) * D, [X_, Z_] = dentro(x, z), d = hypot(X_ - S.x, Z_ - S.z), t = atan2(X_ - S.x, Z_ - S.z), w = lim(d / .7, 0, 1), c = hypot(X_ - x, Z_ - z) * 9 + d * .12 + .35 * (w * (abs(volta(t - S.psi)) + abs(volta(a - t))) + (1 - w) * abs(volta(a - S.psi))) + (jogo.nao !== null && abs(volta(a - jogo.nao)) < .7 ? 2 : 0); if (!m || c < m.c) m = {x: X_, z: Z_, a, D, d, c}; } return m; }
     // a bola não atravessa o pet: bate nas patas e no tronco. Quando ele já está se ajeitando para pegar, as patas passam sem chutar
     const leve = b => S.estado === 'Play' && (['pega', 'morde'].includes(jogo.em) || (jogo.em === 'busca' && (S.t - jogo.ini > 4 || (hypot(b.vx, b.vz) < .9 && hypot(b.x - S.x, b.z - S.z) < 2.6))));
-    const F = bi.m.fundos; function corpo(b, dt = 1) { const teto = 12 * dt; // solta em cima dele, a bola escorrega para fora do corpo em vez de aparecer ao lado
-      if (hypot(b.x - S.x, b.z - S.z) > 3.4) return false; const c = cos(S.psi), s = sin(S.psi); let bateu = false;
+    const F = bi.m.fundos, CAB = CABECA[bi.m.nome].map(([y, z, r]) => [[0, bi.m.olhos[1] + y * bi.m.s, bi.m.olhos[2] + z * bi.m.s], r * bi.m.s]); function corpo(b, dt = 1) { const teto = 12 * dt; // solta em cima dele, a bola escorrega para fora do corpo em vez de aparecer ao lado
+      if (hypot(b.x - S.x, b.z - S.z) > 4 + b.r) return false; const c = cos(S.psi), s = sin(S.psi); let bateu = false;
       const sai = (n, fundo_) => { const fundo = min(fundo_, teto), w = [n[0] * c + n[2] * s, n[1], n[2] * c - n[0] * s], k = (b.vx - s * S.v) * w[0] + b.vy * w[1] + (b.vz - c * S.v) * w[2]; b.x += w[0] * fundo; b.y = max(b.r, b.y + w[1] * fundo); b.z += w[2] * fundo; bateu = true; if (k < 0) { b.vx -= 1.35 * k * w[0]; b.vy -= 1.35 * k * w[1]; b.vz -= 1.35 * k * w[2]; } };
       let q = noBicho([b.x, b.y, b.z]); if (!leve(b) && !b.livre) for (const p of bi.pernas) { const o = p.onde || p.p, dx = q[0] - o[0], dz = q[2] - o[2], d = hypot(dx, dz) || 1e-3, m = b.r + .26; if (d < m && q[1] < 1.2) { sai([dx / d, 0, dz / d], m - d); q = noBicho([b.x, b.y, b.z]); } }
-      const A = bi.ponto('peito', F[0].slice(0, 3)), B = bi.ponto('quadril', F[2].slice(0, 3)), AB = X.sub(B, A), t = lim(X.pt(X.sub(q, A), AB) / (X.pt(AB, AB) || 1), 0, 1), n = X.sub(q, X.som(A, X.esc(AB, t))), d = X.comp(n) || 1e-3, m = b.r + mix(F[0][3], F[2][3], t) * .9; if (d < m) sai(X.esc(n, 1 / d), m - d); return bateu;
+      const A = bi.ponto('peito', F[0].slice(0, 3)), B = bi.ponto('quadril', F[2].slice(0, 3)), AB = X.sub(B, A), t = lim(X.pt(X.sub(q, A), AB) / (X.pt(AB, AB) || 1), 0, 1), n = X.sub(q, X.som(A, X.esc(AB, t))), d = X.comp(n) || 1e-3, m = b.r + mix(F[0][3], F[2][3], t) * .9; if (d < m) { sai(X.esc(n, 1 / d), m - d); q = noBicho([b.x, b.y, b.z]); }
+      // a cabeça: sem ela, a bola passava por dentro do rosto e parava encostada no peito, atrás do focinho. Não conta quando ele a pega no chão, nem até ela se afastar da boca que a soltou
+      if (!leve(b) || b.y > b.r + .5) { let perto = false; for (const [p, r] of CAB) { const n = X.sub(q, bi.ponto('cabeca', p)), d = X.comp(n) || 1e-3, m = b.r + r; if (d < m) { perto = true; if (!b.daBoca) { sai(X.esc(n, 1 / d), m - d); q = noBicho([b.x, b.y, b.z]); } } } if (!perto) b.daBoca = false; }
+      return bateu;
     }
     // ---------------- comida: olha cair, vai até o prato pelo lado de trás (o rosto fica à vista), ajusta com passinhos, come e agradece
     const mesa = {em: '', ini: 0, ate: 0, D: 0, a: 0, x: 0, z: 0, morde: 0, mastiga: 0, vezes: 0, afago: 0, por: null, nao: [], parou: 0}, etapaMesa = (em, seg) => { mesa.em = em; mesa.ini = S.t; mesa.ate = S.t + (seg ?? 1e9); alvo = null; diz('mesa', {em}); };
@@ -181,6 +191,7 @@ const AP_PET_ALMA = (() => {
         else if (jogo.em === 'mira') { if (abs(er) > .9) gira(er, 1.9); if (fim) vez('busca'); }
         else if (jogo.em === 'busca') { const m = mirada(b), vem = (b.vx * (b.x - S.x) + b.vz * (b.z - S.z)) / (d || 1) < -.6; // vem: rolando na direção dele
           if (J_ > 18) desiste();
+          else if (b.toque < .3 && b.y > b.r + .8) alvo = null; // acabou de quicar nele e ainda está no ar: espera cair, em vez de andar com ela na cara
           else if (jogo.posto) { const [x, z] = jogo.posto; if (hypot(x - S.x, z - S.z) < .40 || vb > 1.6) jogo.posto = null; else alvo = {x, z, corre: false, topo: VA, k: 1, folga: .30}; } // bola embaixo dele: sai de cima, depois se vira para ela
           else if (!b.fora && b.y < b.r + .3 && vb < .9 && (d < m.D + .42 || (m.d < .16 && S.v < .1))) { alvo = null; baixa = d > 1.4 ? .2 : 0; const tras = L.sobra(S.x, S.z, -sin(S.psi), -cos(S.psi)) > m.D - d - .1, deNovo = jogo.nao !== null && abs(volta(S.psi + er - jogo.nao)) < .35; if (m.d > .40 && (d < 1.1 || deNovo || (abs(er) < .5 && !tras))) jogo.posto = [m.x, m.z]; /* a menos disso já está no melhor lugar que há */ else if (abs(er) < .5) vez('pega', 4.5); else gira(er, 1.6); }
           else if (vem && d < m.D + 2.2) { alvo = null; baixa = .25; if (abs(er) > .2) gira(er, 1.7); }
@@ -239,6 +250,6 @@ const AP_PET_ALMA = (() => {
     function vaiPara(x, z) { if (S.estado === 'Eat' || S.estado === 'Show') return; if (S.estado === 'Play' && bola && bola.boca) { jogo.onde = dentro(x, z); return vez('traz'); } if (!S.livre) return olha([x, .2, z], 2.2); const d0 = dormindo(); outro(); const f = () => { const d = hypot(x - S.x, z - S.z); muda('Walk'); vai(x, z, {corre: d > 5.5, fim: () => parado(2.5)}); }; if (d0) return acorda(f); if (ocupado()) espera = {x, z, ate: S.t + 4}; else { jogo.quer = false; f(); } }
     return {S, passa, vaiPara, toque, carinho, largou, olha, segue, dorme, atento, brinca, vigia, recebe, come, lugarDoPrato, ondeServe, corpo, jogo, mesa, pede, livre, acorda, pula, festeja, arruma, mostra: mostra_, gira: gira_, atende: atende_, confere, prato: () => prato, noMundo, noBicho, eventos: () => eventos.splice(0), bola: () => bola, lugar: L, T, VA, VC, VB};
   }
-  return {criar, ESTADOS, TEMPER};
+  return {criar, ESTADOS, TEMPER, CABECA};
 })();
 if (typeof module === 'object' && module.exports) module.exports = AP_PET_ALMA;
