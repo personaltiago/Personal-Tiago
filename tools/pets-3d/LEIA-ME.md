@@ -36,6 +36,7 @@ node prova/cabeca.cjs [corpo] 40 1         # a cabeça para a bola: as esferas d
 node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer, e celular girado com ela aberta: ele aparece na parte livre e fica ali
 node prova/mistura.cjs [corpo] 6 1        # tudo misturado, 6 minutos por ambiente, sorteio 1: não fica preso, não some, dorme, senta, come, entrega a bola e volta à vida dele; e nenhuma ponta do corpo (26 ossos) salta de um quadro para o outro
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
+node prova/roupa.cjs [corpo]              # as 11 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas
 ```
 No navegador, com a demonstração (depois de `demo/monta.cjs`):
 ```
@@ -49,7 +50,7 @@ xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 prova/webkit.py 3
 ```
 Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/`.
 
-`prova/foto.cjs` e `prova/roupa.cjs` fotografam corpo e roupa em qualquer pose. `prova/video.cjs` grava uma jogada quadro a quadro: o tempo do vídeo é o do jogo, não o da máquina.
+`prova/foto.cjs` fotografa corpo e roupa em qualquer pose e ângulo. `prova/video.cjs` grava uma jogada quadro a quadro: o tempo do vídeo é o do jogo, não o da máquina.
 
 ## Ambientes
 A arte não é alterada: quem se ajusta é a câmera. `lugar.js` refaz a conta de tamanho do jogo da 1.12.412 (menor no fundo, maior na frente) com uma câmera de verdade, para o chão 3D cair em cima do chão pintado. O pet anda só na área de grama já definida no jogo e para antes de a cabeça passar da borda da ilustração. A sombra do corpo usa a direção do sol de cada pintura.
