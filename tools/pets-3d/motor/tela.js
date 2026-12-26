@@ -19,7 +19,7 @@ const AP_PET_JOGO = (() => {
     senta: svg('<path d="M12 5.500v12.500M6.500 12.500 12 18l5.500-5.500"/>', 2.1),
     amor: svg('<path d="M12 20S4.300 15.400 4.300 9.700A4.300 4.300 0 0 1 12 7.100a4.300 4.300 0 0 1 7.700 2.600C19.700 15.400 12 20 12 20Z"/>', 2.2)
   };
-  const BAIXA = '(max-height:360px) and (min-width:520px)', DE_LADO = '(max-height:560px) and (min-width:640px),(max-height:780px) and (min-width:900px),' + BAIXA; // DE_LADO: celular deitado e janela de notebook; sobra largura e falta altura, então a gaveta abre à direita. BAIXA: deitado e ainda com a barra do navegador; as chapas encolhem para sobrar gramado
+  const BAIXA = '(max-height:360px) and (min-width:520px)', DE_LADO = '(max-height:560px) and (min-width:640px),(max-height:780px) and (min-width:900px),(max-height:960px) and (min-width:1100px),' + BAIXA; // DE_LADO: celular ou tablet deitado e janela de computador; sobra largura e falta altura, então a gaveta abre à direita. BAIXA: deitado e ainda com a barra do navegador; as chapas encolhem para sobrar gramado
   const CSS = `
 .apj{--j-a:#b5ed43;--j-ai:#161d10;--j-b:#b5ed43;--j-ch:rgba(19,23,24,.93);--j-pa:#232a2a;--j-tx:#f2f3ee;--j-mu:#b2bdb7;--j-li:#3d4642;--j-di:rgba(19,23,24,.60);--j-be:rgba(242,243,238,.26);position:fixed;inset:0;z-index:2147483200;overflow:hidden;background:#4f6a49 center/cover no-repeat;color:var(--j-tx);font:400 14px/1.35 Arial,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;animation:apj-entra .22s ease-out;transition:opacity .16s ease-in}
 .apj.some,.apj.saindo .apj-topo,.apj.saindo .apj-baixo,.apj.saindo .apj-recado,.apj.saindo .apj-balao,.apj.saindo .apj-canto{opacity:0!important;pointer-events:none;transition:opacity .16s ease-in}
@@ -130,7 +130,7 @@ const AP_PET_JOGO = (() => {
 
   // cuidados: caem devagar com o tempo e param num piso. Descansar do treino nunca prejudica o bicho
   const PISO = {barriga: 25, alegria: 35}, QUEDA = {barriga: 1.55, alegria: 1.8};
-  function cuidadoAgora(c, agora) { const o = {barriga: 58, alegria: 62, racao: '', dica: 0, bola: 'ball', em: agora, ...(c || {})}, h = Math.max(0, (agora - o.em) / 36e5); for (const k of ['barriga', 'alegria']) { const v = limita(Number(o[k]) || 0, 0, 100); o[k] = v <= PISO[k] ? v : Math.max(PISO[k], v - h * QUEDA[k]); } o.em = agora; return o; }
+  function cuidadoAgora(c, agora) { const o = {barriga: 58, alegria: 62, racao: '', dica: 0, toca: 0, bola: 'ball', em: agora, ...(c || {})}, h = Math.max(0, (agora - o.em) / 36e5); for (const k of ['barriga', 'alegria']) { const v = limita(Number(o[k]) || 0, 0, 100); o[k] = v <= PISO[k] ? v : Math.max(PISO[k], v - h * QUEDA[k]); } o.em = agora; return o; }
 
   // coração que sobe da cabeça dele
   function coracao(pai, antes, {x, y, n, k}, calmo) {
@@ -180,7 +180,7 @@ const AP_PET_JOGO = (() => {
       coracao: d => coracao(raiz, topo, d, calmo),
       comeu(d) { const c = COMIDAS[d.id]; if (!comendo) return; comendo = null; sobe('barriga', c.enche); sobe('alegria', c.anima + (d.favorita ? 8 : 0)); recado(d.favorita ? nome() + ' adorou! É a comida preferida.' : nome() + ' comeu tudo.'); },
       trouxe: () => sobe('alegria', 9),
-      carinho() { sobe('alegria', 2.5); if (cuidado.dica < 2) { cuidado.dica = 2; salva(); } },
+      carinho() { sobe('alegria', 2.5); if (cuidado.dica < 2) { cuidado.dica = 2; salva(); setTimeout(dicaToca, 5200); } },
       estado: () => { querT = 0; }, bola: () => { if (gaveta === 'brinquedos') pintaLista(); }, nivel(d) { cuidado.nivel = d.nivel; salva(); }, perdeu, voltou
     };
 
@@ -268,7 +268,7 @@ const AP_PET_JOGO = (() => {
     }
     function abreGaveta(k) {
       if (!pronto || gaveta === k) return fechaGaveta(); calaRecado(); const vinha = gaveta, A = alma(); gaveta = k; escolhido = ''; desfazProva(); gavetaEl.classList.remove('leva'); gavetaEl.style.height = ''; lista.scrollLeft = 0; pintaLista(); gavetaEl.hidden = false; raiz.classList.add('aberta'); P.seguir(false); if (!vinha) requestAnimationFrame(() => gavetaEl.classList.remove('sai'));
-      raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); const dele = k !== 'roupas' && k !== 'casinha'; if (dele && A.S.estado === 'Sleep') A.acorda(); mede(); P.vitrine(k === 'casinha'); P.prova(k === 'roupas'); P.atende(dele); /* olhando casinhas, ele fica onde está */ querT = 0;
+      raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.gaveta === k))); const dele = k === 'casinha' ? !A.S.noite && !P.toca.id : k !== 'roupas'; /* casinhas: com uma no gramado, a cena é dela e ele fica onde está; sem nenhuma, ele vem para a parte livre. Dormindo com o abajur aceso, continua dormindo */ if (dele && A.S.estado === 'Sleep') A.acorda(); mede(); P.vitrine(k === 'casinha'); P.prova(k === 'roupas'); P.atende(dele); querT = 0;
     }
     function fechaGaveta() { if (!gaveta) return; if (gaveta === 'roupas' && casa.vestiu) setTimeout(() => vivo && !gaveta && casa.vestiu(), 900); gaveta = ''; escolhido = ''; desfazProva(); raiz.classList.remove('aberta'); gavetaEl.classList.add('sai'); setTimeout(() => { if (!gaveta) gavetaEl.hidden = true; }, 240); raiz.querySelectorAll('[data-gaveta]').forEach(b => b.setAttribute('aria-expanded', 'false')); mede(); if (P) { P.vitrine(false); P.prova(false); P.atende(false); } }
     function desfazProva() { tinta = {}; if (!prova) return; const den = item(prova).kind === 'den'; prova = ''; if (den) poeCasinha(); else vestir(roupaDe()); }
@@ -283,7 +283,7 @@ const AP_PET_JOGO = (() => {
       const id = escolhido; if (!id || acao.disabled || !pronto) return;
       if (gaveta === 'comida') return serve(id); if (gaveta === 'brinquedos') { if (emJogo(id)) { P.tiraBola(); return fechaGaveta(); } if (!meu(id)) { if (!aplica([['buy', id]])) return; pintaLista(); } return joga(id); }
       if (usando(id)) { if (aplica([['remove', ondeVai(id)]])) { if (gaveta === 'casinha') poeCasinha(); else vestir(roupaDe()); escolhido = ''; pintaLista(); } return; }
-      if (meu(id)) return usa(id); if (aplica([['buy', id], ['use', id], ...(tinta[id] ? [['dye', id + ':' + tinta[id]]] : [])])) { prova = ''; sobe('alegria', 6); if (gaveta === 'casinha') { fechaGaveta(); poeCasinha(); P.visita(); return recado('Toque na casinha: ' + nome() + ' entra e dorme lá dentro.', 4.5); } vestir(roupaDe()); alma().festeja(true); pintaLista(); }
+      if (meu(id)) return usa(id); if (aplica([['buy', id], ['use', id], ...(tinta[id] ? [['dye', id + ':' + tinta[id]]] : [])])) { prova = ''; sobe('alegria', 6); if (gaveta === 'casinha') { fechaGaveta(); poeCasinha(); P.visita(); cuidado.toca = 1; salva(); return recado('Toque na casinha: ' + nome() + ' entra e dorme lá dentro.', 4.5); } vestir(roupaDe()); alma().festeja(true); pintaLista(); }
     }
     function serve(id, x, y) {
       if (!pronto) return; if (comendo) return recado(nome() + ' ainda está comendo.'); if (cuidado.barriga >= 95) return recado(nome() + ' está satisfeito. Guarde para depois.');
@@ -297,7 +297,7 @@ const AP_PET_JOGO = (() => {
     const xy = e => { const r = tela.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     function ouveCena() { // vem antes do palco: com comida ou brinquedos abertos, tocar na cena só recolhe a gaveta
       tela.addEventListener('pointerdown', e => { if (gaveta && gaveta !== 'roupas') { e.stopImmediatePropagation(); e.preventDefault(); fechaGaveta(); } });
-      for (const t of ['pointerup', 'pointercancel']) tela.addEventListener(t, () => dica()); tela.addEventListener('contextmenu', e => e.preventDefault());
+      for (const t of ['pointerup', 'pointercancel']) tela.addEventListener(t, () => { dica(); if (pronto && !cuidado.toca && cuidado.dica > 0) setTimeout(dicaToca, 6400); }); tela.addEventListener('contextmenu', e => e.preventDefault());
     }
     // o aparelho derrubou o gráfico (falta de memória, app em segundo plano): espera voltar; se não voltar, começa de novo em outra tela
     let perdeuT = 0;
@@ -319,6 +319,8 @@ const AP_PET_JOGO = (() => {
     function volta() { if (gaveta) fechaGaveta(); else fecha(); }
 
     // primeiras visitas: uma dica por vez, depois nunca mais
+    // ambiente que já vem com casinha pintada (o Quintal): conta uma vez, a quem já aprendeu o carinho, que ela funciona
+    function dicaToca() { if (!vivo || !pronto || gaveta || cuidado.toca || cuidado.dica < 1 || !P.tocas().length) return; const S = alma().S; if (S.toca || S.noite || S.ouve || P.est.seguir || !P.tocas().some(t => { const q = P.projeta([t.x, 1.5, t.z]); return q[0] > 30 && q[0] < tela.clientWidth - 30; })) return; /* só com ela à vista; senão, fica para outro toque */ cuidado.toca = 1; salva(); recado('Toque na casinha: ' + nome() + ' entra e dorme lá dentro.', 4.5); }
     function dica() { if (pronto && cuidado.dica === 0) { cuidado.dica = 1; setTimeout(() => { if (!vivo || cuidado.dica !== 1) return; const S = pronto && !gaveta && alma().S; if (!S || S.noite || S.ouve || P.est.seguir) { cuidado.dica = 0; return; } /* ocupado com outra coisa: fica para o próximo toque */ salva(); recado('Passe o dedo nele para fazer carinho.', 4); }, 2600); } }
 
     // ---- montagem ----------------------------------------------------------------------------------------------
@@ -338,6 +340,7 @@ const AP_PET_JOGO = (() => {
       const e = casa.estado(), treinou = (e.rewards || []).some(r => r.day === casa.hoje());
       if (treinou) setTimeout(() => { if (!vivo || !pronto) return; alma().festeja(true); recado('Treino de hoje feito. ' + nome() + ' veio comemorar.', 3.6); }, 700);
       else if (cuidado.dica === 0) setTimeout(() => vivo && !gaveta && recado('Toque no gramado para ' + nome() + ' ir até você.', 4.5), 900);
+      else setTimeout(dicaToca, 900);
     }
     window.addEventListener('resize', mede); const obs = window.ResizeObserver ? new ResizeObserver(() => { if (!gavetaEl.style.height) mede(); }) : null; // a gaveta cresce quando a descrição do item ocupa mais linhas; durante o arrasto a altura é fixa
     function comeu() { if (!comendo) return; const c = COMIDAS[comendo]; comendo = null; cuidado.barriga = limita(cuidado.barriga + c.enche, 0, 100); cuidado.alegria = limita(cuidado.alegria + c.anima, 0, 100); pintaMedidas(); } // prato pela metade vale como comido
