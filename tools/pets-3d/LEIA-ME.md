@@ -6,7 +6,7 @@ O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo própri
 |---|---|
 | `arte/` | Escultura e montagem dos corpos (Python). `fichas.py` guarda as medidas de cada bicho e fase; `bicho.py`, a forma; `gomos.py`, as mechas de pelo; `monta.py`, a malha e o arquivo final; `molde.cjs` exporta o molde para o Blender. |
 | `cartao/` | A roupa sobre a ilustração do cartão da tela inicial: `vestir`, `costura` e `camada` vêm da 1.12.412 (para o que já existia, o mesmo resultado), `novas` tem regata, capa e meias, e `tinta` troca a cor do pano. |
-| `dados/` | `corpos/`: nove corpos prontos, um `.json` (cabeçalho) e um `.bin` por bicho e fase. `vitrine.json`: figuras das comidas e brinquedos na loja, fotografadas do próprio 3D. `casinhas.json`: luz e sombra prontas das cinco casinhas. `roupas.json`: recortes das roupas novas do cartão. `*.b85`: o que vai para o aplicativo, já comprimido. |
+| `dados/` | `corpos/`: nove corpos prontos, um `.json` (cabeçalho) e um `.bin` por bicho e fase. `vitrine.json`: figuras das comidas e brinquedos na loja, fotografadas do próprio 3D. `casinhas.json`: luz e sombra prontas das cinco casinhas. `cenarios.json`: gramado a mais de cada ambiente e o canto do Quintal sem a casinha pintada. `roupas.json`: recortes das roupas novas do cartão. `*.b85`: o que vai para o aplicativo, já comprimido. |
 | `motor/` | `corpo` desenha, `pintores` pinta a pelagem, `caras` cuida dos olhos e cores, `mexe` move os ossos, `luz` faz sol e sombra, `lugar` tem as medidas e a luz de cada ambiente, `traje` veste, `comida` e `brinquedo` modelam os itens, `prato` e `bola` são a física, `casinha` modela as cinco casinhas, `abajur` é o abajur do canto da tela, `alma` decide o que o pet faz, `palco` junta câmera, toque, qualidade e memória, `tela` é a interface (gavetas, moedas, cuidados, provador). `glb` lê modelos do Blender e não vai no aplicativo. |
 | `app/` | `ap-pet-jogo.js` liga o jogo ao aplicativo; `modelo.cjs` põe na lista do pet as roupas, as casinhas e as cores; `empacota.cjs` comprime motor e corpos; `aplica.cjs` troca os blocos nas páginas; `paginas.cjs` gera as páginas para testar; `vitrine.cjs` fotografa as figuras da loja. |
 | `demo/` | Demonstração sem o aplicativo: `pagina.html` é a fonte e `monta.cjs` gera `pets-3d.html`, um arquivo só, que funciona sem internet. Ilustrações dos ambientes, loja e preços são lidos do pacote de referência na hora de montar. |
@@ -16,6 +16,7 @@ O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo própri
 ```
 python arte/fichas.py capybara/adult      # um corpo; precisa de numpy, scipy, scikit-image, pyfqmr e xatlas
 node app/vitrine.cjs                      # figuras das comidas e brinquedos (--conferir só compara)
+python3 arte/cenarios.py <pasta das ilustrações> # gramado a mais e Quintal sem a casinha pintada; só se mudar uma ilustração (pede numpy, OpenCV e Pillow)
 node arte/casinhas.cjs                    # luz e sombra das casinhas; só se mudar a forma de uma delas (motor/casinha.js)
 node app/empacota.cjs                     # os dois .b85 do aplicativo
 node demo/monta.cjs                       # demo/pets-3d.html
@@ -38,7 +39,7 @@ node prova/cabeca.cjs [corpo] 40 1         # a cabeça para a bola: as esferas d
 node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer, e celular girado com ela aberta: ele aparece na parte livre e fica ali
 node prova/mistura.cjs [corpo] 6 1        # tudo misturado, 6 minutos por ambiente, sorteio 1: não fica preso, não some, dorme, senta, come, entrega a bola e volta à vida dele; e nenhuma ponta do corpo (26 ossos) salta de um quadro para o outro
 node prova/casinha.cjs [corpo]            # cada casinha em cada ambiente: vai até a porta, entra, deita de rosto para fora, dorme e sai; e 15 pedidos em cada uma das 10 etapas
-CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qualquer prova desta lista com uma casinha no gramado
+CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qualquer prova desta lista com uma casinha comprada em cena
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
 node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas
 ```
@@ -57,7 +58,9 @@ Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/`.
 `prova/foto.cjs` fotografa corpo e roupa em qualquer pose e ângulo. `prova/video.cjs` grava uma jogada quadro a quadro: o tempo do vídeo é o do jogo, não o da máquina.
 
 ## Ambientes
-A arte não é alterada: quem se ajusta é a câmera. `lugar.js` refaz a conta de tamanho do jogo da 1.12.412 (menor no fundo, maior na frente) com uma câmera de verdade, para o chão 3D cair em cima do chão pintado. O pet anda só na área de grama já definida no jogo e para antes de a cabeça passar da borda da ilustração. A sombra do corpo usa a direção do sol de cada pintura.
+**Câmera.** Em pé, a cena abre a 80% da altura da tela e dois dedos a levam até 70% (`LONGE`, no `palco.js`). Para isso a ilustração, que continua sendo a do aplicativo, ganha 30% de gramado embaixo, sintetizado do próprio gramado de cada cena (`arte/cenarios.py` → `dados/cenarios.json`), e o céu se estica um pouco em cima, só de longe. De perto, até 93,5% da altura, o desenho é igual ao original. Deitado, a largura da ilustração já é o limite e não há como ir mais longe.
+
+A arte de cada ambiente não é redesenhada: quem se ajusta é a câmera. `lugar.js` refaz a conta de tamanho do jogo da 1.12.412 (menor no fundo, maior na frente) com uma câmera de verdade, para o chão 3D cair em cima do chão pintado. O pet anda só na área de grama já definida no jogo e para antes de a cabeça passar da borda da ilustração. A sombra do corpo usa a direção do sol de cada pintura.
 
 O que as chapas cobrem é medido na tela, nunca escrito em número fixo: `mede()`, no `tela.js`, lê onde elas estão (a faixa do sistema no iPhone, a letra aumentada e o celular deitado com a barra do navegador mudam isso) e passa ao palco. `lugar.vista(linha, altura livre)` encurta o gramado para o pet caber inteiro entre elas. Quem mexer no tamanho das chapas roda `prova/encaixe.cjs`, que compara orelhas e patas com a posição real delas.
 
@@ -70,9 +73,9 @@ São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, se
 
 ## Cores e casinhas
 - **Cor do pano:** o tom de cada peça fica em `pet.dyes` (`{peça: tom}`, 12 tons). `traje.js` recolore o pano no motor; `cartao/tinta.js`, na ilustração. Coroa, óculos e medalha não têm painel. Tocar no pano dentro do provador muda na hora; a cor não custa moeda.
-- **Casinha comprada:** fica em `pet.equipped.den`, vale nos seis ambientes e só aparece uma por vez. O lugar dela em cada ambiente está em `SITIO` (`lugar.js`); a malha nasce no aparelho (`casinha.js`) e a luz vem de `dados/casinhas.json`. No gramado ela é um muro: `lugar.ocupa`, `quina` e `vago` dizem por onde o pet passa. Com o celular deitado e muito baixo, se não sobra chão para ele andar, ela não é posta naquela tela.
-- **Casinha pintada do Quintal:** é da ilustração, que não muda. `lugar.js` guarda o contorno da porta; o pet é recortado por ele.
-- **Entrar e sair:** `alma.entra(toca)`. No escuro lá dentro ele vira sem ser desenhado e volta de frente. Abajur e casinha se combinam: aceso, ele dorme até apagarem, onde estiver.
+- **Casinha comprada:** fica em `pet.equipped.den`, vale nos seis ambientes e só aparece uma por vez. O lugar dela em cada ambiente está em `SITIO` (`lugar.js`); a malha nasce no aparelho (`casinha.js`) e a luz vem de `dados/casinhas.json`. Cada `SITIO` é um canto do fundo, atrás da linha em que o gramado acaba: o pet nunca passa por ela, e o gramado perde no máximo 14% (Cabana e Luar, onde a linha recua um pouco). No Quintal não há segundo lugar: a comprada entra no lugar exato da pintada, com a ilustração sem casinha que `arte/cenarios.py` preparou e as hortênsias passando na frente. Guardada, a pintada volta. Com o celular deitado, a gaveta das casinhas abre do lado oposto ao da casinha (`tocaADireita`).
+- **Casinha pintada do Quintal:** é da ilustração. `lugar.js` guarda o contorno da porta; o pet é recortado por ele.
+- **Entrar e sair:** só com o toque nela, `alma.entra(toca)`; por conta própria ele nunca entra. No escuro lá dentro ele vira sem ser desenhado e volta de frente. Abajur e casinha se combinam: aceso, ele dorme até apagarem, onde estiver.
 
 ## Trazer um modelo do Blender
 1. `node arte/molde.cjs capybara_adult capivara.glb` cria o molde: malha, 26 ossos com nome, pesos, materiais e textura.
