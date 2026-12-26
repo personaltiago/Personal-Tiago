@@ -15,7 +15,7 @@ const enxuga = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsW
 function figuras() { const a = json(path.join(CARTAO, 'dados/figuras.json')), b = json(path.join(D, 'dados/roupas.json')); return {pecas: {...a.pecas, ...b.pecas}, avulsas: {...a.avulsas, ...b.avulsas}, mascaras: b.mascaras}; }
 function texto() {
   const le = (raiz, l) => l.map(n => enxuga(fs.readFileSync(path.join(raiz, 'motor', n + '.js'), 'utf8'))).join('\n');
-  return '(function(){"use strict";\n' + le(CARTAO, ROUPA) + '\n' + le(D, JOGO) + '\nAP_PET_CASINHA.recebe(' + JSON.stringify(json(path.join(D, 'dados/casinhas.json'))) + ');\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,rigs:' + JSON.stringify(json(path.join(CARTAO, 'dados/rigs.json'))) +
+  return '(function(){"use strict";\n' + le(CARTAO, ROUPA) + '\n' + le(D, JOGO) + '\nAP_PET_CASINHA.recebe(' + JSON.stringify(json(path.join(D, 'dados/casinhas.json'))) + ');\nAP_PET_LUGAR.recebe(' + JSON.stringify(json(path.join(D, 'dados/cenarios.json'))) + ');\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,rigs:' + JSON.stringify(json(path.join(CARTAO, 'dados/rigs.json'))) +
     ',figuras:' + JSON.stringify(figuras()) + ',vitrine:' + JSON.stringify(json(path.join(D, 'dados/vitrine.json')).itens) + '});\n})();';
 }
 function corpo(qual) { // a malha começa num múltiplo de 4 bytes, como os campos dela pedem

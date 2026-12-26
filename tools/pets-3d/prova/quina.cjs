@@ -14,14 +14,13 @@ console.log('cantos para dentro:', QUINAS.map(q => `${L.CASAS[q.id].nome} (${q.u
 let total = 0, falhas = 0; const confere = (ok, t) => { total++; if (!ok) { falhas++; if (falhas < 25) console.log('  FALHOU', t); } };
 for (const n of fs.readdirSync(path.join(R, 'dados/corpos')).filter(f => /\.json$/.test(f)).map(f => f.slice(0, -5)).filter(n => SO === '-' || n.startsWith(SO))) {
   const m = corpo(n), fase = n.split('_')[1]; let s = SEMENTE * 7919 + n.length * 17; const sorte = () => ((s = (s * 48271) % 2147483647) / 2147483647), entre = (a, b) => a + (b - a) * sorte(), pior = {}, demora = {};
-  // com a casinha no meio, o caminho é o que passa pela quina dela, e mais uma parada para virar (4 s); sem ela, a linha reta de sempre
-  const corre = (c, v = c.al.VC, p = c.p) => { const l = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), q = c.lugar.quina && c.lugar.quina(.5), reto = l(p, c.dentro), cruza = q && Array.from({length: 19}, (_, i) => (i + 1) / 20).some(k => c.lugar.ocupa(p[0] + (c.dentro[0] - p[0]) * k, p[1] + (c.dentro[1] - p[1]) * k, -.1)); return cruza ? (l(p, q) + l(q, c.dentro)) / v + 4 : reto / v; };
+  const corre = c => Math.hypot(c.dentro[0] - c.p[0], c.dentro[1] - c.p[1]) / c.al.VC;
   // cada situação: começa, diz se chegou, e em quanto tempo tem de chegar
   const CASOS = {
     'dedo parado': {faz: c => c.dedo = () => c.d, chegou: c => c.junto(), ate: c => 8 + corre(c)},
-    'dedo passeando': {faz: c => { const de = c.sorteia(), v = entre(.9, 2.6), l = Math.hypot(c.d[0] - de[0], c.d[1] - de[1]); c.dedo = t => { const k = Math.min(1, t * v / (l || 1)); return [de[0] + (c.d[0] - de[0]) * k, de[1] + (c.d[1] - de[1]) * k]; }; c.anda = l / v; c.de = c.lugar.dentro(...de); }, chegou: (c, t) => t > c.anda && c.junto(), ate: c => c.anda + 8 + Math.max(corre(c), c.lugar.quina && c.lugar.quina() ? corre(c, c.al.VC, c.de) : 0) /* o dedo pode levá-lo para o outro lado da casinha e passar por trás dela */},
+    'dedo passeando': {faz: c => { const de = c.sorteia(), v = entre(.9, 2.6), l = Math.hypot(c.d[0] - de[0], c.d[1] - de[1]); c.dedo = t => { const k = Math.min(1, t * v / (l || 1)); return [de[0] + (c.d[0] - de[0]) * k, de[1] + (c.d[1] - de[1]) * k]; }; c.anda = l / v; }, chegou: (c, t) => t > c.anda && c.junto(), ate: c => c.anda + 8 + corre(c)},
     'toque no gramado': {faz: c => c.al.vaiPara(...c.dentro), chegou: c => Math.hypot(c.al.S.x - c.dentro[0], c.al.S.z - c.dentro[1]) < .7, ate: c => 10 + corre(c)},
-    'bola na boca, toque em outro lugar': {faz: c => { c.poe('ball', ...c.p); c.ate(30, () => c.al.jogo.em === 'traz'); c.al.vaiPara(...c.d); c.jogou = c.al.S.trouxe; }, chegou: c => c.al.S.trouxe > c.jogou, ate: c => { const reto = Math.hypot(c.dentro[0] - c.p[0], c.dentro[1] - c.p[1]) / c.al.VB; return 18 + corre(c, c.al.VB) - reto; }},
+    'bola na boca, toque em outro lugar': {faz: c => { c.poe('ball', ...c.p); c.ate(30, () => c.al.jogo.em === 'traz'); c.al.vaiPara(...c.d); c.jogou = c.al.S.trouxe; }, chegou: c => c.al.S.trouxe > c.jogou, ate: 18},
     ...Object.fromEntries(Object.keys(BOLAS).map(k => ['busca: ' + k, {faz: c => { c.poe(k, ...c.d); c.jogou = 0; }, chegou: c => c.al.S.trouxe > 0, ate: 40}]))
   };
   for (const [nome, C] of Object.entries(CASOS)) { let maior = 0, tempo = 0; for (const o of ONDE) for (let i = 0; i < +VEZES; i++) {

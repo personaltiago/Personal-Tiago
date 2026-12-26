@@ -256,7 +256,7 @@ const AP_PET_JOGO = (() => {
     }
     function pintaAcao() {
       pintaCores(); const id = escolhido, [t, s] = gavetaEl.querySelectorAll('.apj-acao strong,.apj-acao small'), e = casa.estado(), falta = id ? item(id).price - e.coins : 0; acao.hidden = !id; acao.disabled = false; acao.classList.remove('leve');
-      if (!id) { t.textContent = {comida: 'O que ' + nome() + ' vai comer?', brinquedos: 'Escolha o brinquedo', roupas: 'Vista ' + nome(), casinha: 'Uma casinha para ' + nome()}[gaveta]; s.textContent = {comida: 'Toque para escolher ou arraste até o gramado.', brinquedos: 'Depois é só segurar a bola e jogar.', roupas: 'Toque para provar. Passe o dedo para girar.', casinha: 'Toque para ver no gramado.'}[gaveta]; return; }
+      if (!id) { t.textContent = {comida: 'O que ' + nome() + ' vai comer?', brinquedos: 'Escolha o brinquedo', roupas: 'Vista ' + nome(), casinha: 'Uma casinha para ' + nome()}[gaveta]; s.textContent = {comida: 'Toque para escolher ou arraste até o gramado.', brinquedos: 'Depois é só segurar a bola e jogar.', roupas: 'Toque para provar. Passe o dedo para girar.', casinha: 'Toque para ver no cenário.'}[gaveta]; return; }
       t.textContent = item(id).name; s.textContent = item(id).copy;
       const custa = v => { acao.disabled = falta > 0; acao.textContent = falta > 0 ? (falta === 1 ? 'Falta 1 moeda' : 'Faltam ' + falta + ' moedas') : v; if (falta > 0) s.textContent = 'Cada treino completo rende 100 moedas.'; };
       if (gaveta === 'comida') { if (COMIDAS[id].favorita === especie) s.textContent = 'É a comida preferida de ' + nome() + '.'; if (id === 'racao') { const ja = cuidado.racao === casa.hoje(); acao.disabled = ja; acao.textContent = ja ? 'Volta amanhã' : 'Servir'; } else if (e.food?.[id]) acao.textContent = 'Servir'; else custa('Servir · ' + item(id).price); }
@@ -264,7 +264,6 @@ const AP_PET_JOGO = (() => {
       else if (usando(id)) { acao.textContent = 'Tirar'; acao.classList.add('leve'); s.textContent = !item(id).dye ? gaveta === 'casinha' ? 'Toque nela e ' + nome() + ' vai dormir lá dentro.' : nome() + ' está usando.' : tomDe(id) ? 'Cor: ' + corDe(tomDe(id)).name.toLowerCase() + '.' : 'Toque numa cor para trocar.'; }
       else if (gaveta === 'casinha' && !meu(id)) custa('Comprar · ' + item(id).price);
       else if (meu(id)) acao.textContent = 'Usar'; else { custa('Comprar · ' + item(id).price); if (falta <= 0) s.textContent = tomDe(id) ? 'Provando em ' + corDe(tomDe(id)).name.toLowerCase() + '.' : 'Provando. ' + item(id).copy; }
-      if (gaveta === 'casinha' && P && !P.cabeToca()) s.textContent = 'Nesta posição do celular ela não cabe. Vire em pé para ver.';
     }
     function abreGaveta(k) {
       if (!pronto || gaveta === k) return fechaGaveta(); calaRecado(); const vinha = gaveta, A = alma(); gaveta = k; escolhido = ''; desfazProva(); gavetaEl.classList.remove('leva'); gavetaEl.style.height = ''; lista.scrollLeft = 0; pintaLista(); gavetaEl.hidden = false; raiz.classList.add('aberta'); P.seguir(false); if (!vinha) requestAnimationFrame(() => gavetaEl.classList.remove('sai'));
