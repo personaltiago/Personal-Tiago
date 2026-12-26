@@ -1,6 +1,7 @@
 // Cantos para dentro do gramado, sem navegador: o caminho reto até o dedo, a bola ou o lugar tocado sai da grama. Ele contorna, ou fica encostado na beira sem sair do lugar?
 //   node prova/quina.cjs [corpo ou -] [vezes por situação] [semente]
 // Acha sozinho esses cantos em cada ambiente e sorteia o pet e o destino em volta deles, e também no gramado inteiro, com as barras cobrindo pouco, muito e na tela baixa. Antes da correção, ele ficava até 28 s encostado.
+// Prazo para chegar: o tempo de correr a distância, mais 8 s com o dedo e 10 s com o toque (medido: até 6,1 e 7,9). Eram 16 s fixos: folgados num trajeto curto e justos demais na maior travessia do gramado, em que a capivara filhote leva 16,3 s correndo o tempo todo.
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'); globalThis.AP_PET_MEXE = require('../motor/mexe.js');
 const L = globalThis.AP_PET_LUGAR = require('../motor/lugar.js'), A = require('../motor/alma.js'), B = require('../motor/bola.js'), BOLAS = require('../motor/brinquedo.js').BOLAS;
 const TY = {'<f4': Float32Array, '|u1': Uint8Array, '<u2': Uint16Array, '<i2': Int16Array, '|i1': Int8Array}, corpo = n => { const H = JSON.parse(fs.readFileSync(path.join(R, 'dados/corpos', n + '.json'))), b = new Uint8Array(fs.readFileSync(path.join(R, 'dados/corpos', n + '.bin'))).buffer, m = {...H, campos: {}}; for (const [k, w] of Object.entries(H.campos)) m.campos[k] = new TY[w.t](b, w.o, w.q); return m; };
@@ -13,11 +14,12 @@ console.log('cantos para dentro:', QUINAS.map(q => `${L.CASAS[q.id].nome} (${q.u
 let total = 0, falhas = 0; const confere = (ok, t) => { total++; if (!ok) { falhas++; if (falhas < 25) console.log('  FALHOU', t); } };
 for (const n of fs.readdirSync(path.join(R, 'dados/corpos')).filter(f => /\.json$/.test(f)).map(f => f.slice(0, -5)).filter(n => SO === '-' || n.startsWith(SO))) {
   const m = corpo(n), fase = n.split('_')[1]; let s = SEMENTE * 7919 + n.length * 17; const sorte = () => ((s = (s * 48271) % 2147483647) / 2147483647), entre = (a, b) => a + (b - a) * sorte(), pior = {}, demora = {};
+  const corre = c => Math.hypot(c.dentro[0] - c.p[0], c.dentro[1] - c.p[1]) / c.al.VC;
   // cada situação: começa, diz se chegou, e em quanto tempo tem de chegar
   const CASOS = {
-    'dedo parado': {faz: c => c.dedo = () => c.d, chegou: c => c.junto(), ate: 16},
-    'dedo passeando': {faz: c => { const de = c.sorteia(), v = entre(.9, 2.6), l = Math.hypot(c.d[0] - de[0], c.d[1] - de[1]); c.dedo = t => { const k = Math.min(1, t * v / (l || 1)); return [de[0] + (c.d[0] - de[0]) * k, de[1] + (c.d[1] - de[1]) * k]; }; c.anda = l / v; }, chegou: (c, t) => t > c.anda && c.junto(), ate: c => c.anda + 16},
-    'toque no gramado': {faz: c => c.al.vaiPara(...c.dentro), chegou: c => Math.hypot(c.al.S.x - c.dentro[0], c.al.S.z - c.dentro[1]) < .7, ate: 16},
+    'dedo parado': {faz: c => c.dedo = () => c.d, chegou: c => c.junto(), ate: c => 8 + corre(c)},
+    'dedo passeando': {faz: c => { const de = c.sorteia(), v = entre(.9, 2.6), l = Math.hypot(c.d[0] - de[0], c.d[1] - de[1]); c.dedo = t => { const k = Math.min(1, t * v / (l || 1)); return [de[0] + (c.d[0] - de[0]) * k, de[1] + (c.d[1] - de[1]) * k]; }; c.anda = l / v; }, chegou: (c, t) => t > c.anda && c.junto(), ate: c => c.anda + 8 + corre(c)},
+    'toque no gramado': {faz: c => c.al.vaiPara(...c.dentro), chegou: c => Math.hypot(c.al.S.x - c.dentro[0], c.al.S.z - c.dentro[1]) < .7, ate: c => 10 + corre(c)},
     'bola na boca, toque em outro lugar': {faz: c => { c.poe('ball', ...c.p); c.ate(30, () => c.al.jogo.em === 'traz'); c.al.vaiPara(...c.d); c.jogou = c.al.S.trouxe; }, chegou: c => c.al.S.trouxe > c.jogou, ate: 18},
     ...Object.fromEntries(Object.keys(BOLAS).map(k => ['busca: ' + k, {faz: c => { c.poe(k, ...c.d); c.jogou = 0; }, chegou: c => c.al.S.trouxe > 0, ate: 40}]))
   };
