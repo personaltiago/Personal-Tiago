@@ -3,6 +3,7 @@
 const AP_PET_PALCO = (() => {
   'use strict';
   const {sin, cos, min, max, abs, hypot, PI, round} = Math, GR = 180 / PI, lim = (v, a, b) => min(b, max(a, v)), mix = (a, b, t) => a + (b - a) * t, per = (v, a, k, dt) => v + (a - v) * (1 - Math.exp(-k * dt)), volta = a => a - 360 * round(a / 360), degrau = (a, b, v) => { const t = lim((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const LUGARES = ['head', 'face', 'neck', 'body'];
   const TIPO = {'<f4': Float32Array, '|u1': Uint8Array, '<u2': Uint16Array, '<i2': Int16Array, '|i1': Int8Array};
   // do melhor para o mais leve: pontos por pixel, mapa de sombra, atlas do pelo
   const NIVEL = [{dpr: 2, sombra: 1024, tex: 2048}, {dpr: 1.6, sombra: 1024, tex: 2048}, {dpr: 1.3, sombra: 512, tex: 2048}, {dpr: 1, sombra: 512, tex: 1024}, {dpr: .8, sombra: 0, tex: 1024}];
@@ -46,8 +47,8 @@ void main(){float g=(n(q*vec2(15.,5.))-.5)*.5+(n(q*vec2(31.,11.)+7.)-.5)*.35;vec
     const textura = (img, alfa) => { const t = g.createTexture(); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, t); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !!alfa); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, img); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); for (const e of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, e, g.LINEAR); for (const e of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, e, g.CLAMP_TO_EDGE); return t; };
     // o pelo é pintado com o pet sem roupa: a roupa apara a malha
     const poePele = () => { const T = min(NIVEL[nivel].tex, g.getParameter(g.MAX_TEXTURE_SIZE)), nua = !pet.M.veste; if (!nua) C.despe(pet.M); if (pet.tex) g.deleteTexture(pet.tex); pet.tex = C.pinta(pet.M, pet.m.especie, pet.cara, T); pet.T = T; if (pet.M.oclui) { g.deleteTexture(pet.M.oclui); pet.M.oclui = null; } if (!nua) roupa(); };
-    // roupa: {head, face, neck, body} e a cor do aplicativo
-    function roupa() { const {usa, cor} = pet.roupa || {}, R = usa && ['head', 'face', 'neck', 'body'].some(k => usa[k]) ? AP_PET_TRAJE.monta(pet.m, pet.M.d, usa, cor) : null; if (R) C.veste(pet.M, R); else if (pet.M.veste) C.despe(pet.M); if (pet.alma) pet.alma.S.chapeu = !!usa && ['cap', 'beanie', 'crown'].includes(usa.head); }
+    // roupa: {head, face, neck, body}, a cor do aplicativo e as cores escolhidas ({peça: [r, g, b]})
+    function roupa() { const {usa, cor, cores} = pet.roupa || {}, R = usa && LUGARES.some(k => usa[k]) ? AP_PET_TRAJE.monta(pet.m, pet.M.d, usa, cor, cores) : null; pet.panos = R ? R.pecas.map(({id, n, fator, cor}) => ({id, n, fator, cor})) : null; if (R) C.veste(pet.M, R); else if (pet.M.veste) C.despe(pet.M); if (pet.alma) pet.alma.S.chapeu = !!usa && ['cap', 'beanie', 'crown'].includes(usa.head); }
     function larga() { if (!pet) return; if (g && !g.isContextLost()) { C.solta(pet.M); g.deleteTexture(pet.tex); } pet = null; }
     // a vontade própria nasce com o lugar: a área em que ele pode andar depende do tamanho do pet
     function instala() {
@@ -236,7 +237,8 @@ void main(){float g=(n(q*vec2(15.,5.))-.5)*.5+(n(q*vec2(31.,11.)+7.)-.5)*.35;vec
       poeBola(tipo = 'ball') { if (!pet) return; bola.vira(tipo, BR.BOLAS[tipo]); const v = vista(), a = v.giro / GR, S = pet.alma.S, L = lugar(), n = [-sin(a), cos(a)], lado = [cos(a), sin(a)], k = pet.bi.focinho[2] + .66 + bola.r, q = (sorte() < .5 ? -1 : 1) * 1.1, c = {x: S.x + n[0] * k + lado[0] * q, z: S.z + n[1] * k + lado[1] * q, vx: 0, vz: 0, r: bola.r}; L.prende(c); if (hypot(c.x - S.x, c.z - S.z) < 2) { c.x = S.x + lado[0] * q * 3.0; c.z = S.z + lado[1] * q * 3.0; L.prende(c); } Object.assign(bola, {tem: true, mao: false, boca: false, x: c.x, y: 2.8, z: c.z}); bola.solta(0, 1.5, 0); pet.alma.recebe(bola); avisa('bola', {tem: true, tipo}); },
       // comida: sem lugar, à frente do pet; com lugar (x, y da tela), cai ali se for gramado livre
       servir(id, x, y) { if (!pet) return; const {alma} = pet, r = CM.RAIO, p = x === undefined || acerta(x, y) ? null : noPlano(x, y), c = p && {x: p[0], z: p[2], vx: 0, vz: 0, r}; if (c) lugar().prende(c); const q = c ? alma.ondeServe(c.x, c.z, r, id) : alma.ondeServe(...alma.lugarDoPrato(r), r, id); prepara(id); prato.serve(id, q[0], q[1], 2.6, casa() ? 0 : -cam.giro / GR); alma.come(prato); },
-      veste(usa, cor) { if (!pet) return; pet.roupa = {usa: {...usa}, cor}; roupa(); },
+      // trocar só a cor não refaz a malha: sai no quadro seguinte, mesmo num aparelho lento
+      veste(usa, cor, cores) { if (!pet) return; const a = pet.roupa, igual = a && pet.panos && LUGARES.every(k => (a.usa[k] || '') === (usa[k] || '')); pet.roupa = {usa: {...usa}, cor, cores: {...cores}}; if (!igual) return roupa(); AP_PET_TRAJE.tinge(pet.panos, cor, cores); C.tinge(pet.M, pet.panos); },
       // provador: o pet no meio da tela livre, de três quartos, e o dedo o faz girar
       prova(l) { cam.prova = l ? 1 : 0; cam.solta = 0; if (l) cam.perto = 1; chama('mostra', l); }, atende(l) { chama('atende', l); },
       borda() { return casa() ? (H / 2 + (1 - cam.v) * E()) / dpr : H / dpr; }, // onde a ilustração acaba embaixo, em pontos da tela

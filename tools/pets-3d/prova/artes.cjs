@@ -8,5 +8,6 @@ let codec = null; const decodifica = t => { if (!codec) { const m = {exports: {}
 const memo = {}, json = id => memo[id] || (memo[id] = (() => { const b = bloco('cadastro.html', id); if (!/data-ap-gzip/.test(b.abre)) return JSON.parse(b.texto); return JSON.parse(zlib.gunzipSync(/data-ap-base85/.test(b.abre) ? Buffer.from(decodifica(b.texto)) : Buffer.from(b.texto, 'base64')).toString('utf8')); })());
 // chave: especie/fase/pelagem → ilustração do cartão
 function retrato(chave) { const [e, f, c] = chave.split('/'); if (c === 'original') return json('ap-mascot-image-assets')[e][f]; const i = ORDEM[e].indexOf(c); if (i < 0) throw Error('pelagem ' + chave); return json('ap-mascot-coat-assets')[e][i][f]; }
-const casa = id => json('ap-mascot-home-assets')[id], loja = () => bloco('index.html', 'ap-student-mascot-model').texto; // regras do pet: itens, preços, compras
-module.exports = {RAIZ, REF, ORDEM, loja, pagina, bloco, json, retrato, casa, decodifica};
+// regras do pet (itens, preços, compras): as da referência e as desta versão
+const casa = id => json('ap-mascot-home-assets')[id], lojaAntes = () => bloco('index.html', 'ap-student-mascot-model').texto, loja = () => require('../app/modelo.cjs')(lojaAntes());
+module.exports = {RAIZ, REF, ORDEM, loja, lojaAntes, pagina, bloco, json, retrato, casa, decodifica};

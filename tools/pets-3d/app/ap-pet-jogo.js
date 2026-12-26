@@ -127,7 +127,7 @@
       const J = await carrega(); if (quem()?.storageId !== id) { larga(); return false; } jogo = J.jogo; devolve(id);
       const e = estado(), qual = e.species + '/' + M.phase(e.xp).id, solta = voltar();
       jogo.abrir({
-        chave: qual + '/' + M.color(e).id, corpo: () => corpo(qual), figuras: J.figuras, catalogo: M.catalog, estado, cor: cor() || '#b5ed43', claro: gosto().mode === 'claro',
+        chave: qual + '/' + M.color(e).id, corpo: () => corpo(qual), figuras: J.figuras, catalogo: M.catalog, tintas: M.dyes, estado, cor: cor() || '#b5ed43', claro: gosto().mode === 'claro',
         fundo: {id: e.equipped.home, uri: w.APMascotHomes.scene(e.equipped.home)}, vitrine: J.vitrine, hoje: () => M.dateKey(Date.now()),
         cuidado: () => le(CUIDADO, id), guardar: c => grava(CUIDADO, id, c),
         aplicar(l) {

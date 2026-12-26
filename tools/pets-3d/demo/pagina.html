@@ -97,7 +97,7 @@ dt{color:var(--mu)}dd{margin:0}
   async function fundo() { return {id: v.lugar, uri: v.lugar === 'estudio' ? '' : await bloco('arte-' + v.lugar)}; }
   async function joga() {
     if (AP_PET_JOGO.aberto()) return; casa = {
-      chave: v.pet.species + '/' + v.fase + '/' + pelo(), corpo, figuras: JSON.parse(await bloco('figuras')), vitrine: JSON.parse(await bloco('vitrine')), catalogo: M.catalog, cor: v.cor, claro, hoje, fundo: await fundo(), guarda: /[?&]guarda/.test(location.search), nivel: /[?&]nivel=(\d)/.test(location.search) ? +RegExp.$1 : undefined,
+      chave: v.pet.species + '/' + v.fase + '/' + pelo(), corpo, figuras: JSON.parse(await bloco('figuras')), vitrine: JSON.parse(await bloco('vitrine')), catalogo: M.catalog, tintas: M.dyes, cor: v.cor, claro, hoje, fundo: await fundo(), guarda: /[?&]guarda/.test(location.search), nivel: /[?&]nivel=(\d)/.test(location.search) ? +RegExp.$1 : undefined,
       estado: () => v.pet, cuidado: () => v.cuidado, guardar(c) { v.cuidado = c; grava(); },
       aplicar(l) { let s = v.pet, r = {ok: false}; const t = Date.now(); for (const [a, i] of l) { r = M.change(s, a, i, t); if (!r.ok) return r; s = r.state; } v.pet = s; grava(); pinta(); return r; },
       fechou() { J = null; mostra(true); }

@@ -102,19 +102,20 @@ float ao=mix(1.,.50+.50*smoothstep(-1.,.35,n.y),chaoY),sb=sombra(P,n);c*=luz(n,a
 
   // ------------------------------------------------------------------ roupas, acessórios e objetos: malha própria com cor por vértice, na mesma luz e na mesma sombra do pet. O desenho do tecido sai no fragmento
   // co: cor e sombra própria · mt: brilho, metal, desenho, variante · q_: posição no tecido
-  const HALTER = `float caixa(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}float halter(vec2 q){q.x=abs(q.x);return min(caixa(q,vec2(.42,.060),.02),min(caixa(q-vec2(.40,0.),vec2(.075,.33),.05),caixa(q-vec2(.60,0.),vec2(.070,.225),.05)));}`;
+  // est: a estampa é clara; no pano claro ela escurece, para não sumir
+  const HALTER = `float lz(vec3 c){return dot(c,vec3(.30,.59,.11));}vec3 est(vec3 b,vec3 c){return lz(b)>.70?b*vec3(.52,.58,.70):c;}float caixa(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}float halter(vec2 q){q.x=abs(q.x);return min(caixa(q,vec2(.42,.060),.02),min(caixa(q-vec2(.40,0.),vec2(.075,.33),.05),caixa(q-vec2(.60,0.),vec2(.070,.225),.05)));}`;
   const VS_PECA = `attribute vec3 p,n,c;attribute vec4 co,mt;attribute vec2 q_;uniform mat4 VP;uniform vec3 olho;` + OSSOS + `varying vec4 K,M_;varying vec2 q;varying vec3 N,T,V_,P,R;attribute vec4 o2,w2;attribute vec3 n2;void main(){ossos();vec3 r=lp(p);N=lv(n);T=lv(c);if(w2.x>0.){int a=int(o2.x+.5)*3,b=int(o2.y+.5)*3,d=int(o2.z+.5)*3,e=int(o2.w+.5)*3;vec4 X=B[a]*w2.x+B[b]*w2.y+B[d]*w2.z+B[e]*w2.w,Y=B[a+1]*w2.x+B[b+1]*w2.y+B[d+1]*w2.z+B[e+1]*w2.w,Z=B[a+2]*w2.x+B[b+2]*w2.y+B[d+2]*w2.z+B[e+2]*w2.w,k=vec4(p,1.);vec3 m=normalize(vec3(dot(X.xyz,n2),dot(Y.xyz,n2),dot(Z.xyz,n2)));r-=m*min(0.,dot(r-vec3(dot(X,k),dot(Y,k),dot(Z,k)),m));}K=co;M_=mt;q=q_;R=p;P=r;V_=olho-r;gl_Position=VP*vec4(r,1.);}`; // o2, w2, n2: a pele logo embaixo da peça; se ela subir mais do que a peça (nuca dobrada), a peça sobe junto
   // materiais em três grupos (roupa, comida, brinquedo): a placa só compila o grupo que vai aparecer
-  const RAMOS = [`if(des==1.){vec2 z=q*5.2;z.x+=.5*mod(floor(z.y),2.);vec2 c=fract(z)-.5;float a=atan(c.y,c.x),l=length(c),f=min(l-.085,abs(l-.235)-.052*smoothstep(-.35,.5,cos(a*8.)));b=mix(vec3(.95,.90,.83),b,smoothstep(-.02,.03,f));}
-else if(des==2.){vec2 z=q*17.;z.x+=.5*mod(floor(z.y),2.);b=mix(vec3(.93,.92,.88),b,smoothstep(.17,.24,length(fract(z)-.5)));}
+  const RAMOS = [`if(des==1.){vec2 z=q*5.2;z.x+=.5*mod(floor(z.y),2.);vec2 c=fract(z)-.5;float a=atan(c.y,c.x),l=length(c),f=min(l-.085,abs(l-.235)-.052*smoothstep(-.35,.5,cos(a*8.)));b=mix(est(b,vec3(.95,.90,.83)),b,smoothstep(-.02,.03,f));}
+else if(des==2.){vec2 z=q*17.;z.x+=.5*mod(floor(z.y),2.);b=mix(est(b,vec3(.93,.92,.88)),b,smoothstep(.17,.24,length(fract(z)-.5)));}
 else if(des==3.){float x=fract(q.x)-.5,ax=abs(x),w=x*6.2832,perto=smoothstep(.030,.012,px),f=abs(fract(q.y+ax*1.5)-.5)*2.,g=smoothstep(.04,.42,f);n=normalize(n+t*sin(w)*.60);b*=mix(.62,1.04,.5+.5*cos(w))*mix(1.,mix(.70,1.03,g),perto*smoothstep(.02,.14,ax+.05));b*=.95+.09*n3(R*60.);}
-else if(des==4.){b=mix(b,vec3(.17,.18,.19),smoothstep(.02,-.02,abs(abs(q.y)-.36)-.10)*.92);float z=n3(R*52.)*.6+n3(R*95.+3.)*.4;b*=.78+.40*z;n=normalize(n+(t*(n3(R*52.+9.)-.5)+u*(n3(R*52.+17.)-.5))*.75);}
+else if(des==4.){b=mix(b,lz(b)<.30?vec3(.86,.84,.79):vec3(.17,.18,.19),smoothstep(.02,-.02,abs(abs(q.y)-.36)-.10)*.92);float z=n3(R*52.)*.6+n3(R*95.+3.)*.4;b*=.78+.40*z;n=normalize(n+(t*(n3(R*52.+9.)-.5)+u*(n3(R*52.+17.)-.5))*.75);}
 else if(des==5.){b*=.94+.12*n3(R*42.);}
 else if(des==6.){float s_=M_.w>.5?min(abs(q.y-.90),min(abs(q.y-.76),abs(q.y-.62)))*.54:min(q.x,1.-q.x)*.5;b*=1.-(M_.w>.5?.20:.26)*smoothstep(.011,.002,s_);b*=.96+.08*n3(R*46.);}
 else if(des==7.){if(halter(q)>0.)discard;}
 else if(des==8.){fel=0.;b=mix(vec3(.30,.20,.17),vec3(.035,.035,.05),smoothstep(-.95,.55,q.y));float z=smoothstep(.02,.0,abs(q.x*.8+q.y-.62)-.13)+.6*smoothstep(.02,.0,abs(q.x*.8+q.y-.25)-.045);b+=vec3(.55,.60,.68)*z*.34;}
 else if(des==9.){float z=abs(q.x-.5);b=mix(vec3(.98,.82,.20),vec3(.10,.50,.27),smoothstep(.155,.185,z));b*=.96+.05*cos(q.y*60.);}
-else if(des==11.){vec4 d=texture2D(s,vec2(q.x,q.y*2.),-.5);n=normalize(n-(t*(d.r-.5)+u*(d.g-.5))*2.4*(verso>.5?-1.:1.));ao=d.b*mix(.86,1.,d.a);b*=.95+.10*n3(R*44.);if(logo.z>0.&&R.z>logo.w){float h=halter((R.xy-logo.xy)/logo.z);b=mix(b,vec3(.13,.13,.15),1.-smoothstep(-.012,.012,h));}}
+else if(des==11.){vec4 d=texture2D(s,vec2(q.x,q.y*2.),-.5);n=normalize(n-(t*(d.r-.5)+u*(d.g-.5))*2.4*(verso>.5?-1.:1.));ao=d.b*mix(.86,1.,d.a);b*=.95+.10*n3(R*44.);if(logo.z>0.&&R.z>logo.w){float h=halter((R.xy-logo.xy)/logo.z);b=mix(b,lz(K.rgb)<.30?vec3(.91,.89,.84):vec3(.13,.13,.15),1.-smoothstep(-.012,.012,h));}}
 else if(des==12.){float w=q.x*6.2832;n=normalize(n+t*0.+normalize(cross(n,t))*0.);b*=mix(.66,1.06,.5+.5*cos(w));b*=.96+.08*n3(R*44.);}`, `if(des==13.){float y=R.y+.035*(n3(vec3(R.xz*4.2,1.))-.5),k=smoothstep(.105,.120,y),l=n3(R*88.);b*=1.-.17*smoothstep(.70,.80,l)*step(.45,n3(R*9.));b=mix(vec3(.70,.47,.33)*(.86+.24*n3(R*30.)),b,k);bri*=k;}
 else if(des==14.){float a=n3(R*5.2)*.62+n3(R*12.+4.)*.38;b=mix(b*vec3(.50,.40,.34),b,smoothstep(.28,.50,a));b=mix(b,min(b*vec3(1.42,1.62,1.75),vec3(1.)),smoothstep(.58,.80,a)*.75);n=normalize(n+(t*(n3(R*15.)-.5)+u*(n3(R*15.+7.)-.5))*.34);bri*=mix(.55,1.,smoothstep(.30,.60,a));}
 else if(des==15.){vec2 z=q;z.y+=.5*mod(floor(z.x),2.);vec2 c=vec2(fract(z.x),fract(z.y)-.5);float d=length(vec2(c.x-.12,c.y*1.05)),g=smoothstep(.66,.40,d),k=smoothstep(6.0,7.2,q.x);b*=mix(1.,mix(.84,1.05,g),k);n=normalize(n+(t*(c.x-.5)+u*c.y)*.22*k*g);b*=.90+.20*n3(R*11.);b=mix(b,b*vec3(.66,.72,.80),smoothstep(.12,.0,abs(q.x-6.2+.35*cos(q.y*.42)))*.55);}
@@ -231,6 +232,8 @@ void main(){vec3 n=normalize(Nn),c=normalize(C-n*dot(n,C)),b=cross(n,c);float h=
     function veste(o, R) {
       despe(o); if (!R || !R.pecas.length) return; const d = o.d; o.veste = {pecas: R.pecas.map(peca), P: R.P, con: buf(R.con), dobras: null}; if (R.P) o.veste.dobras = dobra(o, R.P); manda(o.pos, R.pos); manda(o.f, R.f, g.ELEMENT_ARRAY_BUFFER); o.opaco = R.np + R.ng + d.nl + d.nb; o.semBigode = R.np + R.ng + d.nl; // as dobras usam a pele inteira: assadas antes de a malha ser aparada
     }
+    // outra cor na mesma roupa: só o arranjo de cor é mandado de novo
+    function tinge(o, L) { if (o.veste) L.forEach((x, i) => { if (x.fator) manda(o.veste.pecas[i].b[3], u8(x.cor)); }); }
     const largaRoupa = o => { const v = o.veste; if (!v) return false; v.pecas.forEach(largaPeca); g.deleteBuffer(v.con); if (v.dobras) g.deleteTexture(v.dobras); o.veste = null; return true; };
     function despe(o) { if (!largaRoupa(o)) return; const d = o.d; manda(o.pos, d.pos); manda(o.f, d.f, g.ELEMENT_ARRAY_BUFFER); o.opaco = d.np + d.ng + d.nl + d.nb; o.semBigode = d.np + d.ng + d.nl; }
     function dobra(o, R, W = 1024) {
@@ -264,7 +267,7 @@ void main(){vec3 n=normalize(Nn),c=normalize(C-n*dot(n,C)),b=cross(n,c);float h=
     const pedir = (k, vs, fs, at) => { if (!P[k] && !pedidos[k]) pedidos[k] = pede(g, vs, fs, at); }, junto = g.getExtension('KHR_parallel_shader_compile'), feito = k => !!P[k] || !!pedidos[k] && (!junto || g.getProgramParameter(pedidos[k].p, junto.COMPLETION_STATUS_KHR)); // feito: já dá para usar sem parar a tela esperando a compilação
     function adianta(especie) { pedir('pinta-' + especie, VS_PINTA, PINTA0 + pintores[especie] + PINTA1, ['t', 'p', 'c', 'a', 'e', 'q', 'g']); pedir('z0', VS_Z0, FS_Z, ['p', 'n', 'g']); pedir('ao', VS_AO, FS_AO, ['t', 'p', 'n', 'g']); pedir('junta', VS_TELA, FS_JUNTA, ['p']); pedir('cobre', VS_TELA, FS_COBRE, ['p']); pedir('z', VS_Z, FS_Z, ['p', 'o', 'w']); pedir('pele', VS, FS, ['p', 'n', 'c', 't', 'o', 'w', 'k', 'r']); pedir('olho', VS_OLHO, FS_OLHO, ['p', 't', 'n', 'c', 'r']); pedir('chao', VS_CHAO, FS_CHAO, ['p']); }
     const PECAS = [2, 1, 4, 'bola']; function adiantaPeca() { const G = PECAS.shift(); if (G === 'bola') pedir('bola', VS_BOLA, FS_BOLA, ['p']); else if (G) pedir('peca' + G, VS_PECA, fsPeca(G), AT_PECA); return PECAS.length > 0; }
-    return {adianta, adiantaPeca, pedir, feito, carrega, solta, pinta, veste, despe, pecas, soltos, peca, largaPeca, sombra, desenha, chao, bola, quad, liga, prog, geral, conta: o => ({triangulos: (o.opaco + o.d.no) / 3, vertices: o.d.n, desenhos: 2})};
+    return {adianta, adiantaPeca, pedir, feito, carrega, solta, pinta, veste, tinge, despe, pecas, soltos, peca, largaPeca, sombra, desenha, chao, bola, quad, liga, prog, geral, conta: o => ({triangulos: (o.opaco + o.d.no) / 3, vertices: o.d.n, desenhos: 2})};
   }
   return {criar, expande, solar, canto: cantoDe, NOSSOS, LUZ, RUIDO};
 })();
