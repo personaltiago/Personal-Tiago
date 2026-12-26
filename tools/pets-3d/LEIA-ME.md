@@ -1,13 +1,14 @@
 # Pets 3D
 
-O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo próprio como filhote, adolescente e adulto, em 16 pelagens. Ele anda, come, veste as roupas da loja, busca a bola e recebe carinho nos seis ambientes do aplicativo. É a tela de brincar da **1.12.413** (`tools/gerar-413.cjs`). O jogo da 1.12.412 continua inteiro em `tools/pet-jogavel/`; dele, aqui só se usa a camada de roupa do cartão da tela inicial, sem mudar uma linha.
+O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo próprio como filhote, adolescente e adulto, em 16 pelagens. Ele anda, come, veste as roupas da loja, busca a bola e recebe carinho nos seis ambientes do aplicativo. É a tela de brincar da **1.12.413** (`tools/gerar-413.cjs`). O jogo da 1.12.412 continua inteiro em `tools/pet-jogavel/`; a camada de roupa do cartão da tela inicial partiu do código dele e agora mora em `cartao/`.
 
 | Pasta | O que tem |
 |---|---|
 | `arte/` | Escultura e montagem dos corpos (Python). `fichas.py` guarda as medidas de cada bicho e fase; `bicho.py`, a forma; `gomos.py`, as mechas de pelo; `monta.py`, a malha e o arquivo final; `molde.cjs` exporta o molde para o Blender. |
-| `dados/` | `corpos/`: nove corpos prontos, um `.json` (cabeçalho) e um `.bin` por bicho e fase. `vitrine.json`: figuras das comidas e brinquedos na loja, fotografadas do próprio 3D. `*.b85`: o que vai para o aplicativo, já comprimido. |
-| `motor/` | `corpo` desenha, `pintores` pinta a pelagem, `caras` cuida dos olhos e cores, `mexe` move os ossos, `luz` faz sol e sombra, `lugar` tem as medidas e a luz de cada ambiente, `traje` veste, `comida` e `brinquedo` modelam os itens, `prato` e `bola` são a física, `abajur` é o abajur do canto da tela, `alma` decide o que o pet faz, `palco` junta câmera, toque, qualidade e memória, `tela` é a interface (gavetas, moedas, cuidados, provador). `glb` lê modelos do Blender e não vai no aplicativo. |
-| `app/` | `ap-pet-jogo.js` liga o jogo ao aplicativo; `empacota.cjs` comprime motor e corpos; `aplica.cjs` troca os blocos nas páginas; `paginas.cjs` gera as páginas para testar; `vitrine.cjs` fotografa as figuras da loja. |
+| `cartao/` | A roupa sobre a ilustração do cartão da tela inicial: `vestir`, `costura` e `camada` vêm da 1.12.412 (para o que já existia, o mesmo resultado), `novas` tem regata, capa e meias, e `tinta` troca a cor do pano. |
+| `dados/` | `corpos/`: nove corpos prontos, um `.json` (cabeçalho) e um `.bin` por bicho e fase. `vitrine.json`: figuras das comidas e brinquedos na loja, fotografadas do próprio 3D. `casinhas.json`: luz e sombra prontas das cinco casinhas. `roupas.json`: recortes das roupas novas do cartão. `*.b85`: o que vai para o aplicativo, já comprimido. |
+| `motor/` | `corpo` desenha, `pintores` pinta a pelagem, `caras` cuida dos olhos e cores, `mexe` move os ossos, `luz` faz sol e sombra, `lugar` tem as medidas e a luz de cada ambiente, `traje` veste, `comida` e `brinquedo` modelam os itens, `prato` e `bola` são a física, `casinha` modela as cinco casinhas, `abajur` é o abajur do canto da tela, `alma` decide o que o pet faz, `palco` junta câmera, toque, qualidade e memória, `tela` é a interface (gavetas, moedas, cuidados, provador). `glb` lê modelos do Blender e não vai no aplicativo. |
+| `app/` | `ap-pet-jogo.js` liga o jogo ao aplicativo; `modelo.cjs` põe na lista do pet as roupas, as casinhas e as cores; `empacota.cjs` comprime motor e corpos; `aplica.cjs` troca os blocos nas páginas; `paginas.cjs` gera as páginas para testar; `vitrine.cjs` fotografa as figuras da loja. |
 | `demo/` | Demonstração sem o aplicativo: `pagina.html` é a fonte e `monta.cjs` gera `pets-3d.html`, um arquivo só, que funciona sem internet. Ilustrações dos ambientes, loja e preços são lidos do pacote de referência na hora de montar. |
 | `prova/` | Testes, fotos e vídeo. |
 
@@ -15,6 +16,7 @@ O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo própri
 ```
 python arte/fichas.py capybara/adult      # um corpo; precisa de numpy, scipy, scikit-image, pyfqmr e xatlas
 node app/vitrine.cjs                      # figuras das comidas e brinquedos (--conferir só compara)
+node arte/casinhas.cjs                    # luz e sombra das casinhas; só se mudar a forma de uma delas (motor/casinha.js)
 node app/empacota.cjs                     # os dois .b85 do aplicativo
 node demo/monta.cjs                       # demo/pets-3d.html
 node ../gerar-413.cjs                     # o pacote (--conferir prova que o arquivo é o gerado)
@@ -35,17 +37,19 @@ node prova/noar.cjs [corpo] 80 1           # bola solta em cima dele, com ele en
 node prova/cabeca.cjs [corpo] 40 1         # a cabeça para a bola: as esferas do motor acompanham a malha dos nove corpos, e a bola quica no rosto em vez de passar por dentro
 node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer, e celular girado com ela aberta: ele aparece na parte livre e fica ali
 node prova/mistura.cjs [corpo] 6 1        # tudo misturado, 6 minutos por ambiente, sorteio 1: não fica preso, não some, dorme, senta, come, entrega a bola e volta à vida dele; e nenhuma ponta do corpo (26 ossos) salta de um quadro para o outro
+node prova/casinha.cjs [corpo]            # cada casinha em cada ambiente: vai até a porta, entra, deita de rosto para fora, dorme e sai; e 15 pedidos em cada uma das 10 etapas
+CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qualquer prova desta lista com uma casinha no gramado
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
-node prova/roupa.cjs [corpo]              # as 11 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas
+node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas
 ```
 No navegador, com a demonstração (depois de `demo/monta.cjs`):
 ```
 node prova/tudo.cjs 1 pasta/              # repetição 1 de todas as partes, duas por vez
-node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 6 ambientes × 3 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os três chamados sem encostar em nada
+node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 6 ambientes × 4 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os três chamados sem encostar em nada
 node prova/acaso.cjs 1 60 9               # jogadas ao acaso na tela de verdade, sorteio 1: o que está aceso é o que ele faz, ele está à vista e a moeda só sai pelo preço do botão
 node prova/mao.cjs [especie_fase] 390 780  # a bola na mão em 147 pontos da tela × 7 lugares: desliza até o dedo, fica nele, sai sem pular e volta para o gramado em 2 s; e o dedo a tira da boca com o pet correndo
 node prova/salto.cjs capybara 1 30        # nada pula: o jogo quadro a quadro, 30 jogadas ao acaso em 7 telas, sorteio 1; mede câmera, pet, cabeça, virada e bola, com limite para cada um
-node prova/demo.cjs bola 3 wolf           # uma parte só: gestos, vida, chamados, noite, bola, comida, roupas, loja, trocas, casas, quedas, telas, girar, antigo, rede
+node prova/demo.cjs bola 3 wolf           # uma parte só: gestos, vida, chamados, noite, bola, comida, roupas, loja, trocas, casas, quedas, telas, girar, casinhas, antigo, rede
 xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 prova/webkit.py 3
 ```
 Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/`.
@@ -63,6 +67,12 @@ São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, se
 - **Abajur:** `alma.dorme(sim ou não)`. A noite é a `lume` do `palco.js`: escurece a ilustração, o capim, o pet e as sombras, e na segunda metade a luz passa a vir do abajur. Apagado, a cena sai igual à ilustração. Cores e força em `NOITE`; o desenho, em `abajur.js`.
 - **Setinha:** `alma.atento(sim ou não)`. Vale 40 segundos.
 - **Círculo:** `palco.conduz(x, y)` enquanto o dedo está na tela; sem argumento quando ele sai. O ponto no gramado é refeito a cada quadro, porque a câmera acompanha o pet. Chegando, ele senta virado para o dedo; se o dedo está parado há 0,7 s atrás dele, vira quase de frente para a pessoa, para não ficar de costas. O círculo fica longe da borda por causa do gesto de voltar do Android.
+
+## Cores e casinhas
+- **Cor do pano:** o tom de cada peça fica em `pet.dyes` (`{peça: tom}`, 12 tons). `traje.js` recolore o pano no motor; `cartao/tinta.js`, na ilustração. Coroa, óculos e medalha não têm painel. Tocar no pano dentro do provador muda na hora; a cor não custa moeda.
+- **Casinha comprada:** fica em `pet.equipped.den`, vale nos seis ambientes e só aparece uma por vez. O lugar dela em cada ambiente está em `SITIO` (`lugar.js`); a malha nasce no aparelho (`casinha.js`) e a luz vem de `dados/casinhas.json`. No gramado ela é um muro: `lugar.ocupa`, `quina` e `vago` dizem por onde o pet passa. Com o celular deitado e muito baixo, se não sobra chão para ele andar, ela não é posta naquela tela.
+- **Casinha pintada do Quintal:** é da ilustração, que não muda. `lugar.js` guarda o contorno da porta; o pet é recortado por ele.
+- **Entrar e sair:** `alma.entra(toca)`. No escuro lá dentro ele vira sem ser desenhado e volta de frente. Abajur e casinha se combinam: aceso, ele dorme até apagarem, onde estiver.
 
 ## Trazer um modelo do Blender
 1. `node arte/molde.cjs capybara_adult capivara.glb` cria o molde: malha, 26 ossos com nome, pesos, materiais e textura.

@@ -2153,12 +2153,12 @@
    "versao": "1.12.413",
    "sequencia": 519,
    "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
-   "sha256": "911e51ac78062831f6280d39df6b6556952d9cfc732101db9bc50e06c3e18d58",
+   "sha256": "1bb8f84d5a9b7a43341d175acb60de8c4f3a5f8d6450664b129fb057475349db",
    "origem": "main",
    "titulo": "Pet em 3D",
    "status": {
-    "proposto": "sim: Claude, 24 e 25/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518 e refeito no mesmo rascunho com os corpos que o Tiago aprovou na demonstração. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto; 16 pelagens): anda, come no prato, busca a bola que o dedo joga, veste as peças da loja em 3D, e três chamados sem texto nos cantos da cena fazem ele dormir (abajur), sentar atento (setinha) e seguir o dedo (círculo). Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, a loja, os preços, as moedas e a roupa do cartão são os da 1.12.412. Pedidos do Tiago: \"pode montar a 1.12.413 com o pet em 3D\" e, sobre os corpos novos, \"Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro\"; em 25/12/2026, \"vamos disfarçar esses botão\" (abajur, setinha para baixo e círculo nos cantos, no lugar de botões com texto). 24.085.090 bytes, SHA-256 911e51ac78062831f6280d39df6b6556952d9cfc732101db9bc50e06c3e18d58. Gerador tools/gerar-413.cjs.",
-    "aprovado": "não: o Tiago aprovou corpos, movimento, ambientes e bola na demonstração (24/12/2026) e pediu para completar; falta ver o jogo completo e aprovar o merge e a assinatura.",
+    "proposto": "sim: Claude, 24 a 26/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518 e refeito no mesmo rascunho com os corpos que o Tiago aprovou na demonstração. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto; 16 pelagens): anda, come no prato, busca a bola que o dedo joga, veste as peças da loja em 3D, e três chamados sem texto nos cantos da cena fazem ele dormir (abajur), sentar atento (setinha) e seguir o dedo (círculo). Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, as moedas e tudo o que já havia na loja, com os mesmos preços, são os da 1.12.412. Pedidos do Tiago: \"pode montar a 1.12.413 com o pet em 3D\" e, sobre os corpos novos, \"Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro\"; em 25/12/2026, \"vamos disfarçar esses botão\" (abajur, setinha para baixo e círculo nos cantos, no lugar de botões com texto). Em 26/12/2026, depois de testar a demonstração (\"tá bem perfeito assim\"), ele pediu cor nas peças de pano, casinhas para comprar e para o pet dormir dentro, e roupas novas: entram 12 tons, cinco casinhas (mais a que já está pintada no Quintal) e seis roupas, com mudança em ap-student-mascot-model (index.html). 24.376.730 bytes, SHA-256 1bb8f84d5a9b7a43341d175acb60de8c4f3a5f8d6450664b129fb057475349db. Gerador tools/gerar-413.cjs.",
+    "aprovado": "não: o Tiago aprovou corpos, movimento, ambientes e bola na demonstração (24/12/2026) e pediu para completar; em 26/12/2026 testou o jogo completo na demonstração (\"tá bem perfeito assim\") e pediu cores, casinhas e roupas novas; falta ver essa parte e aprovar o merge e a assinatura.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
     "instalado": "não.",
@@ -10993,17 +10993,24 @@
    "blocos": [
     {
      "pagina": "index.html",
+     "id": "ap-student-mascot-model",
+     "area": "pets",
+     "antes": "7176665a77a51d8e4f2969f73ba2828024e16130f1b7820906fbb181a91351fa",
+     "depois": "7f9569ed5c9da5a7a712cf9fea8aac3ecdfab0f1933a067928bfeedc240999c0"
+    },
+    {
+     "pagina": "index.html",
      "id": "ap-pet-jogo",
      "area": "geral",
      "antes": "4954274dc4f66320bee64b1ae86b6108459e5cd505e40ec274d8c76f7b85a625",
-     "depois": "c88766d6bd2ddff01bb7b9fe650ee4b1c36e26c4f50d9f44a3c51c8a7cd9cca1"
+     "depois": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97"
     },
     {
      "pagina": "cadastro.html",
      "id": "ap-pet-jogo-runtime",
      "area": "geral",
      "antes": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
-     "depois": "b88e656572cc8cf621bd43522e0bc61137bd9ee4c7aa1c43c14cdc2769ed0603"
+     "depois": "63e70c192410cf4077e1e376e5d8d49684fbfc988fb3b9136cd7825de8b3b613"
     },
     {
      "pagina": "cadastro.html",
