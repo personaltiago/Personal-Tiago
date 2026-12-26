@@ -1,5 +1,14 @@
 # Agenda Personal — ESTADO
 
+## 26/12/2026 (Claude) · Registro: pet em 3D (1.12.413/519) assinado
+
+- **#388:** aprovado pelo Tiago (“Pode mesclar tá perfeito”), mesclado (`2d0ad60`) com as quatro verificações do CI aprovadas e assinado (execução 52027038940, `conteudo-52027038940-1`, 24.523.483 bytes, SHA-256 `978705236c4aefc009ced9da63ca85509da3a3629b7fc7b77c57579d8acd6440`; sem a assinatura, idêntico ao arquivo da raiz; assinatura verificada pelo fluxo com a chave oficial). Não precisa de APK novo.
+- **Passa a ser a referência:** 1.12.413/519; a próxima livre é 1.12.414/520. O canônico (instalado) continua 1.12.411.
+- **Instalação ainda não confirmada.** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.413. Ela já leva o que a 1.12.412 tem.
+- **Alunos: nada mudou.** O site deles continua na 1.12.402.
+- **Falta validar no aparelho:** afastar com dois dedos, trocar a casinha no Quintal e fluidez. iPhone, nunca testado.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda.
+
 ## 26/12/2026 (Claude) · Pet em 3D: casinha no canto e mais espaço, no mesmo rascunho da 1.12.413/519 (para revisar)
 
 - **Pedido do Tiago**, com duas capturas do celular dele: afastar mais a câmera; casinha num canto, fora do caminho do pet; no Quintal, a comprada substituir a pintada; e ele só entrar com o toque. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
