@@ -87,20 +87,28 @@
     if (tom) { raiz.style.setProperty('--pet-play', tom); raiz.style.setProperty('--pet-play-ink', tinta(tom)); }
     const v = raiz.ownerDocument.defaultView; if (v && v !== w && !v.__apPetCores) { v.__apPetCores = true; v.addEventListener('agenda-colors-change', () => w.APteacherMascot?.refreshCard?.()); }
   }
+  // A camada da cabeça (chapéu, óculos) que está na tela agora: se a roupa for trocada no meio do movimento, a nova continua de onde a outra estava.
+  function daCabeca(svg) {
+    let n = null, base = '';
+    return {
+      gira(a, y, px, py) { if (!n?.isConnected) { n = svg.querySelector('[data-pet-parte=cabeca]'); base = n?.getAttribute('transform') || ''; } n?.setAttribute('transform', `${base} translate(0 ${y.toFixed(3)}) rotate(${(a * 180 / Math.PI).toFixed(3)} ${px.toFixed(2)} ${py.toFixed(2)})`); },
+      solta() { if (n) base ? n.setAttribute('transform', base) : n.removeAttribute('transform'); n = null; }
+    };
+  }
   // Gato e lobo giram a cabeça quando olham para um ponto (APMascotCuriosityMotion). Chapéu e óculos giram junto, com a mesma conta e o mesmo tempo.
   function acompanha() {
     const C = w.APMascotCuriosityMotion; if (!C?.region || C.roupa) return;
     const liga = (a, b, t) => { const x = Math.max(0, Math.min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x); }, lim = v => Math.max(-1, Math.min(1, v));
     w.APMascotCuriosityMotion = Object.freeze({...C, roupa: true, async start(foto, e, tipo, ponto, calmo) {
-      const m = await C.start(foto, e, tipo, ponto, calmo), n = m && tipo !== 'ear' && foto.parentNode?.querySelector('[data-pet-parte=cabeca]'), r = m?.region; if (!n) return m;
-      const base = n.getAttribute('transform') || '', nariz = w.APMascotHitAreas.zones(e).find(z => z.part === 'nose'), sinal = (ponto?.x ?? nariz.x) >= r.x ? 1 : -1, dura = {look: 1700, curious: 1320}[tipo] || 960;
+      const m = await C.start(foto, e, tipo, ponto, calmo), r = m?.region; if (!r || tipo === 'ear' || !foto.parentNode || !LUGARES.some(l => e?.equipped?.[l])) return m;
+      const chapeu = daCabeca(foto.parentNode), nariz = w.APMascotHitAreas.zones(e).find(z => z.part === 'nose'), sinal = (ponto?.x ?? nariz.x) >= r.x ? 1 : -1, dura = {look: 1700, curious: 1320}[tipo] || 960;
       const [px, py] = [320 * r.x, Math.min(320 * (r.y + r.ry), 256)], fim = Math.min(320 * (r.y + .95 * r.ry), 256), peso = Math.min(1, (fim - Math.min(320 * (r.y + .45 * r.ry), fim - 20)) / (288 * r.ry)) * (r.left == null ? 1 : .45), zero = {a: 0, y: 0}; // peso cheio da cabeça na mesma deformação
       const alvo = q => tipo === 'look' ? {a: .075 * lim(((q?.x ?? r.x) - r.x) / .6), y: 2 * lim(((q?.y ?? r.y - .55) - r.y) / .55)} : {a: sinal * (tipo === 'nose' ? .02 : .075), y: -1.6};
       let de = zero, para = alvo(ponto), t0 = performance.now(), quadro = 0;
       const agora = () => { if (calmo) return para; const t = Math.min(1, (performance.now() - t0) / dura), i = liga(0, .28, t), s = 1 - liga(.68, 1, t); return {a: (de.a + (para.a - de.a) * i) * s, y: (de.y + (para.y - de.y) * i) * s}; };
-      const poe = () => { const g = agora(); n.setAttribute('transform', `${base} translate(0 ${(g.y * peso).toFixed(3)}) rotate(${(g.a * peso * 180 / Math.PI).toFixed(3)} ${px.toFixed(2)} ${py.toFixed(2)})`); if (!calmo && n.isConnected) quadro = requestAnimationFrame(poe); };
+      const poe = () => { const g = agora(); chapeu.gira(g.a * peso, g.y * peso, px, py); if (!calmo && (m.root || foto).isConnected) quadro = requestAnimationFrame(poe); };
       poe();
-      return {...m, retarget(q) { de = agora(); para = alvo(q); t0 = performance.now(); if (calmo) poe(); return m.retarget(q); }, dispose() { cancelAnimationFrame(quadro); base ? n.setAttribute('transform', base) : n.removeAttribute('transform'); m.dispose(); }};
+      return {...m, retarget(q) { de = agora(); para = alvo(q); t0 = performance.now(); if (calmo) poe(); return m.retarget(q); }, dispose() { cancelAnimationFrame(quadro); chapeu.solta(); m.dispose(); }};
     }});
   }
   // Nas outras poses, o lobo gira a cabeça por um caminho fechado do aplicativo. O giro de cada quadro é lido do próprio desenho (as duas medidas que ele manda à placa de vídeo) e vale para o chapéu.
@@ -110,10 +118,10 @@
     new MutationObserver(() => {
       const g = raiz.querySelector('[data-pet-local-motion]'), p = seguidos.get(raiz); if (solta && !solta.g.isConnected) solta();
       if (!g || solta?.g === g || p?.species !== 'wolf' || w.APWolfFace?.supports?.(p) || g.dataset.petRenderer !== 'webgl') return;
-      const r = w.APMascotCuriosityMotion?.region?.(p, g.dataset.petLocalMotion), n = g.parentNode.querySelector('[data-pet-parte=cabeca]'), t = g.querySelector('canvas')?.getContext('webgl'); if (!r || !n || !t || g.dataset.petLocalMotion === 'ear') return;
-      const base = n.getAttribute('transform') || '', px = 320 * r.x, py = Math.min(320 * (r.y + r.ry), 256), fim = Math.min(320 * (r.y + .95 * r.ry), 256), peso = Math.min(1, (fim - Math.min(320 * (r.y + .45 * r.ry), fim - 20)) / (288 * r.ry)), manda = t.uniform2f;
-      t.uniform2f = (l, a, y) => { n.setAttribute('transform', `${base} translate(0 ${(y * peso).toFixed(3)}) rotate(${(a * peso * 180 / Math.PI).toFixed(3)} ${px.toFixed(2)} ${py.toFixed(2)})`); manda.call(t, l, a, y); };
-      solta = () => { solta = null; base ? n.setAttribute('transform', base) : n.removeAttribute('transform'); }; solta.g = g;
+      const r = w.APMascotCuriosityMotion?.region?.(p, g.dataset.petLocalMotion), t = g.querySelector('canvas')?.getContext('webgl'); if (!r || !t || g.dataset.petLocalMotion === 'ear') return;
+      const chapeu = daCabeca(g.parentNode), px = 320 * r.x, py = Math.min(320 * (r.y + r.ry), 256), fim = Math.min(320 * (r.y + .95 * r.ry), 256), peso = Math.min(1, (fim - Math.min(320 * (r.y + .45 * r.ry), fim - 20)) / (288 * r.ry)), manda = t.uniform2f;
+      t.uniform2f = (l, a, y) => { chapeu.gira(a * peso, y * peso, px, py); manda.call(t, l, a, y); };
+      solta = () => { solta = null; chapeu.solta(); }; solta.g = g;
     }).observe(raiz, {childList: true, subtree: true});
   }
   function atualiza() {

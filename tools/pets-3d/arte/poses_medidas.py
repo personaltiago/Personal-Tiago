@@ -169,9 +169,13 @@ MEIAS={
 'wolf/sit/teen':dict(NF=[[52,83,65,82]],FF=[[67,84.5,80,82]],NH=[[41,97,45,84],[39,95,40,89,45,86,52,85.5,56,90,56,96]],FH=[[81,85.5,90,84]]),
 }
 # onde ficam as lentes na capivara de perfil: centro da de cá, no olho, e da de lá, na beira do rosto
-LENTES={'capybara/sit/adult':[64,18.6,84,18.6],'capybara/play/adult':[64.6,20.8,82,13],'capybara/rest/adult':[66,30.5,86,25.5],'capybara/play/teen':[63,34,82,26],'capybara/play/baby':[56.5,43,80,35.5]}
-# quanto o chapéu sobe na testa, em unidades da cabeça, e quanto a faixa sobe além dele
-TESTA={'capybara/play/teen':[-.05,.40,.0],'capybara/sit/teen':[0,.17,.05],'capybara/sit/baby':[0,.03,.13],'capybara/play/baby':[0,.04,.10],'capybara/rest/baby':[0,.03,.07],'capybara/rest/teen':[0,.05,.08],'capybara/sit/adult':[0,0,.12],'capybara/play/adult':[0,0,.10],'capybara/rest/adult':[0,0,.13]}
+LENTES={'capybara/sit/adult':[64,18.6,81,19.3],'capybara/rest/adult':[66.5,30.4,83,26.1],'capybara/play/adult':[65,21,77.9,16.4],'capybara/play/teen':[62.8,34.1,77.6,29.1],'capybara/play/baby':[56.5,43,80,36.2]}
+# faixa: onde ela sai de baixo da orelha de cá e onde some na testa do lado de lá, abaixo da orelha
+FAIXA={'capybara/sit/adult':[56.5,15.5,83.3,14.2],'capybara/rest/adult':[57.5,28,85,20.8],'capybara/play/adult':[57,21.5,80,12.8],
+ 'capybara/sit/teen':[46.5,15.5,82,19],'capybara/rest/teen':[56.5,34,84,28],'capybara/play/teen':[55.5,30.2,79.5,21.6],
+ 'capybara/sit/baby':[42.5,19,81.5,24.5],'capybara/rest/baby':[48.5,38,83,31.5],'capybara/play/baby':[48.5,39.5,79,30.5]}
+# quanto o chapéu sobe na testa, em unidades da cabeça
+TESTA={'capybara/play/teen':[-.05,.40],'capybara/sit/teen':[0,.17],'capybara/sit/baby':[0,.03],'capybara/play/baby':[0,.04],'capybara/rest/baby':[0,.03],'capybara/rest/teen':[0,.05]}
 # o gato tricolor enrolado é um desenho de outra proporção: as patas dele, medidas nele mesmo
 POR_COR={'kitten/rest/baby/calico':dict(NF=[[55.5,77,57,69],[55,74,58,70.5,64,70,68,72.5,69,75.5,66,76.5,60,76,55,76]],FF=[[69,76,71.5,70],[69,73,74,71.3,79,73,81.5,77,80.5,80,77,78,72,76,69,75]]),
  'kitten/rest/teen/calico':dict(NF=[[58,73,60,64],[57,68,61,65,68,66,72,70,71,72,66,72,60,71.5,57,70.5]],FF=[[72,73,75,66],[72,69.5,78,66.7,84,68,86.3,72,86,75,82,73.5,76,72,72,71.5]])}

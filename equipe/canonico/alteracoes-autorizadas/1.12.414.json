@@ -22,14 +22,14 @@
       "pagina": "index.html",
       "id": "ap-pet-jogo",
       "antes": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97",
-      "depois": "3953d3a5d50645219c7f29f677e61aa1338c4acfa235ab7fb56b95b3e4072727",
+      "depois": "9737223285ae83e94b244ff007949b483d396a04b395b2f7d59cc82aebb2f044",
       "motivo": "O cartão da tela inicial e a janela do pet vestem a roupa em qualquer pose, com o molde daquela ilustração; antes, só na original. Vestir uma peça dentro do jogo deixa de trocar a pose escolhida pela original. A camada de roupa guardada no aparelho é refeita uma vez."
     },
     {
       "pagina": "cadastro.html",
       "id": "ap-pet-jogo-runtime",
       "antes": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
-      "depois": "8f7ed70788d9139325a7c39c74d31fe4e01b4b499eaf3b91140288aa519fd680",
+      "depois": "8266a048cb75879b3291e5cf052777b8164e125560b8fed736c6d4369f2a0780",
       "motivo": "Bloco inerte (dados comprimidos). Entram os moldes das 19 ilustrações de pose em todas as pelagens (100 no total) e a meia que acompanha cada pé. Na capivara adulta, os dois óculos têm figura nova, com a armação em volta da testa, e a faixa sobe um pouco para não cobrir as lentes. O jogo em 3D e a roupa do cartão na pose original dos outros pets saem iguais (conferido no teste)."
     }
   ],

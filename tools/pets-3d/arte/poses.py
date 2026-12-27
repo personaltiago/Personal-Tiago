@@ -5,7 +5,7 @@ import json, math, os, sys, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 AQUI=Path(__file__).resolve().parent; VELHA=AQUI/'../../pet-jogavel/arte'; sys.path[:0]=[str(VELHA),str(AQUI)]
-from poses_medidas import MEDIDAS,MEIAS,LENTES,TESTA,POR_COR
+from poses_medidas import MEDIDAS,MEIAS,LENTES,FAIXA,TESTA,POR_COR
 import cabeca3d as C3
 CORES=dict(kitten=['original','black','white','ginger','tabby','calico'],wolf=['original','black','white','sand','brown'],capybara=['original','chocolate','sand','ash','ivory'])
 C=lambda a:[v/100 for v in a]
@@ -24,6 +24,7 @@ def base(k):
     ate=lambda a:[2*a[0]-a[2] if abs(a[0]-a[2])<4 else a[0]-4*(a[2]-a[0])/abs(a[2]-a[0]),a[1]-min(9,max(6,abs(a[3]-a[1]))),*a] # a gola e a barra começam fora do contorno
     o['meia']={n:[C(p) for p in v] for n,v in MEIAS[k].items()}
     if k in LENTES: o['lentes']=C(LENTES[k])
+    if k in FAIXA: o['faixa']=C(FAIXA[k])
     o['v']=dict(gola=C(ate(q['gola']) if 'peito' not in q else q['gola']),barra=C(ate(q['barra']) if 'peito' not in q else q['barra']),c=[C(a) for a in q['cs']],m=[C(a) for a in q['ms']])
     if 'peito' in q: o['v']['peito']=C(q['peito'])
     o['capa']=[C(a) for a in q['capa']]; x,y,s,a=q['colar']; o['g3']=[x/100,y/100,s/100,a]
@@ -59,13 +60,14 @@ def leva(o,G):
     v=r['v']; v.update(gola=P(v['gola']),barra=P(v['barra']),c=[P(a) for a in v['c']],m=[P(a) for a in v['m']]); 
     if 'peito' in v: v['peito']=P(v['peito'])
     r['meia']={n:[P(a) for a in v] for n,v in r['meia'].items()}
-    if 'lentes' in r: r['lentes']=P(r['lentes'])
+    for m in('lentes','faixa'):
+        if m in r: r[m]=P(r[m])
     r['capa']=[P(a) for a in r['capa']]; r['h3']=enc(r['h3']); r['g3']=enc(r['g3']); return r
 arred=lambda o:{k:arred(v) for k,v in o.items()} if isinstance(o,dict) else [arred(v) for v in o] if isinstance(o,(list,tuple)) else round(float(o),4) if isinstance(o,float) else o
 if __name__=='__main__':
     B={}; R={}
     for k in MEDIDAS:
-        o=base(k); o['h3'],h=cabeca(k,o); dx,dy,fx=TESTA.get(k,(0,0,0)); s,a=o['h3'][2:]; o['h3'][0]+=s*(dx*math.cos(a)-dy*math.sin(a)); o['h3'][1]-=s*(dx*math.sin(a)+dy*math.cos(a)); o['faixa']=fx; B[k]=o; sp,po,fa=k.split('/'); R[f'{sp}/{fa}/original/{po}']=o; print(k,'guinada %.0f° inclina %.0f° giro %.0f° tamanho %.3f erro %.3f'%(*(math.degrees(h[n]) for n in('yaw','pitch','roll')),h['s'],h['custo']))
+        o=base(k); o['h3'],h=cabeca(k,o); dx,dy=TESTA.get(k,(0,0)); s,a=o['h3'][2:]; o['h3'][0]+=s*(dx*math.cos(a)-dy*math.sin(a)); o['h3'][1]-=s*(dx*math.sin(a)+dy*math.cos(a)); B[k]=o; sp,po,fa=k.split('/'); R[f'{sp}/{fa}/original/{po}']=o; print(k,'guinada %.0f° inclina %.0f° giro %.0f° tamanho %.3f erro %.3f'%(*(math.degrees(h[n]) for n in('yaw','pitch','roll')),h['s'],h['custo']))
     CAMPO=AQUI/'tmp/campo-poses.npz'
     if '--so-original' not in sys.argv:
         if CAMPO.exists() and '--campo' not in sys.argv: Z=dict(np.load(CAMPO))

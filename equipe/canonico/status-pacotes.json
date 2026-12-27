@@ -951,7 +951,7 @@
       "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
     },
     "1.12.414": {
-      "proposto": "sim: Claude, 27/12/2026, pacote completo 1.12.414/520 montado da referência 1.12.413/519. No cartão da tela inicial, as peças de vestir aparecem também nas 19 outras poses (100 variações de pelagem), vestir não troca mais a pose, e o óculos e a faixa da capivara adulta foram refeitos para acompanhar o rosto. Mudam ap-student-mascot-model e ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); professor.html e avaliacoes.html não mudam. SHA-256 d8873bc7faedab8931d5d19a71fc86422009767cc4758259ceadd5366cabeb36.",
+      "proposto": "sim: Claude, 27/12/2026, pacote completo 1.12.414/520 montado da referência 1.12.413/519. No cartão da tela inicial, as peças de vestir aparecem também nas 19 outras poses (100 variações de pelagem), vestir não troca mais a pose, e o óculos e a faixa da capivara adulta foram refeitos para acompanhar o rosto. Mudam ap-student-mascot-model e ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); professor.html e avaliacoes.html não mudam. SHA-256 21a7d188be90fe1d9dc7e1370c13b29e5ee6559e17829aedbbb321a0dd7ce230. Substitui, no mesmo rascunho, o arquivo d8873bc7faed (nunca mesclado, assinado nem instalado): lentes inteiras e faixa medida em cada desenho da capivara, e o chapéu continua seguindo a cabeça se a roupa for refeita no meio do movimento.",
       "aprovado": "não: aguarda o Tiago.",
       "assinado": "não.",
       "publicado": "não: o site dos alunos continua na 1.12.402.",
