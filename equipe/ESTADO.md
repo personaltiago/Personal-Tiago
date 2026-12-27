@@ -1,5 +1,11 @@
 # Agenda Personal — ESTADO
 
+## 27/12/2026 · Privacidade no cadastro e atendimento de solicitações (rascunho)
+
+- Política, termos, estilos e link no cadastro. Mesmos textos propostos para a distribuição. A ficha de anamnese é um PR independente no repositório do formulário. Contato já divulgado pelo profissional. Sem scripts novos nas páginas públicas.
+- Matriz de operações, critérios e procedimento em [LGPD](seguranca/LGPD.md). Conferência administrativa de leitura para detectar pendências de exclusão e login, com o motor existente. Sem escrita no Firebase, sem consultar alunos, sem mudança de regras, de APK, de pacote, de blocos ap-* ou de sequência. Referência do manifesto consultada 1.12.412, canônico registrado 1.12.411.
+- 37 testes locais de exclusão, administração e conferência com dados sintéticos. Chromium com Firebase simulado para cadastro, CSP, política, termos e backup. Links e largura de 320 a 1280 px. Sem teste físico ou de produção. Aguardar CI e decisões de guarda antes de integrar. Sem publicação. Reversão por reversão do commit web e da ferramenta, sem restauração de dados.
+
 ## 26/12/2026 (Claude) · Pet em 3D: casinha no canto e mais espaço, no mesmo rascunho da 1.12.413/519 (para revisar)
 
 - **Pedido do Tiago**, com duas capturas do celular dele: afastar mais a câmera; casinha num canto, fora do caminho do pet; no Quintal, a comprada substituir a pintada; e ele só entrar com o toque. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
