@@ -13,7 +13,7 @@ const QUAIS = ['kitten', 'wolf', 'capybara'].flatMap(e => ['baby', 'teen', 'adul
 const enxuga = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n'), json = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 // figuras das roupas: as da 1.12.412, as novas, os óculos refeitos da capivara de perfil e a máscara do pano de cada uma
 function figuras() { const a = json(path.join(CARTAO, 'dados/figuras.json')), b = json(path.join(D, 'dados/roupas.json')); const pecas = {...a.pecas}; for (const k in b.pecas) pecas[k] = {...pecas[k], ...b.pecas[k]}; return {pecas, avulsas: {...a.avulsas, ...b.avulsas}, mascaras: b.mascaras}; }
-// esqueletos das ilustrações: os 48 da pose original, da 1.12.412, e os 100 das outras poses (arte/poses.py)
+// esqueletos das ilustrações: os 48 da pose original, da 1.12.412, e os 166 das outras poses, do carinho e da pata erguida (arte/poses.py)
 const rigs = () => ({...json(path.join(CARTAO, 'dados/rigs.json')), ...json(path.join(D, 'dados/rigs-poses.json'))});
 function texto() {
   const le = (raiz, l) => l.map(n => enxuga(fs.readFileSync(path.join(raiz, 'motor', n + '.js'), 'utf8'))).join('\n');

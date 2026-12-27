@@ -12,8 +12,8 @@ const base = L.referenciaEfetiva({...m, referencia: {...REF, sha256: m.pacotes.f
 assert(!base.agendaSignature); assert.equal(base.version, REF.versao_efetiva);
 const MOTIVOS = {
   'index.html|ap-student-mascot-model': 'Sai só a frase "A roupa aparece na pose original e ao brincar.", que deixou de ser verdade. Nenhum item, preço, fase, pose, pelagem, compra ou dado do pet muda.',
-  'index.html|ap-pet-jogo': 'O cartão da tela inicial e a janela do pet vestem a roupa em qualquer pose, com o molde daquela ilustração; antes, só na original. Vestir uma peça dentro do jogo deixa de trocar a pose escolhida pela original. A camada de roupa guardada no aparelho é refeita uma vez.',
-  'cadastro.html|ap-pet-jogo-runtime': 'Bloco inerte (dados comprimidos). Entram os moldes das 19 ilustrações de pose em todas as pelagens (100 no total) e a meia que acompanha cada pé. Na capivara adulta, os dois óculos têm figura nova, com a armação em volta da testa, e a faixa sobe um pouco para não cobrir as lentes. O jogo em 3D e a roupa do cartão na pose original dos outros pets saem iguais (conferido no teste).'
+  'index.html|ap-pet-jogo': 'O cartão da tela inicial e a janela do pet vestem a roupa em qualquer pose, com o molde daquela ilustração; antes, só na original. No carinho e no toque, o lobo e o gato sentados trocam de ilustração por instantes, e a roupa troca junto, no mesmo tempo e com o mesmo balanço. O balão deixa de descer sobre o chapéu depois de um carinho. Vestir uma peça dentro do jogo deixa de trocar a pose escolhida pela original. A camada de roupa guardada no aparelho é refeita uma vez.',
+  'cadastro.html|ap-pet-jogo-runtime': 'Bloco inerte (dados comprimidos). Entram os moldes de 31 ilustrações em todas as pelagens (166 no total): as 19 das outras poses e as 12 do carinho e da pata erguida do lobo e do gato sentados. Entra também a meia que acompanha cada pé. Na capivara adulta, os dois óculos têm figura nova, com a armação em volta da testa, e a faixa sobe um pouco para não cobrir as lentes. O jogo em 3D e a roupa do cartão na pose original dos outros pets saem iguais (conferido no teste).'
 };
 const novas = paginas(), files = {...base.files}, alteracoes = [];
 for (const p of L.PAGINAS) {
@@ -26,6 +26,7 @@ assert.equal(alteracoes.length, Object.keys(MOTIVOS).length);
 const pacote = {...base, version: VERSAO, sequence: SEQUENCIA,
   notes: 'Roupa do pet em todas as poses:\n' +
     '• Sentado, deitado ou espreguiçando, o pet agora aparece vestido na tela inicial, com todas as roupas da loja e na cor que você escolheu.\n' +
+    '• No carinho e no toque, a roupa acompanha o movimento.\n' +
     '• Vestir uma peça não troca mais a pose escolhida.\n' +
     '• Na capivara adulta, os óculos agora encaixam no rosto.\n' +
     'Moedas, compras, poses e preços não mudam.',
@@ -42,7 +43,7 @@ if (require.main === module) {
       base: {referencia: m.referencia.id, impressao: m.referencia.impressao},
       pedido: 'Tiago, 26/12/2026, com quatro imagens do aplicativo: "Olha ficou muito bom o único problema é na capivara adulta o óculos não encaixa direito na cara dela você só tem que ajustar isso e as outras poses deles não tá funcionando não tá ficando com roupinha também aí tem que analisar isso aí colocar as roupinhas fazer as pose com roupinha".',
       aprovado_por: 'Tiago pediu a mudança em 26/12/2026. O pacote é para revisar: falta o aval visual dele. Mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.',
-      observacao: 'Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações não mudam; a roupa é uma camada por cima. Carinho e bravo continuam sem roupa durante o instante da animação, porque são outros desenhos. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro.',
+      observacao: 'Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações não mudam; a roupa é uma camada por cima. As ilustrações do carinho e do toque continuam sendo escolhidas e animadas pelo aplicativo; só a roupa delas é nova. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro.',
       gerador: 'tools/gerar-414.cjs sobre a referência 1.12.413/519',
       alteracoes, remocoes: [], reversoes: []}, null, 2) + '\n');
   }

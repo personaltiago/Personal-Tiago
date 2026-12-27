@@ -174,6 +174,8 @@ LENTES={'capybara/sit/adult':[64,18.6,81,19.3],'capybara/rest/adult':[66.5,30.4,
 FAIXA={'capybara/sit/adult':[56.5,15.5,83.3,14.2],'capybara/rest/adult':[57.5,28,85,20.8],'capybara/play/adult':[57,21.5,80,12.8],
  'capybara/sit/teen':[46.5,15.5,82,19],'capybara/rest/teen':[56.5,34,84,28],'capybara/play/teen':[55.5,30.2,79.5,21.6],
  'capybara/sit/baby':[42.5,19,81.5,24.5],'capybara/rest/baby':[48.5,38,83,31.5],'capybara/play/baby':[48.5,39.5,79,30.5]}
+# até onde sobe a cava da regata, no desenho em que o alto da pata encosta na gola
+CAVA={'capybara/play/baby':[42,77,50,78.5,57,80,76,80]}
 # quanto o chapéu sobe na testa, em unidades da cabeça
 TESTA={'capybara/play/teen':[-.05,.40],'capybara/sit/teen':[0,.17],'capybara/sit/baby':[0,.03],'capybara/play/baby':[0,.04],'capybara/rest/baby':[0,.03],'capybara/rest/teen':[0,.05]}
 # o gato tricolor enrolado é um desenho de outra proporção: as patas dele, medidas nele mesmo

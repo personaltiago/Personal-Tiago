@@ -53,7 +53,8 @@ const AP_PET_COSTURA = (() => {
     const tronco = r.ombro ? pet.moldes.CO.map((q, i) => Math.max(q, pet.moldes.NF[i])) : pet.moldes.CO; // com a pata erguida o pano segue por trás do braço, que senão dividiria o tronco em dois
     const mao = r.mao && [1, 4].map(q => borra(M.poligono(r.mao), q)); // pata erguida de frente: a mão passa por cima do punho e faz sombra nele
     const nf = r.pernas.NF, sx = (v.c[0][0] + v.c[0][2]) / 2 * S, sy = nf.y0 * S;
-    const baixo = gola.reduce((p, q) => (r.ombro ? Math.abs(q[0] - r.g3[0] * S) < Math.abs(p[0] - r.g3[0] * S) : q[1] > p[1]) ? q : p), sBaixo = G.comp * gola.indexOf(baixo) / (gola.length - 1), est = Math.round(S * .098 * Math.min(1.12, k0)), H0 = C.estampa && !lisa && halter(est), ex0 = r.g3[0] * S - est / 2 - lado * S * .004, ey0 = baixo[1] + S * (.030 + .010 * k0);
+    const baixo = gola.reduce((p, q) => (r.ombro ? Math.abs(q[0] - r.g3[0] * S) < Math.abs(p[0] - r.g3[0] * S) : q[1] > p[1]) ? q : p), sBaixo = G.comp * gola.indexOf(baixo) / (gola.length - 1), alta = mod.cava && r.cava ? pet.moldes.NF.map((q, i) => ((i / N | 0) + .5) / N > M.linha(r.cava, (i % N + .5) / N) ? q : 0) : pet.moldes.NF, coberta = alta !== pet.moldes.NF && new Float32Array(tot); // r.cava: até onde a cava da regata sobe, no desenho em que o alto da pata encosta na gola
+    let est = Math.round(S * .098 * Math.min(1.12, k0)), H0 = C.estampa && !lisa && halter(est), ex0 = r.g3[0] * S - est / 2 - lado * S * .004, ey0 = baixo[1] + S * (.030 + .010 * k0);
     const lg = S * mod.gola * k0, lb = S * mod.barra * Math.min(1.2, k0);
     const F = img && (() => { const c = M.tela(S, S), g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0, S, S); return g.getImageData(X0, Y0, W, H).data; })();
     // detalhe do pelo (claro/escuro local): faz os fios da nuca caírem sobre a gola
@@ -67,11 +68,16 @@ const AP_PET_COSTURA = (() => {
       const I = sg.getImageData(ax + x0 - ox, ay + y0 - oy, w, h), D = I.data, J = pg && pg.createImageData(w, h), Q = J && J.data; let cheio, vol, m = null;
       if (perna) { cheio = molde.slice(); if (perto) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, f = Math.max(semTronco((x + .5) * S / N, (y + .5) * S / N), suave(-.06, -.012, (y + .5) / N - M.linha(nf.corte, (x + .5) / N))); cheio[i] = f > .02 ? Math.min(1, cheio[i] / f) : 0; } for (let i = 0; i < cheio.length; i++) cheio[i] = Math.min(cheio[i], al[i] > .3 ? 1 : al[i] * 3); m = borra(cheio.slice(), 2); vol = infla(cheio); } else { vol = volCorpo; m = contorno(tronco, al, i => { const x = (i % N) * S / N + 1 - X0, y = (i / N | 0) * S / N + 1 - Y0; return x >= 0 && y >= 0 && x < W && y < H && G.d[y * W + x] > 0 && B.d[y * W + x] > 0 ? 1 : 0; }); }
       const cava = mod.cava && (() => { // regata: a cava contorna o ombro. Distância, em pontos da ilustração, até a pata de cá
-        const d = new Float32Array(N * N).fill(1e9), fora = N * N, ombro = r.ombro ? M.poligono(r.ombro) : pet.moldes.NF; for (let y = 0, i = 0; y < N; y++) for (let x = 0; x < N; x++, i++) if (ombro[i] > .5) d[i] = 0;
+        const d = new Float32Array(N * N).fill(1e9), fora = N * N, ombro = r.ombro ? M.poligono(r.ombro) : alta; for (let y = 0, i = 0; y < N; y++) for (let x = 0; x < N; x++, i++) if (ombro[i] > .5) d[i] = 0;
         for (let i = 0; i < fora; i++) { const x = i % N; if (x) d[i] = Math.min(d[i], d[i - 1] + 1); if (i >= N) { d[i] = Math.min(d[i], d[i - N] + 1); if (x) d[i] = Math.min(d[i], d[i - N - 1] + 1.414); if (x < N - 1) d[i] = Math.min(d[i], d[i - N + 1] + 1.414); } }
         for (let i = fora - 1; i >= 0; i--) { const x = i % N; if (x < N - 1) d[i] = Math.min(d[i], d[i + 1] + 1); if (i < fora - N) { d[i] = Math.min(d[i], d[i + N] + 1); if (x < N - 1) d[i] = Math.min(d[i], d[i + N + 1] + 1.414); if (x) d[i] = Math.min(d[i], d[i + N - 1] + 1.414); } }
         return borra(d.map(q => Math.min(q, 60) * S / N), 3); })(), lc = S * (mod.cava || 0) * k0, folga = S * .012 * k0;
-      const ln = perna && v[mod.manga][perto ? 0 : 1].map(q => q * S), nx = perna && ln[3] - ln[1], ny = perna && -(ln[2] - ln[0]), nl = perna && Math.hypot(nx, ny), sob = perna ? null : borra(pet.moldes.NF.slice(), 4), ventre = perna ? null : borra(tronco.map((q, i) => (i / N | 0) / N > nf.y0 - .10 ? q : 1), 4);
+      const ln = perna && v[mod.manga][perto ? 0 : 1].map(q => q * S), nx = perna && ln[3] - ln[1], ny = perna && -(ln[2] - ln[0]), nl = perna && Math.hypot(nx, ny), sob = perna ? null : borra(alta.slice(), 4), ventre = perna ? null : borra(tronco.map((q, i) => (i / N | 0) / N > nf.y0 - .10 ? q : 1), 4);
+      if (cava && H0) { // na regata sobra menos pano no peito: se a cava ou a barra cortar o halter, ele vai para o lugar mais perto em que cabe inteiro, de preferência no peito e não nas costas, um pouco menor se preciso; sem lugar, a peça fica lisa
+        const sobra = (x, y, f) => { const a = Math.round(x) - X0, b = Math.round(y) - Y0, q = b * W + a; return a < 0 || b < 0 || a >= W || b >= H || le(m, x, y) < .7 ? -99 : Math.min(G.d[q] - lg * f, le(cava, x, y) - folga - lc * f, B.d[q] - lb * f); };
+        const cabe = (x, y, e, f, min) => { for (let j = -1; j < 2; j++) for (let i = -2; i < 3; i++) if (sobra(x + i * e * .2, y + j * e * .245 + i * e * .02 * lado, f) < min) return false; return true; }, cx = ex0 + est / 2, cy = ey0 + est / 2;
+        if (!cabe(cx, cy, est, 1, 0)) { let v = null; for (const k of [1, .88, .76]) { for (let j = -40; j <= 40; j++) for (let i = -40; i <= 40; i++) { const l = i * i * (i * lado < 0 ? 5 : 1) + j * j; if ((!v || l < v.l) && cabe(cx + i * 2, cy + j * 2, est * k, 1.55, S * .006)) v = {l, k, x: cx + i * 2, y: cy + j * 2}; } if (v) break; } if (v) { est = Math.round(est * v.k); H0 = halter(est); ex0 = v.x - est / 2; ey0 = v.y - est / 2; } else H0 = null; }
+      }
       // altura do pano
       const T = new Float32Array(w * h), Ds = new Float32Array(w * h);
       for (let y = 0, o = 0; y < h; y++) for (let x = 0; x < w; x++, o++) {
@@ -88,7 +94,7 @@ const AP_PET_COSTURA = (() => {
       }
       for (let y = 0, o = 0; y < h; y++) for (let x = 0; x < w; x++, o++) {
         const px = x + x0, py = y + y0, q = (py - Y0) * W + px - X0, dg = solta ? 99 : G.d[q], db = solta ? 99 : B.d[q], i = o * 4, ds = perna ? Ds[o] : 99, af = D[i + 3] / 255;
-        const tufo = mod.capuz ? 1.6 : 2.2, zg = suave(-1.6, 1.6, dg - Math.max(0, fio[q]) * tufo), zb = suave(-1, 1, perna ? db + S * .05 : db), dc = cava ? le(cava, px, py) - folga : 99, zs = perna ? suave(-1, 1, ds) : suave(-1, 1, dc), frente = mao && perna ? le(mao[0], px, py) : 0, z = zg * zb * zs * (1 - frente);
+        const tufo = mod.capuz ? 1.6 : 2.2, zg = suave(-1.6, 1.6, dg - Math.max(0, fio[q]) * tufo), zb = suave(-1, 1, perna ? db + S * .05 : db), dc = cava ? le(cava, px, py) - folga : 99, zs = perna ? suave(-1, 1, ds) : suave(-1, 1, dc), frente = mao && perna ? le(mao[0], px, py) : 0, z = zg * zb * zs * (1 - frente); if (coberta && !perna) coberta[q] = z;
         // sombra do pano no pelo descoberto
         let ap = 1; if (af > 0 && z < 1) { if (db < 0 && dg > -4 && !(perna && r.ombro)) ap *= 1 - .42 * Math.exp(db / 5); if (dg < 0 && db > -4) ap *= 1 - .26 * Math.exp(dg / 5); if (perna && ds < 0 && dg > 0) ap *= 1 - .50 * Math.exp(ds / 5.5); }
         if (cava && dc < 0 && dg > 0 && db > 0) ap *= 1 - .40 * Math.exp(dc / 5);
@@ -120,6 +126,10 @@ const AP_PET_COSTURA = (() => {
         sg.fillStyle = 'rgba(12,18,28,.7)'; sg.beginPath(); sg.arc(x, y, 2.9 * k0, 0, 7); sg.fill(); }
       sg.restore(); };
     for (const k of mod.cava ? ['CO'] : ['FF', 'CO', 'NF']) pinta(k);
+    if (coberta) { // o pano passa por cima do alto da pata: ali ela deixa de recortar a peça
+      const c = pet.camadas.find(q => q.k === 'NF'), ax = Math.round(c.uvc[0] * A), ay = Math.round(c.uvc[1] * A), w = Math.round((c.uvc[2] - c.uvc[0]) * A), h = Math.round((c.uvc[3] - c.uvc[1]) * A), ox = Math.round(c.caixa[0] * S) - X0, oy = Math.round(c.caixa[1] * S) - Y0, I = sg.getImageData(ax, ay, w, h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x + ox >= 0 && y + oy >= 0 && x + ox < W && y + oy < H) I.data[(y * w + x) * 4 + 3] *= 1 - coberta[(y + oy) * W + x + ox]; sg.putImageData(I, ax, ay);
+    }
     return saida;
   }
   return {MODELOS, veste, curva, ruido, acaso, le, passa};

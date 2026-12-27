@@ -2171,11 +2171,11 @@
    "versao": "1.12.414",
    "sequencia": 520,
    "arquivo": "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
-   "sha256": "21a7d188be90fe1d9dc7e1370c13b29e5ee6559e17829aedbbb321a0dd7ce230",
+   "sha256": "fc63e23ae0646f356de6149a629754bd7facef58b2180c89ac91c6afb1b19bac",
    "origem": "main",
    "titulo": "Roupa do pet em todas as poses",
    "status": {
-    "proposto": "sim: Claude, 27/12/2026, pacote completo 1.12.414/520 montado da referência 1.12.413/519. No cartão da tela inicial, as peças de vestir aparecem também nas 19 outras poses (100 variações de pelagem), vestir não troca mais a pose, e o óculos e a faixa da capivara adulta foram refeitos para acompanhar o rosto. Mudam ap-student-mascot-model e ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); professor.html e avaliacoes.html não mudam. SHA-256 21a7d188be90fe1d9dc7e1370c13b29e5ee6559e17829aedbbb321a0dd7ce230. Substitui, no mesmo rascunho, o arquivo d8873bc7faed (nunca mesclado, assinado nem instalado): lentes inteiras e faixa medida em cada desenho da capivara, e o chapéu continua seguindo a cabeça se a roupa for refeita no meio do movimento.",
+    "proposto": "sim: Claude, 27/12/2026, pacote completo 1.12.414/520 montado da referência 1.12.413/519. No cartão da tela inicial, as peças de vestir aparecem também nas 19 outras poses e nos 12 desenhos que o lobo e o gato sentados usam no carinho e no toque (166 variações de pelagem), vestir não troca mais a pose, e o óculos e a faixa da capivara adulta foram refeitos para acompanhar o rosto. Mudam ap-student-mascot-model e ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); professor.html e avaliacoes.html não mudam. 24.675.282 bytes, SHA-256 fc63e23ae0646f356de6149a629754bd7facef58b2180c89ac91c6afb1b19bac. Substitui, no mesmo rascunho, os arquivos d8873bc7faed e 21a7d188be90 (nunca mesclados, assinados nem instalados): lentes inteiras e faixa medida em cada desenho da capivara, o chapéu continua seguindo a cabeça se a roupa for refeita no meio do movimento, a roupa acompanha o carinho e o toque, e sai a ponta de tecido que ficava sobre o rabo do gato sentado.",
     "aprovado": "não: aguarda o Tiago.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
@@ -11096,14 +11096,14 @@
      "id": "ap-pet-jogo",
      "area": "geral",
      "antes": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97",
-     "depois": "9737223285ae83e94b244ff007949b483d396a04b395b2f7d59cc82aebb2f044"
+     "depois": "1ccd5dd2beb8bc109958d4269be3087e7d49aeae706f6ee1a01d7203681681c0"
     },
     {
      "pagina": "cadastro.html",
      "id": "ap-pet-jogo-runtime",
      "area": "geral",
      "antes": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
-     "depois": "8266a048cb75879b3291e5cf052777b8164e125560b8fed736c6d4369f2a0780"
+     "depois": "e12cb3dbf25b20248b5cf55a251372bd221eba88c5c7638f1fa325aa4105debf"
     }
    ],
    "depende_de": [

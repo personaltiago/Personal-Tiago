@@ -85,8 +85,8 @@ São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, se
 5. Conferir: `node prova/glb.cjs saida.png capybara_adult=capivara.glb`. `prova/blender.py` faz a ida e volta pelo Blender (`bpy`).
 
 ## A roupa nas outras poses do cartão (1.12.414)
-São 19 desenhos e 100 variações de pelagem. Cada um tem um molde próprio em `dados/rigs-poses.json`, com a chave `bicho/fase/pelagem/pose`; os 48 da pose original continuam nos da 1.12.412.
-- `arte/extrai-poses.cjs` tira as ilustrações do pacote; `arte/poses_medidas.py` guarda as medidas de cada desenho (gola, barra, mangas, meias, lentes, testa); `arte/poses.py` gera os moldes e alinha as pelagens.
+São 31 desenhos e 166 variações de pelagem: 19 poses e os 12 desenhos que o aplicativo usa por instantes quando o lobo ou o gato **sentado** recebe um carinho (`afago`) ou um toque (`pata`). Cada um tem um molde próprio em `dados/rigs-poses.json`, com a chave `bicho/fase/pelagem/pose`; os 48 da pose original continuam nos da 1.12.412.
+- `arte/extrai-poses.cjs` tira as ilustrações do pacote; `arte/poses_medidas.py` e `arte/gestos_medidas.py` guardam as medidas de cada desenho, em % da ilustração (gola, barra, mangas, meias, lentes, testa, faixa e, no carinho e na pata, focinho, ombro e mão erguida); `arte/poses.py` gera os moldes e alinha as pelagens. Quatro pelagens do gato jovem de pata erguida foram desenhadas com o rabo na frente: têm medida própria em `NO_DESENHO`.
 - `arte/oculos_capivara.py --grava` desenha o óculos da capivara adulta, que contorna o focinho largo. Rode depois de `embala.py`.
 - Chapéu e óculos acompanham a cabeça quando o pet olha. No lobo, o giro é lido do desenho de cada quadro (`segue`, em `app/ap-pet-jogo.js`), porque o aplicativo não informa.
-- No instante do carinho e do bravo o cartão usa outros desenhos, e a roupa some até ele voltar à pose.
+- A troca do carinho e do toque é do aplicativo. `gesto`, em `app/ap-pet-jogo.js`, só observa e põe a roupa daquele desenho por cima dele, com o mesmo filtro e, em cada quadro, a mesma opacidade. As duas camadas a mais são feitas depois da camada da pose, com o jogo fechado, e ficam guardadas com ela.

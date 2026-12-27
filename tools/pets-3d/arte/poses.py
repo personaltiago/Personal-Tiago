@@ -5,9 +5,9 @@ import json, math, os, sys, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 AQUI=Path(__file__).resolve().parent; VELHA=AQUI/'../../pet-jogavel/arte'; sys.path[:0]=[str(VELHA),str(AQUI)]
-from poses_medidas import MEDIDAS,MEIAS,LENTES,FAIXA,TESTA,POR_COR
+from poses_medidas import MEDIDAS,MEIAS,LENTES,FAIXA,CAVA,TESTA,POR_COR
 from gestos_medidas import GESTOS,MEIAS_GESTOS,MAO,OMBRO,FOCINHO,FAIXA_GESTOS,LENTES_GESTOS,TESTA_GESTOS,NO_DESENHO
-MEDIDAS={**MEDIDAS,**GESTOS}; MEIAS={**MEIAS,**MEIAS_GESTOS}; TESTA={**TESTA,**TESTA_GESTOS}; EXTRAS=dict(lentes={**LENTES,**LENTES_GESTOS},faixa={**FAIXA,**FAIXA_GESTOS},mao=MAO,ombro=OMBRO,focinho=FOCINHO)
+MEDIDAS={**MEDIDAS,**GESTOS}; MEIAS={**MEIAS,**MEIAS_GESTOS}; TESTA={**TESTA,**TESTA_GESTOS}; EXTRAS=dict(lentes={**LENTES,**LENTES_GESTOS},faixa={**FAIXA,**FAIXA_GESTOS},mao=MAO,ombro=OMBRO,focinho=FOCINHO,cava=CAVA)
 import cabeca3d as C3
 CORES=dict(kitten=['original','black','white','ginger','tabby','calico'],wolf=['original','black','white','sand','brown'],capybara=['original','chocolate','sand','ash','ivory'])
 C=lambda a:[v/100 for v in a]
