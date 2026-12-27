@@ -1,7 +1,7 @@
 'use strict';
 // Roupa em todas as poses, no aplicativo real (Chromium, celular emulado, sem rede, dados FICTÍCIOS). NODE_PATH=$(npm root -g)
 //   node equipe/testes/navegador/pet-poses-414/pet-poses-chrome.cjs [pacote.agenda.json] [--so=poses,manter,...] [--especie=wolf] [--telas=pasta]
-// --especie vale para `toque`, `gestos`, `moldes`, `pecas` e `igual`, que são as demoradas: dá para rodar uma por processo.
+// --especie vale para `toque`, `gestos`, `moldes`, `pecas`, `acabamento` e `igual`, que são as demoradas: dá para rodar uma por processo.
 // Sem pacote, monta as páginas a partir das fontes.
 const fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib'), RAIZ = path.resolve(__dirname, '../../../..');
 const P = require(path.join(RAIZ, 'tools/pet-jogavel/prova/abrir.cjs')), A = require(path.join(RAIZ, 'tools/pets-3d/prova/artes.cjs')), L = require(path.join(RAIZ, 'equipe/canonico/lib.cjs')), args = process.argv.slice(2);
@@ -75,6 +75,12 @@ const provas = {
     const ruins = (f, l = ks) => l.filter(k => !f(o[k], k)).map(k => k + ' ' + JSON.stringify(o[k])); let l = ruins(q => q.medalha > .85); ver(`${ks.length} moldes: a medalha aparece inteira`, ks.length > 30 && !l.length, l); const livres = ks.filter(k => !erguida(k));
     for (const [n, nome] of [['camiseta', 'na camiseta'], ['regata', 'na regata']]) { l = ruins(q => q[n].inteiro || q[n].nada, livres); ver(`${livres.length} moldes: o halter ${nome} nunca sai cortado`, !l.length, l); const liso = [...new Set(livres.filter(k => o[k][n].nada).map(k => k.split('/').filter((_, i) => i !== 2).join('/')))]; ver(`halter ${nome}: só falta onde o peito não aparece`, liso.every(k => /^(kitten\/\w+\/rest|capybara\/baby\/play)$/.test(k)), liso); }
     l = ruins((q, k) => q.lasca < (/^kitten.*rest$/.test(k) ? 18 : 7)); ver('o cachecol acaba no contorno do peito', !l.length, l); // no gato enrolado ele termina em bisel, embaixo da bochecha
+  },
+  // acabamento em todos os moldes das poses: chapéu atrás da orelha sem pedaço solto do outro lado dela, e sombra dos óculos que se desfaz em vez de acabar em linha reta
+  async acabamento(nav, ver) {
+    const R = require(path.join(RAIZ, 'tools/pets-3d/app/empacota.cjs')).rigs(), ks = Object.keys(R).filter(k => k.split('/').length === 4 && sua(k.split('/')[0])), c = await nav.newContext(), o = {};
+    await Promise.all([0, 1].map(async v => { const p = await c.newPage(); await p.setContent('<!doctype html>'); await p.addScriptTag({content: abre(NOVAS)}); await p.addScriptTag({path: path.join(__dirname, 'pecas-pagina.js')}); for (const k of ks.filter((_, i) => i % 2 === v)) o[k] = await p.evaluate(([k, uri]) => acabamentoNoMolde(k, uri), [k, A.retrato(k)]); await p.close(); })); await c.close(); if (args.includes('--medidas')) for (const k of ks) console.log(k, JSON.stringify(o[k]));
+    const ruins = f => ks.filter(k => !f(o[k], k)).map(k => k + ' ' + JSON.stringify(o[k])); let l = ruins(q => Object.values(q.solto).every(a => a < .01)); ver(`${ks.length} moldes, quatro chapéus: nenhum pedaço solto do outro lado da orelha`, ks.length > 30 && !l.length, l); l = ruins((q, k) => q.risco < (/^wolf.*afago$/.test(k) ? 30 : k.startsWith('wolf') ? 22 : 10)); ver('a sombra dos óculos não acaba em linha reta', !l.length, l); // com o corte reto eram 19 ou mais na capivara, 34 no lobo e 47 no gato; no lobo de focinho erguido, o focinho passa na frente e esconde parte da sombra
   },
   // painel do professor: o mesmo resultado
   async professor(nav, ver) {

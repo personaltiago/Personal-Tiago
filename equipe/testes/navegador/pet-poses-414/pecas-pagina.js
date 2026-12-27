@@ -13,3 +13,14 @@ window.pecasNoMolde = async (k, uri) => {
   D = await camada({neck: 'scarf'}); let lasca = 0; for (let x = Math.ceil((rig.g3[0] + .08) * n); x < n; x++) { let t = 0; for (let y = 0; y < n; y++) if (D[(y * n + x) * 4 + 3] > 70 && D[(y * n + x) * 4 + 1] > 60) t++; if (t && t < 10) lasca++; }
   return {medalha, camiseta: await halter('shirt'), regata: await halter('tank'), lasca};
 };
+// Cena `acabamento`: `solto` é o maior pedaço de chapéu separado do resto (em relação ao chapéu inteiro); `risco`, quantos pontos da sombra dos óculos acabam de repente, sem se desfazer, longe do contorno do pet.
+window.acabamentoNoMolde = async (k, uri) => {
+  const J = AP_PET_BRINCAR, n = 512, alto = 96, N = n * (n + alto), img = await J.carrega(uri), rig = J.rigs[k], tela = f => { const c = document.createElement('canvas'); c.width = n; c.height = n + alto; const g = c.getContext('2d', {willReadFrequently: true}); f(g); return g.getImageData(0, 0, n, n + alto).data; };
+  const camada = async usa => { const l = []; for (const q of await J.camada.gera({img, rig, chave: k, usa, cor: '#b5ed43', cores: {}, figuras: J.figuras})) l.push([await J.carrega(q.uri), q]); return tela(g => { for (const [m, q] of l) g.drawImage(m, q.x * n, q.y * n + alto, q.w * n, q.h * n); }); };
+  const solto = {}; for (const chapeu of ['straw', 'cap', 'beanie', 'crown']) {
+    const D = await camada({head: chapeu}), V = new Uint8Array(N), areas = [0]; for (let i = 0; i < N; i++) if (!V[i] && D[i * 4 + 3] > 40) { const f = [i]; V[i] = 1; let a = 0; while (f.length) { const j = f.pop(), x = j % n; if (Math.max(D[j * 4], D[j * 4 + 1], D[j * 4 + 2]) >= 60) a++; /* sombra não é pedaço de chapéu */ for (const q of [x ? j - 1 : -1, x < n - 1 ? j + 1 : -1, j - n, j + n]) if (q >= 0 && q < N && !V[q] && D[q * 4 + 3] > 40) { V[q] = 1; f.push(q); } } areas.push(a); }
+    areas.sort((p, q) => q - p); solto[chapeu] = +(areas[1] / areas[0]).toFixed(4);
+  }
+  const D = await camada({face: 'glasses'}), pet = tela(g => g.drawImage(img, 0, alto, n, n)); let risco = 0; for (let y = 6; y < n + alto - 6; y++) for (let x = 6; x < n - 6; x++) { const i = y * n + x, a = D[i * 4 + 3]; if (a < 20 || a > 60 || Math.max(D[i * 4], D[i * 4 + 1], D[i * 4 + 2]) >= 60) continue; if ([-6 * n, 6 * n, -6, 6].some(d => pet[(i + d) * 4 + 3] < 250)) continue; if ([-2 * n, 2 * n, -2, 2].some(d => D[(i + d) * 4 + 3] <= 2)) risco++; }
+  return {solto, risco};
+};

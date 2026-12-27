@@ -183,7 +183,7 @@ const CADEIA = [
   ['1.12.413', 'AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json', '5d6f48428a50e52b56342921f3d572ecd91baad4b4780779b4a3895fa92b002d', 'main'],
   // Gerado pelo Claude (27/12/2026, tools/gerar-414.cjs): a referência 1.12.413 com a roupa do pet nas outras poses do cartão e o óculos da capivara adulta refeito.
   // Pacote completo porque o site dos alunos só publica pacote completo. Só index.html e cadastro.html mudam. Proposta para o Tiago revisar.
-  ['1.12.414', 'AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json', '7c27052cc8ea671d705626c43575e3281dea1af4c460d7bba307bfd26c8eb99d', 'main'],
+  ['1.12.414', 'AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json', '0de379c9dbdd68d7a89e7581077cef53ec27cc33ac2d6f367824b82e92e412a6', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
