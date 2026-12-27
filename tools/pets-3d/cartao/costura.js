@@ -106,7 +106,7 @@ const AP_PET_COSTURA = (() => {
         D[i] = (D[i] * ap * kf + limita(R, 0, 255) * kp) / t; D[i + 1] = (D[i + 1] * ap * kf + limita(V, 0, 255) * kp) / t; D[i + 2] = (D[i + 2] * ap * kf + limita(Z, 0, 255) * kp) / t; D[i + 3] = a * 255;
       }
       sg.putImageData(I, ax + x0 - ox, ay + y0 - oy); if (pg) pg.putImageData(J, ax + x0 - ox, ay + y0 - oy);
-      if (mod.capuz && k === 'CO') for (const g of pg ? [sg, pg] : [sg]) cordoes(g, ax - ox, ay - oy);
+      if (mod.capuz && k === 'CO' && !v.peito) for (const g of pg ? [sg, pg] : [sg]) cordoes(g, ax - ox, ay - oy);
     };
     const cordoes = (sg, dx, dy) => { // dois cordões com ponteira metálica saindo do capuz
       const P = s => { const t = limita(s / G.comp, 0, 1) * (gola.length - 1), i = Math.min(gola.length - 2, Math.floor(t)), f = t - i; return [mistura(gola[i][0], gola[i + 1][0], f), mistura(gola[i][1], gola[i + 1][1], f)]; }; sg.save(); sg.lineCap = 'round';

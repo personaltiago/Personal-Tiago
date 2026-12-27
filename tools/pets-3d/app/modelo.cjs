@@ -35,6 +35,8 @@ module.exports = function (t) {
   // cor do pano: "peça:cor"; sem cor, volta à de fábrica. Não custa nada
   t = troca(t, 'if(s==="name"){', 'if(s==="dye"){const[d,g]=String(i||"").split(":");return!f.find(m=>m.id===d)?.dye||!e.owned.includes(d)||g&&!I.some(m=>m.id===g)?{ok:!1,error:"Escolha uma peça sua e uma cor da lista."}:(g?e.dyes[d]=g:delete e.dyes[d],{ok:!0,state:e})}if(s==="name"){');
   t = troca(t, 'q.APMascotModel=Object.freeze({catalog:f,', 'q.APMascotModel=Object.freeze({catalog:f,dyes:I,');
+  // 1.12.414: a roupa aparece em todas as poses; o aviso de que só aparecia na original sai
+  t = troca(t, 'function Y(a){return a.poses[a.species]&&V.some(r=>a.equipped[r])?" A roupa aparece na pose original e ao brincar.":""}', 'function Y(){return""}');
   return t;
 };
 Object.assign(module.exports, {NOVOS, PANOS, CORES});

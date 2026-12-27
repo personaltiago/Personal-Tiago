@@ -45,14 +45,15 @@
   }
 
   // ---- roupa por cima da ilustração parada --------------------------------------------------------------------------
-  // Só na pose original. As duas partes (corpo e cabeça) são geradas uma vez por combinação de pet, fase, pelagem e roupa, e ficam guardadas.
+  // Em todas as poses: cada ilustração tem o seu molde. As duas partes (corpo e cabeça) são geradas uma vez por combinação de pet, fase, pelagem, pose e roupa, e ficam guardadas.
   const prontas = new Map(); let fazendo = null, recusada = '', espera = 0;
   const inteira = c => !!c && typeof c.k === 'string' && Array.isArray(c.l) && c.l.length > 0 && c.l.every(p => ['corpo', 'cabeca'].includes(p?.parte) && ['x', 'y', 'w', 'h'].every(i => Number.isFinite(p[i]) && Math.abs(p[i]) <= 1.3) && /^data:image\/(?:webp|png);base64,[A-Za-z0-9+/=]+$/.test(p.uri || ''));
   const tons = e => { const r = {}; for (const l of LUGARES) { const i = e.equipped?.[l], t = i && M.dyes.find(t => t.id === e.dyes?.[i]); if (t) r[i] = t.hex; } return r; }; // peça vestida → cor escolhida para ela
+  const molde = e => { const p = M.pose(e).id; return [e.species, M.phase(e.xp).id, M.color(e).id, ...(p === 'default' ? [] : [p])].join('/'); };
   function chave(e) {
-    const u = e?.equipped || {}; if (!e?.species || !LUGARES.some(l => u[l]) || M.pose(e).id !== 'default') return '';
+    const u = e?.equipped || {}; if (!e?.species || !LUGARES.some(l => u[l])) return '';
     const tom = tons(e); // a cor do aplicativo só entra na chave quando alguma peça a usa
-    return ['2', e.species, M.phase(e.xp).id, M.color(e).id, ...LUGARES.map(l => u[l] ? u[l] + (tom[u[l]] || '') : '-'), u.head === 'band' && !tom.band || ['shirt', 'hoodie'].includes(u.body) && !tom[u.body] ? cor() || '?' : ''].join('|');
+    return ['3', molde(e), ...LUGARES.map(l => u[l] ? u[l] + (tom[u[l]] || '') : '-'), u.head === 'band' && !tom.band || ['shirt', 'hoodie'].includes(u.body) && !tom[u.body] ? cor() || '?' : ''].join('|');
   }
   function camada(e) {
     const id = dono(), k = chave(e); if (!k || !id) return null;
@@ -64,7 +65,7 @@
   function prepara(id, e) { // promessa só quando há uma camada para fazer
     const k = chave(e); if (!k || k === recusada || prontas.get(id)?.k === k) return null; if (fazendo?.k === k && fazendo.id === id) return fazendo.p;
     const p = (async () => {
-      const J = await carrega(), qual = [e.species, M.phase(e.xp).id, M.color(e).id].join('/'), img = await J.carrega(w.APMascotArt.portrait({...e, poses: {}}));
+      const J = await carrega(), qual = molde(e), img = await J.carrega(w.APMascotArt.portrait(e));
       const c = {k, l: await J.camada.gera({img, rig: J.rigs[qual], chave: qual, usa: e.equipped, cor: cor() || '#b5ed43', cores: tons(e), figuras: J.figuras})}; if (!inteira(c)) throw Error('camada');
       prontas.set(id, c); if (folga(JSON.stringify(c).length)) grava(ROUPA, id, c); if (dono() === id) atualiza();
     })().catch(() => { recusada = k; }).finally(() => { fazendo = null; });
@@ -72,7 +73,7 @@
   }
   // raiz: cartão da tela inicial ou palco da janela do pet, logo depois de desenhado
   function cartao(raiz, e) {
-    if (!raiz) return; acompanha();
+    if (!raiz) return; acompanha(); segue(raiz, e);
     const foto = raiz.querySelector('image[data-mascot-photo]'), c = foto ? camada(e) : null, velhas = [...raiz.querySelectorAll('image[data-pet-roupa]')], tom = cor();
     if (!c || velhas.length !== c.l.length || velhas.some(v => v.dataset.petRoupa !== c.k)) {
       velhas.forEach(v => v.remove());
@@ -101,6 +102,19 @@
       poe();
       return {...m, retarget(q) { de = agora(); para = alvo(q); t0 = performance.now(); if (calmo) poe(); return m.retarget(q); }, dispose() { cancelAnimationFrame(quadro); base ? n.setAttribute('transform', base) : n.removeAttribute('transform'); m.dispose(); }};
     }});
+  }
+  // Nas outras poses, o lobo gira a cabeça por um caminho fechado do aplicativo. O giro de cada quadro é lido do próprio desenho (as duas medidas que ele manda à placa de vídeo) e vale para o chapéu.
+  const seguidos = new WeakMap();
+  function segue(raiz, e) {
+    if (seguidos.has(raiz)) return void seguidos.set(raiz, e); seguidos.set(raiz, e); let solta = null;
+    new MutationObserver(() => {
+      const g = raiz.querySelector('[data-pet-local-motion]'), p = seguidos.get(raiz); if (solta && !solta.g.isConnected) solta();
+      if (!g || solta?.g === g || p?.species !== 'wolf' || w.APWolfFace?.supports?.(p) || g.dataset.petRenderer !== 'webgl') return;
+      const r = w.APMascotCuriosityMotion?.region?.(p, g.dataset.petLocalMotion), n = g.parentNode.querySelector('[data-pet-parte=cabeca]'), t = g.querySelector('canvas')?.getContext('webgl'); if (!r || !n || !t || g.dataset.petLocalMotion === 'ear') return;
+      const base = n.getAttribute('transform') || '', px = 320 * r.x, py = Math.min(320 * (r.y + r.ry), 256), fim = Math.min(320 * (r.y + .95 * r.ry), 256), peso = Math.min(1, (fim - Math.min(320 * (r.y + .45 * r.ry), fim - 20)) / (288 * r.ry)), manda = t.uniform2f;
+      t.uniform2f = (l, a, y) => { n.setAttribute('transform', `${base} translate(0 ${(y * peso).toFixed(3)}) rotate(${(a * peso * 180 / Math.PI).toFixed(3)} ${px.toFixed(2)} ${py.toFixed(2)})`); manda.call(t, l, a, y); };
+      solta = () => { solta = null; base ? n.setAttribute('transform', base) : n.removeAttribute('transform'); }; solta.g = g;
+    }).observe(raiz, {childList: true, subtree: true});
   }
   function atualiza() {
     const cartoes = [document.getElementById('apMascotHome'), document.getElementById('apPreviewTeacher')?.contentDocument?.getElementById('apTeacherMascotOpen')];
@@ -134,11 +148,10 @@
         cuidado: () => le(CUIDADO, id), guardar: c => grava(CUIDADO, id, c),
         aplicar(l) {
           if (quem()?.storageId !== id) return {ok: false, error: 'Sua conta mudou. Abra de novo.'};
-          let s = estado(), r = {ok: false}, aviso = ''; const t = Date.now(), usa = (a, i) => { r = M.change(s, a, i, t); if (r.ok) s = r.state; return r.ok; };
+          let s = estado(), r = {ok: false}; const t = Date.now(), usa = (a, i) => { r = M.change(s, a, i, t); if (r.ok) s = r.state; return r.ok; };
           for (const [a, i] of l) if (!usa(a, i)) return r;
-          if (l.some(([a, i]) => a === 'use' && LUGARES.includes(M.catalog.find(c => c.id === i)?.kind)) && M.pose(s).id !== 'default' && usa('pose', 'default')) aviso = 'No início do app ele volta à pose original para mostrar a roupa.';
           if (!salva(s)) return {ok: false, error: 'Não foi possível salvar. Nada foi gasto.'};
-          anota(id, s); return {ok: true, state: s, aviso};
+          anota(id, s); return {ok: true, state: s};
         },
         vestiu() { const p = prepara(id, estado()); atualiza(); return p; },
         fechou() { solta(); larga(); atualiza(); if (raiz?.isConnected) raiz.querySelector('.ap-habitat-play')?.focus({preventScroll: true}); }

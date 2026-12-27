@@ -1,0 +1,38 @@
+{
+  "versao": "1.12.414",
+  "sequencia": 520,
+  "titulo": "Roupa do pet em todas as poses",
+  "base": {
+    "referencia": "pacote-1-12-413-pet-em-3d",
+    "impressao": "740e08d76a1505a3a7dd10084896a777b4052ab88ff10b2161c5e64c5f11bb0c"
+  },
+  "pedido": "Tiago, 26/12/2026, com quatro imagens do aplicativo: \"Olha ficou muito bom o único problema é na capivara adulta o óculos não encaixa direito na cara dela você só tem que ajustar isso e as outras poses deles não tá funcionando não tá ficando com roupinha também aí tem que analisar isso aí colocar as roupinhas fazer as pose com roupinha\".",
+  "aprovado_por": "Tiago pediu a mudança em 26/12/2026. O pacote é para revisar: falta o aval visual dele. Mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.",
+  "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações não mudam; a roupa é uma camada por cima. Carinho e bravo continuam sem roupa durante o instante da animação, porque são outros desenhos. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro.",
+  "gerador": "tools/gerar-414.cjs sobre a referência 1.12.413/519",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-student-mascot-model",
+      "antes": "7f9569ed5c9da5a7a712cf9fea8aac3ecdfab0f1933a067928bfeedc240999c0",
+      "depois": "108e803a8941c2d7f29c060c776945fe266ef1238f1e012ea4e73f2c5421b3d4",
+      "motivo": "Sai só a frase \"A roupa aparece na pose original e ao brincar.\", que deixou de ser verdade. Nenhum item, preço, fase, pose, pelagem, compra ou dado do pet muda."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-pet-jogo",
+      "antes": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97",
+      "depois": "3953d3a5d50645219c7f29f677e61aa1338c4acfa235ab7fb56b95b3e4072727",
+      "motivo": "O cartão da tela inicial e a janela do pet vestem a roupa em qualquer pose, com o molde daquela ilustração; antes, só na original. Vestir uma peça dentro do jogo deixa de trocar a pose escolhida pela original. A camada de roupa guardada no aparelho é refeita uma vez."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-jogo-runtime",
+      "antes": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
+      "depois": "8f7ed70788d9139325a7c39c74d31fe4e01b4b499eaf3b91140288aa519fd680",
+      "motivo": "Bloco inerte (dados comprimidos). Entram os moldes das 19 ilustrações de pose em todas as pelagens (100 no total) e a meia que acompanha cada pé. Na capivara adulta, os dois óculos têm figura nova, com a armação em volta da testa, e a faixa sobe um pouco para não cobrir as lentes. O jogo em 3D e a roupa do cartão na pose original dos outros pets saem iguais (conferido no teste)."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

@@ -20,11 +20,11 @@ const AP_PET_CAMADA = (() => {
   async function gera(p) {
     const c = M.tela(S, S + T), G = AP_PET_GL.criar(c, true), partes = []; if (!G) return partes;
     try {
-      const fecha = (c, parte = 'corpo') => { const q = recorta(c); if (q) partes.push({parte, ...q}); }, corpo = M.montar(p.img, p.rig), pose = M.poseNova(), v = R.vista(p.chave), r = p.rig, tem = !!K.MODELOS[p.usa.body], cores = p.cores || {};
+      const fecha = (c, parte = 'corpo') => { const q = recorta(c); if (q) partes.push({parte, ...q}); }, corpo = M.montar(p.img, p.rig), pose = M.poseNova(), r = p.rig, tem = !!K.MODELOS[p.usa.body], cores = p.cores || {};
       const novas = p.usa.back || p.usa.feet ? M.tela(S, S + T) : null; if (novas) { const g = novas.getContext('2d', {willReadFrequently: true}); if (p.usa.feet && N.PECAS[p.usa.feet]) g.drawImage(N.meias(corpo, cores[p.usa.feet], p.chave.split('/').slice(0, 2).join('/')), 0, T); if (p.usa.back && N.PECAS[p.usa.back]) g.drawImage(N.capa(corpo, p.chave, cores[p.usa.back], !p.usa.neck && p.usa.body !== 'hoodie'), 0, T); }
       let soma = null; for (const [parte, lugares, so] of [['corpo', novas ? [] : ['neck'], 1], ...(novas ? [['corpo', ['neck']]] : []), ['cabeca', ['face', 'head']]]) { // a capa fica por cima da camiseta e por baixo do que vai no pescoço
         corpo.pecas = []; let pele = corpo.atlas, pano = true;
-        for (const l of lugares) { const id = p.usa[l]; if (!id || !p.figuras.pecas[id] || !R.PECA[id]) continue; const a = R.encaixa(corpo, p.chave, id, await figura(p, id, v), p.img); a.cor = rgb(cores[id] || p.cor); a.tex = G.textura(a.img, false); corpo.pecas.push(a); }
+        for (const l of lugares) { const id = p.usa[l]; if (!id || !p.figuras.pecas[id] || !R.PECA[id]) continue; const a = R.encaixa(corpo, p.chave, id, await figura(p, id, R.vista(p.chave, id)), p.img); a.cor = rgb(cores[id] || p.cor); a.tex = G.textura(a.img, false); corpo.pecas.push(a); }
         if (so && tem) { const t = M.tela(pele.width, pele.height); pele = K.veste(corpo, p.img, p.chave, p.usa.body, p.cor, t, cores[p.usa.body], p.usa.body === 'tank' && !!p.usa.neck); pano = G.textura(t, false); } else if (!corpo.pecas.length) { if (so && novas) { soma = novas; if (!p.usa.neck) fecha(soma); } continue; }
         M.posar(corpo, pose); G.tamanho(S, S + T, 1); G.limpa(0, 0, 0, 0); G.pet(corpo, G.textura(pele, false), {x: r.meio * S, y: r.chao * S + T, escala: S, vira: r.lado}, pose, undefined, null, null, pano);
         if (novas && parte === 'corpo') { const t = M.tela(S, S + T), g = t.getContext('2d', {willReadFrequently: true}); if (soma) g.drawImage(soma, 0, 0); g.drawImage(c, 0, 0); if (so) g.drawImage(novas, 0, 0); soma = t; if (!so || !p.usa.neck) fecha(soma); continue; }

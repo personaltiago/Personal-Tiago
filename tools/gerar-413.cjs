@@ -2,6 +2,7 @@
 // Gera o pacote completo 1.12.413/519 (sem assinatura): a REFERÊNCIA 1.12.412/518 com o pet do jogo em 3D (tools/pets-3d/app/aplica.cjs).
 // É pacote completo porque nasce um bloco (ap-pet-corpos em cadastro.html), que uma correção por área não cria, e porque o site dos alunos só
 // publica pacote completo. Mudam só index.html (ap-pet-jogo e ap-student-mascot-model) e cadastro.html; professor.html e avaliacoes.html saem iguais.
+// Histórico: a pasta tools/pets-3d já seguiu para a 1.12.414. Para refazer ou conferir este arquivo, use as fontes do commit 2d0ad60.
 // Uso: node tools/gerar-413.cjs [--conferir]
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const L = require('../equipe/canonico/lib.cjs'), {aplica} = require('./pets-3d/app/aplica.cjs');

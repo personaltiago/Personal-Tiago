@@ -124,6 +124,7 @@
   "AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2163,6 +2164,23 @@
     "publicado": "não: o site dos alunos continua na 1.12.402. Eles recebem quando o Tiago publicar, depois de instalar e testar.",
     "instalado": "não: ainda sem confirmação do Tiago.",
     "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.414",
+   "sequencia": 520,
+   "arquivo": "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
+   "sha256": "d8873bc7faedab8931d5d19a71fc86422009767cc4758259ceadd5366cabeb36",
+   "origem": "main",
+   "titulo": "Roupa do pet em todas as poses",
+   "status": {
+    "proposto": "sim: Claude, 27/12/2026, pacote completo 1.12.414/520 montado da referência 1.12.413/519. No cartão da tela inicial, as peças de vestir aparecem também nas 19 outras poses (100 variações de pelagem), vestir não troca mais a pose, e o óculos e a faixa da capivara adulta foram refeitos para acompanhar o rosto. Mudam ap-student-mascot-model e ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); professor.html e avaliacoes.html não mudam. SHA-256 d8873bc7faedab8931d5d19a71fc86422009767cc4758259ceadd5366cabeb36.",
+    "aprovado": "não: aguarda o Tiago.",
+    "assinado": "não.",
+    "publicado": "não: o site dos alunos continua na 1.12.402.",
+    "instalado": "não.",
+    "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
    }
   }
  ],
@@ -11056,6 +11074,40 @@
    ],
    "depende_de": [
     "pacote-1-12-412-brincar-com-o-pet"
+   ]
+  },
+  {
+   "id": "pacote-1-12-414-roupa-do-pet-em-todas-as-poses",
+   "titulo": "Roupa do pet em todas as poses",
+   "tipo": "pacote-completo",
+   "versao": "1.12.414",
+   "sequencia": 520,
+   "arquivo": "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-mascot-model",
+     "area": "pets",
+     "antes": "7f9569ed5c9da5a7a712cf9fea8aac3ecdfab0f1933a067928bfeedc240999c0",
+     "depois": "108e803a8941c2d7f29c060c776945fe266ef1238f1e012ea4e73f2c5421b3d4"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-pet-jogo",
+     "area": "geral",
+     "antes": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97",
+     "depois": "3953d3a5d50645219c7f29f677e61aa1338c4acfa235ab7fb56b95b3e4072727"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-pet-jogo-runtime",
+     "area": "geral",
+     "antes": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
+     "depois": "8f7ed70788d9139325a7c39c74d31fe4e01b4b499eaf3b91140288aa519fd680"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-413-pet-em-3d"
    ]
   }
  ],
