@@ -2,51 +2,71 @@
 
 ![As três cenas que o Tiago mandou, com o pacote novo: capivara adulta em pé, lobo preto sentado e capivara adulta sentada](2026-12-27-claude-pet-roupa-nas-poses.webp)
 
-Pacote `AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json`, SHA-256 `21a7d188be90fe1d9dc7e1370c13b29e5ee6559e17829aedbbb321a0dd7ce230`, 24.607.250 bytes (limite 25.165.824; folga de 0,56 MB). Rascunho: não mesclado, não assinado, não instalado.
+Pacote `AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json`, SHA-256 `0de379c9dbdd68d7a89e7581077cef53ec27cc33ac2d6f367824b82e92e412a6`, 24.678.419 bytes (limite 25.165.824; folga de 0,49 MB). Rascunho: não mesclado, não assinado, não instalado.
 
 ## O que o Tiago pediu e o que mudou
 | Pedido | O que mudou |
 |---|---|
 | “o óculos não encaixa direito na cara dela” (capivara adulta) | Os dois óculos ganharam uma vista própria para o focinho largo: a lente de cá fica em cima do olho e a de lá, mais estreita, inteira na beira do rosto. Vale nas quatro ilustrações e nas cinco pelagens da adulta. |
-| “as outras poses […] não tá ficando com roupinha” | As 17 peças aparecem nas 19 outras poses, em 100 variações de pelagem. |
+| “as outras poses […] não tá ficando com roupinha” | As 17 peças aparecem nas 19 outras poses e nos 12 desenhos que o lobo e o gato sentados usam por instantes no carinho e no toque: 31 desenhos, 166 variações de pelagem, cada uma com o próprio molde. |
 | “fazer as pose com roupinha” | Vestir não devolve mais o pet à pose original. A frase da loja que dizia isso saiu. |
 
 A faixa da capivara passou a sair de baixo da orelha e a acompanhar a testa, medida em cada desenho; antes ela passava por cima da testa em algumas poses. Junto com óculos, nada da armação aparece acima dela.
 
 ## O que não mudou
-As ilustrações, a tela de brincar em 3D, preços, moedas, dado salvo, `professor.html`, `avaliacoes.html` e tudo fora do pet. Na pose original, de 384 camadas de roupa comparadas com as da 1.12.413, mudam só as 10 da capivara adulta com óculos.
+As ilustrações, a tela de brincar em 3D, preços, moedas, dado salvo, `professor.html`, `avaliacoes.html` e tudo fora do pet. Na pose original, de 528 camadas de roupa comparadas com as da 1.12.413, mudam só as 10 da capivara adulta com óculos ou faixa.
 
-## Defeitos corrigidos no caminho
+## Carinho e toque
+Quando o lobo ou o gato **sentado** recebe um carinho ou um toque, o aplicativo troca a ilustração por instantes (1,5 e 1 segundo). A roupa troca junto. O carinho entra e sai esmaecendo, e o relógio dessa animação no Safari não coincide com o da página: com tempos iguais, a roupa chegava 26 ms atrasada. Por isso ela copia, a cada quadro, a opacidade do próprio desenho. Numa gravação da tela do motor do Safari, a roupa mais apagada no meio da troca fica entre 51% e 55% (43% com 26 ms de lentidão simulada): não há quadro sem roupa.
+
+## Defeitos achados e corrigidos na auditoria
+As 17 peças foram vistas, ampliadas, nos 31 desenhos.
+- **Medalha, lenço e cachecol** sumiam atrás da perna da frente nas poses de lado: agora caem por cima dela. A ponta do cachecol acaba no contorno do peito, sem lasca na bochecha.
+- **Halter da camiseta e da regata** saía cortado: agora aparece inteiro ou não aparece (capivara filhote espreguiçando e gato enrolado, em que o peito não se vê). A regata ganhou cava.
+- **Chapéus:** a orelha só os esconde onde existe orelha, então sumiu a fresta de fundo entre ela e o gorro; saíram as pontas de aba e as pérolas que sobravam soltas do outro lado.
+- **Sombras** do chapéu, dos óculos e do cachecol se desfazem em vez de acabar em linha reta, o que aparecia no pelo branco.
+- **Gravata** da capivara adulta sem a alça que aparecia acima do laço; **laço** da orelha sem tampar o olho dela espreguiçando; **faixa** do lobo adulto sentado sem tampar as lentes.
 - **Lobo nas outras poses:** ao olhar para um ponto, a cabeça girava e o chapéu ficava. Agora o giro é lido do desenho de cada quadro.
-- **Roupa refeita no meio do movimento** (raro, existe desde a 1.12.412): se o cartão refazia a roupa enquanto o pet olhava para um ponto, o chapéu ficava parado até o movimento acabar.
-- **Laço da orelha** tampava metade do olho da capivara adulta espreguiçando; **faixa do lobo adulto sentado** tampava metade das lentes.
+- **Roupa refeita no meio do movimento** (raro, existe desde a 1.12.412): o chapéu ficava parado até o movimento acabar.
+- **Balão de fala** descia sobre o chapéu depois de um carinho.
+- **Gato sentado:** saiu a ponta de tecido sobre o rabo. Quatro pelagens do gato jovem de pata erguida foram desenhadas com o rabo na frente e ganharam medida própria.
 
 ## Testes simulados
 Chromium com placa de vídeo simulada e motor do Safari no Linux, dados fictícios, sem rede. **Nenhum aparelho físico.** Todos com o pacote acima.
 
 | Prova | Rodada 1 | Rodada 2 | Rodada 3 |
 |---|---|---|---|
-| 19 poses vestidas, alinhadas e com a ilustração intacta (`pet-poses-414`, `poses`) | 57 de 57 | 57 de 57 | 57 de 57 |
-| Vestir mantém a pose, tirar limpa, painel do professor (`manter,professor`) | 10 de 10 | 10 de 10 | 10 de 10 |
-| Chapéu e óculos seguem a cabeça em todos os quadros, mesmo com a roupa refeita no meio (`toque`) | 28 de 28 | 28 de 28 | 28 de 28 |
-| Pose original igual à da 1.12.413, menos o óculos da adulta (`igual`) | 3 de 3 | 3 de 3 | 3 de 3 |
-| Cartão, contas, versão anterior, carinho e aparelho sem WebGL (`pet-jogavel-412`) | 40 de 40 | 40 de 40 | 40 de 40 |
-| Jogo em 3D: pose, roupas, camada e professor (`pet-3d-413`) | 22 de 22 | 22 de 22 | 22 de 22 |
-| Motor do Safari: jogo inteiro nos três pets | 42 de 42 | 42 de 42 | 42 de 42 |
-| Motor do Safari: cartão vestido em quatro poses | 4 de 4 | 4 de 4 | 4 de 4 |
+| 19 poses vestidas, alinhadas e com a ilustração intacta (`pet-poses-414`, `poses`) | 57 de 57 | 57 de 57 | R3 |
+| Carinho e toque do lobo e do gato sentados, com dedo de verdade: vestidos em todos os quadros (`gestos`) | 78 de 78 | 78 de 78 | R3 |
+| Chapéu e óculos seguem a cabeça em todos os quadros, mesmo com a roupa refeita no meio (`toque`) | 33 de 33 | 33 de 33 | R3 |
+| Movimento reduzido, aplicativo reaberto, roupa trocada no jogo, aparelho sem espaço, professor (`cerca`) | 14 de 14 | 14 de 14 | R3 |
+| Vestir mantém a pose, tirar limpa, painel do professor (`manter,professor`) | 10 de 10 | 10 de 10 | R3 |
+| 166 moldes: roupa sobre o corpo, sem tecido solto, tamanho parecido entre pelagens (`moldes`) | 12 de 12 | 12 de 12 | R3 |
+| 166 moldes: medalha e halter inteiros, ponta do cachecol (`pecas`) | 18 de 18 | 18 de 18 | R3 |
+| 166 moldes, quatro chapéus e óculos: sem pedaço solto nem sombra cortada (`acabamento`) | 6 de 6 | 6 de 6 | R3 |
+| Pose original igual à da 1.12.413, menos o óculos e a faixa da adulta (`igual`, 528 camadas) | 3 de 3 | 3 de 3 | R3 |
+| Cartão, contas, versão anterior, carinho e aparelho sem WebGL (`pet-jogavel-412`) | 40 de 40 | 40 de 40 | R3 |
+| Jogo em 3D: pose, roupas, camada e professor (`pet-3d-413`) | 22 de 22 | 22 de 22 | R3 |
+| Motor do Safari: jogo inteiro nos três pets | 42 de 42 | 42 de 42 | R3 |
+| Motor do Safari: cartão vestido nas poses, no carinho e no toque | 14 de 14 | 14 de 14 | R3 |
 
 O restante do jogo em 3D, que não muda nesta versão, rodou uma vez: SUITE.
 
 Obrigatórios do `CLAUDE.md` e do CI: verificador (só os três blocos autorizados mudam), autoteste 46 de 46, mecanismo real 298 verificações, oficiais Android 18 de 18, sincronização 33 de 33, funcionalidades (0 falhas, 2 avisos que já existiam), inicialização do aluno, raiz, manifesto e inventário, todos aprovados.
 
+Uma tentativa da rodada 1 foi descartada por erro meu de chamada: oito processos ao mesmo tempo em quatro núcleos. Nela, no motor do Safari, o lobo do jogo em 3D não acordou dentro do prazo do teste (13 de 14); com carga normal, passou em todas. As partes afetadas foram refeitas.
+
 ## O que ficou
-1. No instante do carinho e do bravo, o cartão usa outros desenhos do pet, que não têm molde de roupa. Ela some e volta com a pose, em cerca de 2 segundos.
-2. O gato tricolor filhote deitado já vem com a orelha de lá cortada na ilustração original. Com chapéu, o corte continua lá.
-3. Uma leitura do teste antigo do carinho falhou uma vez, numa rodada com o pacote anterior deste rascunho: o chapéu do gato filhote estava sem giro naquele instante. Mais de 70 repetições não reproduziram, e a causa **não foi provada**. A busca achou o defeito da roupa refeita no meio do movimento, que pode ou não ser a origem. O teste passou a ler todos os quadros.
+1. Nos primeiros 2 a 3 segundos depois de vestir uma peça, um carinho no lobo ou no gato sentado ainda pode mostrar o desenho sem ela: as camadas do gesto são feitas depois da camada da pose.
+2. No Safari a camada é guardada em PNG, 3 a 4 vezes mais pesada. Com muitas peças e o espaço do aparelho quase cheio, ela é refeita a cada abertura em vez de guardada.
+3. As miniaturas de pose da loja continuam mostrando o pet sem roupa.
+4. O gato tricolor filhote deitado já vem com a orelha de lá cortada na ilustração original. Com chapéu, o corte continua lá.
+5. **Na pose original, aprovada na 1.12.413 e mantida igual**, há acabamentos que as poses novas já não têm: o halter da regata da capivara filhote sai cortado pela cava, sobra uma lasca de aba do chapéu de palha ao lado da orelha em alguns pets, e a sombra dos óculos redondos acaba num risco fraco no pelo branco. Só mudam se o Tiago pedir.
+6. Uma leitura do teste antigo do carinho falhou uma vez, numa rodada com o primeiro pacote deste rascunho: o chapéu do gato filhote estava sem giro naquele instante. Mais de 70 repetições não reproduziram, e a causa **não foi provada**. A busca achou o defeito da roupa refeita no meio do movimento, que pode ou não ser a origem. O teste passou a ler todos os quadros.
 
 ## Provas que mudaram
 - `pet-jogavel-412`, cena `pose`: a regra antiga (vestir volta à pose original) vale até a 1.12.413; da 1.12.414 em diante, exige a roupa na pose e a pose mantida, que é o pedido. Cada pacote responde pela regra dele.
 - `pet-jogavel-412`, cena `carinho`: de uma leitura só, 600 ms depois do toque, para todos os quadros do movimento. Ficou mais rígida.
 - `pet-3d-413`, cena `camada`: exige que o óculos e a faixa da capivara adulta mudem e que as outras camadas continuem idênticas.
 - `pet-3d-webkit.py`: opção `poses`.
-- Nova: `pet-poses-414`. Rodada contra o pacote anterior deste rascunho, ela acusa o defeito da roupa refeita no meio do movimento, como deve.
+- Nova: `pet-poses-414`. Contra os pacotes anteriores deste rascunho ela reprova o que tinha de reprovar: roupa refeita no meio do movimento (`toque`), medalha e halter cortados (`pecas`), pedaço solto e sombra cortada (`acabamento`, nas três espécies).
