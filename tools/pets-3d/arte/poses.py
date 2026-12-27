@@ -1,4 +1,4 @@
-# Medidas das poses (poses_medidas.py) → um esqueleto por ilustração, nas 100 combinações de pose, fase e pelagem: dados/rigs-poses.json
+# Medidas das poses (poses_medidas.py) e dos gestos do sentado (gestos_medidas.py) → um esqueleto por ilustração, nas 166 combinações de desenho, fase e pelagem: dados/rigs-poses.json
 #   node arte/extrai-poses.cjs && python arte/poses.py [--so-original]      (pillow, numpy, scipy, SimpleITK)
 # A direção da cabeça e o registro das pelagens usam as mesmas contas da pose original (tools/pet-jogavel/arte/cabeca3d.py e registra.py).
 import json, math, os, sys, numpy as np
@@ -6,25 +6,28 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 AQUI=Path(__file__).resolve().parent; VELHA=AQUI/'../../pet-jogavel/arte'; sys.path[:0]=[str(VELHA),str(AQUI)]
 from poses_medidas import MEDIDAS,MEIAS,LENTES,FAIXA,TESTA,POR_COR
+from gestos_medidas import GESTOS,MEIAS_GESTOS,MAO,OMBRO,FOCINHO,FAIXA_GESTOS,LENTES_GESTOS,TESTA_GESTOS,NO_DESENHO
+MEDIDAS={**MEDIDAS,**GESTOS}; MEIAS={**MEIAS,**MEIAS_GESTOS}; TESTA={**TESTA,**TESTA_GESTOS}; EXTRAS=dict(lentes={**LENTES,**LENTES_GESTOS},faixa={**FAIXA,**FAIXA_GESTOS},mao=MAO,ombro=OMBRO,focinho=FOCINHO)
 import cabeca3d as C3
 CORES=dict(kitten=['original','black','white','ginger','tabby','calico'],wolf=['original','black','white','sand','brown'],capybara=['original','chocolate','sand','ash','ivory'])
 C=lambda a:[v/100 for v in a]
+ate=lambda a:[2*a[0]-a[2] if abs(a[0]-a[2])<4 else a[0]-4*(a[2]-a[0])/abs(a[2]-a[0]),a[1]-min(9,max(6,abs(a[3]-a[1]))),*a] # a gola e a barra começam fora do contorno
+rabo=lambda p:dict(poli=C(p),base=C(p[:2]),ponta=C(p[2:4]),comp=.3)
 def base(k):
     q=MEDIDAS[k]; o=dict(lado=1,pernas={},chao=.94,meio=.5,w=.9,h=.9)
     for n in('FF','NF','FH','NH'):
-        p=q[n]; r=dict(corte=C(p['c']),y0=min(C(p['c'])[1::2])-.10,pata=C(p['s']))
+        p=q[n]; r=dict(corte=C(p['c']),y0=p['y0']/100 if p.get('y0') else min(C(p['c'])[1::2])-.10,pata=C(p['s']))
         if p['p']: r['poli']=C(p['p'])
         else: # pata escondida: o recorte pede uma camada com algum desenho, então fica um pedacinho longe da roupa, sem meia
             x,y=(28,85) if 'cauda' in q else (11,84); r['poli']=C([x,y,x+3,y,x+3,y+3,x,y+3])
             if n[0]=='N': r['corte']=C([x,y-1,x+3,y-1])
         o['pernas'][n]=r
-    if 'cauda' in q: p=C(q['cauda']); o['cauda']=dict(poli=p,base=p[:2],ponta=p[2:4],comp=.3)
+    if 'cauda' in q: o['cauda']=rabo(q['cauda'])
     E=lambda a:[v/100 if i%5<4 else v for i,v in enumerate(a)]
     o['cabeca']=dict(c=C(q['cab'][:2]),r=C(q['cab'][2:]),pescoco=C(q['queixo']),olhos=E(q['olhos']),nariz=C(q['nariz']),boca=C(q['boca']),queixo=C(q['queixo']),orelhas=C(q['orelhas']))
-    ate=lambda a:[2*a[0]-a[2] if abs(a[0]-a[2])<4 else a[0]-4*(a[2]-a[0])/abs(a[2]-a[0]),a[1]-min(9,max(6,abs(a[3]-a[1]))),*a] # a gola e a barra começam fora do contorno
     o['meia']={n:[C(p) for p in v] for n,v in MEIAS[k].items()}
-    if k in LENTES: o['lentes']=C(LENTES[k])
-    if k in FAIXA: o['faixa']=C(FAIXA[k])
+    for m,T in EXTRAS.items():
+        if k in T: o[m]=C(T[k])
     o['v']=dict(gola=C(ate(q['gola']) if 'peito' not in q else q['gola']),barra=C(ate(q['barra']) if 'peito' not in q else q['barra']),c=[C(a) for a in q['cs']],m=[C(a) for a in q['ms']])
     if 'peito' in q: o['v']['peito']=C(q['peito'])
     o['capa']=[C(a) for a in q['capa']]; x,y,s,a=q['colar']; o['g3']=[x/100,y/100,s/100,a]
@@ -60,24 +63,30 @@ def leva(o,G):
     v=r['v']; v.update(gola=P(v['gola']),barra=P(v['barra']),c=[P(a) for a in v['c']],m=[P(a) for a in v['m']]); 
     if 'peito' in v: v['peito']=P(v['peito'])
     r['meia']={n:[P(a) for a in v] for n,v in r['meia'].items()}
-    for m in('lentes','faixa'):
+    for m in EXTRAS:
         if m in r: r[m]=P(r[m])
     r['capa']=[P(a) for a in r['capa']]; r['h3']=enc(r['h3']); r['g3']=enc(r['g3']); return r
 arred=lambda o:{k:arred(v) for k,v in o.items()} if isinstance(o,dict) else [arred(v) for v in o] if isinstance(o,(list,tuple)) else round(float(o),4) if isinstance(o,float) else o
 if __name__=='__main__':
     B={}; R={}
     for k in MEDIDAS:
-        o=base(k); o['h3'],h=cabeca(k,o); dx,dy=TESTA.get(k,(0,0)); s,a=o['h3'][2:]; o['h3'][0]+=s*(dx*math.cos(a)-dy*math.sin(a)); o['h3'][1]-=s*(dx*math.sin(a)+dy*math.cos(a)); B[k]=o; sp,po,fa=k.split('/'); R[f'{sp}/{fa}/original/{po}']=o; print(k,'guinada %.0f° inclina %.0f° giro %.0f° tamanho %.3f erro %.3f'%(*(math.degrees(h[n]) for n in('yaw','pitch','roll')),h['s'],h['custo']))
+        o=base(k); o['h3'],h=cabeca(k,o); dx,dy,*q=TESTA.get(k,(0,0)); s,a=o['h3'][2:]; o['h3'][0]+=s*(dx*math.cos(a)-dy*math.sin(a)); o['h3'][1]-=s*(dx*math.sin(a)+dy*math.cos(a)); o['h3'][2]*=q[0] if q else 1; B[k]=o; sp,po,fa=k.split('/'); R[f'{sp}/{fa}/original/{po}']=o; print(k,'guinada %.0f° inclina %.0f° giro %.0f° tamanho %.3f erro %.3f'%(*(math.degrees(h[n]) for n in('yaw','pitch','roll')),h['s'],h['custo']))
     CAMPO=AQUI/'tmp/campo-poses.npz'
     if '--so-original' not in sys.argv:
-        if CAMPO.exists() and '--campo' not in sys.argv: Z=dict(np.load(CAMPO))
-        else:
-            with ProcessPoolExecutor(4) as ex: L=list(ex.map(campo,[(k,c) for k in MEDIDAS for c in CORES[k.split('/')[0]][1:]]))
+        Z=dict(np.load(CAMPO)) if CAMPO.exists() and '--campo' not in sys.argv else {}; falta=[(k,c) for k in MEDIDAS for c in CORES[k.split('/')[0]][1:] if f'{k}/{c}'.replace('/','__') not in Z]
+        if falta: # registra só as pelagens que ainda não foram registradas (--campo refaz todas)
+            with ProcessPoolExecutor(4) as ex: L=list(ex.map(campo,falta))
             for k,c,G,a,b in L: print(k,c,'contorno fora: antes %.3f, depois %.3f'%(a,b))
-            Z={f'{k}/{c}'.replace('/','__'):G for k,c,G,_,_ in L}; np.savez_compressed(CAMPO,**Z)
+            Z.update({f'{k}/{c}'.replace('/','__'):G for k,c,G,_,_ in L}); np.savez_compressed(CAMPO,**Z)
         for k,o in B.items():
             sp,po,fa=k.split('/')
             for c in CORES[sp][1:]:
                 r=R[f'{sp}/{fa}/{c}/{po}']=leva(o,Z[f'{k}/{c}'.replace('/','__')])
                 if f'{k}/{c}' in POR_COR: r['meia']={n:[C(p) for p in v] for n,v in POR_COR[f'{k}/{c}'].items()}
+                q=NO_DESENHO.get(f'{k}/{c}',{}) # pelagem com outro desenho de corpo: vale a medida feita nela
+                if 'cauda' in q: r['cauda']=rabo(q['cauda'])
+                if 'NH' in q: r['pernas']['NH']['poli']=C(q['NH'])
+                if 'barra' in q: r['v']['barra']=C(ate(q['barra']))
+                if 'capa' in q: r['capa']=[C(a) for a in q['capa']]
+                r['meia'].update({n:[C(p) for p in v] for n,v in q.get('meias',{}).items()})
     json.dump(arred(R),open(AQUI/'../dados/rigs-poses.json','w'),separators=(',',':')); print(len(R),'esqueletos',os.path.getsize(AQUI/'../dados/rigs-poses.json'),'bytes')

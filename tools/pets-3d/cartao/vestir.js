@@ -8,7 +8,7 @@ const AP_PET_ROUPA = (() => {
     cap:    {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.06, 1.06, 0], 'kitten/baby': [-.08, -.05, 1.06, .03], wolf: [-.07, .05, 1.0, .03], 'wolf/adult': [.02, .0, .96, 0], capybara: [-.03, .08, 1.0, 0], 'capybara/baby': [-.10, .27, .96, .02], 'capybara/adult': [.03, .25, .82, .11]}},
     beanie: {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.08, 1.04, 0], 'kitten/baby': [-.08, -.07, 1.04, .03], wolf: [-.07, .03, .98, .03], 'wolf/adult': [.02, -.02, .92, 0], capybara: [-.04, .0, 1.0, 0], 'capybara/baby': [-.10, .22, .98, .02], 'capybara/adult': [.02, .30, .80, .10]}},
     crown:  {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.04, 1.05, -.05], 'kitten/baby': [-.10, -.03, 1.05, .05], wolf: [-.09, .07, 1.0, .05], 'wolf/adult': [.02, .02, 1.0, 0], capybara: [-.02, .0, 1.0, -.05], 'capybara/baby': [-.08, .14, .98, 0], 'capybara/adult': [.02, .24, .84, .10]}},
-    bow:    {onde: 'orelha', aj: {capybara: [.04, .46, .92, -.1], 'capybara/adult': [.14, .27, .72, .06], 'capybara/adult/sit': [.09, .46, .72, .06], 'capybara/adult/rest': [.10, .52, .72, 0], 'capybara/adult/play': [.21, .80, .72, -.15], 'capybara/teen/play': [.01, .66, .92, -.1], 'capybara/baby/play': [.01, .66, .92, -.1]}},
+    bow:    {onde: 'orelha', aj: {capybara: [.04, .46, .92, -.1], 'capybara/adult': [.14, .27, .72, .06], 'capybara/adult/sit': [.09, .46, .72, .06], 'capybara/adult/rest': [.10, .52, .72, 0], 'capybara/adult/play': [.21, .80, .72, -.15], 'capybara/teen/play': [.01, .66, .92, -.1], 'capybara/baby/play': [.01, .66, .92, -.1], 'wolf/teen/afago': [-.10, .26, .94, 0], 'wolf/baby/afago': [-.10, .28, .94, 0], 'kitten/adult/afago': [-.08, .30, .94, 0], 'kitten/teen/afago': [-.08, .30, .94, 0], 'kitten/baby/afago': [-.08, .30, .94, 0]}},
     shades: {onde: 'olhos', aj: {kitten: [0, 0, 1.02, 0], 'kitten/baby': [0, 0, 1.10, 0], 'wolf/baby': [0, .02, 1.10, 0], 'wolf/teen': [0, .02, 1.04, 0], capybara: [0, 0, 1, 0], 'capybara/baby': [0, 0, .94, 0]}},
     straw:  {onde: 'cabeca', orelhas: .06, aj: {kitten: [0, -.06, 1.0, 0], 'kitten/baby': [-.08, -.05, 1.0, .03], wolf: [-.07, .05, .96, .03], 'wolf/adult': [.02, .0, .92, 0], capybara: [-.03, .08, .96, 0], 'capybara/baby': [-.10, .27, .92, .02], 'capybara/adult': [.0, .24, .86, .10]}},
     glasses:{onde: 'olhos', aj: {kitten: [0, 0, 1.02, 0], 'kitten/baby': [0, 0, 1.06, 0], 'wolf/baby': [0, .02, 1.06, 0], 'wolf/teen': [0, .02, 1.02, 0], capybara: [0, 0, 1, 0], 'capybara/baby': [0, 0, .96, 0]}},
@@ -25,8 +25,12 @@ const AP_PET_ROUPA = (() => {
   const FAIXA = {original: [.605, .124, .840, .123], chocolate: [.585, .142, .826, .134], sand: [.578, .146, .820, .134], ash: [.588, .140, .830, .130], ivory: [.583, .144, .822, .132]};
   const vista = (chave, id) => (id === 'shades' || id === 'glasses') && /^capybara\/.*\/play$/.test(chave) || chave.startsWith('capybara/adult') ? 'p' : chave.startsWith('capybara') ? 'c' : 'f';
   const medida = (r, chave) => { const [esp, fase, cor, pose] = chave.split('/'); return r.faixa || !pose && esp === 'capybara' && fase === 'adult' && FAIXA[cor]; };
-  // onde a faixa medida aperta a testa: do meio do pano para cima. Os óculos não aparecem ali
-  function testa(pet, chave) { if (!medida(pet.r, chave)) return null; const q = base(pet, chave, PECA.band), c = Math.cos(q.a), z = Math.sin(q.a), L = PANO[vista(chave, 'band')], n = L.length - 1; return [...L, [L[n][0], 2], [L[0][0], 2]].map(([a, b]) => [q.x + q.s * (a * c - b * z), q.y + q.s * (a * z + b * c)]); }
+  // onde a faixa medida aperta a testa: do meio do pano para cima. Os óculos não aparecem ali (nem além da ponta de lá, quando o focinho está para cima)
+  function testa(pet, chave) { if (!medida(pet.r, chave)) return null; const q = base(pet, chave, PECA.band), c = Math.cos(q.a), z = Math.sin(q.a), L = PANO[vista(chave, 'band')], n = L.length - 1; return [...L, ...(pet.r.focinho ? [[L[n][0], -2], [3, -2], [3, 2]] : [[L[n][0], 2]]), [L[0][0], 2]].map(([a, b]) => [q.x + q.s * (a * c - b * z), q.y + q.s * (a * z + b * c)]); }
+  // de focinho para cima, a lente de lá fica atrás do focinho
+  const focinho = pet => { const f = pet.r.focinho, L = []; if (f) for (let i = 0; i < f.length; i += 2) L.push([(f[i] - pet.r.meio) * pet.r.lado, pet.r.chao - f[i + 1]]); return f && L; };
+  // na mesma cabeça erguida, a aba do chapéu termina na orelha de lá
+  const alem = pet => { if (!pet.r.focinho) return null; const x = Math.max(...pet.medidas.orelhas.map(o => o.base[0])) + .015; return [[x, -2], [3, -2], [3, 2], [x, 2]]; };
   // base do encaixe no espaço do pet: {x, y, s, a}
   function base(pet, chave, peca) {
     const r = pet.r, m = pet.medidas, [esp, fase, , pose] = chave.split('/'), aj = pose && peca.aj[esp + '/' + fase + '/' + pose] || peca.aj[esp + '/' + fase] || peca.aj[esp] || [0, 0, 1, 0], P = (u, v) => [(u - r.meio) * r.lado, r.chao - v];
@@ -54,7 +58,7 @@ const AP_PET_ROUPA = (() => {
       if (noPeito) M.pesos(P, i * 8, pos[i * 2], pos[i * 2 + 1], 'CO', null, pet.r, pet.medidas); else { P[i * 8 + 1] = 1; P[i * 8 + 5] = peca.onde === 'olhos' ? .92 : .25; }
       if (j < n && k < n) { const w = n + 1; idx.push(i, i + 1, i + w, i + 1, i + w + 1, i + w); }
     }
-    return {k: 'AC', n: tot, pos, uv, P, idx: new Uint16Array(idx), sai: new Float32Array(tot * 4), img: apara(pet, chave, peca, q, fig, fonte, comFaixa && peca.onde === 'olhos' && testa(pet, chave)), tinge: !!peca.tinge, peito: noPeito, id};
+    return {k: 'AC', n: tot, pos, uv, P, idx: new Uint16Array(idx), sai: new Float32Array(tot * 4), img: apara(pet, chave, peca, q, fig, fonte, peca.onde === 'olhos' ? [comFaixa && testa(pet, chave), focinho(pet)] : peca.onde === 'cabeca' && !peca.tinge && [alem(pet)]), tinge: !!peca.tinge, peito: noPeito, id};
   }
   // recorta a peça para o bicho: orelha na frente, sombra só onde existe pelo e pontas da coleira escondidas nos tufos
   function apara(pet, chave, peca, q, fig, fonte, some) {
@@ -67,8 +71,8 @@ const AP_PET_ROUPA = (() => {
       for (let i = 0, y = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (D[i + 3]) { const fora = 1 - S[i + 3] / 255; if (fora > .02) { const claro = Math.max(D[i], D[i + 1], D[i + 2]); if (x < haste || ponta(x)) D[i + 3] *= 1 - fora; else if (D[i + 3] < 235 && claro < 60) D[i + 3] *= 1 - fora * limita((60 - claro) / 30, 0, 1); } }
       g.putImageData(I, 0, 0);
     }
-    g.globalCompositeOperation = 'destination-out'; if (some) { g.beginPath(); some.map(X).forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.fill(); }
-    if (peca.orelhas) for (const o of contornoOrelhas(pet, chave, peca.orelhas)) { const pts = o.map(X), f = w * (chave.startsWith('capybara') ? .005 : .010); for (let k = 5; k >= 0; k--) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.lineJoin = 'round'; g.globalAlpha = k ? .30 : 1; g.lineWidth = k * f; if (k) g.stroke(); else g.fill(); } }
+    g.globalCompositeOperation = 'destination-out'; for (const L of some || []) if (L) { g.beginPath(); L.map(X).forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.fill(); }
+    if (peca.orelhas) for (const o of contornoOrelhas(pet, chave, peca.tinge && pet.r.focinho ? .34 : peca.orelhas)) { const pts = o.map(X), f = w * (chave.startsWith('capybara') ? .005 : .010); for (let k = 5; k >= 0; k--) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.lineJoin = 'round'; g.globalAlpha = k ? .30 : 1; g.lineWidth = k * f; if (k) g.stroke(); else g.fill(); } }
     return t;
   }
   // contorno aproximado das orelhas que passam na frente, a partir da ponta e da base (na capivara, só a de cá)

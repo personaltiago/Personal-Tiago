@@ -46,8 +46,8 @@ const AP_PET_NOVAS = (() => {
     const s = M.tela(S, S), f = s.getContext('2d'), al = pet.moldes.alfa, G0 = g; g = f; risco('rgba(24,14,10,.40)', 6.2 * k0, .6, 2.4); risco(`rgb(${c.map(q => q * .62 | 0)})`, 5.6 * k0, .3, .6); risco(`rgb(${c.map(q => q | 0)})`, 4.3 * k0, 0, 0); g.setLineDash([2.2, 3.2]); risco(`rgba(${c.map(q => Math.min(255, q * 1.25 + 40) | 0)},.55)`, 1.6 * k0, -.3, -.9); g.setLineDash([]);
     let b = P[0]; for (const p of P) if (Math.abs(p[0] - gx * S) < Math.abs(b[0] - gx * S)) b = p; const x = b[0], y = b[1] + desce + 1, r = 8.2 * k0, disco = (cor, q, dx = 0, dy = 0) => { g.fillStyle = cor; g.beginPath(); g.arc(x + dx, y + dy, q, 0, 7); g.fill(); };
     disco('rgba(24,14,10,.40)', r + 1.2, .8, 2.6); const m = g.createRadialGradient(x - r * .35, y - r * .5, r * .1, x, y, r); m.addColorStop(0, '#fff0b8'); m.addColorStop(.35, '#ecc04a'); m.addColorStop(1, '#a06f18'); disco(m, r); g.strokeStyle = 'rgba(110,72,12,.65)'; g.lineWidth = 1.1; g.beginPath(); g.arc(x, y, r * .66, 0, 7); g.stroke(); g.strokeStyle = 'rgba(255,240,190,.55)'; g.beginPath(); g.arc(x, y + .8, r * .66, .3, 2.6); g.stroke();
-    // some onde não há pelo: as pontas entram por trás do pescoço
-    const I = f.getImageData(0, 0, S, S), D = I.data; for (let i = 3, o = 0; o < S * S; i += 4, o++) if (D[i]) D[i] *= suave(.35, .75, le(al, o % S, o / S | 0)); f.putImageData(I, 0, 0); G0.drawImage(s, 0, 0);
+    // some onde não há pelo: as pontas entram por trás do pescoço, e a pata erguida passa na frente
+    const I = f.getImageData(0, 0, S, S), D = I.data; for (let i = 3, o = 0; o < S * S; i += 4, o++) if (D[i]) D[i] *= suave(.35, .75, le(al, o % S, o / S | 0)) * (pet.r.ombro ? 1 - suave(.25, .7, le(pet.moldes.NF, o % S, o / S | 0)) : 1); f.putImageData(I, 0, 0); G0.drawImage(s, 0, 0);
   }
 
   const ALTURA = {'kitten/baby': .92, 'kitten/teen': 1.0, 'kitten/adult': 1.02, 'wolf/baby': .90, 'wolf/teen': .98, 'wolf/adult': 1.05, 'capybara/baby': .70, 'capybara/teen': .92, 'capybara/adult': .98}; // cano, em larguras da pata
