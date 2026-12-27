@@ -64,17 +64,37 @@ const AP_PET_ROUPA = (() => {
   function apara(pet, chave, peca, q, fig, fonte, some) {
     const [a0, b0, a1, b1] = fig.b, w = fig.img.naturalWidth || fig.img.width, h = fig.img.naturalHeight || fig.img.height, t = M.tela(w, h), g = t.getContext('2d', {willReadFrequently: true}), c = Math.cos(q.a), z = Math.sin(q.a); g.drawImage(fig.img, 0, 0, w, h);
     const X = p => { const dx = (p[0] - q.x) / q.s, dy = (p[1] - q.y) / q.s, a = dx * c + dy * z, b = -dx * z + dy * c; return [(a - a0) / (a1 - a0) * w, (b1 - b) / (b1 - b0) * h]; };
-    if (fonte) {
-      const r = pet.r, O = X([(0 - r.meio) * r.lado, r.chao]), U = X([(1 - r.meio) * r.lado, r.chao]), V = X([(0 - r.meio) * r.lado, r.chao - 1]), s = M.tela(w, h), k = s.getContext('2d', {willReadFrequently: true}); k.setTransform(U[0] - O[0], U[1] - O[1], V[0] - O[0], V[1] - O[1], O[0], O[1]); k.drawImage(fonte, 0, 0, 1, 1);
+    let pelo = null; if (fonte) {
+      const r = pet.r, O = X([(0 - r.meio) * r.lado, r.chao]), U = X([(1 - r.meio) * r.lado, r.chao]), V = X([(0 - r.meio) * r.lado, r.chao - 1]), s = M.tela(w, h), k = s.getContext('2d', {willReadFrequently: true}); k.setTransform(U[0] - O[0], U[1] - O[1], V[0] - O[0], V[1] - O[1], O[0], O[1]); k.drawImage(fonte, 0, 0, 1, 1); pelo = s;
       const S = k.getImageData(0, 0, w, h).data, I = g.getImageData(0, 0, w, h), D = I.data, haste = peca.onde === 'olhos' && vista(chave, 'shades') !== 'f' ? (LENTE[vista(chave, 'shades')][0] - .36 - a0) / (a1 - a0) * w : -1;
       const ponta = x => peca.onde === 'colar' && Math.abs(x / w * (a1 - a0) + a0) > .5; // tira da coleira não passa do contorno do pelo
-      const vao = peca === PECA.medal && vista(chave) === 'p' && chave.split('/').length > 3 ? (x, y) => suave(.40, .48, x / w * (a1 - a0) + a0) * suave(-.50, -.36, b1 - y / h * (b1 - b0)) : null; // de perfil, a sombra da fita de lá acaba de repente; no pelo liso das outras poses isso vira uma mancha
-      for (let i = 0, y = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (D[i + 3]) { if (vao && D[i + 3] < 235 && Math.max(D[i], D[i + 1], D[i + 2]) < 60) D[i + 3] *= 1 - vao(x, y); const fora = 1 - S[i + 3] / 255; if (fora > .02) { const claro = Math.max(D[i], D[i + 1], D[i + 2]); if (x < haste || ponta(x)) D[i + 3] *= 1 - fora; else if (D[i + 3] < 235 && claro < 60) D[i + 3] *= 1 - fora * limita((60 - claro) / 30, 0, 1); } }
+      // de perfil, nas outras poses, o peito passa da peça e mostra o que o contorno do pescoço esconde em pé: a sombra da fita de lá, que acaba de repente, e a alça da gravata, que sai de trás do laço
+      const pose = chave.split('/').length > 3, novo = pose && vista(chave) === 'p', A = x => x / w * (a1 - a0) + a0, B = y => b1 - y / h * (b1 - b0), vao = novo && peca === PECA.medal ? (x, y) => suave(.40, .48, A(x)) * suave(-.50, -.36, B(y)) : null, alca = novo && peca === PECA.bowtie ? (x, y) => Math.max(suave(.195, .225, B(y)) * suave(.74, .78, A(x)), suave(.860, .874, A(x)) * suave(.04, .10, B(y))) : null;
+      // a figura dos óculos, do cachecol e do chapéu de palha corta a sombra na borda, e no pelo branco o corte vira um risco reto: nas outras poses a sombra se desfaz entre a peça e a borda
+      const maior = y => { let m = 0; for (let x = 0; x < w; x++) m = Math.max(m, D[(y * w + x) * 4 + 3]); return m; }, folga = (y, passo) => { if (!pose || maior(y) <= 8) return 0; let k = 1; while (k < h && maior(y + k * passo) < 235) k++; return Math.min(k, .16 * w / (a1 - a0)); }, cima = folga(0, 1), baixo = folga(h - 1, -1);
+      const borda = y => 1 - (cima ? suave(0, cima, y) : 1) * (baixo ? suave(0, baixo, h - 1 - y) : 1), tira = vao || cima || baixo ? (x, y) => 1 - (1 - (vao ? vao(x, y) : 0)) * (1 - borda(y)) : null;
+      for (let i = 0, y = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (D[i + 3]) { if (alca) D[i + 3] *= 1 - alca(x, y); if (tira && D[i + 3] < 235 && Math.max(D[i], D[i + 1], D[i + 2]) < 60) D[i + 3] *= 1 - tira(x, y); const fora = 1 - S[i + 3] / 255; if (fora > .02) { const claro = Math.max(D[i], D[i + 1], D[i + 2]); if (x < haste || ponta(x)) D[i + 3] *= 1 - fora; else if (D[i + 3] < 235 && claro < 60) D[i + 3] *= 1 - fora * limita((60 - claro) / 30, 0, 1); } }
       g.putImageData(I, 0, 0);
     }
     g.globalCompositeOperation = 'destination-out'; for (const L of some || []) if (L) { g.beginPath(); L.map(X).forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.fill(); }
-    if (peca.orelhas) for (const o of contornoOrelhas(pet, chave, peca.tinge && pet.r.focinho ? .34 : peca.orelhas)) { const pts = o.map(X), f = w * (chave.startsWith('capybara') ? .005 : .010); for (let k = 5; k >= 0; k--) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.lineJoin = 'round'; g.globalAlpha = k ? .30 : 1; g.lineWidth = k * f; if (k) g.stroke(); else g.fill(); } }
+    // nas outras poses, a orelha só esconde o chapéu onde existe orelha: o contorno dela é aproximado, e por fora dele aparecia uma fresta do fundo
+    const nova = pelo && !peca.tinge && chave.split('/').length > 3, m = nova && peca.orelhas ? M.tela(w, h) : null, e = m ? m.getContext('2d') : g;
+    if (peca.orelhas) for (const o of contornoOrelhas(pet, chave, peca.tinge && pet.r.focinho ? .34 : peca.orelhas)) { const pts = o.map(X), f = w * (chave.startsWith('capybara') ? .005 : .010); for (let k = 5; k >= 0; k--) { e.beginPath(); pts.forEach((p, i) => i ? e.lineTo(...p) : e.moveTo(...p)); e.closePath(); e.lineJoin = 'round'; e.globalAlpha = k ? .30 : 1; e.lineWidth = k * f; if (k) e.stroke(); else e.fill(); } }
+    if (m) { e.globalAlpha = 1; e.globalCompositeOperation = 'destination-in'; e.drawImage(pelo, 0, 0); g.globalAlpha = 1; g.drawImage(m, 0, 0); arremata(g, w, h, pelo, w / (a1 - a0)); }
     return t;
+  }
+  // chapéu cortado pela orelha: sai a ponta da aba (ou a pérola da coroa) que sobrou solta do outro lado, e a sombra na testa se desfaz antes do corte em vez de acabar em linha reta. u: pontos da figura por unidade da cabeça
+  function arremata(g, w, h, pelo, u) {
+    const I = g.getImageData(0, 0, w, h), D = I.data, P = pelo.getContext('2d').getImageData(0, 0, w, h).data, n = w * h, cheio = (x, y) => x >= 0 && y >= 0 && x < w && y < h, perto = (i, r, f) => { const x = i % w, y = (i - x) / w; for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (cheio(x + a, y + b) && f(i + b * w + a)) return true; return false; };
+    for (const minimo of [160, 40, 8]) { // primeiro o que só se liga por uma ponte rala; por último, a sobra quase transparente. Ilha só de sombra não é pedaço da peça
+      const de = new Uint16Array(n), area = [0], pano = [0]; for (let i = 0; i < n; i++) if (D[i * 4 + 3] > minimo && !de[i]) { const c = area.length, f = [i]; let a = 0, l = 0; de[i] = c; while (f.length) { const j = f.pop(), x = j % w, y = (j - x) / w; a++; if (Math.max(D[j * 4], D[j * 4 + 1], D[j * 4 + 2]) >= 60) l++; for (const [p, q] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) { const k = q * w + p; if (cheio(p, q) && !de[k] && D[k * 4 + 3] > minimo) { de[k] = c; f.push(k); } } } area.push(a); pano.push(l); }
+      const peca = area.indexOf(Math.max(...area)), solto = i => de[i] && de[i] !== peca && pano[de[i]]; for (let i = 0; i < n; i++) if (D[i * 4 + 3] && de[i] !== peca && perto(i, 2, solto)) D[i * 4 + 3] = 0;
+    }
+    // fora do pelo a sombra já não existe: ali não há corte a disfarçar
+    const r = Math.round(u * .09), T = new Float32Array(n), B = new Float32Array(n), passa = (de, para, tam, passo, linhas, salto) => { for (let l = 0; l < linhas; l++) { let s = 0, q = 0; const em = i => de[l * salto + i * passo]; for (let i = 0; i <= r && i < tam; i++) { s += em(i); q++; } for (let i = 0; i < tam; i++) { para[l * salto + i * passo] = s / q; if (i + r + 1 < tam) { s += em(i + r + 1); q++; } if (i - r >= 0) { s -= em(i - r); q--; } } } };
+    for (let i = 0; i < n; i++) T[i] = D[i * 4 + 3] > 8 || P[i * 4 + 3] < 128 ? 1 : 0; passa(T, B, w, 1, h, w); passa(B, T, h, w, w, 1);
+    const firme = i => D[i * 4 + 3] >= 235, sai = []; for (let i = 0; i < n; i++) if (T[i] < .92 && D[i * 4 + 3] && D[i * 4 + 3] < 235 && Math.max(D[i * 4], D[i * 4 + 1], D[i * 4 + 2]) < 60 && !perto(i, 1, firme)) sai.push(i); for (const i of sai) D[i * 4 + 3] *= suave(.5, .92, T[i]);
+    g.putImageData(I, 0, 0);
   }
   // contorno aproximado das orelhas que passam na frente, a partir da ponta e da base (na capivara, só a de cá)
   function contornoOrelhas(pet, chave, desde = .06) {
