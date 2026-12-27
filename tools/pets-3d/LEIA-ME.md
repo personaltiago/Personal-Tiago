@@ -20,9 +20,9 @@ python3 arte/cenarios.py <pasta das ilustrações> # gramado a mais e Quintal se
 node arte/casinhas.cjs                    # luz e sombra das casinhas; só se mudar a forma de uma delas (motor/casinha.js)
 node app/empacota.cjs                     # os dois .b85 do aplicativo
 node demo/monta.cjs                       # demo/pets-3d.html
-node ../gerar-413.cjs                     # o pacote (--conferir prova que o arquivo é o gerado)
+node ../gerar-414.cjs                     # o pacote (--conferir prova que o arquivo é o gerado)
 ```
-Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-413.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
+Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-414.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
 
 ## Testar
 Sem navegador, em tempo simulado:
@@ -53,7 +53,7 @@ node prova/salto.cjs capybara 1 30        # nada pula: o jogo quadro a quadro, 3
 node prova/demo.cjs bola 3 wolf           # uma parte só: gestos, vida, chamados, noite, bola, comida, roupas, loja, trocas, casas, quedas, telas, girar, casinhas, antigo, rede
 xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 prova/webkit.py 3
 ```
-Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/`.
+Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/` e, para a roupa nas outras poses do cartão, `pet-poses-414/`.
 
 `prova/foto.cjs` fotografa corpo e roupa em qualquer pose e ângulo. `prova/video.cjs` grava uma jogada quadro a quadro: o tempo do vídeo é o do jogo, não o da máquina.
 
@@ -83,3 +83,10 @@ São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, se
 3. Exportar GLB (glTF 2.0) com pesos, normais e UV, sem Draco nem Meshopt. Até 65.535 vértices.
 4. Na entrada `dados` do `palco.js`, passar o arquivo em `glb` e carregar `motor/glb.js`. A animação, a sombra e a oclusão são as mesmas.
 5. Conferir: `node prova/glb.cjs saida.png capybara_adult=capivara.glb`. `prova/blender.py` faz a ida e volta pelo Blender (`bpy`).
+
+## A roupa nas outras poses do cartão (1.12.414)
+São 19 desenhos e 100 variações de pelagem. Cada um tem um molde próprio em `dados/rigs-poses.json`, com a chave `bicho/fase/pelagem/pose`; os 48 da pose original continuam nos da 1.12.412.
+- `arte/extrai-poses.cjs` tira as ilustrações do pacote; `arte/poses_medidas.py` guarda as medidas de cada desenho (gola, barra, mangas, meias, lentes, testa); `arte/poses.py` gera os moldes e alinha as pelagens.
+- `arte/oculos_capivara.py --grava` desenha o óculos da capivara adulta, que contorna o focinho largo. Rode depois de `embala.py`.
+- Chapéu e óculos acompanham a cabeça quando o pet olha. No lobo, o giro é lido do desenho de cada quadro (`segue`, em `app/ap-pet-jogo.js`), porque o aplicativo não informa.
+- No instante do carinho e do bravo o cartão usa outros desenhos, e a roupa some até ele voltar à pose.

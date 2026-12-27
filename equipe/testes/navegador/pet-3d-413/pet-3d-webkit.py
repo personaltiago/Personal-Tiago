@@ -126,4 +126,12 @@ const[x,y]=Q.projeta([B.x,B.y,B.z]),l=[];for(let i=0;i<7;i++)l.push([x+(x>195?-1
     except RuntimeError as e:
         conferir('sem interrupção', False, e); p.foto(especie + '-falha')
     erros = [e for e in p.js('return window.__erros') if 'fetch' not in e.lower() and 'load failed' not in e.lower()]; conferir('sem erro de JavaScript', not erros, erros or ''); p.j.destroy()
+# 1.12.414 em diante: a roupa também aparece nas outras poses do cartão (só com o terceiro argumento "poses")
+if SO == 'poses':
+    for especie, xp, pose in (('wolf', 2000, 'sit'), ('capybara', 2000, 'sit'), ('kitten', 100, 'rest'), ('capybara', 900, 'play')):
+        p = Pagina()
+        p.js(ENTRA, pet={'schema': 1, 'species': especie, 'name': 'Nino', 'goal': 3, 'xp': xp, 'xpSpent': 0, 'colorShop': 1, 'coins': 740, 'colors': {}, 'poses': {especie: pose}, 'owned': ['home-yard', 'pose-%s-%s' % (especie, pose), 'cap', 'shades', 'shirt'], 'food': {},
+                         'equipped': {'home': 'home-yard', 'head': 'cap', 'face': 'shades', 'body': 'shirt'}, 'rewards': [], 'weeks': {}, 'events': [], 'messageRotation': {}, 'petRevision': 1})
+        r = p.js('await ate(()=>document.querySelectorAll("#apMascotHome image[data-pet-roupa]").length===2,30000);await dorme(500);return[APMascotModel.pose(APmascot.state()).id,[...document.querySelectorAll("#apMascotHome image[data-pet-roupa]")].map(n=>n.getAttribute("href").length),window.__erros.filter(e=>!/fetch|load failed/i.test(e))]')
+        conferir('%s, pose %s: cartão vestido' % (especie, pose), r[0] == pose and len(r[1]) == 2 and min(r[1]) > 500 and not r[2], r); p.foto('pose-%s-%s-%d' % (especie, pose, xp)); p.j.destroy()
 print('\n%d/%d' % (total - falhas, total)); sys.exit(1 if falhas else 0)

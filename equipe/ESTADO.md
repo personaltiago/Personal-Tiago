@@ -1,5 +1,16 @@
 # Agenda Personal — ESTADO
 
+## 27/12/2026 (Claude) · Pet: roupa em todas as poses e óculos da capivara adulta (1.12.414/520, para revisar)
+
+- **Pedido do Tiago**, com quatro capturas do aplicativo dele: “o óculos não encaixa direito na cara dela” (capivara adulta) e “as outras poses […] não tá ficando com roupinha […] fazer as pose com roupinha”. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
+- **Arquivo:** `AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json`, 24.605.765 bytes, SHA-256 `d8873bc7faedab8931d5d19a71fc86422009767cc4758259ceadd5366cabeb36`, gerado por `tools/gerar-414.cjs` sobre a referência 1.12.413/519. Folga para o limite de 24 MiB: 0,56 MB.
+- **O que muda no cartão da tela inicial:** as 17 peças aparecem nas 19 outras poses, em 100 variações de pelagem; vestir não devolve mais o pet à pose original; o óculos da capivara adulta contorna o rosto e a faixa dela subiu um pouco, para não encostar na lente.
+- **O que não muda:** as ilustrações, a tela de brincar em 3D, preços, moedas, dado salvo, `professor.html`, `avaliacoes.html` e tudo fora do pet. Na pose original, das 384 camadas de roupa comparadas, só mudam as 10 da capivara adulta de óculos ou faixa.
+- **Blocos:** `ap-student-mascot-model` (sai só a frase que dizia que a roupa aparece na pose original) e `ap-pet-jogo` (`index.html`); `ap-pet-jogo-runtime` (`cadastro.html`). Nenhum removido, nenhum compartilhado.
+- **Limite conhecido:** no instante do carinho e do bravo, que são outros desenhos, a roupa some até ele voltar à pose.
+- **Testes:** simulados e em navegador, com dados fictícios. Tabela e provas que mudaram em `equipe/relatorios/2026-12-27-claude-pet-roupa-nas-poses.md`. **Aparelho físico: nenhum.**
+- **Instalar (depois de assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.414. **Reverter:** instalar a 1.12.413 assinada; nada comprado se perde.
+
 ## 26/12/2026 (Claude) · Registro: pet em 3D (1.12.413/519) assinado
 
 - **#388:** aprovado pelo Tiago (“Pode mesclar tá perfeito”), mesclado (`2d0ad60`) com as quatro verificações do CI aprovadas e assinado (execução 52027038940, `conteudo-52027038940-1`, 24.523.483 bytes, SHA-256 `978705236c4aefc009ced9da63ca85509da3a3629b7fc7b77c57579d8acd6440`; sem a assinatura, idêntico ao arquivo da raiz; assinatura verificada pelo fluxo com a chave oficial). Não precisa de APK novo.
