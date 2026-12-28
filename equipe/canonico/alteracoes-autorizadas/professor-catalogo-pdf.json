@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-414-roupa-do-pet-em-todas-as-poses",
+    "impressao": "202e8b6b2798a776925f5c87e291e61393873ad8a4a6640306c5b302dd71e617"
+  },
+  "pedido": "Tiago, 28/12/2026, com a captura do botão \"Baixar catálogo\" marcado e o PDF \"Agenda-Personal-Catalogo-por-Grupo\" como modelo: essa opção \"tem q me devolver as coisas desse jeito aqui organizado tudo certinho\".",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (28/12/2026). Mesclagem aprovada por ele em 28/12/2026: \"pode mesclar o #393\" (PR #393).",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-export",
+      "antes": "540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461",
+      "depois": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
+      "motivo": "O TXT do \"Baixar catálogo\" (correção 02) dá lugar ao PDF por grupo muscular. As outras partes do bloco (baixar ficha do aluno e frequência de treinos) ficam idênticas."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

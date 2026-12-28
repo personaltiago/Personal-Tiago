@@ -2,12 +2,12 @@
 
 ## 28/12/2026 (Claude) · Pet: fim de tarde e três ambientes novos (Praia, Neve e Outono) — SÓ NA DEMONSTRAÇÃO
 
-- **Pedido do Tiago:** “pode montar o modo fim de tarde na demonstração pode montar alguns cenários novos também”. **Nenhuma versão nova:** não há pacote, PR, assinatura nem publicação para alunos. A referência continua 1.12.415/521.
+- **Pedido do Tiago:** “pode montar o modo fim de tarde na demonstração pode montar alguns cenários novos também”. **Nenhuma versão nova:** não há pacote, PR, assinatura nem publicação para alunos. A referência é a do manifesto e não muda por isto.
 - **Fim de tarde:** botão no painel da demonstração. A ilustração não é alterada; a luz vai por cima, como na noite do abajur. O sol fica atrás do pet, o contorno do pelo doura, as orelhas acendem e a sombra vem comprida para a frente. Vale em oito lugares; no Luar, que já é noite, e no Estúdio não muda nada. Com o abajur aceso é noite. Casinhas compradas ficam na contraluz e fazem sombra comprida.
 - **Ambientes novos:** Praia, Neve e Outono, modelados e renderizados aqui, sem imagem de fora (`tools/pets-3d/arte/ambientes/`). Cada chão responde de um jeito: areia salta das patas, neve cai e a pata afunda um pouco, folhas caem e voam. Não estão à venda nem na lista de ambientes do pet: só o painel os abre.
 - **Imagem:** `equipe/relatorios/2026-12-28-claude-pet-tarde-e-ambientes.webp`.
 - **Arquivos:** `tools/pets-3d/motor/{cisco,corpo,lugar,palco}.js`, `demo/{pagina.html,monta.cjs}`, `demo/miniaturas/`, `dados/ambientes/`, `arte/ambientes/`, `prova/tarde.cjs` (nova); `prova/{acaso,artes,casinha,encaixe,mao,salto}.cjs` e `prova/webkit.py` passam a cobrir os lugares novos. `dados/pet-jogo-runtime.b85` e `cenarios.json` **não** mudaram: nada disto entra no aplicativo sem refazer o b85.
-- **Se for para o aplicativo:** os três ambientes pesam 0,42 MB em imagem, cerca de 0,57 MB dentro do pacote, e a folga do pacote era de 0,32 MB. Praia e Neve juntas cabem (0,28 MB); o Outono, sozinho, pede 0,29 MB. Para os três, é preciso comprimir mais ou abrir espaço. Preço de loja: decisão do Tiago.
+- **Se for para o aplicativo:** partir da referência do manifesto, que já inclui as correções do catálogo em PDF (#393; a #394 entra com o #395). Com as duas, a folga do pacote cai de 0,32 para 0,25 MB (248.041 bytes). Em base64, com a miniatura: Praia 0,13 MB, Neve 0,16 MB, Outono 0,29 MB. Hoje cabe só uma, Praia ou Neve; para mais, é preciso comprimir as imagens ou abrir espaço. Preço de loja: decisão do Tiago.
 - **Testes (simulados e em navegador, com dados fictícios; nenhum em aparelho):**
   - Prova própria (`prova/tarde.cjs`): no navegador, 59 de 59 em cada uma de três repetições; a parte sem navegador, 15 de 15, e a de custo, 4 de 4, uma vez cada. Com o fim de tarde ligado, o quadro custa de 7% a 12% a mais, sem placa de vídeo.
   - Desligado, a tela é igual à da página anterior, ponto por ponto, em três ambientes antigos comparados.
@@ -18,7 +18,7 @@
 
 ## 28/12/2026 (Claude) · Pet: grama que voa, vaga-lumes e luz nas orelhas — SÓ NA DEMONSTRAÇÃO
 
-- **Pedido do Tiago:** “pode montar as partículas e a luz nas orelhas na demonstração”. **Nenhuma versão nova:** não há pacote, PR, assinatura nem publicação. O aplicativo instalado e o site dos alunos não mudam. A referência continua 1.12.415/521.
+- **Pedido do Tiago:** “pode montar as partículas e a luz nas orelhas na demonstração”. **Nenhuma versão nova:** não há pacote, PR, assinatura nem publicação. O aplicativo instalado e o site dos alunos não mudam. A referência é a do manifesto e não muda por isto.
 - **Grama:** folhinhas saem das patas quando o pet arranca, corre, freia e cai do pulo, e da bola conforme a força da batida (a de praia, leve, levanta menos). A cor vem da ilustração no ponto da pisada; em pedra e terra nada aparece. No passo comum, parado, na casinha e no estúdio, nada voa.
 - **Vaga-lumes:** só com o abajur aceso, 17 pelo gramado inteiro (uns três ou quatro por vez na tela do celular), passando por trás do pet.
 - **Orelhas:** a luz do sol, da lua ou do abajur atravessa a parte fina da orelha; o pelo escuro deixa passar menos. Antes e depois: `equipe/relatorios/2026-12-28-claude-pet-efeitos-demonstracao.webp`.
@@ -28,18 +28,29 @@
 - **Testes:** simulados, com dados fictícios. Prova própria dos efeitos: 71 de 71, três repetições (a parte `vida`, uma). Com o mesmo sorteio, o pet faz exatamente o mesmo com e sem os efeitos (90 s, três pets). Motor do Safari: 54 de 54. Custo do quadro correndo: 2% a 5% a mais, sem placa de vídeo; à noite não foi medido. Bateria completa da demonstração no nível 3 de qualidade, três repetições: 2.250 certas, **5 falhas**: (a) três na conta de memória da placa, na 3ª repetição; a versão anterior reprova igual nesse nível, e em sete voltas a memória estabiliza, não acumula; (b) um toque na casinha pintada do Quintal (gato adulto) em que ele não entrou, e a parada da prova por causa disso. Repetida, 22 de 22; mais 18 toques, 18 entradas. A causa daquele toque não foi capturada; o mais provável é o mesmo caso já visto na 1.12.415, o pet na frente do dedo. Nenhuma prova existente foi mudada. **Aparelho físico: nenhum.** Falta o Tiago ver no Xiaomi: a fluidez correndo e à noite é o que decide se isto vai para o aplicativo.
 - **Página da demonstração:** atualizada (SHA-256 `cfed08d1ef856921f51a6fa12cfb8fc98d6a89948b0a93deec73c4ed00d91ec3`). **Reverter:** desfazer os commits e republicar a página; nada foi distribuído a alunos.
 
-## 28/12/2026 (Claude) · Registro: casinhas, andar e corrida do pet (1.12.415/521) assinada
+## 28/12/2026 (Claude) · Catálogo em PDF: alongamento e mobilidade separados (correção por área, para revisar)
 
-- **#392:** aprovado pelo Tiago (“pode mesclar o 392 e assinar a 1.12.415”, já avisado da reprovação de um teste e da causa), mesclado (`0dcace7`) com as quatro verificações do CI aprovadas e assinado (execução 52318757854, `conteudo-52318757854-1`, 24.846.622 bytes, SHA-256 `1c5e83a8776ecd54826dde661321eef84c86d9dae62caa8ef825a46edda34e56`; sem a assinatura, idêntico ao arquivo da raiz; assinatura conferida com o certificado do APK). Não precisa de APK novo.
-- **Passa a ser a referência:** 1.12.415/521; a próxima livre é 1.12.416/522.
-- **Instalação ainda não confirmada.** O canônico continua 1.12.414.
-- **Alunos: nada mudou.** O site deles continua na 1.12.402.
-- **Falta validar no aparelho:** fluidez, andar e corrida, casinhas nos ambientes e o X das gavetas. iPhone, nunca testado.
-- Só registro: nenhum arquivo de conteúdo nem do Android muda.
+- **Pedido do Tiago:** “alongamento e mobilidade tem q ficar separados também”, classificados por grupo muscular. **Mesclar, assinar e instalar dependem dele.**
+- **Arquivo:** `AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json`, 89.121 bytes, SHA-256 `65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8`, gerado por `tools/catalogo-pdf/gerar.cjs` sobre a referência 1.12.416/522. **Exige a #393 instalada** (mesmo bloco, `ap-workout-export`).
+- **O que muda:** três partes com abas na capa (Exercícios, Alongamento, Mobilidade), cada uma com grupos, listas e fichas. Funcional e Cardio ficam em Exercícios. Vale a categoria; vazia, vale o começo do nome.
+- **Registro junto:** 1.12.415 (#392) e #393 constam como assinadas; a referência passa a 1.12.416/522. Instalação não confirmada: o Tiago disse estar na 1.12.416, falta o print. O próximo pacote completo parte daqui.
+- **Testes:** Chromium 85 de 85 e obrigatórios aprovados. Aparelho físico: nenhum. Detalhes em `equipe/relatorios/2026-12-28-claude-catalogo-pdf.md`.
+- **Reverter:** desinstalar só esta correção; volta o PDF da #393.
+
+## 28/12/2026 (Claude) · “Baixar catálogo” em PDF por grupo muscular (correção por área, assinada)
+
+- **Pedido do Tiago:** que o botão devolva o catálogo como no PDF que ele enviou. **Mesclar, assinar e instalar dependem dele.**
+- **Arquivo:** `AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json`, 87.265 bytes, SHA-256 `3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926`, gerado por `tools/catalogo-pdf/gerar.cjs` sobre a referência 1.12.414/520; o bloco é igual na 1.12.415.
+- **O que muda:** o TXT dá lugar a um PDF com capa por grupos, lista de cada grupo e uma ficha por exercício, com links e campos para preencher. Saem ID, origem, categoria e grupos adicionais, que o modelo não tem. Só `ap-workout-export` (`professor.html`).
+- **Dependência:** instalar depois da 1.12.415 (pet), porque a correção soma 1 à versão do aparelho. O próximo pacote completo precisa levá-la dentro, senão traz o TXT de volta.
+- **Testes:** Chromium 33 de 33 e obrigatórios aprovados. Aparelho físico: nenhum. Detalhes em `equipe/relatorios/2026-12-28-claude-catalogo-pdf.md`.
+- **Instalar (depois de assinada):** Mais → Atualizações → importar o arquivo. **Reverter:** desinstalar só esta correção; nenhum dado muda.
 
 ## 28/12/2026 (Claude) · Pet: casinhas na grama, andar e corrida firmes, perna sob o moletom e X nas gavetas (1.12.415/521, assinada)
 
-- **Pedido do Tiago**, com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”. No mesmo dia, testando este rascunho, com uma captura marcada: falta a perna entre o moletom e a meia; “colocar um x” para fechar a janela das opções; correndo, a traseira “entortando e levantando”. Depois, com duas capturas: no Quintal a casinha “tá meio inclinada para frente”, deixar “reta com quintal”; no Luar, “um pouco mais para trás para ocupar menos espaço”; “o resto tá tudo aprovado”. Revendo o Quintal e o Luar ajustados: “O último q vc fez tá bom”. Avisado da reprovação de um teste (abaixo): “pode mesclar o 392 e assinar a 1.12.415”. **Instalar e publicar continuam dependendo dele.**
+- **Pedido do Tiago**, com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”. No mesmo dia, testando este rascunho, com uma captura marcada: falta a perna entre o moletom e a meia; “colocar um x” para fechar a janela das opções; correndo, a traseira “entortando e levantando”. Depois, com duas capturas: no Quintal a casinha “tá meio inclinada para frente”, deixar “reta com quintal”; no Luar, “um pouco mais para trás para ocupar menos espaço”; “o resto tá tudo aprovado”. Revendo o Quintal e o Luar ajustados: “O último q vc fez tá bom”. Avisado de que um teste reprovou e por quê (abaixo), repetiu: “pode mesclar o 392 e assinar a 1.12.415”. **Publicar para os alunos continua dependendo dele.**
+- **Mesclada e assinada em 28/12/2026:** #392 (merge `0dcace7`), com as quatro verificações do CI aprovadas; execução 52318757854, `conteudo-52318757854-1`, 24.846.622 bytes, SHA-256 `1c5e83a8776ecd54826dde661321eef84c86d9dae62caa8ef825a46edda34e56`. Sem a assinatura, idêntico ao arquivo da raiz; assinatura conferida com o certificado do APK. Não precisa de APK novo.
+- **Alunos: nada mudou.** O site deles continua na 1.12.402. A referência atual é sempre a do manifesto, que já soma as correções posteriores a esta versão.
 - **Arquivo:** `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, 24.846.257 bytes, SHA-256 `ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5`, gerado por `tools/gerar-415.cjs` sobre a referência 1.12.414/520. Folga para o limite de 24 MiB: 0,32 MB.
 - **Casinhas:** o piso inteiro fica na grama nos cinco ambientes, com a casinha virada 30 graus e a parede do lado à vista (26 no Luar); no Quintal, em cima da pedra e reta com ela: a base descia 7,6 graus na tela, agora 4,9, e o telhado deixou de aparecer de cima. No Luar ela foi para o fundo do canto e tira no máximo 9% do gramado (eram 23%). Ela passa a ocupar parte do gramado: até 19% com o celular em pé (390 × 844); mais da metade, nos adultos, na tela deitada de 800 × 280.
 - **Andar:** a curva sai da garupa, não do meio do corpo; o quadril acompanha o peito; as patas de trás não se cruzam mais. Medidas antes e depois no relatório.

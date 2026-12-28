@@ -77,8 +77,15 @@ if (situacao01 === 'presente') caso('controle: correção 01 (presente)', corr(C
 else {
  caso('a correção 01 reimportada sobre a referência que já a continuou (o app recusa; nada a assinar)', corr(C01), {modo: 'assinatura', espera: 'reprova', motivo: /CONFLITO/});
  const C02 = 'AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json';
- if (M.correcoes.find(c => c.arquivo === C02).situacao_no_canonico !== 'presente') throw new Error('a correção 02 não está presente na referência; revise os casos');
- caso('controle: correção 02 (presente)', corr(C02), {modo: 'assinatura', espera: 'passa'});
+ // A 02 foi continuada pela professor-catalogo-pdf (#393): ela também passa a ser recusada, e o controle usa a própria #393, enquanto intacta.
+ const sit = arq => M.correcoes.find(c => c.arquivo === arq).situacao_no_canonico;
+ let intacta = C02;
+ if (sit(C02) === 'evoluida') {
+  caso('a correção 02 reimportada sobre a referência que já a continuou (o app recusa; nada a assinar)', corr(C02), {modo: 'assinatura', espera: 'reprova', motivo: /CONFLITO/});
+  intacta = 'AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json';
+ }
+ if (sit(intacta) !== 'presente') throw new Error(`a correção ${intacta} não está presente na referência; revise os casos`);
+ caso('controle: ' + intacta + ' (presente)', corr(intacta), {modo: 'assinatura', espera: 'passa'});
 }
 caso('controle: correção Sininho de cadastro (presente)', corr('AgendaPersonal-Sininho-Cadastro-Professor-para-assinar.agenda.json'), {espera: 'passa'});
 caso(`controle: ${NOVA} com o conteúdo da referência (nada muda)`, v297(), {modo: 'assinatura', espera: 'passa'});

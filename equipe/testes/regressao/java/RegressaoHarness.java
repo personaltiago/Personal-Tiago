@@ -244,7 +244,11 @@ public final class RegressaoHarness {
                         pending.remove(n); progress = true;
                     }
                 }
-                for (String p : exercicios) check(RegressaoBase.classify(dev.active(), patches.get(p)).equals("presente"), nome(p) + " não ficou presente no aparelho antes do candidato");
+                // "evoluída" = outra correção da main, também instalada aqui, parte do "depois" desta (a professor-catalogo-pdf continua a 02).
+                for (String p : exercicios) {
+                    String k = RegressaoBase.classify(dev.active(), patches.get(p));
+                    check(k.equals("presente") || k.startsWith("evoluída"), nome(p) + " não ficou presente no aparelho antes do candidato (" + k + ")");
+                }
             }
             boolean identical = true;
             for (String page : RegressaoBase.PAGES) identical &= dev.active().getJSONObject("files").getString(page).equals(cand.getJSONObject("files").getString(page));
