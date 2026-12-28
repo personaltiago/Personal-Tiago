@@ -24,7 +24,7 @@ O TXT trazia ID, origem, campos alterados, categoria e grupos adicionais. O mode
 
 ## Verificado [V]
 - Contra o PDF do Tiago: 690 fichas com o mesmo grupo e nome; em 486 o texto também é igual, e nelas todas as posições e tamanhos coincidem. Nas outras 204 o conteúdo difere, porque o teste usa o catálogo original do app, sem as edições do Tiago.
-- `equipe/testes/navegador/catalogo-pdf/catalogo-pdf-chrome.cjs`: 23 de 23 (714 exercícios, 763 páginas, 1,77 MB, menos de 1 s no computador).
+- `equipe/testes/navegador/catalogo-pdf/catalogo-pdf-chrome.cjs`: 33 de 33, com exercício criado e editado pelo formulário entrando no PDF (714 exercícios, 763 páginas, 1,77 MB, menos de 1 s no computador).
 - Obrigatórios: verificador aprovado; 46 de 46 casos; mecanismo real 143; oficiais 18 de 18 (pacote de teste, referência + correção); funcionalidades aprovadas; raiz conferida.
 
 ## Hipóteses [H]

@@ -71,6 +71,17 @@ function lerPdf(buf) {
     let lista = await itens(), pdf = lerPdf(a.buf); conferir('catálogo do app', pdf, lista);
     console.log(`       ${lista.length} exercícios, ${pdf.paginas.length} páginas, ${a.buf.length} bytes, ${a.ms} ms`);
     ok('textos inteiros: como fazer e observação de cada exercício', (() => { const t = pdf.paginas.map(p => p.tudo).join('\n').replace(/\s+/g, ''); return lista.every(e => [e.como, e.obs].every(v => t.includes(v.normalize('NFC').replace(/\s+/g, '')))); })());
+    // Exercício criado à mão, pelo formulário da tela, entra no próximo download; editado, sai com o texto novo.
+    await pg.evaluate(() => openWorkoutCatalog()); await pg.click('#workoutCatalogDialog button:has-text("+ Criar exercício")');
+    const preencher = async (nome, como) => { await pg.fill('#workoutExerciseName', nome); await pg.selectOption('#workoutExerciseMuscle', 'Peito'); await pg.fill('#workoutExerciseVideo', 'https://youtu.be/zzTESTEzz01');
+      await pg.fill('#workoutExerciseNotes', como); await pg.fill('#workoutExerciseObservations', 'Cuidado fictício.'); await pg.evaluate(() => document.getElementById('workoutExerciseForm').requestSubmit()); await pg.waitForTimeout(400); };
+    await preencher('Aaa Exercício Manual', 'Primeiro texto.');
+    const m1 = lerPdf((await baixar('manual')).buf), lm = await itens(); conferir('criado à mão', m1, lm);
+    const ficha = pdf => pdf.paginas.find(p => p.textos.some(t => t.f === 'T' && /^Aaa Exercício/.test(t.t)));
+    ok('criado à mão: um a mais, no grupo certo, com link, como fazer e observação', lm.length === lista.length + 1 && ficha(m1) && ficha(m1).textos[2].t === 'PEITO' && /Primeiro texto\.[\s\S]*Cuidado fictício\./.test(ficha(m1).tudo) && ficha(m1).anots.some(x => x.uri === 'https://youtu.be/zzTESTEzz01'), ficha(m1) && ficha(m1).tudo);
+    await pg.evaluate(() => openCatalogExerciseEditor(state.exerciseCatalog.find(e => e.name === 'Aaa Exercício Manual').id)); await preencher('Aaa Exercício Editado', 'Segundo texto.');
+    const m2 = lerPdf((await baixar('manual-editado')).buf);
+    ok('editado: sai com o nome e o texto novos, sem duplicar', (await itens()).length === lm.length && ficha(m2) && /Editado[\s\S]*Segundo texto/.test(ficha(m2).tudo) && !m2.paginas.some(p => p.tudo.includes('Primeiro texto.') || p.tudo.includes('Exercício Manual')));
     // Casos difíceis, com dados fictícios.
     await pg.evaluate(() => { const longo = Array.from({length: 60}, (_, i) => `Passo ${i + 1}: mantenha o controle e respire.`).join('\n');
       state.exerciseCatalog.push(...[
