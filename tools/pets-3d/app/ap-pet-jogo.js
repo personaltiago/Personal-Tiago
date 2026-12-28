@@ -7,7 +7,7 @@
   'use strict';
   if (w.__AP_PUBLIC_REGISTER) return;
   const M = w.APMascotModel, LUGARES = ['head', 'face', 'neck', 'body', 'back', 'feet'], CUIDADO = 'agenda_pet_brincar_v1_', ROUPA = 'agenda_pet_roupa_v1_', COMPRAS = 'agenda_pet_compras_v1_';
-  const NOVOS = M.catalog.filter(i => ([...LUGARES, 'toy', 'den'].includes(i.kind)) && i.price > 0).map(i => i.id);
+  const NOVOS = M.catalog.filter(i => [...LUGARES, 'toy', 'den'].includes(i.kind) && i.price > 0 || ['home-beach', 'home-snow', 'home-autumn'].includes(i.id)).map(i => i.id);
   const le = (k, id) => { try { return JSON.parse(localStorage.getItem(k + encodeURIComponent(id)) || 'null'); } catch (_) { return null; } };
   const grava = (k, id, v) => { try { localStorage.setItem(k + encodeURIComponent(id), JSON.stringify(v)); } catch (_) {} };
 
@@ -95,7 +95,7 @@
   const sobe = (raiz, l) => { const topo = Math.min(...l.map(p => p.y)); if (topo < Number(raiz.style.getPropertyValue('--pet-head-top') || 0)) raiz.style.setProperty('--pet-head-top', topo.toFixed(3)); }; // o balão sobe junto com o chapéu
   // raiz: cartão da tela inicial ou palco da janela do pet, logo depois de desenhado
   function cartao(raiz, e) {
-    if (!raiz) return; acompanha(); segue(raiz, e);
+    if (!raiz) return; acompanha(); segue(raiz, e); confere(raiz, e);
     const foto = raiz.querySelector('image[data-mascot-photo]'), c = foto ? camada(e) : null, velhas = [...raiz.querySelectorAll('image[data-pet-roupa]')], tom = cor();
     if (!c || velhas.length !== c.l.length || velhas.some(v => v.dataset.petRoupa !== c.k)) {
       velhas.forEach(v => v.remove());
@@ -175,8 +175,12 @@
   const professor = () => quem()?.role === 'teacher', estado = () => w.APmascot.state();
   const salva = s => professor() ? w.APteacherMascot.save({...w.APteacherMascot.read(), mascot: s}) : w.APStudentPet.save(s);
   // compras que a versão anterior do aplicativo não conhece: se ela voltar por um tempo e gravar o pet, nada do que foi pago se perde
-  function devolve(id) { const l = le(COMPRAS, id), e = estado(), f = Array.isArray(l) ? l.filter(i => NOVOS.includes(i) && !e.owned.includes(i)) : []; if (f.length) salva({...e, owned: [...e.owned, ...f]}); }
-  const anota = (id, e) => grava(COMPRAS, id, e.owned.filter(i => NOVOS.includes(i)));
+  const pagas = id => { const l = le(COMPRAS, id); return Array.isArray(l) ? l : []; };
+  function devolve(id) { const e = estado(), f = pagas(id).filter(i => NOVOS.includes(i) && !e.owned.includes(i)); return f.length > 0 && salva({...e, owned: [...e.owned, ...f]}); }
+  function anota(id, e) { const l = pagas(id), f = e.owned.filter(i => NOVOS.includes(i) && !l.includes(i)); if (f.length) grava(COMPRAS, id, [...l, ...f]); }
+  // Os ambientes são comprados e aplicados na janela do pet, fora daqui: a lista se atualiza quando ele é desenhado, e a janela, ao abrir, devolve o que faltar e se redesenha.
+  // Nunca ao ligar o aplicativo: os dados deste aparelho ainda podem estar para receber os da nuvem, mais novos.
+  function confere(raiz, e) { const id = dono(); if (!id) return; if (raiz.classList.contains('ap-mascot-stage') && quem()?.storageId === id && devolve(id)) return void setTimeout(() => w.dispatchEvent(new Event('ap-mascot-homes-ready'))); anota(id, e); }
   function voltar() { // o voltar do Android fecha a gaveta e depois o jogo; o voltar do navegador fecha o jogo
     const antes = w.handleAgendaSystemBack, meu = function (...a) { return jogo?.aberto() ? (jogo.voltar(), true) : typeof antes === 'function' ? antes.apply(this, a) : true; }, sai = () => jogo?.fechar(); w.handleAgendaSystemBack = meu; w.addEventListener('popstate', sai);
     return () => { if (w.handleAgendaSystemBack === meu) w.handleAgendaSystemBack = antes; w.removeEventListener('popstate', sai); };
@@ -187,7 +191,7 @@
     if (!q || q.area?.enabled === false || !estado().species) { larga(); return false; }
     abrindo = true; ocupa(true); const id = q.storageId;
     try {
-      const J = await carrega(); if (quem()?.storageId !== id) { larga(); return false; } jogo = J.jogo; devolve(id);
+      const J = await carrega(); await w.APMascotHomes.ready(); if (quem()?.storageId !== id) { larga(); return false; } jogo = J.jogo; devolve(id);
       const e = estado(), qual = e.species + '/' + M.phase(e.xp).id, solta = voltar();
       jogo.abrir({
         chave: qual + '/' + M.color(e).id, corpo: () => corpo(qual), figuras: J.figuras, catalogo: M.catalog, tintas: M.dyes, estado, cor: cor() || '#b5ed43', claro: gosto().mode === 'claro',

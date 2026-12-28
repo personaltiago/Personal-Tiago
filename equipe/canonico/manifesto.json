@@ -126,6 +126,7 @@
   "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2239,6 +2240,23 @@
     "publicado": "não se aplica: só o app do professor.",
     "instalado": "sim: Tiago, 28/12/2026: \"já instalei a 1.12.417, pode registrar como instalada\". Depois, segundo o registro do #395, um print da tela “Atualizar aplicativo” dele: “Versão instalada: 1.12.417” (a 1.12.415 mais as duas correções, que somam 1 cada). Esta é a correção de alongamento e mobilidade (#394, merge c378493).",
     "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.418",
+   "sequencia": 524,
+   "arquivo": "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
+   "sha256": "19db9d5f2d237c82a7217a3aae610269db7a70c419f3d7cc58ef5e997ec9743b",
+   "origem": "main",
+   "titulo": "Praia, outono e neve para o pet",
+   "status": {
+    "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.418/524 montado da referência 1.12.417/523. Três lugares novos na loja de casas do pet (Praia, 400 moedas; Bosque de outono, 450; Pinheiros na neve, 550), botão de sol que liga o fim de tarde no Brincar e efeitos: grama, areia, neve ou folhas que saltam das patas, flocos e folhas que caem, vaga-lumes à noite no gramado e luz atravessando a orelha. Mudam ap-student-mascot-model, ap-mascot-homes e ap-pet-jogo (index.html) e ap-mascot-home-assets, ap-pet-jogo-runtime e ap-pet-corpos (cadastro.html; os corpos, só mais comprimidos). professor.html e avaliacoes.html não mudam. 25.090.720 bytes, SHA-256 19db9d5f2d237c82a7217a3aae610269db7a70c419f3d7cc58ef5e997ec9743b. Gerador tools/gerar-418.cjs.",
+    "aprovado": "sim: Tiago, 28/12/2026: \"pode montar a versão nova com os três cenários\" e \"Pode ir enviar para os alunos também\", depois de experimentar os três lugares, o botão de sol e os efeitos na demonstração.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
    }
   }
  ],
@@ -11250,6 +11268,71 @@
    ],
    "depende_de": [
     "complemento-professor-catalogo-pdf"
+   ]
+  },
+  {
+   "id": "pacote-1-12-418-praia-outono-e-neve-para-o-pet",
+   "titulo": "Praia, outono e neve para o pet",
+   "tipo": "pacote-completo",
+   "versao": "1.12.418",
+   "sequencia": 524,
+   "arquivo": "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-mascot-model",
+     "area": "pets",
+     "antes": "108e803a8941c2d7f29c060c776945fe266ef1238f1e012ea4e73f2c5421b3d4",
+     "depois": "e920c1e7b61b9922356059551c86e17f6589b1344378fd831b3636967c2efb68"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-mascot-homes",
+     "area": "pets",
+     "antes": "55f9d7a3ec07727c1cbf45b2f48f1bee0b0157ced7d5d098675bad76bc2a3b07",
+     "depois": "a3a5d83c0042f7f2e6f255af30c302ece10d1f73148555444c5b961afea623f7"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-pet-jogo",
+     "area": "geral",
+     "antes": "5726511c09c41d36d48b7386e8e246f1451c1134c2d844939ed9502b207dfff0",
+     "depois": "2cd1029d9d61f3d33e6e4571f8d0568eb8d21a7cdaa16d1ca7c8fe8ae3f25340"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-mascot-home-assets",
+     "area": "pets",
+     "antes": "54af9dee5ef01edbb9300be78603a8df67781701dddb364127bc0a25fb1e13c6",
+     "depois": "af2086c3f0ceeb9802de084e15783721c5c3d3f3b25b4d37255e4c53619d7ee3"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-pet-jogo-runtime",
+     "area": "geral",
+     "antes": "8048e0a61d8599840c3ffa633393d60aeda01219c6c10de950527a97884bab1b",
+     "depois": "a0b1aef2e579015a32ba865daf5753db46cbe24975335c88267d16a975ea193c"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-pet-corpos",
+     "area": "geral",
+     "antes": "894bcd6ab68b2b5c969d5cc4e061dd237f7e1b81ec825f1e7b4be2bd6b1d2c1c",
+     "depois": "30a1d0ac169ba4e97591c98cc260667ddaa1202fe710759457ab1a28ae7ca321"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "15f6572c7bb419d35ee09f28ed683081707c36ee6b6cb579ee9fedd9b5ff37ec",
+     "depois": "4e9cf3ae307f023bb69cf43ce04895b7d19e931f71ecd2e1ea6fe55eb25d63d8"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-413-pet-em-3d",
+    "pacote-1-12-414-roupa-do-pet-em-todas-as-poses",
+    "pacote-1-12-415-casinhas-no-lugar-e-andar-mais-natural"
    ]
   }
  ],

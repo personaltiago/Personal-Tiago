@@ -83,11 +83,11 @@ dt{color:var(--mu)}dd{margin:0}
 <script>
 {
   const M = APMascotModel, $ = i => document.getElementById(i), raiz = document.documentElement, CHAVE = 'pets3d-jogo-v1', E = {capybara: 'Capivara', wolf: 'Lobo', kitten: 'Gato'}, FASES = [['baby', 'Filhote', 0], ['teen', 'Adolescente', 700], ['adult', 'Adulto', 1900]], CORES = ['#b5ed43', '#f52283', '#f0444a', '#ff942e', '#ffd43d', '#06d0d2', '#138cff', '#8f35df'];
-  const LUGARES = {'home-yard': 'Quintal', 'home-bamboo': 'Bambuzal', 'home-forest': 'Floresta', 'home-lake': 'Lago', 'home-cabin': 'Cabana', 'home-night': 'Luar', 'home-beach': 'Praia', 'home-snow': 'Neve', 'home-autumn': 'Outono'}, NOVOS = ['home-beach', 'home-snow', 'home-autumn'] /* só na demonstração: a loja do aplicativo ainda não os conhece */, claro = matchMedia('(prefers-color-scheme: light)').matches; raiz.classList.toggle('claro', claro);
+  const LUGARES = {'home-yard': 'Quintal', 'home-bamboo': 'Bambuzal', 'home-forest': 'Floresta', 'home-lake': 'Lago', 'home-cabin': 'Cabana', 'home-night': 'Luar', 'home-beach': 'Praia', 'home-snow': 'Neve', 'home-autumn': 'Outono'}, claro = matchMedia('(prefers-color-scheme: light)').matches; raiz.classList.toggle('claro', claro);
   // os blocos de dados que vêm depois na página ainda podem estar chegando
   const bloco = id => new Promise(ok => { const v = () => { const e = $(id); if (e && (e.nextElementSibling || document.readyState !== 'loading')) ok(e.textContent.trim()); else setTimeout(v, 50); }; v(); });
-  const inicio = () => ({fase: 'adult', cor: CORES[0], lugar: 'home-yard', pet: {...M.fresh(3), species: 'capybara', coins: 1500, owned: ['ball', ...Object.keys(LUGARES).filter(l => !NOVOS.includes(l))], xpSpent: 0}, cuidado: null});
-  let v = null; try { v = JSON.parse(localStorage.getItem(CHAVE)); } catch (_) {} if (!v || !v.pet || !E[v.pet.species]) v = inicio(); const relê = () => { v.pet = M.read({...v.pet, xp: FASES.find(f => f[0] === v.fase)[2]}); }; relê();
+  const inicio = () => ({fase: 'adult', cor: CORES[0], lugar: 'home-yard', pet: {...M.fresh(3), species: 'capybara', coins: 1500, owned: ['ball'], xpSpent: 0}, cuidado: null});
+  let v = null; try { v = JSON.parse(localStorage.getItem(CHAVE)); } catch (_) {} if (!v || !v.pet || !E[v.pet.species]) v = inicio(); const relê = () => { v.pet = M.read({...v.pet, owned: [...new Set([...v.pet.owned, ...Object.keys(LUGARES)])] /* aqui os ambientes são de todos */, xp: FASES.find(f => f[0] === v.fase)[2]}); }; relê();
   if (!LUGARES[v.lugar]) v.lugar = v.pet.equipped.home; // salvo num lugar que saiu da lista (o Estúdio): vai para a casa do pet, com moedas e roupas como estavam
   const grava = () => { try { localStorage.setItem(CHAVE, JSON.stringify(v)); } catch (_) {} }, pelo = () => M.color(v.pet).id, hoje = () => M.dateKey(Date.now());
   async function corpo() { // abre só o corpo do pet escolhido
@@ -114,7 +114,7 @@ dt{color:var(--mu)}dd{margin:0}
   }
   for (const id in LUGARES) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.dataset.k = id; s.textContent = LUGARES[id]; b.append(s); bloco('mini-' + id).then(u => { b.style.backgroundImage = `linear-gradient(transparent 42%,#07120ee0),url(${u})`; }); $('lugares').append(b); }
   const ouve = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-pressed') !== 'true') { f(b.dataset.k); aplica(); } });
-  ouve('especies', k => { v.pet = {...v.pet, species: k}; }); ouve('fases', k => { v.fase = k; relê(); }); ouve('lugares', k => { v.lugar = k; if (!NOVOS.includes(k)) v.pet = M.read({...v.pet, equipped: {...v.pet.equipped, home: k}}); }); ouve('cores', k => { v.cor = k; });
+  ouve('especies', k => { v.pet = {...v.pet, species: k}; }); ouve('fases', k => { v.fase = k; relê(); }); ouve('lugares', k => { v.lugar = k; v.pet = M.read({...v.pet, equipped: {...v.pet.equipped, home: k}}); }); ouve('cores', k => { v.cor = k; });
   ouve('pelos', k => { const e = v.pet.species, id = M.colorItemId(e, k); v.pet = M.read({...v.pet, owned: k === 'original' || v.pet.owned.includes(id) ? v.pet.owned : [...v.pet.owned, id], colors: {...v.pet.colors, [e]: k === 'original' ? undefined : k}}); });
   $('treino').onclick = () => { v.pet = {...v.pet, coins: v.pet.coins + 100, rewards: [{key: 'teste', day: hoje(), week: M.weekKey(Date.now()), xp: 0, coins: 100}]}; grava(); pinta(); if (J) J.moedas(); const A = P() && P().pet.alma; if (A) A.festeja(true); };
   $('zera').onclick = () => { v = inicio(); relê(); aplica(); };
