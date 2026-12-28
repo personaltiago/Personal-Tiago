@@ -322,6 +322,8 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '1.12.402'],
   // PR #393, assinada (execução 52324581409) em 28/12/2026. Instalação ainda não confirmada pelo Tiago.
   ['AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json', '1.12.415'],
+  // PR #394, assinada (execução 52330866697) e instalada (1.12.417 no aparelho do professor, confirmada pelo Tiago e por print). Muda só ap-workout-export, sobre a #393.
+  ['AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json', '1.12.415'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [

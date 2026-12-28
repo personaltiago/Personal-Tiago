@@ -11,15 +11,15 @@
   "motivo": "1.12.414/520, assinada no pré-lançamento conteudo-52213601299-1 (SHA-256 73fb3e78…7308d21cd) e confirmada pelo Tiago com o print da tela “Atualizar aplicativo” do app do professor, às 08:41, enviado por ele em 28/12/2026: “Versão instalada: 1.12.414”, em resposta à pergunta se já estava instalada. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.413/519, confirmada em 27/12/2026."
  },
  "referencia": {
-  "id": "complemento-professor-catalogo-pdf",
+  "id": "complemento-professor-catalogo-pdf-secoes",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json",
-  "sha256": "3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926",
-  "versao_efetiva": "1.12.416",
-  "sequencia_efetiva": 522,
-  "proxima_versao_livre": "1.12.417",
-  "proxima_sequencia_livre": 523,
-  "impressao": "f26bd919172c3925166527391e6e52c1a156fe45571a19ee78a223faa3af4f3b"
+  "arquivo": "AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json",
+  "sha256": "65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8",
+  "versao_efetiva": "1.12.417",
+  "sequencia_efetiva": 523,
+  "proxima_versao_livre": "1.12.418",
+  "proxima_sequencia_livre": 524,
+  "impressao": "a793ac15db7807a689049c0eee09f0d8e468e7cddb329bdd555da67907ed2982"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2221,6 +2221,25 @@
     "instalado": "sim: Tiago, 28/12/2026: \"já instalei a 1.12.417, pode registrar como instalada\". Sem print. A versão 1.12.417 bate com 1.12.415 + as duas correções (uma soma 1 cada), mas isso é dedução, não confirmação do aparelho. Esta é a correção do PDF por grupo (#393).",
     "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.417",
+   "sequencia": 523,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.415 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json",
+   "sha256": "65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8",
+   "origem": "main",
+   "base": "1.12.415",
+   "titulo": "Catálogo em PDF: alongamento e mobilidade separados",
+   "status": {
+    "proposto": "sim: Claude, 28/12/2026, correção por área agenda-patch/2 professor-catalogo-pdf-secoes 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.416/522 (exige a #393 instalada); muda só professor.html (ap-workout-export: antes d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80, depois f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923); 89.121 bytes, SHA-256 65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8.",
+    "aprovado": "sim: Tiago, 28/12/2026 (\"pode mesclar o #394 quando os testes passarem\"), PR #394, merge c378493.",
+    "assinado": "sim: execução 52330866697, pré-lançamento conteudo-52330866697-1, 89.486 bytes, SHA-256 bb22329c43e454fa61847203ea8399ed951137912db32f2ff8b47e5250ce5539; sem a assinatura, idêntico ao arquivo da raiz.",
+    "publicado": "não se aplica: só o app do professor.",
+    "instalado": "sim: Tiago, 28/12/2026: \"já instalei a 1.12.417, pode registrar como instalada\". Sem print. A versão 1.12.417 bate com 1.12.415 + as duas correções (uma soma 1 cada), mas isso é dedução, não confirmação do aparelho. Esta é a correção de alongamento e mobilidade (#394, merge c378493).",
+    "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
+   }
   }
  ],
  "blocos": {
@@ -3648,7 +3667,7 @@
     "vezes": 1
    },
    "ap-workout-export": {
-    "hash": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
+    "hash": "f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923",
     "area": "professor",
     "vezes": 1
    },
@@ -6157,6 +6176,10 @@
    {
     "hash": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
     "desde": "Professor-Catalogo-PDF-Para-Revisar"
+   },
+   {
+    "hash": "f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923",
+    "desde": "Professor-Catalogo-PDF-Secoes-Para-Revisar"
    }
   ],
   "professor.html|ap-workout-active-shortcut": [
@@ -11208,6 +11231,26 @@
    "depende_de": [
     "pacote-1-12-291-correcoes-de-exercicios-incluidas"
    ]
+  },
+  {
+   "id": "complemento-professor-catalogo-pdf-secoes",
+   "titulo": "Catálogo em PDF: alongamento e mobilidade separados",
+   "tipo": "complemento",
+   "versao": "1.12.417",
+   "sequencia": 523,
+   "arquivo": "AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export",
+     "area": "professor",
+     "antes": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
+     "depois": "f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923"
+    }
+   ],
+   "depende_de": [
+    "complemento-professor-catalogo-pdf"
+   ]
   }
  ],
  "correcoes": [
@@ -11746,10 +11789,10 @@
      "area": "professor",
      "antes": "540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461",
      "depois": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-catalogo-pdf-secoes",
@@ -11766,10 +11809,10 @@
      "area": "professor",
      "antes": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
      "depois": "f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

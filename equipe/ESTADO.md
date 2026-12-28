@@ -4,6 +4,7 @@
 
 - **Instalado no aparelho do professor:** 1.12.417 = 1.12.415 + #393 (PDF por grupo) + #394 (alongamento e mobilidade em partes próprias). Confirmado pelo Tiago e por print da tela “Atualizar aplicativo” (“Versão instalada: 1.12.417”).
 - **Canônico:** `canonico` segue em 1.12.414 porque o gerador só aceita pacotes completos da cadeia. Pendência: decidir como registrar correções instaladas sem mudar o gerador.
+- **Referência:** 1.12.417/523 (inclui a #394 desde este registro). A próxima livre é 1.12.418/524; não usar 1.12.417.
 - **Próximo pacote completo:** precisa levar as correções #393 e #394 dentro; senão o PDF antigo volta. Partir da referência do manifesto, não da raiz da `main`.
 - **Só para o professor:** esta correção muda o app do professor e **não vai para os alunos**.
 - **Não testado em Xiaomi nem iPhone.** Testes automáticos e Chromium só.
