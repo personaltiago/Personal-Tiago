@@ -1,5 +1,6 @@
 # Junta o que roupas.py e icones.py desenharam em dados/roupas.json: a máscara do pano das figuras que já estão no aplicativo (tools/pet-jogavel/dados/figuras.json, que não muda) e as figuras novas, com a máscara delas.
 #   python arte/embala.py        (pillow, numpy)
+# depois dele, rode arte/oculos_capivara.py: os óculos da capivara são desenhados à parte, um por ilustração, e entram no mesmo dados/roupas.json
 # máscara: vermelho = pano · verde = desenho ou vivo por cima do pano. t: a cor do pano onde a luz bate nele, naquela figura; é dela que a troca de cor parte.
 import json, os, io, base64, sys, numpy as np
 from PIL import Image

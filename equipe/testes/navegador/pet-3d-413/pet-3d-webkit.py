@@ -7,7 +7,7 @@ cartão já vestido. Sem rede. Não substitui o iPhone: aqui a placa de vídeo �
 Preparar (Ubuntu 24.04): apt-get install -y webkit2gtk-driver gir1.2-webkit2-4.1 python3-gi python3-gi-cairo xvfb
 Uso: xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 equipe/testes/navegador/pet-3d-413/pet-3d-webkit.py <pacote.agenda.json> [pasta das imagens ou -] [pet]
 """
-import http.server, json, os, sys, threading, time
+import http.server, json, os, re, sys, threading, time
 
 for v in ('http_proxy', 'https_proxy', 'all_proxy', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY'):
     os.environ.pop(v, None)
@@ -126,4 +126,25 @@ const[x,y]=Q.projeta([B.x,B.y,B.z]),l=[];for(let i=0;i<7;i++)l.push([x+(x>195?-1
     except RuntimeError as e:
         conferir('sem interrupção', False, e); p.foto(especie + '-falha')
     erros = [e for e in p.js('return window.__erros') if 'fetch' not in e.lower() and 'load failed' not in e.lower()]; conferir('sem erro de JavaScript', not erros, erros or ''); p.j.destroy()
+# 1.12.414 em diante: a roupa também aparece nas outras poses do cartão (só com o terceiro argumento "poses")
+if SO == 'poses':
+    for especie, xp, pose in (('wolf', 2000, 'sit'), ('capybara', 2000, 'sit'), ('kitten', 100, 'rest'), ('capybara', 900, 'play')):
+        p = Pagina()
+        p.js(ENTRA, pet={'schema': 1, 'species': especie, 'name': 'Nino', 'goal': 3, 'xp': xp, 'xpSpent': 0, 'colorShop': 1, 'coins': 740, 'colors': {}, 'poses': {especie: pose}, 'owned': ['home-yard', 'pose-%s-%s' % (especie, pose), 'cap', 'shades', 'shirt'], 'food': {},
+                         'equipped': {'home': 'home-yard', 'head': 'cap', 'face': 'shades', 'body': 'shirt'}, 'rewards': [], 'weeks': {}, 'events': [], 'messageRotation': {}, 'petRevision': 1})
+        r = p.js('await ate(()=>document.querySelectorAll("#apMascotHome image[data-pet-roupa]").length===2,30000);await dorme(500);return[APMascotModel.pose(APmascot.state()).id,[...document.querySelectorAll("#apMascotHome image[data-pet-roupa]")].map(n=>n.getAttribute("href").length),window.__erros.filter(e=>!/fetch|load failed/i.test(e))]')
+        conferir('%s, pose %s: cartão vestido' % (especie, pose), r[0] == pose and len(r[1]) == 2 and min(r[1]) > 500 and not r[2], r); p.foto('pose-%s-%s-%d' % (especie, pose, xp)); p.j.destroy()
+    # lobo e gato sentados trocam de ilustração no carinho e no toque: a roupa troca junto em todos os quadros (mesma leitura do teste do Chromium)
+    LE = re.sub(r'^//.*\n', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../pet-poses-414/gesto-pagina.js'), encoding='utf-8').read(), flags=re.M).strip()
+    for especie, xp in (('wolf', 2000), ('kitten', 900)):
+        p = Pagina()
+        p.js(ENTRA, pet={'schema': 1, 'species': especie, 'name': 'Nino', 'goal': 3, 'xp': xp, 'xpSpent': 0, 'colorShop': 1, 'coins': 740, 'colors': {}, 'poses': {especie: 'sit'}, 'owned': ['home-yard', 'pose-%s-sit' % especie, 'beanie', 'glasses', 'shirt'], 'food': {},
+                         'equipped': {'home': 'home-yard', 'head': 'beanie', 'face': 'glasses', 'body': 'shirt'}, 'rewards': [], 'weeks': {}, 'events': [], 'messageRotation': {}, 'petRevision': 1})
+        # espera a roupa dos gestos ficar pronta. O Safari grava em PNG, mais pesado, e pode não guardá-la no aparelho: quem diz que está pronta é o próprio cartão
+        p.js('await ate(()=>document.querySelectorAll("#apMascotHome image[data-pet-roupa]").length===2,30000);const h=document.getElementById("apMascotHome");await ate(async()=>{APMascotPetting.respond(h,APmascot.state(),"paw");await dorme(500);const v=h.querySelector("[data-pet-gesto=pata]");await ate(()=>!h.dataset.petAffection,9000);return v},40000);await dorme(400);return 1')
+        r = p.js('const k=Object.keys(localStorage).find(k=>k.startsWith("agenda_pet_roupa_v1_"));return[!!JSON.parse(localStorage.getItem(k)).g,localStorage.getItem(k).length]'); conferir('%s sentado: a roupa dos gestos fica guardada para a próxima abertura' % especie, r[0], r)
+        # aparelho lento: 26 ms parado depois de cada animação que o aplicativo começa. O Safari conta o tempo da animação pelo relógio, e a roupa não pode ficar atrás do desenho por isso
+        for gesto, nome, trava in (('react', 'carinho', 0), ('paw', 'pata', 0), ('react', 'carinho com o aparelho lento', 26)):
+            r = p.js('const A=SVGAnimationElement.prototype,b=A.beginElement;if(D.t)A.beginElement=function(){b.call(this);const t=performance.now();while(performance.now()-t<D.t);};try{return await (%s)(D.g)}finally{A.beginElement=b}' % LE, g=gesto, t=trava); conferir('%s sentado, %s: vestido nos %d quadros' % (especie, nome, r['quadros']), r['quadros'] > 10 and not r['nus'] and r['desenho'] and r['igual'] and r['topo'][0] == r['topo'][1], r)
+        r = p.js('return window.__erros.filter(e=>!/fetch|load failed/i.test(e))'); conferir('%s sentado: sem erro de JavaScript' % especie, not r, r or ''); p.j.destroy()
 print('\n%d/%d' % (total - falhas, total)); sys.exit(1 if falhas else 0)

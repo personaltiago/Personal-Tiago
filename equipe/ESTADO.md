@@ -1,5 +1,25 @@
 # Agenda Personal — ESTADO
 
+## 28/12/2026 (Claude) · Pet: roupa em todas as poses e óculos da capivara pela referência do Tiago (1.12.414/520, para revisar)
+
+- **Pedido do Tiago**, com quatro capturas do aplicativo dele: “o óculos não encaixa direito na cara dela” (capivara adulta) e “as outras poses […] não tá ficando com roupinha […] fazer as pose com roupinha”; depois, três imagens de referência para os óculos da capivara. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
+- **Arquivo:** `AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json`, 24.842.708 bytes, SHA-256 `30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b`, gerado por `tools/gerar-414.cjs` sobre a referência 1.12.413/519. Folga para o limite de 24 MiB: 0,32 MB.
+- **O que muda no cartão da tela inicial:** as 17 peças aparecem nas 19 outras poses e nos 12 desenhos que o lobo e o gato sentados usam no carinho e no toque (31 desenhos, 166 variações de pelagem); vestir não devolve mais o pet à pose original; os óculos da capivara foram refeitos pelas três imagens de referência do Tiago nos 12 desenhos dela (na adulta, a armação é o contorno da imagem dele), com o rosto medido em cada pelagem, a haste por baixo da faixa e a lente de lá atrás do focinho; a capa vai até o contorno do lombo; a sombra dos chapéus deixou de virar mancha preta nas pelagens claras. Corrigidos também dois defeitos que vinham de antes: se a roupa era refeita enquanto ele olhava para um ponto, o chapéu ficava parado até o movimento acabar; e o balão de fala descia sobre o chapéu depois de um carinho.
+- **O que não muda:** as ilustrações, a tela de brincar em 3D, preços, moedas, dado salvo, `professor.html`, `avaliacoes.html` e tudo fora do pet. Na pose original, das 576 camadas de roupa comparadas, só mudam as da capivara de óculos e as da adulta de faixa (conferido ponto a ponto).
+- **Blocos:** `ap-student-mascot-model` (sai só a frase que dizia que a roupa aparece na pose original) e `ap-pet-jogo` (`index.html`); `ap-pet-jogo-runtime` (`cadastro.html`). Nenhum removido, nenhum compartilhado.
+- **Limites conhecidos:** nos primeiros 2 a 3 segundos depois de vestir, um carinho no lobo ou no gato sentado ainda pode mostrar o desenho sem a peça nova; as miniaturas de pose da loja continuam sem roupa; e a pose original, mantida como aprovada, tem quatro acabamentos que as poses novas já não têm (item 5 de “O que ficou”, no relatório).
+- **Testes:** simulados e em navegador, com dados fictícios. Tabela e provas que mudaram em `equipe/relatorios/2026-12-27-claude-pet-roupa-nas-poses.md`. **Aparelho físico: nenhum.**
+- **Instalar (depois de assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.414. **Reverter:** instalar a 1.12.413 assinada; nada comprado se perde.
+
+## 26 a 28/12/2026 (Claude) · Registro: pet em 3D (1.12.413/519) assinado e instalado
+
+- **#388:** aprovado pelo Tiago (“Pode mesclar tá perfeito”), mesclado (`2d0ad60`) com as quatro verificações do CI aprovadas e assinado (execução 52027038940, `conteudo-52027038940-1`, 24.523.483 bytes, SHA-256 `978705236c4aefc009ced9da63ca85509da3a3629b7fc7b77c57579d8acd6440`; sem a assinatura, idêntico ao arquivo da raiz; assinatura verificada pelo fluxo com a chave oficial). Não precisa de APK novo.
+- **Passa a ser a referência:** 1.12.413/519; a próxima livre é 1.12.414/520.
+- **Instalada no Xiaomi do Tiago:** print da tela “Atualizar aplicativo” do app do professor, às 22:53, enviado por ele em 27/12/2026 à noite (28/12 em UTC): “Versão instalada: 1.12.413”. O canônico passa de 1.12.411 para **1.12.413**. A 1.12.412 não teve confirmação própria; a 1.12.413 já leva o que ela tem.
+- **Alunos: nada mudou.** O site deles continua na 1.12.402.
+- **Falta validar no aparelho:** afastar com dois dedos, trocar a casinha no Quintal e fluidez. iPhone, nunca testado.
+- Só registro: nenhum arquivo de conteúdo nem do Android muda.
+
 ## 26/12/2026 (Claude) · Pet em 3D: casinha no canto e mais espaço, no mesmo rascunho da 1.12.413/519 (para revisar)
 
 - **Pedido do Tiago**, com duas capturas do celular dele: afastar mais a câmera; casinha num canto, fora do caminho do pet; no Quintal, a comprada substituir a pintada; e ele só entrar com o toque. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**

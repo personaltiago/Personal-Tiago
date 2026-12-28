@@ -1,5 +1,5 @@
 // Folha com a ilustração do cartão da tela inicial e a camada de roupa por cima: node prova/cartao.cjs saida.png lado colunas @casos.json   casos: [{"chave":"kitten/teen/ginger","usa":{…},"cor":"#…","cores":{"cape":"#…"}}]
-const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), A = require('./artes.cjs'), RIGS = JSON.parse(fs.readFileSync(path.join(__dirname, '../../pet-jogavel/dados/rigs.json'))), FIG = require('../app/empacota.cjs').figuras();
+const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), A = require('./artes.cjs'), RIGS = require('../app/empacota.cjs').rigs(), FIG = require('../app/empacota.cjs').figuras();
 (async () => {
   const [saida, lado, col, lista] = process.argv.slice(2), L = JSON.parse(lista[0] === '@' ? fs.readFileSync(lista.slice(1), 'utf8') : lista), b = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']}), p = await b.newPage({viewport: {width: lado * col, height: lado * Math.ceil(L.length / col)}, deviceScaleFactor: 1}); let ruim = 0;
   p.on('pageerror', e => { ruim++; console.log('ERRO', e.message); }); await p.goto('file://' + path.join(__dirname, 'cartao.html')); await p.evaluate(f => { window.FIG = f; }, FIG);

@@ -11,11 +11,13 @@ const D = path.join(__dirname, '..'), CARTAO = path.join(D, '../pet-jogavel'), R
 const ROUPA = ['motor', 'gl', '../../pets-3d/cartao/tinta', '../../pets-3d/cartao/vestir', '../../pets-3d/cartao/costura', 'objetos', '../../pets-3d/cartao/novas', '../../pets-3d/cartao/camada'], JOGO = ['malha', 'corpo', 'pintores', 'caras', 'mexe', 'luz', 'lugar', 'traje', 'comida', 'brinquedo', 'prato', 'bola', 'abajur', 'casinha', 'alma', 'palco', 'tela'];
 const QUAIS = ['kitten', 'wolf', 'capybara'].flatMap(e => ['baby', 'teen', 'adult'].map(f => e + '/' + f));
 const enxuga = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n'), json = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-// figuras das roupas: as da 1.12.412, as novas e a máscara do pano de cada uma
-function figuras() { const a = json(path.join(CARTAO, 'dados/figuras.json')), b = json(path.join(D, 'dados/roupas.json')); return {pecas: {...a.pecas, ...b.pecas}, avulsas: {...a.avulsas, ...b.avulsas}, mascaras: b.mascaras}; }
+// figuras das roupas: as da 1.12.412, as novas, a máscara do pano de cada uma e, para os óculos da capivara, que têm um desenho por ilustração, o rosto dela em cada pelagem. Os óculos antigos da capivara (vistas c e p) não vão mais
+function figuras() { const a = json(path.join(CARTAO, 'dados/figuras.json')), b = json(path.join(D, 'dados/roupas.json')); const {c, p, ...shades} = a.pecas.shades, pecas = {...a.pecas, shades}; for (const k in b.pecas) pecas[k] = {...pecas[k], ...b.pecas[k]}; return {pecas, avulsas: {...a.avulsas, ...b.avulsas}, mascaras: b.mascaras, oculos: json(path.join(D, 'dados/oculos.json'))}; }
+// esqueletos das ilustrações: os 48 da pose original, da 1.12.412, e os 166 das outras poses, do carinho e da pata erguida (arte/poses.py)
+const rigs = () => ({...json(path.join(CARTAO, 'dados/rigs.json')), ...json(path.join(D, 'dados/rigs-poses.json'))});
 function texto() {
   const le = (raiz, l) => l.map(n => enxuga(fs.readFileSync(path.join(raiz, 'motor', n + '.js'), 'utf8'))).join('\n');
-  return '(function(){"use strict";\n' + le(CARTAO, ROUPA) + '\n' + le(D, JOGO) + '\nAP_PET_CASINHA.recebe(' + JSON.stringify(json(path.join(D, 'dados/casinhas.json'))) + ');\nAP_PET_LUGAR.recebe(' + JSON.stringify(json(path.join(D, 'dados/cenarios.json'))) + ');\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,rigs:' + JSON.stringify(json(path.join(CARTAO, 'dados/rigs.json'))) +
+  return '(function(){"use strict";\n' + le(CARTAO, ROUPA) + '\n' + le(D, JOGO) + '\nAP_PET_CASINHA.recebe(' + JSON.stringify(json(path.join(D, 'dados/casinhas.json'))) + ');\nAP_PET_LUGAR.recebe(' + JSON.stringify(json(path.join(D, 'dados/cenarios.json'))) + ');\nwindow.AP_PET_BRINCAR=Object.freeze({jogo:AP_PET_JOGO,camada:AP_PET_CAMADA,carrega:AP_PET_OBJETOS.carrega,rigs:' + JSON.stringify(rigs()) +
     ',figuras:' + JSON.stringify(figuras()) + ',vitrine:' + JSON.stringify(json(path.join(D, 'dados/vitrine.json')).itens) + '});\n})();';
 }
 function corpo(qual) { // a malha começa num múltiplo de 4 bytes, como os campos dela pedem
@@ -31,7 +33,7 @@ function corpos(pagina) {
   const C = codec(pagina), t = fs.readFileSync(CORPOS, 'utf8'), l = t.split('\n').filter(Boolean).map(l => l.split(' ')); assert.deepEqual(l.map(q => q[0]), QUAIS, VELHO(CORPOS));
   for (const [k, z] of l) assert(abre(C, z).equals(corpo(k)), VELHO(CORPOS) + ' (' + k + ')'); return '\n' + t; // começa e termina com quebra de linha: é por ela que o aplicativo acha cada corpo
 }
-module.exports = {texto, figuras, corpo, runtime, corpos, ROUPA, JOGO, QUAIS};
+module.exports = {texto, rigs, figuras, corpo, runtime, corpos, ROUPA, JOGO, QUAIS};
 if (require.main === module) {
   const pagina = require('../prova/artes.cjs').pagina('index.html'), C = codec(pagina), t = texto(); new (require('node:vm').Script)(t);
   const fecha = b => { const z = zlib.gzipSync(b, {level: 9, memLevel: 9}); z[9] = 255; return C.encode(new Uint8Array(z)); }; // sistema "desconhecido" no cabeçalho

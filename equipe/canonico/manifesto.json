@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.411",
-  "sequencia": 517,
-  "arquivo": "AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json",
-  "sha256": "e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e",
+  "versao": "1.12.413",
+  "sequencia": 519,
+  "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
+  "sha256": "5d6f48428a50e52b56342921f3d572ecd91baad4b4780779b4a3895fa92b002d",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.411/517, assinada no pré-lançamento conteudo-51404840685-1 (SHA-256 e2f77cb0…1a47551) e confirmada pelo Tiago, 23/12/2026: “eu já instalei no verde”, em resposta à pergunta se já tinha instalado a 1.12.411 no app do professor (print de 23/12/2026 às 19:11: “Versão instalada: 1.12.411”; não disse se usa o app em mais de um aparelho). Anterior: 1.12.390/496, confirmada em 21/12/2026. Validada em parte no aparelho no mesmo dia (ver “validado”)."
+  "motivo": "1.12.413/519, assinada no pré-lançamento conteudo-52027038940-1 (SHA-256 97870523…acd6440) e confirmada pelo Tiago com o print da tela “Atualizar aplicativo” do app do professor, às 22:53, enviado por ele em 27/12/2026 à noite (28/12 em UTC): “Versão instalada: 1.12.413”, em resposta à pergunta se já estava instalada. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.411/517, confirmada em 23/12/2026. A 1.12.412 não teve confirmação própria; a 1.12.413 já leva o que ela tem."
  },
  "referencia": {
-  "id": "pacote-1-12-412-brincar-com-o-pet",
+  "id": "pacote-1-12-413-pet-em-3d",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json",
-  "sha256": "8f542dfe474f0e9b0cf835ed2bc9752c27c2550cf5d5bd3f806a51c09ac158ec",
-  "versao_efetiva": "1.12.412",
-  "sequencia_efetiva": 518,
-  "proxima_versao_livre": "1.12.413",
-  "proxima_sequencia_livre": 519,
-  "impressao": "cd45df375a862f5c66f48dcecaba403b75c92b431556f5782f7fc31163370648"
+  "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
+  "sha256": "5d6f48428a50e52b56342921f3d572ecd91baad4b4780779b4a3895fa92b002d",
+  "versao_efetiva": "1.12.413",
+  "sequencia_efetiva": 519,
+  "proxima_versao_livre": "1.12.414",
+  "proxima_sequencia_livre": 520,
+  "impressao": "740e08d76a1505a3a7dd10084896a777b4052ab88ff10b2161c5e64c5f11bb0c"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -124,6 +124,7 @@
   "AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2144,7 +2145,7 @@
     "aprovado": "sim: Tiago, 23/12/2026: \"aprova o 386\", depois de avisado de que aprovar mescla o PR e assina o pacote. PR #386 (head b8a9b54), merge cafe7cc, com as quatro verificações do CI aprovadas. No mesmo dia decidiu a bola de tênis: \"pode deixar a bola de tênis grátis\". Não disse se testou a prévia no celular.",
     "assinado": "sim: execução 51495987743, pré-lançamento conteudo-51495987743-1, AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar-Assinado.agenda.json, 22.402.666 bytes, SHA-256 e69c01456f01c8125cbddce0c3b85bf973b79e2056173de8b8a9a9c4cd44c0e5; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
     "publicado": "não: o site dos alunos continua na 1.12.402. Este pacote muda o app do aluno (só o pet); eles recebem quando o Tiago publicar, depois de instalar e testar.",
-    "instalado": "não: ainda sem confirmação do Tiago.",
+    "instalado": "não confirmado à parte: o Tiago confirmou direto a 1.12.413, que leva o que esta tem.",
     "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
    }
   },
@@ -2158,11 +2159,28 @@
    "titulo": "Pet em 3D",
    "status": {
     "proposto": "sim: Claude, 24 a 26/12/2026, pacote completo 1.12.413/519 montado da referência 1.12.412/518 e refeito no mesmo rascunho com os corpos que o Tiago aprovou na demonstração. O pet da tela de brincar passa a ser 3D (nove corpos: capivara, gato e lobo, cada um como filhote, adolescente e adulto; 16 pelagens): anda, come no prato, busca a bola que o dedo joga, veste as peças da loja em 3D, e três chamados sem texto nos cantos da cena fazem ele dormir (abajur), sentar atento (setinha) e seguir o dedo (círculo). Muda ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); nasce ap-pet-corpos (cadastro.html); professor.html e avaliacoes.html não mudam. As ilustrações, as poses do cartão, as moedas e tudo o que já havia na loja, com os mesmos preços, são os da 1.12.412. Pedidos do Tiago: \"pode montar a 1.12.413 com o pet em 3D\" e, sobre os corpos novos, \"Nossa ficou perfeito agora tem que começar o padrão né colocar as roupinha comida as outras coisas que tinha no outro\"; em 25/12/2026, \"vamos disfarçar esses botão\" (abajur, setinha para baixo e círculo nos cantos, no lugar de botões com texto). Em 26/12/2026, depois de testar a demonstração (\"tá bem perfeito assim\"), ele pediu cor nas peças de pano, casinhas para comprar e para o pet dormir dentro, e roupas novas: entram 12 tons, cinco casinhas (mais a que já está pintada no Quintal) e seis roupas, com mudança em ap-student-mascot-model (index.html). No mesmo dia, depois de testar as casinhas, pediu mais espaço: a câmera se afasta mais, a casinha comprada fica num canto fora do caminho do pet e, no Quintal, entra no lugar da pintada. 24.523.118 bytes, SHA-256 5d6f48428a50e52b56342921f3d572ecd91baad4b4780779b4a3895fa92b002d. Gerador tools/gerar-413.cjs.",
-    "aprovado": "não: o Tiago aprovou corpos, movimento, ambientes e bola na demonstração (24/12/2026) e pediu para completar; em 26/12/2026 testou o jogo completo na demonstração (\"tá bem perfeito assim\") e pediu cores, casinhas e roupas novas; falta ver essa parte e aprovar o merge e a assinatura.",
+    "aprovado": "sim: Tiago, 26/12/2026: \"Pode mesclar tá perfeito\", em resposta à pergunta se podia mesclar o rascunho 388 e assinar a 1.12.413. PR #388 (head 5673ff1), merge 2d0ad60, com as quatro verificações do CI aprovadas.",
+    "assinado": "sim: execução 52027038940, pré-lançamento conteudo-52027038940-1, AgendaPersonal-1.12.413-Pet-3D-Para-Revisar-Assinado.agenda.json, 24.523.483 bytes, SHA-256 978705236c4aefc009ced9da63ca85509da3a3629b7fc7b77c57579d8acd6440; sem a assinatura, idêntico ao proposto; assinatura verificada pelo próprio fluxo com a chave oficial.",
+    "publicado": "não: o site dos alunos continua na 1.12.402. Eles recebem quando o Tiago publicar, depois de instalar e testar.",
+    "instalado": "sim: print da tela “Atualizar aplicativo” do app do professor, às 22:53, enviado por ele em 27/12/2026 à noite (28/12 em UTC): “Versão instalada: 1.12.413”. Não disse se usa o app em mais de um aparelho.",
+    "validado": "não: a instalação está confirmada, mas o Tiago ainda não relatou o teste do pet em 3D no aparelho (afastar com dois dedos, casinha no Quintal, fluidez). Testes automáticos, Chromium e WebKitGTK aprovados; iPhone não testado."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.414",
+   "sequencia": 520,
+   "arquivo": "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
+   "sha256": "30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b",
+   "origem": "main",
+   "titulo": "Roupa do pet em todas as poses",
+   "status": {
+    "proposto": "sim: Claude, 27/12/2026, pacote completo 1.12.414/520 montado da referência 1.12.413/519. No cartão da tela inicial, as peças de vestir aparecem também nas 19 outras poses e nos 12 desenhos que o lobo e o gato sentados usam no carinho e no toque (166 variações de pelagem), vestir não troca mais a pose, os óculos da capivara foram refeitos nos 12 desenhos dela pelas três imagens de referência do Tiago (28/12/2026) e a faixa da adulta abre espaço para eles. Mudam ap-student-mascot-model e ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); professor.html e avaliacoes.html não mudam. 24.842.708 bytes, SHA-256 30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b. Substitui, no mesmo rascunho, os arquivos d8873bc7faed, 21a7d188be90, 3f4816ce9670, 7c27052cc8ea, 8c4212a89895 e 0de379c9dbdd (nunca mesclados, assinados nem instalados): lentes inteiras e faixa medida em cada desenho da capivara, o chapéu continua seguindo a cabeça se a roupa for refeita no meio do movimento, a roupa acompanha o carinho e o toque, sai a ponta de tecido que ficava sobre o rabo do gato sentado, a medalha, o lenço e o cachecol caem por cima da perna da frente, o halter da camiseta e da regata nunca aparece cortado nas poses novas, o chapéu passa por trás da orelha de verdade, sem fresta nem pedaço solto, e as sombras do chapéu, dos óculos e do cachecol se desfazem em vez de acabar em linha reta.",
+    "aprovado": "não: aguarda o Tiago.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
     "instalado": "não.",
-    "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
+    "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
    }
   }
  ],
@@ -2709,7 +2727,7 @@
     "vezes": 1
    },
    "ap-student-mascot-model": {
-    "hash": "7176665a77a51d8e4f2969f73ba2828024e16130f1b7820906fbb181a91351fa",
+    "hash": "7f9569ed5c9da5a7a712cf9fea8aac3ecdfab0f1933a067928bfeedc240999c0",
     "area": "pets",
     "vezes": 1
    },
@@ -2874,7 +2892,7 @@
     "vezes": 1
    },
    "ap-pet-jogo": {
-    "hash": "4954274dc4f66320bee64b1ae86b6108459e5cd505e40ec274d8c76f7b85a625",
+    "hash": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97",
     "area": "geral",
     "vezes": 1
    },
@@ -3955,12 +3973,17 @@
     "vezes": 1
    },
    "ap-pet-jogo-runtime": {
-    "hash": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
+    "hash": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
+    "area": "geral",
+    "vezes": 1
+   },
+   "ap-pet-corpos": {
+    "hash": "894bcd6ab68b2b5c969d5cc4e061dd237f7e1b81ec825f1e7b4be2bd6b1d2c1c",
     "area": "geral",
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "773c0200e707a3fc85e8d1fbc074416215c525d616e6cc1cb56892f4c3da0545",
+    "hash": "15f6572c7bb419d35ee09f28ed683081707c36ee6b6cb579ee9fedd9b5ff37ec",
     "area": "geral",
     "vezes": 1
    }
@@ -4699,6 +4722,10 @@
    {
     "hash": "7176665a77a51d8e4f2969f73ba2828024e16130f1b7820906fbb181a91351fa",
     "desde": "1.12.412"
+   },
+   {
+    "hash": "7f9569ed5c9da5a7a712cf9fea8aac3ecdfab0f1933a067928bfeedc240999c0",
+    "desde": "1.12.413"
    }
   ],
   "index.html|ap-mascot-homes": [
@@ -6533,6 +6560,10 @@
    {
     "hash": "773c0200e707a3fc85e8d1fbc074416215c525d616e6cc1cb56892f4c3da0545",
     "desde": "1.12.412"
+   },
+   {
+    "hash": "15f6572c7bb419d35ee09f28ed683081707c36ee6b6cb579ee9fedd9b5ff37ec",
+    "desde": "1.12.413"
    }
   ],
   "professor.html|ap-registration-hub-css": [
@@ -7091,12 +7122,26 @@
    {
     "hash": "4954274dc4f66320bee64b1ae86b6108459e5cd505e40ec274d8c76f7b85a625",
     "desde": "1.12.412"
+   },
+   {
+    "hash": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97",
+    "desde": "1.12.413"
    }
   ],
   "cadastro.html|ap-pet-jogo-runtime": [
    {
     "hash": "109f445d74283df11feee566e2a43764f67b3e979a3f38f9b08cff73f57fe445",
     "desde": "1.12.412"
+   },
+   {
+    "hash": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
+    "desde": "1.12.413"
+   }
+  ],
+  "cadastro.html|ap-pet-corpos": [
+   {
+    "hash": "894bcd6ab68b2b5c969d5cc4e061dd237f7e1b81ec825f1e7b4be2bd6b1d2c1c",
+    "desde": "1.12.413"
    }
   ]
  },
@@ -11029,6 +11074,40 @@
    ],
    "depende_de": [
     "pacote-1-12-412-brincar-com-o-pet"
+   ]
+  },
+  {
+   "id": "pacote-1-12-414-roupa-do-pet-em-todas-as-poses",
+   "titulo": "Roupa do pet em todas as poses",
+   "tipo": "pacote-completo",
+   "versao": "1.12.414",
+   "sequencia": 520,
+   "arquivo": "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-mascot-model",
+     "area": "pets",
+     "antes": "7f9569ed5c9da5a7a712cf9fea8aac3ecdfab0f1933a067928bfeedc240999c0",
+     "depois": "108e803a8941c2d7f29c060c776945fe266ef1238f1e012ea4e73f2c5421b3d4"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-pet-jogo",
+     "area": "geral",
+     "antes": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97",
+     "depois": "5726511c09c41d36d48b7386e8e246f1451c1134c2d844939ed9502b207dfff0"
+    },
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-pet-jogo-runtime",
+     "area": "geral",
+     "antes": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
+     "depois": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-413-pet-em-3d"
    ]
   }
  ],

@@ -20,9 +20,9 @@ python3 arte/cenarios.py <pasta das ilustrações> # gramado a mais e Quintal se
 node arte/casinhas.cjs                    # luz e sombra das casinhas; só se mudar a forma de uma delas (motor/casinha.js)
 node app/empacota.cjs                     # os dois .b85 do aplicativo
 node demo/monta.cjs                       # demo/pets-3d.html
-node ../gerar-413.cjs                     # o pacote (--conferir prova que o arquivo é o gerado)
+node ../gerar-414.cjs                     # o pacote (--conferir prova que o arquivo é o gerado)
 ```
-Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-413.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
+Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-414.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
 
 ## Testar
 Sem navegador, em tempo simulado:
@@ -53,7 +53,7 @@ node prova/salto.cjs capybara 1 30        # nada pula: o jogo quadro a quadro, 3
 node prova/demo.cjs bola 3 wolf           # uma parte só: gestos, vida, chamados, noite, bola, comida, roupas, loja, trocas, casas, quedas, telas, girar, casinhas, antigo, rede
 xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 prova/webkit.py 3
 ```
-Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/`.
+Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/` e, para a roupa nas outras poses do cartão, `pet-poses-414/`.
 
 `prova/foto.cjs` fotografa corpo e roupa em qualquer pose e ângulo. `prova/video.cjs` grava uma jogada quadro a quadro: o tempo do vídeo é o do jogo, não o da máquina.
 
@@ -83,3 +83,13 @@ São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, se
 3. Exportar GLB (glTF 2.0) com pesos, normais e UV, sem Draco nem Meshopt. Até 65.535 vértices.
 4. Na entrada `dados` do `palco.js`, passar o arquivo em `glb` e carregar `motor/glb.js`. A animação, a sombra e a oclusão são as mesmas.
 5. Conferir: `node prova/glb.cjs saida.png capybara_adult=capivara.glb`. `prova/blender.py` faz a ida e volta pelo Blender (`bpy`).
+
+## A roupa nas outras poses do cartão (1.12.414)
+São 31 desenhos e 166 variações de pelagem: 19 poses e os 12 desenhos que o aplicativo usa por instantes quando o lobo ou o gato **sentado** recebe um carinho (`afago`) ou um toque (`pata`). Cada um tem um molde próprio em `dados/rigs-poses.json`, com a chave `bicho/fase/pelagem/pose`; os 48 da pose original continuam nos da 1.12.412.
+- `arte/extrai-poses.cjs` tira as ilustrações do pacote; `arte/poses_medidas.py` e `arte/gestos_medidas.py` guardam as medidas de cada desenho, em % da ilustração (gola, barra, mangas, meias, capa, testa, faixa e, no carinho e na pata, focinho, ombro e mão erguida); `arte/poses.py` gera os moldes e alinha as pelagens. Quatro pelagens do gato jovem de pata erguida foram desenhadas com o rabo na frente: têm medida própria em `NO_DESENHO`.
+- **Óculos da capivara:** um desenho por ilustração (12, as três da pose original incluídas), feito pelas três imagens de referência do Tiago (28/12/2026). Na adulta em pé, sentada e deitada, a armação é o contorno da referência, traçado ponto a ponto (`REFERENCIA`, em `arte/oculos_medidas.py`), com o reflexo recortado da própria imagem dele (`arte/oculos_reflexo.png`); nas outras nove, a lente é a da segunda referência, com degradê e janela. `arte/oculos_rosto.py` acha o rosto e o contorno do focinho nas 60 combinações de desenho e pelagem (`dados/oculos.json`, precisa de SimpleITK) e `arte/oculos_capivara.py` desenha e grava em `dados/roupas.json`; rode depois de `embala.py`. A sombra no pelo e o corte atrás do focinho são feitos no aparelho, por pelagem (`sombreia` e `tapa`, em `cartao/vestir.js`).
+- **Faixa com óculos na capivara:** a faixa é desenhada primeiro, a haste entra por baixo dela e as lentes passam na frente (`camada.js`). A da adulta sobe em arco (`FAIXA`, em `vestir.js`) para deixar pelo à vista entre as duas.
+- **Ordem para refazer:** `extrai-poses.cjs` → `poses.py` → `oculos_rosto.py` → `oculos_capivara.py` → `app/empacota.cjs` → `tools/gerar-414.cjs`.
+- Chapéu e óculos acompanham a cabeça quando o pet olha. No lobo, o giro é lido do desenho de cada quadro (`segue`, em `app/ap-pet-jogo.js`), porque o aplicativo não informa.
+- Acabamento, em `cartao/vestir.js`: a orelha só esconde o chapéu onde existe orelha, `arremata` tira o pedaço de aba ou pérola que sobraria solto do outro lado dela, e as sombras se desfazem antes da borda da figura. Vale só para as chaves com quatro partes (`bicho/fase/pelagem/pose`): a pose original continua igual à da 1.12.413, menos os óculos da capivara e a faixa da adulta, e a cena `igual` reprova se mudar outra coisa. A capa passa do contorno do lombo (`capa`, terceiro grupo de pontos): se um deles ficar por dentro, sobra uma faixa de pelo, e a cena `capa` reprova.
+- A troca do carinho e do toque é do aplicativo. `gesto`, em `app/ap-pet-jogo.js`, só observa e põe a roupa daquele desenho por cima dele, com o mesmo filtro e, em cada quadro, a mesma opacidade. As duas camadas a mais são feitas depois da camada da pose, com o jogo fechado, e ficam guardadas com ela.

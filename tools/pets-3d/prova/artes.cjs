@@ -6,8 +6,10 @@ let pacote = null; const pagina = n => (pacote || (pacote = JSON.parse(fs.readFi
 const bloco = (p, id) => { const m = new RegExp('<(script|style)\\b[^>]*\\bid="' + id + '"[^>]*>([\\s\\S]*?)</\\1>').exec(pagina(p)); if (!m) throw Error('bloco ' + id); return {abre: m[0].slice(0, m[0].indexOf('>') + 1), texto: m[2]}; };
 let codec = null; const decodifica = t => { if (!codec) { const m = {exports: {}}; new Function('module', 'globalThis', bloco('index.html', 'ap-mascot-asset-codec').texto)(m, {}); codec = m.exports; } return codec.decode(t); };
 const memo = {}, json = id => memo[id] || (memo[id] = (() => { const b = bloco('cadastro.html', id); if (!/data-ap-gzip/.test(b.abre)) return JSON.parse(b.texto); return JSON.parse(zlib.gunzipSync(/data-ap-base85/.test(b.abre) ? Buffer.from(decodifica(b.texto)) : Buffer.from(b.texto, 'base64')).toString('utf8')); })());
-// chave: especie/fase/pelagem → ilustração do cartão
-function retrato(chave) { const [e, f, c] = chave.split('/'); if (c === 'original') return json('ap-mascot-image-assets')[e][f]; const i = ORDEM[e].indexOf(c); if (i < 0) throw Error('pelagem ' + chave); return json('ap-mascot-coat-assets')[e][i][f]; }
+// desenhos que o aplicativo mostra quando o lobo ou o gato sentado recebe carinho (afago) ou um toque (pata)
+const GESTO = {afago: 'ap-mascot-affection-assets', pata: 'ap-mascot-reaction-assets'};
+// chave: especie/fase/pelagem[/pose] → ilustração do cartão
+function retrato(chave) { const [e, f, c, p] = chave.split('/'); if (GESTO[p]) { const q = json(GESTO[p])[e][c][f]; return (q.poses?.sit || q).uri; } if (p) return json('ap-mascot-pose-assets')[e][p][c][f].uri; if (c === 'original') return json('ap-mascot-image-assets')[e][f]; const i = ORDEM[e].indexOf(c); if (i < 0) throw Error('pelagem ' + chave); return json('ap-mascot-coat-assets')[e][i][f]; }
 // regras do pet (itens, preços, compras): as da referência e as desta versão
 const casa = id => json('ap-mascot-home-assets')[id], lojaAntes = () => bloco('index.html', 'ap-student-mascot-model').texto, loja = () => require('../app/modelo.cjs')(lojaAntes());
-module.exports = {RAIZ, REF, ORDEM, loja, lojaAntes, pagina, bloco, json, retrato, casa, decodifica};
+module.exports = {RAIZ, REF, ORDEM, GESTO, loja, lojaAntes, pagina, bloco, json, retrato, casa, decodifica};
