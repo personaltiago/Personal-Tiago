@@ -5,6 +5,7 @@ O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo própri
 | Pasta | O que tem |
 |---|---|
 | `arte/` | Escultura e montagem dos corpos (Python). `fichas.py` guarda as medidas de cada bicho e fase; `bicho.py`, a forma; `gomos.py`, as mechas de pelo; `monta.py`, a malha e o arquivo final; `molde.cjs` exporta o molde para o Blender. |
+| `arte/ambientes/` | Praia, Neve e Outono, modelados e renderizados aqui (Blender por Python, sem imagem de fora). `base.py` tem a câmera, a luz e os materiais; um arquivo por lugar; `entrega.py` recorta para o jogo. |
 | `cartao/` | A roupa sobre a ilustração do cartão da tela inicial: `vestir`, `costura` e `camada` vêm da 1.12.412 (para o que já existia, o mesmo resultado), `novas` tem regata, capa e meias, e `tinta` troca a cor do pano. |
 | `dados/` | `corpos/`: nove corpos prontos, um `.json` (cabeçalho) e um `.bin` por bicho e fase. `vitrine.json`: figuras das comidas e brinquedos na loja, fotografadas do próprio 3D. `casinhas.json`: luz e sombra prontas das cinco casinhas. `cenarios.json`: gramado a mais de cada ambiente e o canto do Quintal sem a casinha pintada. `roupas.json`: recortes das roupas novas do cartão. `*.b85`: o que vai para o aplicativo, já comprimido. |
 | `motor/` | `corpo` desenha, `pintores` pinta a pelagem, `caras` cuida dos olhos e cores, `mexe` move os ossos, `luz` faz sol e sombra, `lugar` tem as medidas e a luz de cada ambiente, `traje` veste, `comida` e `brinquedo` modelam os itens, `prato` e `bola` são a física, `casinha` modela as cinco casinhas, `abajur` é o abajur do canto da tela, `alma` decide o que o pet faz, `palco` junta câmera, toque, qualidade e memória, `tela` é a interface (gavetas, moedas, cuidados, provador). `glb` lê modelos do Blender e não vai no aplicativo. |
@@ -17,6 +18,8 @@ O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo própri
 python arte/fichas.py capybara/adult      # um corpo; precisa de numpy, scipy, scikit-image, pyfqmr e xatlas
 node app/vitrine.cjs                      # figuras das comidas e brinquedos (--conferir só compara)
 python3 arte/cenarios.py <pasta das ilustrações> # gramado a mais e Quintal sem a casinha pintada; só se mudar uma ilustração (pede numpy, OpenCV e Pillow)
+python3.13 arte/ambientes/praia.py <pasta>/praia.png [rascunho]   # também neve.py e outono.py; pede bpy 5.3 e OpenCV; uns 4 minutos cada em 4 núcleos
+python3 arte/ambientes/entrega.py <pasta> # dados/ambientes/*.webp e as miniaturas da demonstração
 node arte/casinhas.cjs                    # luz e sombra das casinhas; só se mudar a forma de uma delas (motor/casinha.js)
 node app/empacota.cjs                     # os dois .b85 do aplicativo
 node demo/monta.cjs                       # demo/pets-3d.html
@@ -38,11 +41,12 @@ node prova/noar.cjs [corpo] 80 1           # bola solta em cima dele, com ele en
 node prova/cabeca.cjs [corpo] 40 1         # a cabeça para a bola: as esferas do motor acompanham a malha dos nove corpos, e a bola quica no rosto em vez de passar por dentro
 node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer, e celular girado com ela aberta: ele aparece na parte livre e fica ali
 node prova/mistura.cjs [corpo] 6 1        # tudo misturado, 6 minutos por ambiente, sorteio 1: não fica preso, não some, dorme, senta, come, entrega a bola e volta à vida dele; e nenhuma ponta do corpo (26 ossos) salta de um quadro para o outro
-node prova/casinha.cjs [corpo]            # cada casinha em cada ambiente: vai até a porta, entra, deita de rosto para fora, dorme e sai; e 15 pedidos em cada uma das 10 etapas
+node prova/casinha.cjs [corpo]            # cada casinha em cada um dos nove ambientes: vai até a porta, entra, deita de rosto para fora, dorme e sai; e 15 pedidos em cada uma das 10 etapas
 CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qualquer prova desta lista com uma casinha comprada em cena
 node prova/quadril.cjs [corpo] 200 1     # 200 passeios com curvas: patas de trás que se cruzam, garupa que varre para o lado, corpo que dobra no meio e pata que escorrega; do passo à corrida, garupa que sobe, empina, balança ou torce
 node prova/ciscos.cjs conta                # grama que voa, vaga-lumes: quando nascem e quando não podem nascer, nos nove corpos (sem navegador)
 node prova/ciscos.cjs tela - [vida|noite|corre|calmo]   # os mesmos na demonstração; com uma página anterior no lugar do “-” e a parte `igual`, confere que desligado nada mudou
+node prova/tarde.cjs [conta|luz|troca|chao|custo]   # fim de tarde e os três ambientes novos: rosto legível, sem clarão na passagem, desligado volta ao mesmo ponto por ponto, o que cai e o que voa, memória e custo
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
 node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas, canela que some entre a manga e a meia
 ```
@@ -72,6 +76,8 @@ O que as chapas cobrem é medido na tela, nunca escrito em número fixo: `mede()
 São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, setinha e círculo”). Quem manda é o motor: a cada quadro os botões só mostram o que o pet está fazendo, então apagam sozinhos quando outra coisa o acorda ou o chama. Nada é gravado.
 
 - **Abajur:** `alma.dorme(sim ou não)`. A noite é a `lume` do `palco.js`: escurece a ilustração, o capim, o pet e as sombras, e na segunda metade a luz passa a vir do abajur. Apagado, a cena sai igual à ilustração. Cores e força em `NOITE`; o desenho, em `abajur.js`.
+- **Fim de tarde (só na demonstração até o Tiago aprovar):** `P.tarde(liga, já)`. A ilustração não muda: `entardece` (`lugar.js`) escurece, doura e põe o sol por cima dela, com as medidas de cada lugar em `TARDE` (posição do sol, até onde vai o céu, cor da sombra). O sol do pet passa para trás dele; o fio dourado do pelo é `contra` (`corpo.js`). O abajur manda: aceso, é noite. Luar e Estúdio não têm fim de tarde.
+- **Praia, Neve e Outono (idem):** entram pela demonstração (`demo/monta.cjs`), não pelo `cenarios.json`, para não entrarem no aplicativo sem querer. O tipo de chão está em `PISO` (`lugar.js`): decide o que voa das patas, o que cai do céu e quanto o chão cobre a ponta das patas. Um lugar novo pede entrada em `CASAS`, `LUZ`, `SITIO`, `PISO` e `TARDE`.
 - **Ciscos do gramado, vaga-lumes e luz na orelha (só na demonstração até o Tiago aprovar):** a conta é de `cisco.js`, o desenho é de `palco.js` com os programas `VS_FOLHA`/`FS_FOLHA` de `lugar.js`. `est.efeitos` liga e desliga tudo. Quanto a orelha é fina vai no quarto valor da normal (`fina`, em `corpo.js`). O b85 do aplicativo ainda é o da 1.12.415: ao levar para uma versão, refaça-o.
 - **Setinha:** `alma.atento(sim ou não)`. Vale 40 segundos.
 - **Círculo:** `palco.conduz(x, y)` enquanto o dedo está na tela; sem argumento quando ele sai. O ponto no gramado é refeito a cada quadro, porque a câmera acompanha o pet. Chegando, ele senta virado para o dedo; se o dedo está parado há 0,7 s atrás dele, vira quase de frente para a pessoa, para não ficar de costas. O círculo fica longe da borda por causa do gesto de voltar do Android.

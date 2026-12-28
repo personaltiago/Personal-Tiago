@@ -3,7 +3,7 @@
 //   node prova/acaso.cjs [semente] [jogadas por partida] [partidas] [pagina.html]   (antes: node demo/monta.cjs)
 const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const [seme = 1, JOGADAS = 60, PARTIDAS = 9] = process.argv.slice(2).filter(a => /^\d+$/.test(a)).map(Number), ARQ = process.argv.slice(2).find(a => a.endsWith('.html')) || path.join(__dirname, '../demo/pets-3d.html');
-const PETS = ['capybara', 'wolf', 'kitten'], FASES = ['baby', 'teen', 'adult'], CASAS = ['home-yard', 'home-bamboo', 'home-forest', 'home-lake', 'home-cabin', 'home-night'], TELAS = [[390, 780], [412, 915], [360, 640], [844, 390], [820, 1180], [740, 304], [320, 568], [667, 375], [1280, 800]];
+const PETS = ['capybara', 'wolf', 'kitten'], FASES = ['baby', 'teen', 'adult'], CASAS = ['home-yard', 'home-bamboo', 'home-forest', 'home-lake', 'home-cabin', 'home-night', 'home-beach', 'home-snow', 'home-autumn'], TELAS = [[390, 780], [412, 915], [360, 640], [844, 390], [820, 1180], [740, 304], [320, 568], [667, 375], [1280, 800]];
 const espera = ms => new Promise(r => setTimeout(r, ms)); let certas = 0, falhas = 0;
 
 // dentro da página
@@ -16,7 +16,7 @@ const PASSA = s => { const P = DEMO.P; for (let i = 0; i < s * 20; i++) P.vive(.
   const s = http.createServer((q, w) => { w.setHeader('content-type', 'text/html; charset=utf-8'); w.end(fs.readFileSync(ARQ)); }); await new Promise(r => s.listen(0, '127.0.0.1', r));
   const n = await chromium.launch({args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
   for (let k = 0; k < PARTIDAS; k++) { let z = (seme * 1009 + k * 7919) % 2147483647 || 1; const sorte = () => ((z = (z * 48271) % 2147483647) / 2147483647), entre = (a, b) => a + (b - a) * sorte(), um = l => l[sorte() * l.length | 0]; for (let i = 0; i < 5; i++) sorte();
-    const esp = PETS[k % 3], fase = FASES[(k + (k / 3 | 0) + seme) % 3], casa = CASAS[(k + seme) % 6], [W0, H0] = TELAS[(k + seme * 2) % TELAS.length], quem = `${seme}/${k} ${esp} ${fase} ${casa} ${W0}×${H0}`, fez = [], ok = (v, t) => { if (v) return certas++; if (++falhas <= 30) console.log('  FALHOU', quem + ':', t, ' [' + fez.slice(-9).join(' › ') + ']'); };
+    const esp = PETS[k % 3], fase = FASES[(k + (k / 3 | 0) + seme) % 3], casa = CASAS[(k + seme) % CASAS.length], [W0, H0] = TELAS[(k + seme * 2) % TELAS.length], quem = `${seme}/${k} ${esp} ${fase} ${casa} ${W0}×${H0}`, fez = [], ok = (v, t) => { if (v) return certas++; if (++falhas <= 30) console.log('  FALHOU', quem + ':', t, ' [' + fez.slice(-9).join(' › ') + ']'); };
     const c = await n.newContext({viewport: {width: W0, height: H0}, deviceScaleFactor: 1, hasTouch: true, isMobile: true}), p = await c.newPage(), erros = []; p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
     await p.addInitScript(z0 => { let z = z0; Math.random = () => ((z = (z * 48271) % 2147483647) / 2147483647); }, (seme * 31 + k * 101) % 2147483647 || 1);
     await p.goto(`http://127.0.0.1:${s.address().port}/?guarda&nivel=4`, {timeout: 90000}); await p.waitForFunction(() => window.DEMO && DEMO.P && DEMO.P.pet && DEMO.P.pet.alma, null, {timeout: 120000});

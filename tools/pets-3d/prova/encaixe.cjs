@@ -1,4 +1,4 @@
-// Encaixe na tela: em 16 telas × 9 corpos × 6 ambientes, com e sem cada gaveta, o pet inteiro (do chapéu mais alto às patas) na parte livre, e a ilustração cobrindo tudo o que se vê.
+// Encaixe na tela: em 16 telas × 9 corpos × 9 ambientes, com e sem cada gaveta, o pet inteiro (do chapéu mais alto às patas) na parte livre, e a ilustração cobrindo tudo o que se vê.
 // No gramado, também deitado e se espreguiçando de frente na linha mais baixa: a ponta das patas acima da barra.
 // Também os três chamados dos cantos (abajur, setinha e círculo): inteiros na tela, com 44 pontos ou mais, sem encostar em barra, botão ou aviso, e fora de cena com a gaveta aberta. O estúdio, que só existe na demonstração, entra só com o enquadramento.
 //   node prova/encaixe.cjs [pagina.html] [telas: 0,1,2…]   (antes: node demo/monta.cjs)
@@ -8,7 +8,7 @@ const {chromium} = require('playwright'), http = require('http'), fs = require('
 const args = process.argv.slice(2), ARQ = args.find(a => a.endsWith('.html')) || path.join(__dirname, '../demo/pets-3d.html'), QUAIS = args.find(a => /^\d+(,\d+)*$/.test(a));
 const TELAS = [[320, 568, true], [360, 640, true], [390, 844, true], [412, 915, true], [844, 390, true], [667, 375, true], [820, 1180, true], [1280, 800, false], [1366, 650, false], [1536, 730, false],
   [740, 304, true], [800, 280, true], [667, 331, true], [568, 320, true], [390, 844, true, [47, 0, 34, 0]], [844, 390, true, [0, 47, 21, 47]]]; // deitado com a barra do navegador (as quatro mais baixas) e iPhone com a faixa do sistema: em cima, à direita, embaixo e à esquerda
-const so = (k, l) => process.env[k] ? process.env[k].split(',') : l, PETS = ['capybara', 'wolf', 'kitten'], FASES = so('FASES', ['baby', 'teen', 'adult']), CASAS = so('CASAS', ['home-yard', 'home-bamboo', 'home-forest', 'home-lake', 'home-cabin', 'home-night']); // FASES=adult CASAS=home-cabin: uma conferida rápida
+const so = (k, l) => process.env[k] ? process.env[k].split(',') : l, PETS = ['capybara', 'wolf', 'kitten'], FASES = so('FASES', ['baby', 'teen', 'adult']), CASAS = so('CASAS', ['home-yard', 'home-bamboo', 'home-forest', 'home-lake', 'home-cabin', 'home-night', 'home-beach', 'home-snow', 'home-autumn']); // FASES=adult CASAS=home-cabin: uma conferida rápida
 const GAVETAS = {comida: 'racao', brinquedos: 'basket', roupas: 'hoodie', casinha: 'den-wood'}; // em cada gaveta, o item de descrição mais comprida: é com ele que ela fica mais alta
 
 // dentro da página: um corpo, os seis ambientes

@@ -11,5 +11,7 @@ const GESTO = {afago: 'ap-mascot-affection-assets', pata: 'ap-mascot-reaction-as
 // chave: especie/fase/pelagem[/pose] → ilustração do cartão
 function retrato(chave) { const [e, f, c, p] = chave.split('/'); if (GESTO[p]) { const q = json(GESTO[p])[e][c][f]; return (q.poses?.sit || q).uri; } if (p) return json('ap-mascot-pose-assets')[e][p][c][f].uri; if (c === 'original') return json('ap-mascot-image-assets')[e][f]; const i = ORDEM[e].indexOf(c); if (i < 0) throw Error('pelagem ' + chave); return json('ap-mascot-coat-assets')[e][i][f]; }
 // regras do pet (itens, preços, compras): as da referência e as desta versão
-const casa = id => json('ap-mascot-home-assets')[id], lojaAntes = () => bloco('index.html', 'ap-student-mascot-model').texto, loja = () => require('../app/modelo.cjs')(lojaAntes());
-module.exports = {RAIZ, REF, ORDEM, GESTO, loja, lojaAntes, pagina, bloco, json, retrato, casa, decodifica};
+// ambientes novos (arte/ambientes), por enquanto só na demonstração: ficam em arquivo e não entram no pacote do aplicativo
+const NOVOS = ['beach', 'snow', 'autumn'], daqui = f => 'data:image/webp;base64,' + fs.readFileSync(path.join(__dirname, '../dados/ambientes', f + '.webp')).toString('base64'), novos = () => Object.fromEntries(NOVOS.map(n => ['home-' + n, {baixo: daqui(n + '-baixo')}]));
+const casa = id => NOVOS.includes(id.slice(5)) ? daqui(id.slice(5)) : json('ap-mascot-home-assets')[id], lojaAntes = () => bloco('index.html', 'ap-student-mascot-model').texto, loja = () => require('../app/modelo.cjs')(lojaAntes());
+module.exports = {RAIZ, REF, ORDEM, GESTO, loja, lojaAntes, pagina, bloco, json, retrato, casa, novos, decodifica};
