@@ -2,7 +2,7 @@
 
 ![Quintal, Bosque, Cabana e Luar: a casinha como estava na 1.12.414 e como fica](2026-12-28-claude-pet-casinhas-e-andar.webp)
 
-Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `@SHA@`, @BYTES@ bytes (limite 25.165.824; folga de 0,32 MB). Rascunho: sem PR, não mesclado, não assinado, não instalado.
+Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `1691d7039f9a9717ef7e50d9966e1c6601cb6ba1d650848a7a96e0651c1746ba`, 24.845.178 bytes (limite 25.165.824; folga de 0,32 MB). Rascunho: sem PR, não mesclado, não assinado, não instalado.
 
 ## O que o Tiago pediu
 Com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”.
@@ -42,9 +42,21 @@ Corpos, pelagens, roupas, cartão da tela inicial, ilustrações, loja, preços,
 ## Testes simulados
 Dados fictícios, sem rede. **Nenhum aparelho físico.**
 
-@TABELA@
+| Prova | Vezes | Resultado |
+|---|---|---|
+| Motor: 17 provas em cada um dos nove corpos, com e sem casinha, mais as medidas do corpo e do andar (155 por rodada) | 3, com sorteios diferentes | 155, 155 e 154 de 155; a exceção é o gato comendo de lado, nos limites abaixo |
+| Pet 3D dentro do aplicativo, no Chrome (180 por rodada) | 3 | 180, 180 e 180 |
+| Aplicativo no motor do Safari: três pets e cartão | 1 | 56 de 56 |
+| Cartão, conta, carinho, versão anterior e poses no aplicativo | 1 | 40 de 40 e 57 de 57 |
+| Saltos na tela, quadro a quadro (cerca de 197 mil quadros) | 4 sessões | 52 de 52 |
+| Encaixe em 16 telas, 9 corpos, 6 ambientes e 4 gavetas | 1 | 5.381 de 5.408; as 27 são da tela de 800 × 280, nos limites abaixo |
+| Demonstração completa (bola, comida, roupas, loja, casinhas, giro de tela) | 1 | 753 de 753 |
+| Obrigatórias do repositório | 1, no pacote final | verificador aprovado, 46 de 46, mecanismo real aprovado, 18 de 18, funcionalidades sem falha |
+
+`index.html` é o mesmo da 1.12.414, byte a byte; por isso o cartão foi conferido uma vez, não três.
 
 ## Limites conhecidos
+- Na tela de 800 × 280, com a gaveta de casinhas aberta, a casinha não cabe inteira: no Quintal passa 18 a 20 pontos (igual à 1.12.414) e agora também 5 pontos na Cabana e no Luar. Fechando a gaveta, aparece inteira.
 - Raramente (1 em cerca de 600 pratos, no gato adulto) ele come virado 90 graus, um pouco além do limite da prova (86). A versão 1.12.414 faz igual, com a mesma frequência. Não mexi.
 - A capa, andando, continua com pouco balanço; não foi pedida e não mexi nela.
 - No Xiaomi e no iPhone, falta ver a fluidez e se o andar agrada.
