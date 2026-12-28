@@ -8,7 +8,13 @@
 - **Imagem:** `equipe/relatorios/2026-12-28-claude-pet-tarde-e-ambientes.webp`.
 - **Arquivos:** `tools/pets-3d/motor/{cisco,corpo,lugar,palco}.js`, `demo/{pagina.html,monta.cjs}`, `demo/miniaturas/`, `dados/ambientes/`, `arte/ambientes/`, `prova/tarde.cjs` (nova); `prova/{acaso,artes,casinha,encaixe,mao,salto}.cjs` e `prova/webkit.py` passam a cobrir os lugares novos. `dados/pet-jogo-runtime.b85` e `cenarios.json` **não** mudaram: nada disto entra no aplicativo sem refazer o b85.
 - **Se for para o aplicativo:** os três ambientes pesam 0,42 MB em imagem, cerca de 0,57 MB dentro do pacote, e a folga do pacote era de 0,32 MB. Praia e Neve juntas cabem (0,28 MB); o Outono, sozinho, pede 0,29 MB. Para os três, é preciso comprimir mais ou abrir espaço. Preço de loja: decisão do Tiago.
-- **Testes:** em andamento; os números entram aqui ao terminar.
+- **Testes (simulados e em navegador, com dados fictícios; nenhum em aparelho):**
+  - Prova própria (`prova/tarde.cjs`): 74 de 74 em cada uma das três repetições, mais 4 de 4 na de custo. Com o fim de tarde ligado, o quadro custa de 7% a 12% a mais, sem placa de vídeo.
+  - Desligado, a tela é igual à da página anterior, ponto por ponto, em três ambientes antigos comparados.
+  - Comportamento sem navegador, nove corpos e nove ambientes: 27 partes, 26 limpas. **Uma falha**, na casinha com a capivara filhote no Quintal: depois do pedido ela cochilou e só voltou a andar aos 224 s; o limite da prova é 140 s. Não ficou presa. `alma.js`, que decide isso, não mudou nesta entrega. O limite ficou como estava.
+  - `prova/salto.cjs`: **duas medidas acima do limite** numa sessão do lobo adolescente no Quintal (giro de 180° num quadro). É a volta que ele dá dentro da casinha, no escuro, sem ser desenhado (45 quadros); medido quadro a quadro, é igual na página anterior. A prova conta giro mesmo com ele fora do desenho; não foi alterada.
+  - Em andamento quando a página foi atualizada, a pedido do Tiago: restante da fila de saltos, encaixe nas telas e bola na mão, motor do Safari e a bateria completa em três repetições. Os números entram aqui ao terminar.
+- **Página da demonstração:** atualizada a pedido do Tiago (“pode atualizar a demonstração e me manda o link”), SHA-256 `1c1abf57c8f59e607c511be1d859fbe863aa659278b9ca492254eaa747f8ac30`. A anterior era `cfed08d1ef856921f51a6fa12cfb8fc98d6a89948b0a93deec73c4ed00d91ec3`. **Reverter:** desfazer os commits e montar a página de novo.
 
 ## 28/12/2026 (Claude) · Pet: grama que voa, vaga-lumes e luz nas orelhas — SÓ NA DEMONSTRAÇÃO
 
