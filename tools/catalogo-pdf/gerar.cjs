@@ -10,7 +10,17 @@ const m = L.lerJson('equipe/canonico/manifesto.json'), ref = m.referencia, base 
 const page = 'professor.html', id = 'ap-workout-export', html = base.files[page], b = L.blocos(html).get(id);
 assert.equal(b.vezes, 1);
 // Fixa o bloco de origem: se ele mudar, refazer a correção e a autorização, nunca em silêncio.
-assert.equal(b.hash, 'd1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80');
+assert([ 'd1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80', 'f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923' ].includes(b.hash), 'bloco de origem mudou: ' + b.hash);
+// Depois que a #394 entrou na referência, o bloco já é o resultado dela (f3e177…): o gerador não refaz a partir dele. Só confere o arquivo gravado.
+const DEPOIS_394 = 'f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923', SHA_394 = '65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8';
+if (b.hash === DEPOIS_394) {
+  assert(process.argv.includes('--conferir'), 'a referência já tem a #394: refazer exige gerar a partir da base anterior, não daqui');
+  const arq = 'AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json', bytes = fs.readFileSync(arq, 'utf8');
+  assert.equal(L.sha256(bytes), SHA_394, arq + ' não confere com o SHA-256 registrado');
+  assert.equal(JSON.parse(bytes).changes[0].after, DEPOIS_394);
+  console.log(arq + ' confere (já está na referência): ' + SHA_394);
+  process.exit(0);
+}
 const antes = html.slice(b.inicio, b.fim);
 const trocar = (texto, de, para) => { assert.equal(texto.split(de).length, 2, de.slice(0, 60)); return texto.replace(de, () => para); };
 const inicio = antes.indexOf("  const compare = new Intl.Collator('pt-BR'"), fim = antes.indexOf("  const button = document.createElement('button');\n  button.type = 'button';\n  button.id = 'workoutCatalogDownload';");

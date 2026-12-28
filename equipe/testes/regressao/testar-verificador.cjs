@@ -82,7 +82,7 @@ else {
  let intacta = C02;
  if (sit(C02) === 'evoluida') {
   caso('a correção 02 reimportada sobre a referência que já a continuou (o app recusa; nada a assinar)', corr(C02), {modo: 'assinatura', espera: 'reprova', motivo: /CONFLITO/});
-  intacta = 'AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json';
+  intacta = 'AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json';  // a #393 também foi continuada pela #394
  }
  if (sit(intacta) !== 'presente') throw new Error(`a correção ${intacta} não está presente na referência; revise os casos`);
  caso('controle: ' + intacta + ' (presente)', corr(intacta), {modo: 'assinatura', espera: 'passa'});
