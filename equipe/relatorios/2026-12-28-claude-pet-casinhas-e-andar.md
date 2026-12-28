@@ -42,6 +42,8 @@ O tronco fazia movimento de galope (sobe, empina e dobra uma vez por passada) nu
 O lobo e o gato perderam o galope. No tamanho do gramado, ele nunca chegava a uma velocidade em que parecesse natural.
 
 ## Perna que sumia entre a manga e a meia
+![Antes e agora: a canela entre o moletom e a meia, e o X da gaveta](2026-12-28-claude-pet-perna-e-x.webp)
+
 Para o pelo não furar a roupa, a pele escondida não é desenhada. Na perna curta da capivara, um mesmo pedaço de pele vai de dentro da manga até dentro da meia: as pontas estavam escondidas, o meio não, e ele era apagado inteiro. Agora só sai o que está todo embaixo da mesma peça, e a canela à vista mantém a cor e a grossura. Conferido nos nove corpos, com moletom, camiseta e regata, parado, andando e correndo.
 
 Com o pescoço mais firme na corrida, a ponta de um tufo do gato adulto passava 0,1 pela regata num instante da passada. Cinco tufos do pescoço (três no gato, dois no lobo, adultos) agora ficam guardados embaixo dela.
@@ -66,8 +68,10 @@ Dados fictícios, sem rede. **Nenhum aparelho físico.**
 
 | Prova | Vezes | Resultado |
 |---|---|---|
-| Motor: 17 provas em cada um dos nove corpos, com e sem casinha, mais as medidas do corpo e do andar (155 por rodada) | 3, com sorteios diferentes | 155, 155 e 154 de 155; a exceção é o gato comendo de lado, nos limites abaixo |
-| Pet 3D dentro do aplicativo, no Chrome (180 por rodada) | 3 | 180, 180 e 180 |
+| Motor: 17 provas em cada um dos nove corpos, com e sem casinha, mais as medidas do corpo e do andar (155 por rodada) | 3, com sorteios diferentes | 155, 155 e 154 de 155; a exceção é o gato comendo de lado, nos limites abaixo. A primeira rodada é de antes do ajuste dos cinco tufos, que não mexe em movimento |
+| Pet 3D dentro do aplicativo, no Chrome (180 por rodada) | 3 | 180, 180 e 180; a primeira, antes do ajuste dos tufos |
+| Roupas: 17 peças nos nove corpos, agora com a canela no vão | 1, no pacote final | 1.859 de 1.859 |
+| X das gavetas: quatro gavetas em 11 telas | 1, no pacote final | 132 de 132 |
 | Aplicativo no motor do Safari: três pets e cartão | 1 | 56 de 56 |
 | Cartão, conta, carinho, versão anterior e poses no aplicativo | 1 | 40 de 40 e 57 de 57 |
 | Saltos na tela, quadro a quadro (cerca de 197 mil quadros) | 4 sessões | 52 de 52 |
