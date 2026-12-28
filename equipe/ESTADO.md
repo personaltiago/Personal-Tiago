@@ -11,11 +11,11 @@
 - **Testes:** simulados e em navegador, com dados fictícios. Tabela e provas que mudaram em `equipe/relatorios/2026-12-27-claude-pet-roupa-nas-poses.md`. **Aparelho físico: nenhum.**
 - **Instalar (depois de assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.414. **Reverter:** instalar a 1.12.413 assinada; nada comprado se perde.
 
-## 26/12/2026 (Claude) · Registro: pet em 3D (1.12.413/519) assinado
+## 26 a 28/12/2026 (Claude) · Registro: pet em 3D (1.12.413/519) assinado e instalado
 
 - **#388:** aprovado pelo Tiago (“Pode mesclar tá perfeito”), mesclado (`2d0ad60`) com as quatro verificações do CI aprovadas e assinado (execução 52027038940, `conteudo-52027038940-1`, 24.523.483 bytes, SHA-256 `978705236c4aefc009ced9da63ca85509da3a3629b7fc7b77c57579d8acd6440`; sem a assinatura, idêntico ao arquivo da raiz; assinatura verificada pelo fluxo com a chave oficial). Não precisa de APK novo.
-- **Passa a ser a referência:** 1.12.413/519; a próxima livre é 1.12.414/520. O canônico (instalado) continua 1.12.411.
-- **Instalação ainda não confirmada.** Backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.413. Ela já leva o que a 1.12.412 tem.
+- **Passa a ser a referência:** 1.12.413/519; a próxima livre é 1.12.414/520.
+- **Instalada no Xiaomi do Tiago:** print da tela “Atualizar aplicativo” do app do professor, às 22:53, enviado por ele em 27/12/2026 à noite (28/12 em UTC): “Versão instalada: 1.12.413”. O canônico passa de 1.12.411 para **1.12.413**. A 1.12.412 não teve confirmação própria; a 1.12.413 já leva o que ela tem.
 - **Alunos: nada mudou.** O site deles continua na 1.12.402.
 - **Falta validar no aparelho:** afastar com dois dedos, trocar a casinha no Quintal e fluidez. iPhone, nunca testado.
 - Só registro: nenhum arquivo de conteúdo nem do Android muda.

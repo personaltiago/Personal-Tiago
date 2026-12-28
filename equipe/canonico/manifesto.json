@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.411",
-  "sequencia": 517,
-  "arquivo": "AgendaPersonal-1.12.411-Sincronizacao-Sem-Travar-Para-Revisar.agenda.json",
-  "sha256": "e4c19d0ae0ed0c97079928905872fd3761095387c69e92293e49362b1281909e",
+  "versao": "1.12.413",
+  "sequencia": 519,
+  "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
+  "sha256": "5d6f48428a50e52b56342921f3d572ecd91baad4b4780779b4a3895fa92b002d",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.411/517, assinada no pré-lançamento conteudo-51404840685-1 (SHA-256 e2f77cb0…1a47551) e confirmada pelo Tiago, 23/12/2026: “eu já instalei no verde”, em resposta à pergunta se já tinha instalado a 1.12.411 no app do professor (print de 23/12/2026 às 19:11: “Versão instalada: 1.12.411”; não disse se usa o app em mais de um aparelho). Anterior: 1.12.390/496, confirmada em 21/12/2026. Validada em parte no aparelho no mesmo dia (ver “validado”)."
+  "motivo": "1.12.413/519, assinada no pré-lançamento conteudo-52027038940-1 (SHA-256 97870523…acd6440) e confirmada pelo Tiago com o print da tela “Atualizar aplicativo” do app do professor, às 22:53, enviado por ele em 27/12/2026 à noite (28/12 em UTC): “Versão instalada: 1.12.413”, em resposta à pergunta se já estava instalada. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.411/517, confirmada em 23/12/2026. A 1.12.412 não teve confirmação própria; a 1.12.413 já leva o que ela tem."
  },
  "referencia": {
   "id": "pacote-1-12-413-pet-em-3d",
@@ -2145,7 +2145,7 @@
     "aprovado": "sim: Tiago, 23/12/2026: \"aprova o 386\", depois de avisado de que aprovar mescla o PR e assina o pacote. PR #386 (head b8a9b54), merge cafe7cc, com as quatro verificações do CI aprovadas. No mesmo dia decidiu a bola de tênis: \"pode deixar a bola de tênis grátis\". Não disse se testou a prévia no celular.",
     "assinado": "sim: execução 51495987743, pré-lançamento conteudo-51495987743-1, AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar-Assinado.agenda.json, 22.402.666 bytes, SHA-256 e69c01456f01c8125cbddce0c3b85bf973b79e2056173de8b8a9a9c4cd44c0e5; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
     "publicado": "não: o site dos alunos continua na 1.12.402. Este pacote muda o app do aluno (só o pet); eles recebem quando o Tiago publicar, depois de instalar e testar.",
-    "instalado": "não: ainda sem confirmação do Tiago.",
+    "instalado": "não confirmado à parte: o Tiago confirmou direto a 1.12.413, que leva o que esta tem.",
     "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
    }
   },
@@ -2162,8 +2162,8 @@
     "aprovado": "sim: Tiago, 26/12/2026: \"Pode mesclar tá perfeito\", em resposta à pergunta se podia mesclar o rascunho 388 e assinar a 1.12.413. PR #388 (head 5673ff1), merge 2d0ad60, com as quatro verificações do CI aprovadas.",
     "assinado": "sim: execução 52027038940, pré-lançamento conteudo-52027038940-1, AgendaPersonal-1.12.413-Pet-3D-Para-Revisar-Assinado.agenda.json, 24.523.483 bytes, SHA-256 978705236c4aefc009ced9da63ca85509da3a3629b7fc7b77c57579d8acd6440; sem a assinatura, idêntico ao proposto; assinatura verificada pelo próprio fluxo com a chave oficial.",
     "publicado": "não: o site dos alunos continua na 1.12.402. Eles recebem quando o Tiago publicar, depois de instalar e testar.",
-    "instalado": "não: ainda sem confirmação do Tiago.",
-    "validado": "não: testes automáticos, Chromium e WebKitGTK; Xiaomi e iPhone não testados."
+    "instalado": "sim: print da tela “Atualizar aplicativo” do app do professor, às 22:53, enviado por ele em 27/12/2026 à noite (28/12 em UTC): “Versão instalada: 1.12.413”. Não disse se usa o app em mais de um aparelho.",
+    "validado": "não: a instalação está confirmada, mas o Tiago ainda não relatou o teste do pet em 3D no aparelho (afastar com dois dedos, casinha no Quintal, fluidez). Testes automáticos, Chromium e WebKitGTK aprovados; iPhone não testado."
    }
   },
   {
