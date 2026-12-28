@@ -1,0 +1,24 @@
+{
+  "versao": "1.12.415",
+  "sequencia": 521,
+  "titulo": "Casinhas no lugar e andar mais natural",
+  "base": {
+    "referencia": "pacote-1-12-414-roupa-do-pet-em-todas-as-poses",
+    "impressao": "202e8b6b2798a776925f5c87e291e61393873ad8a4a6640306c5b302dd71e617"
+  },
+  "pedido": "Tiago, 28/12/2026, com três capturas e um vídeo: \"Então eu quero que você analise como essas casinhas tão ficando algumas delas tão torta algumas dessas flutuando encaixe do jeito que fique ali e faz sentido não que tá flutuando toda torta encaixa direito no cenário observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro\".",
+  "aprovado_por": "Tiago pediu a mudança em 28/12/2026. O pacote é para revisar: falta o aval visual dele. Abrir PR, mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.",
+  "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. Casinhas e andar vão juntos porque ele pediu os dois na mesma mensagem, moram no mesmo bloco e dependem um do outro (o lugar da casinha define por onde o pet anda). As ilustrações dos ambientes não mudam. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro.",
+  "gerador": "tools/gerar-415.cjs sobre a referência 1.12.414/520",
+  "alteracoes": [
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-jogo-runtime",
+      "antes": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
+      "depois": "1533832032402c428c0cf53dbab3b99085b8de1c9d367b1157389955d6cd2ecf",
+      "motivo": "Bloco inerte (dados comprimidos) do motor do pet. Casinhas compradas: assentam com o piso inteiro na grama, viradas para o meio do gramado, com a parede do lado à vista e a sombra no chão; no Quintal, em cima da pedra. O lugar onde o pet anda passa a começar à frente da fachada. Andar: o corpo vira em torno de um ponto perto das patas de trás, o quadril deixa de girar contra o peito e as patas de trás não se cruzam mais nas curvas. Corpos, pelagens, roupas, moldes do cartão, ambientes, preços e dados não mudam."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

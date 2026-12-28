@@ -11,15 +11,15 @@
   "motivo": "1.12.413/519, assinada no pré-lançamento conteudo-52027038940-1 (SHA-256 97870523…acd6440) e confirmada pelo Tiago com o print da tela “Atualizar aplicativo” do app do professor, às 22:53, enviado por ele em 27/12/2026 à noite (28/12 em UTC): “Versão instalada: 1.12.413”, em resposta à pergunta se já estava instalada. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.411/517, confirmada em 23/12/2026. A 1.12.412 não teve confirmação própria; a 1.12.413 já leva o que ela tem."
  },
  "referencia": {
-  "id": "pacote-1-12-413-pet-em-3d",
+  "id": "pacote-1-12-414-roupa-do-pet-em-todas-as-poses",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
-  "sha256": "5d6f48428a50e52b56342921f3d572ecd91baad4b4780779b4a3895fa92b002d",
-  "versao_efetiva": "1.12.413",
-  "sequencia_efetiva": 519,
-  "proxima_versao_livre": "1.12.414",
-  "proxima_sequencia_livre": 520,
-  "impressao": "740e08d76a1505a3a7dd10084896a777b4052ab88ff10b2161c5e64c5f11bb0c"
+  "arquivo": "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
+  "sha256": "30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b",
+  "versao_efetiva": "1.12.414",
+  "sequencia_efetiva": 520,
+  "proxima_versao_livre": "1.12.415",
+  "proxima_sequencia_livre": 521,
+  "impressao": "202e8b6b2798a776925f5c87e291e61393873ad8a4a6640306c5b302dd71e617"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -125,6 +125,7 @@
   "AgendaPersonal-1.12.412-Pet-Jogavel-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2176,6 +2177,23 @@
    "titulo": "Roupa do pet em todas as poses",
    "status": {
     "proposto": "sim: Claude, 27/12/2026, pacote completo 1.12.414/520 montado da referência 1.12.413/519. No cartão da tela inicial, as peças de vestir aparecem também nas 19 outras poses e nos 12 desenhos que o lobo e o gato sentados usam no carinho e no toque (166 variações de pelagem), vestir não troca mais a pose, os óculos da capivara foram refeitos nos 12 desenhos dela pelas três imagens de referência do Tiago (28/12/2026) e a faixa da adulta abre espaço para eles. Mudam ap-student-mascot-model e ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); professor.html e avaliacoes.html não mudam. 24.842.708 bytes, SHA-256 30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b. Substitui, no mesmo rascunho, os arquivos d8873bc7faed, 21a7d188be90, 3f4816ce9670, 7c27052cc8ea, 8c4212a89895 e 0de379c9dbdd (nunca mesclados, assinados nem instalados): lentes inteiras e faixa medida em cada desenho da capivara, o chapéu continua seguindo a cabeça se a roupa for refeita no meio do movimento, a roupa acompanha o carinho e o toque, sai a ponta de tecido que ficava sobre o rabo do gato sentado, a medalha, o lenço e o cachecol caem por cima da perna da frente, o halter da camiseta e da regata nunca aparece cortado nas poses novas, o chapéu passa por trás da orelha de verdade, sem fresta nem pedaço solto, e as sombras do chapéu, dos óculos e do cachecol se desfazem em vez de acabar em linha reta.",
+    "aprovado": "sim: Tiago, 28/12/2026: \"pode mesclar o 391 e assinar a 1.12.414\". PR #391 (head 02cfa3c mais o registro e2ba1f9), merge 3258732, com as verificações do CI aprovadas.",
+    "assinado": "sim: execução 52213601299, pré-lançamento conteudo-52213601299-1, AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar-Assinado.agenda.json, 24.843.073 bytes, SHA-256 73fb3e78631d47c3046b8dd0d2dd62641fa1238e2a17af1fb9c292f7308d21cd; sem a assinatura, idêntico ao proposto; assinatura verificada pelo próprio fluxo com a chave oficial.",
+    "publicado": "não: o site dos alunos continua na 1.12.402.",
+    "instalado": "não confirmado: o Tiago recebeu o link em 28/12/2026 e ainda não disse se instalou.",
+    "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.415",
+   "sequencia": 521,
+   "arquivo": "AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json",
+   "sha256": "f23835b768dc3028779964a1920888e5cfcc762b15156bae5ea7c461acb46533",
+   "origem": "main",
+   "titulo": "Casinhas no lugar e andar mais natural",
+   "status": {
+    "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.415/521 montado da referência 1.12.414/520. As cinco casinhas compradas passam a assentar com o piso inteiro na grama nos seis ambientes (no Quintal, na pedra), e o pet, ao andar e fazer curva, firma as patas de trás e leva o quadril junto do corpo. Muda só ap-pet-jogo-runtime (cadastro.html); index.html, professor.html e avaliacoes.html não mudam. 24.844.208 bytes, SHA-256 f23835b768dc3028779964a1920888e5cfcc762b15156bae5ea7c461acb46533. Gerador tools/gerar-415.cjs.",
     "aprovado": "não: aguarda o Tiago.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
@@ -2727,7 +2745,7 @@
     "vezes": 1
    },
    "ap-student-mascot-model": {
-    "hash": "7f9569ed5c9da5a7a712cf9fea8aac3ecdfab0f1933a067928bfeedc240999c0",
+    "hash": "108e803a8941c2d7f29c060c776945fe266ef1238f1e012ea4e73f2c5421b3d4",
     "area": "pets",
     "vezes": 1
    },
@@ -2892,7 +2910,7 @@
     "vezes": 1
    },
    "ap-pet-jogo": {
-    "hash": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97",
+    "hash": "5726511c09c41d36d48b7386e8e246f1451c1134c2d844939ed9502b207dfff0",
     "area": "geral",
     "vezes": 1
    },
@@ -3973,7 +3991,7 @@
     "vezes": 1
    },
    "ap-pet-jogo-runtime": {
-    "hash": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
+    "hash": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
     "area": "geral",
     "vezes": 1
    },
@@ -4726,6 +4744,10 @@
    {
     "hash": "7f9569ed5c9da5a7a712cf9fea8aac3ecdfab0f1933a067928bfeedc240999c0",
     "desde": "1.12.413"
+   },
+   {
+    "hash": "108e803a8941c2d7f29c060c776945fe266ef1238f1e012ea4e73f2c5421b3d4",
+    "desde": "1.12.414"
    }
   ],
   "index.html|ap-mascot-homes": [
@@ -7126,6 +7148,10 @@
    {
     "hash": "f7045c65c84fe53115f1d57345045872336bef66a4bd22816a16c2e0dbbf3e97",
     "desde": "1.12.413"
+   },
+   {
+    "hash": "5726511c09c41d36d48b7386e8e246f1451c1134c2d844939ed9502b207dfff0",
+    "desde": "1.12.414"
    }
   ],
   "cadastro.html|ap-pet-jogo-runtime": [
@@ -7136,6 +7162,10 @@
    {
     "hash": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
     "desde": "1.12.413"
+   },
+   {
+    "hash": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
+    "desde": "1.12.414"
    }
   ],
   "cadastro.html|ap-pet-corpos": [
@@ -11108,6 +11138,26 @@
    ],
    "depende_de": [
     "pacote-1-12-413-pet-em-3d"
+   ]
+  },
+  {
+   "id": "pacote-1-12-415-casinhas-no-lugar-e-andar-mais-natural",
+   "titulo": "Casinhas no lugar e andar mais natural",
+   "tipo": "pacote-completo",
+   "versao": "1.12.415",
+   "sequencia": 521,
+   "arquivo": "AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "cadastro.html",
+     "id": "ap-pet-jogo-runtime",
+     "area": "geral",
+     "antes": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
+     "depois": "1533832032402c428c0cf53dbab3b99085b8de1c9d367b1157389955d6cd2ecf"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-414-roupa-do-pet-em-todas-as-poses"
    ]
   }
  ],
