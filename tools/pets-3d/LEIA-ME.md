@@ -42,7 +42,7 @@ node prova/casinha.cjs [corpo]            # cada casinha em cada ambiente: vai a
 CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qualquer prova desta lista com uma casinha comprada em cena
 node prova/quadril.cjs [corpo] 200 1     # 200 passeios com curvas: patas de trás que se cruzam, garupa que varre para o lado, corpo que dobra no meio e pata que escorrega; do passo à corrida, garupa que sobe, empina, balança ou torce
 node prova/ciscos.cjs conta                # grama que voa, vaga-lumes: quando nascem e quando não podem nascer, nos nove corpos (sem navegador)
-node prova/ciscos.cjs tela - [noite|corre|calmo]   # os mesmos na demonstração; com uma página anterior no lugar do “-” e a parte `igual`, confere que desligado nada mudou
+node prova/ciscos.cjs tela - [vida|noite|corre|calmo]   # os mesmos na demonstração; com uma página anterior no lugar do “-” e a parte `igual`, confere que desligado nada mudou
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
 node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas, canela que some entre a manga e a meia
 ```
