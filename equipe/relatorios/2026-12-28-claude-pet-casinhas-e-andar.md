@@ -2,21 +2,30 @@
 
 ![Quintal, Bosque, Cabana e Luar: a casinha como estava na 1.12.414 e como fica](2026-12-28-claude-pet-casinhas-e-andar.webp)
 
-Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `2ca79ff221e1eb13ab8ecbb9dea7e7f8f6db339bb376fce92ac9301258cf98c9`, 24.846.202 bytes (limite 25.165.824; folga de 0,32 MB). Rascunho: sem PR, não mesclado, não assinado, não instalado.
+Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5`, 24.846.257 bytes (limite 25.165.824; folga de 0,32 MB). Rascunho: sem PR, não mesclado, não assinado, não instalado.
 
 ## O que o Tiago pediu
 Com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”.
 
 No mesmo dia, testando este rascunho, com uma captura marcada: “embaixo das placas não tem pato [pata]”, “colocar um x para quando a pessoa clicar no x e fechar essa opção de ser janela” e “quando ele corre a bunda dele fica fazendo movimento tá muito estranho […] entortando e levantando como se tivesse trocando”. Os três ajustes entraram na mesma 1.12.415: ela não foi aprovada nem publicada, e tudo mora no mesmo bloco.
 
+Depois, com duas capturas: no Quintal, a casinha “tá meio inclinada para frente […] deixasse ela mais alinhadinho para ficar reta com quintal”; no Luar, com um risco no canto do fundo, “um pouco mais para trás para ocupar menos espaço”; e “só fazer esses ajustes e o resto tá tudo aprovado”.
+
 ## Casinhas: por que flutuavam
 - A porta ficava em cima da linha em que o gramado acaba. Dali para trás não há chão na ilustração, então metade da casinha e a sombra dela não tinham onde cair. Foi uma escolha minha na 1.12.413, para não tirar lugar do pet.
 - Viradas só 10 graus, não mostravam parede do lado e a base saía inclinada em relação à grama.
 - No Quintal, a comprada é mais larga que a pintada e parava antes da pedra, com uma tira verde embaixo.
 
-**Agora:** o piso inteiro fica na grama nos cinco ambientes, com a casinha virada 30 graus para o meio do gramado, a parede do lado à vista e a sombra no chão. No Quintal, a base fica em cima da pedra. O piso acompanha a inclinação do gramado pintado. As ilustrações não mudaram.
+**Agora:** o piso inteiro fica na grama nos cinco ambientes, com a casinha virada 30 graus (26 no Luar) para o meio do gramado, a parede do lado à vista e a sombra no chão. No Quintal, a base fica em cima da pedra. O piso acompanha a inclinação do gramado pintado. As ilustrações não mudaram.
 
-**O preço:** ela ocupa parte do gramado. Com o celular em pé (390 × 844), no ambiente mais apertado de cada pet, de 16% a 23% (antes, até 14%). Na tela deitada mais baixa testada (800 × 280), mais da metade nos adultos.
+**O preço:** ela ocupa parte do gramado. Com o celular em pé (390 × 844), no ambiente mais apertado de cada pet (a Cabana), de 14% a 19% (antes, até 14%). Na tela deitada mais baixa testada (800 × 280), mais da metade nos adultos.
+
+### Quintal reto e Luar mais ao fundo
+![Antes e agora, nas cinco casinhas](2026-12-28-claude-pet-quintal-e-luar.webp)
+
+- **Quintal:** a casinha pintada foi desenhada de um ponto de vista mais baixo que o da câmera do jogo. A comprada, no mesmo lugar, mostrava o telhado de cima e parecia tombar para a frente. Agora o fundo do piso desce e o lado direito sobe um pouco (`PRUMO`, em `lugar.js`): na tela, a base da fachada passa de 7,6 para 4,9 graus de inclinação, paralela à pedra do degrau, e a quina do lado, de 56 para 37. A pintada não mudou.
+- **Luar:** a porta recuou para o canto do fundo, até onde o piso das cinco casinhas ainda cabe inteiro na grama. O que ela tira do gramado, com o celular em pé, cai de 16% a 23% para 5% a 9%, conforme o pet. Mais que isso, o fundo dela entraria nas flores e ela voltaria a parecer solta.
+- Bosque, Lago, Bambu e Cabana ficaram onde estavam.
 
 ## Andar: por que a traseira ficava estranha
 O corpo virava em torno do meio, e o quadril girava contra o peito. Na curva, a garupa era jogada para fora e as patas de trás caíam na mesma linha ou cruzadas.
@@ -61,7 +70,7 @@ Comida, Brinquedos, Roupas e Casinha têm um X no canto de cima à direita, com 
 Corpos, pelagens, modelos das roupas, cartão da tela inicial, ilustrações, loja, preços, moedas, dado salvo, `index.html`, `professor.html`, `avaliacoes.html` e tudo fora do pet.
 
 ## Prova que mudou de exigência
-`prova/casinha.cjs` exigia a casinha fora do gramado (perda de até 14%). O pedido de agora é o contrário, então ela passou a exigir: três cantos do piso dentro da grama, em medidas tiradas de cada ilustração; casinha virada entre 24 e 36 graus; Quintal no lugar da pintada; pet a pelo menos 2,8 unidades da fachada; perda de no máximo 30% com o celular em pé; e o mesmo ponto dar sempre o mesmo lugar. As outras exigências (entrar, dormir, sair, não atravessar parede, pata parada) são as mesmas. `prova/quadril.cjs` é nova; ela passou a medir também quanto a garupa sobe, empina, balança e torce do passo à corrida. `prova/roupa.cjs` passou a cortar a canela no vão entre a manga e a meia. As duas reprovam o motor de antes deste ajuste e aprovam o de agora. `prova/fechar.cjs` é nova: o X nas quatro gavetas, em 11 telas.
+`prova/casinha.cjs` exigia a casinha fora do gramado (perda de até 14%). O pedido de agora é o contrário, então ela passou a exigir: três cantos do piso dentro da grama, em medidas tiradas de cada ilustração; casinha virada entre 24 e 36 graus; Quintal no lugar da pintada; pet a pelo menos 2,8 unidades da fachada; perda de no máximo 30% com o celular em pé; e o mesmo ponto dar sempre o mesmo lugar. Com o último pedido, passou a exigir também: no Quintal, base da fachada entre 2 e 6 graus e quina do lado abaixo de 45; no Luar, perda de no máximo 15%. As outras exigências (entrar, dormir, sair, não atravessar parede, pata parada) são as mesmas. `prova/quadril.cjs` é nova; ela passou a medir também quanto a garupa sobe, empina, balança e torce do passo à corrida. `prova/roupa.cjs` passou a cortar a canela no vão entre a manga e a meia. As duas reprovam o motor de antes deste ajuste e aprovam o de agora. `prova/fechar.cjs` é nova: o X nas quatro gavetas, em 11 telas.
 
 ## Testes simulados
 Dados fictícios, sem rede. **Nenhum aparelho físico.**
