@@ -37,7 +37,7 @@ if (process.argv.includes('--conferir')) {
   fs.writeFileSync(nome, bytes);
   fs.writeFileSync('equipe/canonico/alteracoes-autorizadas/' + patch.id + '.json', JSON.stringify({base: {referencia: ref.id, impressao: ref.impressao},
     pedido: 'Tiago, 28/12/2026, com a captura do botão "Baixar catálogo" marcado e o PDF "Agenda-Personal-Catalogo-por-Grupo" como modelo: essa opção "tem q me devolver as coisas desse jeito aqui organizado tudo certinho".',
-    aprovado_por: 'Pedido de desenvolvimento do Tiago (28/12/2026). Mesclar, assinar e instalar ainda dependem dele.',
+    aprovado_por: 'Pedido de desenvolvimento do Tiago (28/12/2026). Mesclagem aprovada por ele em 28/12/2026: "pode mesclar o #393" (PR #393).',
     alteracoes: [{pagina: page, id, antes: change.before, depois: change.after,
       motivo: 'O TXT do "Baixar catálogo" (correção 02) dá lugar ao PDF por grupo muscular. As outras partes do bloco (baixar ficha do aluno e frequência de treinos) ficam idênticas.'}],
     remocoes: [], reversoes: []}, null, 2) + '\n');

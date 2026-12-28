@@ -1,6 +1,6 @@
 # Baixar catálogo em PDF por grupo muscular — Claude — 28/12/2026
 
-**Branch:** `claude/busy-feynman-98tex6`. **Correção:** `professor-catalogo-pdf` 1.0.0 (professor · exercícios), sobre a referência 1.12.413/519.
+**Branch:** `claude/busy-feynman-98tex6`. **Correção:** `professor-catalogo-pdf` 1.0.0 (professor · exercícios), feita sobre a referência 1.12.413/519 e conferida de novo sobre a 1.12.414/520 e a 1.12.415/521 (bloco idêntico).
 
 **Pedido do Tiago:** com a captura do botão “Baixar catálogo” marcado e o PDF “Agenda-Personal-Catalogo-por-Grupo” como modelo, que essa opção devolva o catálogo “desse jeito aqui organizado tudo certinho”.
 
@@ -32,7 +32,7 @@ O TXT trazia ID, origem, campos alterados, categoria e grupos adicionais. O mode
 Xiaomi não testado: tempo de montagem, gravação em Downloads/Agenda Personal e preenchimento dos campos no leitor de PDF do aparelho.
 
 ## Dependência de versão
-Instalar uma correção soma 1 à versão do aparelho: sobre a 1.12.413, ele fica em 1.12.414/520, o mesmo número do pacote do pet, já assinado (`conteudo-52213601299-1`). Instalar o pet (1.12.414) antes e esta correção depois; o bloco é igual nas duas bases. O #392 (1.12.415/521) precisa ser refeito com esta correção dentro e número maior, senão a retira.
+Instalar uma correção soma 1 à versão do aparelho. Instalar a 1.12.415 (pet) antes e esta depois. O próximo pacote completo precisa levar esta correção dentro, senão a retira. Sobre a 1.12.415, o conteúdo montado fica em 23,76 MiB (limite: 24).
 
 ## Como reverter
 Atualizações por área → desinstalar “Baixar catálogo em PDF por grupo”. Volta o TXT; nenhum dado muda.

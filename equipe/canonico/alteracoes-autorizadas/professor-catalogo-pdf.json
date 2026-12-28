@@ -1,10 +1,10 @@
 {
   "base": {
-    "referencia": "pacote-1-12-413-pet-em-3d",
-    "impressao": "740e08d76a1505a3a7dd10084896a777b4052ab88ff10b2161c5e64c5f11bb0c"
+    "referencia": "pacote-1-12-414-roupa-do-pet-em-todas-as-poses",
+    "impressao": "202e8b6b2798a776925f5c87e291e61393873ad8a4a6640306c5b302dd71e617"
   },
   "pedido": "Tiago, 28/12/2026, com a captura do botão \"Baixar catálogo\" marcado e o PDF \"Agenda-Personal-Catalogo-por-Grupo\" como modelo: essa opção \"tem q me devolver as coisas desse jeito aqui organizado tudo certinho\".",
-  "aprovado_por": "Pedido de desenvolvimento do Tiago (28/12/2026). Mesclar, assinar e instalar ainda dependem dele.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (28/12/2026). Mesclagem aprovada por ele em 28/12/2026: \"pode mesclar o #393\" (PR #393).",
   "alteracoes": [
     {
       "pagina": "professor.html",
