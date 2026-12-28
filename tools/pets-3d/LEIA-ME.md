@@ -19,7 +19,8 @@ python arte/fichas.py capybara/adult      # um corpo; precisa de numpy, scipy, s
 node app/vitrine.cjs                      # figuras das comidas e brinquedos (--conferir só compara)
 python3 arte/cenarios.py <pasta das ilustrações> # gramado a mais e Quintal sem a casinha pintada; só se mudar uma ilustração (pede numpy, OpenCV e Pillow)
 python3.13 arte/ambientes/praia.py <pasta>/praia.png [rascunho]   # também neve.py e outono.py; pede bpy 5.3 e OpenCV; uns 4 minutos cada em 4 núcleos
-python3 arte/ambientes/entrega.py <pasta> # dados/ambientes/*.webp e as miniaturas da demonstração
+python3 arte/ambientes/entrega.py <pasta> # dados/ambientes/*.webp
+node demo/miniaturas.cjs                  # os botões de ambiente da demonstração, recortados das ilustrações
 node arte/casinhas.cjs                    # luz e sombra das casinhas; só se mudar a forma de uma delas (motor/casinha.js)
 node app/empacota.cjs                     # os dois .b85 do aplicativo
 node demo/monta.cjs                       # demo/pets-3d.html
@@ -46,7 +47,7 @@ CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qual
 node prova/quadril.cjs [corpo] 200 1     # 200 passeios com curvas: patas de trás que se cruzam, garupa que varre para o lado, corpo que dobra no meio e pata que escorrega; do passo à corrida, garupa que sobe, empina, balança ou torce
 node prova/ciscos.cjs conta                # grama que voa, vaga-lumes: quando nascem e quando não podem nascer, nos nove corpos (sem navegador)
 node prova/ciscos.cjs tela - [vida|noite|corre|calmo]   # os mesmos na demonstração; com uma página anterior no lugar do “-” e a parte `igual`, confere que desligado nada mudou
-node prova/tarde.cjs [conta|luz|troca|chao|custo]   # fim de tarde e os três ambientes novos: rosto legível, sem clarão na passagem, desligado volta ao mesmo ponto por ponto, o que cai e o que voa, memória e custo
+node prova/tarde.cjs [conta|luz|troca|chao|custo|lista]   # fim de tarde, os três ambientes novos e a lista de lugares do painel: rosto legível, sem clarão na passagem, desligado volta ao mesmo ponto por ponto, o que cai e o que voa, memória e custo
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
 node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas, canela que some entre a manga e a meia
 ```

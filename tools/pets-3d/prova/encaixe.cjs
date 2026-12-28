@@ -1,6 +1,6 @@
 // Encaixe na tela: em 16 telas × 9 corpos × 9 ambientes, com e sem cada gaveta, o pet inteiro (do chapéu mais alto às patas) na parte livre, e a ilustração cobrindo tudo o que se vê.
 // No gramado, também deitado e se espreguiçando de frente na linha mais baixa: a ponta das patas acima da barra.
-// Também os três chamados dos cantos (abajur, setinha e círculo): inteiros na tela, com 44 pontos ou mais, sem encostar em barra, botão ou aviso, e fora de cena com a gaveta aberta. O estúdio, que só existe na demonstração, entra só com o enquadramento.
+// Também os três chamados dos cantos (abajur, setinha e círculo): inteiros na tela, com 44 pontos ou mais, sem encostar em barra, botão ou aviso, e fora de cena com a gaveta aberta. O estúdio, fundo liso do motor que só as provas abrem, entra só com o enquadramento.
 //   node prova/encaixe.cjs [pagina.html] [telas: 0,1,2…]   (antes: node demo/monta.cjs)
 // Cada gaveta abre com o pet num canto do gramado, e o item é tocado na hora, antes de ele chegar. Metade das vezes há uma bola no canto oposto: parada, ou com ele buscando quando o guarda-roupa abre.
 // O jogo anda sem desenhar, em passos de 50 ms: o que se mede é onde a câmera e o pet param, não a velocidade desta máquina.
