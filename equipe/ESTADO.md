@@ -1,5 +1,14 @@
 # Agenda Personal — ESTADO
 
+## 28/12/2026 (Claude) · “Baixar catálogo” em PDF por grupo muscular (correção por área, para revisar)
+
+- **Pedido do Tiago:** que o botão devolva o catálogo como no PDF que ele enviou. **Mesclar, assinar e instalar dependem dele.**
+- **Arquivo:** `AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json`, 87.265 bytes, SHA-256 `3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926`, gerado por `tools/catalogo-pdf/gerar.cjs` sobre a referência 1.12.413/519.
+- **O que muda:** o TXT dá lugar a um PDF com capa por grupos, lista de cada grupo e uma ficha por exercício, com links e campos para preencher. Saem ID, origem, categoria e grupos adicionais, que o modelo não tem. Só `ap-workout-export` (`professor.html`).
+- **Dependência:** instalar depois da 1.12.414 (pet), porque a correção soma 1 à versão do aparelho. O #392 (1.12.415/521) precisa ser refeito com ela dentro e número maior.
+- **Testes:** Chromium 23 de 23 e obrigatórios aprovados. Aparelho físico: nenhum. Detalhes em `equipe/relatorios/2026-12-28-claude-catalogo-pdf.md`.
+- **Instalar (depois de assinada):** Mais → Atualizações → importar o arquivo. **Reverter:** desinstalar só esta correção; nenhum dado muda.
+
 ## 28/12/2026 (Claude) · Pet: roupa em todas as poses e óculos da capivara pela referência do Tiago (1.12.414/520, para revisar)
 
 - **Pedido do Tiago**, com quatro capturas do aplicativo dele: “o óculos não encaixa direito na cara dela” (capivara adulta) e “as outras poses […] não tá ficando com roupinha […] fazer as pose com roupinha”; depois, três imagens de referência para os óculos da capivara. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**

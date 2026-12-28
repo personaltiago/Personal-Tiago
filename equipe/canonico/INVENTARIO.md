@@ -275,6 +275,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `correcao-professor-troca-treino-whatsapp` | Professor-Troca-Treino-WhatsApp-Para-Revisar | professor/alunos | professor:ap-student-archive-css, professor:ap-student-archive | evoluída | evoluída |
 | `correcao-professor-troca-treino-aviso` | Professor-Troca-Treino-Aviso-Para-Revisar | professor/alunos | professor:ap-student-archive-css, professor:ap-student-archive | presente | presente |
 | `correcao-agenda-horario-ocupado-pagamento` | Agenda-Horario-Ocupado-Pagamento-Para-Revisar | agenda/prioridade | professor:ap-student-lesson-priority-css, professor:ap-student-lesson-priority | presente | presente |
+| `correcao-professor-catalogo-pdf` | Professor-Catalogo-PDF-Para-Revisar | professor/exercicios | professor:ap-workout-export | aplicável | aplicável |
 | `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída |
 | `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | presente | presente |
 | `correcao-professor-catalogo-exercicios-duplicatas` | 03-Corrigir-Duplicatas-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-corrections | evoluída | evoluída |

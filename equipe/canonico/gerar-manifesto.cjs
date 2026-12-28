@@ -250,6 +250,9 @@ const CORRECOES = [
   // da agenda e um aviso pede a decisão (outro horário ou manter os dois). Só ap-student-lesson-priority e ap-student-lesson-priority-css (o
   // trecho entra no fim). Gerada por tools/horario-ocupado/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '42ebf788172c18b783b043c48b64df753857cc6b8e33aa5e193a4d7448500e50'],
+  // Proposta em 28/12/2026 sobre a referência 1.12.413/519: "Baixar catálogo" gera um PDF por grupo muscular no lugar do TXT. Só
+  // ap-workout-export. Gerada por tools/catalogo-pdf/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json', '3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
