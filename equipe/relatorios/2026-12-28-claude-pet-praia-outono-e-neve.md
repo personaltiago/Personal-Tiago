@@ -69,8 +69,8 @@ Todas no pacote final (SHA-256 no alto) ou no motor que está nele.
 | Aplicativo no motor do Safari, três pets | 1 | 42 de 42 |
 | Botão de sol e balão de vontade, na demonstração | 3 | 33, 33 e 33 de 33 |
 | Lista de lugares, luz, troca e chão, na demonstração | 1 | 90 de 90 |
-| Casinhas, na demonstração, em nove lugares | 3 | em andamento |
-| Cinco celulares e tablets, na demonstração | 3 | em andamento |
+| Casinhas, na demonstração, em nove lugares | 3 | 175 de 175, somadas |
+| Oito tamanhos de tela, de celular a tablet, em pé e deitado, na demonstração | 3 | 104, 104 e 104 de 104 |
 | Casinhas sem navegador: todo pedido em toda etapa de entrar e sair | 1 | **11.678 de 11.679**; a falha, abaixo |
 | Obrigatórias do repositório | 1 | verificador aprovado; autoteste 47 de 47; mecanismo real, 302 verificações; Android, 18 de 18; funcionalidades sem falha; raiz com 130 arquivos conferidos |
 
@@ -83,6 +83,7 @@ Nenhuma das três provas foi alterada.
 
 ## Limites e riscos
 - Xiaomi e iPhone não testados. Em celular fraco, o jogo baixa a qualidade sozinho; no nível mais leve não há efeitos do chão nem vaga-lumes.
+- iPhone com iOS anterior ao 16.4 (sem descompressor no Safari): o desenho do pet já não abre na 1.12.402, com o botão “Tentar carregar o pet”. Continua assim, sem o Brincar, e a ilustração da casa passa a ficar na versão borrada de espera. Simulado nas duas versões, sem erro de JavaScript em nenhuma.
 - Sobram 73 mil bytes até o limite de 24 MiB. Outro bicho ou mais lugares pedem encurtar o motor ou subir o limite.
 - Se o site voltar para a 1.12.402, quem comprou um lugar novo deixa de vê-lo. Ele volta sem custo, no mesmo aparelho, quando a versão nova voltar.
 
