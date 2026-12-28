@@ -1,0 +1,66 @@
+{
+  "versao": "1.12.418",
+  "sequencia": 524,
+  "titulo": "Praia, outono e neve para o pet",
+  "base": {
+    "referencia": "complemento-professor-catalogo-pdf-secoes",
+    "impressao": "a793ac15db7807a689049c0eee09f0d8e468e7cddb329bdd555da67907ed2982"
+  },
+  "pedido": "Tiago, 28/12/2026: \"pode montar a versão nova com os três cenários\" e \"Pode ir enviar para os alunos também\". Antes, no mesmo dia, sobre a demonstração em que experimentou tudo isto: \"pode montar as partículas e a luz nas orelhas na demonstração\", \"pode montar o modo fim de tarde na demonstração pode montar alguns cenários novos também\", \"pode comprimir as imagens para caber os três cenários\", \"o vagalume pode deixar ativo assim de boa mesmo né\" e \"pode colocar o botão de sol na demonstração\".",
+  "aprovado_por": "Tiago, em 28/12/2026, com as duas frases do pedido: montar a versão com os três cenários e enviar para os alunos.",
+  "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): estes são os pedidos. Os ambientes, o fim de tarde e os efeitos vão juntos porque moram no mesmo bloco (o motor), foram testados juntos na demonstração que ele aprovou e cada lugar novo depende deles (a neve cai, a areia salta). As seis ilustrações que já existiam não mudam. Preços e textos das três casas foram escolhidos pelo Claude, dentro da faixa das que já existiam (200 a 500 moedas; a neve, a mais cara, fica em 550). Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro.",
+  "gerador": "tools/gerar-418.cjs sobre a referência 1.12.417/523",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-student-mascot-model",
+      "antes": "108e803a8941c2d7f29c060c776945fe266ef1238f1e012ea4e73f2c5421b3d4",
+      "depois": "e920c1e7b61b9922356059551c86e17f6589b1344378fd831b3636967c2efb68",
+      "motivo": "Loja de casas do pet: entram Praia (400 moedas), Bosque de outono (450) e Pinheiros na neve (550), na ordem do preço. As seis casas que já existiam, os outros itens, os preços, as regras de compra e o XP não mudam."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-mascot-homes",
+      "antes": "55f9d7a3ec07727c1cbf45b2f48f1bee0b0157ced7d5d098675bad76bc2a3b07",
+      "depois": "a3a5d83c0042f7f2e6f255af30c302ece10d1f73148555444c5b961afea623f7",
+      "motivo": "Imagens de espera das três casas novas e leitura das ilustrações no formato comprimido que as outras ilustrações do pet já usam. Avisa quando elas terminam de abrir, para o jogo não começar com a imagem de espera. As imagens de espera das seis casas não mudam. Dois acertos no cartão: a ilustração vai até a borda (em todas as casas havia embaixo um fio de um ponto, com o alto da figura repetido) e, só na Neve, que tem o céu mais claro, o alto do cartão escurece um pouco mais para o nome do pet se ler."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-pet-jogo",
+      "antes": "5726511c09c41d36d48b7386e8e246f1451c1134c2d844939ed9502b207dfff0",
+      "depois": "2cd1029d9d61f3d33e6e4571f8d0568eb8d21a7cdaa16d1ca7c8fe8ae3f25340",
+      "motivo": "As três casas novas entram na lista de compras guardada no aparelho, como as roupas e as casinhas: se uma versão anterior, que não as conhece, gravar o pet, elas voltam sem custo ao abrir a Casa ou o Brincar. O jogo espera a ilustração do lugar terminar de abrir."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-mascot-home-assets",
+      "antes": "54af9dee5ef01edbb9300be78603a8df67781701dddb364127bc0a25fb1e13c6",
+      "depois": "af2086c3f0ceeb9802de084e15783721c5c3d3f3b25b4d37255e4c53619d7ee3",
+      "motivo": "Bloco inerte (dados). As seis ilustrações que já existiam, byte a byte, e as três novas, agora comprimidas no formato das outras ilustrações do pet. É o que faz as nove caberem."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-jogo-runtime",
+      "antes": "8048e0a61d8599840c3ffa633393d60aeda01219c6c10de950527a97884bab1b",
+      "depois": "a0b1aef2e579015a32ba865daf5753db46cbe24975335c88267d16a975ea193c",
+      "motivo": "Bloco inerte (dados comprimidos) do motor do pet. Os três lugares novos, cada um com o chão, a sombra e a luz dele. Botão de sol: liga e desliga o fim de tarde, e a escolha fica guardada neste aparelho; não aparece no Jardim ao luar, com o abajur aceso nem com uma gaveta aberta. Efeitos: grama, areia, neve ou folha seca que saltam das patas e da bola, flocos na neve, folhas que caem no outono, vaga-lumes à noite onde há gramado e o sol atravessando a orelha. Os recados e a descrição da cena para leitor de tela dizem “na areia” e “na neve” nesses lugares; no gramado continuam como eram. A dica de primeira visita não passa mais por cima do recado de um botão do canto. Corpos, movimentos, roupas, comidas, brinquedos e preços não mudam."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-corpos",
+      "antes": "894bcd6ab68b2b5c969d5cc4e061dd237f7e1b81ec825f1e7b4be2bd6b1d2c1c",
+      "depois": "30a1d0ac169ba4e97591c98cc260667ddaa1202fe710759457ab1a28ae7ca321",
+      "motivo": "Bloco inerte (dados comprimidos). Os mesmos nove corpos 3D, idênticos depois de abertos, só mais comprimidos, para o pacote caber no limite de 24 MiB."
+    },
+    {
+      "pagina": "cadastro.html",
+      "id": "#fora-dos-blocos",
+      "antes": "15f6572c7bb419d35ee09f28ed683081707c36ee6b6cb579ee9fedd9b5ff37ec",
+      "depois": "4e9cf3ae307f023bb69cf43ce04895b7d19e931f71ecd2e1ea6fe55eb25d63d8",
+      "motivo": "Fora dos blocos só muda a abertura de ap-mascot-home-assets, que ganha as marcas data-ap-gzip e data-ap-base85, as mesmas das outras ilustrações do pet. O gerador confere que é só isso."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

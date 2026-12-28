@@ -189,6 +189,10 @@ const CADEIA = [
   // Pacote completo porque o motor do pet mora em cadastro.html. Só ap-pet-jogo-runtime muda.
   // PR #392, assinado (execução 52318757854).
   ['1.12.415', 'AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json', 'ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5', 'main'],
+  // Gerado pelo Claude (28/12/2026, tools/gerar-418.cjs): a referência 1.12.417/523 (1.12.415 + as correções #393 e #394, do catálogo em PDF do professor) com três lugares novos para o pet
+  // (Praia, Bosque de outono e Pinheiros na neve), o botão de sol e os efeitos do chão, da noite e da luz na orelha. Pacote completo porque as ilustrações e o motor do pet moram em cadastro.html.
+  // professor.html e avaliacoes.html são os da referência.
+  ['1.12.418', 'AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json', '19db9d5f2d237c82a7217a3aae610269db7a70c419f3d7cc58ef5e997ec9743b', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
@@ -323,6 +327,8 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '1.12.402'],
   // PR #393, assinada (execução 52324581409) em 28/12/2026. Instalação ainda não confirmada pelo Tiago.
   ['AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json', '1.12.415'],
+  // PR #394, assinada (execução 52330866697) e instalada (1.12.417 no aparelho do professor, confirmada pelo Tiago e por print). Muda só ap-workout-export, sobre a #393.
+  ['AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json', '1.12.415'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [

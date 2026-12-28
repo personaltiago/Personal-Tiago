@@ -4,7 +4,7 @@
 // Pegar: sem mirar no meio dela, ela desliza até o dedo em vez de pular (num quadro, no máximo um terço do caminho). Na boca, com ele trazendo, vale onde ela estava um quarto de segundo antes, que o dedo chega depois do olho.
 //   node prova/mao.cjs [pagina.html] [especie_fase] [largura] [altura]        (antes: node demo/monta.cjs)
 const {chromium} = require('playwright'), fs = require('fs'), http = require('http'), path = require('path'); const args = process.argv.slice(2), ARQ = args.find(a => a.endsWith('.html')) || path.join(__dirname, '../demo/pets-3d.html'), QUEM = args.find(a => /^(capybara|wolf|kitten)/.test(a)) || '', [LW = 390, LH = 780] = args.filter(a => /^\d+$/.test(a)).map(Number);
-const CORPOS = ['capybara', 'wolf', 'kitten'].flatMap(e => ['baby', 'teen', 'adult'].map(f => e + '_' + f)).filter(c => c.startsWith(QUEM)), LUGARES = process.env.LUGARES ? process.env.LUGARES.split(',') : ['home-yard', 'home-bamboo', 'home-forest', 'home-lake', 'home-cabin', 'home-night', 'estudio'];
+const CORPOS = ['capybara', 'wolf', 'kitten'].flatMap(e => ['baby', 'teen', 'adult'].map(f => e + '_' + f)).filter(c => c.startsWith(QUEM)), LUGARES = process.env.LUGARES ? process.env.LUGARES.split(',') : ['home-yard', 'home-bamboo', 'home-forest', 'home-lake', 'home-cabin', 'home-night', 'home-beach', 'home-snow', 'home-autumn', 'estudio'];
 
 // dentro da página: um corpo num lugar
 const UM = async ([especie, fase, lugar]) => {

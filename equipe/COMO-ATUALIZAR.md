@@ -117,8 +117,13 @@ node equipe/testes/navegador/<assunto>-<seq>/…-chrome.cjs              # 0 fal
 3. Mande ao Tiago o link do pré-lançamento e o passo a passo: baixar → Central de atualizações → importar → publicar para
    Android e iPhone → testar.
 4. Quando ele disser que **instalou**: `instalado` e `canonico` em `status-pacotes.json`, ESTADO.md, manifesto (PR de registro).
-5. Site do aluno (`agenda-personal-bdb58.web.app`): atualiza sozinho (`sincronizar-site-aluno.yml`) quando o Tiago publica pelo
-   app e o pacote está **assinado no manifesto da `main`**. Se demorar, rode o fluxo pelo botão (workflow_dispatch).
+5. Site do aluno (`agenda-personal-bdb58.web.app`): só atualiza por `publicar-site-aluno.yml` (workflow_dispatch com a versão), e o
+   pacote precisa estar **aprovado e assinado no manifesto da `main`**. O `sincronizar-site-aluno.yml`, que atualizava sozinho, está
+   desativado desde 03/12/2026.
+6. **Para quem vai cada versão** (regra do Tiago, 28/12/2026): o que ele pede só no APK é só para ele. Para os alunos, só quando
+   ele mandar publicar para o aluno; para o professor, só quando ele mandar publicar para o professor. Assinar e instalar no
+   aparelho dele não autoriza publicar para mais ninguém, e pedir para um público não vale para o outro. O site do aluno nunca
+   leva `professor.html` (o `site-aluno/montar.cjs` deixa de fora).
 
 ## 9. Se der errado
 

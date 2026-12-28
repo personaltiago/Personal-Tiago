@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pets em 3D</title>
-<meta name="claude:search" content="Demonstração jogável dos pets em 3D de um aplicativo de treinos: capivara, lobo e gato, de filhote a adulto, com 16 pelagens. O pet anda pelos seis ambientes do aplicativo (quintal, bambuzal, floresta, lago, cabana e jardim ao luar), come no prato, busca a bola com a boca, veste roupas e acessórios comprados com moedas de treino e recebe carinho. Bichinho virtual, tamagotchi, mascote 3D.">
+<meta name="claude:search" content="Demonstração jogável dos pets em 3D de um aplicativo de treinos: capivara, lobo e gato, de filhote a adulto, com 16 pelagens. O pet anda por nove ambientes (quintal, bambuzal, floresta, lago, cabana, jardim ao luar, praia, neve e outono), de dia, no fim da tarde ou com o abajur aceso, come no prato, busca a bola com a boca, veste roupas e acessórios comprados com moedas de treino e recebe carinho. Bichinho virtual, tamagotchi, mascote 3D.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2c4034">
 <style>
@@ -19,7 +19,8 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 #abre svg{width:20px;height:20px}
 @media(max-width:639px),(min-height:561px) and (max-width:899px){.apj .apj-recado{top:calc(122px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(116px + env(safe-area-inset-top,0px))}}
 @media(min-width:900px),(max-height:560px) and (min-width:640px){#abre{top:calc(14px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(62px + env(safe-area-inset-top,0px))}}
-@media(max-height:560px) and (min-width:640px) and (max-width:779px){body .apj .apj-topo{justify-content:flex-start}}
+@media(max-height:560px) and (min-width:640px) and (max-width:779px){body .apj .apj-topo{justify-content:flex-start}body .apj .apj-sol{top:calc(62px + env(safe-area-inset-top,0px))}}
+@media(max-height:360px) and (min-width:640px) and (max-width:779px){body .apj .apj-sol{top:calc(54px + env(safe-area-inset-top,0px))}}
 @media(max-height:360px) and (min-width:640px){#abre{top:calc(6px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(54px + env(safe-area-inset-top,0px))}}
 @media(max-height:360px) and (min-width:520px) and (max-width:639px){#abre{top:calc(56px + env(safe-area-inset-top,0px))}.apj .apj-recado{top:calc(56px + env(safe-area-inset-top,0px));right:150px}body .apj .apj-senta{top:calc(104px + env(safe-area-inset-top,0px))}}
 @media(max-width:359px),(max-height:360px) and (max-width:639px){body:has(.apj-gaveta:not([hidden]):not(.sai)) #abre{visibility:hidden}}
@@ -38,11 +39,9 @@ legend{padding:0;margin:0 0 8px;font-size:13px;color:var(--mu)}
 .solta button{display:flex;align-items:center;gap:8px;padding:0 13px 0 11px}
 .solta i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #8886}
 [aria-pressed=true]{border-color:var(--a)!important;font-weight:700}
-#lugares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#lugares button{position:relative;height:72px;border-radius:13px;border:2px solid transparent;background:var(--pa) center/cover;overflow:hidden}
-#lugares span{position:absolute;inset:auto 0 0;padding:16px 5px 4px;background:linear-gradient(transparent,#07120ee0);color:#fff;font:700 11px/1.15 Arial,sans-serif}
-#lugares .estudio{background:radial-gradient(ellipse 60% 22% at 50% 70%,#5f7099 0 96%,transparent),linear-gradient(#8299c4,#a2b4d6 55%,#8493bb)}
-body.no-estudio .apj{background:linear-gradient(#7d93bf,#a3b4d6 46%,#93a5cd 58%,#8092bc)}
+#lugares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#lugares button{position:relative;height:64px;border-radius:13px;border:2px solid transparent;background:var(--pa) center/cover border-box;overflow:hidden}
+#lugares span{position:absolute;inset:auto 0 3px;padding:0 5px;color:#fff;font:700 12px/1.15 Arial,sans-serif}
 #cores{display:flex;flex-wrap:wrap;gap:10px}
 #cores button{width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid transparent;background-clip:padding-box}
 #cores [aria-pressed=true]{border-color:var(--tx)!important}
@@ -75,7 +74,7 @@ dt{color:var(--mu)}dd{margin:0}
     <fieldset><legend>Ambiente</legend><div id="lugares"></div></fieldset>
     <fieldset><legend>Cor do aplicativo (camiseta, faixa e botões)</legend><div id="cores"></div></fieldset>
     <fieldset><legend>Moedas de teste</legend><div class="linha"><b id="moedas"></b><span class="solta"><button type="button" id="treino">Simular treino (+100)</button><button type="button" id="zera">Recomeçar</button></span></div><small style="margin-top:8px">No aplicativo elas só vêm de treino completo.</small></fieldset>
-    <fieldset><legend>Para testar</legend><div class="op"><button type="button" class="chave" id="movimento" aria-pressed="true">Anda sozinho<i></i></button></div></fieldset>
+    <fieldset><legend>Para testar</legend><div class="op"><button type="button" class="chave" id="movimento" aria-pressed="true">Anda sozinho<i></i></button><button type="button" class="chave" id="efeitos" aria-pressed="true">Efeitos novos<i></i></button></div><small style="margin-top:8px">Efeitos novos: o que voa do chão, vaga-lumes com o abajur aceso, neve e folhas caindo, brilho no mar e luz nas orelhas. Desligue para comparar.</small></fieldset>
     <fieldset><legend>Neste aparelho</legend><dl id="medidas"></dl></fieldset>
   </div>
 </section>
@@ -84,18 +83,19 @@ dt{color:var(--mu)}dd{margin:0}
 <script>
 {
   const M = APMascotModel, $ = i => document.getElementById(i), raiz = document.documentElement, CHAVE = 'pets3d-jogo-v1', E = {capybara: 'Capivara', wolf: 'Lobo', kitten: 'Gato'}, FASES = [['baby', 'Filhote', 0], ['teen', 'Adolescente', 700], ['adult', 'Adulto', 1900]], CORES = ['#b5ed43', '#f52283', '#f0444a', '#ff942e', '#ffd43d', '#06d0d2', '#138cff', '#8f35df'];
-  const LUGARES = {'home-yard': 'Quintal', 'home-bamboo': 'Bambuzal', 'home-forest': 'Floresta', 'home-lake': 'Lago', 'home-cabin': 'Cabana', 'home-night': 'Luar', estudio: 'Estúdio'}, claro = matchMedia('(prefers-color-scheme: light)').matches; raiz.classList.toggle('claro', claro);
+  const LUGARES = {'home-yard': 'Quintal', 'home-bamboo': 'Bambuzal', 'home-forest': 'Floresta', 'home-lake': 'Lago', 'home-cabin': 'Cabana', 'home-night': 'Luar', 'home-beach': 'Praia', 'home-snow': 'Neve', 'home-autumn': 'Outono'}, claro = matchMedia('(prefers-color-scheme: light)').matches; raiz.classList.toggle('claro', claro);
   // os blocos de dados que vêm depois na página ainda podem estar chegando
   const bloco = id => new Promise(ok => { const v = () => { const e = $(id); if (e && (e.nextElementSibling || document.readyState !== 'loading')) ok(e.textContent.trim()); else setTimeout(v, 50); }; v(); });
-  const inicio = () => ({fase: 'adult', cor: CORES[0], lugar: 'home-yard', pet: {...M.fresh(3), species: 'capybara', coins: 1500, owned: ['ball', ...Object.keys(LUGARES).filter(l => l !== 'estudio')], xpSpent: 0}, cuidado: null});
-  let v = null; try { v = JSON.parse(localStorage.getItem(CHAVE)); } catch (_) {} if (!v || !v.pet || !LUGARES[v.lugar] || !E[v.pet.species]) v = inicio(); const relê = () => { v.pet = M.read({...v.pet, xp: FASES.find(f => f[0] === v.fase)[2]}); }; relê();
+  const inicio = () => ({fase: 'adult', cor: CORES[0], lugar: 'home-yard', pet: {...M.fresh(3), species: 'capybara', coins: 1500, owned: ['ball'], xpSpent: 0}, cuidado: null});
+  let v = null; try { v = JSON.parse(localStorage.getItem(CHAVE)); } catch (_) {} if (!v || !v.pet || !E[v.pet.species]) v = inicio(); const relê = () => { v.pet = M.read({...v.pet, owned: [...new Set([...v.pet.owned, ...Object.keys(LUGARES)])] /* aqui os ambientes são de todos */, xp: FASES.find(f => f[0] === v.fase)[2]}); }; relê();
+  if (!LUGARES[v.lugar]) v.lugar = v.pet.equipped.home; // salvo num lugar que saiu da lista (o Estúdio): vai para a casa do pet, com moedas e roupas como estavam
   const grava = () => { try { localStorage.setItem(CHAVE, JSON.stringify(v)); } catch (_) {} }, pelo = () => M.color(v.pet).id, hoje = () => M.dateKey(Date.now());
   async function corpo() { // abre só o corpo do pet escolhido
     const s = atob(await bloco('corpo-' + v.pet.species + '-' + v.fase)), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); medidas.peso = u.length;
     const b = await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(b).getUint32(0, true); return {ficha: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), dados: new Uint8Array(b, 4 + n)};
   }
   const medidas = {peso: 0}; let J = null, casa = null, painel = false, vez = 0;
-  async function fundo() { return {id: v.lugar, uri: v.lugar === 'estudio' ? '' : await bloco('arte-' + v.lugar)}; }
+  async function fundo() { return {id: v.lugar, uri: LUGARES[v.lugar] ? await bloco('arte-' + v.lugar) : ''}; } // sem ilustração, o motor abre o fundo liso, que só as provas usam
   async function joga() {
     if (AP_PET_JOGO.aberto()) return; casa = {
       chave: v.pet.species + '/' + v.fase + '/' + pelo(), corpo, figuras: JSON.parse(await bloco('figuras')), vitrine: JSON.parse(await bloco('vitrine')), catalogo: M.catalog, tintas: M.dyes, cor: v.cor, claro, hoje, fundo: await fundo(), guarda: /[?&]guarda/.test(location.search), nivel: /[?&]nivel=(\d)/.test(location.search) ? +RegExp.$1 : undefined,
@@ -107,23 +107,23 @@ dt{color:var(--mu)}dd{margin:0}
   // mudou o pet, a pelagem, o ambiente ou a cor: a mesma tela troca o que precisa
   async function aplica() { grava(); pinta(); if (!J) return; const minha = ++vez, f = await fundo(); if (minha !== vez || !J) return; Object.assign(casa, {chave: v.pet.species + '/' + v.fase + '/' + pelo(), cor: v.cor, fundo: f}); await J.troca(); abre_(painel); comandos(); }
   const botoes = (id, L, qual) => { $(id).innerHTML = L.map(([k, t, c]) => `<button type="button" data-k="${k}" aria-pressed="${k === qual}"${c ? ` style="--c:${c}"` : ''}${id === 'cores' ? ` aria-label="${t}"` : ''}>${id === 'cores' ? '' : (c ? '<i></i>' : '') + t}</button>`).join(''); };
-  function pinta() { document.body.classList.toggle('no-estudio', v.lugar === 'estudio');
+  function pinta() {
     const n = parseInt(v.cor.slice(1), 16); raiz.style.setProperty('--a', v.cor); raiz.style.setProperty('--ai', ((n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) / 255 > .5 ? '#161d10' : '#fff');
     botoes('especies', Object.entries(E), v.pet.species); botoes('fases', FASES, v.fase); $('fases').querySelectorAll('i').forEach(i => i.remove()); botoes('pelos', M.colorsFor(v.pet.species).map(c => [c.id, c.name, c.swatch]), pelo()); botoes('cores', CORES.map((c, i) => [c, 'Cor ' + (i + 1), c]), v.cor); $('moedas').textContent = v.pet.coins.toLocaleString('pt-BR');
     for (const b of $('lugares').children) b.setAttribute('aria-pressed', String(b.dataset.k === v.lugar));
   }
-  for (const id in LUGARES) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.dataset.k = id; s.textContent = LUGARES[id]; b.append(s); if (id === 'estudio') b.className = id; else bloco('mini-' + id).then(u => { b.style.backgroundImage = `url(${u})`; }); $('lugares').append(b); }
+  for (const id in LUGARES) { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.dataset.k = id; s.textContent = LUGARES[id]; b.append(s); bloco('mini-' + id).then(u => { b.style.backgroundImage = `linear-gradient(transparent 42%,#07120ee0),url(${u})`; }); $('lugares').append(b); }
   const ouve = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-pressed') !== 'true') { f(b.dataset.k); aplica(); } });
-  ouve('especies', k => { v.pet = {...v.pet, species: k}; }); ouve('fases', k => { v.fase = k; relê(); }); ouve('lugares', k => { v.lugar = k; if (k !== 'estudio') v.pet = M.read({...v.pet, equipped: {...v.pet.equipped, home: k}}); }); ouve('cores', k => { v.cor = k; });
+  ouve('especies', k => { v.pet = {...v.pet, species: k}; }); ouve('fases', k => { v.fase = k; relê(); }); ouve('lugares', k => { v.lugar = k; v.pet = M.read({...v.pet, equipped: {...v.pet.equipped, home: k}}); }); ouve('cores', k => { v.cor = k; });
   ouve('pelos', k => { const e = v.pet.species, id = M.colorItemId(e, k); v.pet = M.read({...v.pet, owned: k === 'original' || v.pet.owned.includes(id) ? v.pet.owned : [...v.pet.owned, id], colors: {...v.pet.colors, [e]: k === 'original' ? undefined : k}}); });
   $('treino').onclick = () => { v.pet = {...v.pet, coins: v.pet.coins + 100, rewards: [{key: 'teste', day: hoje(), week: M.weekKey(Date.now()), xp: 0, coins: 100}]}; grava(); pinta(); if (J) J.moedas(); const A = P() && P().pet.alma; if (A) A.festeja(true); };
   $('zera').onclick = () => { v = inicio(); relê(); aplica(); };
   // comandos do pet
-  const P = () => J && J.pronto() && J.palco(), quer = {movimento: true}, comandos = () => { const p = P(); if (p) p.movimento(quer.movimento); };
-  $('movimento').onclick = () => { quer.movimento = !quer.movimento; $('movimento').setAttribute('aria-pressed', String(quer.movimento)); comandos(); };
+  const P = () => J && J.pronto() && J.palco(), quer = {movimento: true, efeitos: true}, comandos = () => { const p = P(); if (p) { p.movimento(quer.movimento); p.est.efeitos = quer.efeitos; } };
+  for (const k of ['movimento', 'efeitos']) $(k).onclick = () => { quer[k] = !quer[k]; $(k).setAttribute('aria-pressed', String(quer[k])); comandos(); };
   // o painel cobre parte da tela: o pet passa para o meio do que sobra
   function abre_(l) { const p = P(); if (!p) return; const r = $('painel').getBoundingClientRect(), lado = innerWidth >= 900 || innerHeight <= 560, doca = Math.ceil(innerHeight - document.querySelector('.apj-doca').getBoundingClientRect().top) + 2; if (l) p.margens(lado ? {base: doca, opaco: 0, dir: r.width} : {base: r.height, opaco: r.height, dir: 0}); else dispatchEvent(new Event('resize')); }
-  function mostra(l) { painel = l; $('painel').classList.toggle('fora', !l); $('abre').hidden = l || !J; $('pronto').textContent = J ? 'Pronto' : 'Brincar'; if (!J) $('capa').style.backgroundImage = v.lugar === 'estudio' ? '' : `url(${casa ? casa.fundo.uri : ''})`; pinta(); abre_(l); (l ? $('pronto') : $('abre')).focus({preventScroll: true}); }
+  function mostra(l) { painel = l; $('painel').classList.toggle('fora', !l); $('abre').hidden = l || !J; $('pronto').textContent = J ? 'Pronto' : 'Brincar'; if (!J) $('capa').style.backgroundImage = casa && casa.fundo.uri ? `url(${casa.fundo.uri})` : ''; pinta(); abre_(l); (l ? $('pronto') : $('abre')).focus({preventScroll: true}); }
   $('abre').onclick = () => { if (AP_PET_JOGO.aberto() && document.querySelector('.apj-gaveta:not(.sai)')) J.volta(); mostra(true); };
   $('pronto').onclick = async () => { if (!J) await joga(); mostra(false); };
   // medições deste aparelho, só com o painel aberto
