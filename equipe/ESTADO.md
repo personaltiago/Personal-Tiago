@@ -2,7 +2,7 @@
 
 ## 28/12/2026 (Claude) · Pet: casinhas na grama, andar e corrida firmes, perna sob o moletom e X nas gavetas (1.12.415/521, para revisar)
 
-- **Pedido do Tiago**, com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”. No mesmo dia, testando este rascunho, com uma captura marcada: falta a perna entre o moletom e a meia; “colocar um x” para fechar a janela das opções; correndo, a traseira “entortando e levantando”. Depois, com duas capturas: no Quintal a casinha “tá meio inclinada para frente”, deixar “reta com quintal”; no Luar, “um pouco mais para trás para ocupar menos espaço”; “o resto tá tudo aprovado”. **Abrir PR, mesclar, assinar, instalar e publicar continuam dependendo dele.**
+- **Pedido do Tiago**, com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”. No mesmo dia, testando este rascunho, com uma captura marcada: falta a perna entre o moletom e a meia; “colocar um x” para fechar a janela das opções; correndo, a traseira “entortando e levantando”. Depois, com duas capturas: no Quintal a casinha “tá meio inclinada para frente”, deixar “reta com quintal”; no Luar, “um pouco mais para trás para ocupar menos espaço”; “o resto tá tudo aprovado”. Rascunho no PR #392, aberto a pedido dele. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
 - **Arquivo:** `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, 24.846.257 bytes, SHA-256 `ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5`, gerado por `tools/gerar-415.cjs` sobre a referência 1.12.414/520. Folga para o limite de 24 MiB: 0,32 MB.
 - **Casinhas:** o piso inteiro fica na grama nos cinco ambientes, com a casinha virada 30 graus e a parede do lado à vista (26 no Luar); no Quintal, em cima da pedra e reta com ela: a base descia 7,6 graus na tela, agora 4,9, e o telhado deixou de aparecer de cima. No Luar ela foi para o fundo do canto e tira no máximo 9% do gramado (eram 23%). Ela passa a ocupar parte do gramado: até 19% com o celular em pé (390 × 844); mais da metade, nos adultos, na tela deitada de 800 × 280.
 - **Andar:** a curva sai da garupa, não do meio do corpo; o quadril acompanha o peito; as patas de trás não se cruzam mais. Medidas antes e depois no relatório.
@@ -15,11 +15,12 @@
 - **Testes:** simulados e em navegador, com dados fictícios; tabela, limites e a prova que mudou de exigência em `equipe/relatorios/2026-12-28-claude-pet-casinhas-e-andar.md`. **Aparelho físico: nenhum.**
 - **Instalar (depois de assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.415. **Reverter:** instalar a 1.12.414 assinada; nada comprado se perde.
 
-## 28/12/2026 (Claude) · Registro: roupa nas poses (1.12.414/520) assinada
+## 28/12/2026 (Claude) · Registro: roupa nas poses (1.12.414/520) assinada e instalada
 
 - **#391:** aprovado pelo Tiago (“pode mesclar o 391 e assinar a 1.12.414”), mesclado (`3258732`) e assinado (execução 52213601299, `conteudo-52213601299-1`, 24.843.073 bytes, SHA-256 `73fb3e78631d47c3046b8dd0d2dd62641fa1238e2a17af1fb9c292f7308d21cd`). Não precisa de APK novo.
 - **Passa a ser a referência:** 1.12.414/520; a próxima livre é 1.12.415/521.
-- **Instalação: não confirmada.** O canônico continua na 1.12.413.
+- **Instalada no aparelho do Tiago:** print da tela “Atualizar aplicativo” do app do professor, às 08:41, enviado por ele em 28/12/2026: “Versão instalada: 1.12.414”. O canônico passa de 1.12.413 para **1.12.414**.
+- **Falta validar no aparelho:** roupas nas outras poses e óculos da capivara. iPhone, nunca testado.
 - **Alunos: nada mudou.** O site deles continua na 1.12.402.
 
 ## 28/12/2026 (Claude) · Pet: roupa em todas as poses e óculos da capivara pela referência do Tiago (1.12.414/520, assinada)
