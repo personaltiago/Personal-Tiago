@@ -2189,11 +2189,11 @@
    "versao": "1.12.415",
    "sequencia": 521,
    "arquivo": "AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json",
-   "sha256": "4c6dc897779b0c8591be06b95f91da7662d0948665c8db9f6bf1fba0691c084a",
+   "sha256": "2ca79ff221e1eb13ab8ecbb9dea7e7f8f6db339bb376fce92ac9301258cf98c9",
    "origem": "main",
    "titulo": "Casinhas no lugar e andar mais natural",
    "status": {
-    "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.415/521 montado da referência 1.12.414/520. As cinco casinhas compradas passam a assentar com o piso inteiro na grama nos seis ambientes (no Quintal, na pedra), e o pet, ao andar e fazer curva, firma as patas de trás e leva o quadril junto do corpo; correndo, trota com o tronco firme. A canela aparece entre a manga e a meia, e as quatro gavetas têm um X para fechar. Muda só ap-pet-jogo-runtime (cadastro.html); index.html, professor.html e avaliacoes.html não mudam. 24.846.102 bytes, SHA-256 4c6dc897779b0c8591be06b95f91da7662d0948665c8db9f6bf1fba0691c084a. Gerador tools/gerar-415.cjs.",
+    "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.415/521 montado da referência 1.12.414/520. As cinco casinhas compradas passam a assentar com o piso inteiro na grama nos seis ambientes (no Quintal, na pedra), e o pet, ao andar e fazer curva, firma as patas de trás e leva o quadril junto do corpo; correndo, trota com o tronco firme. A canela aparece entre a manga e a meia, e as quatro gavetas têm um X para fechar. Muda só ap-pet-jogo-runtime (cadastro.html); index.html, professor.html e avaliacoes.html não mudam. 24.846.202 bytes, SHA-256 2ca79ff221e1eb13ab8ecbb9dea7e7f8f6db339bb376fce92ac9301258cf98c9. Gerador tools/gerar-415.cjs.",
     "aprovado": "não: aguarda o Tiago.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
@@ -11153,7 +11153,7 @@
      "id": "ap-pet-jogo-runtime",
      "area": "geral",
      "antes": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
-     "depois": "50543607fd3c575edfb88ae1b640624c089b3a54ab9635887b4f029c61b35d40"
+     "depois": "178e0506a6f93e3a5f46aab573388058a953dd99733c6948a8edd532e7797fa5"
     }
    ],
    "depende_de": [

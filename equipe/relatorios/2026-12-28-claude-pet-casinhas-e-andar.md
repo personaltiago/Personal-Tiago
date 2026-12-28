@@ -2,7 +2,7 @@
 
 ![Quintal, Bosque, Cabana e Luar: a casinha como estava na 1.12.414 e como fica](2026-12-28-claude-pet-casinhas-e-andar.webp)
 
-Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `4c6dc897779b0c8591be06b95f91da7662d0948665c8db9f6bf1fba0691c084a`, 24.846.102 bytes (limite 25.165.824; folga de 0,32 MB). Rascunho: sem PR, não mesclado, não assinado, não instalado.
+Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `2ca79ff221e1eb13ab8ecbb9dea7e7f8f6db339bb376fce92ac9301258cf98c9`, 24.846.202 bytes (limite 25.165.824; folga de 0,32 MB). Rascunho: sem PR, não mesclado, não assinado, não instalado.
 
 ## O que o Tiago pediu
 Com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”.
@@ -43,6 +43,8 @@ O lobo e o gato perderam o galope. No tamanho do gramado, ele nunca chegava a um
 
 ## Perna que sumia entre a manga e a meia
 Para o pelo não furar a roupa, a pele escondida não é desenhada. Na perna curta da capivara, um mesmo pedaço de pele vai de dentro da manga até dentro da meia: as pontas estavam escondidas, o meio não, e ele era apagado inteiro. Agora só sai o que está todo embaixo da mesma peça, e a canela à vista mantém a cor e a grossura. Conferido nos nove corpos, com moletom, camiseta e regata, parado, andando e correndo.
+
+Com o pescoço mais firme na corrida, a ponta de um tufo do gato adulto passava 0,1 pela regata num instante da passada. Cinco tufos do pescoço (três no gato, dois no lobo, adultos) agora ficam guardados embaixo dela.
 
 ## X das gavetas
 Comida, Brinquedos, Roupas e Casinha têm um X no canto de cima à direita, com 44 pontos de área de toque. Fecha só a gaveta; o que estava sendo provado sem comprar sai, como já saía. Para ele não cobrir as cartas, as três que não tinham linha de nome em cima ganharam uma (“Comidas”, “Brinquedos”, “Casinhas”), e ficaram cerca de 24 pontos mais altas. Tocar de novo no botão de baixo continua fechando.
