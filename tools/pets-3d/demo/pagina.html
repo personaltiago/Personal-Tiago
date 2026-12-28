@@ -19,7 +19,8 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 #abre svg{width:20px;height:20px}
 @media(max-width:639px),(min-height:561px) and (max-width:899px){.apj .apj-recado{top:calc(122px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(116px + env(safe-area-inset-top,0px))}}
 @media(min-width:900px),(max-height:560px) and (min-width:640px){#abre{top:calc(14px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(62px + env(safe-area-inset-top,0px))}}
-@media(max-height:560px) and (min-width:640px) and (max-width:779px){body .apj .apj-topo{justify-content:flex-start}}
+@media(max-height:560px) and (min-width:640px) and (max-width:779px){body .apj .apj-topo{justify-content:flex-start}body .apj .apj-sol{top:calc(62px + env(safe-area-inset-top,0px))}}
+@media(max-height:360px) and (min-width:640px) and (max-width:779px){body .apj .apj-sol{top:calc(54px + env(safe-area-inset-top,0px))}}
 @media(max-height:360px) and (min-width:640px){#abre{top:calc(6px + env(safe-area-inset-top,0px))}body .apj .apj-senta{top:calc(54px + env(safe-area-inset-top,0px))}}
 @media(max-height:360px) and (min-width:520px) and (max-width:639px){#abre{top:calc(56px + env(safe-area-inset-top,0px))}.apj .apj-recado{top:calc(56px + env(safe-area-inset-top,0px));right:150px}body .apj .apj-senta{top:calc(104px + env(safe-area-inset-top,0px))}}
 @media(max-width:359px),(max-height:360px) and (max-width:639px){body:has(.apj-gaveta:not([hidden]):not(.sai)) #abre{visibility:hidden}}
@@ -70,7 +71,7 @@ dt{color:var(--mu)}dd{margin:0}
     <fieldset><legend>Pet</legend><div class="op" id="especies"></div></fieldset>
     <fieldset><legend>Fase</legend><div class="op" id="fases"></div></fieldset>
     <fieldset><legend>Pelagem</legend><div class="solta" id="pelos"></div></fieldset>
-    <fieldset><legend>Ambiente</legend><div id="lugares"></div><div class="op" style="margin-top:10px"><button type="button" class="chave" id="tarde" aria-pressed="false">Fim de tarde<i></i></button></div></fieldset>
+    <fieldset><legend>Ambiente</legend><div id="lugares"></div></fieldset>
     <fieldset><legend>Cor do aplicativo (camiseta, faixa e botões)</legend><div id="cores"></div></fieldset>
     <fieldset><legend>Moedas de teste</legend><div class="linha"><b id="moedas"></b><span class="solta"><button type="button" id="treino">Simular treino (+100)</button><button type="button" id="zera">Recomeçar</button></span></div><small style="margin-top:8px">No aplicativo elas só vêm de treino completo.</small></fieldset>
     <fieldset><legend>Para testar</legend><div class="op"><button type="button" class="chave" id="movimento" aria-pressed="true">Anda sozinho<i></i></button><button type="button" class="chave" id="efeitos" aria-pressed="true">Efeitos novos<i></i></button></div><small style="margin-top:8px">Efeitos novos: o que voa do chão, vaga-lumes com o abajur aceso, neve e folhas caindo, brilho no mar e luz nas orelhas. Desligue para comparar.</small></fieldset>
@@ -118,8 +119,8 @@ dt{color:var(--mu)}dd{margin:0}
   $('treino').onclick = () => { v.pet = {...v.pet, coins: v.pet.coins + 100, rewards: [{key: 'teste', day: hoje(), week: M.weekKey(Date.now()), xp: 0, coins: 100}]}; grava(); pinta(); if (J) J.moedas(); const A = P() && P().pet.alma; if (A) A.festeja(true); };
   $('zera').onclick = () => { v = inicio(); relê(); aplica(); };
   // comandos do pet
-  const P = () => J && J.pronto() && J.palco(), quer = {movimento: true, efeitos: true, tarde: false}, comandos = () => { const p = P(); if (p) { p.movimento(quer.movimento); p.est.efeitos = quer.efeitos; p.tarde(quer.tarde); } };
-  for (const k of ['movimento', 'efeitos', 'tarde']) $(k).onclick = () => { quer[k] = !quer[k]; $(k).setAttribute('aria-pressed', String(quer[k])); comandos(); };
+  const P = () => J && J.pronto() && J.palco(), quer = {movimento: true, efeitos: true}, comandos = () => { const p = P(); if (p) { p.movimento(quer.movimento); p.est.efeitos = quer.efeitos; } };
+  for (const k of ['movimento', 'efeitos']) $(k).onclick = () => { quer[k] = !quer[k]; $(k).setAttribute('aria-pressed', String(quer[k])); comandos(); };
   // o painel cobre parte da tela: o pet passa para o meio do que sobra
   function abre_(l) { const p = P(); if (!p) return; const r = $('painel').getBoundingClientRect(), lado = innerWidth >= 900 || innerHeight <= 560, doca = Math.ceil(innerHeight - document.querySelector('.apj-doca').getBoundingClientRect().top) + 2; if (l) p.margens(lado ? {base: doca, opaco: 0, dir: r.width} : {base: r.height, opaco: r.height, dir: 0}); else dispatchEvent(new Event('resize')); }
   function mostra(l) { painel = l; $('painel').classList.toggle('fora', !l); $('abre').hidden = l || !J; $('pronto').textContent = J ? 'Pronto' : 'Brincar'; if (!J) $('capa').style.backgroundImage = casa && casa.fundo.uri ? `url(${casa.fundo.uri})` : ''; pinta(); abre_(l); (l ? $('pronto') : $('abre')).focus({preventScroll: true}); }

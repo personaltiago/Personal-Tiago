@@ -48,7 +48,7 @@ CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qual
 node prova/quadril.cjs [corpo] 200 1     # 200 passeios com curvas: patas de trás que se cruzam, garupa que varre para o lado, corpo que dobra no meio e pata que escorrega; do passo à corrida, garupa que sobe, empina, balança ou torce
 node prova/ciscos.cjs conta                # grama que voa, vaga-lumes: quando nascem e quando não podem nascer, nos nove corpos (sem navegador)
 node prova/ciscos.cjs tela - [vida|noite|corre|calmo]   # os mesmos na demonstração; com uma página anterior no lugar do “-” e a parte `igual`, confere que desligado nada mudou
-node prova/tarde.cjs [conta|luz|troca|chao|custo|lista]   # fim de tarde, os três ambientes novos e a lista de lugares do painel: rosto legível, sem clarão na passagem, desligado volta ao mesmo ponto por ponto, o que cai e o que voa, o sol piscando só no mar, memória e custo
+node prova/tarde.cjs [conta|botao|balao|luz|troca|chao|custo|lista]   # fim de tarde, o botão de sol, os três ambientes novos e a lista de lugares do painel: rosto legível, sem clarão na passagem, desligado volta ao mesmo ponto por ponto, o que cai e o que voa, o sol piscando só no mar, memória e custo
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
 node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas, canela que some entre a manga e a meia
 ```
@@ -56,7 +56,7 @@ No navegador, com a demonstração (depois de `demo/monta.cjs`):
 ```
 node prova/tudo.cjs 1 pasta/              # repetição 1 de todas as partes, duas por vez
 node prova/fechar.cjs                    # o X das quatro gavetas em 11 telas: 44 pontos, no canto, sem tapar carta nem nome, fecha só a gaveta
-node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 6 ambientes × 4 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os três chamados sem encostar em nada
+node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 6 ambientes × 4 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os quatro botões dos cantos sem encostar em nada, com e sem o Modo teste. Só eles, em um minuto: acrescente `cantos`
 node prova/acaso.cjs 1 60 9               # jogadas ao acaso na tela de verdade, sorteio 1: o que está aceso é o que ele faz, ele está à vista e a moeda só sai pelo preço do botão
 node prova/mao.cjs [especie_fase] 390 780  # a bola na mão em 147 pontos da tela × 7 lugares: desliza até o dedo, fica nele, sai sem pular e volta para o gramado em 2 s; e o dedo a tira da boca com o pet correndo
 node prova/salto.cjs capybara 1 30        # nada pula: o jogo quadro a quadro, 30 jogadas ao acaso em 7 telas, sorteio 1; mede câmera, pet, cabeça, virada e bola, com limite para cada um
@@ -74,11 +74,12 @@ A arte de cada ambiente não é redesenhada: quem se ajusta é a câmera. `lugar
 
 O que as chapas cobrem é medido na tela, nunca escrito em número fixo: `mede()`, no `tela.js`, lê onde elas estão (a faixa do sistema no iPhone, a letra aumentada e o celular deitado com a barra do navegador mudam isso) e passa ao palco. `lugar.vista(linha, altura livre)` encurta o gramado para o pet caber inteiro entre elas. Quem mexer no tamanho das chapas roda `prova/encaixe.cjs`, que compara orelhas e patas com a posição real delas.
 
-## Abajur, setinha e círculo
-São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, setinha e círculo”). Quem manda é o motor: a cada quadro os botões só mostram o que o pet está fazendo, então apagam sozinhos quando outra coisa o acorda ou o chama. Nada é gravado.
+## Sol, abajur, setinha e círculo
+São quatro botões sem texto nos cantos da cena (`tela.js`, trecho “sol, abajur, setinha e círculo”). Nos três do pet quem manda é o motor: a cada quadro os botões só mostram o que ele está fazendo, então apagam sozinhos quando outra coisa o acorda ou o chama, e nada é gravado. O sol é só luz: fica como foi deixado.
 
 - **Abajur:** `alma.dorme(sim ou não)`. A noite é a `lume` do `palco.js`: escurece a ilustração, o capim, o pet e as sombras, e na segunda metade a luz passa a vir do abajur. Apagado, a cena sai igual à ilustração. Cores e força em `NOITE`; o desenho, em `abajur.js`.
-- **Fim de tarde (só na demonstração até o Tiago aprovar):** `P.tarde(liga, já)`. A ilustração não muda: `entardece` (`lugar.js`) escurece, doura e põe o sol por cima dela, com as medidas de cada lugar em `TARDE` (posição do sol, até onde vai o céu, cor da sombra). O sol do pet passa para trás dele; o fio dourado do pelo é `contra` (`corpo.js`). O abajur manda: aceso, é noite. Luar e Estúdio não têm fim de tarde.
+- **Sol (só na demonstração até o Tiago aprovar):** liga e desliga o fim de tarde (`poeSol`). A escolha é guardada com os cuidados do pet, neste aparelho (`cuidado.tarde`), e vale já no primeiro quadro da próxima vez. Não aparece no Luar, com o abajur aceso nem com uma gaveta aberta. No celular fica embaixo do X; em tela larga, no canto de cima à esquerda. O recado passa entre ele e a setinha.
+- **Fim de tarde (idem):** `P.tarde(liga, já)`. A ilustração não muda: `entardece` (`lugar.js`) escurece, doura e põe o sol por cima dela, com as medidas de cada lugar em `TARDE` (posição do sol, até onde vai o céu, cor da sombra). O sol do pet passa para trás dele; o fio dourado do pelo é `contra` (`corpo.js`). O abajur manda: aceso, é noite. Luar e Estúdio não têm fim de tarde.
 - **Praia, Neve e Outono (idem):** entram pela demonstração (`demo/monta.cjs`), não pelo `cenarios.json`, para não entrarem no aplicativo sem querer. O tipo de chão está em `PISO` (`lugar.js`): decide o que voa das patas, o que cai do céu e quanto o chão cobre a ponta das patas. Um lugar novo pede entrada em `CASAS`, `LUZ`, `SITIO`, `PISO` e `TARDE`.
 - **Ciscos do gramado, vaga-lumes e luz na orelha (só na demonstração até o Tiago aprovar):** a conta é de `cisco.js`, o desenho é de `palco.js` com os programas `VS_FOLHA`/`FS_FOLHA` de `lugar.js`. `est.efeitos` liga e desliga tudo. Quanto a orelha é fina vai no quarto valor da normal (`fina`, em `corpo.js`). O b85 do aplicativo ainda é o da 1.12.415: ao levar para uma versão, refaça-o.
 - **Setinha:** `alma.atento(sim ou não)`. Vale 40 segundos.
