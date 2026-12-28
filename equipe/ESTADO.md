@@ -1,5 +1,17 @@
 # Agenda Personal — ESTADO
 
+## 28/12/2026 (Claude) · Pet: grama que voa, vaga-lumes e luz nas orelhas — SÓ NA DEMONSTRAÇÃO
+
+- **Pedido do Tiago:** “pode montar as partículas e a luz nas orelhas na demonstração”. **Nenhuma versão nova:** não há pacote, PR, assinatura nem publicação. O aplicativo instalado e o site dos alunos não mudam. A referência continua 1.12.415/521.
+- **Grama:** folhinhas saem das patas quando o pet arranca, corre, freia e cai do pulo, e da bola conforme a força da batida (a de praia, leve, levanta menos). A cor vem da ilustração no ponto da pisada; em pedra e terra nada aparece. No passo comum, parado, na casinha e no estúdio, nada voa.
+- **Vaga-lumes:** só com o abajur aceso, 17 pelo gramado inteiro (uns três ou quatro por vez na tela do celular), passando por trás do pet.
+- **Orelhas:** a luz do sol, da lua ou do abajur atravessa a parte fina da orelha; o pelo escuro deixa passar menos.
+- **Limites de propósito:** celular com “menos movimento” não vê grama nem vaga-lumes; no nível mais leve de qualidade nada disso é desenhado, só a luz da orelha.
+- **Desligado, a tela é igual à de antes**, ponto por ponto (três ambientes comparados). As ilustrações não mudam.
+- **Arquivos:** `tools/pets-3d/motor/{cisco,corpo,lugar,palco,tela}.js`, `demo/pagina.html` (botão “Efeitos novos”), `app/empacota.cjs` (lista de módulos), `prova/ciscos.cjs`. O `dados/pet-jogo-runtime.b85` **não** foi refeito: continua sendo o da 1.12.415. Por isso `tools/gerar-415.cjs --conferir` só confere a partir do commit `0dcace7`, e o próximo gerador precisa refazer o b85.
+- **Testes:** prova própria dos efeitos 68 de 68; bateria completa da demonstração (três repetições) em andamento. **Aparelho físico: nenhum.** Falta o Tiago ver no Xiaomi: a fluidez correndo e à noite é o que decide se isto vai para o aplicativo.
+- **Reverter:** desfazer o commit; nada foi distribuído.
+
 ## 28/12/2026 (Claude) · Registro: casinhas, andar e corrida do pet (1.12.415/521) assinada
 
 - **#392:** aprovado pelo Tiago (“pode mesclar o 392 e assinar a 1.12.415”, já avisado da reprovação de um teste e da causa), mesclado (`0dcace7`) com as quatro verificações do CI aprovadas e assinado (execução 52318757854, `conteudo-52318757854-1`, 24.846.622 bytes, SHA-256 `1c5e83a8776ecd54826dde661321eef84c86d9dae62caa8ef825a46edda34e56`; sem a assinatura, idêntico ao arquivo da raiz; assinatura conferida com o certificado do APK). Não precisa de APK novo.

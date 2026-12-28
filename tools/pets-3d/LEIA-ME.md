@@ -41,6 +41,8 @@ node prova/mistura.cjs [corpo] 6 1        # tudo misturado, 6 minutos por ambien
 node prova/casinha.cjs [corpo]            # cada casinha em cada ambiente: vai até a porta, entra, deita de rosto para fora, dorme e sai; e 15 pedidos em cada uma das 10 etapas
 CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qualquer prova desta lista com uma casinha comprada em cena
 node prova/quadril.cjs [corpo] 200 1     # 200 passeios com curvas: patas de trás que se cruzam, garupa que varre para o lado, corpo que dobra no meio e pata que escorrega; do passo à corrida, garupa que sobe, empina, balança ou torce
+node prova/ciscos.cjs conta                # grama que voa, vaga-lumes: quando nascem e quando não podem nascer, nos nove corpos (sem navegador)
+node prova/ciscos.cjs tela - [noite|corre|calmo]   # os mesmos na demonstração; com uma página anterior no lugar do “-” e a parte `igual`, confere que desligado nada mudou
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
 node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas, canela que some entre a manga e a meia
 ```
@@ -70,6 +72,7 @@ O que as chapas cobrem é medido na tela, nunca escrito em número fixo: `mede()
 São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, setinha e círculo”). Quem manda é o motor: a cada quadro os botões só mostram o que o pet está fazendo, então apagam sozinhos quando outra coisa o acorda ou o chama. Nada é gravado.
 
 - **Abajur:** `alma.dorme(sim ou não)`. A noite é a `lume` do `palco.js`: escurece a ilustração, o capim, o pet e as sombras, e na segunda metade a luz passa a vir do abajur. Apagado, a cena sai igual à ilustração. Cores e força em `NOITE`; o desenho, em `abajur.js`.
+- **Ciscos do gramado, vaga-lumes e luz na orelha (só na demonstração até o Tiago aprovar):** a conta é de `cisco.js`, o desenho é de `palco.js` com os programas `VS_FOLHA`/`FS_FOLHA` de `lugar.js`. `est.efeitos` liga e desliga tudo. Quanto a orelha é fina vai no quarto valor da normal (`fina`, em `corpo.js`). O b85 do aplicativo ainda é o da 1.12.415: ao levar para uma versão, refaça-o.
 - **Setinha:** `alma.atento(sim ou não)`. Vale 40 segundos.
 - **Círculo:** `palco.conduz(x, y)` enquanto o dedo está na tela; sem argumento quando ele sai. O ponto no gramado é refeito a cada quadro, porque a câmera acompanha o pet. Chegando, ele senta virado para o dedo; se o dedo está parado há 0,7 s atrás dele, vira quase de frente para a pessoa, para não ficar de costas. O círculo fica longe da borda por causa do gesto de voltar do Android.
 

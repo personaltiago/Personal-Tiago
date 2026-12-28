@@ -336,7 +336,7 @@ const AP_PET_JOGO = (() => {
     async function monta() {
       const minha = ++vez; chama(); pronto = false; chegouEm = 0;
       try {
-        let p = P; if (!p) { try { p = AP_PET_PALCO.criar(tela, {dados, casas, lugar: casa.fundo.id, guarda: !!casa.guarda, nivel: casa.nivel, comeca: cuidado.nivel ? cuidado.nivel - 1 : 0 /* um degrau acima de onde parou: tenta melhorar sem recomeçar do zero */, avisa: (n, d) => { if (vivo && P === p && FAZ[n]) FAZ[n](d); }, depois: quadro}); } catch (_) { throw Error('webgl'); } P = p; }
+        let p = P; if (!p) { try { p = AP_PET_PALCO.criar(tela, {dados, casas, lugar: casa.fundo.id, guarda: !!casa.guarda, calmo, nivel: casa.nivel, comeca: cuidado.nivel ? cuidado.nivel - 1 : 0 /* um degrau acima de onde parou: tenta melhorar sem recomeçar do zero */, avisa: (n, d) => { if (vivo && P === p && FAZ[n]) FAZ[n](d); }, depois: quadro}); } catch (_) { throw Error('webgl'); } P = p; }
         const [a, b] = await Promise.all([p.ambiente(casa.fundo.id), p.escolhe('pet')]); if (!vivo || minha !== vez) return; if (!a || !b) throw Error('troca');
         vestindo = ''; vestir(roupaDe()); poeCasinha(minhaCasinha(), true); p.seguir(false); mede(); p.enquadra(); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); nomeia(); poeAbajur(); if (!chegou) { chegou = true; chegada(); }
       } catch (e) { if (!vivo || minha !== vez) return; pronto = false; espera.innerHTML = e && e.message === 'webgl' ? '<span>Este aparelho não conseguiu abrir a área de brincar.</span>' : '<span>Não carregou.</span><button type="button" data-tenta="1">Tentar de novo</button>'; if (casa.falhou) casa.falhou(e); }

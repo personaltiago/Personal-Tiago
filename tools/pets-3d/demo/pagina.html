@@ -75,7 +75,7 @@ dt{color:var(--mu)}dd{margin:0}
     <fieldset><legend>Ambiente</legend><div id="lugares"></div></fieldset>
     <fieldset><legend>Cor do aplicativo (camiseta, faixa e botões)</legend><div id="cores"></div></fieldset>
     <fieldset><legend>Moedas de teste</legend><div class="linha"><b id="moedas"></b><span class="solta"><button type="button" id="treino">Simular treino (+100)</button><button type="button" id="zera">Recomeçar</button></span></div><small style="margin-top:8px">No aplicativo elas só vêm de treino completo.</small></fieldset>
-    <fieldset><legend>Para testar</legend><div class="op"><button type="button" class="chave" id="movimento" aria-pressed="true">Anda sozinho<i></i></button></div></fieldset>
+    <fieldset><legend>Para testar</legend><div class="op"><button type="button" class="chave" id="movimento" aria-pressed="true">Anda sozinho<i></i></button><button type="button" class="chave" id="efeitos" aria-pressed="true">Efeitos novos<i></i></button></div><small style="margin-top:8px">Efeitos novos: grama que voa, vaga-lumes com o abajur aceso e luz nas orelhas. Desligue para comparar.</small></fieldset>
     <fieldset><legend>Neste aparelho</legend><dl id="medidas"></dl></fieldset>
   </div>
 </section>
@@ -119,8 +119,8 @@ dt{color:var(--mu)}dd{margin:0}
   $('treino').onclick = () => { v.pet = {...v.pet, coins: v.pet.coins + 100, rewards: [{key: 'teste', day: hoje(), week: M.weekKey(Date.now()), xp: 0, coins: 100}]}; grava(); pinta(); if (J) J.moedas(); const A = P() && P().pet.alma; if (A) A.festeja(true); };
   $('zera').onclick = () => { v = inicio(); relê(); aplica(); };
   // comandos do pet
-  const P = () => J && J.pronto() && J.palco(), quer = {movimento: true}, comandos = () => { const p = P(); if (p) p.movimento(quer.movimento); };
-  $('movimento').onclick = () => { quer.movimento = !quer.movimento; $('movimento').setAttribute('aria-pressed', String(quer.movimento)); comandos(); };
+  const P = () => J && J.pronto() && J.palco(), quer = {movimento: true, efeitos: true}, comandos = () => { const p = P(); if (p) { p.movimento(quer.movimento); p.est.efeitos = quer.efeitos; } };
+  for (const k of ['movimento', 'efeitos']) $(k).onclick = () => { quer[k] = !quer[k]; $(k).setAttribute('aria-pressed', String(quer[k])); comandos(); };
   // o painel cobre parte da tela: o pet passa para o meio do que sobra
   function abre_(l) { const p = P(); if (!p) return; const r = $('painel').getBoundingClientRect(), lado = innerWidth >= 900 || innerHeight <= 560, doca = Math.ceil(innerHeight - document.querySelector('.apj-doca').getBoundingClientRect().top) + 2; if (l) p.margens(lado ? {base: doca, opaco: 0, dir: r.width} : {base: r.height, opaco: r.height, dir: 0}); else dispatchEvent(new Event('resize')); }
   function mostra(l) { painel = l; $('painel').classList.toggle('fora', !l); $('abre').hidden = l || !J; $('pronto').textContent = J ? 'Pronto' : 'Brincar'; if (!J) $('capa').style.backgroundImage = v.lugar === 'estudio' ? '' : `url(${casa ? casa.fundo.uri : ''})`; pinta(); abre_(l); (l ? $('pronto') : $('abre')).focus({preventScroll: true}); }
