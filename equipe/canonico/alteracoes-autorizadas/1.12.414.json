@@ -6,8 +6,8 @@
     "referencia": "pacote-1-12-413-pet-em-3d",
     "impressao": "740e08d76a1505a3a7dd10084896a777b4052ab88ff10b2161c5e64c5f11bb0c"
   },
-  "pedido": "Tiago, 26/12/2026, com quatro imagens do aplicativo: \"Olha ficou muito bom o único problema é na capivara adulta o óculos não encaixa direito na cara dela você só tem que ajustar isso e as outras poses deles não tá funcionando não tá ficando com roupinha também aí tem que analisar isso aí colocar as roupinhas fazer as pose com roupinha\".",
-  "aprovado_por": "Tiago pediu a mudança em 26/12/2026. O pacote é para revisar: falta o aval visual dele. Mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.",
+  "pedido": "Tiago, 26/12/2026, com quatro imagens do aplicativo: \"Olha ficou muito bom o único problema é na capivara adulta o óculos não encaixa direito na cara dela você só tem que ajustar isso e as outras poses deles não tá funcionando não tá ficando com roupinha também aí tem que analisar isso aí colocar as roupinhas fazer as pose com roupinha\". Depois, com três imagens de referência (28/12/2026): \"Continuando da onde você parou essa aqui é uma referência para o óculos da capivara\".",
+  "aprovado_por": "Tiago pediu a mudança em 26/12/2026 e mandou a referência dos óculos em 28/12/2026. O pacote é para revisar: falta o aval visual dele. Mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.",
   "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. As ilustrações não mudam; a roupa é uma camada por cima. As ilustrações do carinho e do toque continuam sendo escolhidas e animadas pelo aplicativo; só a roupa delas é nova. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro.",
   "gerador": "tools/gerar-414.cjs sobre a referência 1.12.413/519",
   "alteracoes": [
@@ -29,8 +29,8 @@
       "pagina": "cadastro.html",
       "id": "ap-pet-jogo-runtime",
       "antes": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
-      "depois": "f61a265a032635a8bfda53f79d14caf67b5f50eadf63ee11bc0be0ac949d0f62",
-      "motivo": "Bloco inerte (dados comprimidos). Entram os moldes de 31 ilustrações em todas as pelagens (166 no total): as 19 das outras poses e as 12 do carinho e da pata erguida do lobo e do gato sentados. Entra também a meia que acompanha cada pé. Na capivara adulta, os dois óculos têm figura nova, com a armação em volta da testa, e a faixa sobe um pouco para não cobrir as lentes. O jogo em 3D e a roupa do cartão na pose original dos outros pets saem iguais (conferido no teste)."
+      "depois": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
+      "motivo": "Bloco inerte (dados comprimidos). Entram os moldes de 31 ilustrações em todas as pelagens (166 no total): as 19 das outras poses e as 12 do carinho e da pata erguida do lobo e do gato sentados. Entra também a meia que acompanha cada pé. Os dois óculos da capivara têm figura nova em cada um dos 12 desenhos dela, feita pelas imagens de referência do Tiago, e o rosto medido nas 60 combinações de desenho e pelagem; a haste entra por baixo da faixa, e a faixa da adulta sobe em arco. O jogo em 3D e a roupa do lobo e do gato na pose original saem iguais (conferido no teste)."
     }
   ],
   "remocoes": [],

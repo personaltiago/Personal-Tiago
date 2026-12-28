@@ -2171,11 +2171,11 @@
    "versao": "1.12.414",
    "sequencia": 520,
    "arquivo": "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
-   "sha256": "0de379c9dbdd68d7a89e7581077cef53ec27cc33ac2d6f367824b82e92e412a6",
+   "sha256": "30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b",
    "origem": "main",
    "titulo": "Roupa do pet em todas as poses",
    "status": {
-    "proposto": "sim: Claude, 27/12/2026, pacote completo 1.12.414/520 montado da referência 1.12.413/519. No cartão da tela inicial, as peças de vestir aparecem também nas 19 outras poses e nos 12 desenhos que o lobo e o gato sentados usam no carinho e no toque (166 variações de pelagem), vestir não troca mais a pose, e o óculos e a faixa da capivara adulta foram refeitos para acompanhar o rosto. Mudam ap-student-mascot-model e ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); professor.html e avaliacoes.html não mudam. 24.678.419 bytes, SHA-256 0de379c9dbdd68d7a89e7581077cef53ec27cc33ac2d6f367824b82e92e412a6. Substitui, no mesmo rascunho, os arquivos d8873bc7faed, 21a7d188be90, 3f4816ce9670, 7c27052cc8ea e 8c4212a89895 (nunca mesclados, assinados nem instalados): lentes inteiras e faixa medida em cada desenho da capivara, o chapéu continua seguindo a cabeça se a roupa for refeita no meio do movimento, a roupa acompanha o carinho e o toque, sai a ponta de tecido que ficava sobre o rabo do gato sentado, a medalha, o lenço e o cachecol caem por cima da perna da frente, o halter da camiseta e da regata nunca aparece cortado nas poses novas, o chapéu passa por trás da orelha de verdade, sem fresta nem pedaço solto, e as sombras do chapéu, dos óculos e do cachecol se desfazem em vez de acabar em linha reta.",
+    "proposto": "sim: Claude, 27/12/2026, pacote completo 1.12.414/520 montado da referência 1.12.413/519. No cartão da tela inicial, as peças de vestir aparecem também nas 19 outras poses e nos 12 desenhos que o lobo e o gato sentados usam no carinho e no toque (166 variações de pelagem), vestir não troca mais a pose, os óculos da capivara foram refeitos nos 12 desenhos dela pelas três imagens de referência do Tiago (28/12/2026) e a faixa da adulta abre espaço para eles. Mudam ap-student-mascot-model e ap-pet-jogo (index.html) e ap-pet-jogo-runtime (cadastro.html); professor.html e avaliacoes.html não mudam. 24.842.708 bytes, SHA-256 30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b. Substitui, no mesmo rascunho, os arquivos d8873bc7faed, 21a7d188be90, 3f4816ce9670, 7c27052cc8ea, 8c4212a89895 e 0de379c9dbdd (nunca mesclados, assinados nem instalados): lentes inteiras e faixa medida em cada desenho da capivara, o chapéu continua seguindo a cabeça se a roupa for refeita no meio do movimento, a roupa acompanha o carinho e o toque, sai a ponta de tecido que ficava sobre o rabo do gato sentado, a medalha, o lenço e o cachecol caem por cima da perna da frente, o halter da camiseta e da regata nunca aparece cortado nas poses novas, o chapéu passa por trás da orelha de verdade, sem fresta nem pedaço solto, e as sombras do chapéu, dos óculos e do cachecol se desfazem em vez de acabar em linha reta.",
     "aprovado": "não: aguarda o Tiago.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
@@ -11103,7 +11103,7 @@
      "id": "ap-pet-jogo-runtime",
      "area": "geral",
      "antes": "6a95027a9d12748a2685e38c3c8f799313ba7d99304069ab0ba623e2e4758f24",
-     "depois": "f61a265a032635a8bfda53f79d14caf67b5f50eadf63ee11bc0be0ac949d0f62"
+     "depois": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604"
     }
    ],
    "depende_de": [

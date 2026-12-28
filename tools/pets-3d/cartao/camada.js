@@ -19,7 +19,7 @@ const AP_PET_CAMADA = (() => {
   }
   // figura da peça, na cor escolhida quando ela tem pano
   async function figura(p, id, v) {
-    const f = p.figuras.pecas[id], q = f[v] || f.f, img = await O.carrega(O.webp(q.i)), tom = p.cores && p.cores[id], m = tom && p.figuras.mascaras && p.figuras.mascaras[id], k = m && (m[v] || m.f); if (!k || R.PECA[id].tinge) return {img, b: q.b};
+    const f = p.figuras.pecas[id], q = f[v] || f.f, img = await O.carrega(O.webp(q.i)), tom = p.cores && p.cores[id], m = tom && p.figuras.mascaras && p.figuras.mascaras[id], k = m && (m[v] || m.f); if (!k || R.PECA[id].tinge) return {img, b: q.b, h: q.h, rosto: p.figuras.oculos[p.chave]};
     const w = img.naturalWidth, h = img.naturalHeight, t = M.tela(w, h), g = t.getContext('2d', {willReadFrequently: true}); g.drawImage(await O.carrega(O.webp(k.m)), 0, 0, w, h); const mk = g.getImageData(0, 0, w, h).data; g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0); const D = g.getImageData(0, 0, w, h); AP_PET_TINTA.figura(D.data, mk, id, k.t, rgb(tom)); g.putImageData(D, 0, 0); return {img: t, b: q.b};
   }
   // p: {img, rig, chave, usa: {neck, face, head, body, back, feet}, cor (a do aplicativo), cores: {peça: cor escolhida}, figuras} → [{parte: 'corpo' | 'cabeca', uri, x, y, w, h}], medidas em 0..1 da ilustração (y pode ser negativo)
@@ -30,10 +30,11 @@ const AP_PET_CAMADA = (() => {
       const novas = p.usa.back || p.usa.feet ? M.tela(S, S + T) : null; if (novas) { const g = novas.getContext('2d', {willReadFrequently: true}); if (p.usa.feet && N.PECAS[p.usa.feet]) g.drawImage(N.meias(corpo, cores[p.usa.feet], p.chave.split('/').slice(0, 2).join('/')), 0, T); if (p.usa.back && N.PECAS[p.usa.back]) g.drawImage(N.capa(corpo, p.chave, cores[p.usa.back], !p.usa.neck && p.usa.body !== 'hoodie'), 0, T); }
       const outra = p.usa.neck && p.chave.split('/').length > 3, aparte = novas || outra; // nas outras poses, o que vai no pescoço cai por cima da pata da frente, que senão esconderia a medalha; com a pata erguida, é ela que fica na frente
       let soma = null; for (const [parte, lugares, so] of [['corpo', aparte ? [] : ['neck'], 1], ...(aparte ? [['corpo', ['neck']]] : []), ['cabeca', ['face', 'head']]]) { // a capa fica por cima da camiseta e por baixo do que vai no pescoço
-        corpo.pecas = []; let pele = corpo.atlas, pano = true;
-        for (const l of lugares) { const id = p.usa[l]; if (!id || !p.figuras.pecas[id] || !R.PECA[id]) continue; const a = R.encaixa(corpo, p.chave, id, await figura(p, id, R.vista(p.chave, id)), p.img, p.usa.head === 'band'); a.cor = rgb(cores[id] || p.cor); a.tex = G.textura(a.img, false); corpo.pecas.push(a); }
+        corpo.pecas = []; let pele = corpo.atlas, pano = true, faixa = null; const vira = parte === 'cabeca' && p.usa.head === 'band' && !!p.usa.face && R.vista(p.chave) !== 'f'; // na capivara, a haste dos óculos entra por baixo da faixa e as lentes passam na frente dela
+        const desenha = (pano, some) => { M.posar(corpo, pose); G.tamanho(S, S + T, 1); G.limpa(0, 0, 0, 0); G.pet(corpo, G.textura(pele, false), {x: r.meio * S, y: r.chao * S + T, escala: S, vira: r.lado}, pose, undefined, some, null, pano); };
+        for (const l of vira ? ['head', 'face'] : lugares) { const id = p.usa[l]; if (!id || !p.figuras.pecas[id] || !R.PECA[id]) continue; const a = R.encaixa(corpo, p.chave, id, await figura(p, id, R.vista(p.chave, id)), p.img, p.usa.head === 'band', faixa); a.cor = rgb(cores[id] || p.cor); a.tex = G.textura(a.img, false); corpo.pecas.push(a); if (vira && !faixa) { desenha(true); faixa = M.tela(S, S + T); faixa.getContext('2d').drawImage(c, 0, 0); } }
         if (so && tem) { const t = M.tela(pele.width, pele.height); pele = K.veste(corpo, p.img, p.chave, p.usa.body, p.cor, t, cores[p.usa.body], p.usa.body === 'tank' && !!p.usa.neck); pano = G.textura(t, false); } else if (!corpo.pecas.length) { if (so && novas) { soma = novas; if (!p.usa.neck) fecha(soma); } continue; }
-        M.posar(corpo, pose); G.tamanho(S, S + T, 1); G.limpa(0, 0, 0, 0); G.pet(corpo, G.textura(pele, false), {x: r.meio * S, y: r.chao * S + T, escala: S, vira: r.lado}, pose, undefined, outra && !so && !r.ombro && parte === 'corpo' ? k => k !== 'NF' : null, null, pano);
+        desenha(pano, outra && !so && !r.ombro && parte === 'corpo' ? k => k !== 'NF' : null);
         if (aparte && parte === 'corpo') { const t = M.tela(S, S + T), g = t.getContext('2d', {willReadFrequently: true}); if (soma) g.drawImage(soma, 0, 0); g.drawImage(outra && !so ? atePeito(c, corpo, p.chave) : c, 0, 0); if (so && novas) g.drawImage(novas, 0, 0); soma = t; if (!so || !p.usa.neck) fecha(soma); continue; }
         fecha(c, parte);
       }

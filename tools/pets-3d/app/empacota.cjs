@@ -11,8 +11,8 @@ const D = path.join(__dirname, '..'), CARTAO = path.join(D, '../pet-jogavel'), R
 const ROUPA = ['motor', 'gl', '../../pets-3d/cartao/tinta', '../../pets-3d/cartao/vestir', '../../pets-3d/cartao/costura', 'objetos', '../../pets-3d/cartao/novas', '../../pets-3d/cartao/camada'], JOGO = ['malha', 'corpo', 'pintores', 'caras', 'mexe', 'luz', 'lugar', 'traje', 'comida', 'brinquedo', 'prato', 'bola', 'abajur', 'casinha', 'alma', 'palco', 'tela'];
 const QUAIS = ['kitten', 'wolf', 'capybara'].flatMap(e => ['baby', 'teen', 'adult'].map(f => e + '/' + f));
 const enxuga = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n'), json = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-// figuras das roupas: as da 1.12.412, as novas, os óculos refeitos da capivara de perfil e a máscara do pano de cada uma
-function figuras() { const a = json(path.join(CARTAO, 'dados/figuras.json')), b = json(path.join(D, 'dados/roupas.json')); const pecas = {...a.pecas}; for (const k in b.pecas) pecas[k] = {...pecas[k], ...b.pecas[k]}; return {pecas, avulsas: {...a.avulsas, ...b.avulsas}, mascaras: b.mascaras}; }
+// figuras das roupas: as da 1.12.412, as novas, a máscara do pano de cada uma e, para os óculos da capivara, que têm um desenho por ilustração, o rosto dela em cada pelagem. Os óculos antigos da capivara (vistas c e p) não vão mais
+function figuras() { const a = json(path.join(CARTAO, 'dados/figuras.json')), b = json(path.join(D, 'dados/roupas.json')); const {c, p, ...shades} = a.pecas.shades, pecas = {...a.pecas, shades}; for (const k in b.pecas) pecas[k] = {...pecas[k], ...b.pecas[k]}; return {pecas, avulsas: {...a.avulsas, ...b.avulsas}, mascaras: b.mascaras, oculos: json(path.join(D, 'dados/oculos.json'))}; }
 // esqueletos das ilustrações: os 48 da pose original, da 1.12.412, e os 166 das outras poses, do carinho e da pata erguida (arte/poses.py)
 const rigs = () => ({...json(path.join(CARTAO, 'dados/rigs.json')), ...json(path.join(D, 'dados/rigs-poses.json'))});
 function texto() {

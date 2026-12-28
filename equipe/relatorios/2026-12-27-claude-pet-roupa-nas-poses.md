@@ -36,21 +36,21 @@ Chromium com placa de vídeo simulada e motor do Safari no Linux, dados fictíci
 
 | Prova | Rodada 1 | Rodada 2 | Rodada 3 |
 |---|---|---|---|
-| 19 poses vestidas, alinhadas e com a ilustração intacta (`pet-poses-414`, `poses`) | 57 de 57 | 57 de 57 | R3 |
-| Carinho e toque do lobo e do gato sentados, com dedo de verdade: vestidos em todos os quadros (`gestos`) | 78 de 78 | 78 de 78 | R3 |
-| Chapéu e óculos seguem a cabeça em todos os quadros, mesmo com a roupa refeita no meio (`toque`) | 33 de 33 | 33 de 33 | R3 |
-| Movimento reduzido, aplicativo reaberto, roupa trocada no jogo, aparelho sem espaço, professor (`cerca`) | 14 de 14 | 14 de 14 | R3 |
-| Vestir mantém a pose, tirar limpa, painel do professor (`manter,professor`) | 10 de 10 | 10 de 10 | R3 |
-| 166 moldes: roupa sobre o corpo, sem tecido solto, tamanho parecido entre pelagens (`moldes`) | 12 de 12 | 12 de 12 | R3 |
-| 166 moldes: medalha e halter inteiros, ponta do cachecol (`pecas`) | 18 de 18 | 18 de 18 | R3 |
-| 166 moldes, quatro chapéus e óculos: sem pedaço solto nem sombra cortada (`acabamento`) | 6 de 6 | 6 de 6 | R3 |
-| Pose original igual à da 1.12.413, menos o óculos e a faixa da adulta (`igual`, 528 camadas) | 3 de 3 | 3 de 3 | R3 |
-| Cartão, contas, versão anterior, carinho e aparelho sem WebGL (`pet-jogavel-412`) | 40 de 40 | 40 de 40 | R3 |
-| Jogo em 3D: pose, roupas, camada e professor (`pet-3d-413`) | 22 de 22 | 22 de 22 | R3 |
-| Motor do Safari: jogo inteiro nos três pets | 42 de 42 | 42 de 42 | R3 |
-| Motor do Safari: cartão vestido nas poses, no carinho e no toque | 14 de 14 | 14 de 14 | R3 |
+| 19 poses vestidas, alinhadas e com a ilustração intacta (`pet-poses-414`, `poses`) | 57 de 57 | 57 de 57 | 57 de 57 |
+| Carinho e toque do lobo e do gato sentados, com dedo de verdade: vestidos em todos os quadros (`gestos`) | 78 de 78 | 78 de 78 | 78 de 78 |
+| Chapéu e óculos seguem a cabeça em todos os quadros, mesmo com a roupa refeita no meio (`toque`) | 33 de 33 | 33 de 33 | 33 de 33 |
+| Movimento reduzido, aplicativo reaberto, roupa trocada no jogo, aparelho sem espaço, professor (`cerca`) | 14 de 14 | 14 de 14 | 14 de 14 |
+| Vestir mantém a pose, tirar limpa, painel do professor (`manter,professor`) | 10 de 10 | 10 de 10 | 10 de 10 |
+| 166 moldes: roupa sobre o corpo, sem tecido solto, tamanho parecido entre pelagens (`moldes`) | 12 de 12 | 12 de 12 | 12 de 12 |
+| 166 moldes: medalha e halter inteiros, ponta do cachecol (`pecas`) | 18 de 18 | 18 de 18 | 18 de 18 |
+| 166 moldes, quatro chapéus e óculos: sem pedaço solto nem sombra cortada (`acabamento`) | 6 de 6 | 6 de 6 | 6 de 6 |
+| Pose original igual à da 1.12.413, menos o óculos e a faixa da adulta (`igual`, 528 camadas) | 3 de 3 | 3 de 3 | 3 de 3 |
+| Cartão, contas, versão anterior, carinho e aparelho sem WebGL (`pet-jogavel-412`) | 40 de 40 | 40 de 40 | 40 de 40 |
+| Jogo em 3D: pose, roupas, camada e professor (`pet-3d-413`) | 22 de 22 | 22 de 22 | 22 de 22 |
+| Motor do Safari: jogo inteiro nos três pets | 42 de 42 | 42 de 42 | 42 de 42 |
+| Motor do Safari: cartão vestido nas poses, no carinho e no toque | 14 de 14 | 14 de 14 | 14 de 14 |
 
-O restante do jogo em 3D, que não muda nesta versão, rodou uma vez: SUITE.
+O restante do jogo em 3D, que não muda nesta versão, rodou uma vez: 180 de 180 (com as 22 da tabela, 202 de 202).
 
 Obrigatórios do `CLAUDE.md` e do CI: verificador (só os três blocos autorizados mudam), autoteste 46 de 46, mecanismo real 298 verificações, oficiais Android 18 de 18, sincronização 33 de 33, funcionalidades (0 falhas, 2 avisos que já existiam), inicialização do aluno, raiz, manifesto e inventário, todos aprovados.
 
