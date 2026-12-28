@@ -2194,7 +2194,7 @@
    "titulo": "Casinhas no lugar e andar mais natural",
    "status": {
     "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.415/521 montado da referência 1.12.414/520. As cinco casinhas compradas passam a assentar com o piso inteiro na grama nos seis ambientes (no Quintal, na pedra e retas com ela; no Luar, no fundo do canto), e o pet, ao andar e fazer curva, firma as patas de trás e leva o quadril junto do corpo; correndo, trota com o tronco firme. A canela aparece entre a manga e a meia, e as quatro gavetas têm um X para fechar. Muda só ap-pet-jogo-runtime (cadastro.html); index.html, professor.html e avaliacoes.html não mudam. 24.846.257 bytes, SHA-256 ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5. Gerador tools/gerar-415.cjs.",
-    "aprovado": "não: o Tiago aprovou o visual na demonstração em 28/12/2026 (\"o resto tá tudo aprovado\"), menos a casinha no Quintal e no Luar, ajustadas depois e que ele ainda não reviu. Rascunho no PR #392, aberto a pedido dele; mesclar e assinar aguardam.",
+    "aprovado": "visual sim: o Tiago aprovou na demonstração em 28/12/2026 (\"o resto tá tudo aprovado\" e, depois do ajuste do Quintal e do Luar, \"O último q vc fez tá bom\"). Mesclar e assinar: autorizados por ele (\"pode mesclar o 392 e assinar a 1.12.415\") com a condição de os testes passarem; um reprovou e foi explicado no relatório, e a decisão aguarda ele. PR #392.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
     "instalado": "não.",

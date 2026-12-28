@@ -75,25 +75,37 @@ Corpos, pelagens, modelos das roupas, cartão da tela inicial, ilustrações, lo
 ## Testes simulados
 Dados fictícios, sem rede. **Nenhum aparelho físico.**
 
-> A tabela é do pacote anterior deste rascunho, sem o ajuste do Quintal e do Luar. No pacote atual já passaram a primeira rodada do motor (155 de 155) e as obrigatórias; o restante está sendo refeito.
+Todas no pacote final deste rascunho (SHA-256 no alto).
 
 | Prova | Vezes | Resultado |
 |---|---|---|
-| Motor: 17 provas em cada um dos nove corpos, com e sem casinha, mais as medidas do corpo e do andar (155 por rodada) | 3, com sorteios diferentes | 155, 155 e 154 de 155; a exceção é o gato comendo de lado, nos limites abaixo. A primeira rodada é de antes do ajuste dos cinco tufos, que não mexe em movimento |
-| Pet 3D dentro do aplicativo, no Chrome (180 por rodada) | 3 | 180, 180 e 180; a primeira, antes do ajuste dos tufos |
-| Roupas: 17 peças nos nove corpos, agora com a canela no vão | 1, no pacote final | 1.859 de 1.859 |
-| X das gavetas: quatro gavetas em 11 telas | 1, no pacote final | 132 de 132 |
+| Motor: 17 provas em cada um dos nove corpos, com e sem casinha, mais as medidas do corpo e do andar (155 por rodada) | 3, com sorteios diferentes | 155, 155 e 154 de 155; a exceção é o gato comendo de lado, nos limites abaixo |
+| Pet 3D dentro do aplicativo, no Chrome (180 por rodada) | 3 | 180, 180 e 180 |
+| Roupas: 17 peças nos nove corpos, com a canela no vão | 1 | 1.859 de 1.859 |
+| X das gavetas: quatro gavetas em 11 telas | 1 | 132 de 132 |
 | Aplicativo no motor do Safari: três pets e cartão | 1 | 56 de 56 |
 | Cartão, conta, carinho, versão anterior e poses no aplicativo | 1 | 40 de 40 e 57 de 57 |
-| Saltos na tela, quadro a quadro (cerca de 197 mil quadros) | 4 sessões | 52 de 52 |
-| Encaixe em 16 telas, 9 corpos, 6 ambientes e 4 gavetas | 1 | 5.381 de 5.408; as 27 são da tela de 800 × 280, nos limites abaixo |
-| Demonstração completa (bola, comida, roupas, loja, casinhas, giro de tela) | 1 | 753 de 753 |
-| Obrigatórias do repositório | 1, no pacote final | verificador aprovado, 46 de 46, mecanismo real aprovado, 18 de 18, funcionalidades sem falha |
+| Saltos na tela, quadro a quadro | 4 sessões | 52 de 52 |
+| Encaixe em 16 telas, 9 corpos, 6 ambientes e 4 gavetas | 1 | 5.390 de 5.408; as 18 são da tela de 800 × 280, nos limites abaixo |
+| Demonstração completa (bola, comida, roupas, loja, casinhas, giro de tela) | 1 | **Reprovou:** 748 certas e 2 falhas, as duas no mesmo toque na casinha, explicado abaixo |
+| Só a parte das casinhas da demonstração, repetida sem mudar a prova | 3, com os três pets | 183 de 183 |
+| Obrigatórias do repositório | 1 | verificador aprovado, 46 de 46, mecanismo real aprovado, 18 de 18, funcionalidades sem falha |
+
+### A reprovação da demonstração
+Lobo adulto, Bosque, iglu: a prova tocou na casinha e, em 30 segundos, ele não entrou. A segunda falha é consequência: sem ele lá dentro, a prova parou.
+
+A prova escolhe um ponto livre da casinha e só depois toca, com o pet andando solto. Se ele entra na frente nesse meio-tempo, o dedo cai nele, e o jogo trata como toque no pet, que é o certo.
+
+- **Repetindo com registro de cada toque:** 60 de 60 sem falha, 48 delas com a máquina mais carregada.
+- **Com um intervalo forçado de 0,4 a 4 segundos entre escolher e tocar:** 10 falhas em 16. Nas 10, o dedo caiu no lobo; nas 6 em que caiu na casinha, ele entrou e dormiu.
+- **Só no motor, sem navegador:** 18.000 entradas sorteadas, nos nove corpos, cinco ambientes e cinco casinhas. Todas terminaram com ele dormindo lá dentro, a mais lenta em 26,1 segundos.
+
+A falha original não tinha esse registro, então a causa dela é a explicação que a repetição sustenta, não uma observação direta. A prova não foi alterada.
 
 `index.html` é o mesmo da 1.12.414, byte a byte; por isso o cartão foi conferido uma vez, não três.
 
 ## Limites conhecidos
-- Na tela de 800 × 280, com a gaveta de casinhas aberta, a casinha não cabe inteira: no Quintal passa 18 a 20 pontos (igual à 1.12.414) e agora também 5 pontos na Cabana e no Luar. Fechando a gaveta, aparece inteira.
+- Na tela de 800 × 280, com a gaveta de casinhas aberta, a casinha não cabe inteira: no Quintal passa 10 pontos em cima e 3 embaixo, e na Cabana, 5 em cima. Fechando a gaveta, aparece inteira.
 - Raramente (1 em cerca de 600 pratos, no gato adulto) ele come virado 90 graus, um pouco além do limite da prova (86). A versão 1.12.414 faz igual, com a mesma frequência. Não mexi.
 - A capa, andando, continua com pouco balanço; não foi pedida e não mexi nela.
 - No Xiaomi e no iPhone, falta ver a fluidez e se o andar agrada.
