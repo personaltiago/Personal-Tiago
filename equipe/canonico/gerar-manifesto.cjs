@@ -186,7 +186,8 @@ const CADEIA = [
   // PR #391, assinado (execução 52213601299), instalação ainda não confirmada.
   ['1.12.414', 'AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json', '30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b', 'main'],
   // Gerado pelo Claude (28/12/2026, tools/gerar-415.cjs): a referência 1.12.414 com as casinhas do pet assentadas no gramado o andar e a corrida corrigidos, a canela à vista entre manga e meia e o X das gavetas.
-  // Pacote completo porque o motor do pet mora em cadastro.html. Só ap-pet-jogo-runtime muda. Proposta para o Tiago revisar.
+  // Pacote completo porque o motor do pet mora em cadastro.html. Só ap-pet-jogo-runtime muda.
+  // PR #392, assinado (execução 52318757854).
   ['1.12.415', 'AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json', 'ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).

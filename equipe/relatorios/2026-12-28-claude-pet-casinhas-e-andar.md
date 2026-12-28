@@ -2,7 +2,7 @@
 
 ![Quintal, Bosque, Cabana e Luar: a casinha como estava na 1.12.414 e como fica](2026-12-28-claude-pet-casinhas-e-andar.webp)
 
-Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5`, 24.846.257 bytes (limite 25.165.824; folga de 0,32 MB). Rascunho no PR #392: não mesclado, não assinado, não instalado.
+Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5`, 24.846.257 bytes (limite 25.165.824; folga de 0,32 MB). PR #392, mesclado e assinado em 28/12/2026.
 
 ## O que o Tiago pediu
 Com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”.
