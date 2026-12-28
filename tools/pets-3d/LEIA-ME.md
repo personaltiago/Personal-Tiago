@@ -5,7 +5,7 @@ O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo própri
 | Pasta | O que tem |
 |---|---|
 | `arte/` | Escultura e montagem dos corpos (Python). `fichas.py` guarda as medidas de cada bicho e fase; `bicho.py`, a forma; `gomos.py`, as mechas de pelo; `monta.py`, a malha e o arquivo final; `molde.cjs` exporta o molde para o Blender. |
-| `arte/ambientes/` | Praia, Neve e Outono, modelados e renderizados aqui (Blender por Python, sem imagem de fora). `base.py` tem a câmera, a luz e os materiais; um arquivo por lugar; `entrega.py` recorta para o jogo. |
+| `arte/ambientes/` | Praia, Neve e Outono, modelados e renderizados aqui (Blender por Python, sem imagem de fora). `base.py` tem a câmera, a luz e os materiais; um arquivo por lugar; `entrega.py` recorta para o jogo e comprime, com um piso de qualidade medido. |
 | `cartao/` | A roupa sobre a ilustração do cartão da tela inicial: `vestir`, `costura` e `camada` vêm da 1.12.412 (para o que já existia, o mesmo resultado), `novas` tem regata, capa e meias, e `tinta` troca a cor do pano. |
 | `dados/` | `corpos/`: nove corpos prontos, um `.json` (cabeçalho) e um `.bin` por bicho e fase. `vitrine.json`: figuras das comidas e brinquedos na loja, fotografadas do próprio 3D. `casinhas.json`: luz e sombra prontas das cinco casinhas. `cenarios.json`: gramado a mais de cada ambiente e o canto do Quintal sem a casinha pintada. `roupas.json`: recortes das roupas novas do cartão. `*.b85`: o que vai para o aplicativo, já comprimido. |
 | `motor/` | `corpo` desenha, `pintores` pinta a pelagem, `caras` cuida dos olhos e cores, `mexe` move os ossos, `luz` faz sol e sombra, `lugar` tem as medidas e a luz de cada ambiente, `traje` veste, `comida` e `brinquedo` modelam os itens, `prato` e `bola` são a física, `casinha` modela as cinco casinhas, `abajur` é o abajur do canto da tela, `alma` decide o que o pet faz, `palco` junta câmera, toque, qualidade e memória, `tela` é a interface (gavetas, moedas, cuidados, provador). `glb` lê modelos do Blender e não vai no aplicativo. |
@@ -19,12 +19,13 @@ python arte/fichas.py capybara/adult      # um corpo; precisa de numpy, scipy, s
 node app/vitrine.cjs                      # figuras das comidas e brinquedos (--conferir só compara)
 python3 arte/cenarios.py <pasta das ilustrações> # gramado a mais e Quintal sem a casinha pintada; só se mudar uma ilustração (pede numpy, OpenCV e Pillow)
 python3.13 arte/ambientes/praia.py <pasta>/praia.png [rascunho]   # também neve.py e outono.py; pede bpy 5.3 e OpenCV; uns 4 minutos cada em 4 núcleos
-python3 arte/ambientes/entrega.py <pasta> # dados/ambientes/*.webp
+python3 arte/ambientes/entrega.py <pasta> # dados/ambientes/*.webp; pede o cwebp (pacote webp)
 node demo/miniaturas.cjs                  # os botões de ambiente da demonstração, recortados das ilustrações
 node arte/casinhas.cjs                    # luz e sombra das casinhas; só se mudar a forma de uma delas (motor/casinha.js)
 node app/empacota.cjs                     # os dois .b85 do aplicativo
 node demo/monta.cjs                       # demo/pets-3d.html
 node ../gerar-415.cjs                     # o pacote (--conferir prova que o arquivo é o gerado)
+node prova/cabe.cjs [correcao.agenda.json] # a próxima versão cabe em 24 MiB? monta na memória sobre a referência, com os três ambientes novos, e mede; não grava pacote (pede o Python com zopfli)
 ```
 Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-415.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
 

@@ -33,7 +33,7 @@ function corpos(pagina) {
   const C = codec(pagina), t = fs.readFileSync(CORPOS, 'utf8'), l = t.split('\n').filter(Boolean).map(l => l.split(' ')); assert.deepEqual(l.map(q => q[0]), QUAIS, VELHO(CORPOS));
   for (const [k, z] of l) assert(abre(C, z).equals(corpo(k)), VELHO(CORPOS) + ' (' + k + ')'); return '\n' + t; // começa e termina com quebra de linha: é por ela que o aplicativo acha cada corpo
 }
-module.exports = {texto, rigs, figuras, corpo, runtime, corpos, ROUPA, JOGO, QUAIS};
+module.exports = {texto, rigs, figuras, corpo, codec, runtime, corpos, ROUPA, JOGO, QUAIS};
 if (require.main === module) {
   const pagina = require('../prova/artes.cjs').pagina('index.html'), C = codec(pagina), t = texto(); new (require('node:vm').Script)(t);
   const fecha = b => { const z = zlib.gzipSync(b, {level: 9, memLevel: 9}); z[9] = 255; return C.encode(new Uint8Array(z)); }; // sistema "desconhecido" no cabeçalho
