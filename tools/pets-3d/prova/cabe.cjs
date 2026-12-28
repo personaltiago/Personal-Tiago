@@ -2,7 +2,7 @@
 //   node prova/cabe.cjs [correcao.agenda.json …]        (correções já aprovadas que ainda não entraram na referência; pede o Python com zopfli: pip install zopfli)
 // O limite é o do fluxo que assina e da tela "Publicar para os alunos": 24 MiB, menos 2 KB da assinatura. Conta os efeitos, o fim de tarde e os três ambientes novos.
 const fs = require('fs'), os = require('os'), path = require('path'), {gunzipSync} = require('zlib'), {execFileSync} = require('child_process');
-const L = require('../../../equipe/canonico/lib.cjs'), E = require('../app/empacota.cjs'), artes = require('./artes.cjs'), LIMITE = 24 * 1024 * 1024 - 2048, LOJA = 4000; // LOJA: textos, loja e lista de ambientes, por alto
+const L = require('../../../equipe/canonico/lib.cjs'), E = require('../app/empacota.cjs'), artes = require('./artes.cjs'), LIMITE = 24 * 1024 * 1024 - 2048, LOJA = 8000; // LOJA: as três miniaturas de espera de ap-mascot-homes, textos, loja e lista de ambientes, por alto
 const tam = p => Buffer.byteLength(JSON.stringify(p)), m = L.lerJson(path.join(L.RAIZ, 'equipe/canonico/manifesto.json')), n = x => x.toLocaleString('pt-BR');
 let ref = L.referenciaEfetiva(m); console.log('referência', m.referencia.versao_efetiva, n(tam(ref)), 'bytes');
 for (const f of process.argv.slice(2)) { const r = L.aplicarCorrecao(ref, L.lerJson(path.resolve(L.RAIZ, f))); ref = r.pacote || r; console.log('  com', path.basename(f), n(tam(ref))); }
