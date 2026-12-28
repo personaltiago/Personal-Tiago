@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.414",
-  "motivo_canonico": "1.12.414/520, assinada no pré-lançamento conteudo-52213601299-1 (SHA-256 73fb3e78…7308d21cd) e confirmada pelo Tiago com o print da tela “Atualizar aplicativo” do app do professor, às 08:41, enviado por ele em 28/12/2026: “Versão instalada: 1.12.414”, em resposta à pergunta se já estava instalada. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.413/519, confirmada em 27/12/2026.",
+  "canonico": "1.12.418",
+  "motivo_canonico": "1.12.418/524, assinada no pré-lançamento conteudo-52398836475-1 (SHA-256 232d4039…a36366370) e confirmada pelo Tiago em 28/12/2026: “já instalei a 1.12.418, pode registrar como instalada”. Confirmação por escrito, sem print. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.414/520, confirmada no mesmo dia pelo print das 08:41; entre as duas ele confirmou a 1.12.417 (1.12.415 mais as duas correções do catálogo em PDF), que a 1.12.418 leva inteira.",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -963,7 +963,7 @@
       "aprovado": "visual sim: o Tiago aprovou na demonstração em 28/12/2026 (\"o resto tá tudo aprovado\" e, depois do ajuste do Quintal e do Luar, \"O último q vc fez tá bom\"). Mesclar e assinar: autorizados por ele (\"pode mesclar o 392 e assinar a 1.12.415\") com a condição de os testes passarem; um reprovou e foi explicado no relatório, e o #392 foi mesclado em 28/12/2026 (merge 0dcace7).",
       "assinado": "sim: execução 52318757854, pré-lançamento conteudo-52318757854-1, AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar-Assinado.agenda.json, 24.846.622 bytes, SHA-256 1c5e83a8776ecd54826dde661321eef84c86d9dae62caa8ef825a46edda34e56.",
       "publicado": "não: o site dos alunos continua na 1.12.402.",
-      "instalado": "não confirmado: em 28/12/2026 o Tiago disse “já instalei a 1.12.416”, número que nenhum pacote tem. Pode ser a 1.12.415 mais uma correção por área (cada uma soma 1). Falta o print.",
+      "instalado": "não confirmado à parte: em 28/12/2026 o Tiago confirmou a 1.12.417 (esta mais as duas correções do catálogo em PDF) e, depois, a 1.12.418, que leva o que esta tem.",
       "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
     },
     "AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json": {
@@ -987,8 +987,8 @@
       "aprovado": "sim: Tiago, 28/12/2026: \"pode montar a versão nova com os três cenários\" e \"Pode ir enviar para os alunos também\", depois de experimentar os três lugares, o botão de sol e os efeitos na demonstração. PR #397, merge ae67134, com as quatro verificações do CI aprovadas.",
       "assinado": "sim: execução 52398836475, pré-lançamento conteudo-52398836475-1, AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar-Assinado.agenda.json, 25.091.085 bytes, SHA-256 232d40397e749a7929782498e803432f0ca2427f41ba547d331805ca36366370; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
       "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 52400175192 (sucesso), 28/12/2026 às 18:35 (Cuiabá), a pedido do Tiago (\"Pode ir enviar para os alunos também\"). Registro #398 mesclado antes (fc69c87). Conferido no ar: versao.json com 1.12.418/524 e o SHA-256 do assinado; index.html, cadastro.html, avaliacoes.html e manifest.webmanifest iguais, byte a byte, aos testados; professor.html responde 404.",
-      "instalado": "não: ainda sem confirmação do Tiago.",
-      "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
+      "instalado": "sim: Tiago, 28/12/2026: “já instalei a 1.12.418, pode registrar como instalada”. Por escrito, sem print. Não disse se usa o app em mais de um aparelho.",
+      "validado": "não: a instalação está confirmada, mas o Tiago ainda não relatou o teste no aparelho (Brincar na Praia, no Bosque de outono e nos Pinheiros na neve, botão de sol, fluidez). Testes automáticos e simulados aprovados; iPhone não testado."
     }
   },
   "pendencias": [
