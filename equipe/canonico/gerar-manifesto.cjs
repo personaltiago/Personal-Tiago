@@ -182,8 +182,12 @@ const CADEIA = [
   // PR #388, assinado (execução 52027038940), instalação ainda não confirmada.
   ['1.12.413', 'AgendaPersonal-1.12.413-Pet-3D-Para-Revisar.agenda.json', '5d6f48428a50e52b56342921f3d572ecd91baad4b4780779b4a3895fa92b002d', 'main'],
   // Gerado pelo Claude (27/12/2026, tools/gerar-414.cjs): a referência 1.12.413 com a roupa do pet nas outras poses do cartão e os óculos da capivara refeitos pela referência dele.
-  // Pacote completo porque o site dos alunos só publica pacote completo. Só index.html e cadastro.html mudam. Proposta para o Tiago revisar.
+  // Pacote completo porque o site dos alunos só publica pacote completo. Só index.html e cadastro.html mudam.
+  // PR #391, assinado (execução 52213601299), instalação ainda não confirmada.
   ['1.12.414', 'AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json', '30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b', 'main'],
+  // Gerado pelo Claude (28/12/2026, tools/gerar-415.cjs): a referência 1.12.414 com as casinhas do pet assentadas no gramado o andar e a corrida corrigidos, a canela à vista entre manga e meia e o X das gavetas.
+  // Pacote completo porque o motor do pet mora em cadastro.html. Só ap-pet-jogo-runtime muda. Proposta para o Tiago revisar.
+  ['1.12.415', 'AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json', 'ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

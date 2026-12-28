@@ -1,6 +1,6 @@
 # Pets 3D
 
-O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo próprio como filhote, adolescente e adulto, em 16 pelagens. Ele anda, come, veste as roupas da loja, busca a bola e recebe carinho nos seis ambientes do aplicativo. É a tela de brincar da **1.12.413** (`tools/gerar-413.cjs`). O jogo da 1.12.412 continua inteiro em `tools/pet-jogavel/`; a camada de roupa do cartão da tela inicial partiu do código dele e agora mora em `cartao/`.
+O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo próprio como filhote, adolescente e adulto, em 16 pelagens. Ele anda, come, veste as roupas da loja, busca a bola e recebe carinho nos seis ambientes do aplicativo. É a tela de brincar da 1.12.413 em diante; o pacote atual sai de `tools/gerar-415.cjs`. O jogo da 1.12.412 continua inteiro em `tools/pet-jogavel/`; a camada de roupa do cartão da tela inicial partiu do código dele e agora mora em `cartao/`.
 
 | Pasta | O que tem |
 |---|---|
@@ -20,9 +20,9 @@ python3 arte/cenarios.py <pasta das ilustrações> # gramado a mais e Quintal se
 node arte/casinhas.cjs                    # luz e sombra das casinhas; só se mudar a forma de uma delas (motor/casinha.js)
 node app/empacota.cjs                     # os dois .b85 do aplicativo
 node demo/monta.cjs                       # demo/pets-3d.html
-node ../gerar-414.cjs                     # o pacote (--conferir prova que o arquivo é o gerado)
+node ../gerar-415.cjs                     # o pacote (--conferir prova que o arquivo é o gerado)
 ```
-Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-414.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
+Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-415.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
 
 ## Testar
 Sem navegador, em tempo simulado:
@@ -40,12 +40,14 @@ node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer, 
 node prova/mistura.cjs [corpo] 6 1        # tudo misturado, 6 minutos por ambiente, sorteio 1: não fica preso, não some, dorme, senta, come, entrega a bola e volta à vida dele; e nenhuma ponta do corpo (26 ossos) salta de um quadro para o outro
 node prova/casinha.cjs [corpo]            # cada casinha em cada ambiente: vai até a porta, entra, deita de rosto para fora, dorme e sai; e 15 pedidos em cada uma das 10 etapas
 CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qualquer prova desta lista com uma casinha comprada em cena
+node prova/quadril.cjs [corpo] 200 1     # 200 passeios com curvas: patas de trás que se cruzam, garupa que varre para o lado, corpo que dobra no meio e pata que escorrega; do passo à corrida, garupa que sobe, empina, balança ou torce
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
-node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas
+node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas, canela que some entre a manga e a meia
 ```
 No navegador, com a demonstração (depois de `demo/monta.cjs`):
 ```
 node prova/tudo.cjs 1 pasta/              # repetição 1 de todas as partes, duas por vez
+node prova/fechar.cjs                    # o X das quatro gavetas em 11 telas: 44 pontos, no canto, sem tapar carta nem nome, fecha só a gaveta
 node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 6 ambientes × 4 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os três chamados sem encostar em nada
 node prova/acaso.cjs 1 60 9               # jogadas ao acaso na tela de verdade, sorteio 1: o que está aceso é o que ele faz, ele está à vista e a moeda só sai pelo preço do botão
 node prova/mao.cjs [especie_fase] 390 780  # a bola na mão em 147 pontos da tela × 7 lugares: desliza até o dedo, fica nele, sai sem pular e volta para o gramado em 2 s; e o dedo a tira da boca com o pet correndo
@@ -71,9 +73,17 @@ São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, se
 - **Setinha:** `alma.atento(sim ou não)`. Vale 40 segundos.
 - **Círculo:** `palco.conduz(x, y)` enquanto o dedo está na tela; sem argumento quando ele sai. O ponto no gramado é refeito a cada quadro, porque a câmera acompanha o pet. Chegando, ele senta virado para o dedo; se o dedo está parado há 0,7 s atrás dele, vira quase de frente para a pessoa, para não ficar de costas. O círculo fica longe da borda por causa do gesto de voltar do Android.
 
+## Andar e quadril
+- **Quem puxa a curva é a frente.** O corpo vira em torno de `GIRO`, um ponto perto das patas de trás (`mexe.js`), e `alma.js` anda de lado o quanto for preciso para isso (`S.l`). Virando em torno do meio, como era, a garupa varria para fora a até 2,2 unidades por segundo no gato. Atendendo um pedido, comendo, na porta da casinha rente à beira, ao prato ou à bola, ou com o alvo logo atrás dele, ele vira em torno do meio, para não sair do lugar nem passar por cima.
+- **Patas de trás:** quanto mais fechada a curva, mais aberta a pata pousa e mais curto é o passo. Do começo ao fim do apoio ela fica do seu lado do corpo.
+- **Quadril e peito** giram quase juntos na curva; a dobra no meio do corpo caiu de até 25 para até 19 graus (nos adultos, até 17). Andando, o peso passa para a perna que apoia.
+- **Corrida:** os três trotam. Não ponha movimento de galope no tronco (`pit`, `flex` e `y` uma vez por passada): a corrida do jogo dá pouco mais de uma passada por segundo, e a garupa sobe e desce feito gangorra. O tronco balança duas vezes por passada, pouco (`rapido * .026`), e `troca` leva o peso de um lado para o outro.
+- `prova/quadril.cjs` mede: patas que se cruzam, garupa que varre, corpo que dobra e pata apoiada que escorrega; e, do passo à corrida, quanto a garupa sobe, empina, balança e torce.
+- **Pele embaixo da roupa:** um pedaço só sai do desenho se estiver inteiro embaixo da mesma peça (`naMeia`, `noPano` em `traje.js`). `vao` marca a canela entre a manga e a meia, que não recolhe nem escurece.
+
 ## Cores e casinhas
 - **Cor do pano:** o tom de cada peça fica em `pet.dyes` (`{peça: tom}`, 12 tons). `traje.js` recolore o pano no motor; `cartao/tinta.js`, na ilustração. Coroa, óculos e medalha não têm painel. Tocar no pano dentro do provador muda na hora; a cor não custa moeda.
-- **Casinha comprada:** fica em `pet.equipped.den`, vale nos seis ambientes e só aparece uma por vez. O lugar dela em cada ambiente está em `SITIO` (`lugar.js`); a malha nasce no aparelho (`casinha.js`) e a luz vem de `dados/casinhas.json`. Cada `SITIO` é um canto do fundo, atrás da linha em que o gramado acaba: o pet nunca passa por ela, e o gramado perde no máximo 14% (Cabana e Luar, onde a linha recua um pouco). No Quintal não há segundo lugar: a comprada entra no lugar exato da pintada, com a ilustração sem casinha que `arte/cenarios.py` preparou e as hortênsias passando na frente. Guardada, a pintada volta. Com o celular deitado, a gaveta das casinhas abre do lado oposto ao da casinha (`tocaADireita`).
+- **Casinha comprada:** fica em `pet.equipped.den`, vale nos seis ambientes e só aparece uma por vez. O lugar dela em cada ambiente está em `SITIO` (`lugar.js`); a malha nasce no aparelho (`casinha.js`) e a luz vem de `dados/casinhas.json`. Cada `SITIO` é um canto do fundo **em cima da grama**, com a casinha virada 30 graus (26 no Luar, onde ela fica o mais ao fundo que as cinco cabem) para o meio do gramado: o piso inteiro tem chão embaixo, a parede do lado aparece e a sombra cai na grama. Até a 1.12.414 a porta ficava em cima da linha em que o gramado acaba, e do meio para trás ela não tinha chão. `ASSENTA` inclina o piso para acompanhar o gramado pintado, porque a câmera do pet olha de mais alto que a da ilustração. O gramado dele começa a `FRENTE` da fachada, numa linha reta (`cortado`), então nenhum caminho passa pela casinha; em pé (390 × 844), ela tira até 19% da área. No Quintal não há segundo lugar: a comprada entra no lugar da pintada, `DEGRAU` à frente, para a base ficar em cima da pedra, com a ilustração sem casinha que `arte/cenarios.py` preparou e as hortênsias passando na frente. `PRUMO` inclina o piso dela ali, para a base ficar paralela à pedra e o telhado não aparecer de cima. Guardada, a pintada volta. Com o celular deitado, a gaveta das casinhas abre do lado oposto ao da casinha (`tocaADireita`).
 - **Casinha pintada do Quintal:** é da ilustração. `lugar.js` guarda o contorno da porta; o pet é recortado por ele.
 - **Entrar e sair:** só com o toque nela, `alma.entra(toca)`; por conta própria ele nunca entra. No escuro lá dentro ele vira sem ser desenhado e volta de frente. Abajur e casinha se combinam: aceso, ele dorme até apagarem, onde estiver.
 
@@ -89,7 +99,7 @@ São 31 desenhos e 166 variações de pelagem: 19 poses e os 12 desenhos que o a
 - `arte/extrai-poses.cjs` tira as ilustrações do pacote; `arte/poses_medidas.py` e `arte/gestos_medidas.py` guardam as medidas de cada desenho, em % da ilustração (gola, barra, mangas, meias, capa, testa, faixa e, no carinho e na pata, focinho, ombro e mão erguida); `arte/poses.py` gera os moldes e alinha as pelagens. Quatro pelagens do gato jovem de pata erguida foram desenhadas com o rabo na frente: têm medida própria em `NO_DESENHO`.
 - **Óculos da capivara:** um desenho por ilustração (12, as três da pose original incluídas), feito pelas três imagens de referência do Tiago (28/12/2026). Na adulta em pé, sentada e deitada, a armação é o contorno da referência, traçado ponto a ponto (`REFERENCIA`, em `arte/oculos_medidas.py`), com o reflexo recortado da própria imagem dele (`arte/oculos_reflexo.png`); nas outras nove, a lente é a da segunda referência, com degradê e janela. `arte/oculos_rosto.py` acha o rosto e o contorno do focinho nas 60 combinações de desenho e pelagem (`dados/oculos.json`, precisa de SimpleITK) e `arte/oculos_capivara.py` desenha e grava em `dados/roupas.json`; rode depois de `embala.py`. A sombra no pelo e o corte atrás do focinho são feitos no aparelho, por pelagem (`sombreia` e `tapa`, em `cartao/vestir.js`).
 - **Faixa com óculos na capivara:** a faixa é desenhada primeiro, a haste entra por baixo dela e as lentes passam na frente (`camada.js`). A da adulta sobe em arco (`FAIXA`, em `vestir.js`) para deixar pelo à vista entre as duas.
-- **Ordem para refazer:** `extrai-poses.cjs` → `poses.py` → `oculos_rosto.py` → `oculos_capivara.py` → `app/empacota.cjs` → `tools/gerar-414.cjs`.
+- **Ordem para refazer:** `extrai-poses.cjs` → `poses.py` → `oculos_rosto.py` → `oculos_capivara.py` → `app/empacota.cjs` → `tools/gerar-415.cjs`.
 - Chapéu e óculos acompanham a cabeça quando o pet olha. No lobo, o giro é lido do desenho de cada quadro (`segue`, em `app/ap-pet-jogo.js`), porque o aplicativo não informa.
 - Acabamento, em `cartao/vestir.js`: a orelha só esconde o chapéu onde existe orelha, `arremata` tira o pedaço de aba ou pérola que sobraria solto do outro lado dela, e as sombras se desfazem antes da borda da figura. Vale só para as chaves com quatro partes (`bicho/fase/pelagem/pose`): a pose original continua igual à da 1.12.413, menos os óculos da capivara e a faixa da adulta, e a cena `igual` reprova se mudar outra coisa. A capa passa do contorno do lombo (`capa`, terceiro grupo de pontos): se um deles ficar por dentro, sobra uma faixa de pelo, e a cena `capa` reprova.
 - A troca do carinho e do toque é do aplicativo. `gesto`, em `app/ap-pet-jogo.js`, só observa e põe a roupa daquele desenho por cima dele, com o mesmo filtro e, em cada quadro, a mesma opacidade. As duas camadas a mais são feitas depois da camada da pose, com o jogo fechado, e ficam guardadas com ela.
