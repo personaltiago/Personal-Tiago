@@ -971,15 +971,15 @@
       "aprovado": "sim: Tiago, 28/12/2026 (\"pode mesclar o #393\"), PR #393, merge af431cd.",
       "assinado": "sim: execução 52324581409, pré-lançamento conteudo-52324581409-1, 87.630 bytes, SHA-256 2e54d2a7e85c2679d05b2124ea3f3742168f8d57bde934dac1031c76dd67a2b5; sem a assinatura, idêntico ao arquivo da raiz.",
       "publicado": "não se aplica: só o app do professor.",
-      "instalado": "não confirmado (ver 1.12.415).",
+      "instalado": "sim: Tiago, 28/12/2026: \"já instalei a 1.12.417, pode registrar como instalada\". Sem print. A versão 1.12.417 bate com 1.12.415 + as duas correções (uma soma 1 cada), mas isso é dedução, não confirmação do aparelho. Esta é a correção do PDF por grupo (#393).",
       "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
     },
     "AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 28/12/2026, correção por área agenda-patch/2 professor-catalogo-pdf-secoes 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.416/522 (exige a #393 instalada); muda só professor.html (ap-workout-export: antes d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80, depois f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923); 89.121 bytes, SHA-256 65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8.",
-      "aprovado": "não: aguarda o Tiago.",
-      "assinado": "não.",
+      "aprovado": "sim: Tiago, 28/12/2026 (\"pode mesclar o #394 quando os testes passarem\"), PR #394, merge c378493.",
+      "assinado": "sim: execução 52330866697, pré-lançamento conteudo-52330866697-1, 89.486 bytes, SHA-256 bb22329c43e454fa61847203ea8399ed951137912db32f2ff8b47e5250ce5539; sem a assinatura, idêntico ao arquivo da raiz.",
       "publicado": "não se aplica: só o app do professor.",
-      "instalado": "não.",
+      "instalado": "sim: Tiago, 28/12/2026: \"já instalei a 1.12.417, pode registrar como instalada\". Sem print. A versão 1.12.417 bate com 1.12.415 + as duas correções (uma soma 1 cada), mas isso é dedução, não confirmação do aparelho. Esta é a correção de alongamento e mobilidade (#394, merge c378493).",
       "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
     }
   },
