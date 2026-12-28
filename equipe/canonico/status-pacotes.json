@@ -959,7 +959,7 @@
       "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
     },
     "1.12.415": {
-      "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.415/521 montado da referência 1.12.414/520. As cinco casinhas compradas passam a assentar com o piso inteiro na grama nos seis ambientes (no Quintal, na pedra), e o pet, ao andar e fazer curva, firma as patas de trás e leva o quadril junto do corpo. Muda só ap-pet-jogo-runtime (cadastro.html); index.html, professor.html e avaliacoes.html não mudam. 24.844.208 bytes, SHA-256 f23835b768dc3028779964a1920888e5cfcc762b15156bae5ea7c461acb46533. Gerador tools/gerar-415.cjs.",
+      "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.415/521 montado da referência 1.12.414/520. As cinco casinhas compradas passam a assentar com o piso inteiro na grama nos seis ambientes (no Quintal, na pedra), e o pet, ao andar e fazer curva, firma as patas de trás e leva o quadril junto do corpo. Muda só ap-pet-jogo-runtime (cadastro.html); index.html, professor.html e avaliacoes.html não mudam. 24.845.178 bytes, SHA-256 1691d7039f9a9717ef7e50d9966e1c6601cb6ba1d650848a7a96e0651c1746ba. Gerador tools/gerar-415.cjs.",
       "aprovado": "não: aguarda o Tiago.",
       "assinado": "não.",
       "publicado": "não: o site dos alunos continua na 1.12.402.",

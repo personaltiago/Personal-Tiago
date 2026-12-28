@@ -1,6 +1,25 @@
 # Agenda Personal — ESTADO
 
-## 28/12/2026 (Claude) · Pet: roupa em todas as poses e óculos da capivara pela referência do Tiago (1.12.414/520, para revisar)
+## 28/12/2026 (Claude) · Pet: casinhas assentadas na grama e quadril firme ao andar (1.12.415/521, para revisar)
+
+- **Pedido do Tiago**, com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”. **Abrir PR, mesclar, assinar, instalar e publicar continuam dependendo dele.**
+- **Arquivo:** `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, @BYTES@ bytes, SHA-256 `@SHA@`, gerado por `tools/gerar-415.cjs` sobre a referência 1.12.414/520. Folga para o limite de 24 MiB: 0,32 MB.
+- **Casinhas:** o piso inteiro fica na grama nos cinco ambientes, com a casinha virada 30 graus e a parede do lado à vista; no Quintal, em cima da pedra. Ela passa a ocupar parte do gramado: até 23% com o celular em pé (390 × 844); mais da metade, nos adultos, na tela deitada de 800 × 280.
+- **Andar:** a curva sai da garupa, não do meio do corpo; o quadril acompanha o peito; as patas de trás não se cruzam mais. Medidas antes e depois no relatório.
+- **Junto, por consequência:** o prato, em tela muito baixa com casinha, cai onde haja caminho em volta; a bola de praia presa num canto leva um toque de pata; a bola não fica mais dentro da cabeça ao quicar baixo.
+- **O que não muda:** corpos, pelagens, roupas, cartão da tela inicial, ilustrações, loja, preços, moedas, dado salvo, `index.html`, `professor.html`, `avaliacoes.html` e tudo fora do pet.
+- **Blocos:** só `ap-pet-jogo-runtime` (`cadastro.html`). Nenhum removido, nenhum compartilhado.
+- **Testes:** simulados e em navegador, com dados fictícios; tabela, limites e a prova que mudou de exigência em `equipe/relatorios/2026-12-28-claude-pet-casinhas-e-andar.md`. **Aparelho físico: nenhum.**
+- **Instalar (depois de assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.415. **Reverter:** instalar a 1.12.414 assinada; nada comprado se perde.
+
+## 28/12/2026 (Claude) · Registro: roupa nas poses (1.12.414/520) assinada
+
+- **#391:** aprovado pelo Tiago (“pode mesclar o 391 e assinar a 1.12.414”), mesclado (`3258732`) e assinado (execução 52213601299, `conteudo-52213601299-1`, 24.843.073 bytes, SHA-256 `@SHA414@`). Não precisa de APK novo.
+- **Passa a ser a referência:** 1.12.414/520; a próxima livre é 1.12.415/521.
+- **Instalação: não confirmada.** O canônico continua na 1.12.413.
+- **Alunos: nada mudou.** O site deles continua na 1.12.402.
+
+## 28/12/2026 (Claude) · Pet: roupa em todas as poses e óculos da capivara pela referência do Tiago (1.12.414/520, assinada)
 
 - **Pedido do Tiago**, com quatro capturas do aplicativo dele: “o óculos não encaixa direito na cara dela” (capivara adulta) e “as outras poses […] não tá ficando com roupinha […] fazer as pose com roupinha”; depois, três imagens de referência para os óculos da capivara. **Mesclar, assinar, instalar e publicar continuam dependendo dele.**
 - **Arquivo:** `AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json`, 24.842.708 bytes, SHA-256 `30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b`, gerado por `tools/gerar-414.cjs` sobre a referência 1.12.413/519. Folga para o limite de 24 MiB: 0,32 MB.
