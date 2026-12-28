@@ -75,6 +75,8 @@ Corpos, pelagens, modelos das roupas, cartão da tela inicial, ilustrações, lo
 ## Testes simulados
 Dados fictícios, sem rede. **Nenhum aparelho físico.**
 
+> A tabela é do pacote anterior deste rascunho, sem o ajuste do Quintal e do Luar. No pacote atual já passaram a primeira rodada do motor (155 de 155) e as obrigatórias; o restante está sendo refeito.
+
 | Prova | Vezes | Resultado |
 |---|---|---|
 | Motor: 17 provas em cada um dos nove corpos, com e sem casinha, mais as medidas do corpo e do andar (155 por rodada) | 3, com sorteios diferentes | 155, 155 e 154 de 155; a exceção é o gato comendo de lado, nos limites abaixo. A primeira rodada é de antes do ajuste dos cinco tufos, que não mexe em movimento |
