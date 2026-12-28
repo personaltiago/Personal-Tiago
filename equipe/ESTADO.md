@@ -1,5 +1,14 @@
 # Agenda Personal — ESTADO
 
+## 28/12/2026 (Claude) · “Baixar catálogo” em PDF por grupo muscular (correção por área, para revisar)
+
+- **Pedido do Tiago:** que o botão devolva o catálogo como no PDF que ele enviou. **Mesclar, assinar e instalar dependem dele.**
+- **Arquivo:** `AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json`, 87.265 bytes, SHA-256 `3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926`, gerado por `tools/catalogo-pdf/gerar.cjs` sobre a referência 1.12.414/520; o bloco é igual na 1.12.415.
+- **O que muda:** o TXT dá lugar a um PDF com capa por grupos, lista de cada grupo e uma ficha por exercício, com links e campos para preencher. Saem ID, origem, categoria e grupos adicionais, que o modelo não tem. Só `ap-workout-export` (`professor.html`).
+- **Dependência:** instalar depois da 1.12.415 (pet), porque a correção soma 1 à versão do aparelho. O próximo pacote completo precisa levá-la dentro, senão traz o TXT de volta.
+- **Testes:** Chromium 33 de 33 e obrigatórios aprovados. Aparelho físico: nenhum. Detalhes em `equipe/relatorios/2026-12-28-claude-catalogo-pdf.md`.
+- **Instalar (depois de assinada):** Mais → Atualizações → importar o arquivo. **Reverter:** desinstalar só esta correção; nenhum dado muda.
+
 ## 28/12/2026 (Claude) · Pet: casinhas na grama, andar e corrida firmes, perna sob o moletom e X nas gavetas (1.12.415/521, para revisar)
 
 - **Pedido do Tiago**, com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”. No mesmo dia, testando este rascunho, com uma captura marcada: falta a perna entre o moletom e a meia; “colocar um x” para fechar a janela das opções; correndo, a traseira “entortando e levantando”. Depois, com duas capturas: no Quintal a casinha “tá meio inclinada para frente”, deixar “reta com quintal”; no Luar, “um pouco mais para trás para ocupar menos espaço”; “o resto tá tudo aprovado”. Revendo o Quintal e o Luar ajustados: “O último q vc fez tá bom”. Sobre mesclar e assinar: “pode mesclar o 392 e assinar a 1.12.415”, com a condição de os testes passarem. **Um reprovou (abaixo); não mesclado nem assinado, aguardando ele decidir.**

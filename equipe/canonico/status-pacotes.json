@@ -965,6 +965,14 @@
       "publicado": "não: o site dos alunos continua na 1.12.402.",
       "instalado": "não.",
       "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
+    },
+    "AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 28/12/2026, correção por área agenda-patch/2 professor-catalogo-pdf 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.413/519; muda só professor.html (ap-workout-export: antes 540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461, depois d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80); 87.265 bytes, SHA-256 3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926. O bloco de origem é o mesmo na 1.12.414 (assinada em 28/12/2026, pré-lançamento conteudo-52213601299-1): instalar o pet antes e esta correção depois, porque a correção soma 1 à versão do aparelho. Também é o mesmo na 1.12.415.",
+      "aprovado": "sim: Tiago, 28/12/2026 (\"pode mesclar o #393\"), PR #393.",
+      "assinado": "não.",
+      "publicado": "não se aplica: só o app do professor.",
+      "instalado": "não.",
+      "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
     }
   },
   "pendencias": [
