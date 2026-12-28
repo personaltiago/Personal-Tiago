@@ -36,3 +36,16 @@ Instalar uma correção soma 1 à versão do aparelho. Instalar a 1.12.415 (pet)
 
 ## Como reverter
 Atualizações por área → desinstalar “Baixar catálogo em PDF por grupo”. Volta o TXT; nenhum dado muda.
+
+---
+
+# Complemento: alongamento e mobilidade separados (`professor-catalogo-pdf-secoes`)
+**Pedido do Tiago (28/12/2026):** “alongamento e mobilidade tem q ficar separados também”, classificados por grupo muscular.
+
+- **O que muda:** o PDF tem três partes: Exercícios (599), Alongamento (60) e Mobilidade (55) no catálogo original. Cada capa tem abas com os totais e só os grupos daquela parte. “Todos os grupos” volta para a capa da parte; a ficha diz, por exemplo, “ALONGAMENTO / PEITO”.
+- **Critério:** a categoria do exercício. Vazia, decide o nome que começa com “Alongamento” ou “Mobilidade”. Categoria escolhida ganha do nome. Musculação, Funcional, Cardio e sem categoria ficam em Exercícios.
+- **O que se perde:** nada; os mesmos exercícios, em outra ordem.
+- **Dependência:** exige a #393 instalada.
+- **Verificado [V]:** Chromium 85 de 85 e testes obrigatórios.
+- **Ajuste em `testar-verificador.cjs`:** a 02 (TXT) foi continuada pela #393; reimportá-la passa a ter de ser recusada, como já valia para a 01, e o controle “presente” usa a #393. 46 de 46. **[H]:** Xiaomi.
+- **Reverter:** desinstalar só esta; volta o PDF da #393.

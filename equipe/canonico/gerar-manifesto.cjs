@@ -257,6 +257,9 @@ const CORRECOES = [
   // Proposta em 28/12/2026 sobre a referência 1.12.413/519: "Baixar catálogo" gera um PDF por grupo muscular no lugar do TXT. Só
   // ap-workout-export. Gerada por tools/catalogo-pdf/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
   ['AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json', '3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926'],
+  // Proposta em 28/12/2026 sobre a referência 1.12.416/522 (com a #393, mesmo bloco): Alongamento e Mobilidade em partes próprias do PDF.
+  // Gerada por tools/catalogo-pdf/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json', '65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
@@ -317,6 +320,8 @@ const COMPLEMENTOS = [
   // PR #368, assinada (execução 51178501715) e instalada, segundo o Tiago (22/12/2026: "instalei, pode registrar como instalado"). Muda dois blocos que
   // nenhuma outra correção toca.
   ['AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json', '1.12.402'],
+  // PR #393, assinada (execução 52324581409) em 28/12/2026. Instalação ainda não confirmada pelo Tiago.
+  ['AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json', '1.12.415'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [

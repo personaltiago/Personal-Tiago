@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-catalogo-pdf",
+    "impressao": "f26bd919172c3925166527391e6e52c1a156fe45571a19ee78a223faa3af4f3b"
+  },
+  "pedido": "Tiago, 28/12/2026, sobre o PDF do Baixar catálogo: \"alongamento e mobilidade tem q ficar separados também e crasificados por grupo muscular\".",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (28/12/2026). Mesclar, assinar e instalar ainda dependem dele.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-export",
+      "antes": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
+      "depois": "f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923",
+      "motivo": "O PDF por grupo muscular (#393) ganha partes próprias para Alongamento e Mobilidade. O resto do bloco fica idêntico."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
