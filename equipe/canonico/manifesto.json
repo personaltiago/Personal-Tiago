@@ -11,15 +11,15 @@
   "motivo": "1.12.414/520, assinada no pré-lançamento conteudo-52213601299-1 (SHA-256 73fb3e78…7308d21cd) e confirmada pelo Tiago com o print da tela “Atualizar aplicativo” do app do professor, às 08:41, enviado por ele em 28/12/2026: “Versão instalada: 1.12.414”, em resposta à pergunta se já estava instalada. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.413/519, confirmada em 27/12/2026."
  },
  "referencia": {
-  "id": "pacote-1-12-414-roupa-do-pet-em-todas-as-poses",
+  "id": "complemento-professor-catalogo-pdf",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json",
-  "sha256": "30865cdda19bb0b59522d31b4b474c8b48f2a7273c045381d7d4ec50a823059b",
-  "versao_efetiva": "1.12.414",
-  "sequencia_efetiva": 520,
-  "proxima_versao_livre": "1.12.415",
-  "proxima_sequencia_livre": 521,
-  "impressao": "202e8b6b2798a776925f5c87e291e61393873ad8a4a6640306c5b302dd71e617"
+  "arquivo": "AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json",
+  "sha256": "3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926",
+  "versao_efetiva": "1.12.416",
+  "sequencia_efetiva": 522,
+  "proxima_versao_livre": "1.12.417",
+  "proxima_sequencia_livre": 523,
+  "impressao": "f26bd919172c3925166527391e6e52c1a156fe45571a19ee78a223faa3af4f3b"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -141,6 +141,7 @@
   "AgendaPersonal-Pix-Comprovantes-Sem-Arquivos.agenda.json",
   "AgendaPersonal-Professor-Areas-Alunos-Rapidas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-App-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Diagnostico-Retorno-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Dois-Temas-Para-Revisar.agenda.json",
@@ -2195,11 +2196,30 @@
    "titulo": "Casinhas no lugar e andar mais natural",
    "status": {
     "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.415/521 montado da referência 1.12.414/520. As cinco casinhas compradas passam a assentar com o piso inteiro na grama nos seis ambientes (no Quintal, na pedra e retas com ela; no Luar, no fundo do canto), e o pet, ao andar e fazer curva, firma as patas de trás e leva o quadril junto do corpo; correndo, trota com o tronco firme. A canela aparece entre a manga e a meia, e as quatro gavetas têm um X para fechar. Muda só ap-pet-jogo-runtime (cadastro.html); index.html, professor.html e avaliacoes.html não mudam. 24.846.257 bytes, SHA-256 ac8a731739e9b103fcc9a2d0ecb5f1538d3ffb3bf557c3c78197b6baea299fe5. Gerador tools/gerar-415.cjs.",
-    "aprovado": "visual sim: o Tiago aprovou na demonstração em 28/12/2026 (\"o resto tá tudo aprovado\" e, depois do ajuste do Quintal e do Luar, \"O último q vc fez tá bom\"). Mesclar e assinar: autorizados por ele (\"pode mesclar o 392 e assinar a 1.12.415\") com a condição de os testes passarem; um reprovou e foi explicado no relatório, e a decisão aguarda ele. PR #392.",
-    "assinado": "não.",
+    "aprovado": "visual sim: o Tiago aprovou na demonstração em 28/12/2026 (\"o resto tá tudo aprovado\" e, depois do ajuste do Quintal e do Luar, \"O último q vc fez tá bom\"). Mesclar e assinar: autorizados por ele (\"pode mesclar o 392 e assinar a 1.12.415\") com a condição de os testes passarem; um reprovou e foi explicado no relatório, e o #392 foi mesclado em 28/12/2026 (merge 0dcace7).",
+    "assinado": "sim: execução 52318757854, pré-lançamento conteudo-52318757854-1, AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar-Assinado.agenda.json, 24.846.622 bytes, SHA-256 1c5e83a8776ecd54826dde661321eef84c86d9dae62caa8ef825a46edda34e56.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
-    "instalado": "não.",
+    "instalado": "não confirmado: em 28/12/2026 o Tiago disse “já instalei a 1.12.416”, número que nenhum pacote tem. Pode ser a 1.12.415 mais uma correção por área (cada uma soma 1). Falta o print.",
     "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
+   }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.416",
+   "sequencia": 522,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.415 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json",
+   "sha256": "3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926",
+   "origem": "main",
+   "base": "1.12.415",
+   "titulo": "Baixar catálogo em PDF por grupo",
+   "status": {
+    "proposto": "sim: Claude, 28/12/2026, correção por área agenda-patch/2 professor-catalogo-pdf 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.413/519; muda só professor.html (ap-workout-export: antes 540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461, depois d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80); 87.265 bytes, SHA-256 3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926. O bloco de origem é o mesmo na 1.12.414 (assinada em 28/12/2026, pré-lançamento conteudo-52213601299-1): instalar o pet antes e esta correção depois, porque a correção soma 1 à versão do aparelho. Também é o mesmo na 1.12.415.",
+    "aprovado": "sim: Tiago, 28/12/2026 (\"pode mesclar o #393\"), PR #393, merge af431cd.",
+    "assinado": "sim: execução 52324581409, pré-lançamento conteudo-52324581409-1, 87.630 bytes, SHA-256 2e54d2a7e85c2679d05b2124ea3f3742168f8d57bde934dac1031c76dd67a2b5; sem a assinatura, idêntico ao arquivo da raiz.",
+    "publicado": "não se aplica: só o app do professor.",
+    "instalado": "não confirmado (ver 1.12.415).",
+    "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
    }
   }
  ],
@@ -3628,7 +3648,7 @@
     "vezes": 1
    },
    "ap-workout-export": {
-    "hash": "540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461",
+    "hash": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
     "area": "professor",
     "vezes": 1
    },
@@ -3992,7 +4012,7 @@
     "vezes": 1
    },
    "ap-pet-jogo-runtime": {
-    "hash": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
+    "hash": "8048e0a61d8599840c3ffa633393d60aeda01219c6c10de950527a97884bab1b",
     "area": "geral",
     "vezes": 1
    },
@@ -6133,6 +6153,10 @@
    {
     "hash": "540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461",
     "desde": "1.12.291"
+   },
+   {
+    "hash": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
+    "desde": "Professor-Catalogo-PDF-Para-Revisar"
    }
   ],
   "professor.html|ap-workout-active-shortcut": [
@@ -7167,6 +7191,10 @@
    {
     "hash": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
     "desde": "1.12.414"
+   },
+   {
+    "hash": "8048e0a61d8599840c3ffa633393d60aeda01219c6c10de950527a97884bab1b",
+    "desde": "1.12.415"
    }
   ],
   "cadastro.html|ap-pet-corpos": [
@@ -11160,6 +11188,26 @@
    "depende_de": [
     "pacote-1-12-414-roupa-do-pet-em-todas-as-poses"
    ]
+  },
+  {
+   "id": "complemento-professor-catalogo-pdf",
+   "titulo": "Baixar catálogo em PDF por grupo",
+   "tipo": "complemento",
+   "versao": "1.12.416",
+   "sequencia": 522,
+   "arquivo": "AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export",
+     "area": "professor",
+     "antes": "540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461",
+     "depois": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-291-correcoes-de-exercicios-incluidas"
+   ]
   }
  ],
  "correcoes": [
@@ -11698,6 +11746,26 @@
      "area": "professor",
      "antes": "540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461",
      "depois": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
+     "situacao_no_canonico": "presente"
+    }
+   ],
+   "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-catalogo-pdf-secoes",
+   "arquivo": "AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json",
+   "sha256": "65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8",
+   "titulo": "Catálogo em PDF: alongamento e mobilidade separados",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-workout-export",
+     "area": "professor",
+     "antes": "d1c108744cae6156ecb22082ddd5bbbf1d7b77e8110a006d40a8d7a11bf42b80",
+     "depois": "f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923",
      "situacao_no_canonico": "aplicavel"
     }
    ],
@@ -11738,10 +11806,10 @@
      "area": "professor",
      "antes": "cae6e09f16482a55c125b7fa7403e14ef726c123e8c9e411009d51e6ac1c5665",
      "depois": "540ffdbb1dd971ec5ba02856a271818fb523e8af40a84a0a9f2ef2ff26fad461",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-duplicatas",

@@ -1,6 +1,15 @@
 # Agenda Personal — ESTADO
 
-## 28/12/2026 (Claude) · “Baixar catálogo” em PDF por grupo muscular (correção por área, para revisar)
+## 28/12/2026 (Claude) · Catálogo em PDF: alongamento e mobilidade separados (correção por área, para revisar)
+
+- **Pedido do Tiago:** “alongamento e mobilidade tem q ficar separados também”, classificados por grupo muscular. **Mesclar, assinar e instalar dependem dele.**
+- **Arquivo:** `AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json`, 89.121 bytes, SHA-256 `65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8`, gerado por `tools/catalogo-pdf/gerar.cjs` sobre a referência 1.12.416/522. **Exige a #393 instalada** (mesmo bloco, `ap-workout-export`).
+- **O que muda:** três partes com abas na capa (Exercícios, Alongamento, Mobilidade), cada uma com grupos, listas e fichas. Funcional e Cardio ficam em Exercícios. Vale a categoria; vazia, vale o começo do nome.
+- **Registro junto:** 1.12.415 (#392) e #393 constam como assinadas; a referência passa a 1.12.416/522. Instalação não confirmada: o Tiago disse estar na 1.12.416, falta o print. O próximo pacote completo parte daqui.
+- **Testes:** Chromium 85 de 85 e obrigatórios aprovados. Aparelho físico: nenhum. Detalhes em `equipe/relatorios/2026-12-28-claude-catalogo-pdf.md`.
+- **Reverter:** desinstalar só esta correção; volta o PDF da #393.
+
+## 28/12/2026 (Claude) · “Baixar catálogo” em PDF por grupo muscular (correção por área, assinada)
 
 - **Pedido do Tiago:** que o botão devolva o catálogo como no PDF que ele enviou. **Mesclar, assinar e instalar dependem dele.**
 - **Arquivo:** `AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json`, 87.265 bytes, SHA-256 `3eab22ad3fe605355d86f3c9b6f1d8d9cdccaf437cae2bfad5204a5d47459926`, gerado por `tools/catalogo-pdf/gerar.cjs` sobre a referência 1.12.414/520; o bloco é igual na 1.12.415.

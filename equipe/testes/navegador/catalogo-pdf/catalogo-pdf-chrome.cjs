@@ -1,5 +1,5 @@
 'use strict';
-// "Baixar catálogo" em PDF por grupo (professor-catalogo-pdf) no Chromium: página real da referência, exercícios fictícios, sem rede.
+// "Baixar catálogo" em PDF por grupo (professor-catalogo-pdf e professor-catalogo-pdf-secoes) no Chromium: página real da referência, exercícios fictícios, sem rede.
 // Uso (da raiz): node equipe/testes/navegador/catalogo-pdf/catalogo-pdf-chrome.cjs [pasta-de-saida]   (grava os PDFs e a captura)
 // Bancada: Chromium headless, não é o Xiaomi.
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http'), zlib = require('node:zlib');
@@ -7,7 +7,7 @@ const {chromium} = require('playwright');
 const RAIZ = path.resolve(__dirname, '../../../..'); process.chdir(RAIZ);
 const L = require(path.join(RAIZ, 'equipe/canonico/lib.cjs'));
 const base = L.referenciaEfetiva(L.lerJson('equipe/canonico/manifesto.json'));
-const novo = L.aplicarCorrecao(base, L.lerJson('AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json'));
+const novo = L.aplicarCorrecao(base, L.lerJson('AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json'));
 const paginas = {'/': '<!doctype html>', '/prof.html': novo.files['professor.html']};
 const saida = process.argv[2]; if (saida) fs.mkdirSync(saida, {recursive: true});
 let total = 0, falhas = 0;
@@ -46,20 +46,27 @@ function lerPdf(buf) {
     const baixar = async nome => { const r = await pg.evaluate(async () => { const g = []; window.Android = {saveBase64File: (...a) => { g.push(a); }}; const b = document.getElementById('workoutCatalogDownload'), t0 = performance.now(); b.click(); b.click(); const preso = b.disabled;
       while (b.disabled) await new Promise(r => setTimeout(r, 20)); delete window.Android; return {g, preso, ms: Math.round(performance.now() - t0)}; });
       const buf = r.g[0] && Buffer.from(r.g[0][2], 'base64'); if (saida && buf) fs.writeFileSync(path.join(saida, nome + '.pdf'), buf); return {...r, buf}; };
-    const itens = () => pg.evaluate(() => workoutCatalogItems().filter(e => e.catalogRemoved !== true).map(e => ({nome: String(e.name).trim(), grupo: e.muscle || (e.muscles || [])[0] || 'Sem grupo muscular', como: e.notes || '', obs: e.observations || '', link: normalizedWorkoutVideoUrl(e.video)})));
+    const itens = () => pg.evaluate(() => workoutCatalogItems().filter(e => e.catalogRemoved !== true).map(e => ({nome: String(e.name).trim(), grupo: e.muscle || (e.muscles || [])[0] || 'Sem grupo muscular', cat: e.category || '', como: e.notes || '', obs: e.observations || '', link: normalizedWorkoutVideoUrl(e.video)})));
     const conferir = (rotulo, pdf, lista) => {
-      const P = pdf.paginas, capa = P[0], grupos = capa.anots.filter(a => a.dest !== null), nomes = new Map(); for (const e of lista) nomes.set(e.grupo, (nomes.get(e.grupo) || 0) + 1);
-      const linhas = capa.textos.filter(t => t.f === 'B' && t.z === 12.4).map(t => [t.t, +capa.textos.find(q => q.f === 'R' && q.y === t.y).t]);
-      ok(rotulo + ': capa com todos os grupos e contagens', linhas.length === nomes.size && linhas.every(([g, q]) => nomes.get(g) === q), linhas);
-      ok(rotulo + ': total na capa', capa.tudo.includes(lista.length + ' registros. Toque em um grupo'), capa.tudo.slice(0, 200));
-      ok(rotulo + ': cada grupo abre a lista dele', grupos.length === linhas.length && grupos.every((a, i) => P[a.dest].textos[2].t === linhas[i][0].toUpperCase()));
+      const P = pdf.paginas, parte = e => e.cat ? (/^(Alongamento|Mobilidade)$/.test(e.cat) ? e.cat : 'Exercícios') : (/^(alongamento|mobilidade)/i.exec(e.nome) || ['Exercícios'])[0].replace(/^./, c => c.toUpperCase());
+      const capas = P.map((p, i) => ({p, i})).filter(x => x.p.textos.some(t => t.t === 'GRUPO OU REGIÃO')), partes = ['Exercícios', 'Alongamento', 'Mobilidade'].filter(s => lista.some(e => parte(e) === s));
+      ok(rotulo + ': uma capa por parte', capas.length === partes.length, [capas.length, partes]);
+      ok(rotulo + ': total na capa', capas.every(({p}) => p.tudo.includes(lista.length + ' registros. Toque em um grupo')));
+      capas.forEach(({p}, k) => { const nome = partes[k], daqui = lista.filter(e => parte(e) === nome), nomes = new Map(); for (const e of daqui) nomes.set(e.grupo, (nomes.get(e.grupo) || 0) + 1);
+        const linhas = p.textos.filter(t => t.f === 'B' && t.z === 12.4).map(t => [t.t, +p.textos.find(q => q.f === 'R' && q.y === t.y).t]), grupos = p.anots.filter(a => a.dest !== null && a.r[1] < 614), abas = p.anots.filter(a => a.r[1] === 615);
+        ok(`${rotulo}, ${nome}: grupos e contagens`, linhas.length === nomes.size && linhas.every(([g, q]) => nomes.get(g) === q), linhas);
+        ok(`${rotulo}, ${nome}: abas com os totais levam a cada parte`, abas.length === partes.length && abas.every((a, i) => a.dest === capas[i].i) && partes.every(s => p.tudo.includes(s + '  ' + lista.filter(e => parte(e) === s).length)));
+        ok(`${rotulo}, ${nome}: cada grupo abre a lista da própria parte`, grupos.length === linhas.length && grupos.every((a, i) => { const x = P[a.dest].textos; return x[2].t === linhas[i][0].toUpperCase() && x[1].t === (k ? nome.toUpperCase() : 'ÍNDICE DO GRUPO') && x[3].t.startsWith(linhas[i][1] + ' registro'); }));
+        const fim = k + 1 < capas.length ? capas[k + 1].i : P.length, tits = P.slice(capas[k].i, fim).flatMap(q => q.textos[1].t.includes('  /  ') && !q.tudo.includes('(CONTINUAÇÃO)') ? [q.textos[2].t] : []);
+        ok(`${rotulo}, ${nome}: só as fichas dela, com o grupo escrito`, tits.length === daqui.length && tits.every(t => k ? t.startsWith(nome.toUpperCase() + ' / ') : !/^(ALONGAMENTO|MOBILIDADE)/.test(t)), [tits.length, daqui.length]);
+        ok(`${rotulo}, ${nome}: "Todos os grupos" volta para a capa dela`, P.slice(capas[k].i + 1, fim).every(q => q.anots.some(a => a.r[0] === 21 && a.dest === capas[k].i))); });
       let ruins = [], vistos = 0;
-      P.forEach((p, i) => { if (!p.textos.some(t => t.t === 'ÍNDICE DO GRUPO')) return; const itensLista = p.anots.filter(a => a.dest !== null && a.r[0] === 24 && a.r[2] === 396 && a.r[1] > 45 && a.r[1] < 612);
+      P.forEach((p, i) => { if (!p.tudo.includes('Toque no nome para abrir a ficha')) return; const itensLista = p.anots.filter(a => a.dest !== null && a.r[0] === 24 && a.r[2] === 396 && a.r[1] > 45 && a.r[1] < 612);
         for (const a of itensLista) { vistos++; const num = p.textos.find(t => t.f === 'B' && t.x === 24 && t.y > a.r[1] && t.y < a.r[3]), alvo = P[a.dest], cont = alvo.textos[1].t.split('  /  ')[0];
           const nome = p.textos.filter(t => t.x === 53 && t.y > a.r[1] && t.y < a.r[3]).map(t => t.t).join(' '), tit = alvo.textos.filter(t => t.f === 'T').map(t => t.t).join(' ');
           if (num.t !== cont || nome.replace(/ /g, '') !== tit.replace(/ /g, '')) ruins.push([i + 1, num.t, cont, nome, tit]); } });
       ok(rotulo + ': todo nome da lista abre a própria ficha', vistos === lista.length && !ruins.length, [vistos, ruins.slice(0, 3)]);
-      ok(rotulo + ': numeração das páginas', P.every((p, i) => i === 0 || p.textos.some(t => t.y === 19 && t.t === String(i + 1))));
+      ok(rotulo + ': numeração das páginas', P.every((p, i) => capas.some(c => c.i === i) || p.textos.some(t => t.y === 19 && t.t === String(i + 1))));
       ok(rotulo + ': nada fora das margens nem sobre o rodapé', P.every(p => p.textos.every(t => t.x >= 24 && t.y >= 19 && (t.y >= 57 || t.y <= 27))), P.map((p, i) => [i + 1, p.textos.find(t => t.x < 24 || (t.y < 57 && t.y > 27))]).filter(x => x[1]).slice(0, 4));
       const uris = P.flatMap(p => p.anots.filter(a => a.uri).map(a => a.uri)), cl = lista.filter(e => e.link).map(e => e.link);
       ok(rotulo + ': todos os links, sem perder nem trocar', [...uris].sort().join('\n') === cl.sort().join('\n'), [uris.length, cl.length]);
@@ -82,6 +89,12 @@ function lerPdf(buf) {
     await pg.evaluate(() => openCatalogExerciseEditor(state.exerciseCatalog.find(e => e.name === 'Aaa Exercício Manual').id)); await preencher('Aaa Exercício Editado', 'Segundo texto.');
     const m2 = lerPdf((await baixar('manual-editado')).buf);
     ok('editado: sai com o nome e o texto novos, sem duplicar', (await itens()).length === lm.length && ficha(m2) && /Editado[\s\S]*Segundo texto/.test(ficha(m2).tudo) && !m2.paginas.some(p => p.tudo.includes('Primeiro texto.') || p.tudo.includes('Exercício Manual')));
+    // Alongamento e mobilidade criados à mão: vale a categoria; sem categoria, o começo do nome; categoria escolhida ganha do nome.
+    await pg.evaluate(() => { state.exerciseCatalog.push({id: 'p1', name: 'Zz fictício A', muscle: 'Peito', category: 'Alongamento'}, {id: 'p2', name: 'Mobilidade fictícia B', muscle: 'Tríceps', category: ''},
+      {id: 'p3', name: 'Alongamento fictício C', muscle: 'Peito', category: 'Funcional'}, {id: 'p4', name: 'Zz fictício D', muscle: '', category: 'Mobilidade'}); });
+    const ps = lerPdf((await baixar('partes')).buf); conferir('partes', ps, await itens());
+    const rot = n => { const p = ps.paginas.find(p => p.textos.some(t => t.f === 'T' && t.t === n)); return p && p.textos[2].t; };
+    ok('partes: cada um no lugar certo', rot('Zz fictício A') === 'ALONGAMENTO / PEITO' && rot('Mobilidade fictícia B') === 'MOBILIDADE / TRÍCEPS' && rot('Alongamento fictício C') === 'PEITO' && rot('Zz fictício D') === 'MOBILIDADE / SEM GRUPO MUSCULAR', ['Zz fictício A', 'Mobilidade fictícia B', 'Alongamento fictício C', 'Zz fictício D'].map(rot));
     // Casos difíceis, com dados fictícios.
     await pg.evaluate(() => { const longo = Array.from({length: 60}, (_, i) => `Passo ${i + 1}: mantenha o controle e respire.`).join('\n');
       state.exerciseCatalog.push(...[
@@ -95,11 +108,14 @@ function lerPdf(buf) {
     const tudo = pdf.paginas.map(p => p.tudo).join('\n');
     ok('difíceis: texto longo continua em outra página, sem perder linha', Array.from({length: 60}, (_, i) => `Passo ${i + 1}: mantenha`).every(p => tudo.split(p).length === 3) && tudo.includes('(CONTINUAÇÃO)'));
     ok('difíceis: emoji sai, símbolo vira equivalente', tudo.includes('Exercício Fictício (teste) \\ barra') && tudo.includes('Suba -> desça >= 3 s “aspas” — travessão'));
-    ok('difíceis: grupo desconhecido antes de "Sem grupo muscular"', /Corpo inteiro[\s\S]*Zona inventada[\s\S]*Sem grupo muscular/.test(pdf.paginas[0].tudo), pdf.paginas[0].tudo);
+    ok('difíceis: grupo desconhecido antes de "Sem grupo muscular"', /Flexores[\s\S]*Zona inventada[\s\S]*Sem grupo muscular/.test(pdf.paginas[0].tudo), pdf.paginas[0].tudo);
     ok('difíceis: apagado não aparece e link inválido não vira link', !tudo.includes('Apagado do catálogo') && !pdf.texto.includes('javascript:'));
     ok('difíceis: nada fora das margens', pdf.paginas.every(p => p.textos.every(t => t.x >= 24 && (t.y >= 57 || t.y <= 27))));
     ok('difíceis: campos dentro da página e com altura útil', pdf.paginas.every(p => p.anots.filter(x => x.campo).every(x => x.r[1] >= 57 && x.r[3] - x.r[1] >= 30)), pdf.paginas.flatMap(p => p.anots.filter(x => x.campo && (x.r[1] < 57 || x.r[3] - x.r[1] < 30))));
     ok('difíceis: links com parênteses preservados', pdf.paginas.some(p => p.anots.some(x => x.uri && x.uri.startsWith('https://example.com/a_(b)?q=xxx'))));
+    // Só uma parte no catálogo: sem abas, capa como no modelo.
+    const um = await pg.evaluate(() => { window._wi = workoutCatalogItems; workoutCatalogItems = () => window._wi().filter(e => !/^(Alongamento|Mobilidade)/.test(e.category || '') && !/^(along|mobil)/i.test(e.name)); }).then(() => baixar('so-exercicios')); await pg.evaluate(() => { workoutCatalogItems = window._wi; });
+    ok('uma parte só: sem abas', !lerPdf(um.buf).paginas[0].anots.some(a => a.r[1] === 615));
     // WebView sem CompressionStream e navegador comum.
     const s = await pg.evaluate(() => { window._cs = window.CompressionStream; window.CompressionStream = undefined; }).then(() => baixar('sem-compressao')); await pg.evaluate(() => { window.CompressionStream = window._cs; });
     ok('sem CompressionStream: PDF válido e igual em conteúdo', lerPdf(s.buf).paginas.map(p => p.tudo).join() === pdf.paginas.map(p => p.tudo).join(), s.buf.length);

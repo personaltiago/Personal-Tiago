@@ -8,10 +8,21 @@
     return String(value ?? '').normalize('NFC').replace(/\r\n?/g, '\n').trim();
   }
 
-  function catalogGroups(){
-    const grouped = new Map();
+  // Alongamento e mobilidade têm partes próprias, com os seus grupos musculares. Vale a categoria escolhida no exercício;
+  // só quando ela está vazia o nome decide ("Alongamento de…", "Mobilidade de…").
+  const sectionNames = ['Exercícios', 'Alongamento', 'Mobilidade'];
+  function sectionOf(exercise){
+    const category = text(exercise.category);
+    if (category) return Math.max(0, sectionNames.indexOf(category));
+    const name = text(exercise.name).toLowerCase();
+    return name.startsWith('alongamento') ? 1 : name.startsWith('mobilidade') ? 2 : 0;
+  }
+
+  function catalogSections(){
+    const sections = sectionNames.map(name => ({name, grouped: new Map()}));
     for (const exercise of workoutCatalogItems()) {
       if (exercise.catalogRemoved === true) continue;
+      const {grouped} = sections[sectionOf(exercise)];
       const group = [exercise.muscle, ...(Array.isArray(exercise.muscles) ? exercise.muscles : [])].map(text).find(Boolean) || undeterminedGroup;
       if (!grouped.has(group)) grouped.set(group, []);
       grouped.get(group).push({
@@ -23,9 +34,12 @@
       });
     }
     const rank = group => group === undeterminedGroup ? 1000 : (groupOrder.indexOf(group) + 1 || 900);
-    return [...grouped]
-      .sort(([a], [b]) => rank(a) - rank(b) || compare(a, b))
-      .map(([name, items]) => ({name, items: items.sort((a, b) => compare(a.name, b.name) || compare(a.id, b.id))}));
+    return sections.filter(section => section.grouped.size).map(({name, grouped}) => {
+      const groups = [...grouped]
+        .sort(([a], [b]) => rank(a) - rank(b) || compare(a, b))
+        .map(([group, items]) => ({name: group, items: items.sort((a, b) => compare(a.name, b.name) || compare(a.id, b.id))}));
+      return {name, groups, total: groups.reduce((sum, group) => sum + group.items.length, 0)};
+    });
   }
 
   // Inter e Manrope (SIL Open Font License 1.1), só com os caracteres do português: B = Inter Bold, R = Inter Regular, T = Manrope Bold.
@@ -117,6 +131,15 @@
         [x + r, Y, 'l'], [x + k, Y, x, Y - k, x, Y - r, 'c'], [x, y + r, 'l'], [x, y + k, x + k, y, x + r, y, 'c']]
         .map(step => step.map(v => typeof v === 'number' ? n(v) : v).join(' ')).join(' ') + ' h f');
     }
+    tabs(items){
+      const width = (WIDTH - 4 * (items.length - 1)) / items.length;
+      items.forEach(({label, active, target}, i) => {
+        const x = LEFT + i * (width + 4), size = Math.min(10, 10 * (width - 4) / widthOf(label, 'B', 10));
+        this.box(x, 615, width, 26, active ? C.green : C.soft);
+        this.center(x + width / 2, 624, 'B', size, active ? C.white : C.green, label);
+        this.link([x, 615, x + width, 641], target);
+      });
+    }
     link(rect, target){ this.annots.push({rect, target}); }
     field(rect, name, label, size, max){ this.annots.push({rect, name, label, size, max}); }
     frame(right){
@@ -137,24 +160,27 @@
   const plural = count => count + (count === 1 ? ' registro' : ' registros');
   const chunks = (list, size) => Array.from({length: Math.ceil(list.length / size)}, (_, i) => list.slice(i * size, (i + 1) * size));
 
-  function drawHome(pages, groups, total, date, hasFields){
-    chunks(groups, HOME_ROWS).forEach((part, index) => {
-      const page = pages[index], step = Math.min(24.55, 540.1 / (part.length - 1 || 1));
+  // Capa de cada parte. Com mais de uma parte, as abas levam de uma para a outra e a tabela desce para dar lugar a elas.
+  function drawHome(section, sections, total, date, hasFields){
+    const tabs = sections.length > 1, down = tabs ? 33 : 0, top = 603.1 - down;
+    chunks(section.groups, HOME_ROWS).forEach((part, index) => {
+      const page = section.pages[index], step = Math.min(24.55, (top - 63) / (part.length - 1 || 1));
       page.frame(date);
       page.text(LEFT, 678, 'T', 27, C.title, 'Catálogo de exercícios');
       page.text(LEFT, 655, 'R', 12, C.gray, plural(total) + '. Toque em um grupo para ver a lista.');
-      page.text(LEFT, 628, 'B', 9.6, C.green, 'GRUPO OU REGIÃO');
-      page.right(372, 628, 'B', 9.6, C.green, 'REGISTROS');
-      page.rule(619.3);
+      if (tabs) page.tabs(sections.map(other => ({label: other.name + '  ' + other.total, active: other === section, target: other.pages[0]})));
+      page.text(LEFT, 628 - down, 'B', 9.6, C.green, 'GRUPO OU REGIÃO');
+      page.right(372, 628 - down, 'B', 9.6, C.green, 'REGISTROS');
+      page.rule(619.3 - down);
       part.forEach((group, row) => {
-        const y = 603.1 - row * step;
+        const y = top - row * step;
         page.text(LEFT, y, 'B', 12.4, C.title, fit(group.label, 'B', [12.4, 10.5], 300, () => 1).lines[0]);
         page.right(372, y, 'R', 12, C.gray, String(group.items.length));
         page.text(387.533, y - .1, 'B', 15, C.green, '›');
         page.rule(y - 8.35 * step / 24.55);
         page.link([LEFT, y - 7.6, RIGHT, y - 7.6 + step - .05], group.pages[0]);
       });
-      const next = pages[index + 1];
+      const next = section.pages[index + 1];
       if (next) { page.right(RIGHT, 27, 'B', 11, C.green, 'Mais grupos'); page.link([258, 11, 401, 47], next); }
       if (hasFields) page.text(LEFT, 27, 'R', 11, C.gray, 'Os campos em branco podem ser preenchidos no PDF.');
     });
@@ -164,20 +190,14 @@
     const parts = chunks(group.items, 20), count = group.items.length;
     parts.forEach((part, index) => {
       const page = group.pages[index], tabs = parts.length > 1;
-      page.frame('ÍNDICE DO GRUPO');
+      page.frame(group.section ? group.section.toUpperCase() : 'ÍNDICE DO GRUPO');
       const title = fit(group.label.toUpperCase(), 'T', [24.5, 21, 18, 15, 12], WIDTH, () => 1);
       page.text(LEFT, 678, 'T', title.size, C.title, title.lines[0]);
       page.text(LEFT, 655, 'R', 11.6, C.gray, plural(count) + '   /   Toque no nome para abrir a ficha.');
-      if (tabs) {
-        const width = (WIDTH - 4 * (parts.length - 1)) / parts.length;
-        parts.forEach((items, tab) => {
-          const first = tab * 20 + 1, last = first + items.length - 1, label = first === last ? String(first) : first + '–' + last;
-          const x = LEFT + tab * (width + 4), size = Math.min(10, 10 * (width - 4) / widthOf(label, 'B', 10));
-          page.box(x, 615, width, 26, tab === index ? C.green : C.soft);
-          page.center(x + width / 2, 624, 'B', size, tab === index ? C.white : C.green, label);
-          page.link([x, 615, x + width, 641], group.pages[tab]);
-        });
-      }
+      if (tabs) page.tabs(parts.map((items, tab) => {
+        const first = tab * 20 + 1, last = first + items.length - 1;
+        return {label: first === last ? String(first) : first + '–' + last, active: tab === index, target: group.pages[tab]};
+      }));
       const top = tabs ? 586 : 613;
       page.rule(top + 17.3);
       part.forEach((entry, row) => {
@@ -201,7 +221,7 @@
       page = new Page();
       pages.push(page);
       page.frame(pad(position) + '  /  ' + pad(group.items.length));
-      const label = fit(group.label.toUpperCase(), 'B', [12, 9], WIDTH, () => 1);
+      const label = fit((group.section ? group.section + '  /  ' : '').toUpperCase() + group.label.toUpperCase(), 'B', [12, 9], WIDTH, () => 1);
       page.text(LEFT, 687, 'B', label.size, C.green, label.lines[0]);
       const title = fit(entry.title, 'T', [23.6, 20.4, 17, 14], WIDTH, size => size > 21 ? 2 : size > 16 ? 3 : 4);
       title.lines.forEach((line, i) => page.text(LEFT, 656 - 28 * i, 'T', title.size, C.title, line));
@@ -265,7 +285,7 @@
     catch (_) { return null; }
   }
 
-  async function writePdf(pages, homePages, groups, now){
+  async function writePdf(pages, sections, now){
     const encoder = new TextEncoder(), chunksOut = [], offsets = [];
     let length = 0, last = 0;
     const put = part => { const bytes = typeof part === 'string' ? encoder.encode(part) : part; chunksOut.push(bytes); length += bytes.length; };
@@ -325,7 +345,7 @@
     });
     object(tree, '<</Type/Pages/Count ' + pages.length + '/Kids[' + pages.map(page => page.ref + ' 0 R').join(' ') + ']>>');
 
-    // Marcadores: Grupos musculares, depois cada grupo (fechado) com as suas fichas.
+    // Marcadores: cada parte, os grupos dela e as fichas de cada grupo, todos fechados.
     const outline = id();
     const level = (parent, nodes) => {
       const refs = nodes.map(id);
@@ -336,8 +356,9 @@
       });
       return '/First ' + refs[0] + ' 0 R/Last ' + refs[refs.length - 1] + ' 0 R';
     };
-    const roots = [{title: 'Grupos musculares', page: homePages[0]}, ...groups.map(group => ({title: group.name, page: group.pages[0],
-      kids: group.items.map(entry => ({title: entry.name.replace(/\n/g, ' '), page: entry.pages[0]}))}))];
+    const roots = sections.map(section => ({title: section.name, page: section.pages[0],
+      kids: section.groups.map(group => ({title: group.name.replace(/\n/g, ' '), page: group.pages[0],
+        kids: group.items.map(entry => ({title: entry.name.replace(/\n/g, ' '), page: entry.pages[0]}))}))}));
     object(outline, '<</Type/Outlines' + level(outline, roots) + '/Count ' + roots.length + '>>');
 
     const stamp = String(now.getFullYear()) + [now.getMonth() + 1, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds()].map(pad).join('');
@@ -357,29 +378,37 @@
     return bytes;
   }
   async function buildCatalogPdf(now){
-    const groups = catalogGroups(), total = groups.reduce((sum, group) => sum + group.items.length, 0);
+    const sections = catalogSections(), total = sections.reduce((sum, section) => sum + section.total, 0);
     if (!total) throw Error('Catálogo vazio.');
-    const homePages = chunks(groups, HOME_ROWS).map(() => new Page()), pages = [...homePages];
+    for (const section of sections) section.pages = chunks(section.groups, HOME_ROWS).map(() => new Page());
+    const pages = [];
     let serial = 0;
     // Primeiro as fichas, porque uma ficha longa pode ocupar mais de uma página e mudar a numeração.
-    for (const group of groups) {
-      group.label = printable(group.name).replace(/\n/g, ' ') || undeterminedGroup;
-      group.pages = chunks(group.items, 20).map(() => new Page());
-      group.items.forEach((entry, i) => {
-        entry.title = printable(entry.name).replace(/\n/g, ' ') || 'Exercício sem nome';
-        entry.pages = drawEntry(entry, group, i + 1, ++serial);
-      });
-      pages.push(...group.pages, ...group.items.flatMap(entry => entry.pages));
+    for (const section of sections) {
+      pages.push(...section.pages);
+      for (const group of section.groups) {
+        group.section = section.name === sectionNames[0] ? '' : section.name;
+        group.label = printable(group.name).replace(/\n/g, ' ') || undeterminedGroup;
+        group.pages = chunks(group.items, 20).map(() => new Page());
+        group.items.forEach((entry, i) => {
+          entry.title = printable(entry.name).replace(/\n/g, ' ') || 'Exercício sem nome';
+          entry.pages = drawEntry(entry, group, i + 1, ++serial);
+        });
+        pages.push(...group.pages, ...group.items.flatMap(entry => entry.pages));
+      }
     }
     pages.forEach((page, i) => { page.number = i + 1; });
-    for (const group of groups) {
-      drawGroup(group, homePages[0]);
-      group.items.forEach((entry, i) => entry.pages.forEach(page =>
-        page.footer(page.number, homePages[0], 'Lista do grupo', group.pages[Math.floor(i / 20)])));
+    const date = pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear();
+    const hasFields = pages.some(page => page.annots.some(item => item.name));
+    for (const section of sections) {
+      for (const group of section.groups) {
+        drawGroup(group, section.pages[0]);
+        group.items.forEach((entry, i) => entry.pages.forEach(page =>
+          page.footer(page.number, section.pages[0], 'Lista do grupo', group.pages[Math.floor(i / 20)])));
+      }
+      drawHome(section, sections, total, date, hasFields);
     }
-    drawHome(homePages, groups, total, pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear(),
-      pages.some(page => page.annots.some(item => item.name)));
-    return writePdf(pages, homePages, groups, now);
+    return writePdf(pages, sections, now);
   }
 
   let building = false;
