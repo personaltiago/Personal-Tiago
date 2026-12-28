@@ -2,17 +2,20 @@
 
 ## 28/12/2026 · Próximos passos para quem continuar (Claude)
 
-- **Instalado no aparelho do professor:** 1.12.417 = 1.12.415 + #393 (PDF por grupo) + #394 (alongamento e mobilidade em partes próprias). Confirmado pelo Tiago na conversa, **sem print**.
+- **Instalado no aparelho do professor:** 1.12.417 = 1.12.415 + #393 (PDF por grupo) + #394 (alongamento e mobilidade em partes próprias). Confirmado pelo Tiago e por print da tela “Atualizar aplicativo” (“Versão instalada: 1.12.417”).
 - **Canônico:** `canonico` segue em 1.12.414 porque o gerador só aceita pacotes completos da cadeia. Pendência: decidir como registrar correções instaladas sem mudar o gerador.
 - **Próximo pacote completo:** precisa levar as correções #393 e #394 dentro; senão o PDF antigo volta. Partir da referência do manifesto, não da raiz da `main`.
+- **Só para o professor:** esta correção muda o app do professor e **não vai para os alunos**.
 - **Não testado em Xiaomi nem iPhone.** Testes automáticos e Chromium só.
 
-## 28/12/2026 (Claude) · Catálogo em PDF: alongamento e mobilidade separados (correção por área, para revisar)
+## 28/12/2026 (Claude) · Catálogo em PDF: alongamento e mobilidade separados (correção por área, mesclada, assinada e instalada)
 
 - **Pedido do Tiago:** “alongamento e mobilidade tem q ficar separados também”, classificados por grupo muscular. **Mesclar, assinar e instalar dependem dele.**
+- **Mesclada:** PR #394 (merge `c378493`), depois dos quatro testes do CI. **Assinada:** execução 52330866697, `conteudo-52330866697-1`, SHA-256 `bb22329c43e454fa61847203ea8399ed951137912db32f2ff8b47e5250ce5539`.
+- **Instalada:** o Tiago disse em 28/12/2026 “já instalei a 1.12.417”, sem print. O aparelho passou a 1.12.417. Não testada em Xiaomi.
 - **Arquivo:** `AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json`, 89.121 bytes, SHA-256 `65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8`, gerado por `tools/catalogo-pdf/gerar.cjs` sobre a referência 1.12.416/522. **Exige a #393 instalada** (mesmo bloco, `ap-workout-export`).
 - **O que muda:** três partes com abas na capa (Exercícios, Alongamento, Mobilidade), cada uma com grupos, listas e fichas. Funcional e Cardio ficam em Exercícios. Vale a categoria; vazia, vale o começo do nome.
-- **Registro junto:** 1.12.415 (#392) e #393 constam como assinadas; a referência passa a 1.12.416/522. Instalação não confirmada: o Tiago disse estar na 1.12.416, falta o print. O próximo pacote completo parte daqui.
+- **Registro junto:** 1.12.415 (#392) e #393 constam como assinadas; a referência passa a 1.12.416/522. Instalação: o Tiago disse em 28/12/2026 estar na 1.12.417 (415 + #393 + #394); sem print. O próximo pacote completo precisa levar as duas correções.
 - **Testes:** Chromium 85 de 85 e obrigatórios aprovados. Aparelho físico: nenhum. Detalhes em `equipe/relatorios/2026-12-28-claude-catalogo-pdf.md`.
 - **Reverter:** desinstalar só esta correção; volta o PDF da #393.
 

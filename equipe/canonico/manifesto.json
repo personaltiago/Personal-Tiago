@@ -2218,7 +2218,7 @@
     "aprovado": "sim: Tiago, 28/12/2026 (\"pode mesclar o #393\"), PR #393, merge af431cd.",
     "assinado": "sim: execução 52324581409, pré-lançamento conteudo-52324581409-1, 87.630 bytes, SHA-256 2e54d2a7e85c2679d05b2124ea3f3742168f8d57bde934dac1031c76dd67a2b5; sem a assinatura, idêntico ao arquivo da raiz.",
     "publicado": "não se aplica: só o app do professor.",
-    "instalado": "não confirmado (ver 1.12.415).",
+    "instalado": "sim: Tiago, 28/12/2026: \"já instalei a 1.12.417, pode registrar como instalada\". Sem print. A versão 1.12.417 bate com 1.12.415 + as duas correções (uma soma 1 cada), mas isso é dedução, não confirmação do aparelho. Esta é a correção do PDF por grupo (#393).",
     "validado": "não: testes automáticos e Chromium; Xiaomi não testado."
    }
   }
