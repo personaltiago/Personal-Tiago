@@ -59,12 +59,18 @@ const AP_PET_JOGO = (() => {
 .apj-gaveta.sai{transform:translateY(16px);opacity:0;pointer-events:none}
 .apj-gaveta>*{transition:opacity .14s}
 .apj-gaveta.leva>*{opacity:0}
+.apj .apj-some{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;padding:0 4px 4px 0;color:var(--j-tx);touch-action:manipulation}
+.apj-some::before{content:"";position:absolute;right:0;top:0;width:72px;height:34px;background:linear-gradient(90deg,transparent,var(--j-ch) 40%);pointer-events:none}
+.apj-some i{position:relative;width:28px;height:28px;border-radius:50%;background:var(--j-pa);display:grid;place-items:center;transition:transform .14s}
+.apj-some:active i{transform:scale(.9)}
+.apj-some svg{width:15px;height:15px}
+.apj .apj-some:focus-visible{outline-offset:-4px;border-radius:16px}
 .apj-devolve{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 14px/1.25 Arial,sans-serif;text-align:center;pointer-events:none;opacity:0}
 .apj-devolve small{font:400 12px/1.3 Arial,sans-serif;color:var(--j-mu)}
 .apj-gaveta.leva>.apj-devolve{opacity:1}
-.apj-lista{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;padding:12px 12px 2px;scrollbar-width:none;touch-action:pan-x}
+.apj-lista{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;padding:14px 12px 2px;scrollbar-width:none;touch-action:pan-x}
 .apj-lista::-webkit-scrollbar{display:none}
-.apj-grupo>span{display:block;position:sticky;left:3px;width:max-content;font-size:12px;line-height:1;color:var(--j-mu);margin:0 0 8px 3px}
+.apj-grupo>span{display:block;position:sticky;left:3px;width:max-content;font-size:12px;line-height:1;color:var(--j-mu);margin:0 0 10px 3px}
 .apj-grupo{flex:none}
 .apj-grupo>div{display:flex;gap:8px}
 .apj .apj-carta{flex:0 0 94px;min-height:122px;padding:8px 6px 9px;border-radius:14px;background:var(--j-pa);border:2px solid transparent;display:flex;flex-direction:column;align-items:center;touch-action:pan-x}
@@ -119,7 +125,7 @@ const AP_PET_JOGO = (() => {
 @media (max-height:580px) and (max-width:619px){.apj .apj-abajur{width:62px;height:76px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}.apj .apj-guia{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 @media (min-width:620px),${BAIXA}{.apj .apj-abajur{left:calc(10px + env(safe-area-inset-left,0px));bottom:0;width:78px;height:98px}.apj .apj-senta{top:calc(11px + env(safe-area-inset-top,0px))}.apj .apj-guia{right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(17px + env(safe-area-inset-bottom,0px))}.apj-recado{left:20px;right:20px;max-width:420px}}
 @media (min-width:620px) and (min-height:640px){.apj .apj-abajur{left:calc(18px + env(safe-area-inset-left,0px));width:112px;height:142px}.apj .apj-senta,.apj .apj-guia{width:56px;height:56px}.apj .apj-guia{bottom:calc(17px + env(safe-area-inset-bottom,0px))}.apj-senta svg{width:23px;height:23px}.apj-guia i{width:20px;height:20px}}
-@media (max-height:580px) and (max-width:639px),${BAIXA}{.apj .apj-doca button{min-height:46px}.apj .apj-carta{min-height:104px;padding:6px 6px 7px}.apj-fig{height:46px}.apj-fig img,.apj-fig canvas{max-height:46px}.apj-lista{padding-top:9px}.apj-cores{padding-top:4px}.apj .apj-cor{height:40px}.apj-acao{min-height:0;padding:7px 12px 9px}}
+@media (max-height:580px) and (max-width:639px),${BAIXA}{.apj .apj-doca button{min-height:46px}.apj .apj-carta{min-height:104px;padding:6px 6px 7px}.apj-fig{height:46px}.apj-fig img,.apj-fig canvas{max-height:46px}.apj-lista{padding-top:9px}.apj-grupo>span{margin-bottom:8px}.apj .apj-some{padding-bottom:14px}.apj-some::before{height:29px}.apj-cores{padding-top:4px}.apj .apj-cor{height:40px}.apj-acao{min-height:0;padding:7px 12px 9px}}
 @media ${BAIXA}{.apj-topo{padding-top:calc(6px + env(safe-area-inset-top,0px))}.apj-topo>*{min-height:44px}.apj .apj-fecha{width:44px}.apj-placa{max-width:min(320px,44vw);padding:3px 12px 4px;gap:3px}.apj-recado{top:calc(56px + env(safe-area-inset-top,0px))}.apj .apj-senta{top:calc(4px + env(safe-area-inset-top,0px))}.apj-baixo{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.apj .apj-doca{max-width:330px;padding:3px;border-radius:17px}.apj .apj-doca button{min-height:44px;border-radius:13px;gap:2px}.apj-doca svg{width:20px;height:20px}.apj .apj-abajur{width:70px;height:88px}.apj .apj-guia{bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){.apj,.apj *{animation-duration:.01s!important;transition-duration:.01s!important}}`;
 
@@ -161,7 +167,7 @@ const AP_PET_JOGO = (() => {
 <p class="apj-chapa apj-recado" role="status" aria-live="polite"></p>
 <button type="button" class="apj-balao" aria-label=""></button>
 <button type="button" class="apj-canto apj-abajur" data-canto="abajur" role="switch" aria-checked="false"></button><button type="button" class="apj-canto apj-senta" data-canto="senta" aria-pressed="false">${DES.senta}</button><button type="button" class="apj-canto apj-guia" data-canto="guia" aria-pressed="false"><i></i></button>
-<div class="apj-baixo"><div class="apj-chapa apj-gaveta sai" hidden><div class="apj-lista"></div><div class="apj-cores" role="group" aria-label="Cor da peça" hidden></div><div class="apj-acao"><div><strong></strong><small></small></div><button type="button" class="apj-faz"></button></div><p class="apj-devolve" aria-hidden="true">Solte no gramado para servir<small>ou aqui para desistir</small></p></div>
+<div class="apj-baixo"><div class="apj-chapa apj-gaveta sai" hidden><div class="apj-lista"></div><div class="apj-cores" role="group" aria-label="Cor da peça" hidden></div><div class="apj-acao"><div><strong></strong><small></small></div><button type="button" class="apj-faz"></button></div><button type="button" class="apj-some" aria-label="Fechar"><i>${DES.fecha}</i></button><p class="apj-devolve" aria-hidden="true">Solte no gramado para servir<small>ou aqui para desistir</small></p></div>
 <nav class="apj-chapa apj-doca" aria-label="Cuidar do pet">${[['comida', 'Comida'], ['brinquedos', 'Brinquedos'], ['roupas', 'Roupas'], ['casinha', 'Casinha']].map(([k, t]) => `<button type="button" data-gaveta="${k}" aria-expanded="false">${DES[k]}<span>${t}</span></button>`).join('')}</nav></div>
 <div class="apj-chapa apj-espera"><i></i><span>Chamando ${escapa(nome())}…</span></div>`;
     const $ = s => raiz.querySelector(s); let tela = $('.apj-cena'); const topo = $('.apj-topo'), lista = $('.apj-lista'), coresEl = $('.apj-cores'), gavetaEl = $('.apj-gaveta'), acao = $('.apj-faz'), balao = $('.apj-balao'), recadoEl = $('.apj-recado'), doca = $('.apj-doca');
@@ -250,8 +256,8 @@ const AP_PET_JOGO = (() => {
     }
     function carta(id) { const uso = !COMIDAS[id] && (BOLAS[id] ? emJogo(id) : usando(id)), p = uso ? (BOLAS[id] ? 'Em jogo' : item(id).kind === 'den' ? 'No gramado' : 'Usando') : preco(id); return `<button type="button" class="apj-carta" data-item="${id}" aria-pressed="${id === escolhido}"><span class="apj-fig"></span><b>${escapa(item(id).name)}</b><span class="apj-preco${uso ? ' uso meu' : p === 'Já tem' ? ' meu' : ''}">${p}</span></button>`; }
     function pintaLista() {
-      const rolagem = lista.scrollLeft, G = gaveta === 'comida' ? [['', Object.keys(COMIDAS)]] : gaveta === 'brinquedos' ? [['', Object.keys(BOLAS)]] : gaveta === 'casinha' ? [['', daPrateleira('den')]] : PRATELEIRA.map(p => [p[0], daPrateleira(p[1])]).filter(p => p[1].length);
-      lista.innerHTML = G.map(([t, l]) => `<div class="apj-grupo">${t ? `<span>${t}</span>` : ''}<div>${l.map(carta).join('')}</div></div>`).join('');
+      const rolagem = lista.scrollLeft, G = gaveta === 'comida' ? [['Comidas', Object.keys(COMIDAS)]] : gaveta === 'brinquedos' ? [['Brinquedos', Object.keys(BOLAS)]] : gaveta === 'casinha' ? [['Casinhas', daPrateleira('den')]] : PRATELEIRA.map(p => [p[0], daPrateleira(p[1])]).filter(p => p[1].length);
+      lista.innerHTML = G.map(([t, l]) => `<div class="apj-grupo"><span>${t}</span><div>${l.map(carta).join('')}</div></div>`).join('');
       lista.querySelectorAll('.apj-carta').forEach(e => mini(e.dataset.item).then(c => { if (e.isConnected) e.querySelector('.apj-fig').append(c); }).catch(() => {})); lista.scrollLeft = rolagem; pintaAcao();
     }
     function pintaAcao() {
@@ -313,7 +319,7 @@ const AP_PET_JOGO = (() => {
     raiz.addEventListener('pointermove', levando, {passive: false}); raiz.addEventListener('pointerup', largou); raiz.addEventListener('pointercancel', largou);
     raiz.addEventListener('touchmove', e => { if ((arr && arr.el) || !e.target.closest('.apj-lista,.apj-cores')) e.preventDefault(); }, {passive: false}); // a página de trás não rola
     raiz.addEventListener('wheel', e => { e.preventDefault(); const l = e.target.closest('.apj-lista,.apj-cores'); if (l) l.scrollLeft += e.deltaY + e.deltaX; }, {passive: false}); // no computador, a roda desliza a lista
-    raiz.addEventListener('click', e => { if (raiz.dataset.levou) return; const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('apj-fecha')) fecha(); else if (b.dataset.gaveta) abreGaveta(b.dataset.gaveta); else if (b.dataset.canto) toca(b.dataset.canto); else if (b.dataset.item) escolhe(b.dataset.item); else if ('cor' in b.dataset) colore(b.dataset.cor); else if (b === acao) age(); else if (b === balao) abreGaveta(quer || 'comida'); else if (b.classList.contains('apj-moedas')) recado('Cada treino completo rende 100 moedas.'); else if (b.dataset.tenta) { if (P) { P.fim(); P = null; novaTela(); } monta(); } });
+    raiz.addEventListener('click', e => { if (raiz.dataset.levou) return; const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('apj-fecha')) fecha(); else if (b.classList.contains('apj-some')) { const q = doca.querySelector('[data-gaveta="' + gaveta + '"]'); fechaGaveta(); if (q) q.focus({preventScroll: true}); } else if (b.dataset.gaveta) abreGaveta(b.dataset.gaveta); else if (b.dataset.canto) toca(b.dataset.canto); else if (b.dataset.item) escolhe(b.dataset.item); else if ('cor' in b.dataset) colore(b.dataset.cor); else if (b === acao) age(); else if (b === balao) abreGaveta(quer || 'comida'); else if (b.classList.contains('apj-moedas')) recado('Cada treino completo rende 100 moedas.'); else if (b.dataset.tenta) { if (P) { P.fim(); P = null; novaTela(); } monta(); } });
     const teclas = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); volta(); } else if (e.key === 'Tab') { const l = [...raiz.querySelectorAll('button:not(:disabled)')].filter(b => b.getClientRects().length && !(b === balao && !quer)), a = l[0], z = l[l.length - 1]; if (e.shiftKey && (document.activeElement === a || document.activeElement === raiz)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && (document.activeElement === z || !raiz.contains(document.activeElement))) { e.preventDefault(); a.focus(); } } }; document.addEventListener('keydown', teclas, true);
     function volta() { if (gaveta) fechaGaveta(); else fecha(); }
 

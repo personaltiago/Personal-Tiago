@@ -1,13 +1,16 @@
 # Agenda Personal — ESTADO
 
-## 28/12/2026 (Claude) · Pet: casinhas assentadas na grama e quadril firme ao andar (1.12.415/521, para revisar)
+## 28/12/2026 (Claude) · Pet: casinhas na grama, andar e corrida firmes, perna sob o moletom e X nas gavetas (1.12.415/521, para revisar)
 
-- **Pedido do Tiago**, com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”. **Abrir PR, mesclar, assinar, instalar e publicar continuam dependendo dele.**
-- **Arquivo:** `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, 24.845.178 bytes, SHA-256 `1691d7039f9a9717ef7e50d9966e1c6601cb6ba1d650848a7a96e0651c1746ba`, gerado por `tools/gerar-415.cjs` sobre a referência 1.12.414/520. Folga para o limite de 24 MiB: 0,32 MB.
+- **Pedido do Tiago**, com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”. No mesmo dia, testando este rascunho, com uma captura marcada: falta a perna entre o moletom e a meia; “colocar um x” para fechar a janela das opções; correndo, a traseira “entortando e levantando”. **Abrir PR, mesclar, assinar, instalar e publicar continuam dependendo dele.**
+- **Arquivo:** `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, 24.846.102 bytes, SHA-256 `4c6dc897779b0c8591be06b95f91da7662d0948665c8db9f6bf1fba0691c084a`, gerado por `tools/gerar-415.cjs` sobre a referência 1.12.414/520. Folga para o limite de 24 MiB: 0,32 MB.
 - **Casinhas:** o piso inteiro fica na grama nos cinco ambientes, com a casinha virada 30 graus e a parede do lado à vista; no Quintal, em cima da pedra. Ela passa a ocupar parte do gramado: até 23% com o celular em pé (390 × 844); mais da metade, nos adultos, na tela deitada de 800 × 280.
 - **Andar:** a curva sai da garupa, não do meio do corpo; o quadril acompanha o peito; as patas de trás não se cruzam mais. Medidas antes e depois no relatório.
+- **Corrida:** os três trotam com o tronco firme (lobo e gato deixam de galopar); a garupa da capivara subia 45% da altura da perna a cada passada, agora 11% no pior caso.
+- **Roupas:** a canela entre a manga e a meia volta a aparecer; antes era apagada nas pernas curtas.
+- **Gavetas:** X no canto de cima das quatro; Comida, Brinquedos e Casinha ganham a linha com o nome.
 - **Junto, por consequência:** o prato, em tela muito baixa com casinha, cai onde haja caminho em volta; a bola de praia presa num canto leva um toque de pata; a bola não fica mais dentro da cabeça ao quicar baixo.
-- **O que não muda:** corpos, pelagens, roupas, cartão da tela inicial, ilustrações, loja, preços, moedas, dado salvo, `index.html`, `professor.html`, `avaliacoes.html` e tudo fora do pet.
+- **O que não muda:** corpos, pelagens, modelos das roupas, cartão da tela inicial, ilustrações, loja, preços, moedas, dado salvo, `index.html`, `professor.html`, `avaliacoes.html` e tudo fora do pet.
 - **Blocos:** só `ap-pet-jogo-runtime` (`cadastro.html`). Nenhum removido, nenhum compartilhado.
 - **Testes:** simulados e em navegador, com dados fictícios; tabela, limites e a prova que mudou de exigência em `equipe/relatorios/2026-12-28-claude-pet-casinhas-e-andar.md`. **Aparelho físico: nenhum.**
 - **Instalar (depois de assinado):** backup com senha; Mais → Atualizações → “Importar pacote completo”; conferir 1.12.415. **Reverter:** instalar a 1.12.414 assinada; nada comprado se perde.

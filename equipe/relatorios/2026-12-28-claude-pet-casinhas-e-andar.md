@@ -1,11 +1,13 @@
-# Pet: casinhas assentadas na grama e quadril firme ao andar (28/12/2026, Claude)
+# Pet: casinhas assentadas na grama, andar e corrida firmes, perna sob o moletom e X nas gavetas (28/12/2026, Claude)
 
 ![Quintal, Bosque, Cabana e Luar: a casinha como estava na 1.12.414 e como fica](2026-12-28-claude-pet-casinhas-e-andar.webp)
 
-Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `1691d7039f9a9717ef7e50d9966e1c6601cb6ba1d650848a7a96e0651c1746ba`, 24.845.178 bytes (limite 25.165.824; folga de 0,32 MB). Rascunho: sem PR, não mesclado, não assinado, não instalado.
+Pacote `AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json`, SHA-256 `4c6dc897779b0c8591be06b95f91da7662d0948665c8db9f6bf1fba0691c084a`, 24.846.102 bytes (limite 25.165.824; folga de 0,32 MB). Rascunho: sem PR, não mesclado, não assinado, não instalado.
 
 ## O que o Tiago pediu
 Com três capturas e um vídeo: “essas casinhas […] algumas delas tão torta algumas dessas flutuando encaixe […] direito no cenário” e “observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro”.
+
+No mesmo dia, testando este rascunho, com uma captura marcada: “embaixo das placas não tem pato [pata]”, “colocar um x para quando a pessoa clicar no x e fechar essa opção de ser janela” e “quando ele corre a bunda dele fica fazendo movimento tá muito estranho […] entortando e levantando como se tivesse trocando”. Os três ajustes entraram na mesma 1.12.415: ela não foi aprovada nem publicada, e tudo mora no mesmo bloco.
 
 ## Casinhas: por que flutuavam
 - A porta ficava em cima da linha em que o gramado acaba. Dali para trás não há chão na ilustração, então metade da casinha e a sombra dela não tinham onde cair. Foi uma escolha minha na 1.12.413, para não tirar lugar do pet.
@@ -27,6 +29,24 @@ O corpo virava em torno do meio, e o quadril girava contra o peito. Na curva, a 
 | Garupa varrendo para o lado, unidades por segundo | 1,28 → 0,53 | 1,51 → 0,58 | 2,22 → 0,71 |
 | Dobra entre peito e quadril | 17° → 12° | 21° → 15° | 24° → 17° |
 
+## Corrida: por que a garupa subia e entortava
+O tronco fazia movimento de galope (sobe, empina e dobra uma vez por passada) numa corrida de pouco mais de uma passada por segundo. Na capivara era pior: as pernas trotavam e o corpo galopava. As minhas provas mediam a traseira de lado, na curva, e não a altura dela na corrida; por isso passou.
+
+**Agora** os três trotam: as patas cruzadas pisam juntas, o tronco fica firme e quem trabalha são as pernas.
+
+| Pior caso, do passo à corrida, reto e em curva | Capivara | Lobo | Gato |
+|---|---|---|---|
+| Garupa subindo e descendo numa passada, em relação à altura da perna | 45% → 11% | 39% → 7% | 41% → 7% |
+| Garupa empinando | 27° → 2° | 36° → 2° | 38° → 2° |
+
+O lobo e o gato perderam o galope. No tamanho do gramado, ele nunca chegava a uma velocidade em que parecesse natural.
+
+## Perna que sumia entre a manga e a meia
+Para o pelo não furar a roupa, a pele escondida não é desenhada. Na perna curta da capivara, um mesmo pedaço de pele vai de dentro da manga até dentro da meia: as pontas estavam escondidas, o meio não, e ele era apagado inteiro. Agora só sai o que está todo embaixo da mesma peça, e a canela à vista mantém a cor e a grossura. Conferido nos nove corpos, com moletom, camiseta e regata, parado, andando e correndo.
+
+## X das gavetas
+Comida, Brinquedos, Roupas e Casinha têm um X no canto de cima à direita, com 44 pontos de área de toque. Fecha só a gaveta; o que estava sendo provado sem comprar sai, como já saía. Para ele não cobrir as cartas, as três que não tinham linha de nome em cima ganharam uma (“Comidas”, “Brinquedos”, “Casinhas”), e ficaram cerca de 24 pontos mais altas. Tocar de novo no botão de baixo continua fechando.
+
 ## O que mais mudou por causa disso
 - **Prato:** na tela deitada mais baixa, com casinha, podia não haver volta em torno dele, e o pet passava por cima. Agora, só nesse caso, o prato cai um pouco ao lado, onde haja caminho.
 - **Bola:** quicando baixo e devagar na hora de pegar, podia ficar um instante dentro da cabeça (2 vezes em cerca de 15 mil jogadas, só com o andar novo). Nenhuma em 23.500 depois da correção.
@@ -34,10 +54,10 @@ O corpo virava em torno do meio, e o quadril girava contra o peito. Na curva, a 
 - **Atendendo um pedido, comendo, na porta da casinha ou rente à beira,** ele ainda vira em torno do meio, para não sair do lugar.
 
 ## O que não mudou
-Corpos, pelagens, roupas, cartão da tela inicial, ilustrações, loja, preços, moedas, dado salvo, `index.html`, `professor.html`, `avaliacoes.html` e tudo fora do pet.
+Corpos, pelagens, modelos das roupas, cartão da tela inicial, ilustrações, loja, preços, moedas, dado salvo, `index.html`, `professor.html`, `avaliacoes.html` e tudo fora do pet.
 
 ## Prova que mudou de exigência
-`prova/casinha.cjs` exigia a casinha fora do gramado (perda de até 14%). O pedido de agora é o contrário, então ela passou a exigir: três cantos do piso dentro da grama, em medidas tiradas de cada ilustração; casinha virada entre 24 e 36 graus; Quintal no lugar da pintada; pet a pelo menos 2,8 unidades da fachada; perda de no máximo 30% com o celular em pé; e o mesmo ponto dar sempre o mesmo lugar. As outras exigências (entrar, dormir, sair, não atravessar parede, pata parada) são as mesmas. `prova/quadril.cjs` é nova.
+`prova/casinha.cjs` exigia a casinha fora do gramado (perda de até 14%). O pedido de agora é o contrário, então ela passou a exigir: três cantos do piso dentro da grama, em medidas tiradas de cada ilustração; casinha virada entre 24 e 36 graus; Quintal no lugar da pintada; pet a pelo menos 2,8 unidades da fachada; perda de no máximo 30% com o celular em pé; e o mesmo ponto dar sempre o mesmo lugar. As outras exigências (entrar, dormir, sair, não atravessar parede, pata parada) são as mesmas. `prova/quadril.cjs` é nova; ela passou a medir também quanto a garupa sobe, empina, balança e torce do passo à corrida. `prova/roupa.cjs` passou a cortar a canela no vão entre a manga e a meia. As duas reprovam o motor de antes deste ajuste e aprovam o de agora. `prova/fechar.cjs` é nova: o X nas quatro gavetas, em 11 telas.
 
 ## Testes simulados
 Dados fictícios, sem rede. **Nenhum aparelho físico.**

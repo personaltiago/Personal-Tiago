@@ -40,13 +40,14 @@ node prova/gaveta.cjs [corpo] 40          # gaveta aberta num momento qualquer, 
 node prova/mistura.cjs [corpo] 6 1        # tudo misturado, 6 minutos por ambiente, sorteio 1: não fica preso, não some, dorme, senta, come, entrega a bola e volta à vida dele; e nenhuma ponta do corpo (26 ossos) salta de um quadro para o outro
 node prova/casinha.cjs [corpo]            # cada casinha em cada ambiente: vai até a porta, entra, deita de rosto para fora, dorme e sai; e 15 pedidos em cada uma das 10 etapas
 CASINHA=todas node -r ./prova/com-casinha.cjs prova/mistura.cjs [corpo]   # qualquer prova desta lista com uma casinha comprada em cena
-node prova/quadril.cjs [corpo] 200 1     # 200 passeios com curvas: patas de trás que se cruzam, garupa que varre para o lado, corpo que dobra no meio e pata que escorrega
+node prova/quadril.cjs [corpo] 200 1     # 200 passeios com curvas: patas de trás que se cruzam, garupa que varre para o lado, corpo que dobra no meio e pata que escorrega; do passo à corrida, garupa que sobe, empina, balança ou torce
 node prova/mede.cjs                       # articulações, tamanho dos ossos e pata que escorrega
-node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas
+node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo atravessando o pano, peça afundada na pele, gravata ou medalha engolida por uma dobra ou virando de um quadro para o outro, capuz preso ao pescoço em vez de às costas, canela que some entre a manga e a meia
 ```
 No navegador, com a demonstração (depois de `demo/monta.cjs`):
 ```
 node prova/tudo.cjs 1 pasta/              # repetição 1 de todas as partes, duas por vez
+node prova/fechar.cjs                    # o X das quatro gavetas em 11 telas: 44 pontos, no canto, sem tapar carta nem nome, fecha só a gaveta
 node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 6 ambientes × 4 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os três chamados sem encostar em nada
 node prova/acaso.cjs 1 60 9               # jogadas ao acaso na tela de verdade, sorteio 1: o que está aceso é o que ele faz, ele está à vista e a moeda só sai pelo preço do botão
 node prova/mao.cjs [especie_fase] 390 780  # a bola na mão em 147 pontos da tela × 7 lugares: desliza até o dedo, fica nele, sai sem pular e volta para o gramado em 2 s; e o dedo a tira da boca com o pet correndo
@@ -76,7 +77,9 @@ São três botões sem texto nos cantos da cena (`tela.js`, trecho “abajur, se
 - **Quem puxa a curva é a frente.** O corpo vira em torno de `GIRO`, um ponto perto das patas de trás (`mexe.js`), e `alma.js` anda de lado o quanto for preciso para isso (`S.l`). Virando em torno do meio, como era, a garupa varria para fora a até 2,2 unidades por segundo no gato. Atendendo um pedido, comendo, na porta da casinha rente à beira, ao prato ou à bola, ou com o alvo logo atrás dele, ele vira em torno do meio, para não sair do lugar nem passar por cima.
 - **Patas de trás:** quanto mais fechada a curva, mais aberta a pata pousa e mais curto é o passo. Do começo ao fim do apoio ela fica do seu lado do corpo.
 - **Quadril e peito** giram quase juntos na curva; a dobra no meio do corpo caiu de até 25 para até 19 graus (nos adultos, até 17). Andando, o peso passa para a perna que apoia.
-- `prova/quadril.cjs` mede os quatro: patas que se cruzam, garupa que varre, corpo que dobra e pata apoiada que escorrega.
+- **Corrida:** os três trotam. Não ponha movimento de galope no tronco (`pit`, `flex` e `y` uma vez por passada): a corrida do jogo dá pouco mais de uma passada por segundo, e a garupa sobe e desce feito gangorra. O tronco balança duas vezes por passada, pouco (`rapido * .026`), e `troca` leva o peso de um lado para o outro.
+- `prova/quadril.cjs` mede: patas que se cruzam, garupa que varre, corpo que dobra e pata apoiada que escorrega; e, do passo à corrida, quanto a garupa sobe, empina, balança e torce.
+- **Pele embaixo da roupa:** um pedaço só sai do desenho se estiver inteiro embaixo da mesma peça (`naMeia`, `noPano` em `traje.js`). `vao` marca a canela entre a manga e a meia, que não recolhe nem escurece.
 
 ## Cores e casinhas
 - **Cor do pano:** o tom de cada peça fica em `pet.dyes` (`{peça: tom}`, 12 tons). `traje.js` recolore o pano no motor; `cartao/tinta.js`, na ilustração. Coroa, óculos e medalha não têm painel. Tocar no pano dentro do provador muda na hora; a cor não custa moeda.

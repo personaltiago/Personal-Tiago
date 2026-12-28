@@ -2189,11 +2189,11 @@
    "versao": "1.12.415",
    "sequencia": 521,
    "arquivo": "AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json",
-   "sha256": "1691d7039f9a9717ef7e50d9966e1c6601cb6ba1d650848a7a96e0651c1746ba",
+   "sha256": "4c6dc897779b0c8591be06b95f91da7662d0948665c8db9f6bf1fba0691c084a",
    "origem": "main",
    "titulo": "Casinhas no lugar e andar mais natural",
    "status": {
-    "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.415/521 montado da referência 1.12.414/520. As cinco casinhas compradas passam a assentar com o piso inteiro na grama nos seis ambientes (no Quintal, na pedra), e o pet, ao andar e fazer curva, firma as patas de trás e leva o quadril junto do corpo. Muda só ap-pet-jogo-runtime (cadastro.html); index.html, professor.html e avaliacoes.html não mudam. 24.845.178 bytes, SHA-256 1691d7039f9a9717ef7e50d9966e1c6601cb6ba1d650848a7a96e0651c1746ba. Gerador tools/gerar-415.cjs.",
+    "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.415/521 montado da referência 1.12.414/520. As cinco casinhas compradas passam a assentar com o piso inteiro na grama nos seis ambientes (no Quintal, na pedra), e o pet, ao andar e fazer curva, firma as patas de trás e leva o quadril junto do corpo; correndo, trota com o tronco firme. A canela aparece entre a manga e a meia, e as quatro gavetas têm um X para fechar. Muda só ap-pet-jogo-runtime (cadastro.html); index.html, professor.html e avaliacoes.html não mudam. 24.846.102 bytes, SHA-256 4c6dc897779b0c8591be06b95f91da7662d0948665c8db9f6bf1fba0691c084a. Gerador tools/gerar-415.cjs.",
     "aprovado": "não: aguarda o Tiago.",
     "assinado": "não.",
     "publicado": "não: o site dos alunos continua na 1.12.402.",
@@ -11153,7 +11153,7 @@
      "id": "ap-pet-jogo-runtime",
      "area": "geral",
      "antes": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
-     "depois": "480cc08b1d9d6832f342c0a6d969f6b755ccb7523afa4e83fbb5cb6bc218a0d4"
+     "depois": "50543607fd3c575edfb88ae1b640624c089b3a54ab9635887b4f029c61b35d40"
     }
    ],
    "depende_de": [

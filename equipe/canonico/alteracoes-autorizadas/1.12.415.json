@@ -6,17 +6,17 @@
     "referencia": "pacote-1-12-414-roupa-do-pet-em-todas-as-poses",
     "impressao": "202e8b6b2798a776925f5c87e291e61393873ad8a4a6640306c5b302dd71e617"
   },
-  "pedido": "Tiago, 28/12/2026, com três capturas e um vídeo: \"Então eu quero que você analise como essas casinhas tão ficando algumas delas tão torta algumas dessas flutuando encaixe do jeito que fique ali e faz sentido não que tá flutuando toda torta encaixa direito no cenário observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro\".",
+  "pedido": "Tiago, 28/12/2026, com três capturas e um vídeo: \"Então eu quero que você analise como essas casinhas tão ficando algumas delas tão torta algumas dessas flutuando encaixe do jeito que fique ali e faz sentido não que tá flutuando toda torta encaixa direito no cenário observe o jeito que o animalzinho tá andando olha a bunda dele tá toda doida tem que arrumar esse quadro\". No mesmo dia, com uma captura marcada, ao testar esta versão: \"Aonde eu fiz o recorte embaixo das placas não tem pato e aonde eu fiz o recorte ali naquele opção é para você colocar um x para quando a pessoa clicar no x e fechar essa opção de ser janela e o andar do animal tá muito estranho quando ele corre a bunda dele fica fazendo movimento tá muito estranho no traseiro dele também que entortando e levantando como se tivesse trocando\".",
   "aprovado_por": "Tiago pediu a mudança em 28/12/2026. O pacote é para revisar: falta o aval visual dele. Abrir PR, mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.",
-  "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): este é o pedido. Casinhas e andar vão juntos porque ele pediu os dois na mesma mensagem, moram no mesmo bloco e dependem um do outro (o lugar da casinha define por onde o pet anda). As ilustrações dos ambientes não mudam. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro.",
+  "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): estes são os pedidos. Os ajustes do segundo pedido (canela, X das gavetas e corrida) entram na mesma versão porque são a revisão dele sobre este rascunho, ainda não aprovado nem publicado, e moram no mesmo bloco. Casinhas e andar vão juntos porque ele pediu os dois na mesma mensagem, moram no mesmo bloco e dependem um do outro (o lugar da casinha define por onde o pet anda). As ilustrações dos ambientes não mudam. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro.",
   "gerador": "tools/gerar-415.cjs sobre a referência 1.12.414/520",
   "alteracoes": [
     {
       "pagina": "cadastro.html",
       "id": "ap-pet-jogo-runtime",
       "antes": "930ccd55132c1d1331fd57f5b15a4a3d267735d2fc6ecfb38d131dc32fdc4604",
-      "depois": "480cc08b1d9d6832f342c0a6d969f6b755ccb7523afa4e83fbb5cb6bc218a0d4",
-      "motivo": "Bloco inerte (dados comprimidos) do motor do pet. Casinhas compradas: assentam com o piso inteiro na grama, viradas para o meio do gramado, com a parede do lado à vista e a sombra no chão; no Quintal, em cima da pedra. O lugar onde o pet anda passa a começar à frente da fachada. Andar: o corpo vira em torno de um ponto perto das patas de trás, o quadril deixa de girar contra o peito e as patas de trás não se cruzam mais nas curvas. Corpos, pelagens, roupas, moldes do cartão, ambientes, preços e dados não mudam."
+      "depois": "50543607fd3c575edfb88ae1b640624c089b3a54ab9635887b4f029c61b35d40",
+      "motivo": "Bloco inerte (dados comprimidos) do motor do pet. Casinhas compradas: assentam com o piso inteiro na grama, viradas para o meio do gramado, com a parede do lado à vista e a sombra no chão; no Quintal, em cima da pedra. O lugar onde o pet anda passa a começar à frente da fachada. Andar: o corpo vira em torno de um ponto perto das patas de trás, o quadril deixa de girar contra o peito e as patas de trás não se cruzam mais nas curvas. Correndo, os três trotam com o tronco firme: a garupa deixa de subir e empinar a cada passada. Roupas: a canela entre a manga e a meia volta a aparecer. Gavetas: um X no canto de cima fecha, e Comida, Brinquedos e Casinha ganham a linha com o nome. Corpos, pelagens, moldes do cartão, ambientes, preços e dados não mudam."
     }
   ],
   "remocoes": [],
