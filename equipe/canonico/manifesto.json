@@ -11,15 +11,15 @@
   "motivo": "1.12.414/520, assinada no pré-lançamento conteudo-52213601299-1 (SHA-256 73fb3e78…7308d21cd) e confirmada pelo Tiago com o print da tela “Atualizar aplicativo” do app do professor, às 08:41, enviado por ele em 28/12/2026: “Versão instalada: 1.12.414”, em resposta à pergunta se já estava instalada. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.413/519, confirmada em 27/12/2026."
  },
  "referencia": {
-  "id": "complemento-professor-catalogo-pdf-secoes",
+  "id": "pacote-1-12-418-praia-outono-e-neve-para-o-pet",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json",
-  "sha256": "65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8",
-  "versao_efetiva": "1.12.417",
-  "sequencia_efetiva": 523,
-  "proxima_versao_livre": "1.12.418",
-  "proxima_sequencia_livre": 524,
-  "impressao": "a793ac15db7807a689049c0eee09f0d8e468e7cddb329bdd555da67907ed2982"
+  "arquivo": "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
+  "sha256": "19db9d5f2d237c82a7217a3aae610269db7a70c419f3d7cc58ef5e997ec9743b",
+  "versao_efetiva": "1.12.418",
+  "sequencia_efetiva": 524,
+  "proxima_versao_livre": "1.12.419",
+  "proxima_sequencia_livre": 525,
+  "impressao": "076bf6f522c3fef6de0436219dda210ac4ccd7df8eeb36703ce58193526f69dd"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2252,10 +2252,10 @@
    "titulo": "Praia, outono e neve para o pet",
    "status": {
     "proposto": "sim: Claude, 28/12/2026, pacote completo 1.12.418/524 montado da referência 1.12.417/523. Três lugares novos na loja de casas do pet (Praia, 400 moedas; Bosque de outono, 450; Pinheiros na neve, 550), botão de sol que liga o fim de tarde no Brincar e efeitos: grama, areia, neve ou folhas que saltam das patas, flocos e folhas que caem, vaga-lumes à noite no gramado e luz atravessando a orelha. Mudam ap-student-mascot-model, ap-mascot-homes e ap-pet-jogo (index.html) e ap-mascot-home-assets, ap-pet-jogo-runtime e ap-pet-corpos (cadastro.html; os corpos, só mais comprimidos). professor.html e avaliacoes.html não mudam. 25.090.720 bytes, SHA-256 19db9d5f2d237c82a7217a3aae610269db7a70c419f3d7cc58ef5e997ec9743b. Gerador tools/gerar-418.cjs.",
-    "aprovado": "sim: Tiago, 28/12/2026: \"pode montar a versão nova com os três cenários\" e \"Pode ir enviar para os alunos também\", depois de experimentar os três lugares, o botão de sol e os efeitos na demonstração.",
-    "assinado": "não",
-    "publicado": "não",
-    "instalado": "não",
+    "aprovado": "sim: Tiago, 28/12/2026: \"pode montar a versão nova com os três cenários\" e \"Pode ir enviar para os alunos também\", depois de experimentar os três lugares, o botão de sol e os efeitos na demonstração. PR #397, merge ae67134, com as quatro verificações do CI aprovadas.",
+    "assinado": "sim: execução 52398836475, pré-lançamento conteudo-52398836475-1, AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar-Assinado.agenda.json, 25.091.085 bytes, SHA-256 232d40397e749a7929782498e803432f0ca2427f41ba547d331805ca36366370; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
+    "publicado": "ainda não: o site dos alunos está na 1.12.402. O Tiago já autorizou publicar para eles; é o passo seguinte a este registro.",
+    "instalado": "não: ainda sem confirmação do Tiago.",
     "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
    }
   }
@@ -2803,12 +2803,12 @@
     "vezes": 1
    },
    "ap-student-mascot-model": {
-    "hash": "108e803a8941c2d7f29c060c776945fe266ef1238f1e012ea4e73f2c5421b3d4",
+    "hash": "e920c1e7b61b9922356059551c86e17f6589b1344378fd831b3636967c2efb68",
     "area": "pets",
     "vezes": 1
    },
    "ap-mascot-homes": {
-    "hash": "55f9d7a3ec07727c1cbf45b2f48f1bee0b0157ced7d5d098675bad76bc2a3b07",
+    "hash": "a3a5d83c0042f7f2e6f255af30c302ece10d1f73148555444c5b961afea623f7",
     "area": "pets",
     "vezes": 1
    },
@@ -2968,7 +2968,7 @@
     "vezes": 1
    },
    "ap-pet-jogo": {
-    "hash": "5726511c09c41d36d48b7386e8e246f1451c1134c2d844939ed9502b207dfff0",
+    "hash": "2cd1029d9d61f3d33e6e4571f8d0568eb8d21a7cdaa16d1ca7c8fe8ae3f25340",
     "area": "geral",
     "vezes": 1
    },
@@ -4034,7 +4034,7 @@
     "vezes": 1
    },
    "ap-mascot-home-assets": {
-    "hash": "54af9dee5ef01edbb9300be78603a8df67781701dddb364127bc0a25fb1e13c6",
+    "hash": "af2086c3f0ceeb9802de084e15783721c5c3d3f3b25b4d37255e4c53619d7ee3",
     "area": "pets",
     "vezes": 1
    },
@@ -4049,17 +4049,17 @@
     "vezes": 1
    },
    "ap-pet-jogo-runtime": {
-    "hash": "8048e0a61d8599840c3ffa633393d60aeda01219c6c10de950527a97884bab1b",
+    "hash": "a0b1aef2e579015a32ba865daf5753db46cbe24975335c88267d16a975ea193c",
     "area": "geral",
     "vezes": 1
    },
    "ap-pet-corpos": {
-    "hash": "894bcd6ab68b2b5c969d5cc4e061dd237f7e1b81ec825f1e7b4be2bd6b1d2c1c",
+    "hash": "30a1d0ac169ba4e97591c98cc260667ddaa1202fe710759457ab1a28ae7ca321",
     "area": "geral",
     "vezes": 1
    },
    "#fora-dos-blocos": {
-    "hash": "15f6572c7bb419d35ee09f28ed683081707c36ee6b6cb579ee9fedd9b5ff37ec",
+    "hash": "4e9cf3ae307f023bb69cf43ce04895b7d19e931f71ecd2e1ea6fe55eb25d63d8",
     "area": "geral",
     "vezes": 1
    }
@@ -4806,12 +4806,20 @@
    {
     "hash": "108e803a8941c2d7f29c060c776945fe266ef1238f1e012ea4e73f2c5421b3d4",
     "desde": "1.12.414"
+   },
+   {
+    "hash": "e920c1e7b61b9922356059551c86e17f6589b1344378fd831b3636967c2efb68",
+    "desde": "1.12.418"
    }
   ],
   "index.html|ap-mascot-homes": [
    {
     "hash": "55f9d7a3ec07727c1cbf45b2f48f1bee0b0157ced7d5d098675bad76bc2a3b07",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "a3a5d83c0042f7f2e6f255af30c302ece10d1f73148555444c5b961afea623f7",
+    "desde": "1.12.418"
    }
   ],
   "index.html|ap-mascot-asset-codec": [
@@ -6622,6 +6630,10 @@
    {
     "hash": "54af9dee5ef01edbb9300be78603a8df67781701dddb364127bc0a25fb1e13c6",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "af2086c3f0ceeb9802de084e15783721c5c3d3f3b25b4d37255e4c53619d7ee3",
+    "desde": "1.12.418"
    }
   ],
   "cadastro.html|ap-progress-sync-source": [
@@ -6652,6 +6664,10 @@
    {
     "hash": "15f6572c7bb419d35ee09f28ed683081707c36ee6b6cb579ee9fedd9b5ff37ec",
     "desde": "1.12.413"
+   },
+   {
+    "hash": "4e9cf3ae307f023bb69cf43ce04895b7d19e931f71ecd2e1ea6fe55eb25d63d8",
+    "desde": "1.12.418"
    }
   ],
   "professor.html|ap-registration-hub-css": [
@@ -7218,6 +7234,10 @@
    {
     "hash": "5726511c09c41d36d48b7386e8e246f1451c1134c2d844939ed9502b207dfff0",
     "desde": "1.12.414"
+   },
+   {
+    "hash": "2cd1029d9d61f3d33e6e4571f8d0568eb8d21a7cdaa16d1ca7c8fe8ae3f25340",
+    "desde": "1.12.418"
    }
   ],
   "cadastro.html|ap-pet-jogo-runtime": [
@@ -7236,12 +7256,20 @@
    {
     "hash": "8048e0a61d8599840c3ffa633393d60aeda01219c6c10de950527a97884bab1b",
     "desde": "1.12.415"
+   },
+   {
+    "hash": "a0b1aef2e579015a32ba865daf5753db46cbe24975335c88267d16a975ea193c",
+    "desde": "1.12.418"
    }
   ],
   "cadastro.html|ap-pet-corpos": [
    {
     "hash": "894bcd6ab68b2b5c969d5cc4e061dd237f7e1b81ec825f1e7b4be2bd6b1d2c1c",
     "desde": "1.12.413"
+   },
+   {
+    "hash": "30a1d0ac169ba4e97591c98cc260667ddaa1202fe710759457ab1a28ae7ca321",
+    "desde": "1.12.418"
    }
   ]
  },
@@ -12028,7 +12056,7 @@
      "area": "pets",
      "antes": "55f9d7a3ec07727c1cbf45b2f48f1bee0b0157ced7d5d098675bad76bc2a3b07",
      "depois": "0a3745d9b4e2ff720d6136ad3ae0c314e89f24c56ff621c89205bcc55b59382b",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "conflito"
     },
     {
      "pagina": "cadastro.html",
@@ -12036,7 +12064,7 @@
      "area": "pets",
      "antes": "54af9dee5ef01edbb9300be78603a8df67781701dddb364127bc0a25fb1e13c6",
      "depois": "88304a6e054ec3f599fcafd088abbcb18bde70f36f8ffc8ced51013fe499fe91",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "conflito"
     }
    ],
    "situacao_no_canonico": "conflito"

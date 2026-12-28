@@ -192,6 +192,7 @@ const CADEIA = [
   // Gerado pelo Claude (28/12/2026, tools/gerar-418.cjs): a referência 1.12.417/523 (1.12.415 + as correções #393 e #394, do catálogo em PDF do professor) com três lugares novos para o pet
   // (Praia, Bosque de outono e Pinheiros na neve), o botão de sol e os efeitos do chão, da noite e da luz na orelha. Pacote completo porque as ilustrações e o motor do pet moram em cadastro.html.
   // professor.html e avaliacoes.html são os da referência.
+  // PR #397, assinado (execução 52398836475).
   ['1.12.418', 'AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json', '19db9d5f2d237c82a7217a3aae610269db7a70c419f3d7cc58ef5e997ec9743b', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
