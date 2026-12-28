@@ -14,7 +14,7 @@ Pacote `AgendaPersonal-1.12.414-Pet-Roupa-Nas-Poses-Para-Revisar.agenda.json`, S
 Como na referência, a haste entra por baixo da faixa, as lentes passam na frente dela, a lente de lá fica atrás do focinho e a faixa da adulta sobe em arco, com pelo à vista entre as duas. A sombra dos óculos é calculada só onde existe pelo. A cor e o tecido da faixa continuam os do aplicativo, porque ela muda de tom no painel de cores.
 
 ## O que não mudou
-As ilustrações, a tela de brincar em 3D, preços, moedas, dado salvo, `professor.html`, `avaliacoes.html` e tudo fora do pet. Na pose original, de @@IG@@ camadas de roupa comparadas ponto a ponto com as da 1.12.413, mudam só as 35 da capivara com óculos ou, na adulta, com faixa. Os óculos do lobo e do gato são os mesmos.
+As ilustrações, a tela de brincar em 3D, preços, moedas, dado salvo, `professor.html`, `avaliacoes.html` e tudo fora do pet. Na pose original, de 576 camadas de roupa comparadas ponto a ponto com as da 1.12.413, mudam só as 35 da capivara com óculos ou, na adulta, com faixa. Os óculos do lobo e do gato são os mesmos.
 
 ## Carinho e toque
 Quando o lobo ou o gato **sentado** recebe um carinho ou um toque, o aplicativo troca a ilustração por instantes (1,5 e 1 segundo). A roupa troca junto. O carinho entra e sai esmaecendo, e o relógio dessa animação no Safari não coincide com o da página: com tempos iguais, a roupa chegava 26 ms atrasada. Por isso ela copia, a cada quadro, a opacidade do próprio desenho. Numa gravação da tela do motor do Safari, feita com um pacote anterior deste mesmo rascunho (esse trecho não mudou), a roupa mais apagada no meio da troca fica entre 51% e 55% (43% com 26 ms de lentidão simulada): não há quadro sem roupa.
@@ -46,7 +46,9 @@ Chromium com placa de vídeo simulada e motor do Safari no Linux, dados fictíci
 | 166 moldes: roupa sobre o corpo, sem tecido solto, tamanho parecido entre pelagens (`moldes`) | 12 de 12 | 12 de 12 | 12 de 12 |
 | 166 moldes: medalha e halter inteiros, ponta do cachecol (`pecas`) | 18 de 18 | 18 de 18 | 18 de 18 |
 | 166 moldes, quatro chapéus e óculos: sem pedaço solto nem sombra cortada (`acabamento`) | 6 de 6 | 6 de 6 | 6 de 6 |
-| Pose original igual à da 1.12.413, menos o óculos e a faixa da adulta (`igual`, 528 camadas) | 3 de 3 | 3 de 3 | 3 de 3 |
+| Lentes no olho, encostadas no focinho e nunca em cima dele (`lentes`) | 8 de 8 | 8 de 8 | 8 de 8 |
+| Capa até o contorno do lombo: capivara nas três poses e gato deitado, 57 variações (`capa`) | 2 de 2 | 2 de 2 | 2 de 2 |
+| Pose original igual à da 1.12.413, menos os óculos da capivara e a faixa da adulta (`igual`) | 3 de 3 | 3 de 3 | 3 de 3 |
 | Cartão, contas, versão anterior, carinho e aparelho sem WebGL (`pet-jogavel-412`) | 40 de 40 | 40 de 40 | 40 de 40 |
 | Jogo em 3D: pose, roupas, camada e professor (`pet-3d-413`) | 22 de 22 | 22 de 22 | 22 de 22 |
 | Motor do Safari: jogo inteiro nos três pets | 42 de 42 | 42 de 42 | 42 de 42 |
@@ -56,7 +58,9 @@ O restante do jogo em 3D, que não muda nesta versão, rodou uma vez: 180 de 180
 
 Obrigatórios do `CLAUDE.md` e do CI: verificador (só os três blocos autorizados mudam), autoteste 46 de 46, mecanismo real 298 verificações, oficiais Android 18 de 18, sincronização 33 de 33, funcionalidades (0 falhas, 2 avisos que já existiam), inicialização do aluno, raiz, manifesto e inventário, todos aprovados.
 
-Uma tentativa da rodada 1 foi descartada por erro meu de chamada: oito processos ao mesmo tempo em quatro núcleos. Nela, no motor do Safari, o lobo do jogo em 3D não acordou dentro do prazo do teste (13 de 14); com carga normal, passou em todas. As partes afetadas foram refeitas.
+São 359 verificações por rodada. Na rodada 1, a prova `acabamento` reprovou a capivara e o lobo na primeira passada: contava como corte reto o ponto em que a sombra dos óculos acaba no focinho. Vi os pontos ampliados, a sombra estava certa e a prova foi corrigida (ver “Provas que mudaram”). O pacote não mudou, e `acabamento` foi refeita nas três espécies. As rodadas 2 e 3 correram inteiras com a prova final.
+
+A capa do lobo, a do gato nas outras poses e a do carinho foram conferidas só no olho, nas folhas com as 166 variações.
 
 ## O que ficou
 1. Nos primeiros 2 a 3 segundos depois de vestir uma peça, um carinho no lobo ou no gato sentado ainda pode mostrar o desenho sem ela: as camadas do gesto são feitas depois da camada da pose.
