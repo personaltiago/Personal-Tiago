@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 28/12/2026 (Claude) · Pet: fim de tarde e três ambientes novos (Praia, Neve e Outono) — SÓ NA DEMONSTRAÇÃO
+
+- **Pedido do Tiago:** “pode montar o modo fim de tarde na demonstração pode montar alguns cenários novos também”. **Nenhuma versão nova:** não há pacote, PR, assinatura nem publicação para alunos. A referência continua 1.12.415/521.
+- **Fim de tarde:** botão no painel da demonstração. A ilustração não é alterada; a luz vai por cima, como na noite do abajur. O sol fica atrás do pet, o contorno do pelo doura, as orelhas acendem e a sombra vem comprida para a frente. Vale em oito lugares; no Luar, que já é noite, e no Estúdio não muda nada. Com o abajur aceso é noite. Casinhas compradas ficam na contraluz e fazem sombra comprida.
+- **Ambientes novos:** Praia, Neve e Outono, modelados e renderizados aqui, sem imagem de fora (`tools/pets-3d/arte/ambientes/`). Cada chão responde de um jeito: areia salta das patas, neve cai e a pata afunda um pouco, folhas caem e voam. Não estão à venda nem na lista de ambientes do pet: só o painel os abre.
+- **Imagem:** `equipe/relatorios/2026-12-28-claude-pet-tarde-e-ambientes.webp`.
+- **Arquivos:** `tools/pets-3d/motor/{cisco,corpo,lugar,palco}.js`, `demo/{pagina.html,monta.cjs}`, `demo/miniaturas/`, `dados/ambientes/`, `arte/ambientes/`, `prova/tarde.cjs` (nova); `prova/{acaso,artes,casinha,encaixe,mao,salto}.cjs` e `prova/webkit.py` passam a cobrir os lugares novos. `dados/pet-jogo-runtime.b85` e `cenarios.json` **não** mudaram: nada disto entra no aplicativo sem refazer o b85.
+- **Se for para o aplicativo:** os três ambientes pesam 0,42 MB em imagem, cerca de 0,57 MB dentro do pacote, e a folga do pacote era de 0,32 MB. Praia e Neve juntas cabem (0,28 MB); o Outono, sozinho, pede 0,29 MB. Para os três, é preciso comprimir mais ou abrir espaço. Preço de loja: decisão do Tiago.
+- **Testes:** em andamento; os números entram aqui ao terminar.
+
 ## 28/12/2026 (Claude) · Pet: grama que voa, vaga-lumes e luz nas orelhas — SÓ NA DEMONSTRAÇÃO
 
 - **Pedido do Tiago:** “pode montar as partículas e a luz nas orelhas na demonstração”. **Nenhuma versão nova:** não há pacote, PR, assinatura nem publicação. O aplicativo instalado e o site dos alunos não mudam. A referência continua 1.12.415/521.
