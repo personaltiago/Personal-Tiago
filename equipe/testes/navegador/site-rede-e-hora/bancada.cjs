@@ -151,6 +151,7 @@ async function bancada(pasta) {
 
 // Roda as situações em paralelo, cada uma na própria bancada, e termina com o placar. Google só aparece em "fora" por hábito do Chromium.
 async function rodar(situacoes, juntas = 4) {
+  if (!situacoes.length) { console.log('REPROVADO: nenhuma situação com esse nome'); process.exit(1); }
   await ligarEmulador(); const fila = [...situacoes];
   try {
     await Promise.all(Array.from({length: juntas}, async () => { for (let f; (f = fila.shift());) { try { await f(); } catch (x) { ver(f.name + ' terminou', false, x.message); } } }));

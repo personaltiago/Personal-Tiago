@@ -11,6 +11,8 @@
 //  - Bloqueou pela data errada do celular e o servidor desmentiu: o treino guardado no aparelho volta na hora.
 // Com a data do celular certa, nada muda na tela. O atraso marcado pelo professor e o aluno arquivado continuam valendo, com ou sem
 // internet: não dependem de data.
+// Desligar, se um dia precisar: LIGADO = false e publicar de novo. Volta a valer a data do celular.
+const LIGADO = true;
 
 const initialize = function initialize(win) {
   'use strict';
@@ -60,5 +62,5 @@ const initialize = function initialize(win) {
   win.APSiteHora = Object.freeze({agora, receber});
 };
 
-const BLOCO_HORA = '<script id="ap-site-aluno-hora">(' + initialize.toString() + ')(window);</script>';
-module.exports = {initialize, BLOCO_HORA};
+const BLOCO_HORA = LIGADO ? '<script id="ap-site-aluno-hora">(' + initialize.toString() + ')(window);</script>' : '';
+module.exports = {initialize, BLOCO_HORA, LIGADO};

@@ -17,7 +17,7 @@ Rascunho. Nada foi mesclado, publicado, assinado nem mudado no Firebase. Nenhum 
 - Conta nova exige 8 ou mais caracteres, com maiúscula e minúscula, a mesma política que já está no Firebase. A regra fica escrita embaixo do campo. Quem já tem conta continua entrando com a senha que usa, mesmo mais curta.
 
 ## Por que um PR só
-As três mudanças do site entram na mesma montagem (`montar.cjs`) e vão ao ar na mesma publicação. O cadastro está junto porque os testes que o protegem ficam neste repositório e as duas cópias precisam continuar iguais. Além disso, esta sessão só pode enviar para uma branch por repositório. Cada assunto tem o próprio commit e sai sozinho, se for o caso.
+As três mudanças do site entram na mesma montagem (`montar.cjs`) e vão ao ar na mesma publicação. O cadastro está junto porque os testes que o protegem ficam neste repositório e as duas cópias precisam continuar iguais. Além disso, esta sessão só pode enviar para uma branch por repositório. Cada assunto tem o próprio commit e pode sair sem levar os outros: ver “Reverter”, no fim.
 
 ## O que não muda
 Pacote, APK, regras do Firestore, descanso, cronômetros, alarmes, notificações, dados de alunos, mascotes e a tela de entrada. O atraso marcado pelo professor e o aluno arquivado continuam bloqueando, com ou sem internet. O `indice` do `versao.json` é o mesmo do que está no ar: ninguém recebe aviso falso de “Nova versão”.
@@ -59,4 +59,6 @@ Só leitura: cabeçalhos e arquivos públicos do site e do cadastro, política d
 3. Actions → “Publicar site do aluno”, versão `1.12.418`, repetindo em “notas” o texto que já está no `/api/manifest`. Cada aluno baixa a página principal de novo, 2,3 MB, uma vez.
 4. Firebase → Authentication → Configurações → Política de senha → exigir aplicação, **sem** “Forçar upgrade no login”.
 
-**Reverter:** só o sem internet, `LIGADO = false` em `sem-internet.cjs` e publicar de novo; o resto, desfazer o commit do assunto e publicar de novo. Não apagar o `/sw.js` sem passar pelo `LIGADO = false`: os celulares ficariam com a cópia.
+**Reverter**, um assunto de cada vez:
+- **Sem internet** ou **hora do servidor:** `LIGADO = false` em `sem-internet.cjs` ou em `hora-certa.cjs`, e publicar de novo. Não usar `git revert` nesses dois: mexem em linhas vizinhas do `montar.cjs` e dá conflito. Não apagar o `/sw.js`: sem o `LIGADO = false`, os celulares ficariam com a cópia.
+- **Desvio antigo** e **cadastro:** desfazer o commit do assunto. No cadastro, se a exigência já estiver ligada no Firebase, desligar antes. O desvio só volta a servir se aquele servidor ainda existir.

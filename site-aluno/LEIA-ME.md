@@ -35,7 +35,7 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   ser o que se apaga dos celulares na abertura seguinte. Não apague o arquivo: os celulares que já têm a cópia continuariam com ela.
 - Vencimento da mensalidade pela hora do servidor (29/12/2026): `hora-certa.cjs`, bloco `ap-site-aluno-hora`. O app decide o atraso pela data
   do celular; no site, passa a valer a hora que vem na resposta do `/versao.json`. Sem internet, vale a do celular, mas nunca antes da
-  última hora que o servidor informou.
+  última hora que o servidor informou. **Desligar:** `LIGADO = false` no arquivo e publicar de novo.
 - Testes das duas em `equipe/testes/navegador/site-rede-e-hora/` (site montado, SDK do Firebase e regras de verdade, no emulador; login e
   dados fictícios): `sem-internet-chrome.cjs`, `hora-certa-chrome.cjs` e, no motor do Safari, `sem-internet-webkit.py`. Os dois primeiros
   rodam no CI (`verificar-seguranca.yml`). Os dois blocos se apoiam em nomes do pacote (`APloadFirebase`, `APBilling`,
