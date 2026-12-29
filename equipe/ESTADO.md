@@ -16,6 +16,15 @@
 - **Peso:** os alunos baixam o pet de novo, uma vez, uns 12 MB cada. O limite gratuito do Firebase é de 10 GB por mês; o uso atual só aparece no console e **não foi conferido**.
 - **Instalar no aparelho do Tiago:** backup → Mais → Atualizações → Importar pacote completo → conferir 1.12.419. **Reverter:** “Restaurar versão anterior”. **Alunos:** Actions → “Publicar site do aluno” com `1.12.418`.
 
+## 29/12/2026 (Claude) · Política de privacidade definitiva, domínio antigo e busca por chaves
+
+- **Pedido do Tiago:** “seguir pra política de privacidade”. Aproveita os rascunhos #390 e #8 do cadastro (ChatGPT), com a autoria preservada, no lugar da “Proposta de 28 de novembro” que está no ar. **Só passa a valer quando os dois PRs forem mesclados por ele.**
+- **Ajustes sobre o texto do ChatGPT:** caminho Perfil → “Excluir conta”; o que a exclusão apaga; vídeos do YouTube e do TikTok; ausência de rastreador próprio (conferida no site e no cadastro no ar). A frase sobre a autorização na anamnese foi mantida, em redação mais curta: o Tiago enviou o arquivo da ficha, que exige marcar a autorização de uso dos dados, inclusive de saúde, e a do responsável para menor de 18 anos.
+- **Recolhida, a pedido do Tiago** (“não vai ficar com esse textão enorme”): resumo e botão do WhatsApp à vista; os seis assuntos abrem com um toque, sem script. No celular de 390 px, de 4.150 para 1.152 px de altura. Conferido só o arquivo da anamnese enviado por ele, não a página publicada.
+- **Domínio antigo:** o Tiago removeu `agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site` dos domínios autorizados do login. Conferido pela consulta pública do Firebase: restam `localhost`, `firebaseapp.com` e `web.app`. Depois disso ele entrou com o Google em aba anônima no Android dele. Para reverter: Adicionar domínio, com o mesmo endereço.
+- **Chaves vazadas:** varridos os 1.552 commits dos dois repositórios públicos, todas as branches e PRs, por dentro dos ZIPs, e os APKs 1.204 e 1.217. Nenhuma chave privada, token, conta de serviço ou senha real; só as chaves web do Firebase, públicas por natureza. Telefones, e-mails e CPFs em arquivos de texto são de teste. Limites: formatos conhecidos; logs e artefatos do Actions não foram vistos.
+- **Junto neste PR por serem registros da mesma lista de segurança.** Nenhum pacote, regra, conta ou configuração foi alterado por este PR.
+
 ## 29/12/2026 (Claude) · Passo a passo para atender pedido de exclusão
 
 - **Pedido do Tiago:** “continue resolvendo os outros b.o.s”, com o iPhone para mais tarde. Escolhido este porque o aluno já pode pedir a exclusão pelo app.
@@ -204,6 +213,12 @@
 - **Alunos: nada mudou.** O site deles continua na 1.12.402.
 - **Falta validar no aparelho:** afastar com dois dedos, trocar a casinha no Quintal e fluidez. iPhone, nunca testado.
 - Só registro: nenhum arquivo de conteúdo nem do Android muda.
+
+## 27/12/2026 · Privacidade no cadastro e atendimento de solicitações (rascunho)
+
+- Política, termos, estilos e link no cadastro. Mesmos textos propostos para a distribuição. A ficha de anamnese é um PR independente no repositório do formulário. Contato já divulgado pelo profissional. Sem scripts novos nas páginas públicas.
+- Matriz de operações, critérios e procedimento em [LGPD](seguranca/LGPD.md). Conferência administrativa de leitura para detectar pendências de exclusão e login, com o motor existente. Sem escrita no Firebase, sem consultar alunos, sem mudança de regras, de APK, de pacote, de blocos ap-* ou de sequência. Referência do manifesto consultada 1.12.412, canônico registrado 1.12.411.
+- 37 testes locais de exclusão, administração e conferência com dados sintéticos. Chromium com Firebase simulado para cadastro, CSP, política, termos e backup. Links e largura de 320 a 1280 px. Sem teste físico ou de produção. Aguardar CI e decisões de guarda antes de integrar. Sem publicação. Reversão por reversão do commit web e da ferramenta, sem restauração de dados.
 
 ## 26/12/2026 (Claude) · Pet em 3D: casinha no canto e mais espaço, no mesmo rascunho da 1.12.413/519 (para revisar)
 
