@@ -1,10 +1,11 @@
 # Agenda Personal — ESTADO
 
-## 29/12/2026 (Claude) · “Excluir conta” no Perfil do aluno (em rascunho, não publicado)
+## 29/12/2026 (Claude) · “Excluir conta” no Perfil do aluno (no ar desde 29/12)
 
 - **Pedido do Tiago:** “preparar o botão de pedir exclusão”, em penúltimo, com aviso de que é permanente e uma segunda pergunta.
 - **Site do aluno** (`site-aluno/excluir-conta.cjs`): depois de dois avisos, abre o WhatsApp do professor com o pedido escrito. **Não apaga nada**; quem apaga é o professor, pela exclusão definitiva.
-- **Nenhum pacote novo.** A referência continua 1.12.418/524 e o canônico também. Depois de aprovado, basta republicar a `1.12.418`.
+- **No ar:** “pode mesclar o 409 e publicar o site do aluno”. #409 (merge `869e62d`), “Publicar site do aluno” com `1.12.418`, execução 52552211187. A página no ar é igual, byte a byte, à testada.
+- **Nenhum pacote novo.** A referência continua 1.12.418/524 e o canônico também.
 - **Testes:** excluir conta 17 de 17 (nova, no CI), continuar conectado 41 de 41, sem internet 41 de 41, hora 27 de 27. **Nenhum aparelho testado.**
 - **Limites, pendências e reverter:** `equipe/relatorios/2026-12-29-claude-excluir-conta.md`.
 

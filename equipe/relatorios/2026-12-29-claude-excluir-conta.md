@@ -2,7 +2,10 @@
 
 ![Perfil com “Excluir conta” em penúltimo, primeiro aviso, segundo aviso e o recado depois de abrir o WhatsApp](2026-12-29-claude-excluir-conta.webp)
 
-**Em rascunho, nada publicado.** Nenhum pacote novo: a referência continua 1.12.418/524. Muda só a montagem do site do aluno.
+**No ar desde 29/12/2026**, a pedido do Tiago (“pode mesclar o 409 e publicar o site do aluno”). Nenhum pacote novo: a referência continua 1.12.418/524. Muda só a montagem do site do aluno.
+
+## Publicação
+#409, merge `869e62d`, “Publicar site do aluno” com `1.12.418`, execução 52552211187. Conferido no ar: `index.html` com SHA-256 `7b4c7a8a8fb7e7138dadce1795cd44fc112179b5b1c8425dc4b74b1c28173405`, igual ao do ensaio; `cadastro.html`, `avaliacoes.html`, `sw.js`, ícones e manifesto do app também iguais; `professor.html` responde 404. No site real, sem entrar em conta: a opção está em penúltimo e não há erro. A publicação saiu sem o campo “notas”, então o texto da versão em `/api/manifest` voltou ao resumo do próprio pacote.
 
 ## O que o Tiago pediu
 “preparar o botão de pedir exclusão”, em penúltimo e discreto, com um aviso em letras grandes de que é permanente e sem recuperação, e, ao confirmar, outra mensagem perguntando se tem certeza.
