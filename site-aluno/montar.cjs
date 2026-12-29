@@ -12,6 +12,7 @@ const { GUIA_IPHONE } = require('./instalar-iphone.cjs');
 const { BLOCO_HORA } = require('./hora-certa.cjs');
 const { BLOCO_SEM_INTERNET, SERVICO } = require('./sem-internet.cjs');
 const { BLOCO_CONECTADO } = require('./fica-conectado.cjs');
+const { aplicarExcluirConta, BLOCO_EXCLUIR } = require('./excluir-conta.cjs');
 
 const BLOCO = `<style id="ap-site-aluno-entrada-css">
 .screen .choices,.screen .divider{display:none!important}
@@ -298,7 +299,7 @@ function montar(pacotePath, saida) {
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
   fs.mkdirSync(saida, {recursive: true});
   const indice = require('node:crypto').createHash('sha256').update(html).digest('hex');
-  let saidaHtml = html.slice(0, fim) + BLOCO + BLOCO_HORA + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
+  let saidaHtml = html.slice(0, fim) + BLOCO + BLOCO_HORA + BLOCO_EXCLUIR + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
   // A tela de instalar vem logo depois do manifesto e dos ícones: antes do primeiro desenho, e sem deixar de fora o que o celular lê
   // para instalar.
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
@@ -306,6 +307,8 @@ function montar(pacotePath, saida) {
   // Abrir sem internet (sem-internet.cjs): depois da tela de instalar, que deixa o resto do arquivo de fora no navegador comum. Assim só
   // roda no app instalado. Precisa vir antes do login, que começa no meio da página. Continuar conectado (fica-conectado.cjs): idem.
   saidaHtml = saidaHtml.replace(head[0], () => head[0] + INSTALAVEL + BLOCO_INSTALAR + BLOCO_SEM_INTERNET + BLOCO_CONECTADO);
+  // "Excluir conta" no Perfil (excluir-conta.cjs).
+  saidaHtml = aplicarExcluirConta(saidaHtml);
   fs.writeFileSync(path.join(saida, 'index.html'), saidaHtml);
   fs.writeFileSync(path.join(saida, 'sw.js'), SERVICO);
   // O mascote do aluno (arte, casas, gestos) e a avaliação física são lidos de cadastro.html e avaliacoes.html ao lado do index

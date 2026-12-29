@@ -42,6 +42,9 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
 - Vencimento da mensalidade pela hora do servidor (29/12/2026): `hora-certa.cjs`, bloco `ap-site-aluno-hora`. O app decide o atraso pela data
   do celular; no site, passa a valer a hora que vem na resposta do `/versao.json`. Sem internet, vale a do celular, mas nunca antes da
   última hora que o servidor informou. **Desligar:** `LIGADO = false` no arquivo e publicar de novo.
+- “Excluir conta” no Perfil (29/12/2026): `excluir-conta.cjs`, bloco `ap-site-aluno-excluir`. Penúltima opção. Depois de dois avisos, abre o
+  WhatsApp do professor (`area.trainer.whatsapp`) com o pedido escrito; não apaga nada. `montar.cjs` para se “Sair da conta” mudar de lugar
+  no pacote. Teste: `excluir-conta-chrome.cjs`, na pasta do item abaixo, também no CI.
 - Testes das três em `equipe/testes/navegador/site-rede-e-hora/` (site montado, SDK do Firebase e regras de verdade, no emulador; login e
   dados fictícios): `fica-conectado-chrome.cjs`, `sem-internet-chrome.cjs`, `hora-certa-chrome.cjs` e, no motor do Safari,
   `sem-internet-webkit.py`. Os três primeiros rodam no CI (`verificar-seguranca.yml`). Os blocos se apoiam em nomes do pacote
