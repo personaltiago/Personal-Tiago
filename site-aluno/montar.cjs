@@ -11,6 +11,7 @@ const { aplicarAlarmeDescanso } = require('./descanso-alarme.cjs');
 const { GUIA_IPHONE } = require('./instalar-iphone.cjs');
 const { BLOCO_HORA } = require('./hora-certa.cjs');
 const { BLOCO_SEM_INTERNET, SERVICO } = require('./sem-internet.cjs');
+const { BLOCO_CONECTADO } = require('./fica-conectado.cjs');
 
 const BLOCO = `<style id="ap-site-aluno-entrada-css">
 .screen .choices,.screen .divider{display:none!important}
@@ -303,8 +304,8 @@ function montar(pacotePath, saida) {
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
   if (!head) throw new Error('index.html sem <head>');
   // Abrir sem internet (sem-internet.cjs): depois da tela de instalar, que deixa o resto do arquivo de fora no navegador comum. Assim só
-  // roda no app instalado. Precisa vir antes do login, que começa no meio da página.
-  saidaHtml = saidaHtml.replace(head[0], () => head[0] + INSTALAVEL + BLOCO_INSTALAR + BLOCO_SEM_INTERNET);
+  // roda no app instalado. Precisa vir antes do login, que começa no meio da página. Continuar conectado (fica-conectado.cjs): idem.
+  saidaHtml = saidaHtml.replace(head[0], () => head[0] + INSTALAVEL + BLOCO_INSTALAR + BLOCO_SEM_INTERNET + BLOCO_CONECTADO);
   fs.writeFileSync(path.join(saida, 'index.html'), saidaHtml);
   fs.writeFileSync(path.join(saida, 'sw.js'), SERVICO);
   // O mascote do aluno (arte, casas, gestos) e a avaliação física são lidos de cadastro.html e avaliacoes.html ao lado do index

@@ -31,16 +31,22 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   instalado abre pela cópia da página, entra com o cadastro lido na última vez e mostra o treino guardado, com o aviso “Treino salvo neste
   aparelho. Aguardando conexão.”. O treino feito assim vai para o professor quando a rede volta. Com internet vale sempre o servidor: a
   página vem da rede primeiro, e aluno desligado ou excluído sai quando ela volta. Banco fora do ar e cota do dia esgotada também não tiram
-  mais o aluno do app: ele treina com a cópia e o app volta a perguntar a cada minuto. Depende de o aluno ter entrado com “Manter conectado”
-  marcado e aberto o app com internet uma vez depois da publicação. **Desligar:** `LIGADO = false` e publicar de novo; o `/sw.js` passa a
-  ser o que se apaga dos celulares na abertura seguinte. Não apague o arquivo: os celulares que já têm a cópia continuariam com ela.
+  mais o aluno do app: ele treina com a cópia e o app volta a perguntar a cada minuto. Depende de o aluno estar conectado
+  (próximo item) e ter aberto o app com internet uma vez depois da publicação. **Desligar:** `LIGADO = false` e publicar de novo; o
+  `/sw.js` passa a ser o que se apaga dos celulares na abertura seguinte. Não apague o arquivo: os celulares que já têm a cópia continuariam com ela.
+- Continuar conectado (29/12/2026): `fica-conectado.cjs`, bloco `ap-site-aluno-conectado`, no `<head>`. “Lembrar de mim” vem marcada. O
+  botão do Google usa a mesma caixinha, sem mostrá-la, então quem entra por ele também continua conectado. A escolha é uma só por celular e
+  vale para as duas entradas; para sair, Perfil → “Sair da conta”. Quem já usava o app entra mais uma vez e fica. A conta do professor não
+  fica guardada no app do aluno, com a caixinha marcada ou não. **Desligar:** `LIGADO = false` e publicar de novo. Não tire o bloco: o motivo
+  está no arquivo.
 - Vencimento da mensalidade pela hora do servidor (29/12/2026): `hora-certa.cjs`, bloco `ap-site-aluno-hora`. O app decide o atraso pela data
   do celular; no site, passa a valer a hora que vem na resposta do `/versao.json`. Sem internet, vale a do celular, mas nunca antes da
   última hora que o servidor informou. **Desligar:** `LIGADO = false` no arquivo e publicar de novo.
-- Testes das duas em `equipe/testes/navegador/site-rede-e-hora/` (site montado, SDK do Firebase e regras de verdade, no emulador; login e
-  dados fictícios): `sem-internet-chrome.cjs`, `hora-certa-chrome.cjs` e, no motor do Safari, `sem-internet-webkit.py`. Os dois primeiros
-  rodam no CI (`verificar-seguranca.yml`). Os dois blocos se apoiam em nomes do pacote (`APloadFirebase`, `APBilling`,
-  `usuarios/{uid}/treinos/atual`): se um pacote novo mudar a entrada do aluno, são estes testes que acusam.
+- Testes das três em `equipe/testes/navegador/site-rede-e-hora/` (site montado, SDK do Firebase e regras de verdade, no emulador; login e
+  dados fictícios): `fica-conectado-chrome.cjs`, `sem-internet-chrome.cjs`, `hora-certa-chrome.cjs` e, no motor do Safari,
+  `sem-internet-webkit.py`. Os três primeiros rodam no CI (`verificar-seguranca.yml`). Os blocos se apoiam em nomes do pacote
+  (`APloadFirebase`, `APBilling`, `APaccounts`, `agenda_remember_login_v1`, `usuarios/{uid}/treinos/atual`): se um pacote novo mudar a
+  entrada do aluno, são estes testes que acusam.
 - Ainda não feito: publicação pelo APK, tela acesa no treino e as adaptações
   web do site atual (login, Firebase, descanso).
 
