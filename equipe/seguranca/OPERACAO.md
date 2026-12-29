@@ -23,7 +23,7 @@ Conferido em 29/12/2026, só leitura, no endereço público da política: 8 a 40
 Ordem, para ninguém ficar sem entender a recusa:
 
 1. Mesclar o cadastro novo no `agenda-personal-distribuicao` e conferir no ar que a regra aparece embaixo do campo da senha.
-2. Firebase > Authentication > Configurações > Política de senha > “Exigir aplicação”. **Não marcar “Forçar upgrade no login”**: isso impediria de entrar quem tem senha antiga até trocar.
+2. Firebase > Authentication > Configurações > Política de senha: escolher o modo que **exige** (“Require”), no lugar do que só avisa (“Notify”). **Não marcar a troca forçada no login** (“Force upgrade on sign-in”): quem tem senha antiga ficaria sem entrar até trocar. Os nomes em inglês são os da [documentação](https://docs.cloud.google.com/identity-platform/docs/password-policy); em português podem variar.
 
 O cadastro que vem dentro do aplicativo (`cadastro.html` do pacote, aberto por `?cadastro=1`) ainda diz “Mínimo de 6 caracteres” e, com a exigência ligada, mostraria a recusa em inglês. O link que o professor envia não passa por ele. Corrigir na próxima versão de conteúdo.
 

@@ -59,7 +59,7 @@ Só leitura: cabeçalhos e arquivos públicos do site e do cadastro, política d
 1. Mesclar o PR do `agenda-personal-distribuicao`: o cadastro vai ao ar em cerca de um minuto.
 2. Mesclar este PR.
 3. Actions → “Publicar site do aluno”, versão `1.12.418`, repetindo em “notas” o texto que já está no `/api/manifest`. Cada aluno baixa a página principal de novo, 2,3 MB, uma vez.
-4. Firebase → Authentication → Configurações → Política de senha → exigir aplicação, **sem** “Forçar upgrade no login”.
+4. Firebase → Authentication → Configurações → Política de senha → modo que exige (“Require”), **sem** a troca forçada no login (“Force upgrade on sign-in”).
 
 **Reverter**, um assunto de cada vez:
 - **Sem internet** ou **hora do servidor:** `LIGADO = false` em `sem-internet.cjs` ou em `hora-certa.cjs`, e publicar de novo. Não usar `git revert` nesses dois: mexem em linhas vizinhas do `montar.cjs` e dá conflito. Não apagar o `/sw.js`: sem o `LIGADO = false`, os celulares ficariam com a cópia.
