@@ -1,1 +1,28 @@
 :root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;color:#f4f0f7;background:#101015;line-height:1.65;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:800px;margin:auto;padding:40px 22px 64px}.brand{font-size:.8rem;letter-spacing:.12em;font-weight:700;color:#e9c2ff;text-decoration:none}h1{font-size:clamp(2rem,7vw,2.8rem);line-height:1.15;letter-spacing:-.025em;margin:26px 0 16px}h2{font-size:1.25rem;margin:32px 0 12px}p,li{color:#d2cbd9}a{color:#e0adff;text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #efcaff;outline-offset:4px}.lead{font-size:1.1rem}.card{padding:22px;border:1px solid #48404e;border-radius:16px;background:#1b1821;margin:24px 0}label{display:block;font-weight:700;margin:18px 0 6px}input,select,button{font:inherit;border:1px solid #61546e;border-radius:9px;padding:12px;max-width:100%;width:100%;background:#100e15;color:#fff}input[type=file]{white-space:normal}button{cursor:pointer;background:#77389d;font-weight:700;margin-top:22px;min-height:48px}button:disabled{opacity:.6;cursor:wait}small{font-size:.875rem;color:#c3b8cc}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}[hidden]{display:none!important}code{overflow-wrap:anywhere}#backup-status{min-height:1.6em}section{margin-top:28px}@media(max-width:420px){main{padding:28px 18px 48px}.card{padding:16px}}
+
+.dados{max-width:740px;overflow-wrap:anywhere}
+.dados h1{font-size:clamp(1.78rem,7vw,2.6rem)}
+.dados .lead{margin-bottom:22px}
+.dados .atendimento{border-color:#644778;background:#201929}
+.atendimento h2{margin:0}
+.atendimento p{margin:10px 0 16px}
+.atendimento p:last-child{margin-bottom:0;font-size:.93rem}
+.dados .contato{display:inline-block;font-weight:700;text-decoration:none;background:#dcb4ff;color:#240e34;padding:12px 18px;border-radius:12px;text-align:center}
+.dados .contato:hover{background:#eddaff}
+.dados .telefone{font-size:.9rem;color:#e8d8f2;margin:8px 0 16px}
+.dados dt{font-weight:bold;color:#edd4ff;margin-top:18px}
+.dados dd{margin:3px 0 0;color:#d2cbd9}
+.dados nav{border-top:1px solid #48404e;padding-top:18px}
+.dados nav a{padding:7px 0}
+@media(max-width:480px){.dados .contato{width:100%;padding:12px 8px}.dados nav{gap:6px 20px}.dados .telefone{text-align:center}}
+.dados .itens{border-top:1px solid #48404e}
+.dados details{border-bottom:1px solid #48404e}
+.dados summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 2px;font-weight:700;line-height:1.35;color:#f4f0f7;cursor:pointer;list-style:none}
+.dados summary::-webkit-details-marker{display:none}
+.dados summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid #dcb4ff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dados details[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.dados summary:focus-visible{outline:3px solid #efcaff;outline-offset:2px;border-radius:6px}
+.dados .texto{padding:0 2px 18px}
+.dados .texto>:first-child,.dados .texto dt:first-child{margin-top:0}
+.dados .texto>:last-child{margin-bottom:0}
+.dados .itens+nav{border-top:0}
