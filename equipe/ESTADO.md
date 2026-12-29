@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Trava da `main` com o teste de chaves, e App Check adiado
+
+- **Trava:** o Tiago incluiu `credenciais` nas verificações obrigatórias da regra “Proteger main”; `regressao` e `fumaca` já eram exigidas. Conferido pela API. Para reverter: Settings → Rules → Proteger main → tirar `credenciais`.
+- **App Check: recomendação de não ligar agora.** O ganho é pequeno (o aluno só entra depois de aprovado, as regras separam os dados e o Firebase limita a 100 contas novas por hora por IP). O risco é bloquear quem é legítimo: exigiria mudar o site, o cadastro e a ponte que fala com o Firestore direto por REST, além de um APK novo com Play Integrity ajustado para app fora da Play Store.
+- **Reavaliar se:** aparecer cadastro falso em quantidade, o uso do Firebase subir sem explicação ou o app for para a Play Store. Nesse caso, primeiro enviar os tokens e medir; só depois exigir.
+- Nenhum pacote, site, regra do Firestore ou conta foi alterado.
+
 ## 29/12/2026 (Claude) · Pet com som no Brincar, e toques seguidos corrigidos (1.12.419/525, assinada e publicada para os alunos)
 
 - **Pedido do Tiago:** “O pessoal tá pedindo som barulho ambiente colocar um botão pra desligar” e “E o pet fazer som”. Depois da 4ª versão na demonstração: “Pode mesclar e pode mandar para os alunos tá tudo aprovado só uma coisa quando a gente fica batendo nela ela meio que faz o barulho de bravo e depois ela para mente buga […] enquanto fica dando toque bater nela tem que comprar fazer no som de bravo enquanto ficar fazendo carinho um barulho de carinho”. Entendido como aprovação do som e autorização do que **esta** versão precisa para chegar aos alunos: mesclar, assinar, registrar e publicar no site do aluno. Não cobre APK, professor nem outro PR.
