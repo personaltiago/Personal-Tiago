@@ -13,6 +13,7 @@ for v in ('http_proxy', 'https_proxy', 'all_proxy', 'HTTP_PROXY', 'HTTPS_PROXY',
     os.environ.pop(v, None)
 os.environ.setdefault('WEBKIT_DISABLE_DMABUF_RENDERER', '1')
 os.environ.setdefault('LIBGL_ALWAYS_SOFTWARE', '1')
+os.environ.setdefault('GALLIUM_OVERRIDE_CPU_CAPS', 'sse4.1')  # a placa simulada (llvmpipe) derruba a página em máquina virtual que anuncia AVX e não o aceita
 os.environ.setdefault('GTK_A11Y', 'none')
 import gi
 gi.require_version('Gtk', '3.0'); gi.require_version('WebKit2', '4.1')

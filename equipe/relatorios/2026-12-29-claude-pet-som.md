@@ -51,9 +51,26 @@ Tudo em navegador, com dados fictícios, placa de vídeo e dedo simulados. **Nen
 | Classificador de sons | 23 de 23 |
 | Comportamento sem navegador: vida própria 15.948, comandos 67.287, comida 1.530, bola 720, gaveta 5.896, tudo misturado 1.773, cantos do gramado 40.320 | todas certas |
 | Casinhas sem navegador | 11.690 de 11.691 |
-| Motor do Safari, gestos da demonstração e provas antigas do pet no aplicativo | em andamento |
+| Motor do Safari na demonstração, três pets | 78 de 78 (a capivara, só na terceira tentativa; abaixo) |
+| Gestos na demonstração, sete partes, três pets: toque, carinho, comandos, vida própria, abajur, bola, comida, casinhas e roupas | 347 de 349 (abaixo) |
+| Demonstração: loja, roupas, casinhas, telas, trocas de pet, quedas, celular girado e sem internet | 346 de 346 |
+| Bola na mão e arremesso, três pets (`mao.cjs`) | 270 de 270 |
+| Nada pula de um quadro para o outro, três pets, dez partidas cada (`salto.cjs`) | 39 de 39 |
+| Jogadas ao acaso, nove partidas de sessenta (`acaso.cjs`) | 909 de 909 |
+| O X de cada gaveta, em onze telas (`fechar.cjs`) | 132 de 132 |
+| Pet no aplicativo: corpos, passeio, Brincar, chamados, roupas, memória e professor (`pet-3d-413/`) | 202 de 202 |
+| Pet no aplicativo, motor do Safari, três pets (`pet-3d-webkit.py`) | 42 de 42 |
+| Praia, Neve, Outono, sol, loja e volta para a versão anterior, no aplicativo (`pet-cenarios-418/`) | 111 de 112 (abaixo) |
+| Poses e roupas do cartão, toque e carinho nele (`pet-poses-414/`) | 192 de 192 |
+| Primeira prova do Brincar (`pet-jogavel-412/`) | 77 de 79 (abaixo) |
 
-**A que reprovou** nas casinhas é conhecida desde a 1.12.418 e se repete igual com o motor dela: depois de comer, num dos sorteios, a capivara filhote emenda 14 descansos (deita, dorme, senta, olha, se espreguiça) e só volta a andar aos 224 segundos; a prova espera até 140. Não é o travamento que o Tiago relatou.
+### O que reprovou, e por quê
+Nenhuma prova foi afrouxada. Quatro delas conheciam quatro botões na cena e agora exigem também o quinto, o do som: presente, sem texto e sem nada por cima.
+- **Casinhas sem navegador (uma).** É conhecida desde a 1.12.418 e se repete igual com o motor dela: depois de comer, num dos sorteios, a capivara filhote emenda 14 descansos (deita, dorme, senta, olha, se espreguiça) e só volta a andar aos 224 segundos; a prova espera até 140. Não é o travamento que o Tiago relatou.
+- **Gestos (duas, da mesma causa).** No Quintal, “toque no gramado chama” e “segue o dedo” com a capivara adolescente. A prova escolhe o ponto com a câmera ainda andando atrás do pet; às vezes a casinha pintada desliza para baixo do dedo antes do toque, e ele entra nela, que é o certo. Flagrado com um diário dos toques. A 1.12.418 reprova igual, no mesmo ponto: 1 em 4 voltas, contra 3 em 5 aqui, na mesma máquina ocupada. Falta corrigir a prova para esperar a câmera.
+- **Motor do Safari, capivara.** Passou do limite de 70 segundos do passo da casinha nas duas vezes em que dividiu a máquina com outros navegadores. Sozinha, 26 de 26; nesse passo, o pet entra e dorme em 21 segundos.
+- **Neve no aplicativo (uma).** “Tocou de novo no sol: volta ao dia”. Com três navegadores dividindo a máquina, a luz ainda estava voltando na hora da medida. Sozinha, 18 de 18 nas três repetições, e a 1.12.418 também. Como o som nasce no primeiro toque, medi o quanto ele pesa ali: 30 a 46 ms a mais, uma vez a cada abertura do Brincar (média de quatro aberturas: 334 ms contra 305 ms da 1.12.418 com a CPU quatro vezes mais devagar; 435 contra 389 ms sem freio). Não se percebe, e não explica esta falha, que foi de meio segundo para cima.
+- **Primeira prova do Brincar (duas).** A 1.12.418 reprova nas mesmas. Uma mede campos do registro e não conhece `dyes`, a cor das roupas, que existe desde a 1.12.413. A outra é da cena do motor antigo, aposentado na mesma versão.
 
 ## O que não foi testado
 - Nenhum aparelho: nem o Xiaomi do Tiago, nem iPhone. O Tiago ouviu as vozes na demonstração, no aparelho dele, mas não a emenda de uma na outra, que veio depois.
