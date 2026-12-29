@@ -32,6 +32,8 @@
 - [ ] Confirmar controlador/contato, bases legais, retenção, menores e fornecedores.
 - [ ] Completar procedimento de acesso/exclusão abrangendo nuvem, históricos e backups. Passo a passo da exclusão em `ATENDER-EXCLUSAO.md` (29/12/2026), conferido no código e ainda não executado; faltam os prazos legais, o que resta no servidor antigo do ChatGPT e o pedido de acesso aos dados. Regra definida por Tiago Lima: fotos e avaliações começam a contar um mês a partir de `archivedAt`, inclusive no arquivamento automático por mensalidade vencida. A reativação dentro do prazo cancela a limpeza.
 - [ ] Validar direitos de uso das imagens e condições comerciais aplicáveis.
-- [ ] Auditar APK instalado, histórico de segredos, todas as telas e acessibilidade completa se incluídos no escopo final.
+- [x] Remover o domínio antigo `chatgpt.site` dos domínios autorizados do login: feito pelo Tiago em 29/12/2026, conferido pela consulta pública; login com Google testado depois por ele, no Android.
+- [x] Procurar chaves e senhas no histórico público e nos APKs 1.204 e 1.217: nada encontrado em 29/12/2026 (limites em `ESTADO.md`).
+- [ ] Auditar APK instalado, todas as telas e acessibilidade completa se incluídos no escopo final.
 
 Não converter pendências em concluído apenas porque o código foi mesclado. Registrar PR, revisão, implantação e evidência de teste separadamente.
