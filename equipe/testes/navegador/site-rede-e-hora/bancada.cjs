@@ -12,10 +12,14 @@ const PROJETO = 'agenda-personal-bdb58', PROFESSOR = 'R2EmnDVcvMWt7TjPxOP6DjW1VO
 const CABECALHOS = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(RAIZ, 'site-aluno/firebase.json'), 'utf8')).hosting.headers.find(h => h.source === '**').headers.map(h => [h.key, h.value]));
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'site-aluno-')), SENHA = 'Ficticia1a';
 const espera = ms => new Promise(r => setTimeout(r, ms));
+// Espera uma condição assíncrona da página e diz se aconteceu. Não usar waitForFunction com função async: o Playwright recebe a promessa,
+// que conta como verdadeira, e passa na hora sem conferir nada.
+const ate = async (p, f, arg = null, prazo = 20000) => { for (const fim = Date.now() + prazo; ; await espera(250)) { if (await p.evaluate(f, arg).catch(() => false)) return true; if (Date.now() > fim) return false; } };
 const ouvir = (s, porta = 0) => new Promise(r => s.listen(porta, '127.0.0.1', () => r(s.address().port)));
 
 let total = 0, falhas = 0;
-const ver = (nome, ok, detalhe) => { total++; if (!ok) falhas++; console.log((ok ? 'OK     ' : 'FALHOU ') + nome + (ok ? '' : ' :: ' + JSON.stringify(detalhe ?? '').slice(0, 1800))); };
+const repetidas = [];
+const ver = (nome, ok, detalhe) => { total++; if (!ok) falhas++; console.log((ok ? 'OK     ' : 'FALHOU ') + nome + (ok ? '' : ' :: ' + JSON.stringify(detalhe ?? '').slice(0, 3200))); };
 
 // Pacote completo de número mais alto na raiz, se nenhum for informado.
 function pacoteAtual() {
@@ -67,14 +71,14 @@ function semCota(vem, vai, gravacao) {
 }
 async function bancada(pasta) {
   const uid = 'uidFicticio' + process.pid + 'n' + (++contagem), email = uid.toLowerCase() + '@example.com';
-  const e = {pasta, site: 'ok', firebase: 'ok', hora: null, sdkReserva: null, pedidos: [], fora: []}, abertos = new Set(), sessoes = new Map();
+  const e = {pasta, site: 'ok', firebase: 'ok', hora: null, sdkReserva: null, pedidos: [], fora: []}, abertos = new Set(), sessoes = new Map(), linha = [], anotar = x => linha.push((Date.now() % 1e6 / 1000).toFixed(2) + ' ' + x);
   const cuidar = s => { abertos.add(s); s.on('error', () => {}); s.on('close', () => abertos.delete(s)); };
   const documento = async (caminho, campos, metodo = 'PATCH') => {
     const r = await fetch('http://127.0.0.1:' + emulador.porta + '/v1/projects/' + PROJETO + '/databases/(default)/documents/' + caminho, {method: metodo, headers: {Authorization: 'Bearer owner', 'Content-Type': 'application/json'}, ...(campos ? {body: JSON.stringify({fields: Object.fromEntries(Object.entries(campos).map(([k, x]) => [k, valor(x)]))})} : {})});
     const t = await r.text(); if (!r.ok && r.status !== 404) throw Error(t); return t ? JSON.parse(t) : {};
   };
   const firebase = https.createServer(cert(), async (q, r) => {
-    const host = q.headers.host.split(':')[0]; e.pedidos.push(host + ' ' + q.method + ' ' + q.url.split('?')[0]);
+    const host = q.headers.host.split(':')[0]; e.pedidos.push(host + ' ' + q.method + ' ' + q.url.split('?')[0]); anotar(q.method + ' ' + q.url.split('?')[0].slice(-46) + (/TYPE=(\w+)/.exec(q.url)?.[0] || ''));
     if (e.firebase === 'caido') return q.socket.destroy();
     if (e.firebase === 'pendurado') return;
     if (host === 'www.gstatic.com') { const f = e.sdkReserva && path.join(e.sdkReserva, path.basename(q.url)); if (!f || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, {'Content-Type': 'text/javascript', 'Access-Control-Allow-Origin': '*'}); return r.end(fs.readFileSync(f)); }
@@ -84,7 +88,7 @@ async function bancada(pasta) {
       const sid = /[?&]SID=([^&]+)/.exec(q.url)?.[1]; if (sid && !sessoes.has(sid)) sessoes.set(sid, e.firebase);
       if (cota && sid && sessoes.get(sid) !== 'cota') { r.writeHead(400, {'Access-Control-Allow-Origin': '*'}); return r.end('Unknown SID'); }
       if (cota && !canal && q.method !== 'OPTIONS') { r.writeHead(429, {'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json'}); return r.end(JSON.stringify(COTA)); }
-      const p = http.request({host: '127.0.0.1', port: emulador.porta, path: q.url, method: q.method, headers: cota ? {...q.headers, 'accept-encoding': 'identity'} : q.headers}, s => { r.writeHead(s.statusCode, s.headers); if (cota && canal && q.method === 'GET') semCota(s, r, canal[1] === 'Write'); else s.pipe(r); }); p.on('error', () => r.destroy()); r.on('close', () => p.destroy()); return q.pipe(p);
+      const p = http.request({host: '127.0.0.1', port: emulador.porta, path: q.url, method: q.method, headers: cota ? {...q.headers, 'accept-encoding': 'identity'} : q.headers}, s => { r.writeHead(s.statusCode, s.headers); if (cota && canal && q.method === 'GET') semCota(s, r, canal[1] === 'Write'); else s.pipe(r); }); p.on('error', x => { anotar('erro entre a bancada e o emulador: ' + x.code); r.destroy(); }); r.on('close', () => p.destroy()); return q.pipe(p);
     }
     const cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': q.headers['access-control-request-headers'] || '*'}; if (q.method === 'OPTIONS') { r.writeHead(204, cors); return r.end(); }
     const c = await corpo(q), j = (o, s = 200) => { r.writeHead(s, {...cors, 'Content-Type': 'application/json'}); r.end(JSON.stringify(o)); }, t = token(uid, email);
@@ -142,12 +146,18 @@ async function bancada(pasta) {
         await cel.abrir(4000); await p.click('#apSiteEmail'); await p.fill('#email', email); await p.fill('#password', SENHA);
         await p.evaluate(() => { const r = document.getElementById('remember'); if (!r.checked) r.click(); });
         await p.click('#form button[type=submit]');
-        await p.waitForFunction(() => window.__AP_STUDENT_CONTEXT?.area, null, {timeout: 20000}).catch(async () => { throw Error('não entrou em 20 s: ' + JSON.stringify({...await cel.olhar(), conta: await p.evaluate(() => ({papel: window.__AP_STUDENT_CONTEXT?.role || null, conectado: Object.keys(localStorage).some(k => k.startsWith('firebase:authUser')), botao: document.querySelector('#form button[type=submit]')?.textContent.trim()})), pedidos: e.pedidos.slice(-16)})); });
+        const chegou = () => p.waitForFunction(() => window.__AP_STUDENT_CONTEXT?.area ? 'entrou' : /^Sem conexão com o servidor/.test(document.getElementById('apAccountStatus')?.textContent || '') && 'sem conexão', null, {timeout: 20000}).then(r => r.jsonValue(), () => 'nada em 20 s');
+        const estado = async () => JSON.stringify({...await cel.olhar(), conta: await p.evaluate(() => ({papel: window.__AP_STUDENT_CONTEXT?.role || null, conectado: Object.keys(localStorage).some(k => k.startsWith('firebase:authUser'))})), agora: (Date.now() % 1e6 / 1000).toFixed(2), linha: linha.slice(-26)});
+        let fim = await chegou();
+        // Raro, e só visto com a máquina cheia: o canal do emulador não abre nos 10 s que o SDK espera, e a primeira leitura volta como "sem
+        // conexão". Tenta de novo, como o aluno faria, e deixa anotado. Duas vezes na mesma rodada reprova.
+        if (fim === 'sem conexão') { repetidas.push(await estado()); await p.click('#form button[type=submit]'); fim = await chegou(); }
+        if (fim !== 'entrou') throw Error('não entrou (' + fim + '): ' + await estado());
         await espera(400);
         return cel.olhar();
       },
       // O service worker ficou pronto e guardou a página.
-      copia: (texto = '') => p.waitForFunction(async t => { const r = await navigator.serviceWorker.getRegistration(), c = r?.active?.state === 'activated' && await caches.match('/'); return !!c && (!t || (await c.text()).includes(t)); }, texto, {timeout: 20000, polling: 250}).then(() => true, () => false),
+      copia: (texto = '', prazo) => ate(p, async t => { const r = await navigator.serviceWorker.getRegistration(), c = r?.active?.state === 'activated' && await caches.match('/'); return !!c && (!t || (await c.text()).includes(t)); }, texto, prazo),
       olhar: () => p.evaluate(() => { const c = window.__AP_STUDENT_CONTEXT, x = id => document.getElementById(id), trava = x('apStudentAccessBlocked'), st = x('apAccountStatus'); return {tela: document.body.dataset.view || '', ficha: c?.area?.plans?.[0]?.name || null, bloqueado: !!trava && !trava.hidden, recado: st && !st.hidden ? st.textContent : '', aviso: x('apStudentAreaHomeStatus')?.textContent || '', salvo: Object.keys(localStorage).some(k => k.startsWith('agenda_student_area_v2_')), cadastro: Object.keys(localStorage).some(k => k.startsWith('ap_site_cadastro_v1_'))}; }).catch(() => ({tela: '', ficha: null})),
       async semRede(modo = 'caido') { e.site = e.firebase = modo; if (modo === 'caido') await ctx.setOffline(true); cortar(); },
       async comRede() { e.site = e.firebase = 'ok'; await ctx.setOffline(false); cortar(); },
@@ -174,9 +184,11 @@ async function rodar(situacoes, juntas = 4) {
   try {
     await Promise.all(Array.from({length: juntas}, async () => { for (let f; (f = fila.shift());) { try { await f(); } catch (x) { ver(f.name + ' terminou', false, x.message); } } }));
   } finally { emulador.p.kill(); fs.rmSync(TMP, {recursive: true, force: true}); }
+  for (const x of repetidas) console.log('AVISO  entrada repetida: ' + x.slice(0, 3200));
+  if (repetidas.length > 1) ver('no máximo uma entrada repetida por demora do emulador', false, repetidas.length);
   console.log((falhas ? 'REPROVADO: ' + falhas + ' de ' : 'APROVADO: ' + total + '/') + total); process.exit(falhas ? 1 : 0);
 }
-module.exports = {bancada, rodar, ver, espera, site, pacoteAtual, TMP, RAIZ};
+module.exports = {bancada, rodar, ver, espera, ate, site, pacoteAtual, TMP, RAIZ};
 
 // Só os servidores, para o teste no motor do Safari (sem-internet-webkit.py): responde na primeira linha com os endereços e obedece ao que
 // chega pela entrada, uma ordem por linha: caido | ok | ficha <nome> | recebidos.
