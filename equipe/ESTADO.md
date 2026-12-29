@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · `main` do cadastro protegida
+
+- **Pedido do Tiago:** “pode registrar a trava no checklist”.
+- **Criada por ele no GitHub e conferida pela API:** regra “Proteger main” ativa em `agenda-personal-distribuicao`. Exige pull request (0 aprovações), impede apagar a `main` e reescrever o histórico, sem exceções. A página do cadastro respondeu normalmente depois.
+- **Efeito:** gravação direta na `main` do cadastro passa a ser recusada; toda mudança entra por pull request. Não há verificação obrigatória, porque esse repositório não tem nenhuma que rode em PR.
+- **Mudança aqui:** só `equipe/seguranca/CHECKLIST.md` e este registro. **Reverter a regra:** Settings → Rules → Rulesets, no repositório do cadastro.
+
 ## 29/12/2026 (Claude) · Checklist: MFA da conta proprietária do Firebase
 
 - **Pedido do Tiago:** “Pode”, para registrar no checklist de segurança que a conta do Firebase tem duas etapas.

@@ -21,6 +21,7 @@
 - [ ] Concluir IAM e recuperação de conta: conferir as 5 contas de serviço com acesso ao projeto e o Gmail de recuperação da conta proprietária (duas etapas e códigos de backup, ainda não conferido); decidir a política de senhas futuras.
 - [ ] Registrar/configurar App Check ou proteção antiabuso compatível nos clientes.
 - [ ] Configurar rate limit de infraestrutura / proteção antes da autenticação.
+- [x] Proteger a `main` do repositório do cadastro (`agenda-personal-distribuicao`): regra “Proteger main” ativa, criada pelo Tiago e conferida pela API em 29/12/2026. Exige pull request (0 aprovações), impede apagar a `main` e reescrever o histórico, sem exceções.
 - [ ] Exigir checks e revisão de proprietário nas regras efetivas do GitHub.
 - [ ] Decidir se a assinatura automática deve ganhar etapa manual; não alterada neste trabalho.
 - [ ] Confirmar controlador/contato, bases legais, retenção, menores e fornecedores.
