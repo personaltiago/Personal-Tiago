@@ -54,9 +54,10 @@ jobs:
         run: |
           firebase/security/node_modules/.bin/playwright install --with-deps chromium
           NODE_PATH="$PWD/firebase/security/node_modules" node equipe/seguranca/testes/navegador.cjs
-      - name: Site do aluno sem internet e com a hora do servidor (Chromium, banco emulado)
+      - name: Site do aluno conectado, sem internet e com a hora do servidor (Chromium, banco emulado)
         run: |
           export NODE_PATH="$PWD/firebase/security/node_modules"
+          node equipe/testes/navegador/site-rede-e-hora/fica-conectado-chrome.cjs
           node equipe/testes/navegador/site-rede-e-hora/sem-internet-chrome.cjs
           node equipe/testes/navegador/site-rede-e-hora/hora-certa-chrome.cjs
   avisos:

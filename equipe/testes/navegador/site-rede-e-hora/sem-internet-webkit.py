@@ -1,7 +1,9 @@
-"""O app do aluno sem internet no motor do Safari (WebKitGTK). Complementa sem-internet-chrome.cjs. NÃO substitui o iPhone.
+"""O app do aluno conectado e sem internet no motor do Safari (WebKitGTK). Complementa fica-conectado-chrome.cjs e sem-internet-chrome.cjs.
+NÃO substitui o iPhone.
 
-Mesma bancada (site montado, SDK de verdade, emulador do Firestore, login fictício; nada sai da máquina). Roteiro: entrar, fechar, cortar a
-rede, abrir sem internet, fazer o treino inteiro, voltar a rede, conferir que a ficha nova chega e que o treino vai para o professor.
+Mesma bancada (site montado, SDK de verdade, emulador do Firestore, login fictício; nada sai da máquina). Roteiro: entrar pelo Google, fechar,
+cortar a rede, abrir sem internet, fazer o treino inteiro, voltar a rede, conferir que a ficha nova chega e que o treino vai para o professor;
+sair, entrar por e-mail sem mexer em “Lembrar de mim”, fechar e abrir; por fim, a conta do professor, que não pode ficar no aparelho.
 
 Preparar (Ubuntu 24.04): apt-get install -y webkit2gtk-driver gir1.2-webkit2-4.1 python3-gi python3-gi-cairo xvfb
 Uso: xvfb-run -a /usr/bin/python3.12 equipe/testes/navegador/site-rede-e-hora/sem-internet-webkit.py [pacote.agenda.json] [pasta das imagens]
@@ -67,9 +69,10 @@ class App:
 FICHA = "window.__AP_STUDENT_CONTEXT?.area?.plans?.[0]?.name"
 OLHAR = "return {tela:document.body.dataset.view,ficha:" + FICHA + "||null,aviso:document.getElementById('apStudentAreaHomeStatus')?.textContent||'',feitos:window.__AP_STUDENT_CONTEXT?exStore().history.length:null,salvo:Object.keys(localStorage).some(k=>k.startsWith('agenda_student_area_v2_'))}"
 try:
-    a = App(); a.ate("document.getElementById('apSiteEmail')")
-    a.js("document.getElementById('apSiteEmail').click();document.getElementById('email').value=" + json.dumps(B['email']) + ";document.getElementById('password').value=" + json.dumps(B['senha']) + ";const r=document.getElementById('remember');if(!r.checked)r.click();document.querySelector('#form button[type=submit]').click()")
-    ver('Safari: entra com internet', a.ate(FICHA) is not None, a.js(OLHAR))
+    a = App(); a.ate("document.getElementById('apSiteEmail')"); ver('Safari: “Lembrar de mim” já vem marcada', a.js("return document.getElementById('remember').checked") is True)
+    # A janela do Google não abre aqui: o login recebe direto a credencial que ela devolveria. O resto é o SDK de verdade.
+    a.js("const o=APLoginSession;window.APLoginSession={...o,configure:(r,m)=>{r.signInWithPopup=c=>r.signInWithCredential(c,r.GoogleAuthProvider.credential('ficticia'));return o.configure(r,m)}};document.getElementById('apGoogleAccess').click()")
+    ver('Safari: entra pelo Google', a.ate(FICHA) is not None, a.js(OLHAR))
     ver('Safari: a página fica guardada', a.ate("(await navigator.serviceWorker.getRegistration())?.active?.state==='activated'&&await caches.match('/')") is not None)
     a.fecha(); manda('caido')
     b = App(); ms = b.ate(FICHA + "||document.body?.dataset.view==='login'"); espera(500); v = b.js(OLHAR); b.foto('safari-sem-internet')
@@ -82,6 +85,14 @@ try:
     n = 0; t = time.time()
     while not n and time.time() - t < 30: espera(400); n = manda('recebidos')['recebidos']
     espera(1500); ver('Safari: o treino feito chega ao professor, uma vez só', manda('recebidos')['recebidos'] == 1, n)
+    # Por e-mail, sem tocar na caixinha. Depois a conta do professor, digitada no app do aluno.
+    EMAIL = "document.getElementById('apSiteEmail').click();document.getElementById('email').value=" + json.dumps(B['email']) + ";document.getElementById('password').value=" + json.dumps(B['senha']) + ";document.querySelector('#form button[type=submit]').click()"
+    SAIU = "document.body.dataset.view==='landing'&&!window.__AP_STUDENT_CONTEXT"
+    c.js('APaccounts.logout()'); c.ate(SAIU); espera(600); c.js(EMAIL); c.ate(FICHA); espera(400); c.fecha()
+    d = App(); ver('Safari: por e-mail, sem mexer na caixinha: fechou, abriu, está no treino', d.ate(FICHA) is not None, d.js(OLHAR))
+    d.js('APaccounts.logout()'); d.ate(SAIU); espera(600); manda('conta professor'); d.js(EMAIL); recusou = d.ate("/Esta conta é do professor/.test(document.getElementById('apAccountStatus').textContent)"); espera(600); d.fecha()
+    f = App(); f.ate("document.getElementById('apSiteEmail')"); espera(5000); v = f.js("return {tela:document.body.dataset.view,professor:!!window.APaccounts?.isTeacher(),guardado:Object.keys(localStorage).some(k=>k.startsWith('firebase:authUser'))}")
+    ver('Safari: a conta do professor é recusada e não volta ao abrir o app', recusou is not None and v == {'tela': 'landing', 'professor': False, 'guardado': False}, [recusou, v])
 finally:
     servidor.stdin.close(); servidor.wait(20); shutil.rmtree(guarda, ignore_errors=True)
 print(('REPROVADO: %d de %d' % (falhas, total)) if falhas else 'APROVADO: %d/%d' % (total, total)); sys.exit(1 if falhas else 0)

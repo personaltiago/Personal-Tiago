@@ -1,10 +1,19 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Aluno continua conectado depois de fechar o app (RASCUNHO, nada no ar)
+
+- **Pedido do Tiago:** “Ok” à proposta de mesclar o registro de 28/12 (#402, mesclado) e preparar o login que fica conectado, para ele aprovar antes de publicar.
+- **Site do aluno** (`site-aluno/fica-conectado.cjs`): “Lembrar de mim” vem marcada, então quem entra pelo Google ou por e-mail continua conectado, e o modo sem internet passa a alcançar os dois. Quem desmarcar continua desmarcado. Quem já usa entra mais uma vez.
+- **Conta do professor:** não fica guardada no app do aluno, com a caixinha marcada ou não.
+- **Nenhum pacote novo.** A referência continua 1.12.418/524 e o canônico também. Para valer, basta republicar a `1.12.418`.
+- **Testes:** continuar conectado 41 de 41 (nova, no CI), motor do Safari 12 de 12, sem internet e cota 41 de 41, hora 27 de 27, e todos os que o site já tinha. **Nenhum aparelho testado.**
+- **Pôr no ar, limites e reverter:** `equipe/relatorios/2026-12-29-claude-aluno-fica-conectado.md`. Reverter é pela chave `LIGADO`, não desfazendo o commit.
+
 ## 29/12/2026 (Claude) · Site do aluno sem internet, mensalidade pela hora do servidor e senha forte no cadastro (no ar desde 28/12, 23:31 de Cuiabá)
 
 - **Pedido do Tiago:** “Começa resolvendo os bo do mais difícil ou mais fácil”, sobre a lista de pendências de 28/12. Entendido como preparar as correções em rascunho. Depois de ler o resumo: “pode mesclar os dois e publicar o site do aluno”.
 - **No ar:** cadastro, #9 do `agenda-personal-distribuicao` (merge `035e366`), às 23:29 de 28/12 (Cuiabá). Site, #401 (merge `41835e6`), “Publicar site do aluno” com `1.12.418`, execução 52441399681, às 23:31. Os arquivos no ar são iguais, byte a byte, aos testados. No site real, sem entrar em conta: a cópia fica pronta cerca de 3 s depois de abrir e o modo avião abre em 0,2 s (3 de 3).
-- **Limite achado depois:** quem entra pelo **Google** não fica conectado. O botão usa a mesma opção “Manter conectado”, que vem desmarcada e não aparece na tela inicial do site. Fechou o app, precisa entrar de novo, com ou sem internet, e o treino guardado não aparece. Mudar isso mexe no login: depende de pedido do Tiago.
+- **Limite achado depois:** quem entra pelo **Google** não fica conectado. O botão usa a mesma opção “Lembrar de mim”, que vem desmarcada e não aparece na tela inicial do site. Fechou o app, precisa entrar de novo, com ou sem internet, e o treino guardado não aparece. Mudar isso mexe no login: depende de pedido do Tiago.
 - **Nenhum pacote novo.** A referência continua 1.12.418/524 e o canônico também. As mudanças do site entram na montagem (`site-aluno/`), então basta republicar a `1.12.418`.
 - **Sem internet** (`site-aluno/sem-internet.cjs`): o app instalado abre com o treino guardado, e o treino feito assim chega ao professor quando a rede volta. Vale para sinal fraco, para o banco fora do ar e para a cota grátis esgotada, que tirava da conta até quem estava no meio do treino.
 - **Mensalidade** (`site-aluno/hora-certa.cjs`): o vencimento vale pela hora do servidor, não pela data do celular.

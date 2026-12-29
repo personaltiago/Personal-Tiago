@@ -57,6 +57,7 @@ const valor = x => x === null ? {nullValue: null} : typeof x === 'boolean' ? {bo
 
 // Cada bancada é um mundo: site, rede e uma conta. site: ok | caido | pendurado (conecta e não responde) | erro (503) | cortado (cai no
 // meio do download). firebase: ok | caido | pendurado | cota (atende, mas recusa tudo: a cota grátis do dia acabou). hora: função que devolve a hora do servidor (null = resposta sem o cabeçalho Date).
+// conta: aluno | professor (de quem é a conta que o login devolve).
 let contagem = 0;
 const COTA = {error: {code: 429, message: 'Quota exceeded.', status: 'RESOURCE_EXHAUSTED'}};
 // Canal contínuo do Firestore, em quadros "tamanho\n[[n,[mensagem]],…]": cada escuta aceita vira escuta recusada, e cada gravação, erro.
@@ -71,7 +72,7 @@ function semCota(vem, vai, gravacao) {
 }
 async function bancada(pasta) {
   const uid = 'uidFicticio' + process.pid + 'n' + (++contagem), email = uid.toLowerCase() + '@example.com';
-  const e = {pasta, site: 'ok', firebase: 'ok', hora: null, sdkReserva: null, pedidos: [], fora: []}, abertos = new Set(), sessoes = new Map(), linha = [], anotar = x => linha.push((Date.now() % 1e6 / 1000).toFixed(2) + ' ' + x);
+  const e = {pasta, site: 'ok', firebase: 'ok', hora: null, conta: 'aluno', sdkReserva: null, pedidos: [], fora: []}, abertos = new Set(), sessoes = new Map(), linha = [], anotar = x => linha.push((Date.now() % 1e6 / 1000).toFixed(2) + ' ' + x);
   const cuidar = s => { abertos.add(s); s.on('error', () => {}); s.on('close', () => abertos.delete(s)); };
   const documento = async (caminho, campos, metodo = 'PATCH') => {
     const r = await fetch('http://127.0.0.1:' + emulador.porta + '/v1/projects/' + PROJETO + '/databases/(default)/documents/' + caminho, {method: metodo, headers: {Authorization: 'Bearer owner', 'Content-Type': 'application/json'}, ...(campos ? {body: JSON.stringify({fields: Object.fromEntries(Object.entries(campos).map(([k, x]) => [k, valor(x)]))})} : {})});
@@ -91,10 +92,11 @@ async function bancada(pasta) {
       const p = http.request({host: '127.0.0.1', port: emulador.porta, path: q.url, method: q.method, headers: cota ? {...q.headers, 'accept-encoding': 'identity'} : q.headers}, s => { r.writeHead(s.statusCode, s.headers); if (cota && canal && q.method === 'GET') semCota(s, r, canal[1] === 'Write'); else s.pipe(r); }); p.on('error', x => { anotar('erro entre a bancada e o emulador: ' + x.code); r.destroy(); }); r.on('close', () => p.destroy()); return q.pipe(p);
     }
     const cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': q.headers['access-control-request-headers'] || '*'}; if (q.method === 'OPTIONS') { r.writeHead(204, cors); return r.end(); }
-    const c = await corpo(q), j = (o, s = 200) => { r.writeHead(s, {...cors, 'Content-Type': 'application/json'}); r.end(JSON.stringify(o)); }, t = token(uid, email);
-    if (host === 'securetoken.googleapis.com') return j({access_token: t, id_token: t, expires_in: '3600', refresh_token: 'rt', token_type: 'Bearer', user_id: uid});
-    if (/accounts:signInWithPassword/.test(q.url)) { const p = JSON.parse(c); return p.email === email && p.password === SENHA ? j({localId: uid, email, idToken: t, refreshToken: 'rt', expiresIn: '3600'}) : j({error: {code: 400, message: 'INVALID_LOGIN_CREDENTIALS'}}, 400); }
-    if (/accounts:lookup/.test(q.url)) return j({users: [{localId: uid, email, emailVerified: true, providerUserInfo: [{providerId: 'password', email, federatedId: email, rawId: email}], createdAt: '1700000000000', lastLoginAt: '1700000000000'}]});
+    const c = await corpo(q), j = (o, s = 200) => { r.writeHead(s, {...cors, 'Content-Type': 'application/json'}); r.end(JSON.stringify(o)); }, dono = e.conta === 'professor' ? PROFESSOR : uid, t = token(dono, email);
+    if (host === 'securetoken.googleapis.com') return j({access_token: t, id_token: t, expires_in: '3600', refresh_token: 'rt', token_type: 'Bearer', user_id: dono});
+    if (/accounts:signInWithPassword/.test(q.url)) { const p = JSON.parse(c); return p.email === email && p.password === SENHA ? j({localId: dono, email, idToken: t, refreshToken: 'rt', expiresIn: '3600'}) : j({error: {code: 400, message: 'INVALID_LOGIN_CREDENTIALS'}}, 400); }
+    if (/accounts:signInWithIdp/.test(q.url)) return j({localId: dono, email, idToken: t, refreshToken: 'rt', expiresIn: '3600', providerId: 'google.com', federatedId: 'https://accounts.google.com/' + dono, rawId: dono, emailVerified: true});
+    if (/accounts:lookup/.test(q.url)) return j({users: [{localId: dono, email, emailVerified: true, providerUserInfo: [{providerId: 'password', email, federatedId: email, rawId: email}], createdAt: '1700000000000', lastLoginAt: '1700000000000'}]});
     return j({error: {code: 404, message: 'NAO_SIMULADO'}}, 404);
   });
   firebase.on('connection', cuidar); const pf = await ouvir(firebase), CONHECIDOS = ['firestore.googleapis.com', 'identitytoolkit.googleapis.com', 'securetoken.googleapis.com', 'www.gstatic.com'];
@@ -146,15 +148,19 @@ async function bancada(pasta) {
         await cel.abrir(4000); await p.click('#apSiteEmail'); await p.fill('#email', email); await p.fill('#password', SENHA);
         await p.evaluate(() => { const r = document.getElementById('remember'); if (!r.checked) r.click(); });
         await p.click('#form button[type=submit]');
-        const chegou = () => p.waitForFunction(() => window.__AP_STUDENT_CONTEXT?.area ? 'entrou' : /^Sem conexão com o servidor/.test(document.getElementById('apAccountStatus')?.textContent || '') && 'sem conexão', null, {timeout: 20000}).then(r => r.jsonValue(), () => 'nada em 20 s');
+        await cel.chegar(() => p.click('#form button[type=submit]'));
+        return cel.olhar();
+      },
+      // Depois de tocar em entrar: espera o treino na tela ou, quando pedido, o recado que tem esse texto.
+      async chegar(repetir, texto = '') {
+        const chegou = () => p.waitForFunction(t => { const r = ['apAccountStatus', 'apGoogleStatus'].map(i => document.getElementById(i)?.textContent || ''); return (t ? r.some(x => x.includes(t)) : window.__AP_STUDENT_CONTEXT?.area) ? 'chegou' : r.some(x => x.startsWith('Sem conexão com o servidor')) && 'sem conexão'; }, texto, {timeout: 20000}).then(r => r.jsonValue(), () => 'nada em 20 s');
         const estado = async () => JSON.stringify({...await cel.olhar(), conta: await p.evaluate(() => ({papel: window.__AP_STUDENT_CONTEXT?.role || null, conectado: Object.keys(localStorage).some(k => k.startsWith('firebase:authUser'))})), agora: (Date.now() % 1e6 / 1000).toFixed(2), linha: linha.slice(-26)});
         let fim = await chegou();
         // Raro, e só visto com a máquina cheia: o canal do emulador não abre nos 10 s que o SDK espera, e a primeira leitura volta como "sem
         // conexão". Tenta de novo, como o aluno faria, e deixa anotado. Duas vezes na mesma rodada reprova.
-        if (fim === 'sem conexão') { repetidas.push(await estado()); await p.click('#form button[type=submit]'); fim = await chegou(); }
-        if (fim !== 'entrou') throw Error('não entrou (' + fim + '): ' + await estado());
+        if (fim === 'sem conexão') { repetidas.push(await estado()); await repetir(); fim = await chegou(); }
+        if (fim !== 'chegou') throw Error('não entrou (' + fim + '): ' + await estado());
         await espera(400);
-        return cel.olhar();
       },
       // O service worker ficou pronto e guardou a página.
       copia: (texto = '', prazo) => ate(p, async t => { const r = await navigator.serviceWorker.getRegistration(), c = r?.active?.state === 'activated' && await caches.match('/'); return !!c && (!t || (await c.text()).includes(t)); }, texto, prazo),
@@ -170,6 +176,8 @@ async function bancada(pasta) {
   const professor = {
     cadastro: (extra = {}) => documento('usuarios/' + uid, {nome: 'Aluno Fictício', email, whatsapp: '65999990000', nascimento: '1990-01-01', genero: 'Masculino', perfil: 'aluno', ativo: true, professorId: PROFESSOR, criadoEm: new Date(), ...extra}),
     ficha: (extra = {}) => { const a = area(extra); return documento('usuarios/' + uid + '/treinos/atual', {version: 2, professorId: PROFESSOR, studentId: a.studentId, studentUid: uid, payload: JSON.stringify(a), updatedAt: new Date()}); },
+    // Exclusão definitiva: o registro que o celular do aluno lê, sem o cadastro nem a ficha.
+    excluir: async () => { await documento('exclusoes/' + uid, {etapa: 'concluida', iniciadaEm: new Date()}); await documento('usuarios/' + uid + '/treinos/atual', null, 'DELETE'); await documento('usuarios/' + uid, null, 'DELETE'); },
     fichaNova: nome => professor.ficha({plans: [{...area().plans[0], name: nome}]}),
     treinosRecebidos: async () => ((await documento('usuarios/' + uid + '/sessoes', null, 'GET')).documents || []).length
   };
@@ -191,7 +199,7 @@ async function rodar(situacoes, juntas = 4) {
 module.exports = {bancada, rodar, ver, espera, ate, site, pacoteAtual, TMP, RAIZ};
 
 // Só os servidores, para o teste no motor do Safari (sem-internet-webkit.py): responde na primeira linha com os endereços e obedece ao que
-// chega pela entrada, uma ordem por linha: caido | ok | ficha <nome> | recebidos.
+// chega pela entrada, uma ordem por linha: caido | ok | ficha <nome> | conta <aluno|professor> | recebidos.
 if (require.main === module) (async () => {
   await ligarEmulador(); const b = await bancada(site(process.argv[2] ? path.resolve(process.argv[2]) : pacoteAtual())), diz = o => console.log(JSON.stringify(o));
   diz({url: b.url, proxy: b.proxy, email: b.email, senha: SENHA});
@@ -199,6 +207,7 @@ if (require.main === module) (async () => {
     const [ordem, ...resto] = linha.split(' ');
     if (ordem === 'caido' || ordem === 'ok') { b.e.site = b.e.firebase = ordem; b.cortar(); diz({feito: ordem}); }
     else if (ordem === 'ficha') { await b.professor.fichaNova(resto.join(' ')); diz({feito: ordem}); }
+    else if (ordem === 'conta') { b.e.conta = resto[0]; diz({feito: ordem}); }
     else if (ordem === 'recebidos') diz({recebidos: await b.professor.treinosRecebidos()});
   }
   await b.fim(); emulador.p.kill(); fs.rmSync(TMP, {recursive: true, force: true}); process.exit(0);
