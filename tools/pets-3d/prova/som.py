@@ -17,7 +17,7 @@ def ouve(x):
         r.append(np.mean(o, 0))
     return np.mean(r, 0)
 ESPERA = [(['canto', c], 'Bird', .4) for c in ('canta', 'pia', 'trina')] + [(['canto', 'coruja'], 'Owl', .3)]
-for f in ('baby', 'teen', 'adult'): ESPERA += [(['voz', 'kitten', f, 'carinho'], 'Purr', .4), (['voz', 'kitten', f, 'bravo'], 'Cat', .2), (['voz', 'wolf', f, 'carinho'], 'Dog', .4), (['voz', 'wolf', f, 'carinho2'], 'Animal', .4), (['voz', 'wolf', f, 'bravo'], 'Growling', .35), (['voz', 'capybara', f, 'carinho'], 'Animal', .4), (['voz', 'capybara', f, 'carinho2'], 'Animal', .4), (['voz', 'capybara', f, 'bravo'], 'Animal', .4), (['voz', 'capybara', f, 'bravo2'], 'Animal', .4), (['voz', 'capybara', f, 'bravo3'], 'Snort', .2)]
+for f in ('baby', 'teen', 'adult'): ESPERA += [(['voz', 'kitten', f, 'carinho'], 'Purr', .4), (['voz', 'kitten', f, 'bravo'], 'Cat', .2), (['voz', 'wolf', f, 'carinho'], 'Dog', .4), (['voz', 'wolf', f, 'carinho2'], 'Dog', .4), (['voz', 'wolf', f, 'bravo'], 'Growling', .35), (['voz', 'capybara', f, 'carinho'], 'Animal', .4), (['voz', 'capybara', f, 'carinho2'], 'Animal', .4), (['voz', 'capybara', f, 'bravo'], 'Animal', .4), (['voz', 'capybara', f, 'bravo2'], 'Animal', .4), (['voz', 'capybara', f, 'bravo3'], 'Snort', .2)]
 d = subprocess.run(['node', '-e', JS, os.path.join(R, 'motor/som.js'), json.dumps([e[0] for e in ESPERA])], capture_output=True, check=True).stdout; p = falhas = 0
 for q, classe, piso in ESPERA:
     v = []
