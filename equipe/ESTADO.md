@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Passo a passo para atender pedido de exclusão
+
+- **Pedido do Tiago:** “continue resolvendo os outros b.o.s”, com o iPhone para mais tarde. Escolhido este porque o aluno já pode pedir a exclusão pelo app.
+- **Conferido no código (1.12.418), sem executar em conta real:** a exclusão definitiva apaga nuvem, aparelho do professor e, ao reconectar, o celular do aluno. **Ficam** os pagamentos recebidos com o nome, o login no Firebase, os backups já salvos e o que está no WhatsApp e na galeria.
+- **Novo:** `equipe/seguranca/ATENDER-EXCLUSAO.md`. Nenhum pacote, site, regra, conta ou configuração foi alterado.
+- **Continua aberto:** a política no ar ainda é a “Proposta de 28 de novembro”; o texto novo está nos rascunhos #390 (com conflito só em `ESTADO.md`) e #8 do cadastro.
+
 ## 29/12/2026 (Claude) · “Excluir conta” no Perfil do aluno (no ar desde 29/12)
 
 - **Pedido do Tiago:** “preparar o botão de pedir exclusão”, em penúltimo, com aviso de que é permanente e uma segunda pergunta.
