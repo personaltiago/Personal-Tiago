@@ -203,9 +203,9 @@ const AP_PET_JOGO = (() => {
       coracao: d => coracao(raiz, topo, d, calmo),
       comeu(d) { const c = COMIDAS[d.id]; if (!comendo) return; comendo = null; sobe('barriga', c.enche); sobe('alegria', c.anima + (d.favorita ? 8 : 0)); recado(d.favorita ? nome() + ' adorou! É a comida preferida.' : nome() + ' comeu tudo.'); },
       trouxe: () => sobe('alegria', 9),
-      carinho() { som.voz('carinho', true); sobe('alegria', 2.5); if (cuidado.dica < 2) { cuidado.dica = 2; salva(); setTimeout(dicaToca, 5200); } },
-      mordeu: () => som.morde('come'), pegou: () => som.morde('pega'), boceja: () => som.voz('boceja'),
-      estado(d) { querT = 0; if (!['LieDown', 'Sleep', 'Stretch', 'Idle'].includes(d.estado)) som.cala(.2, 'boceja'); if (d.estado === 'Angry') som.voz('bravo'); else if (d.estado === 'Petting') som.voz('carinho'); else som.cala(.35, 'carinho'); }, bola: () => { if (gaveta === 'brinquedos') pintaLista(); }, nivel(d) { cuidado.nivel = d.nivel; salva(); }, perdeu, voltou
+      carinho() { som.voz('carinho'); sobe('alegria', 2.5); if (cuidado.dica < 2) { cuidado.dica = 2; salva(); setTimeout(dicaToca, 5200); } },
+      mordeu: () => som.morde('come'), pegou: () => som.morde('pega'), boceja: () => som.voz('boceja'), bravo: () => som.voz('bravo'),
+      estado(d) { querT = 0; if (!['LieDown', 'Sleep', 'Stretch', 'Idle'].includes(d.estado)) som.cala(.2, 'boceja'); if (d.estado === 'Petting') som.voz('carinho'); else if (d.estado !== 'Angry') som.cala(.5, 'carinho'); }, bola: () => { if (gaveta === 'brinquedos') pintaLista(); }, nivel(d) { cuidado.nivel = d.nivel; salva(); }, perdeu, voltou
     };
 
     // balão de pensamento: aparece só quando ele quer algo e nenhuma gaveta está aberta

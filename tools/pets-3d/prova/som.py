@@ -16,8 +16,8 @@ def ouve(x):
         for i in range(0, len(y) - W + 1, W // 2): I.set_tensor(E['index'], y[i:i + W].astype(np.float32).reshape(E['shape'])); I.invoke(); o.append(I.get_tensor(S['index']).ravel())
         r.append(np.mean(o, 0))
     return np.mean(r, 0)
-ESPERA = [(['canto', c], 'Bird', .4) for c in ('canta', 'pia', 'trina')] + [(['canto', 'coruja'], 'Owl', .3)] + [(['voz', 'wolf', 'adult', h], 'Crunch', .15) for h in ('come', 'come2')]
-for f in ('baby', 'teen', 'adult'): ESPERA += [(['voz', 'kitten', f, 'carinho'], 'Purr', .4), (['voz', 'kitten', f, 'bravo'], 'Cat', .2), (['voz', 'wolf', f, 'carinho'], 'Dog', .4), (['voz', 'wolf', f, 'carinho2'], 'Dog', .4), (['voz', 'wolf', f, 'bravo'], 'Growling', .35), (['voz', 'capybara', f, 'carinho'], 'Animal', .4), (['voz', 'capybara', f, 'carinho2'], 'Animal', .4), (['voz', 'capybara', f, 'bravo'], 'Animal', .4), (['voz', 'capybara', f, 'bravo2'], 'Animal', .4), (['voz', 'capybara', f, 'bravo3'], 'Snort', .2)]
+ESPERA = [(['canto', c], 'Bird', .4) for c in ('canta', 'pia', 'trina')] + [(['canto', 'coruja'], 'Owl', .3)] + [(['voz', 'wolf', 'adult', 'come'], 'Crunch', .15)]
+for f in ('baby', 'teen', 'adult'): ESPERA += [(['voz', 'kitten', f, 'carinho'], 'Purr', .4), (['voz', 'kitten', f, 'bravo'], 'Cat', .2), (['voz', 'wolf', f, 'carinho'], 'Dog', .4), (['voz', 'wolf', f, 'bravo'], 'Growling', .35), (['voz', 'capybara', f, 'carinho'], 'Animal', .4), (['voz', 'capybara', f, 'bravo'], 'Animal', .4)]
 d = subprocess.run(['node', '-e', JS, os.path.join(R, 'motor/som.js'), json.dumps([e[0] for e in ESPERA])], capture_output=True, check=True).stdout; p = falhas = 0
 for q, classe, piso in ESPERA:
     v = []

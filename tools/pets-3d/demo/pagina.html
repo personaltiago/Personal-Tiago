@@ -55,10 +55,6 @@ legend{padding:0;margin:0 0 8px;font-size:13px;color:var(--mu)}
 .chave[aria-pressed=true]{border-color:transparent!important;font-weight:400}
 .chave[aria-pressed=true] i{background:var(--a)}.chave[aria-pressed=true] i::after{background:var(--ai);transform:translateX(16px)}
 .op+.op{margin-top:8px}
-#vozes b{display:block;margin:0 0 6px;font-size:15px}
-#vozes .op+b{margin-top:14px}
-#vozes button{font-size:14px;line-height:1.2}
-#calado{margin:0 0 10px;font-size:14px}
 small{display:block;font-size:13px;line-height:1.35;color:var(--mu)}
 #medidas{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0;font-size:13px;font-variant-numeric:tabular-nums}
 dt{color:var(--mu)}dd{margin:0}
@@ -77,7 +73,6 @@ dt{color:var(--mu)}dd{margin:0}
     <fieldset><legend>Pet</legend><div class="op" id="especies"></div></fieldset>
     <fieldset><legend>Fase</legend><div class="op" id="fases"></div></fieldset>
     <fieldset><legend>Pelagem</legend><div class="solta" id="pelos"></div></fieldset>
-    <fieldset id="vozes"><legend>Vozes: toque para ouvir; a escolhida fica valendo no jogo</legend><p id="calado" role="status" hidden>O som está desligado. Ligue no botão de alto-falante da cena.</p></fieldset>
     <fieldset><legend>Ambiente</legend><div id="lugares"></div></fieldset>
     <fieldset><legend>Cor do aplicativo (camiseta, faixa e botões)</legend><div id="cores"></div></fieldset>
     <fieldset><legend>Moedas de teste</legend><div class="linha"><b id="moedas"></b><span class="solta"><button type="button" id="treino">Simular treino (+100)</button><button type="button" id="zera">Recomeçar</button></span></div><small style="margin-top:8px">No aplicativo elas só vêm de treino completo.</small></fieldset>
@@ -109,7 +104,7 @@ dt{color:var(--mu)}dd{margin:0}
       estado: () => v.pet, cuidado: () => v.cuidado, guardar(c) { v.cuidado = c; grava(); },
       aplicar(l) { let s = v.pet, r = {ok: false}; const t = Date.now(); for (const [a, i] of l) { r = M.change(s, a, i, t); if (!r.ok) return r; s = r.state; } v.pet = s; grava(); pinta(); return r; },
       fechou() { J = null; mostra(true); }
-    }; J = AP_PET_JOGO.abrir(casa); vozesNoJogo(); $('abre').hidden = false;
+    }; J = AP_PET_JOGO.abrir(casa); $('abre').hidden = false;
   }
   // mudou o pet, a pelagem, o ambiente ou a cor: a mesma tela troca o que precisa
   async function aplica() { grava(); pinta(); if (!J) return; const minha = ++vez, f = await fundo(); if (minha !== vez || !J) return; Object.assign(casa, {chave: v.pet.species + '/' + v.fase + '/' + pelo(), cor: v.cor, fundo: f}); await J.troca(); abre_(painel); comandos(); }
@@ -125,12 +120,6 @@ dt{color:var(--mu)}dd{margin:0}
   ouve('pelos', k => { const e = v.pet.species, id = M.colorItemId(e, k); v.pet = M.read({...v.pet, owned: k === 'original' || v.pet.owned.includes(id) ? v.pet.owned : [...v.pet.owned, id], colors: {...v.pet.colors, [e]: k === 'original' ? undefined : k}}); });
   $('treino').onclick = () => { v.pet = {...v.pet, coins: v.pet.coins + 100, rewards: [{key: 'teste', day: hoje(), week: M.weekKey(Date.now()), xp: 0, coins: 100}]}; grava(); pinta(); if (J) J.moedas(); const A = P() && P().pet.alma; if (A) A.festeja(true); };
   $('zera').onclick = () => { v = inicio(); relê(); aplica(); };
-  // vozes para escolher: a primeira de cada linha é a que vale se ninguém mexer
-  const VOZES = [['Mastigada', 'todos', 'come', ['Crocante', 'Mais grossa']], ['Bocejo', 'todos', 'boceja', ['Ouvir']], ['Lobo no carinho', 'wolf', 'carinho', ['Latidinho', 'Ganidinho', 'Quieto']], ['Capivara no carinho', 'capybara', 'carinho', ['Ronco baixinho', 'Grunhidinhos']], ['Capivara brava', 'capybara', 'bravo', ['Grunhido', 'Rosnado', 'Bufada']]], qualVoz = k => (v.vozes || {})[k] || '';
-  function pintaVozes(soa) { $('calado').hidden = soa !== false; $('vozes').querySelectorAll('[data-voz]').forEach(b => b.setAttribute('aria-pressed', String(qualVoz(b.dataset.voz) === b.dataset.qual))); }
-  $('vozes').insertAdjacentHTML('beforeend', VOZES.map(([t, e, h, L]) => `<b>${t}</b><div class="op">${L.map((n, i) => `<button type="button" data-voz="${e} ${h}" data-qual="${i ? i + 1 : ''}">${L.length > 1 ? 'ABC'[i] + '. ' : ''}${n}</button>`).join('')}</div>`).join('') + '<b>Pássaro ao longe</b><div class="op"><button type="button" id="passaro">Ouvir agora</button></div>');
-  const vozesNoJogo = () => { for (const [, e, h] of VOZES) J.som.prova(e, h, qualVoz(e + ' ' + h), true); };
-  $('vozes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !J) return; if (b.id === 'passaro') return pintaVozes(J.som.canta()); v.vozes = {...v.vozes, [b.dataset.voz]: b.dataset.qual}; grava(); pintaVozes(J.som.prova(...b.dataset.voz.split(' '), b.dataset.qual)); }); pintaVozes();
   // comandos do pet
   const P = () => J && J.pronto() && J.palco(), quer = {movimento: true, efeitos: true}, comandos = () => { const p = P(); if (p) { p.movimento(quer.movimento); p.est.efeitos = quer.efeitos; } };
   for (const k of ['movimento', 'efeitos']) $(k).onclick = () => { quer[k] = !quer[k]; $(k).setAttribute('aria-pressed', String(quer[k])); comandos(); };

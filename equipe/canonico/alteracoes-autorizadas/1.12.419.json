@@ -1,0 +1,31 @@
+{
+  "versao": "1.12.419",
+  "sequencia": 525,
+  "titulo": "O pet agora tem som",
+  "base": {
+    "referencia": "pacote-1-12-418-praia-outono-e-neve-para-o-pet",
+    "impressao": "076bf6f522c3fef6de0436219dda210ac4ccd7df8eeb36703ce58193526f69dd"
+  },
+  "pedido": "Tiago, 29/12/2026: \"O pessoal tá pedindo som barulho ambiente colocar um botão pra desligar\" e \"E o pet fazer som\" (de bravo e de carinho). Depois de ouvir quatro versões na demonstração, no mesmo dia: \"Pode mesclar e pode mandar para os alunos tá tudo aprovado só uma coisa quando a gente fica batendo nela ela meio que faz o barulho de bravo e depois ela para mente buga pode dar uma olhada nesse tipo enquanto fica dando toque bater nela tem que comprar fazer no som de bravo enquanto ficar fazendo carinho um barulho de carinho\".",
+  "aprovado_por": "Tiago, em 29/12/2026, na mesma frase do pedido: mesclar e mandar para os alunos, com a correção dos toques seguidos.",
+  "observacao": "Mascotes só mudam com pedido do Tiago (CLAUDE.md, item 5): estes são os pedidos. O som e a correção vão juntos porque ele pediu os dois na mesma mensagem e moram no mesmo bloco. O Tiago ouviu e aprovou as vozes na demonstração; a emenda de uma voz na outra durante os toques é nova, foi feita depois da aprovação e a pedido dele, e ele ainda não a ouviu. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados de alunos nem Financeiro.",
+  "gerador": "tools/gerar-419.cjs sobre a referência 1.12.418/524",
+  "alteracoes": [
+    {
+      "pagina": "cadastro.html",
+      "id": "ap-pet-jogo-runtime",
+      "antes": "a0b1aef2e579015a32ba865daf5753db46cbe24975335c88267d16a975ea193c",
+      "depois": "cbd158973f0f0812154c8a80ae1f5b3488228127939571fea315780ca36cd191",
+      "motivo": "Bloco inerte (dados comprimidos) do motor do pet. Três mudanças, todas no Brincar. (1) Som, calculado no aparelho, sem nenhuma gravação: a voz do pet no carinho e quando fica bravo, uma mastigada a cada dentada, uma dentada ao pegar a bola, o bocejo ao deitar com o abajur e ao se espreguiçar e, de vez em quando, um pássaro distante (à noite, uma coruja). Usa um áudio próprio, criado depois do primeiro toque na tela, que para com o aplicativo em segundo plano e fecha junto com o Brincar; não encosta nos blocos de som do treino (descanso, cronômetros e alarmes). (2) Botão de alto-falante no canto da cena: liga e desliga tudo, e a escolha fica guardada neste aparelho, junto da do botão de sol. (3) Correção: com toques seguidos o pet fazia o som uma vez, a cara de bravo sumia e ele ficava parado e mudo; agora reage a cada toque, com a voz e a cara, e volta ao que fazia quando param. No carinho, a voz também continua enquanto dura. Tapa que escorrega um pouco, toque mais demorado e dois polegares se revezando passam a contar como toque. O cartão da tela inicial continua sem som. Corpos, ilustrações, lugares, roupas, comidas, brinquedos, casinhas, preços e moedas não mudam."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-pet-jogo",
+      "antes": "2cd1029d9d61f3d33e6e4571f8d0568eb8d21a7cdaa16d1ca7c8fe8ae3f25340",
+      "depois": "8fc43e939bb61ac82198df4be9911f4cbcf404773d001a37f50730f9afc6ca24",
+      "motivo": "Só o comentário do alto do bloco, que diz o que fica guardado no aparelho: faltavam o fim de tarde (desde a 1.12.418) e o som. Nenhuma linha de código muda. É também o que faz o site do aluno mostrar o aviso de versão nova, que só aparece quando o index.html muda."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

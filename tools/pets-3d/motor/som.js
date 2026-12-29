@@ -60,23 +60,17 @@ const AP_PET_SOM = (function fabrica() {
     trina: {n: 13, d: .0511, gap: .0328, vd: .2, f: 4790, sp: .0552, sw: .12, sd: .873, cu: .346, tr: .000488, tv: 38.6, h: .131, at: .34, de: 1.38},
     coruja: {d: .362, n: 2, gap: .286, alt: .996, ga: .676, f0: 320, f1: 379, f2: 300, v: .27, jit: .049, sub: .017, ab: .8, so: .192, am: 45, ad: .082, F1: 342, F2: 711, F3: 1200, q: 5.74, g2: .0257, g3: .0168, at: .165, re: .554, co: 7820}
   };
-  // [garganta, força]; mais de uma, uma depois da outra. Gato: ronrona; bravo, resmunga. Lobo: latidinho alegre; bravo, rosna. Capivara: ronco baixinho; brava, grunhe. As de nome com número são as outras opções da demonstração
+  // [garganta, força]; mais de uma, uma depois da outra. Gato: ronrona; bravo, resmunga. Lobo: latidinho alegre; bravo, rosna. Capivara: ronco baixinho; brava, grunhe
   const VOZ = {
     kitten: {carinho: [[{d: .75, n: 3, gap: 0, alt: 1.04, ga: .584, f0: 25.7, f1: 25.9, f2: 25.7, v: .529, jit: .0728, sub: .447, ab: 1, so: .95, am: 29.3, ad: .355, F1: 434, F2: 1010, F3: 4000, q: 4.37, g2: .97, g3: .351, at: .344, re: .46, co: 2690}, .10]],
       bravo: [[{d: .983, n: 1, gap: .03, alt: 1, ga: 1, f0: 263, f1: 713, f2: 338, v: .275, jit: .162, sub: 0, ab: .3, so: .2, am: 19.2, ad: .6, F1: 832, F2: 2570, F3: 5340, q: 4.03, g2: .211, g3: .8, at: .319, re: .599, co: 6500}, .11]]},
     wolf: {carinho: [[{d: .17, n: 2, gap: .251, alt: 1.03, ga: .95, f0: 264, f1: 550, f2: 240, v: .616, jit: .0734, sub: .284, ab: .3, so: .45, am: 22.5, ad: .103, F1: 774, F2: 1320, F3: 3500, q: 4.91, g2: .386, g3: .114, at: .05, re: .674, co: 2500}, .07]],
-      carinho2: [[{d: .18, n: 3, gap: .196, alt: 1.06, ga: .7, f0: 800, f1: 1040, f2: 541, v: .278, jit: .0754, sub: .144, ab: .6, so: .439, am: 41.3, ad: .0754, F1: 1210, F2: 2230, F3: 4200, q: 5, g2: 1.04, g3: .701, at: .337, re: .594, co: 3490}, .06]],
-      carinho3: [[{d: .17, n: 2, gap: .251, alt: 1.03, ga: .95, f0: 264, f1: 550, f2: 240, v: .616, jit: .0734, sub: .284, ab: .3, so: .45, am: 22.5, ad: .103, F1: 774, F2: 1320, F3: 3500, q: 4.91, g2: .386, g3: .114, at: .05, re: .674, co: 2500}, 0]],
       bravo: [[{d: 1.01, n: 1, gap: .03, alt: 1, ga: 1, f0: 63.6, f1: 131, f2: 78.7, v: .724, jit: .315, sub: .402, ab: .61, so: .0664, am: 32.3, ad: .254, F1: 496, F2: 1350, F3: 3020, q: 5, g2: .363, g3: .49, at: .05, re: .258, co: 3040}, .13]]},
     capybara: {carinho: [[{d: .573, n: 2, gap: .0319, alt: 1.08, ga: .881, f0: 21, f1: 22.2, f2: 15.2, v: .709, jit: .111, sub: .6, ab: .813, so: .646, am: 34.5, ad: .6, F1: 454, F2: 1060, F3: 3000, q: 4.51, g2: .719, g3: .444, at: .288, re: .519, co: 2330}, .09]],
-      carinho2: [[{d: .22, n: 3, gap: .0898, alt: .978, ga: .739, f0: 110, f1: 170, f2: 80, v: .515, jit: .35, sub: .249, ab: .821, so: .478, am: 23.9, ad: .579, F1: 423, F2: 979, F3: 2890, q: 4.98, g2: 1.03, g3: .644, at: .374, re: .531, co: 1800}, .06]],
-      bravo: [[{d: .288, n: 2, gap: .11, alt: 1, ga: .724, f0: 119, f1: 176, f2: 98, v: .251, jit: .326, sub: .553, ab: .9, so: .6, am: 24.8, ad: .499, F1: 469, F2: 1360, F3: 3100, q: 5, g2: 1.17, g3: .431, at: .15, re: .52, co: 2200}, .11]],
-      bravo2: [[{d: 1, n: 1, gap: .03, alt: 1, ga: 1, f0: 86.8, f1: 118, f2: 85.2, v: .517, jit: .31, sub: 0, ab: .662, so: .163, am: 33, ad: .344, F1: 468, F2: 768, F3: 2490, q: 4.54, g2: 1.19, g3: .71, at: .228, re: .18, co: 2300}, .11]],
-      bravo3: [[{d: .4, n: 2, gap: .179, alt: .897, ga: .724, f0: 35.2, f1: 99.2, f2: 36.7, v: .25, jit: .208, sub: .588, ab: .901, so: .609, am: 30.7, ad: .000491, F1: 400, F2: 1180, F3: 3710, q: 4.07, g2: .914, g3: .42, at: .143, re: .526, co: 3600}, .11]]}
+      bravo: [[{d: .288, n: 2, gap: .11, alt: 1, ga: .724, f0: 119, f1: 176, f2: 98, v: .251, jit: .326, sub: .553, ab: .9, so: .6, am: 24.8, ad: .499, F1: 469, F2: 1360, F3: 3100, q: 5, g2: 1.17, g3: .431, at: .15, re: .52, co: 2200}, .11]]}
   };
   const BOCA = {
     come: {n: 69, cedo: .93, dura: .17, aspero: 2.37, seca: .0015, F1: 1790, F2: 3560, q: 1.41, g2: 1.11, g3: .4, abafa: 1000, m1: .7, m2: .69, md: .1, M1: 897, M2: 1050, molha: .67},
-    come2: {n: 44, cedo: .87, dura: .18, aspero: 2.49, seca: .0028, F1: 300, F2: 3120, q: .84, g2: 1.2, g3: 0, abafa: 6000, m1: .59, m2: .5, md: .0954, M1: 872, M2: 1090, molha: .46},
     boceja: {puxa: .38, ar: .57, pico: .12, f0: 463, f1: 661, f2: 256, jit: .25, ab: .5, so: .23, some: .88, F1a: 421, F1b: 1110, F2a: 1080, F2b: 1900, F3: 3340, q: 4.5, g2: .37, g3: .31}
   };
   function canto(nome, r) { const P = CANTO[nome]; return borda(nivela(P.sw === undefined ? longe(garganta(P, r), 80, .05) : ave(P, r), .02)); }
@@ -84,15 +78,14 @@ const AP_PET_SOM = (function fabrica() {
   // o filhote fala mais fino e um pouco mais curto. O ronronar quase não muda de passo com a idade: muda a boca. O gatinho bravo sobe pouco: mais fino, parece bebê chorando
   const FASE = {baby: 1.55, teen: 1.22, adult: 1};
   // sons da boca, iguais para todos: o bocejo só muda de tom com o bicho e a idade; a mordida, nem isso. Pegar a bola é uma dentada só, mais baixa
-  const TOM = {kitten: 1.35, wolf: 1, capybara: .95}, DEBOCA = /^(come|pega|boceja)/;
+  const TOM = {kitten: 1.35, wolf: 1, capybara: .95};
   function boca(especie, fase, h, r) {
-    if (h.startsWith('boceja')) return borda(nivela(boceja(BOCA[h], TOM[especie] * pow(FASE[fase] || 1, .5) * (.96 + .08 * r()), r), .06));
-    const so = h.startsWith('pega'), x = mordida(so, BOCA[h.replace('pega', 'come')], r), alto = x.reduce((m, v) => max(m, v, -v), 1e-6), g = (so ? .16 : .30) / alto; for (let i = 0; i < x.length; i++) x[i] *= g; return borda(x);
+    if (h === 'boceja') return borda(nivela(boceja(BOCA[h], TOM[especie] * pow(FASE[fase] || 1, .5) * (.96 + .08 * r()), r), .06));
+    const so = h === 'pega', x = mordida(so, BOCA.come, r), alto = x.reduce((m, v) => max(m, v, -v), 1e-6), g = (so ? .16 : .30) / alto; for (let i = 0; i < x.length; i++) x[i] *= g; return borda(x);
   }
   function voz(especie, fase, humor, r) {
-    if (DEBOCA.test(humor)) return boca(especie, fase, humor, r);
-    // bufada é sopro: quase não muda com o tamanho do corpo
-    const k = pow(FASE[fase] || 1, humor === 'bravo3' ? .15 : 1), partes = VOZ[especie][humor].map(([P, g]) => { const Q = {...P, d: P.d * pow(k, -.2)}, t = P.f1 < 40 ? pow(k, .2) : pow(k, especie === 'kitten' ? .35 : humor.startsWith('carinho') ? .6 : 1) * (.96 + .08 * r()), b = pow(k, P.f1 < 40 ? .2 : humor.startsWith('carinho') ? .3 : .45); for (const c of ['f0', 'f1', 'f2']) Q[c] *= t; for (const c of ['F1', 'F2', 'F3']) Q[c] = min(9500, Q[c] * b); return borda(nivela(garganta(Q, r), g)); });
+    if (!VOZ[especie][humor]) return boca(especie, fase, humor, r);
+    const k = FASE[fase] || 1, partes = VOZ[especie][humor].map(([P, g]) => { const Q = {...P, d: P.d * pow(k, -.2)}, t = P.f1 < 40 ? pow(k, .2) : pow(k, especie === 'kitten' ? .35 : humor === 'carinho' ? .6 : 1) * (.96 + .08 * r()), b = pow(k, P.f1 < 40 ? .2 : humor === 'carinho' ? .3 : .45); for (const c of ['f0', 'f1', 'f2']) Q[c] *= t; for (const c of ['F1', 'F2', 'F3']) Q[c] = min(9500, Q[c] * b); return borda(nivela(garganta(Q, r), g)); });
     const x = new Float32Array(partes.reduce((s, p) => s + p.length, 0)); let em = 0; for (const p of partes) { x.set(p, em); em += p.length; } return x;
   }
 
@@ -100,9 +93,12 @@ const AP_PET_SOM = (function fabrica() {
   const CANTAM = {'home-beach': ['pia'], 'home-snow': ['pia'], 'home-bamboo': ['trina', 'pia'], 'home-forest': ['canta', 'trina', 'pia']}, PAUSA = [25, 70];
   const toca = (id, noite) => noite || id === 'home-night' ? ['coruja'] : CANTAM[id] || ['pia', 'canta'];
 
+  // bravo e carinho não são um som só: enquanto insistem, ele continua. vale: por quanto tempo um pedido segura a próxima voz; por bicho, o respiro entre uma voz e outra (negativo: o rosnado seguinte entra no fim do anterior)
+  const EMENDA = {bravo: {vale: .4, kitten: [.02, .10], wolf: [-.14, -.06], capybara: [.07, .16]}, carinho: {vale: 1.2, kitten: [0, 0], wolf: [1, 1.6], capybara: [.3, .6]}};
+
   function criar({mudo = false} = {}) {
     const C = globalThis.AudioContext || globalThis.webkitAudioContext, r = semente(1 + Date.now() % 1e9), nada = () => {}, entre = (a, b) => a + (b - a) * r();
-    let ctx = null, saida = null, onde = null, chave = '', vivo = true, parado = false, relogio = 0, cantos = 0, mordidas = 0, opcao = {}, fala = null, vez = 0, quem = null, falas = {}, op = null, pedidos = {}, n = 0; const quieto = () => mudo || parado;
+    let ctx = null, saida = null, onde = null, chave = '', vivo = true, parado = false, relogio = 0, cantos = 0, mordidas = 0, ditas = 0, fala = null, pedido = 0, devendo = null, emenda = 0, vez = 0, quem = null, falas = {}, op = null, pedidos = {}, n = 0; const quieto = () => mudo || parado;
     // as ondas são calculadas fora da tela, para o desenho não engasgar; onde isso não existe, aqui mesmo
     function pede(f, ...a) {
       const aqui = () => new Promise(ok => setTimeout(() => ok(api[f](...a.slice(0, -1), semente(a[a.length - 1]))), 30));
@@ -111,31 +107,42 @@ const AP_PET_SOM = (function fabrica() {
     }
     const sorte = () => 1 + (r() * 2e9 | 0), buffer = x => { const b = ctx.createBuffer(1, x.length, T); b.getChannelData(0).set(x); return b; };
     // só existe se o som estiver ligado: mudo, nada é criado nem calculado
-    function liga() { if (ctx || !C || quieto() || !vivo) return !!ctx; try { ctx = new C(); ctx.onstatechange = () => { if (vivo && ctx) poe(); }; saida = ctx.createGain(); saida.gain.value = 1.6; const L = ctx.createDynamicsCompressor(); L.threshold.value = -9; L.ratio.value = 8; saida.connect(L); L.connect(ctx.destination); } catch (_) { ctx = null; } return !!ctx; }
+    function liga() { if (ctx || !C || quieto() || !vivo) return !!ctx; try { ctx = new C(); ctx.onstatechange = () => { if (vivo && ctx) { poe(); paga(); } }; saida = ctx.createGain(); saida.gain.value = 1.6; const L = ctx.createDynamicsCompressor(); L.threshold.value = -9; L.ratio.value = 8; saida.connect(L); L.connect(ctx.destination); } catch (_) { ctx = null; } return !!ctx; }
     const passa = (g, v, seg) => { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + seg); }, lado = (s, p) => { if (!ctx.createStereoPanner) return s; const q = ctx.createStereoPanner(); q.pan.value = p; s.connect(q); return q; };
     // o primeiro canto vem entre 6 e 12 segundos, para se saber que o som está ligado; depois, raro
     function poe() { if (!onde || !ctx || quieto() || ctx.state !== 'running') return; /* a espera só conta com o som ligado de fato, depois do primeiro toque */ const novo = onde.id + (onde.noite ? '*' : ''); if (novo === chave) return; chave = novo; marca(++vez, 6, 12); }
     function marca(minha, a, b) { clearTimeout(relogio); relogio = setTimeout(async () => { if (minha !== vez || !vivo) return; if (ctx.state === 'running') { const L = toca(onde.id, onde.noite), x = await pede('canto', L[r() * L.length | 0], sorte()); if (minha === vez && vivo && ctx.state === 'running') { solo(buffer(x), entre(.7, 1), entre(-.7, .7)); cantos++; } } if (minha === vez && vivo) marca(minha, ...PAUSA); }, entre(a, b) * 1000); }
-    function solo(b, g, p) { const s = ctx.createBufferSource(), G = ctx.createGain(); s.buffer = b; G.gain.value = g; lado(s, p).connect(G); G.connect(saida); s.start(); return {s, g: G, ate: ctx.currentTime + b.duration}; }
+    function solo(b, g, p, de = ctx.currentTime) { const s = ctx.createBufferSource(), G = ctx.createGain(); s.buffer = b; G.gain.value = g; lado(s, p).connect(G); G.connect(saida); s.start(de); return {g: G, de, ate: de + b.duration}; }
     // três de cada humor, prontas antes do primeiro toque; a que tocou é trocada por outra
     function ensaia() { if (!quem || !ctx || quieto() || falas.de === quem.join()) return; const de = quem.join(); falas = {de, bravo: [], carinho: [], boceja: [], come: [], pega: []}; for (let i = 0; i < 3; i++) for (const h of ['bravo', 'carinho', 'come', 'boceja', 'pega']) if (i < 2 || h !== 'boceja') nova_(h); }
-    function nova_(h) { const f = falas; pede('voz', ...quem, h + (opcao[(DEBOCA.test(h) ? 'todos' : quem[0]) + h] || ''), sorte()).then(x => { if (vivo && ctx && f === falas) f[h].push(buffer(x)); }); }
+    function nova_(h) { const f = falas; pede('voz', ...quem, h, sorte()).then(x => { if (vivo && ctx && f === falas) { f[h].push(buffer(x)); paga(); } }); }
+    // num celular lento a próxima pode não estar pronta: a última repete, para ele não ficar mudo
+    const tira = h => { const l = falas[h]; if (l.length < 2) return l[0]; nova_(h); return l.shift(); }, pronto = h => !!ctx && !quieto() && ctx.state === 'running' && !!falas[h] && !!falas[h].length;
+    // o primeiro toque na tela é também o que liga o som: o que ele pediu sai assim que der, se ainda fizer sentido
+    function paga() { const d = devendo; if (!d) return; if (performance.now() - d.t > 900) devendo = null; else if (pronto(d.h)) eu.voz(d.h); }
+    function comeca(h, de) { const E = EMENDA[h]; fala = solo(tira(h), E ? entre(.88, 1) : 1, 0, de); fala.humor = h; fala.volta = fala.ate + (E ? entre(...E[quem[0]]) : 0); ditas++; if (E) vigia(fala); }
+    // um décimo de segundo antes da hora da próxima, decide: ainda insistem? Ela já entra marcada, sem buraco. Pararam? Esta termina e pronto
+    function vigia(f) { clearTimeout(emenda); emenda = setTimeout(() => { if (fala !== f || f.cala || !pronto(f.humor)) return; const t = ctx.currentTime; if (f.volta - t > .14) return vigia(f); if (t - pedido < EMENDA[f.humor].vale) comeca(f.humor, max(t, f.volta)); }, max(10, (f.volta - ctx.currentTime - .1) * 1000)); }
     const eu = {
       acorda() { if (!liga() || quieto()) return; if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.catch) p.catch(nada); } poe(); ensaia(); },
-      lugar(id, noite) { onde = {id, noite: !!noite}; poe(); }, pet(especie, fase) { quem = [especie, fase]; ensaia(); },
-      // uma voz por vez: a nova cala a anterior. Com `livre`, só fala se estiver calado: é assim que o carinho se repete enquanto dura
-      voz(h, livre) { if (!ctx || quieto() || ctx.state !== 'running' || !falas[h] || !falas[h].length) return false; if (livre && fala && ctx.currentTime < fala.ate + ({kitten: .02, wolf: 2.2}[quem[0]] || .55)) return false; eu.cala(.06); const b = falas[h].shift(); nova_(h); fala = solo(b, 1, 0); fala.humor = h; return true; },
+      lugar(id, noite) { onde = {id, noite: !!noite}; poe(); }, pet(especie, fase) { if (quem && quem.join() !== especie + ',' + fase) { eu.cala(.15); fala = null; } quem = [especie, fase]; ensaia(); },
+      // uma voz por vez: a nova cala a anterior. Tapa e carinho são pedidos a toda hora: se ele já está falando disso, o pedido só o mantém falando (vigia). O tapa que chega no fim da voz já puxa a próxima, para cada um ter resposta
+      voz(h) {
+        if (quieto() || !vivo) return false; if (!pronto(h)) { devendo = {h, t: performance.now()}; return false; }
+        const t = ctx.currentTime, f = fala, mesma = !!EMENDA[h] && !!f && f.humor === h; pedido = t; devendo = null;
+        if (mesma && f.cala && f.ate - t > .3) { f.cala = false; passa(f.g, 1, .12); vigia(f); return true; } // tirou a mão e voltou: a mesma voz volta
+        if (mesma && !f.cala && t < (h === 'carinho' ? f.volta : f.de + .65 * (f.ate - f.de))) return true;
+        eu.cala(mesma ? .16 : .06); comeca(h, t); return true;
+      },
       // mordida: som curto, por cima da voz, sem calar o carinho de quem come
-      morde(h) { if (!ctx || quieto() || ctx.state !== 'running' || !falas[h] || !falas[h].length) return false; const b = falas[h].shift(); nova_(h); solo(b, entre(.8, 1), 0); mordidas++; return true; },
-      cala(seg = .3, h) { if (!fala || !ctx || (h && fala.humor !== h)) return; const f = fala; fala = null; if (ctx.currentTime >= f.ate) return; passa(f.g, 0, seg); try { f.s.stop(ctx.currentTime + seg + .02); } catch (_) {} },
-      // opções de voz da demonstração: escolhe e já toca, com qualquer pet na tela
-      prova(especie, h, qual, calado) { opcao[especie + h] = qual; falas = {}; ensaia(); if (calado) return true; if (!liga() || quieto()) return false; eu.acorda(); pede('voz', especie === 'todos' ? quem ? quem[0] : 'capybara' : especie, quem ? quem[1] : 'adult', h + qual, sorte()).then(x => { if (vivo && ctx) { eu.cala(.06); fala = solo(buffer(x), 1, 0); fala.humor = h; } }); return true; },
-      canta() { if (!liga() || quieto()) return false; eu.acorda(); const L = toca(onde.id, onde.noite); pede('canto', L[r() * L.length | 0], sorte()).then(x => { if (vivo && ctx) solo(buffer(x), .85, .4); }); return true; },
+      morde(h) { if (!pronto(h)) return false; solo(tira(h), entre(.8, 1), 0); mordidas++; return true; },
+      cala(seg = .3, h) { if (devendo && (!h || devendo.h === h)) devendo = null; const f = fala; if (!f || f.cala || !ctx || (h && f.humor !== h)) return; f.cala = true; clearTimeout(emenda); passa(f.g, 0, seg); },
+      canta() { if (!liga() || quieto()) return false; eu.acorda(); const L = toca(onde.id, onde.noite); pede('canto', L[r() * L.length | 0], sorte()).then(x => { if (vivo && ctx) solo(buffer(x), .85, .4); }); return true; }, // só para as provas: um canto agora
       mudo(l) { mudo = !!l; eu.pausa(parado); },
       // mudo, ou aplicativo em segundo plano: o som para de verdade, sem gastar bateria
-      pausa(l) { parado = !!l; if (!quieto()) return eu.acorda(); if (ctx && ctx.state === 'running') { const p = ctx.suspend(); if (p && p.catch) p.catch(nada); } },
-      fim() { if (!vivo) return; vivo = false; vez++; clearTimeout(relogio); if (op) op.terminate(); pedidos = {}; if (!ctx) return; const c = ctx; passa(saida, 0, .15); setTimeout(() => { try { const p = c.close(); if (p && p.catch) p.catch(nada); } catch (_) {} }, 200); },
-      estado: () => ({ctx: ctx ? ctx.state : 'sem', mudo, parado, cantos, mordidas, chave, separado: !!op, prontas: falas.bravo ? [falas.bravo.length, falas.carinho.length] : [0, 0], fala: fala && ctx && ctx.currentTime < fala.ate ? fala.humor : ''}), saida: () => saida, ctx: () => ctx
+      pausa(l) { parado = !!l; if (!quieto()) return eu.acorda(); eu.cala(.02); fala = null; if (ctx && ctx.state === 'running') { const p = ctx.suspend(); if (p && p.catch) p.catch(nada); } },
+      fim() { if (!vivo) return; vivo = false; vez++; clearTimeout(relogio); clearTimeout(emenda); if (op) op.terminate(); pedidos = {}; if (!ctx) return; const c = ctx; passa(saida, 0, .15); setTimeout(() => { try { const p = c.close(); if (p && p.catch) p.catch(nada); } catch (_) {} }, 200); },
+      estado: () => ({ctx: ctx ? ctx.state : 'sem', mudo, parado, cantos, mordidas, ditas, chave, separado: !!op, prontas: falas.bravo ? [falas.bravo.length, falas.carinho.length] : [0, 0], fala: fala && !fala.cala && ctx && ctx.currentTime < fala.ate ? fala.humor : ''}), saida: () => saida, ctx: () => ctx
     };
     return eu;
   }
