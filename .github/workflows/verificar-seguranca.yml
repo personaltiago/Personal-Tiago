@@ -60,6 +60,7 @@ jobs:
           node equipe/testes/navegador/site-rede-e-hora/fica-conectado-chrome.cjs
           node equipe/testes/navegador/site-rede-e-hora/sem-internet-chrome.cjs
           node equipe/testes/navegador/site-rede-e-hora/hora-certa-chrome.cjs
+          node equipe/testes/navegador/site-rede-e-hora/excluir-conta-chrome.cjs
   avisos:
     runs-on: ubuntu-latest
     timeout-minutes: 10

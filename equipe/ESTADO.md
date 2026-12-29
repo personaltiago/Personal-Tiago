@@ -1,5 +1,13 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · “Excluir conta” no Perfil do aluno (em rascunho, não publicado)
+
+- **Pedido do Tiago:** “preparar o botão de pedir exclusão”, em penúltimo, com aviso de que é permanente e uma segunda pergunta.
+- **Site do aluno** (`site-aluno/excluir-conta.cjs`): depois de dois avisos, abre o WhatsApp do professor com o pedido escrito. **Não apaga nada**; quem apaga é o professor, pela exclusão definitiva.
+- **Nenhum pacote novo.** A referência continua 1.12.418/524 e o canônico também. Depois de aprovado, basta republicar a `1.12.418`.
+- **Testes:** excluir conta 17 de 17 (nova, no CI), continuar conectado 41 de 41, sem internet 41 de 41, hora 27 de 27. **Nenhum aparelho testado.**
+- **Limites, pendências e reverter:** `equipe/relatorios/2026-12-29-claude-excluir-conta.md`.
+
 ## 29/12/2026 (Claude) · Senha forte exigida no Firebase
 
 - **Pedido do Tiago:** “pode registrar a senha forte no checklist”. Ele ligou no painel, depois de confirmar que a regra deve valer só para senhas novas.
