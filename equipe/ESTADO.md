@@ -1,9 +1,10 @@
 # Agenda Personal — ESTADO
 
-## 29/12/2026 (Claude) · Avaliar o treino passa a ser obrigatório também ao encerrar antes do fim (1.12.420/526, aprovada pelo Tiago)
+## 29/12/2026 (Claude) · Avaliar o treino passa a ser obrigatório também ao encerrar antes do fim (1.12.420/526, assinada; aprovada pelo Tiago para os alunos)
 
 - **Pedido do Tiago**, com captura da janela “Encerrar treino antes do fim?”: “eu quero que ele seja obrigado avaliar o treino a potência porque assim às vezes ele treina e não cai feedback para mim eu não sei se ele tá treinando não”.
 - **Aprovação, 29/12/2026:** “pode mesclar, assinar e publicar para os alunos”, depois de receber a captura do aviso, os testes e os limites. Não cobre APK, professor nem outro PR.
+- **Mesclada e assinada em 29/12/2026:** #420 (merge `0ae5c92`), com as seis verificações do CI aprovadas; execução 52617033465, `conteudo-52617033465-1`, 25.100.955 bytes, SHA-256 `f1ea12f7f15603fd41df2fa48c8b83c4f2f03520f0a8b16ab744186821260c2f`. Sem a assinatura, idêntico ao arquivo da raiz; assinatura conferida com o certificado do APK 1.217. Não precisa de APK novo. **Passa a ser a referência:** 1.12.420/526; a próxima livre é 1.12.421/527.
 - **Causa, conferida no código:** no treino completo a intensidade já era exigida; no parcial era opcional. O treino sem intensidade e sem comentário é descartado pela lista de feedbacks do professor (`ap-servidor-firebase`). Ele era salvo e enviado, mas não virava feedback.
 - **Agora:** sem intensidade, nenhum treino é encerrado. O comentário continua opcional e “Voltar ao treino” continua livre.
 - **Defeito corrigido junto:** o aviso “Selecione a intensidade do treino” era desenhado atrás da janela, e o aluno não via por que o botão não respondia. Agora aparece dentro dela, com o campo em vermelho, no parcial e no completo.

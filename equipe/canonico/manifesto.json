@@ -11,15 +11,15 @@
   "motivo": "1.12.418/524, assinada no pré-lançamento conteudo-52398836475-1 (SHA-256 232d4039…a36366370) e confirmada pelo Tiago em 28/12/2026: “já instalei a 1.12.418, pode registrar como instalada”. Confirmação por escrito, sem print. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.414/520, confirmada no mesmo dia pelo print das 08:41; entre as duas ele confirmou a 1.12.417 (1.12.415 mais as duas correções do catálogo em PDF), que a 1.12.418 leva inteira."
  },
  "referencia": {
-  "id": "pacote-1-12-419-o-pet-agora-tem-som",
+  "id": "pacote-1-12-420-avaliar-o-treino-ao-encerrar",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json",
-  "sha256": "ed515cb388d26e14176c2a7d8baac456f5f66d5aca79ae44885ba94f8f2048c7",
-  "versao_efetiva": "1.12.419",
-  "sequencia_efetiva": 525,
-  "proxima_versao_livre": "1.12.420",
-  "proxima_sequencia_livre": 526,
-  "impressao": "114a3b92aabf8953c11b702eee56dec33ee34fa267696543c70a3d2c61ad1661"
+  "arquivo": "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
+  "sha256": "5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8",
+  "versao_efetiva": "1.12.420",
+  "sequencia_efetiva": 526,
+  "proxima_versao_livre": "1.12.421",
+  "proxima_sequencia_livre": 527,
+  "impressao": "8b5fbc6411442e17db743f31e20e2da33ee8d8d5f079fac5cc486cafa00426f2"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2288,10 +2288,10 @@
    "titulo": "Avaliar o treino ao encerrar",
    "status": {
     "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.420/526 montado da referência 1.12.419/525. Encerrar o treino antes do fim passa a exigir a intensidade, como o completo já exigia, e o aviso de que ela falta aparece dentro da janela. Muda só ap-student-finish-control (index.html); as outras três páginas saem iguais. 25.100.590 bytes, SHA-256 5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8. Gerador tools/gerar-420.cjs.",
-    "aprovado": "sim: Tiago, 29/12/2026: \"pode mesclar, assinar e publicar para os alunos\", depois de receber a captura do aviso, os testes e os limites.",
-    "assinado": "não",
-    "publicado": "não",
-    "instalado": "não",
+    "aprovado": "sim: Tiago, 29/12/2026: \"pode mesclar, assinar e publicar para os alunos\", depois de receber a captura do aviso, os testes e os limites. PR #420, merge 0ae5c92, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52617033465, pré-lançamento conteudo-52617033465-1, AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar-Assinado.agenda.json, 25.100.955 bytes, SHA-256 f1ea12f7f15603fd41df2fa48c8b83c4f2f03520f0a8b16ab744186821260c2f; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
+    "publicado": "ainda não: o site dos alunos está na 1.12.419. O Tiago já autorizou publicar para eles; é o passo seguinte a este registro.",
+    "instalado": "não: ainda sem confirmação do Tiago.",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
@@ -2704,7 +2704,7 @@
     "vezes": 1
    },
    "ap-student-finish-control": {
-    "hash": "075e9188b340f934a79331a3d78216bb092f3745d98dcdb33785414244688d74",
+    "hash": "687b04f5e78d6615f7c336c87a46d27a30c37358ce960c427290bcce29b855bc",
     "area": "alunos",
     "vezes": 1
    },
@@ -4680,6 +4680,10 @@
    {
     "hash": "075e9188b340f934a79331a3d78216bb092f3745d98dcdb33785414244688d74",
     "desde": "1.12.388"
+   },
+   {
+    "hash": "687b04f5e78d6615f7c336c87a46d27a30c37358ce960c427290bcce29b855bc",
+    "desde": "1.12.420"
    }
   ],
   "index.html|ap-workout-security-rules": [
