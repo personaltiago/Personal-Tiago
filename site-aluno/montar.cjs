@@ -10,6 +10,7 @@ const { aplicarMargemSuperior } = require('./ajuste-tela.cjs');
 const { aplicarAlarmeDescanso } = require('./descanso-alarme.cjs');
 const { GUIA_IPHONE } = require('./instalar-iphone.cjs');
 const { BLOCO_HORA } = require('./hora-certa.cjs');
+const { BLOCO_SEM_INTERNET, SERVICO } = require('./sem-internet.cjs');
 
 // O servidor dos dados do aluno (registros do professor, treinos enviados, feedback, fotos e áudios) continua sendo o do site de
 // distribuição. No site do Firebase, os endereços relativos /api/… do aluno são levados para lá. O servidor precisa aceitar a origem
@@ -59,7 +60,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();</script>`;
 
 // Instalar na tela inicial (Chrome/Android e iPhone): manifesto com nome, ícones e modo app. Os ícones são os do app
-// (site-aluno/icones, cópia dos ícones da raiz). Sem service worker: o Chrome no celular não exige mais (versão 108+).
+// (site-aluno/icones, cópia dos ícones da raiz). O service worker (sem-internet.cjs) não é exigido para instalar: serve para abrir sem
+// internet.
 const INSTALAVEL = '<link rel="manifest" href="/manifest.webmanifest">'
   + '<link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png">'
   + '<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">'
@@ -316,8 +318,11 @@ function montar(pacotePath, saida) {
   // dos ícones: antes do primeiro desenho, e sem deixar de fora o que o celular lê para instalar.
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
   if (!head) throw new Error('index.html sem <head>');
-  saidaHtml = saidaHtml.replace(head[0], () => head[0] + BLOCO_API + INSTALAVEL + BLOCO_INSTALAR);
+  // Abrir sem internet (sem-internet.cjs): depois da tela de instalar, que deixa o resto do arquivo de fora no navegador comum. Assim só
+  // roda no app instalado. Precisa vir antes do login, que começa no meio da página.
+  saidaHtml = saidaHtml.replace(head[0], () => head[0] + BLOCO_API + INSTALAVEL + BLOCO_INSTALAR + BLOCO_SEM_INTERNET);
   fs.writeFileSync(path.join(saida, 'index.html'), saidaHtml);
+  fs.writeFileSync(path.join(saida, 'sw.js'), SERVICO);
   // O mascote do aluno (arte, casas, gestos) e a avaliação física são lidos de cadastro.html e avaliacoes.html ao lado do index
   // (APMascotArt.load busca new URL('cadastro.html', document.baseURI)). Sem eles, o site mostrava "Tentar carregar o pet"
   // (aluna, print do Tiago 02/12/2026 18:19). O painel do professor (professor.html) continua fora: professor usa o app.
