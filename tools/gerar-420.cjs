@@ -59,7 +59,7 @@ if (require.main === module) {
     fs.writeFileSync(path.join(L.RAIZ, `equipe/canonico/alteracoes-autorizadas/${VERSAO}.json`), JSON.stringify({versao: VERSAO, sequencia: SEQUENCIA, titulo: pacote.update.title,
       base: {referencia: m.referencia.id, impressao: m.referencia.impressao},
       pedido: 'Tiago, 29/12/2026, com uma captura da janela "Encerrar treino antes do fim?" e o campo da intensidade marcado: "Você precisa lançar uma atualização para o aplicativo do aluno atualmente ele pode simplesmente terminar aqui finalizar e pronto só que que eu quero que ele seja obrigado avaliar o treino a potência porque assim às vezes ele treina e não cai feedback para mim eu não sei se ele tá treinando não então quando ele é obrigado a avaliar nem que seja ter que avaliar como faz leve não importa mas aí vai me dar um retorno".',
-      aprovado_por: 'Tiago pediu a mudança em 29/12/2026. Mesclar, assinar, instalar e publicar para os alunos continuam dependendo dele.',
+      aprovado_por: 'Tiago, em 29/12/2026: "pode mesclar, assinar e publicar para os alunos", depois de receber a captura do aviso, os testes e os limites.',
       observacao: 'O aviso dentro da janela vai junto porque, sem ele, o aluno tocaria em "Encerrar e salvar parcial" e não veria motivo para nada acontecer. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados já salvos, Financeiro nem mascotes.',
       gerador: 'tools/gerar-420.cjs sobre a referência 1.12.419/525',
       alteracoes, remocoes: [], reversoes: []}, null, 2) + '\n');

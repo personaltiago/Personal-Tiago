@@ -2288,7 +2288,7 @@
    "titulo": "Avaliar o treino ao encerrar",
    "status": {
     "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.420/526 montado da referência 1.12.419/525. Encerrar o treino antes do fim passa a exigir a intensidade, como o completo já exigia, e o aviso de que ela falta aparece dentro da janela. Muda só ap-student-finish-control (index.html); as outras três páginas saem iguais. 25.100.590 bytes, SHA-256 5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8. Gerador tools/gerar-420.cjs.",
-    "aprovado": "não: o Tiago pediu a mudança em 29/12/2026 e ainda não viu o resultado.",
+    "aprovado": "sim: Tiago, 29/12/2026: \"pode mesclar, assinar e publicar para os alunos\", depois de receber a captura do aviso, os testes e os limites.",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",
