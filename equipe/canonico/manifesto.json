@@ -11,15 +11,15 @@
   "motivo": "1.12.418/524, assinada no pré-lançamento conteudo-52398836475-1 (SHA-256 232d4039…a36366370) e confirmada pelo Tiago em 28/12/2026: “já instalei a 1.12.418, pode registrar como instalada”. Confirmação por escrito, sem print. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.414/520, confirmada no mesmo dia pelo print das 08:41; entre as duas ele confirmou a 1.12.417 (1.12.415 mais as duas correções do catálogo em PDF), que a 1.12.418 leva inteira."
  },
  "referencia": {
-  "id": "pacote-1-12-418-praia-outono-e-neve-para-o-pet",
+  "id": "pacote-1-12-419-o-pet-agora-tem-som",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
-  "sha256": "19db9d5f2d237c82a7217a3aae610269db7a70c419f3d7cc58ef5e997ec9743b",
-  "versao_efetiva": "1.12.418",
-  "sequencia_efetiva": 524,
-  "proxima_versao_livre": "1.12.419",
-  "proxima_sequencia_livre": 525,
-  "impressao": "076bf6f522c3fef6de0436219dda210ac4ccd7df8eeb36703ce58193526f69dd"
+  "arquivo": "AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json",
+  "sha256": "ed515cb388d26e14176c2a7d8baac456f5f66d5aca79ae44885ba94f8f2048c7",
+  "versao_efetiva": "1.12.419",
+  "sequencia_efetiva": 525,
+  "proxima_versao_livre": "1.12.420",
+  "proxima_sequencia_livre": 526,
+  "impressao": "114a3b92aabf8953c11b702eee56dec33ee34fa267696543c70a3d2c61ad1661"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2270,10 +2270,10 @@
    "titulo": "O pet agora tem som",
    "status": {
     "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.419/525 montado da referência 1.12.418/524. Som do pet no Brincar (voz no carinho e quando fica bravo, mastigada, dentada na bola, bocejo e um pássaro raro e distante, à noite uma coruja), calculado no aparelho, com um botão que o desliga; e a correção do pet que parava de reagir com toques seguidos. Mudam ap-pet-jogo-runtime (cadastro.html) e, só no comentário, ap-pet-jogo (index.html). professor.html e avaliacoes.html não mudam. 25.099.917 bytes, SHA-256 ed515cb388d26e14176c2a7d8baac456f5f66d5aca79ae44885ba94f8f2048c7. Gerador tools/gerar-419.cjs.",
-    "aprovado": "sim: Tiago, 29/12/2026: \"Pode mesclar e pode mandar para os alunos tá tudo aprovado só uma coisa quando a gente fica batendo nela ela meio que faz o barulho de bravo e depois ela para mente buga\", depois de ouvir quatro versões do som na demonstração. A correção dos toques foi feita a pedido dele, na mesma mensagem, e depois dela ele ainda não ouviu.",
-    "assinado": "não",
-    "publicado": "não",
-    "instalado": "não",
+    "aprovado": "sim: Tiago, 29/12/2026: \"Pode mesclar e pode mandar para os alunos tá tudo aprovado só uma coisa quando a gente fica batendo nela ela meio que faz o barulho de bravo e depois ela para mente buga\", depois de ouvir quatro versões do som na demonstração. A correção dos toques foi feita a pedido dele, na mesma mensagem, e depois dela ele ainda não ouviu. PR #415, merge 427103f, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52602343291, pré-lançamento conteudo-52602343291-1, AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar-Assinado.agenda.json, 25.100.282 bytes, SHA-256 a45940f868da96314139e5c9c0f68eaaf7252559a2c96566263fb4325a2b61c0; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
+    "publicado": "ainda não: o site dos alunos está na 1.12.418. O Tiago já autorizou publicar para eles; é o passo seguinte a este registro.",
+    "instalado": "não: ainda sem confirmação do Tiago.",
     "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
    }
   }
@@ -2986,7 +2986,7 @@
     "vezes": 1
    },
    "ap-pet-jogo": {
-    "hash": "2cd1029d9d61f3d33e6e4571f8d0568eb8d21a7cdaa16d1ca7c8fe8ae3f25340",
+    "hash": "8fc43e939bb61ac82198df4be9911f4cbcf404773d001a37f50730f9afc6ca24",
     "area": "geral",
     "vezes": 1
    },
@@ -4067,7 +4067,7 @@
     "vezes": 1
    },
    "ap-pet-jogo-runtime": {
-    "hash": "a0b1aef2e579015a32ba865daf5753db46cbe24975335c88267d16a975ea193c",
+    "hash": "cbd158973f0f0812154c8a80ae1f5b3488228127939571fea315780ca36cd191",
     "area": "geral",
     "vezes": 1
    },
@@ -7256,6 +7256,10 @@
    {
     "hash": "2cd1029d9d61f3d33e6e4571f8d0568eb8d21a7cdaa16d1ca7c8fe8ae3f25340",
     "desde": "1.12.418"
+   },
+   {
+    "hash": "8fc43e939bb61ac82198df4be9911f4cbcf404773d001a37f50730f9afc6ca24",
+    "desde": "1.12.419"
    }
   ],
   "cadastro.html|ap-pet-jogo-runtime": [
@@ -7278,6 +7282,10 @@
    {
     "hash": "a0b1aef2e579015a32ba865daf5753db46cbe24975335c88267d16a975ea193c",
     "desde": "1.12.418"
+   },
+   {
+    "hash": "cbd158973f0f0812154c8a80ae1f5b3488228127939571fea315780ca36cd191",
+    "desde": "1.12.419"
    }
   ],
   "cadastro.html|ap-pet-corpos": [

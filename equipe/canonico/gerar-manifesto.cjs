@@ -196,6 +196,7 @@ const CADEIA = [
   ['1.12.418', 'AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json', '19db9d5f2d237c82a7217a3aae610269db7a70c419f3d7cc58ef5e997ec9743b', 'main'],
   // Gerado pelo Claude (29/12/2026, tools/gerar-419.cjs): a referência 1.12.418 com o som do pet no Brincar, o botão que o desliga e a correção dos toques seguidos. Pacote completo porque o motor
   // do pet mora em cadastro.html. Muda ap-pet-jogo-runtime; em ap-pet-jogo (index.html), só o comentário, para o site do aluno avisar da versão nova.
+  // PR #415, assinado (execução 52602343291).
   ['1.12.419', 'AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json', 'ed515cb388d26e14176c2a7d8baac456f5f66d5aca79ae44885ba94f8f2048c7', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
