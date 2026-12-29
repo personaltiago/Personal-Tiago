@@ -128,6 +128,7 @@
   "AgendaPersonal-1.12.415-Pet-Casinhas-E-Andar-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2275,6 +2276,23 @@
     "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 52604561136 (sucesso), 29/12/2026, às 16:15 (Cuiabá), a pedido do Tiago (\"Pode mesclar e pode mandar para os alunos tá tudo aprovado\"). Registro #417 mesclado antes (0a8ef35). Conferido no ar: versao.json com 1.12.419/525 e o SHA-256 do assinado; index.html, cadastro.html, avaliacoes.html, sw.js e manifest.webmanifest iguais, byte a byte, aos testados; professor.html responde 404. O mesmo pacote assinado fica em /api/manifest, de onde o APK do Tiago o oferece em Atualizações, como nas versões anteriores.",
     "instalado": "sim: Tiago, 29/12/2026, por escrito: \"Eu já instalei pode mesclar\". Instalado pelo pacote assinado (Importar pacote completo ou Verificar). Ainda sem teste no aparelho dele registrado: o Brincar com o som não foi confirmado por ele.",
     "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.420",
+   "sequencia": 526,
+   "arquivo": "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
+   "sha256": "5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8",
+   "origem": "main",
+   "titulo": "Avaliar o treino ao encerrar",
+   "status": {
+    "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.420/526 montado da referência 1.12.419/525. Encerrar o treino antes do fim passa a exigir a intensidade, como o completo já exigia, e o aviso de que ela falta aparece dentro da janela. Muda só ap-student-finish-control (index.html); as outras três páginas saem iguais. 25.100.590 bytes, SHA-256 5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8. Gerador tools/gerar-420.cjs.",
+    "aprovado": "não: o Tiago pediu a mudança em 29/12/2026 e ainda não viu o resultado.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
  ],
@@ -11414,6 +11432,26 @@
    ],
    "depende_de": [
     "pacote-1-12-418-praia-outono-e-neve-para-o-pet"
+   ]
+  },
+  {
+   "id": "pacote-1-12-420-avaliar-o-treino-ao-encerrar",
+   "titulo": "Avaliar o treino ao encerrar",
+   "tipo": "pacote-completo",
+   "versao": "1.12.420",
+   "sequencia": 526,
+   "arquivo": "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-student-finish-control",
+     "area": "alunos",
+     "antes": "075e9188b340f934a79331a3d78216bb092f3745d98dcdb33785414244688d74",
+     "depois": "687b04f5e78d6615f7c336c87a46d27a30c37358ce960c427290bcce29b855bc"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
    ]
   }
  ],

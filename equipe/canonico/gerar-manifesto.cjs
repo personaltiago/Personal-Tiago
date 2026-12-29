@@ -198,6 +198,8 @@ const CADEIA = [
   // do pet mora em cadastro.html. Muda ap-pet-jogo-runtime; em ap-pet-jogo (index.html), só o comentário, para o site do aluno avisar da versão nova.
   // PR #415, assinado (execução 52602343291).
   ['1.12.419', 'AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json', 'ed515cb388d26e14176c2a7d8baac456f5f66d5aca79ae44885ba94f8f2048c7', 'main'],
+  // Gerado pelo Claude (29/12/2026, tools/gerar-420.cjs): a referência 1.12.419 com a intensidade obrigatória também ao encerrar o treino antes do fim. Muda só ap-student-finish-control (index.html).
+  ['1.12.420', 'AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json', '5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
