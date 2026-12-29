@@ -13,7 +13,7 @@
 No site real, com o navegador se passando pelo app instalado e sem entrar em conta: a cópia fica pronta cerca de 3 s depois de abrir, e em modo avião a tela de entrada abre em 0,2 s (3 de 3). No navegador comum nada é guardado. A hora do servidor difere menos de 1 s da certa, sem cache no caminho.
 
 ## Limite achado depois de publicar: quem entra pelo Google
-O botão do Google usa a mesma opção “Manter conectado” do e-mail. Ela vem desmarcada e, no site do aluno, **não aparece na tela inicial**, onde está o botão. Quem entra por ele não fica conectado: fechou o app, precisa entrar de novo, com ou sem internet, e o treino guardado não aparece. Já era assim antes; o que muda é o alcance do “abre sem internet”, que hoje só vale para quem entrou por e-mail com a opção marcada.
+O botão do Google usa a mesma opção “Lembrar de mim” do e-mail. Ela vem desmarcada e, no site do aluno, **não aparece na tela inicial**, onde está o botão. Quem entra por ele não fica conectado: fechou o app, precisa entrar de novo, com ou sem internet, e o treino guardado não aparece. Já era assim antes; o que muda é o alcance do “abre sem internet”, que hoje só vale para quem entrou por e-mail com a opção marcada.
 
 Correção proposta, **não feita** porque mexe no login: no site do aluno, manter conectado por padrão, com a opção de desligar. Depende de pedido do Tiago.
 
@@ -57,7 +57,7 @@ Dados e login fictícios. Site montado como na publicação, SDK do Firebase de 
 
 ## Limites
 - **Nenhum aparelho foi testado.** Falta um iPhone e um Android de verdade em modo avião.
-- Para abrir sem internet, o aluno precisa ter entrado com “Manter conectado” marcado, que vem **desmarcado** (pelo Google, ver acima), e aberto o app com internet uma vez depois da publicação. No iPhone até o iOS 16.3, duas vezes.
+- Para abrir sem internet, o aluno precisa ter entrado com “Lembrar de mim” marcado, que vem **desmarcado** (pelo Google, ver acima), e aberto o app com internet uma vez depois da publicação. No iPhone até o iOS 16.3, duas vezes.
 - Sem internet só existe o que já está no celular: vídeo, foto nova, mensagem e treino novo esperam a rede.
 - Sem internet, o vencimento usa a data do celular, mas nunca antes da última hora que o servidor informou.
 - O cadastro embutido no aplicativo (`cadastro.html` do pacote) ainda pede 6 caracteres. O link que o professor envia não passa por ele. Fica para a próxima versão de conteúdo.
