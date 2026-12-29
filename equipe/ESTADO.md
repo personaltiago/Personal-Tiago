@@ -1,5 +1,13 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Regras ativas conferidas de novo e assinatura mantida como está
+
+- **Regras do Firestore no ar:** o Tiago mandou capturas do texto inteiro no console. Comparadas por leitura com `firebase/firestore.rules`, da linha 1 à 337, sem diferença encontrada. A última comparação byte a byte segue sendo a de 24/12.
+- **Assinatura automática:** decisão do Tiago, “Deixa como está sempre vai ser só eu”. O merge continua assinando sozinho; publicar para os alunos segue como passo separado.
+- **Exclusões já registradas no Firestore:** três marcadores. Pendente, a partir de janeiro e com 30 dias de cada conclusão: conferir se os logins ainda existem e apagar pelo procedimento de `seguranca/ATENDER-EXCLUSAO.md`.
+- **Uso do Firebase visto no console:** 996 MB de download do site em 7 dias (limite grátis de 10 GB por mês), antes do efeito da 1.12.419.
+- Nada foi alterado no Firebase, no app ou no site.
+
 ## 29/12/2026 (Claude) · Avaliar o treino passa a ser obrigatório também ao encerrar antes do fim (1.12.420/526, assinada; aprovada pelo Tiago para os alunos)
 
 - **Pedido do Tiago**, com captura da janela “Encerrar treino antes do fim?”: “eu quero que ele seja obrigado avaliar o treino a potência porque assim às vezes ele treina e não cai feedback para mim eu não sei se ele tá treinando não”.
