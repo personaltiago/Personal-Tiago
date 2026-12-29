@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Login e modo sem internet validados em Android; vigia de queda ligado
+
+- **Pedido do Tiago:** “pode registrar no checklist”.
+- **Teste em aparelho real, feito pelo Tiago (Android, app do aluno instalado pelo site, conta de aluno):** entrou, fechou, abriu de novo e continuou conectado. Em modo avião o app abriu, o descanso tocou e o treino foi iniciado e finalizado com nota. Com a conexão de volta, “chegou sim, o treino e a nota” no app do professor. Vídeos não abrem sem internet, porque vêm do YouTube. **iPhone continua sem teste.**
+- **Vigia (UptimeRobot, plano grátis), criado pelo Tiago:** dois monitores no ar, a cada 5 minutos, com aviso por e-mail. O do cadastro é do tipo palavra-chave (`Enviar cadastro`, avisa quando não existir). O do site do aluno vigia o `versao.json`, endereço confirmado pelo Tiago, e ficou no tipo HTTP: avisa se o arquivo sair do ar, sem conferir a palavra `sequence`. O aviso numa queda real ainda não foi testado.
+- **Mudança aqui:** só `equipe/seguranca/CHECKLIST.md` e este registro. Nenhum pacote, site, regra ou configuração foi alterado.
+
 ## 29/12/2026 (Claude) · `main` do cadastro protegida
 
 - **Pedido do Tiago:** “pode registrar a trava no checklist”.

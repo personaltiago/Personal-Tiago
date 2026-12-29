@@ -22,6 +22,9 @@
 - [ ] Registrar/configurar App Check ou proteção antiabuso compatível nos clientes.
 - [ ] Configurar rate limit de infraestrutura / proteção antes da autenticação.
 - [x] Proteger a `main` do repositório do cadastro (`agenda-personal-distribuicao`): regra “Proteger main” ativa, criada pelo Tiago e conferida pela API em 29/12/2026. Exige pull request (0 aprovações), impede apagar a `main` e reescrever o histórico, sem exceções.
+- [x] Aviso de queda do site (vigia externo, UptimeRobot, plano grátis): dois monitores criados pelo Tiago e no ar (“Up”) no painel em 29/12/2026, a cada 5 minutos, com aviso por e-mail. Um vigia o `versao.json` do site do aluno; o outro, a página do cadastro. O envio do aviso numa queda real ainda não foi testado.
+- [x] Site do aluno em aparelho real, Android: entrar com conta de aluno, continuar conectado depois de fechar, treinar em modo avião e o treino com a nota chegar ao professor quando a conexão volta. Testado e confirmado pelo Tiago em 29/12/2026.
+- [ ] Repetir o mesmo teste em iPhone.
 - [ ] Exigir checks e revisão de proprietário nas regras efetivas do GitHub.
 - [ ] Decidir se a assinatura automática deve ganhar etapa manual; não alterada neste trabalho.
 - [ ] Confirmar controlador/contato, bases legais, retenção, menores e fornecedores.
