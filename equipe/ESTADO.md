@@ -1,17 +1,19 @@
 # Agenda Personal — ESTADO
 
-## 29/12/2026 (Claude) · Som do pet no Brincar (só na demonstração, 3ª versão, falta o carinho do lobo)
+## 29/12/2026 (Claude) · Som do pet no Brincar (só na demonstração, 4ª versão, falta ouvir a boca)
 
 - **Pedido do Tiago:** som ambiente com botão de desligar, e voz do pet quando fica bravo e no carinho.
 - **O que ele achou da 1ª versão, ouvindo no aparelho dele:** cenário “muito estranho, muito alto”, quer “raramente um cantinho” e “bem distante”; gato aprovado nos dois; lobo aprovado só bravo; lobo no carinho e capivara inteira reprovados.
 - **2ª versão:** o fundo contínuo saiu de todos os lugares. Fica o silêncio, com um pássaro distante a cada 25 a 70 segundos (o primeiro, entre 6 e 12) e a coruja de noite. Opções novas para a capivara e para o carinho do lobo, escolhidas no painel de testes da demonstração.
 - **O que ele achou da 2ª, no aparelho dele:** capivara “ficou top”, “barulho de fundo ficou bom”, lobo bravo bom; carinho do lobo ainda estranho; gato bravo, só o começo (“tira esse finalzinho”). Ele não disse qual opção da capivara escolheu.
 - **3ª versão:** o gato bravo termina antes da bufada, com o começo igual, amostra por amostra. Os dois sons do carinho do lobo saíram; entraram latidinho, ganidinho e a opção de ele ficar quieto, com pausa de 2,2 segundos entre um e outro.
+- **O que ele achou da 3ª, no aparelho dele:** “Agora ficou bom”. Pediu som quando ele **boceja** (mandou vídeo) e quando **abocanha** (“tipo de mastigando”), igual para todos.
+- **4ª versão:** mastigada crocante a cada dentada na comida; uma dentada só, mais baixa, ao pegar a bola; bocejo ao deitar com o abajur e ao se espreguiçar, com o tom conforme o bicho e a idade. O som sai do próprio gesto (`motor/alma.js` avisa quando a boca abre). Corrigido também: a contagem do primeiro pássaro começava antes do primeiro toque na tela, e quem demorasse a tocar esperava até 70 segundos.
 - **Botão de alto-falante**, abaixo da setinha: liga e desliga tudo. Vem ligado; a escolha fica guardada no aparelho.
 - **Como:** `tools/pets-3d/motor/som.js`. Nenhuma gravação: o som é calculado no aparelho. Usa áudio próprio e **não toca em nenhum bloco de som do treino** (descanso, cronômetros, alarmes).
 - **Nenhum pacote novo.** A referência continua 1.12.418/524. O cartão da tela inicial segue sem som.
-- **Testes em navegador simulado, no código final:** Chromium 46 de 46 (silêncio de verdade entre os cantos; canto entre -35 e -41 dB, contra -20 a -30 dB da voz, contando as pausas); motor do Safari 26 de 26 em cada um dos três pets; classificador 34 de 34 (`prova/som.py`).
-- **Limites:** quem programou não ouve, e o classificador não conhece capivara. Nas duas primeiras versões ele aprovou vozes que o Tiago reprovou: a nota dele só elimina o que é claramente ruim, não garante que ficou bom. **3ª versão sem teste em aparelho real**, nem com música ou com o descanso tocando ao mesmo tempo.
+- **Testes em navegador simulado, no código final:** Chromium 60 de 60 (silêncio entre os cantos; um som por dentada; bocejo ao deitar e ao se espreguiçar nos três pets) e gestos 48 de 48; motor do Safari 26 de 26 em cada um dos três pets; classificador 36 de 36 (`prova/som.py`; a mastigada é reconhecida como “crunch”, e o bocejo não tem classe própria: parece gemido, suspiro e bicho).
+- **Limites:** quem programou não ouve, e o classificador não conhece capivara. Nas duas primeiras versões ele aprovou vozes que o Tiago reprovou: a nota dele só elimina o que é claramente ruim, não garante que ficou bom. **4ª versão sem teste em aparelho real**, nem com música ou com o descanso tocando ao mesmo tempo.
 
 ## 29/12/2026 (Claude) · “Excluir conta” no Perfil do aluno (no ar desde 29/12)
 
