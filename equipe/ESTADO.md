@@ -1,5 +1,18 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Avaliar o treino passa a ser obrigatório também ao encerrar antes do fim (1.12.420/526, aprovada pelo Tiago)
+
+- **Pedido do Tiago**, com captura da janela “Encerrar treino antes do fim?”: “eu quero que ele seja obrigado avaliar o treino a potência porque assim às vezes ele treina e não cai feedback para mim eu não sei se ele tá treinando não”.
+- **Aprovação, 29/12/2026:** “pode mesclar, assinar e publicar para os alunos”, depois de receber a captura do aviso, os testes e os limites. Não cobre APK, professor nem outro PR.
+- **Causa, conferida no código:** no treino completo a intensidade já era exigida; no parcial era opcional. O treino sem intensidade e sem comentário é descartado pela lista de feedbacks do professor (`ap-servidor-firebase`). Ele era salvo e enviado, mas não virava feedback.
+- **Agora:** sem intensidade, nenhum treino é encerrado. O comentário continua opcional e “Voltar ao treino” continua livre.
+- **Defeito corrigido junto:** o aviso “Selecione a intensidade do treino” era desenhado atrás da janela, e o aluno não via por que o botão não respondia. Agora aparece dentro dela, com o campo em vermelho, no parcial e no completo.
+- **Arquivo:** `AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json`, 25.100.590 bytes (folga de 63.186), SHA-256 `5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8`, gerado por `tools/gerar-420.cjs` sobre a referência 1.12.419/525. Pacote completo porque o site dos alunos só publica pacote completo.
+- **O que muda:** só `ap-student-finish-control` (`index.html`). **Dependências:** nenhuma; nenhum componente compartilhado. **Não muda:** o registro salvo, descanso, cronômetros, alarmes, conta, sincronização, Financeiro, pet e as outras três páginas.
+- **Testes (dados fictícios, simulados; nenhum em aparelho):** verificador aprovado, autoteste 47 de 47, mecanismo real 302, Android 18 de 18, funcionalidades aprovadas, sincronização 33 de 33; prova nova `avaliar-treino-420` 33 de 33, com a 1.12.419 de controle, até a lista de feedbacks do professor; sem internet 41 de 41; treino longo, cardio e inicialização aprovados. Histórico por tempo aprovado com `--sem-controle`: o controle dele só monta sobre a 1.12.382. A prova do treino longo passou a escolher a intensidade também no parcial.
+- **Limites:** (1) só vale para quem toca em encerrar: o treino que o aluno abandona aberto não é enviado ao professor. (2) Quem abriu o treino por engano também precisa avaliar para encerrar, e isso chega como feedback. (3) O cartão de feedback online não diz se o treino foi parcial; a Evolução diz. (4) Vale depois que o aluno atualizar.
+- **Instalar no aparelho do Tiago** (depois de assinada): backup → Mais → Atualizações → Importar pacote completo → conferir 1.12.420. **Alunos:** Actions → “Publicar site do aluno” com `1.12.420`. **Reverter:** “Restaurar versão anterior”; alunos, publicar `1.12.419`.
+
 ## 29/12/2026 (Claude) · Trava da `main` com o teste de chaves, e App Check adiado
 
 - **Trava:** o Tiago incluiu `credenciais` nas verificações obrigatórias da regra “Proteger main”; `regressao` e `fumaca` já eram exigidas. Conferido pela API. Para reverter: Settings → Rules → Proteger main → tirar `credenciais`.

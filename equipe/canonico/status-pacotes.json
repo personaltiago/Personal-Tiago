@@ -997,6 +997,14 @@
       "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 52604561136 (sucesso), 29/12/2026, às 16:15 (Cuiabá), a pedido do Tiago (\"Pode mesclar e pode mandar para os alunos tá tudo aprovado\"). Registro #417 mesclado antes (0a8ef35). Conferido no ar: versao.json com 1.12.419/525 e o SHA-256 do assinado; index.html, cadastro.html, avaliacoes.html, sw.js e manifest.webmanifest iguais, byte a byte, aos testados; professor.html responde 404. O mesmo pacote assinado fica em /api/manifest, de onde o APK do Tiago o oferece em Atualizações, como nas versões anteriores.",
       "instalado": "sim: Tiago, 29/12/2026, por escrito: \"Eu já instalei pode mesclar\". Instalado pelo pacote assinado (Importar pacote completo ou Verificar). Ainda sem teste no aparelho dele registrado: o Brincar com o som não foi confirmado por ele.",
       "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
+    },
+    "1.12.420": {
+      "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.420/526 montado da referência 1.12.419/525. Encerrar o treino antes do fim passa a exigir a intensidade, como o completo já exigia, e o aviso de que ela falta aparece dentro da janela. Muda só ap-student-finish-control (index.html); as outras três páginas saem iguais. 25.100.590 bytes, SHA-256 5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8. Gerador tools/gerar-420.cjs.",
+      "aprovado": "sim: Tiago, 29/12/2026: \"pode mesclar, assinar e publicar para os alunos\", depois de receber a captura do aviso, os testes e os limites.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
   "pendencias": [

@@ -1,0 +1,24 @@
+{
+  "versao": "1.12.420",
+  "sequencia": 526,
+  "titulo": "Avaliar o treino ao encerrar",
+  "base": {
+    "referencia": "pacote-1-12-419-o-pet-agora-tem-som",
+    "impressao": "114a3b92aabf8953c11b702eee56dec33ee34fa267696543c70a3d2c61ad1661"
+  },
+  "pedido": "Tiago, 29/12/2026, com uma captura da janela \"Encerrar treino antes do fim?\" e o campo da intensidade marcado: \"Você precisa lançar uma atualização para o aplicativo do aluno atualmente ele pode simplesmente terminar aqui finalizar e pronto só que que eu quero que ele seja obrigado avaliar o treino a potência porque assim às vezes ele treina e não cai feedback para mim eu não sei se ele tá treinando não então quando ele é obrigado a avaliar nem que seja ter que avaliar como faz leve não importa mas aí vai me dar um retorno\".",
+  "aprovado_por": "Tiago, em 29/12/2026: \"pode mesclar, assinar e publicar para os alunos\", depois de receber a captura do aviso, os testes e os limites.",
+  "observacao": "O aviso dentro da janela vai junto porque, sem ele, o aluno tocaria em \"Encerrar e salvar parcial\" e não veria motivo para nada acontecer. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, dados já salvos, Financeiro nem mascotes.",
+  "gerador": "tools/gerar-420.cjs sobre a referência 1.12.419/525",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-student-finish-control",
+      "antes": "075e9188b340f934a79331a3d78216bb092f3745d98dcdb33785414244688d74",
+      "depois": "687b04f5e78d6615f7c336c87a46d27a30c37358ce960c427290bcce29b855bc",
+      "motivo": "Finalização do treino do aluno. (1) Encerrar antes do fim passa a exigir a intensidade, como o treino completo já exigia: sem ela, nada é salvo e a janela continua aberta. O comentário continua opcional. Motivo: o servidor de feedback do professor descarta o treino sem intensidade e sem comentário. (2) O aviso de que falta a intensidade passa a aparecer dentro da janela, junto do campo, que fica marcado em vermelho; antes era um aviso na base da tela, desenhado atrás da janela, que o aluno não via. Vale para o treino completo e para o parcial. O registro salvo, o tempo, as séries, a pergunta do treino longo, o descanso, os cronômetros e o prêmio do pet não mudam."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

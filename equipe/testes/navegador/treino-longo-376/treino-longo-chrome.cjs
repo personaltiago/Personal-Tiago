@@ -49,7 +49,7 @@ async function treino(page, minutos, {parcial = false} = {}) {
     APStudentFinish.open();
   }, parcial);
   await page.clock.runFor(200);
-  if (!parcial) await page.selectOption('#exFinishIntensity', 'Moderada');
+  await page.selectOption('#exFinishIntensity', 'Moderada'); // no parcial, obrigatória desde a 1.12.420
   return page.evaluate(() => exGetSession().startedAt);
 }
 const concluir = async page => { await page.click('#exFinishConfirm'); await page.clock.runFor(200); };
