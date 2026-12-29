@@ -120,6 +120,8 @@ node equipe/testes/navegador/<assunto>-<seq>/…-chrome.cjs              # 0 fal
 5. Site do aluno (`agenda-personal-bdb58.web.app`): só atualiza por `publicar-site-aluno.yml` (workflow_dispatch com a versão), e o
    pacote precisa estar **aprovado e assinado no manifesto da `main`**. O `sincronizar-site-aluno.yml`, que atualizava sozinho, está
    desativado desde 03/12/2026.
+   **O aviso “Nova versão do aplicativo” só aparece quando o `index.html` do pacote muda** (`indice`, em `site-aluno/montar.cjs`).
+   Pacote que muda só `cadastro.html` ou `avaliacoes.html` chega sem aviso, na próxima vez que o aluno abrir (visto na 1.12.419).
 6. **Para quem vai cada versão** (regra do Tiago, 28/12/2026): o que ele pede só no APK é só para ele. Para os alunos, só quando
    ele mandar publicar para o aluno; para o professor, só quando ele mandar publicar para o professor. Assinar e instalar no
    aparelho dele não autoriza publicar para mais ninguém, e pedir para um público não vale para o outro. O site do aluno nunca
