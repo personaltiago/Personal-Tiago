@@ -1,6 +1,6 @@
 # Pets 3D
 
-O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo próprio como filhote, adolescente e adulto, em 16 pelagens. Ele anda, come, veste as roupas da loja, busca a bola e recebe carinho nos nove ambientes do aplicativo: os seis que já existiam e, da 1.12.418 em diante, Praia, Bosque de outono e Pinheiros na neve. É a tela de brincar da 1.12.413 em diante; o pacote atual sai de `tools/gerar-418.cjs`. O jogo da 1.12.412 continua inteiro em `tools/pet-jogavel/`; a camada de roupa do cartão da tela inicial partiu do código dele e agora mora em `cartao/`.
+O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo próprio como filhote, adolescente e adulto, em 16 pelagens. Ele anda, come, veste as roupas da loja, busca a bola e recebe carinho nos nove ambientes do aplicativo: os seis que já existiam e, da 1.12.418 em diante, Praia, Bosque de outono e Pinheiros na neve. É a tela de brincar da 1.12.413 em diante; o pacote atual sai de `tools/gerar-419.cjs`. O jogo da 1.12.412 continua inteiro em `tools/pet-jogavel/`; a camada de roupa do cartão da tela inicial partiu do código dele e agora mora em `cartao/`.
 
 | Pasta | O que tem |
 |---|---|
@@ -8,7 +8,7 @@ O pet da tela de brincar em 3D: capivara, lobo e gato, cada um com corpo própri
 | `arte/ambientes/` | Praia, Neve e Outono, modelados e renderizados aqui (Blender por Python, sem imagem de fora). `base.py` tem a câmera, a luz e os materiais; um arquivo por lugar; `entrega.py` recorta para o jogo e comprime, com um piso de qualidade medido, e faz a imagem de espera (72 × 48) de cada um. |
 | `cartao/` | A roupa sobre a ilustração do cartão da tela inicial: `vestir`, `costura` e `camada` vêm da 1.12.412 (para o que já existia, o mesmo resultado), `novas` tem regata, capa e meias, e `tinta` troca a cor do pano. |
 | `dados/` | `corpos/`: nove corpos prontos, um `.json` (cabeçalho) e um `.bin` por bicho e fase. `vitrine.json`: figuras das comidas e brinquedos na loja, fotografadas do próprio 3D. `casinhas.json`: luz e sombra prontas das cinco casinhas. `cenarios.json`: gramado a mais de cada ambiente e o canto do Quintal sem a casinha pintada. `roupas.json`: recortes das roupas novas do cartão. `*.b85`: o que vai para o aplicativo, já comprimido: o motor (`pet-jogo-runtime`), os nove corpos (`pet-corpos`) e as nove ilustrações (`pet-casas`). |
-| `motor/` | `corpo` desenha, `pintores` pinta a pelagem, `caras` cuida dos olhos e cores, `mexe` move os ossos, `luz` faz sol e sombra, `lugar` tem as medidas e a luz de cada ambiente, `traje` veste, `comida` e `brinquedo` modelam os itens, `prato` e `bola` são a física, `casinha` modela as cinco casinhas, `abajur` é o abajur do canto da tela, `alma` decide o que o pet faz, `palco` junta câmera, toque, qualidade e memória, `tela` é a interface (gavetas, moedas, cuidados, provador). `glb` lê modelos do Blender e não vai no aplicativo. |
+| `motor/` | `corpo` desenha, `pintores` pinta a pelagem, `caras` cuida dos olhos e cores, `mexe` move os ossos, `luz` faz sol e sombra, `lugar` tem as medidas e a luz de cada ambiente, `traje` veste, `comida` e `brinquedo` modelam os itens, `prato` e `bola` são a física, `casinha` modela as cinco casinhas, `abajur` é o abajur do canto da tela, `alma` decide o que o pet faz, `palco` junta câmera, toque, qualidade e memória, `som` é a voz do pet e os pássaros, `tela` é a interface (gavetas, moedas, cuidados, provador). `glb` lê modelos do Blender e não vai no aplicativo. |
 | `app/` | `ap-pet-jogo.js` liga o jogo ao aplicativo; `modelo.cjs` põe na lista do pet as roupas, as casinhas, as cores e os três lugares novos (nome, frase e preço em `LUGARES`); `casas.cjs` junta as ilustrações dos lugares e as imagens de espera e ajusta o cartão; `empacota.cjs` comprime motor, corpos e ilustrações; `aplica.cjs` troca os blocos nas páginas; `paginas.cjs` gera as páginas para testar; `vitrine.cjs` fotografa as figuras da loja. |
 | `demo/` | Demonstração sem o aplicativo: `pagina.html` é a fonte e `monta.cjs` gera `pets-3d.html`, um arquivo só, que funciona sem internet. Ilustrações dos ambientes, loja e preços são lidos do pacote de referência na hora de montar. |
 | `prova/` | Testes, fotos e vídeo. |
@@ -24,14 +24,15 @@ node demo/miniaturas.cjs                  # os botões de ambiente da demonstra�
 node arte/casinhas.cjs                    # luz e sombra das casinhas; só se mudar a forma de uma delas (motor/casinha.js)
 node app/empacota.cjs                     # os três .b85 do aplicativo; pede o Python com zopfli
 node demo/monta.cjs                       # demo/pets-3d.html
-node ../gerar-418.cjs                     # o pacote (--conferir prova que o arquivo é o gerado). Recusa passar de 24 MiB, o limite de quem assina e da tela “Publicar para os alunos”; na 1.12.418 sobraram 73 mil bytes
+node ../gerar-419.cjs                     # o pacote (--conferir prova que o arquivo é o gerado). Recusa passar de 24 MiB, o limite de quem assina e da tela “Publicar para os alunos”; na 1.12.419 sobraram 66 mil bytes
 ```
-Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-418.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
+Mudou qualquer coisa em `motor/` ou `dados/corpos/`: rode `empacota.cjs` e `gerar-419.cjs`. Os dois recusam um `.b85` que não corresponda às fontes.
 
 ## Testar
 Sem navegador, em tempo simulado:
 ```
 node prova/alma.cjs 10 1 [corpo]          # comportamento: 10 minutos, sorteio 1; patas, borda do gramado, chamado, celular girado
+node prova/toques.cjs [bicho]            # batendo e afagando sem parar, em cinco ritmos e em pé, sentado, deitado, andando, comendo e com a bola: reage a todo toque e volta ao que fazia
 node prova/chamados.cjs [corpo] 1 3       # abajur, setinha e círculo: 28 situações × 7 lugares, o que acontece no meio, e 3 minutos ao acaso por lugar
 node prova/mesa.cjs 8 1 60 [corpo]        # comida: 8 pratos por ambiente, sorteio 1, 60 quadros por segundo
 node prova/bola.cjs 40 1 60 [corpo] [ball|basket|beach|yarn]   # metade dos arremessos sai de fora do gramado: ela volta em curva, sem mudar de lugar de um passo para o outro
@@ -53,6 +54,8 @@ node prova/roupa.cjs [corpo]              # as 17 peças nos nove corpos: pelo a
 ```
 No navegador, com a demonstração (depois de `demo/monta.cjs`):
 ```
+node prova/som.cjs [lugares|vozes|insiste|boca|botao]   # mede o som que sai: silêncio entre os pássaros, voz enquanto batem ou afagam (com o dedo, um e dois polegares), dentadas, bocejos e o botão
+python3 prova/som.py yamnet.tflite        # o que cada voz parece, para um classificador treinado em gravações reais
 node prova/tudo.cjs 1 pasta/              # repetição 1 de todas as partes, duas por vez
 node prova/fechar.cjs                    # o X das quatro gavetas em 11 telas: 44 pontos, no canto, sem tapar carta nem nome, fecha só a gaveta
 node prova/encaixe.cjs [telas: 0,1…15]    # 16 telas (também celular deitado com a barra do navegador e a faixa do iPhone, simulada) × 9 corpos × 9 ambientes × 4 gavetas: o pet inteiro na parte livre, deitado na beira de baixo com a ponta das patas acima da barra, e os quatro botões dos cantos sem encostar em nada, com e sem o Modo teste. Só eles, em um minuto: acrescente `cantos`
@@ -62,7 +65,7 @@ node prova/salto.cjs capybara 1 30        # nada pula: o jogo quadro a quadro, 3
 node prova/demo.cjs bola 3 wolf           # uma parte só: gestos, vida, chamados, noite, bola, comida, roupas, loja, trocas, casas, quedas, telas, girar, casinhas, antigo, rede
 xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3.12 prova/webkit.py 3
 ```
-Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/`; para a roupa nas outras poses do cartão, `pet-poses-414/`; para os três lugares novos, o sol e a atualização do site do aluno, `pet-cenarios-418/`.
+Dentro do aplicativo, com o pacote: `equipe/testes/navegador/pet-3d-413/`; para a roupa nas outras poses do cartão, `pet-poses-414/`; para os três lugares novos e o sol, `pet-cenarios-418/`; para o som, os toques seguidos e a atualização do site do aluno, `pet-som-419/`.
 
 `prova/foto.cjs` fotografa corpo e roupa em qualquer pose e ângulo. `prova/video.cjs` grava uma jogada quadro a quadro: o tempo do vídeo é o do jogo, não o da máquina.
 
@@ -79,6 +82,8 @@ São quatro botões sem texto nos cantos da cena (`tela.js`, trecho “sol, abaj
 - **Abajur:** `alma.dorme(sim ou não)`. A noite é a `lume` do `palco.js`: escurece a ilustração, o capim, o pet e as sombras, e na segunda metade a luz passa a vir do abajur. Apagado, a cena sai igual à ilustração. Cores e força em `NOITE`; o desenho, em `abajur.js`.
 - **Sol (1.12.418):** liga e desliga o fim de tarde (`poeSol`). A escolha é guardada com os cuidados do pet, neste aparelho (`cuidado.tarde`), e vale já no primeiro quadro da próxima vez. Não aparece no Luar, com o abajur aceso nem com uma gaveta aberta. No celular fica embaixo do X; em tela larga, no canto de cima à esquerda. O recado passa entre ele e a setinha.
 - **Fim de tarde (1.12.418):** `P.tarde(liga, já)`. A ilustração não muda: `entardece` (`lugar.js`) escurece, doura e põe o sol por cima dela, com as medidas de cada lugar em `TARDE` (posição do sol, até onde vai o céu, cor da sombra). O sol do pet passa para trás dele; o fio dourado do pelo é `contra` (`corpo.js`). O abajur manda: aceso, é noite. Luar e Estúdio não têm fim de tarde.
+- **Som (1.12.419):** `som.js` calcula tudo no aparelho, fora da tela (um `Worker`), com áudio próprio: nada do som do treino é usado. `alma.js` avisa (`bravo`, `boceja`, `mordeu`, `pegou`) e `tela.js` chama a voz. `EMENDA` diz quanto tempo um toque ou afago segura a voz e o respiro entre uma e outra, por bicho. A escolha do botão fica em `cuidado.mudo`.
+- **Toque ou carinho (1.12.419):** quem decide é o `palco.js`: até 30 pontos de escorregão e 0,6 s ainda é toque; cada dedo tem a sua conta, para dois polegares. Em `alma.js`, `zanga` é a hora do último toque e `brava` é o quanto a cara aparece.
 - **Praia, Neve e Outono (1.12.418):** `app/casas.cjs` leva as ilustrações para o aplicativo e para a demonstração. O tipo de chão está em `PISO` (`lugar.js`): decide o que voa das patas, o que cai do céu, quanto o chão cobre a ponta das patas e o pé da casinha, e o nome dele nos recados (“na areia”, “na neve”). Um lugar novo pede entrada em `CASAS`, `LUZ`, `SITIO`, `PISO` e `TARDE`, em `LUGARES` (`app/modelo.cjs`) e a imagem de espera em `dados/ambientes/`.
 - **Ciscos do chão, vaga-lumes e luz na orelha (1.12.418):** a conta é de `cisco.js`, o desenho é de `palco.js` com os programas `VS_FOLHA`/`FS_FOLHA` de `lugar.js`. `est.efeitos` liga e desliga tudo. Quanto a orelha é fina vai no quarto valor da normal (`fina`, em `corpo.js`). Vaga-lume é de gramado: na areia e na neve não vem.
 - **Setinha:** `alma.atento(sim ou não)`. Vale 40 segundos.

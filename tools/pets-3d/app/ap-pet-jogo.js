@@ -2,7 +2,8 @@
    nove corpos (ap-pet-corpos) ficam comprimidos em cadastro.html, junto da arte do pet, e só são abertos quando precisa. Este bloco liga a
    cena ao que já existe (moedas, compras e aparência do pet do aluno ou do professor) e põe a roupa escolhida por cima da ilustração do
    cartão, sem mudar a ilustração. A pose escolhida fica no cartão; o corpo 3D entra quando ele vai brincar.
-   Guarda só neste aparelho: a fome e a alegria do pet, a camada de roupa pronta e a lista de compras novas. */
+   Guarda só neste aparelho: a fome e a alegria do pet, o fim de tarde e o som (ligados ou não), a camada de roupa pronta e a lista de
+   compras novas. */
 (function (w) {
   'use strict';
   if (w.__AP_PUBLIC_REGISTER) return;

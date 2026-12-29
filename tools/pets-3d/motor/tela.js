@@ -18,6 +18,7 @@ const AP_PET_JOGO = (() => {
     tigela: svg('<path d="M3 10h18c0 4.300-2.300 7.400-5.300 8.500H8.300C5.300 17.400 3 14.300 3 10Z"/>', 2.2),
     senta: svg('<path d="M12 5.500v12.500M6.500 12.500 12 18l5.500-5.500"/>', 2.1),
     sol: svg('<path class="disco" d="M7.300 17.500a4.700 4.700 0 0 1 9.400 0z"/><path d="M3.500 17.500h17M12 6v2.600M4.900 9.900l1.900 1.700M19.100 9.900l-1.900 1.700"/>', 2.1),
+    som: svg('<path d="M4 9.700v4.600h3.300l4.500 3.700V6L7.300 9.700Z"/><path class="onda" d="M15.300 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/><path class="corta" d="m15.700 9.700 4.600 4.600M20.300 9.700l-4.600 4.600"/>', 2),
     amor: svg('<path d="M12 20S4.300 15.400 4.300 9.700A4.300 4.300 0 0 1 12 7.100a4.300 4.300 0 0 1 7.700 2.600C19.700 15.400 12 20 12 20Z"/>', 2.2)
   };
   const BAIXA = '(max-height:360px) and (min-width:520px)', DE_LADO = '(max-height:560px) and (min-width:640px),(max-height:780px) and (min-width:900px),(max-height:960px) and (min-width:1100px),' + BAIXA; // DE_LADO: celular ou tablet deitado e janela de computador; sobra largura e falta altura, então a gaveta abre à direita. BAIXA: deitado e ainda com a barra do navegador; as chapas encolhem para sobrar gramado
@@ -106,12 +107,13 @@ const AP_PET_JOGO = (() => {
 .apj-balao::after{width:7px;height:7px;left:-5px;bottom:-15px}
 .apj .apj-canto{position:absolute;display:grid;place-items:center;width:48px;height:48px;padding:4px;border-radius:50%;color:var(--j-tx);transition:opacity .2s,transform .16s,visibility 0s}
 .apj:not(.pronto) .apj-canto,.apj.aberta .apj-canto,.apj .apj-canto.cede{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,visibility 0s .16s}
-.apj .apj-sol,.apj .apj-senta,.apj .apj-guia{background:var(--j-di) content-box;transition:opacity .2s,transform .16s,background-color .16s,color .16s}
-.apj .apj-sol::before,.apj .apj-senta::before,.apj .apj-guia::before{content:"";position:absolute;inset:4px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--j-be)}
+.apj .apj-sol,.apj .apj-senta,.apj .apj-som,.apj .apj-guia{background:var(--j-di) content-box;transition:opacity .2s,transform .16s,background-color .16s,color .16s}
+.apj .apj-sol::before,.apj .apj-senta::before,.apj .apj-som::before,.apj .apj-guia::before{content:"";position:absolute;inset:4px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--j-be)}
 .apj .apj-sol{left:calc(8px + env(safe-area-inset-left,0px));top:calc(68px + env(safe-area-inset-top,0px))}
 .apj .apj-senta{right:calc(8px + env(safe-area-inset-right,0px));top:calc(68px + env(safe-area-inset-top,0px))}
+.apj .apj-som{right:calc(8px + env(safe-area-inset-right,0px));top:calc(120px + env(safe-area-inset-top,0px))}
 .apj .apj-guia{right:max(calc(22px + env(safe-area-inset-right,0px)),calc(50% - 190px));bottom:calc(86px + env(safe-area-inset-bottom,0px));touch-action:none}
-.apj-sol:active,.apj-senta:active,.apj-guia:active{transform:scale(.93)}
+.apj-sol:active,.apj-senta:active,.apj-som:active,.apj-guia:active{transform:scale(.93)}
 .apj .apj-senta[aria-pressed=true],.apj .apj-guia[aria-pressed=true]{background-color:var(--j-a);color:var(--j-ai)}
 .apj-sol svg{width:21px;height:21px}
 .apj-sol .disco{fill:#f5a62300;transition:fill .3s}
@@ -119,6 +121,10 @@ const AP_PET_JOGO = (() => {
 .apj-sol[aria-checked=true] .disco{fill:#f5a623}
 .apj-senta svg{width:20px;height:20px;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .apj-senta[aria-pressed=true] svg{transform:rotate(180deg)}
+.apj-som svg{width:21px;height:21px}
+.apj-som .corta,.apj-som[aria-checked=false] .onda{display:none}
+.apj-som[aria-checked=false] .corta{display:inline}
+.apj .apj-som[aria-checked=false]{color:var(--j-mu)}
 .apj-guia i{width:17px;height:17px;border-radius:50%;border:2.300px solid currentColor;transition:transform .18s}
 .apj-guia.foi i{transform:scale(.36)}
 .apj .apj-abajur{left:max(calc(8px + env(safe-area-inset-left,0px)),calc(50% - 200px));bottom:calc(78px + env(safe-area-inset-bottom,0px));width:76px;height:92px;padding:0;border-radius:18px;touch-action:manipulation}
@@ -129,10 +135,10 @@ const AP_PET_JOGO = (() => {
 @keyframes apj-gira{to{transform:rotate(360deg)}}
 @media ${DE_LADO}{.apj-baixo{flex-direction:row-reverse;align-items:flex-end}.apj-baixo.apj-troca{flex-direction:row}.apj .apj-doca{margin:0 auto}.apj .apj-doca button{min-width:76px;min-height:46px}.apj .apj-gaveta{max-width:min(520px,54vw)}}
 @media (max-height:580px) and (max-width:619px){.apj .apj-abajur{width:62px;height:76px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}.apj .apj-guia{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
-@media (min-width:620px),${BAIXA}{.apj .apj-abajur{left:calc(10px + env(safe-area-inset-left,0px));bottom:0;width:78px;height:98px}.apj .apj-sol,.apj .apj-senta{top:calc(11px + env(safe-area-inset-top,0px))}.apj .apj-guia{right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(17px + env(safe-area-inset-bottom,0px))}.apj-recado{left:20px;right:20px;max-width:420px}}
-@media (min-width:620px) and (min-height:640px){.apj .apj-abajur{left:calc(18px + env(safe-area-inset-left,0px));width:112px;height:142px}.apj .apj-sol,.apj .apj-senta,.apj .apj-guia{width:56px;height:56px}.apj .apj-guia{bottom:calc(17px + env(safe-area-inset-bottom,0px))}.apj-sol svg{width:24px;height:24px}.apj-senta svg{width:23px;height:23px}.apj-guia i{width:20px;height:20px}}
+@media (min-width:620px),${BAIXA}{.apj .apj-abajur{left:calc(10px + env(safe-area-inset-left,0px));bottom:0;width:78px;height:98px}.apj .apj-sol,.apj .apj-senta{top:calc(11px + env(safe-area-inset-top,0px))}.apj .apj-som{top:calc(63px + env(safe-area-inset-top,0px))}.apj .apj-guia{right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(17px + env(safe-area-inset-bottom,0px))}.apj-recado{left:20px;right:20px;max-width:420px}}
+@media (min-width:620px) and (min-height:640px){.apj .apj-abajur{left:calc(18px + env(safe-area-inset-left,0px));width:112px;height:142px}.apj .apj-sol,.apj .apj-senta,.apj .apj-som,.apj .apj-guia{width:56px;height:56px}.apj .apj-som{top:calc(71px + env(safe-area-inset-top,0px))}.apj .apj-guia{bottom:calc(17px + env(safe-area-inset-bottom,0px))}.apj-sol svg,.apj-som svg{width:24px;height:24px}.apj-senta svg{width:23px;height:23px}.apj-guia i{width:20px;height:20px}}
 @media (max-height:580px) and (max-width:639px),${BAIXA}{.apj .apj-doca button{min-height:46px}.apj .apj-carta{min-height:104px;padding:6px 6px 7px}.apj-fig{height:46px}.apj-fig img,.apj-fig canvas{max-height:46px}.apj-lista{padding-top:9px}.apj-grupo>span{margin-bottom:8px}.apj .apj-some{padding-bottom:14px}.apj-some::before{height:29px}.apj-cores{padding-top:4px}.apj .apj-cor{height:40px}.apj-acao{min-height:0;padding:7px 12px 9px}}
-@media ${BAIXA}{.apj-topo{padding-top:calc(6px + env(safe-area-inset-top,0px))}.apj-topo>*{min-height:44px}.apj .apj-fecha{width:44px}.apj-placa{max-width:min(320px,44vw);padding:3px 12px 4px;gap:3px}.apj-recado{top:calc(56px + env(safe-area-inset-top,0px))}.apj .apj-sol,.apj .apj-senta{top:calc(4px + env(safe-area-inset-top,0px))}.apj-baixo{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.apj .apj-doca{max-width:330px;padding:3px;border-radius:17px}.apj .apj-doca button{min-height:44px;border-radius:13px;gap:2px}.apj-doca svg{width:20px;height:20px}.apj .apj-abajur{width:70px;height:88px}.apj .apj-guia{bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
+@media ${BAIXA}{.apj-topo{padding-top:calc(6px + env(safe-area-inset-top,0px))}.apj-topo>*{min-height:44px}.apj .apj-fecha{width:44px}.apj-placa{max-width:min(320px,44vw);padding:3px 12px 4px;gap:3px}.apj-recado{top:calc(56px + env(safe-area-inset-top,0px))}.apj .apj-sol,.apj .apj-senta{top:calc(4px + env(safe-area-inset-top,0px))}.apj .apj-som{top:calc(54px + env(safe-area-inset-top,0px))}.apj-baixo{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.apj .apj-doca{max-width:330px;padding:3px;border-radius:17px}.apj .apj-doca button{min-height:44px;border-radius:13px;gap:2px}.apj-doca svg{width:20px;height:20px}.apj .apj-abajur{width:70px;height:88px}.apj .apj-guia{bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){.apj,.apj *{animation-duration:.01s!important;transition-duration:.01s!important}}`;
 
   const escapa = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -172,7 +178,7 @@ const AP_PET_JOGO = (() => {
 <header class="apj-topo"><button type="button" class="apj-chapa apj-fecha" aria-label="Sair da brincadeira">${DES.fecha}</button><div class="apj-chapa apj-placa"><strong>${escapa(nome())}</strong><div class="apj-meds">${med('barriga', 'Barriguinha', DES.tigela, '#eaa23a')}${med('alegria', 'Alegria', DES.amor, '#ec6469')}</div></div><button type="button" class="apj-chapa apj-moedas">${DES.moeda}<span></span></button></header>
 <p class="apj-chapa apj-recado" role="status" aria-live="polite"></p>
 <button type="button" class="apj-balao" aria-label=""></button>
-<button type="button" class="apj-canto apj-sol" data-canto="sol" role="switch" aria-checked="false" aria-label="Fim de tarde" hidden>${DES.sol}</button><button type="button" class="apj-canto apj-abajur" data-canto="abajur" role="switch" aria-checked="false"></button><button type="button" class="apj-canto apj-senta" data-canto="senta" aria-pressed="false">${DES.senta}</button><button type="button" class="apj-canto apj-guia" data-canto="guia" aria-pressed="false"><i></i></button>
+<button type="button" class="apj-canto apj-sol" data-canto="sol" role="switch" aria-checked="false" aria-label="Fim de tarde" hidden>${DES.sol}</button><button type="button" class="apj-canto apj-abajur" data-canto="abajur" role="switch" aria-checked="false"></button><button type="button" class="apj-canto apj-senta" data-canto="senta" aria-pressed="false">${DES.senta}</button><button type="button" class="apj-canto apj-som" data-canto="som" role="switch" aria-checked="true" aria-label="Som">${DES.som}</button><button type="button" class="apj-canto apj-guia" data-canto="guia" aria-pressed="false"><i></i></button>
 <div class="apj-baixo"><div class="apj-chapa apj-gaveta sai" hidden><div class="apj-lista"></div><div class="apj-cores" role="group" aria-label="Cor da peça" hidden></div><div class="apj-acao"><div><strong></strong><small></small></div><button type="button" class="apj-faz"></button></div><button type="button" class="apj-some" aria-label="Fechar"><i>${DES.fecha}</i></button><p class="apj-devolve" aria-hidden="true"><span></span><small>ou aqui para desistir</small></p></div>
 <nav class="apj-chapa apj-doca" aria-label="Cuidar do pet">${[['comida', 'Comida'], ['brinquedos', 'Brinquedos'], ['roupas', 'Roupas'], ['casinha', 'Casinha']].map(([k, t]) => `<button type="button" data-gaveta="${k}" aria-expanded="false">${DES[k]}<span>${t}</span></button>`).join('')}</nav></div>
 <div class="apj-chapa apj-espera"><i></i><span>Chamando ${escapa(nome())}…</span></div>`;
@@ -190,12 +196,16 @@ const AP_PET_JOGO = (() => {
     function recado(t, seg = 2.8) { clearTimeout(recadoT); recadoEl.textContent = t; recadoEl.classList.add('ve'); recadoT = setTimeout(() => recadoEl.classList.remove('ve'), seg * 1000); }
     function calaRecado() { clearTimeout(recadoT); recadoEl.classList.remove('ve'); }
 
+    // som: ligado de fábrica; a escolha fica guardada. Só toca depois de um toque na tela, como o navegador exige, e se cala com o aplicativo em segundo plano
+    const som = AP_PET_SOM.criar({mudo: !!cuidado.mudo}), acordaSom = () => som.acorda(), some_ = () => som.pausa(document.hidden); for (const t of ['pointerdown', 'pointerup', 'click', 'keydown']) raiz.addEventListener(t, acordaSom, true); document.addEventListener('visibilitychange', some_);
+
     const FAZ = {
       coracao: d => coracao(raiz, topo, d, calmo),
       comeu(d) { const c = COMIDAS[d.id]; if (!comendo) return; comendo = null; sobe('barriga', c.enche); sobe('alegria', c.anima + (d.favorita ? 8 : 0)); recado(d.favorita ? nome() + ' adorou! É a comida preferida.' : nome() + ' comeu tudo.'); },
       trouxe: () => sobe('alegria', 9),
-      carinho() { sobe('alegria', 2.5); if (cuidado.dica < 2) { cuidado.dica = 2; salva(); setTimeout(dicaToca, 5200); } },
-      estado: () => { querT = 0; }, bola: () => { if (gaveta === 'brinquedos') pintaLista(); }, nivel(d) { cuidado.nivel = d.nivel; salva(); }, perdeu, voltou
+      carinho() { som.voz('carinho'); sobe('alegria', 2.5); if (cuidado.dica < 2) { cuidado.dica = 2; salva(); setTimeout(dicaToca, 5200); } },
+      mordeu: () => som.morde('come'), pegou: () => som.morde('pega'), boceja: () => som.voz('boceja'), bravo: () => som.voz('bravo'),
+      estado(d) { querT = 0; if (!['LieDown', 'Sleep', 'Stretch', 'Idle'].includes(d.estado)) som.cala(.2, 'boceja'); if (d.estado === 'Petting') som.voz('carinho'); else if (d.estado !== 'Angry') som.cala(.5, 'carinho'); }, bola: () => { if (gaveta === 'brinquedos') pintaLista(); }, nivel(d) { cuidado.nivel = d.nivel; salva(); }, perdeu, voltou
     };
 
     // balão de pensamento: aparece só quando ele quer algo e nenhuma gaveta está aberta
@@ -203,22 +213,23 @@ const AP_PET_JOGO = (() => {
     function quadro(t) {
       if (!pronto) return; if (!chegouEm) chegouEm = t;
       if (t > querT) { querT = t + .5; const antes = quer, S = alma().S, quieto = ['Idle', 'Walk', 'Turn', 'Sit', 'LieDown', 'LookAround', 'Curious', 'Stretch'].includes(S.estado); quer = gaveta || comendo || levando_ || P.bola.tem || S.noite || S.ouve || !quieto || t - chegouEm < 3 ? '' : cuidado.barriga < 42 ? 'comida' : cuidado.alegria < 48 ? 'brinquedos' : ''; if (quer !== antes) { balao.classList.toggle('ve', !!quer); if (quer) { balao.innerHTML = quer === 'comida' ? DES.comida : DES.brinquedos; balao.setAttribute('aria-label', quer === 'comida' ? nome() + ' está com fome. Abrir comidas' : nome() + ' quer brincar. Abrir brinquedos'); } } }
-      if (quer) { const [x, y] = P.topo(), Y = Math.max(teto + 13, y - 52); balao.style.transform = `translate(${limita(x + 26, Y < teto + 62 ? 64 : 8, raiz.clientWidth - (Y < teto + 113 ? 122 : 64))}px,${Y}px)`; /* sem encostar na barra, no sol nem na setinha */ }
-      const S = alma().S; poe_(abajur, 'aria-checked', S.noite); poe_(seta, 'aria-pressed', S.ouve > 0); poe_(aro, 'aria-pressed', P.est.seguir); aro.classList.toggle('foi', P.guia.on);
-      if (t > cedeT) { cedeT = t + .2; let mudou = false; for (const b of [sol, abajur, seta, aro]) { const l = embaixo(b) || (b === sol && S.noite); if (l !== b.classList.contains('cede')) { b.classList.toggle('cede', l); mudou = mudou || b === abajur; } } if (mudou) poeAbajur(); }
+      if (quer) { const [x, y] = P.topo(), Y = Math.max(teto + 13, y - 52); balao.style.transform = `translate(${limita(x + 26, Y < teto + 62 ? 64 : 8, raiz.clientWidth - (Y < teto + 165 ? 122 : 64))}px,${Y}px)`; /* sem encostar na barra, no sol, na setinha nem no som */ }
+      const S = alma().S; som.lugar(casa.fundo.id, S.noite); poe_(abajur, 'aria-checked', S.noite); poe_(seta, 'aria-pressed', S.ouve > 0); poe_(aro, 'aria-pressed', P.est.seguir); aro.classList.toggle('foi', P.guia.on);
+      if (t > cedeT) { cedeT = t + .2; let mudou = false; for (const b of [sol, abajur, seta, alto, aro]) { const l = embaixo(b) || (b === sol && S.noite); if (l !== b.classList.contains('cede')) { b.classList.toggle('cede', l); mudou = mudou || b === abajur; } } if (mudou) poeAbajur(); }
     }
 
-    // ---- sol, abajur, setinha e círculo: quatro botões sem texto, nos cantos da cena ---------------------------
+    // ---- sol, abajur, setinha, som e círculo: cinco botões sem texto, nos cantos da cena ---------------------------
     // abajur: aceso, anoitece e ele dorme; apagado, ele acorda e se espreguiça · setinha: ele senta e presta atenção; de novo, dispensa · círculo: puxado, ele segue o dedo enquanto o dedo estiver na tela; tocado, todo dedo no gramado o conduz, até tocar de novo
     // quem sabe como o pet está é o motor: a cada quadro os botões só mostram isso. Bola parada embaixo de um deles: ele sai da frente
     // sol: só a luz, o pet nem percebe. Fica como foi deixado, também na próxima vez, e não aparece onde já é noite: no Luar e com o abajur aceso
-    const sol = $('.apj-sol'), abajur = $('.apj-abajur'), seta = $('.apj-senta'), aro = $('.apj-guia'), dito = {}, poe_ = (b, k, l) => { if (b.getAttribute(k) !== String(l)) b.setAttribute(k, l); }, ensina = (k, t) => { if (!dito[k]) { dito[k] = 1; ensinou = performance.now(); recado(t, 3.6); } }; let cedeT = 0, puxa = null, ensinou = -1e9;
+    const sol = $('.apj-sol'), abajur = $('.apj-abajur'), seta = $('.apj-senta'), alto = $('.apj-som'), aro = $('.apj-guia'), dito = {}, poe_ = (b, k, l) => { if (b.getAttribute(k) !== String(l)) b.setAttribute(k, l); }, ensina = (k, t) => { if (!dito[k]) { dito[k] = 1; ensinou = performance.now(); recado(t, 3.6); } }; let cedeT = 0, puxa = null, ensinou = -1e9;
     const embaixo = b => { const B = P.bola; if (!B.tem || B.mao || B.boca || !B.parada) return false; const [x, y] = P.projeta([B.x, B.y, B.z]), r = b.getBoundingClientRect(), c = tela.getBoundingClientRect(), X = x + c.left, Y = y + c.top; return Math.hypot(Math.max(r.left - X, X - r.right, 0), Math.max(r.top - Y, Y - r.bottom, 0)) < 24; };
     function poeAbajur() { if (!P) return; if (!pronto || gaveta || saindo || abajur.classList.contains('cede')) return P.abajur(null); const r = abajur.getBoundingClientRect(), c = tela.getBoundingClientRect(); P.abajur({x: r.left - c.left + r.width / 2, y: r.bottom - c.top - r.width * .2, w: r.width * .94}); }
     function poeSol(ja) { const l = !!cuidado.tarde; sol.hidden = !P.temTarde(); poe_(sol, 'aria-checked', l); P.tarde(l, ja); }
+    function poeSom() { poe_(alto, 'aria-checked', !cuidado.mudo); som.mudo(!!cuidado.mudo); }
     function nomeia() { const n = nome(); abajur.setAttribute('aria-label', 'Abajur: aceso, ' + n + ' dorme; apagado, ' + n + ' acorda'); seta.setAttribute('aria-label', 'Chamar a atenção: ' + n + ' senta e olha para você'); aro.setAttribute('aria-label', n + ' segue o dedo'); }
     function toca(k) {
-      if (!pronto || gaveta) return; const S = alma().S, n = nome();
+      if (!pronto || gaveta) return; const S = alma().S, n = nome(); if (k === 'som') { cuidado.mudo = cuidado.mudo ? 0 : 1; salva(); return poeSom(); }
       if (k === 'sol') { if (S.noite || sol.hidden) return; cuidado.tarde = cuidado.tarde ? 0 : 1; salva(); poeSol(); if (cuidado.tarde) ensina(k, 'Fim de tarde. Para voltar ao dia, toque de novo.'); return; }
       if (k !== 'guia') P.seguir(false);
       if (k === 'abajur') { const l = !S.noite; P.dorme(l); if (l && S.noite) ensina(k, 'Boa noite, ' + n + '. Para acordar, apague o abajur.'); }
@@ -351,7 +362,7 @@ const AP_PET_JOGO = (() => {
       try {
         let p = P; if (!p) { try { p = AP_PET_PALCO.criar(tela, {dados, casas, lugar: casa.fundo.id, guarda: !!casa.guarda, calmo, nivel: casa.nivel, comeca: cuidado.nivel ? cuidado.nivel - 1 : 0 /* um degrau acima de onde parou: tenta melhorar sem recomeçar do zero */, avisa: (n, d) => { if (vivo && P === p && FAZ[n]) FAZ[n](d); }, depois: quadro}); } catch (_) { throw Error('webgl'); } P = p; }
         const [a, b] = await Promise.all([p.ambiente(casa.fundo.id), p.escolhe('pet')]); if (!vivo || minha !== vez) return; if (!a || !b) throw Error('troca');
-        vestindo = ''; vestir(roupaDe()); poeCasinha(minhaCasinha(), true); poeSol(true); p.seguir(false); mede(); p.enquadra(); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); nomeia(); poeAbajur(); if (!chegou) { chegou = true; chegada(); }
+        vestindo = ''; vestir(roupaDe()); poeCasinha(minhaCasinha(), true); poeSol(true); poeSom(); som.pet(...casa.chave.split('/').slice(0, 2)); som.lugar(casa.fundo.id, false); p.seguir(false); mede(); p.enquadra(); pronto = true; espera.hidden = true; raiz.classList.add('pronto'); nomeia(); poeAbajur(); if (!chegou) { chegou = true; chegada(); }
       } catch (e) { if (!vivo || minha !== vez) return; pronto = false; espera.innerHTML = e && e.message === 'webgl' ? '<span>Este aparelho não conseguiu abrir a área de brincar.</span>' : '<span>Não carregou.</span><button type="button" data-tenta="1">Tentar de novo</button>'; if (casa.falhou) casa.falhou(e); }
     }
     function chegada() {
@@ -368,14 +379,14 @@ const AP_PET_JOGO = (() => {
       setTimeout(() => { if (!vivo) return; const p = casa.vestiu && casa.vestiu(); if (p) Promise.race([p, new Promise(r => setTimeout(r, 1200))]).then(some, some); else some(); }, calmo ? 0 : 40);
     }
     function sai(calado) {
-      if (!vivo) return; vivo = false; pronto = false; aberto = null; clearTimeout(perdeuT); clearTimeout(recadoT); clearTimeout(salvarT);
+      if (!vivo) return; vivo = false; pronto = false; aberto = null; som.fim(); document.removeEventListener('visibilitychange', some_); clearTimeout(perdeuT); clearTimeout(recadoT); clearTimeout(salvarT);
       if (calado !== true) { comeu(); cuidado.em = Date.now(); casa.guardar({...cuidado}); }
       document.removeEventListener('keydown', teclas, true); window.removeEventListener('resize', mede); if (obs) obs.disconnect(); if (P) P.fim(); raiz.remove(); if (foco && foco.isConnected) foco.focus({preventScroll: true}); if (casa.fechou) casa.fechou();
     }
     document.body.append(raiz); if (obs) { obs.observe(raiz); obs.observe(gavetaEl); for (const e of [topo, doca.parentElement]) obs.observe(e, {box: 'border-box'}); /* a faixa do sistema entra no espaço interno das chapas */ } raiz.focus({preventScroll: true}); pintaMedidas(); pintaMoedas(); monta();
     // outro pet, outra pelagem, outro lugar ou outra cor na mesma tela: quem chama muda os campos de `casa` antes
     function troca() { fechaGaveta(); comendo = null; balao.classList.remove('ve'); quer = ''; raiz.classList.remove('pronto'); minis = {}; cuidado = cuidadoAgora(casa.cuidado(), Date.now()); le(); dizChao(); $('.apj-placa strong').textContent = nome(); pintaMedidas(); pintaMoedas(); return monta(); }
-    aberto = {fecha, sai: () => sai(true), volta, troca, moedas: pintaMoedas, palco: () => P, pronto: () => pronto, cuidado: () => cuidado, raiz, gaveta: abreGaveta, escolhe, colore, age}; return aberto;
+    aberto = {fecha, sai: () => sai(true), volta, troca, moedas: pintaMoedas, palco: () => P, pronto: () => pronto, cuidado: () => cuidado, som, raiz, gaveta: abreGaveta, escolhe, colore, age}; return aberto;
   }
   return {abrir, fechar, voltar, aberto: () => aberto, PRATELEIRA, cuidadoAgora};
 })();
