@@ -16,6 +16,18 @@ const semBloco = t => t.replace(/<script id="ap-site-aluno-sem-internet">[\s\S]*
 
 async function pronto(pasta = NOVO) { const b = await bancada(pasta), cel = await b.celular({escala: TELAS ? 2 : 1}); await cel.entrar(); return {b, cel}; }
 
+// Faz a ficha do começo ao fim, como o aluno: iniciar, marcar as séries, finalizar.
+async function treinar(cel) {
+  await cel.p.getByRole('button', {name: /Iniciar treino/}).first().tap(); await espera(400);
+  await cel.p.evaluate(() => { beginExerciseWorkout(); toggleExerciseSet(0, 0, true); toggleExerciseSet(0, 1, true); toggleExerciseSet(1, 0, true); finishExerciseWorkout(); });
+  await cel.p.selectOption('#exFinishIntensity', {label: 'Moderada'}); await cel.p.tap('#exFinishConfirm'); await espera(900);
+}
+const historico = cel => cel.p.evaluate(() => exStore().history.length);
+const chegaram = async (b, prazo = 60000) => { for (let t = Date.now(); Date.now() - t < prazo && !await b.professor.treinosRecebidos();) await espera(400); };
+// A cota do banco acaba com o app aberto. Trocar de rede (Wi-Fi para 4G) faz o app perguntar tudo de novo na hora.
+const COM_PRESSA = () => site(PACOTE, p => trocar(p, 'index.html', t => t.replace('DE_NOVO = 60000', 'DE_NOVO = 3000')));
+async function acabaACota(b, cel) { b.e.firebase = 'cota'; b.cortar(); await cel.ctx.setOffline(true); await espera(300); await cel.ctx.setOffline(false); }
+
 const situacoes = [
   async function aviao() {
     const {b, cel} = await pronto(); ver('avião: a página fica guardada', await cel.copia());
@@ -46,15 +58,27 @@ const situacoes = [
     ver('site respondendo erro: abre com o treino pela cópia', naTela(r), r); b.e.site = 'ok'; await cel.abrir(); ver('a página de erro não entra no lugar da cópia', await cel.copia('ap-site-aluno-atualiza')); await b.fim();
   },
   async function treinoInteiro() {
-    const {b, cel} = await pronto(); await cel.copia(); await cel.semRede(); await cel.abrir(); const historico = () => cel.p.evaluate(() => exStore().history.length);
-    await cel.p.getByRole('button', {name: /Iniciar treino/}).first().tap(); await espera(400);
-    await cel.p.evaluate(() => { beginExerciseWorkout(); toggleExerciseSet(0, 0, true); toggleExerciseSet(0, 1, true); toggleExerciseSet(1, 0, true); finishExerciseWorkout(); });
-    await cel.p.selectOption('#exFinishIntensity', {label: 'Moderada'}); await cel.p.tap('#exFinishConfirm'); await espera(900); await foto(cel, 'treino-finalizado');
-    ver('treino feito sem internet: fica no histórico e nada chega ao professor ainda', await historico() === 1 && await b.professor.treinosRecebidos() === 0);
-    await cel.abrir(); ver('treino feito sem internet: fechou, abriu, continua lá', await historico() === 1);
-    await cel.comRede(); let n = 0; for (let i = 0; i < 150 && !n; i++) { await espera(400); n = await b.professor.treinosRecebidos(); }
-    await espera(1500); await cel.abrir(); await espera(1500); ver('treino feito sem internet: chega ao professor quando a rede volta, uma vez só', await b.professor.treinosRecebidos() === 1, await b.professor.treinosRecebidos());
+    const {b, cel} = await pronto(); await cel.copia(); await cel.semRede(); await cel.abrir(); await treinar(cel); await foto(cel, 'treino-finalizado');
+    ver('treino feito sem internet: fica no histórico e nada chega ao professor ainda', await historico(cel) === 1 && await b.professor.treinosRecebidos() === 0);
+    await cel.abrir(); ver('treino feito sem internet: fechou, abriu, continua lá', await historico(cel) === 1);
+    await cel.comRede(); await chegaram(b); await espera(1500); await cel.abrir(); await espera(1500);
+    ver('treino feito sem internet: chega ao professor quando a rede volta, uma vez só', await b.professor.treinosRecebidos() === 1, await b.professor.treinosRecebidos());
     ver('treino feito sem internet: sem erro de JavaScript', !b.erros.length, b.erros); await b.fim();
+  },
+  async function cotaAcabou() {
+    const {b, cel} = await pronto(COM_PRESSA()); await acabaACota(b, cel);
+    await cel.p.waitForFunction(t => document.body.textContent.includes(t), AVISO, {timeout: 20000}).catch(() => {}); await espera(4000); const v = await cel.olhar();
+    ver('cota do banco acaba com o app aberto: o aluno continua, com o treino e o aviso', naTela(v) && v.salvo && v.aviso === AVISO && !v.recado, v);
+    const r = await cel.abrir(); await espera(300); const w = await cel.olhar(); ver('cota esgotada: abre com o treino, em menos de 5 s', naTela(w) && w.aviso === AVISO && r.ms < 5000, {...w, ms: r.ms});
+    await treinar(cel); ver('cota esgotada: treina até o fim, e o treino fica guardado', await historico(cel) === 1 && await b.professor.treinosRecebidos() === 0);
+    await b.professor.fichaNova('Ficha nova'); await cel.comRede(); const nova = await cel.p.waitForFunction(() => window.__AP_STUDENT_CONTEXT?.area?.plans?.[0]?.name === 'Ficha nova', null, {timeout: 40000}).then(() => true, () => false);
+    await chegaram(b); await espera(1500); ver('a cota volta: a ficha nova chega sozinha, e o treino vai para o professor uma vez só', nova && !(await cel.olhar()).aviso && await b.professor.treinosRecebidos() === 1, {nova, ...await cel.olhar(), treinos: await b.professor.treinosRecebidos()});
+    ver('cota esgotada: sem erro de JavaScript', !b.erros.length, b.erros); await b.fim();
+  },
+  async function cotaDesligado() {
+    const {b, cel} = await pronto(COM_PRESSA()); await acabaACota(b, cel); await espera(6000); const antes = naTela(await cel.olhar()); await b.professor.cadastro({ativo: false}); await cel.comRede();
+    await cel.p.waitForFunction(() => document.body.dataset.view === 'login', null, {timeout: 40000}).catch(() => {}); const v = await cel.olhar();
+    ver('aluno desligado com a cota esgotada: sai quando ela volta', antes && v.tela === 'login' && !v.ficha && /liberado pelo professor/.test(v.recado), {antes, ...v}); await b.fim();
   },
   async function quedaNaAbertura() {
     const {b, cel} = await pronto(); // A rede morre entre a leitura do cadastro e a chegada do treino.
@@ -106,8 +130,12 @@ const situacoes = [
     const {b, cel} = await pronto(site(PACOTE, p => { trocar(p, 'index.html', semBloco); fs.rmSync(path.join(p, 'sw.js')); })); await espera(2500); b.e.firebase = 'caido'; b.cortar(); const r = await cel.abrir();
     ver('controle: sem a correção, banco fora do ar joga o aluno no login', r.tela === 'login' && !r.ficha, r); await cel.semRede(); const s = await cel.abrir(); ver('controle: sem a correção, o app não abre em modo avião', !!s.erro, s); await b.fim();
   },
+  async function controleCota() {
+    const {b, cel} = await pronto(site(PACOTE, p => { trocar(p, 'index.html', semBloco); fs.rmSync(path.join(p, 'sw.js')); })); await acabaACota(b, cel);
+    await cel.p.waitForFunction(() => document.body.dataset.view === 'login', null, {timeout: 20000}).catch(() => {}); const v = await cel.olhar(); ver('controle: sem a correção, a cota esgotada tira do app quem está dentro', v.tela === 'login' && !v.ficha, v); await b.fim();
+  },
   async function controleTreino() {
-    const {b, cel} = await pronto(site(PACOTE, p => trocar(p, 'index.html', t => t.replace('if (alvo && i > 0) {', 'if (alvo && alvo.cadastro && i > 0) {')))); await cel.copia(); await cel.semRede(); await cel.abrir(); await espera(1500); const v = await cel.olhar();
+    const {b, cel} = await pronto(site(PACOTE, p => trocar(p, 'index.html', t => t.replace('if (!alvo || i < 1) return', 'if (!alvo || !alvo.cadastro || i < 1) return')))); await cel.copia(); await cel.semRede(); await cel.abrir(); await espera(1500); const v = await cel.olhar();
     ver('controle: sem proteger o treino, ele seria apagado do celular', !v.salvo, v); await b.fim();
   }
 ];

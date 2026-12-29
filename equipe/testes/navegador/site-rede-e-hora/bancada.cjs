@@ -52,11 +52,22 @@ const corpo = q => new Promise(ok => { const p = []; q.on('data', d => p.push(d)
 const valor = x => x === null ? {nullValue: null} : typeof x === 'boolean' ? {booleanValue: x} : typeof x === 'number' ? {integerValue: String(x)} : x instanceof Date ? {timestampValue: x.toISOString()} : {stringValue: String(x)};
 
 // Cada bancada é um mundo: site, rede e uma conta. site: ok | caido | pendurado (conecta e não responde) | erro (503) | cortado (cai no
-// meio do download). firebase: ok | caido | pendurado. hora: função que devolve a hora do servidor (null = resposta sem o cabeçalho Date).
+// meio do download). firebase: ok | caido | pendurado | cota (atende, mas recusa tudo: a cota grátis do dia acabou). hora: função que devolve a hora do servidor (null = resposta sem o cabeçalho Date).
 let contagem = 0;
+const COTA = {error: {code: 429, message: 'Quota exceeded.', status: 'RESOURCE_EXHAUSTED'}};
+// Canal contínuo do Firestore, em quadros "tamanho\n[[n,[mensagem]],…]": cada escuta aceita vira escuta recusada, e cada gravação, erro.
+function semCota(vem, vai, gravacao) {
+  const letras = new (require('node:string_decoder').StringDecoder)('utf8'); let texto = '';
+  const recusa = m => { const alvo = m[0]?.targetChange; return m[0] === 'noop' ? m : gravacao ? [COTA] : alvo?.targetChangeType === 'ADD' ? [{targetChange: {targetChangeType: 'REMOVE', targetIds: alvo.targetIds, cause: {code: 8, message: COTA.error.message}}}] : ['noop']; };
+  vem.on('data', b => {
+    texto += letras.write(b);
+    for (let c; (c = /^(\d+)\n/.exec(texto)) && texto.length >= c[0].length + +c[1];) { const q = JSON.stringify(JSON.parse(texto.substr(c[0].length, +c[1])).map(([n, m]) => [n, recusa(m)])); texto = texto.slice(c[0].length + +c[1]); vai.write(q.length + '\n' + q); }
+  });
+  vem.on('end', () => vai.end());
+}
 async function bancada(pasta) {
   const uid = 'uidFicticio' + process.pid + 'n' + (++contagem), email = uid.toLowerCase() + '@example.com';
-  const e = {pasta, site: 'ok', firebase: 'ok', hora: null, sdkReserva: null, pedidos: [], fora: []}, abertos = new Set();
+  const e = {pasta, site: 'ok', firebase: 'ok', hora: null, sdkReserva: null, pedidos: [], fora: []}, abertos = new Set(), sessoes = new Map();
   const cuidar = s => { abertos.add(s); s.on('error', () => {}); s.on('close', () => abertos.delete(s)); };
   const documento = async (caminho, campos, metodo = 'PATCH') => {
     const r = await fetch('http://127.0.0.1:' + emulador.porta + '/v1/projects/' + PROJETO + '/databases/(default)/documents/' + caminho, {method: metodo, headers: {Authorization: 'Bearer owner', 'Content-Type': 'application/json'}, ...(campos ? {body: JSON.stringify({fields: Object.fromEntries(Object.entries(campos).map(([k, x]) => [k, valor(x)]))})} : {})});
@@ -67,7 +78,14 @@ async function bancada(pasta) {
     if (e.firebase === 'caido') return q.socket.destroy();
     if (e.firebase === 'pendurado') return;
     if (host === 'www.gstatic.com') { const f = e.sdkReserva && path.join(e.sdkReserva, path.basename(q.url)); if (!f || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, {'Content-Type': 'text/javascript', 'Access-Control-Allow-Origin': '*'}); return r.end(fs.readFileSync(f)); }
-    if (host === 'firestore.googleapis.com') { const p = http.request({host: '127.0.0.1', port: emulador.porta, path: q.url, method: q.method, headers: q.headers}, s => { r.writeHead(s.statusCode, s.headers); s.pipe(r); }); p.on('error', () => r.destroy()); r.on('close', () => p.destroy()); return q.pipe(p); }
+    if (host === 'firestore.googleapis.com') {
+      const cota = e.firebase === 'cota', canal = /\/(Listen|Write)\/channel\?/.exec(q.url);
+      // A sessão do canal aberta antes da cota acabar já venceu, como acontece com o celular bloqueado: o app escuta tudo de novo.
+      const sid = /[?&]SID=([^&]+)/.exec(q.url)?.[1]; if (sid && !sessoes.has(sid)) sessoes.set(sid, e.firebase);
+      if (cota && sid && sessoes.get(sid) !== 'cota') { r.writeHead(400, {'Access-Control-Allow-Origin': '*'}); return r.end('Unknown SID'); }
+      if (cota && !canal && q.method !== 'OPTIONS') { r.writeHead(429, {'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json'}); return r.end(JSON.stringify(COTA)); }
+      const p = http.request({host: '127.0.0.1', port: emulador.porta, path: q.url, method: q.method, headers: cota ? {...q.headers, 'accept-encoding': 'identity'} : q.headers}, s => { r.writeHead(s.statusCode, s.headers); if (cota && canal && q.method === 'GET') semCota(s, r, canal[1] === 'Write'); else s.pipe(r); }); p.on('error', () => r.destroy()); r.on('close', () => p.destroy()); return q.pipe(p);
+    }
     const cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': q.headers['access-control-request-headers'] || '*'}; if (q.method === 'OPTIONS') { r.writeHead(204, cors); return r.end(); }
     const c = await corpo(q), j = (o, s = 200) => { r.writeHead(s, {...cors, 'Content-Type': 'application/json'}); r.end(JSON.stringify(o)); }, t = token(uid, email);
     if (host === 'securetoken.googleapis.com') return j({access_token: t, id_token: t, expires_in: '3600', refresh_token: 'rt', token_type: 'Bearer', user_id: uid});

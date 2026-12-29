@@ -14,6 +14,10 @@
 // tirado da conta com "Seu acesso precisa ser liberado pelo professor.". No treino, entenderia que a ficha foi retirada e apagaria a
 // cópia do celular. Essa resposta, que não veio do servidor, passa a ser ignorada.
 //
+// A cota grátis do banco também conta. Quando ela acaba, o servidor atende e recusa cada leitura (resource-exhausted). O app tratava como
+// recusa de acesso: quem abria caía no login com "Quota exceeded.", e quem estava treinando era tirado da conta. Agora, com treino na tela,
+// falha passageira do servidor não derruba ninguém; o app volta a perguntar a cada minuto.
+//
 // Desligar tudo, se um dia precisar: LIGADO = false e publicar de novo. O /sw.js passa a ser o que se apaga sozinho dos celulares.
 const LIGADO = true;
 
@@ -21,10 +25,12 @@ const initialize = function initialize(win) {
   'use strict';
   const COPIA = 'ap_site_cadastro_v1_', AREA = 'agenda_student_area_v2_';
   // Um prazo só, contado desde que o Firebase carregou: o login gasta até 3 s dele (limite do próprio app), o cadastro usa o que sobrar.
-  const PRAZO = 3500, MINIMO = 500;
+  const PRAZO = 3500, MINIMO = 500, DE_NOVO = 60000;
   // Só o que a entrada usa, e que o treino guardado (AREA) já tem.
   const CAMPOS = ['perfil', 'professorId', 'ativo', 'nome', 'email', 'whatsapp', 'nascimento', 'genero'];
   const AVISO = 'Treino salvo neste aparelho. Aguardando conexão.';
+  // Os erros que o próprio SDK trata como passageiros. Recusa de verdade (permission-denied, unauthenticated) segue para o app.
+  const PASSAGEIRO = /^(unavailable|resource-exhausted|deadline-exceeded|internal|unknown|cancelled)$/;
   let entrouComCopia = false, inicio = 0;
 
   function ler(uid) {
@@ -45,9 +51,13 @@ const initialize = function initialize(win) {
   function esquecer() {
     try { for (const k of Object.keys(win.localStorage)) if (k.startsWith(COPIA)) win.localStorage.removeItem(k); } catch (_) {}
   }
-  function avisar() {
+  const passageiro = e => PASSAGEIRO.test(e && e.code || '');
+  function comTreino() {
     const ctx = win.__AP_STUDENT_CONTEXT;
-    if (ctx && ctx.role === 'student' && ctx.area && win.APstudentUI) win.APstudentUI.status(AVISO);
+    return !!(ctx && ctx.role === 'student' && ctx.area);
+  }
+  function avisar() {
+    if (comTreino() && win.APstudentUI) win.APstudentUI.status(AVISO);
   }
 
   // usuarios/{uid} → cadastro; usuarios/{uid}/treinos/atual → treino. O resto do app não passa por aqui.
@@ -72,20 +82,28 @@ const initialize = function initialize(win) {
         };
         const relogio = win.setTimeout(usar, Math.max(MINIMO, PRAZO - (win.performance.now() - inicio)));
         guardado.then(foto => { win.clearTimeout(relogio); ok(foto); },
-          e => { win.clearTimeout(relogio); if (e && e.code === 'unavailable') usar(); else erro(e); });
+          e => { win.clearTimeout(relogio); if (passageiro(e)) usar(); else erro(e); });
       });
     }
     function onSnapshot(ref) {
       const a = Array.prototype.slice.call(arguments), alvo = doAluno(ref), i = a.findIndex(x => typeof x === 'function');
-      if (alvo && i > 0) {
-        const seguir = a[i];
-        a[i] = function (foto) {
-          if (!foto.exists() && !doServidor(foto)) { avisar(); return undefined; }
-          if (alvo.cadastro && doServidor(foto)) guardar(alvo.uid, foto);
-          return seguir.apply(this, arguments);
-        };
-      }
-      return banco.onSnapshot.apply(banco, a);
+      if (!alvo || i < 1) return banco.onSnapshot.apply(banco, a);
+      const seguir = a[i], falhar = a[i + 1];
+      let parar = null, relogio = 0;
+      a[i] = function (foto) {
+        if (!foto.exists() && !doServidor(foto)) { avisar(); return undefined; }
+        if (alvo.cadastro && doServidor(foto)) guardar(alvo.uid, foto);
+        return seguir.apply(this, arguments);
+      };
+      a[i + 1] = function (e) {
+        if (!passageiro(e) || !comTreino()) return falhar ? falhar.apply(this, arguments) : undefined;
+        avisar();
+        relogio = win.setTimeout(escutar, DE_NOVO); // depois de um erro o SDK não escuta mais
+        return undefined;
+      };
+      function escutar() { parar = banco.onSnapshot.apply(banco, a); }
+      escutar();
+      return () => { win.clearTimeout(relogio); parar(); };
     }
     return Object.assign({}, banco, {getDoc, onSnapshot});
   }

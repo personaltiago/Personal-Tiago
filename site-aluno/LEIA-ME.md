@@ -30,7 +30,8 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
 - Abrir sem internet (29/12/2026): `sem-internet.cjs`. Bloco `ap-site-aluno-sem-internet`, no `<head>`, e o arquivo `/sw.js`. O app
   instalado abre pela cópia da página, entra com o cadastro lido na última vez e mostra o treino guardado, com o aviso “Treino salvo neste
   aparelho. Aguardando conexão.”. O treino feito assim vai para o professor quando a rede volta. Com internet vale sempre o servidor: a
-  página vem da rede primeiro, e aluno desligado ou excluído sai quando ela volta. Depende de o aluno ter entrado com “Manter conectado”
+  página vem da rede primeiro, e aluno desligado ou excluído sai quando ela volta. Banco fora do ar e cota do dia esgotada também não tiram
+  mais o aluno do app: ele treina com a cópia e o app volta a perguntar a cada minuto. Depende de o aluno ter entrado com “Manter conectado”
   marcado e aberto o app com internet uma vez depois da publicação. **Desligar:** `LIGADO = false` e publicar de novo; o `/sw.js` passa a
   ser o que se apaga dos celulares na abertura seguinte. Não apague o arquivo: os celulares que já têm a cópia continuariam com ela.
 - Vencimento da mensalidade pela hora do servidor (29/12/2026): `hora-certa.cjs`, bloco `ap-site-aluno-hora`. O app decide o atraso pela data

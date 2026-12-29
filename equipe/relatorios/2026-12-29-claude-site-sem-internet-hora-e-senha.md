@@ -10,6 +10,7 @@ Rascunho. Nada foi mesclado, publicado, assinado nem mudado no Firebase. Nenhum 
 ## O que muda
 **No site do aluno** (`site-aluno/`, sem mexer no pacote assinado)
 - **Abre sem internet** (`sem-internet.cjs`). O app instalado abre com o treino guardado e o aviso “Treino salvo neste aparelho. Aguardando conexão.”. O treino feito assim chega ao professor quando a rede volta, uma vez só. Vale também para sinal fraco e para quando só o banco está fora do ar, casos em que o aluno conectado caía na tela de login.
+- **Cota grátis do banco esgotada não derruba mais ninguém** (mesmo arquivo). Hoje, quem abre cai no login com “Quota exceeded.”, em inglês, e **quem está no meio do treino é tirado da conta**. Agora o aluno continua com o treino e o aviso; o app volta a perguntar a cada minuto, e o treino feito nesse tempo chega depois. Achado na releitura do código e reproduzido na bancada.
 - **Mensalidade pela hora do servidor** (`hora-certa.cjs`). O vencimento deixa de depender da data do celular. Corrige os dois erros: liberar quem está em atraso e bloquear quem está em dia.
 - **Sai o desvio para o servidor do ChatGPT** (`ap-site-aluno-api`). Não era mais alcançado: a ponte do pacote atende todas as rotas no Firebase desde o 1.12.334.
 
@@ -27,7 +28,7 @@ Dados e login fictícios. Site montado como na publicação, SDK do Firebase de 
 
 | Teste | Resultado |
 |---|---|
-| Sem internet, no Chrome: 17 situações, duas delas de controle (o site sem a correção tem de reprovar) | 33 de 33 |
+| Sem internet e cota esgotada, no Chrome: 20 situações, três delas de controle (o site sem a correção tem de reprovar) | 40 de 40 |
 | Hora do servidor, no Chrome: 16 situações, com controle | 27 de 27 |
 | Sem internet no motor do Safari (WebKitGTK 2.52.6): entrar, cortar a rede, treinar, fechar, abrir, voltar a rede | 9 de 9 |
 | Cadastro publicado, com o SDK 13.4.0 e as regras do banco: senha fraca, senha boa, conta antiga, senha errada | 6 de 6 |
@@ -45,7 +46,8 @@ Dados e login fictícios. Site montado como na publicação, SDK do Firebase de 
 - Sem internet só existe o que já está no celular: vídeo, foto nova, mensagem e treino novo esperam a rede.
 - Sem internet, o vencimento usa a data do celular, mas nunca antes da última hora que o servidor informou.
 - O cadastro embutido no aplicativo (`cadastro.html` do pacote) ainda pede 6 caracteres. O link que o professor envia não passa por ele. Fica para a próxima versão de conteúdo.
-- **Não feito:** App Check (cota do banco) e registro de erro no celular do aluno. A cópia local reduz o estrago da cota: com o banco fora do ar, o aluno continua vendo o treino.
+- A cota esgotada foi simulada com a resposta que o SDK oficial entrega nesse caso (`resource-exhausted`), não no Firebase de verdade.
+- **Não feito:** App Check e registro de erro no celular do aluno. Com a cota esgotada quem já estava conectado treina, mas cadastro novo e entrada de quem não estava conectado continuam parados até ela renovar, no dia seguinte.
 
 ## Vigia de queda: por que não está aqui
 O plano era um fluxo com horário marcado. O histórico mostra que o horário do GitHub nunca disparou neste repositório: o `sincronizar-site-aluno.yml` ficou ligado 11h44, de 15 em 15 minutos, e só tem execuções manuais. Um vigia externo gratuito resolve melhor e não deixa código para manter. Endereços e o cuidado com a cota estão em `site-aluno/LEIA-ME.md`.
