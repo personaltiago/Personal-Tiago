@@ -1,5 +1,13 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Contas com acesso ao Firebase conferidas
+
+- **Conferido por capturas do Tiago (sem dados pessoais aqui):** no IAM há uma pessoa, a proprietária, e duas contas de serviço. `firebase-adminsdk`, criada pelo Firebase, não tem chave. `site-aluno-publicara`, que publica o site, tem uma chave de 02/12/2026, a do segredo `FIREBASE_HOSTING_SA`.
+- **As “5 contas” anotadas antes:** só duas são do projeto; as outras devem ser agentes internos do Google, ocultos na lista. Não foi conferido uma a uma.
+- **Arquivo da chave no celular do Tiago:** ele apagou `agenda-personal-bdb58-….json` das transferências do Chrome. Não foi verificado se há cópia em outro lugar; se houver suspeita, trocar a chave.
+- **Recuperação:** a conta principal e o Gmail de recuperação têm duas etapas, chaves de acesso e códigos de reserva.
+- Nada foi alterado no projeto do Firebase.
+
 ## 29/12/2026 (Claude) · Pet com som no Brincar, e toques seguidos corrigidos (1.12.419/525, assinada; aprovada pelo Tiago para os alunos)
 
 - **Pedido do Tiago:** “O pessoal tá pedindo som barulho ambiente colocar um botão pra desligar” e “E o pet fazer som”. Depois da 4ª versão na demonstração: “Pode mesclar e pode mandar para os alunos tá tudo aprovado só uma coisa quando a gente fica batendo nela ela meio que faz o barulho de bravo e depois ela para mente buga […] enquanto fica dando toque bater nela tem que comprar fazer no som de bravo enquanto ficar fazendo carinho um barulho de carinho”. Entendido como aprovação do som e autorização do que **esta** versão precisa para chegar aos alunos: mesclar, assinar, registrar e publicar no site do aluno. Não cobre APK, professor nem outro PR.
@@ -19,7 +27,7 @@
 
 ## 29/12/2026 (Claude) · Política de privacidade definitiva, domínio antigo e busca por chaves
 
-- **Pedido do Tiago:** “seguir pra política de privacidade”. Aproveita os rascunhos #390 e #8 do cadastro (ChatGPT), com a autoria preservada, no lugar da “Proposta de 28 de novembro” que está no ar. **Só passa a valer quando os dois PRs forem mesclados por ele.**
+- **Pedido do Tiago:** “seguir pra política de privacidade”. Aproveita os rascunhos #390 e #8 do cadastro (ChatGPT), com a autoria preservada, no lugar da “Proposta de 28 de novembro” que está no ar. **No ar desde 29/12/2026**, com os merges #10 do cadastro e #414 autorizados pelo Tiago; página publicada conferida byte a byte.
 - **Ajustes sobre o texto do ChatGPT:** caminho Perfil → “Excluir conta”; o que a exclusão apaga; vídeos do YouTube e do TikTok; ausência de rastreador próprio (conferida no site e no cadastro no ar). A frase sobre a autorização na anamnese foi mantida, em redação mais curta: o Tiago enviou o arquivo da ficha, que exige marcar a autorização de uso dos dados, inclusive de saúde, e a do responsável para menor de 18 anos.
 - **Recolhida, a pedido do Tiago** (“não vai ficar com esse textão enorme”): resumo e botão do WhatsApp à vista; os seis assuntos abrem com um toque, sem script. No celular de 390 px, de 4.150 para 1.152 px de altura. Conferido só o arquivo da anamnese enviado por ele, não a página publicada.
 - **Domínio antigo:** o Tiago removeu `agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site` dos domínios autorizados do login. Conferido pela consulta pública do Firebase: restam `localhost`, `firebaseapp.com` e `web.app`. Depois disso ele entrou com o Google em aba anônima no Android dele. Para reverter: Adicionar domínio, com o mesmo endereço.
