@@ -1,14 +1,18 @@
 (function (root) {
   'use strict';
   const generic = 'Não foi possível concluir agora. Confira sua conexão e tente novamente. Se continuar, fale com o professor.';
+  // A mesma regra da política de senha do projeto no Firebase (Authentication > Configurações > Política de senha).
+  const senhaRegra = 'Crie uma senha com 8 ou mais caracteres, com letra maiúscula e minúscula.';
+  const senhaForte = senha => senha.length >= 8 && /[a-z]/.test(senha) && /[A-Z]/.test(senha);
   const messages = Object.freeze({
     'auth/invalid-credential': 'Não foi possível confirmar o acesso. Confira o e-mail e a senha.',
     'auth/wrong-password': 'Não foi possível confirmar o acesso. Confira o e-mail e a senha.',
     'auth/user-not-found': 'Não foi possível confirmar o acesso. Confira o e-mail e a senha.',
     'auth/email-already-in-use': 'Não foi possível confirmar o acesso. Confira o e-mail e a senha.',
     'auth/invalid-email': 'Digite um e-mail válido.',
-    'auth/weak-password': 'A senha não atende aos requisitos de segurança. Use uma senha mais longa.',
-    'auth/password-does-not-meet-requirements': 'A senha não atende aos requisitos de segurança. Use uma senha mais longa.',
+    'auth/weak-password': senhaRegra,
+    'auth/password-does-not-meet-requirements': senhaRegra,
+    'cadastro/senha-fraca': senhaRegra,
     'auth/too-many-requests': 'Muitas tentativas em pouco tempo. Aguarde e tente novamente.',
     'auth/network-request-failed': 'Não foi possível conectar. Confira sua internet e tente novamente.',
     'auth/operation-not-allowed': 'O cadastro está indisponível. Fale com o professor.',
@@ -41,12 +45,12 @@
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     if (!match || date.getFullYear() !== Number(match[1]) || date.getMonth() !== Number(match[2]) - 1 || date.getDate() !== Number(match[3]) || date > today) throw validationError('Informe uma data de nascimento válida, até a data de hoje.');
     if (!['Masculino', 'Feminino', 'Prefiro não informar'].includes(genero)) throw validationError('Selecione uma das opções de gênero.');
-    // Preserve existing Firebase password compatibility; the enforced policy belongs in Auth.
-    if (senha.length < 6 || senha.length > 4096) throw validationError('Informe uma senha com pelo menos 6 caracteres.');
+    // Aqui só o mínimo de sempre: quem já tem conta com senha antiga ainda precisa entrar com ela. Conta nova exige senhaForte na página.
+    if (senha.length < 6 || senha.length > 4096) throw validationError(senhaRegra);
     if (senha !== input.confirmar) throw validationError('As senhas não são iguais.');
     return {nome, email, whatsapp, nascimento, genero, senha};
   }
-  const api = Object.freeze({validate, errorText});
+  const api = Object.freeze({validate, errorText, senhaForte});
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.APRegistrationSecurity = api;
 })(typeof globalThis === 'object' ? globalThis : this);

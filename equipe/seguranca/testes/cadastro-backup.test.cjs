@@ -6,6 +6,11 @@ test('cadastro aceita dados legítimos, preserva compatibilidade e normaliza e-m
  assert.equal(registration.validate(input()).email,'ana@example.invalid');
  assert.equal(registration.validate({...input(),senha:'123456',confirmar:'123456'}).senha,'123456');
 });
+test('senha de conta nova segue a política do Firebase: 8 ou mais, com maiúscula e minúscula',()=>{
+ for(const senha of ['Abcdefgh','abcdefgH','Senha de teste','A1b2c3d4'])assert.equal(registration.senhaForte(senha),true,senha);
+ for(const senha of ['','Abcdefg','abcdefgh','ABCDEFGH','12345678','ÁÉÍÓÚabc'])assert.equal(registration.senhaForte(senha),false,senha);
+ for(const code of ['auth/weak-password','auth/password-does-not-meet-requirements','cadastro/senha-fraca'])assert.match(registration.errorText({code}),/8 ou mais caracteres, com letra maiúscula e minúscula/);
+});
 test('campos inválidos são recusados antes de enviar ao Firebase',()=>{
  for(const change of [{nome:'<script>'},{nome:'x'},{nome:'x'.repeat(121)},{email:'a@b'},{whatsapp:'----------'},{whatsapp:'(69) 99'},{nascimento:'2001-02-29'},{nascimento:'2999-01-01'},{genero:'admin'},{senha:'12345'},{confirmar:'outra'}])assert.throws(()=>registration.validate({...input(),...change}),{code:'cadastro/entrada-invalida'});
 });
