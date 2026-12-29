@@ -26,7 +26,9 @@
 - Falta conferir até onde a exclusão definitiva alcança (login, históricos, cópias): item aberto em `equipe/seguranca/CHECKLIST.md`.
 
 ## Testes
-Site montado como na publicação, regras de verdade no emulador, login e dados fictícios. **Nenhum celular testado, nem o motor do Safari.** O WhatsApp não é aberto de verdade: o teste confere o endereço.
+Site montado como na publicação, regras de verdade no emulador, login e dados fictícios. O WhatsApp não é aberto de verdade: o teste confere o endereço.
+
+**Aparelho real:** Testado pelo Tiago no Android dele em 29/12/2026, com o app do aluno: abriu o WhatsApp no número dele, com o pedido e o nome escritos. **iPhone e motor do Safari sem teste.**
 
 | Bateria | Resultado |
 |---|---|
