@@ -1,13 +1,15 @@
 # Agenda Personal — ESTADO
 
-## 29/12/2026 (Claude) · Som do pet no Brincar (só na demonstração, aguardando o Tiago ouvir)
+## 29/12/2026 (Claude) · Som do pet no Brincar (só na demonstração, 2ª versão, aguardando o Tiago ouvir)
 
-- **Pedido do Tiago:** “O pessoal tá pedindo som barulho ambiente colocar um botão pra desligar” e “o pet fazer som de quando fica bravo e de carinho”.
-- **O que faz:** cada um dos nove lugares tem o som dele; com o abajur aceso, os pássaros calam e entram grilos, coruja e sapo. O pet fala quando fica bravo e enquanto recebe carinho, com voz por espécie e por idade. Um botão de alto-falante, abaixo da setinha, liga e desliga tudo. Vem ligado; a escolha fica guardada no aparelho.
-- **Como:** `tools/pets-3d/motor/som.js` (novo). Nenhuma gravação: o som é calculado no aparelho, fora da tela. O pacote cresceria cerca de 11,5 KB, dos 73 KB de folga. Usa áudio próprio e **não toca em nenhum bloco de som do treino** (descanso, cronômetros, alarmes).
-- **Nenhum pacote novo.** A referência continua 1.12.418/524. Falta o cartão da tela inicial, que segue sem som.
-- **Testes em navegador simulado:** som no Chromium 43 verificações por rodada, três rodadas sem falha (a última com o código final); motor do Safari 26 de 26 em cada um dos três pets (duas falhas no arremesso da bola, com a máquina cheia, não se repetiram com ela livre); oito tamanhos de tela, balão, gestos, loja, chamados, rede e aparelho antigo sem falha; classificador 29 de 29. `prova/demo.cjs` passou a esperar cinco botões nos cantos, em vez de quatro.
-- **Limites:** quem programou não ouve; a qualidade foi medida por um classificador treinado em gravações reais (`prova/som.py`), que não conhece capivara nem gaivota. **Sem teste em aparelho real**, nem Android nem iPhone, e sem teste com música ou com o descanso tocando ao mesmo tempo.
+- **Pedido do Tiago:** som ambiente com botão de desligar, e voz do pet quando fica bravo e no carinho.
+- **O que ele achou da 1ª versão, ouvindo no aparelho dele:** cenário “muito estranho, muito alto”, quer “raramente um cantinho” e “bem distante”; gato aprovado nos dois; lobo aprovado só bravo; lobo no carinho e capivara inteira reprovados.
+- **2ª versão:** o fundo contínuo saiu de todos os lugares. Fica o silêncio, com um pássaro distante a cada 25 a 70 segundos (o primeiro, entre 6 e 12) e a coruja de noite. As vozes aprovadas não mudaram, amostra por amostra. O lobo no carinho ganhou 2 opções novas, a capivara no carinho 2 e a brava 3; ele escolhe no painel de testes da demonstração, e as outras saem do código depois.
+- **Botão de alto-falante**, abaixo da setinha: liga e desliga tudo. Vem ligado; a escolha fica guardada no aparelho.
+- **Como:** `tools/pets-3d/motor/som.js`. Nenhuma gravação: o som é calculado no aparelho. Usa áudio próprio e **não toca em nenhum bloco de som do treino** (descanso, cronômetros, alarmes).
+- **Nenhum pacote novo.** A referência continua 1.12.418/524. O cartão da tela inicial segue sem som.
+- **Testes em navegador simulado, no código final:** Chromium 46 de 46 (silêncio de verdade entre os cantos; canto entre -35 e -41 dB, contra -20 a -26 dB da voz); motor do Safari 26 de 26 em cada um dos três pets; classificador 34 de 34 (`prova/som.py`).
+- **Limites:** quem programou não ouve, e o classificador não conhece capivara. Na 1ª versão ele aprovou vozes que o Tiago reprovou: a nota dele só elimina o que é claramente ruim, não garante que ficou bom. **2ª versão sem teste em aparelho real**, nem com música ou com o descanso tocando ao mesmo tempo.
 
 ## 29/12/2026 (Claude) · “Excluir conta” no Perfil do aluno (no ar desde 29/12)
 

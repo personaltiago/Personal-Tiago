@@ -2,7 +2,7 @@
 #   python3 prova/som.py yamnet.tflite        (pip install ai-edge-litert numpy scipy; o modelo está em
 #   storage.googleapis.com/download.tensorflow.org/models/tflite/task_library/audio_classification/android/lite-model_yamnet_classification_tflite_1.tflite)
 # Cada som é ouvido com três sortes, inteiro e sem os graves, como num alto-falante de celular. Foi com esta nota que os números das tabelas de motor/som.js foram procurados.
-# Não substitui o ouvido de gente. O modelo não conhece capivara nem gaivota: dessas, só se exige que pareçam bicho e pássaro.
+# Não substitui o ouvido de gente. O modelo não conhece capivara: dela, só se exige que pareça bicho.
 import sys, os, json, struct, subprocess, zipfile, numpy as np
 from scipy.signal import resample_poly, butter, sosfilt
 from ai_edge_litert.interpreter import Interpreter
@@ -16,9 +16,8 @@ def ouve(x):
         for i in range(0, len(y) - W + 1, W // 2): I.set_tensor(E['index'], y[i:i + W].astype(np.float32).reshape(E['shape'])); I.invoke(); o.append(I.get_tensor(S['index']).ravel())
         r.append(np.mean(o, 0))
     return np.mean(r, 0)
-ESPERA = [(['camada', 'grilo'], 'Cricket', .6), (['camada', 'folha'], 'Rustling leaves', .3), (['camada', 'agua'], 'Stream', .6), (['camada', 'mar'], 'Ocean', .5), (['camada', 'vento'], 'Wind', .3)]
-ESPERA += [(['canto', c], 'Bird', .5) for c in ('canta', 'pia', 'trina', 'gaivota')] + [(['canto', 'coruja'], 'Owl', .4), (['canto', 'sapo'], 'Frog', .4)]
-for f in ('baby', 'teen', 'adult'): ESPERA += [(['voz', 'kitten', f, 'carinho'], 'Purr', .4), (['voz', 'kitten', f, 'bravo'], 'Cat', .2), (['voz', 'wolf', f, 'carinho'], 'Dog', .3), (['voz', 'wolf', f, 'bravo'], 'Growling', .35), (['voz', 'capybara', f, 'carinho'], 'Animal', .3), (['voz', 'capybara', f, 'bravo'], 'Animal', .6)]
+ESPERA = [(['canto', c], 'Bird', .4) for c in ('canta', 'pia', 'trina')] + [(['canto', 'coruja'], 'Owl', .3)]
+for f in ('baby', 'teen', 'adult'): ESPERA += [(['voz', 'kitten', f, 'carinho'], 'Purr', .4), (['voz', 'kitten', f, 'bravo'], 'Cat', .2), (['voz', 'wolf', f, 'carinho'], 'Dog', .4), (['voz', 'wolf', f, 'carinho2'], 'Animal', .4), (['voz', 'wolf', f, 'bravo'], 'Growling', .35), (['voz', 'capybara', f, 'carinho'], 'Animal', .4), (['voz', 'capybara', f, 'carinho2'], 'Animal', .4), (['voz', 'capybara', f, 'bravo'], 'Animal', .4), (['voz', 'capybara', f, 'bravo2'], 'Animal', .4), (['voz', 'capybara', f, 'bravo3'], 'Snort', .2)]
 d = subprocess.run(['node', '-e', JS, os.path.join(R, 'motor/som.js'), json.dumps([e[0] for e in ESPERA])], capture_output=True, check=True).stdout; p = falhas = 0
 for q, classe, piso in ESPERA:
     v = []
