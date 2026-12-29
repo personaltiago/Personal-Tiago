@@ -12,9 +12,20 @@ O histórico de leitura e publicação de 28/11 está em [Firebase observado](FI
 4. Registrar a decisão de publicar e o diff das regras. O runner de testes usa somente o projeto demo em localhost; `firebase/publicar.sh` continua publicando apenas funções, não as regras.
 5. Após publicação autorizada, conferir a versão ativa e os mesmos fluxos em homologação. Guardar evidência sem dados de alunos. Reversão: restaurar a versão anterior das regras no console, após avaliar se ela reabre acesso indevido.
 
-Conferido em Authentication: mínimo 6 e máximo 4096, modo notificar, sem forçar upgrade no login; enumeração de e-mails protegida; E-mail/senha e Google ativados; cota exibida 100 inscrições/hora por IP; domínios localhost e os dois padrões do Firebase. Não alterar domínios ou desativar provedores sem identificar os clientes dependentes. A decisão sobre senha forte deve preservar login de contas existentes e compatibilidade do cadastro/reenvio. Configurar MFA na conta proprietária Google/GitHub e revisar IAM/recuperação/segredos fora do repositório.
+Conferido em Authentication: mínimo 6 e máximo 4096, modo notificar, sem forçar upgrade no login; enumeração de e-mails protegida; E-mail/senha e Google ativados; cota exibida 100 inscrições/hora por IP; domínios localhost e os dois padrões do Firebase. Não alterar domínios ou desativar provedores sem identificar os clientes dependentes. A decisão sobre senha forte deve preservar login de contas existentes e compatibilidade do cadastro/reenvio (ver [Exigir senha forte](#exigir-senha-forte)). Configurar MFA na conta proprietária Google/GitHub e revisar IAM/recuperação/segredos fora do repositório.
 
 App Check mostra a tela inicial “Começar”; não foi iniciado. A implantação precisa de registro dos clientes web e Android, provedor/chave apropriados e análise das métricas antes de enforcement. Ativar enforcement sem atualizar todos os clientes pode bloquear alunos legítimos. Não foi adicionada chave fictícia nem bypass. Limites de custo/alertas não são um teto automático de cobrança; configurar quotas aplicáveis e proteção de borda. O plano observado é Spark; nenhum upgrade, serviço pago ou compromisso financeiro foi realizado.
+
+### Exigir senha forte
+
+Conferido em 29/12/2026, só leitura, no endereço público da política: 8 a 4096 caracteres, com maiúscula e minúscula, sem exigir número ou símbolo, **exigência desligada**. Nesse modo o Firebase aceita senha de 6. O cadastro (`cadastro-aluno.html` e `seguranca-cadastro.js`, aqui e no `agenda-personal-distribuicao`) passa a recusar senha fraca só para conta nova; quem já tem conta continua entrando com a senha que usa. A regra está escrita na página: se mudar no painel, mudar nos dois arquivos.
+
+Ordem, para ninguém ficar sem entender a recusa:
+
+1. Mesclar o cadastro novo no `agenda-personal-distribuicao` e conferir no ar que a regra aparece embaixo do campo da senha.
+2. Firebase > Authentication > Configurações > Política de senha > “Exigir aplicação”. **Não marcar “Forçar upgrade no login”**: isso impediria de entrar quem tem senha antiga até trocar.
+
+O cadastro que vem dentro do aplicativo (`cadastro.html` do pacote, aberto por `?cadastro=1`) ainda diz “Mínimo de 6 caracteres” e, com a exigência ligada, mostraria a recusa em inglês. O link que o professor envia não passa por ele. Corrigir na próxima versão de conteúdo.
 
 ### Comparar as regras ativas
 

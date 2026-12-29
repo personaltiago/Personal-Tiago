@@ -8,7 +8,7 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
 - Etapa 1 (01/12, em revisão): entrada só para aluno, com o mesmo visual do app. Título "Área do aluno", botão principal
   "Entrar com o Google" e "Entrar com e-mail e senha" (há alunos com essa conta). Sem o cartão "Professor".
 - Instalação pela tela inicial (02/12/2026): `montar.cjs` grava `manifest.webmanifest` e os ícones do app (`site-aluno/icones`, cópia
-  dos `icon-*.png` da raiz) e põe o link no `<head>`. Sem service worker (o Chrome no celular não exige desde a versão 108).
+  dos `icon-*.png` da raiz) e põe o link no `<head>`. O service worker (abaixo) não é exigido para instalar.
 - Aviso de versão nova (02/12/2026): bloco `ap-site-aluno-atualiza`, injetado só no site. Ao abrir, ao voltar para o app e a cada
   5 min, lê `/versao.json` (gravado pelo `montar.cjs`). Se a sequência no ar for maior que a da página: janela "Nova versão do
   aplicativo" (Atualizar agora = recarregar; "Agora não" esconde até voltar para o app) e o aviso "Atualização do aplicativo
@@ -27,6 +27,19 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   de lugar, é nele que se mexe (`PASSOS` e a escolha do `caminho`). Os passos precisam terminar acima do menu do iPhone, e a seta tem de
   cair no botão da barra; `guia-iphone-chrome.cjs`, na mesma pasta de testes, confere as duas coisas em 18 aparelhos. O link enviado aos
   alunos (`instalar.html`, no repositório `agenda-personal-distribuicao`) pula direto para esta tela quando é aberto num iPhone.
+- Abrir sem internet (29/12/2026): `sem-internet.cjs`. Bloco `ap-site-aluno-sem-internet`, no `<head>`, e o arquivo `/sw.js`. O app
+  instalado abre pela cópia da página, entra com o cadastro lido na última vez e mostra o treino guardado, com o aviso “Treino salvo neste
+  aparelho. Aguardando conexão.”. O treino feito assim vai para o professor quando a rede volta. Com internet vale sempre o servidor: a
+  página vem da rede primeiro, e aluno desligado ou excluído sai quando ela volta. Depende de o aluno ter entrado com “Manter conectado”
+  marcado e aberto o app com internet uma vez depois da publicação. **Desligar:** `LIGADO = false` e publicar de novo; o `/sw.js` passa a
+  ser o que se apaga dos celulares na abertura seguinte. Não apague o arquivo: os celulares que já têm a cópia continuariam com ela.
+- Vencimento da mensalidade pela hora do servidor (29/12/2026): `hora-certa.cjs`, bloco `ap-site-aluno-hora`. O app decide o atraso pela data
+  do celular; no site, passa a valer a hora que vem na resposta do `/versao.json`. Sem internet, vale a do celular, mas nunca antes da
+  última hora que o servidor informou.
+- Testes das duas em `equipe/testes/navegador/site-rede-e-hora/` (site montado, SDK do Firebase e regras de verdade, no emulador; login e
+  dados fictícios): `sem-internet-chrome.cjs`, `hora-certa-chrome.cjs` e, no motor do Safari, `sem-internet-webkit.py`. Os dois primeiros
+  rodam no CI (`verificar-seguranca.yml`). Os dois blocos se apoiam em nomes do pacote (`APloadFirebase`, `APBilling`,
+  `usuarios/{uid}/treinos/atual`): se um pacote novo mudar a entrada do aluno, são estes testes que acusam.
 - Ainda não feito: publicação pelo APK, tela acesa no treino e as adaptações
   web do site atual (login, Firebase, descanso).
 
@@ -40,8 +53,18 @@ Decisão do Tiago (01/12/2026): APK só para o professor; aluno só pelo site in
   é pacote completo aprovado e assinado da cadeia, dispara o "Publicar site do aluno" com ela. Fora da cadeia: só avisa.
 - Segredo necessário: `FIREBASE_HOSTING_SA`, chave JSON de uma conta de serviço só com o papel "Administrador do Firebase Hosting".
 
-## Dados do aluno (servidor do site de distribuição)
-- Registros do professor (evolução), treinos enviados, feedback, fotos e áudios do aluno ficam no servidor do site de distribuição
-  (ChatGPT Sites). No site do Firebase, o bloco `ap-site-aluno-api` leva os endereços relativos `/api/…` do aluno para lá.
-- Para funcionar, esse servidor precisa aceitar a origem `https://agenda-personal-bdb58.web.app` (CORS). Pedido a ser feito no
-  ChatGPT. Sem isso, essas partes mostram "Não foi possível atualizar", como antes, sem perder dados.
+## Dados do aluno
+- Evolução, treinos enviados, feedback, fotos e áudios são atendidos no Firestore pela ponte do próprio pacote (`ap-servidor-firebase`, desde
+  o 1.12.334). O desvio que o site tinha para o servidor do ChatGPT (`ap-site-aluno-api`) nunca mais era alcançado e saiu em 29/12/2026.
+  `montar.cjs` recusa pacote anterior ao 1.12.334, que dependia daquele servidor.
+- `sincronizar-site-aluno.yml` ainda aponta para lá, mas está desativado desde 03/12/2026. Não religar.
+
+## Vigia (aviso de queda)
+- Fora do GitHub, de propósito: o horário marcado do GitHub Actions nunca disparou neste repositório. O `sincronizar-site-aluno.yml` ficou
+  ligado de 02/12 14:32 a 03/12 02:16 (UTC), de 15 em 15 minutos, e só tem execuções manuais.
+- Serve qualquer vigia externo que confira a cada 5 minutos e avise no celular (UptimeRobot, plano grátis). Dois monitores do tipo
+  “palavra-chave”, avisando quando a palavra **não** existir:
+  1. `https://agenda-personal-bdb58.web.app/versao.json`, palavra `sequence`;
+  2. `https://personaltiago.github.io/agenda-personal-distribuicao/cadastro-aluno.html`, palavra `Enviar cadastro`.
+- **Nunca** vigiar o endereço principal do site: a página tem 4 MB (2,3 MB comprimida). A cada 5 minutos seriam de 20 a 36 GB por mês, e a
+  cota grátis do Firebase é de 10 GB: o próprio vigia tiraria o site do ar.
