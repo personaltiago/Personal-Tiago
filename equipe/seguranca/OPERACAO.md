@@ -18,6 +18,8 @@ App Check mostra a tela inicial “Começar”; não foi iniciado. A implantaç�
 
 ### Exigir senha forte
 
+**Ligada em 29/12/2026 pelo Tiago**, depois do cadastro novo no ar, sem a troca forçada no login. Se um aluno antigo não entrar com a senha certa, voltar para “Notificar sobre a aplicação” e salvar. O texto abaixo descreve como estava antes.
+
 Conferido em 29/12/2026, só leitura, no endereço público da política: 8 a 4096 caracteres, com maiúscula e minúscula, sem exigir número ou símbolo, **exigência desligada**. Nesse modo o Firebase aceita senha de 6. O cadastro (`cadastro-aluno.html` e `seguranca-cadastro.js`, aqui e no `agenda-personal-distribuicao`) passa a recusar senha fraca só para conta nova; quem já tem conta continua entrando com a senha que usa. A regra está escrita na página: se mudar no painel, mudar nos dois arquivos.
 
 Ordem, para ninguém ficar sem entender a recusa:

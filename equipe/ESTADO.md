@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Senha forte exigida no Firebase
+
+- **Pedido do Tiago:** “pode registrar a senha forte no checklist”. Ele ligou no painel, depois de confirmar que a regra deve valer só para senhas novas.
+- **Conferido no endereço público da política:** exigência ativa (`ENFORCE`), 8 a 4096 caracteres, com maiúscula e minúscula, sem exigir número ou símbolo. A troca forçada no login não aparece ligada.
+- **Efeito:** conta nova e troca de senha passam a exigir a regra, a mesma que o cadastro já mostra. Pela documentação, quem já tem conta continua entrando com a senha atual; o texto do painel diz o contrário e **isso ainda não foi testado com uma conta antiga de senha fraca**.
+- **Mudança aqui:** só `equipe/seguranca/CHECKLIST.md`, `equipe/seguranca/OPERACAO.md` e este registro. **Reverter:** Firebase → Authentication → Configurações → Política de senha → “Notificar sobre a aplicação” → Salvar.
+
 ## 29/12/2026 (Claude) · Login e modo sem internet validados em Android; vigia de queda ligado
 
 - **Pedido do Tiago:** “pode registrar no checklist”.

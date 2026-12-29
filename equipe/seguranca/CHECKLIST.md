@@ -18,7 +18,8 @@
 - [ ] Aprovar e aplicar correções após homologação; conferir versão ativa.
 - [x] Conferir política de senha, enumeração, cota de inscrição, provedores e domínios no console Auth.
 - [x] MFA da conta proprietária do Firebase: duas etapas ativas (desde 9/out) e é a única pessoa com acesso humano ao projeto, como Proprietário. Conferido no painel e na conta em 29/12/2026.
-- [ ] Concluir IAM e recuperação de conta: conferir as 5 contas de serviço com acesso ao projeto e o Gmail de recuperação da conta proprietária (duas etapas e códigos de backup, ainda não conferido); decidir a política de senhas futuras.
+- [ ] Concluir IAM e recuperação de conta: conferir as 5 contas de serviço com acesso ao projeto e o Gmail de recuperação da conta proprietária (duas etapas e códigos de backup, ainda não conferido).
+- [x] Senha forte exigida pelo Firebase em conta nova e troca de senha: 8 ou mais caracteres, com maiúscula e minúscula. Ligada pelo Tiago e conferida no endereço público da política em 29/12/2026 (`enforcementState: ENFORCE`; a troca forçada no login não aparece ligada). Falta confirmar que uma conta antiga com senha fraca continua entrando.
 - [ ] Registrar/configurar App Check ou proteção antiabuso compatível nos clientes.
 - [ ] Configurar rate limit de infraestrutura / proteção antes da autenticação.
 - [x] Proteger a `main` do repositório do cadastro (`agenda-personal-distribuicao`): regra “Proteger main” ativa, criada pelo Tiago e conferida pela API em 29/12/2026. Exige pull request (0 aprovações), impede apagar a `main` e reescrever o histórico, sem exceções.
