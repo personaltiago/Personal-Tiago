@@ -1,5 +1,17 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Site do aluno sem internet, mensalidade pela hora do servidor e senha forte no cadastro (RASCUNHO, nada no ar)
+
+- **Pedido do Tiago:** “Começa resolvendo os bo do mais difícil ou mais fácil”, sobre a lista de pendências de 28/12. Entendido como preparar as correções em rascunho. Mesclar, publicar e mexer no painel continuam com ele.
+- **Nenhum pacote novo.** A referência continua 1.12.418/524 e o canônico também. As mudanças do site entram na montagem (`site-aluno/`), então basta republicar a `1.12.418`.
+- **Sem internet** (`site-aluno/sem-internet.cjs`): o app instalado abre com o treino guardado, e o treino feito assim chega ao professor quando a rede volta. Vale para sinal fraco, para o banco fora do ar e para a cota grátis esgotada, que hoje tira da conta até quem está no meio do treino.
+- **Mensalidade** (`site-aluno/hora-certa.cjs`): o vencimento vale pela hora do servidor, não pela data do celular.
+- **Servidor do ChatGPT:** sai do site o desvio `ap-site-aluno-api`, que não era mais alcançado. O domínio antigo ainda está entre os autorizados do login no Firebase (conferido em 29/12, só leitura); tirar é no painel.
+- **Cadastro:** senha de conta nova com 8 ou mais caracteres, maiúscula e minúscula, nas duas cópias da página. Conta antiga não é afetada. A exigência no Firebase continua desligada: ordem e cuidado em `equipe/seguranca/OPERACAO.md`, “Exigir senha forte”.
+- **Vigia de queda:** não é feito por aqui. O horário marcado do GitHub nunca disparou neste repositório; ver `site-aluno/LEIA-ME.md`, “Vigia”.
+- **Testes:** sem internet e cota 40 de 40, hora 27 de 27, motor do Safari 9 de 9, cadastro 6 de 6; todos os que o site já tinha e os obrigatórios que se aplicam, aprovados. Os dois primeiros entram no CI (`verificar-seguranca.yml`). **Nenhum aparelho testado.** Tabela, tempos, limites e uma falha que não se repetiu em `equipe/relatorios/2026-12-29-claude-site-sem-internet-hora-e-senha.md`.
+- **Pôr no ar e reverter:** no fim do relatório.
+
 ## 28/12/2026 (Claude) · Pet: Praia, Bosque de outono e Pinheiros na neve, com fim de tarde (1.12.418/524, assinada, publicada para os alunos e instalada pelo Tiago)
 
 - **Pedido do Tiago:** “pode montar a versão nova com os três cenários” e “Pode ir enviar para os alunos também”. Entendido como aprovação dos três lugares e do que está na demonstração (botão de sol e efeitos), e como autorização do que **esta** versão precisa para chegar aos alunos: mesclar, assinar, registrar e publicar no site do aluno. Não cobre outro PR, APK nem regra do Firestore.

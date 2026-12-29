@@ -9,25 +9,8 @@ const fs = require('node:fs'), path = require('node:path');
 const { aplicarMargemSuperior } = require('./ajuste-tela.cjs');
 const { aplicarAlarmeDescanso } = require('./descanso-alarme.cjs');
 const { GUIA_IPHONE } = require('./instalar-iphone.cjs');
-
-// O servidor dos dados do aluno (registros do professor, treinos enviados, feedback, fotos e áudios) continua sendo o do site de
-// distribuição. No site do Firebase, os endereços relativos /api/… do aluno são levados para lá. O servidor precisa aceitar a origem
-// do site novo (CORS); sem isso as chamadas falham como antes, sem perder dados.
-const API = 'https://agenda-personal-distribuicao.silvanaoliveira1411.chatgpt.site';
-const BLOCO_API = `<script id="ap-site-aluno-api">(function(){
-'use strict';
-var API=${JSON.stringify(API)},ALUNO=/^\\/api\\/(student-workouts?|student-photos?|student-evolution|feedback-(request|inbox|submit)|workout-audio)(\\/[a-z0-9-]+)*$/,base=window.fetch.bind(window);
-window.fetch=function(input,init){
-  try{
-    var url=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.href);
-    if(url.origin===location.origin&&ALUNO.test(url.pathname)){
-      var alvo=API+url.pathname+url.search;
-      return base(typeof input==='string'||input instanceof URL?alvo:new Request(alvo,input),init);
-    }
-  }catch(e){}
-  return base(input,init);
-};
-})();</script>`;
+const { BLOCO_HORA } = require('./hora-certa.cjs');
+const { BLOCO_SEM_INTERNET, SERVICO } = require('./sem-internet.cjs');
 
 const BLOCO = `<style id="ap-site-aluno-entrada-css">
 .screen .choices,.screen .divider{display:none!important}
@@ -58,7 +41,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();</script>`;
 
 // Instalar na tela inicial (Chrome/Android e iPhone): manifesto com nome, ícones e modo app. Os ícones são os do app
-// (site-aluno/icones, cópia dos ícones da raiz). Sem service worker: o Chrome no celular não exige mais (versão 108+).
+// (site-aluno/icones, cópia dos ícones da raiz). O service worker (sem-internet.cjs) não é exigido para instalar: serve para abrir sem
+// internet.
 const INSTALAVEL = '<link rel="manifest" href="/manifest.webmanifest">'
   + '<link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png">'
   + '<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">'
@@ -278,7 +262,8 @@ function mostrar(){
 }
 function conferir(){
   var u='/versao.json?t='+Date.now();
-  fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
+  // A mesma resposta traz a hora do servidor, usada no vencimento da mensalidade (hora-certa.cjs).
+  fetch(u,{cache:'no-store'}).then(function(r){if(window.APSiteHora)window.APSiteHora.receber(r);return r.ok?r.json():null}).then(function(v){
     if(!v||!Number.isSafeInteger(v.sequence)||v.sequence<=ATUAL.sequence)return;
     // Mudança só do app do professor (a página do aluno é a mesma): sem aviso; a versão nova entra na próxima abertura.
     if(v.indice&&v.indice===ATUAL.indice)return;
@@ -291,6 +276,7 @@ function iniciar(){
   conferir();
   window.addEventListener('ap-student-ready',function(){trocarAbrir();sininho()});
   document.addEventListener('visibilitychange',function(){if(!document.hidden){adiado=0;conferir()}});
+  window.addEventListener('online',conferir);
   setInterval(conferir,5*60*1000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
@@ -301,6 +287,9 @@ function montar(pacotePath, saida) {
   const pacote = JSON.parse(fs.readFileSync(pacotePath, 'utf8'));
   if (!pacote.agendaSignature) console.warn('aviso: pacote sem assinatura — use só para prévia, nunca para publicar.');
   const originalHtml = pacote.files['index.html'];
+  // Os dados do aluno são atendidos no Firebase pela ponte do próprio pacote (desde o 1.12.334). Os anteriores dependiam do servidor do
+  // ChatGPT, que o site não usa mais: montar um deles deixaria evolução, feedback e treinos enviados sem resposta.
+  if (!originalHtml.includes('id="ap-servidor-firebase"')) throw new Error('pacote anterior ao 1.12.334: depende do servidor antigo');
   // Alarme do fim do descanso com a tela bloqueada (descanso-alarme.cjs): só nesta cópia servida.
   const html = aplicarAlarmeDescanso(aplicarMargemSuperior(originalHtml));
   // O último </body> é o do documento (há outro dentro de um texto de script).
@@ -308,13 +297,16 @@ function montar(pacotePath, saida) {
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
   fs.mkdirSync(saida, {recursive: true});
   const indice = require('node:crypto').createHash('sha256').update(html).digest('hex');
-  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
-  // O desvio dos endereços /api/ precisa vir antes de qualquer script da página. A tela de instalar vem logo depois do manifesto e
-  // dos ícones: antes do primeiro desenho, e sem deixar de fora o que o celular lê para instalar.
+  let saidaHtml = html.slice(0, fim) + BLOCO + BLOCO_HORA + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
+  // A tela de instalar vem logo depois do manifesto e dos ícones: antes do primeiro desenho, e sem deixar de fora o que o celular lê
+  // para instalar.
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
   if (!head) throw new Error('index.html sem <head>');
-  saidaHtml = saidaHtml.replace(head[0], () => head[0] + BLOCO_API + INSTALAVEL + BLOCO_INSTALAR);
+  // Abrir sem internet (sem-internet.cjs): depois da tela de instalar, que deixa o resto do arquivo de fora no navegador comum. Assim só
+  // roda no app instalado. Precisa vir antes do login, que começa no meio da página.
+  saidaHtml = saidaHtml.replace(head[0], () => head[0] + INSTALAVEL + BLOCO_INSTALAR + BLOCO_SEM_INTERNET);
   fs.writeFileSync(path.join(saida, 'index.html'), saidaHtml);
+  fs.writeFileSync(path.join(saida, 'sw.js'), SERVICO);
   // O mascote do aluno (arte, casas, gestos) e a avaliação física são lidos de cadastro.html e avaliacoes.html ao lado do index
   // (APMascotArt.load busca new URL('cadastro.html', document.baseURI)). Sem eles, o site mostrava "Tentar carregar o pet"
   // (aluna, print do Tiago 02/12/2026 18:19). O painel do professor (professor.html) continua fora: professor usa o app.
@@ -362,4 +354,4 @@ if (require.main === module) {
   if (!pac) { console.error('uso: node site-aluno/montar.cjs <pacote.agenda.json> [saida]'); process.exit(2); }
   console.log(montar(path.resolve(pac), path.resolve(out)));
 }
-module.exports = {montar, distribuicao, BLOCO, BLOCO_API, API};
+module.exports = {montar, distribuicao, BLOCO};
