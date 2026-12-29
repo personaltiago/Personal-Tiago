@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.418",
-  "motivo_canonico": "1.12.418/524, assinada no pré-lançamento conteudo-52398836475-1 (SHA-256 232d4039…a36366370) e confirmada pelo Tiago em 28/12/2026: “já instalei a 1.12.418, pode registrar como instalada”. Confirmação por escrito, sem print. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.414/520, confirmada no mesmo dia pelo print das 08:41; entre as duas ele confirmou a 1.12.417 (1.12.415 mais as duas correções do catálogo em PDF), que a 1.12.418 leva inteira.",
+  "canonico": "1.12.420",
+  "motivo_canonico": "1.12.420/526, assinada no pré-lançamento conteudo-52617033465-1 (SHA-256 f1ea12f7…21260c2f) e confirmada pelo Tiago em 29/12/2026: “já instalei a 1.12.420, pode registrar como instalada”. Confirmação por escrito, sem print. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.419/525, confirmada por escrito no mesmo dia (o canônico tinha ficado na 1.12.418, confirmada em 28/12/2026); a 1.12.420 leva as duas inteiras.",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -1003,7 +1003,7 @@
       "aprovado": "sim: Tiago, 29/12/2026: \"pode mesclar, assinar e publicar para os alunos\", depois de receber a captura do aviso, os testes e os limites. PR #420, merge 0ae5c92, com as seis verificações do CI aprovadas.",
       "assinado": "sim: execução 52617033465, pré-lançamento conteudo-52617033465-1, AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar-Assinado.agenda.json, 25.100.955 bytes, SHA-256 f1ea12f7f15603fd41df2fa48c8b83c4f2f03520f0a8b16ab744186821260c2f; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
       "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 52618532008 (sucesso), 29/12/2026, às 17:34 (Cuiabá), a pedido do Tiago (\"pode mesclar, assinar e publicar para os alunos\"). Registro #421 mesclado antes (494a526). Conferido no ar: versao.json com 1.12.420/526 e o SHA-256 do assinado; index.html, cadastro.html, avaliacoes.html, sw.js e manifest.webmanifest iguais, byte a byte, aos montados do pacote assinado; professor.html responde 404.",
-      "instalado": "não: ainda sem confirmação do Tiago.",
+      "instalado": "sim: Tiago, 29/12/2026: “já instalei a 1.12.420, pode registrar como instalada”. Por escrito, sem print. O aviso da intensidade ainda não foi testado por ele no aparelho.",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
