@@ -9,6 +9,7 @@ const fs = require('node:fs'), path = require('node:path');
 const { aplicarMargemSuperior } = require('./ajuste-tela.cjs');
 const { aplicarAlarmeDescanso } = require('./descanso-alarme.cjs');
 const { GUIA_IPHONE } = require('./instalar-iphone.cjs');
+const { BLOCO_HORA } = require('./hora-certa.cjs');
 
 // O servidor dos dados do aluno (registros do professor, treinos enviados, feedback, fotos e áudios) continua sendo o do site de
 // distribuição. No site do Firebase, os endereços relativos /api/… do aluno são levados para lá. O servidor precisa aceitar a origem
@@ -278,7 +279,8 @@ function mostrar(){
 }
 function conferir(){
   var u='/versao.json?t='+Date.now();
-  fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
+  // A mesma resposta traz a hora do servidor, usada no vencimento da mensalidade (hora-certa.cjs).
+  fetch(u,{cache:'no-store'}).then(function(r){if(window.APSiteHora)window.APSiteHora.receber(r);return r.ok?r.json():null}).then(function(v){
     if(!v||!Number.isSafeInteger(v.sequence)||v.sequence<=ATUAL.sequence)return;
     // Mudança só do app do professor (a página do aluno é a mesma): sem aviso; a versão nova entra na próxima abertura.
     if(v.indice&&v.indice===ATUAL.indice)return;
@@ -291,6 +293,7 @@ function iniciar(){
   conferir();
   window.addEventListener('ap-student-ready',function(){trocarAbrir();sininho()});
   document.addEventListener('visibilitychange',function(){if(!document.hidden){adiado=0;conferir()}});
+  window.addEventListener('online',conferir);
   setInterval(conferir,5*60*1000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
@@ -308,7 +311,7 @@ function montar(pacotePath, saida) {
   if (fim < 0 || html.slice(fim).trim() !== '</body></html>') throw new Error('fim do index.html inesperado');
   fs.mkdirSync(saida, {recursive: true});
   const indice = require('node:crypto').createHash('sha256').update(html).digest('hex');
-  let saidaHtml = html.slice(0, fim) + BLOCO + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
+  let saidaHtml = html.slice(0, fim) + BLOCO + BLOCO_HORA + blocoAtualiza(pacote.version, pacote.sequence, indice) + html.slice(fim);
   // O desvio dos endereços /api/ precisa vir antes de qualquer script da página. A tela de instalar vem logo depois do manifesto e
   // dos ícones: antes do primeiro desenho, e sem deixar de fora o que o celular lê para instalar.
   const head = saidaHtml.match(/<head(?:\s[^>]*)?>/i);
