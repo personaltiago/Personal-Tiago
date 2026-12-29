@@ -15,7 +15,7 @@ No site real, com o navegador se passando pelo app instalado e sem entrar em con
 ## Limite achado depois de publicar: quem entra pelo Google
 O botão do Google usa a mesma opção “Lembrar de mim” do e-mail. Ela vem desmarcada e, no site do aluno, **não aparece na tela inicial**, onde está o botão. Quem entra por ele não fica conectado: fechou o app, precisa entrar de novo, com ou sem internet, e o treino guardado não aparece. Já era assim antes; o que muda é o alcance do “abre sem internet”, que hoje só vale para quem entrou por e-mail com a opção marcada.
 
-Correção proposta, **não feita** porque mexe no login: no site do aluno, manter conectado por padrão, com a opção de desligar. Depende de pedido do Tiago.
+**Resolvido em 29/12**, a pedido do Tiago: `2026-12-29-claude-aluno-fica-conectado.md`.
 
 ## O que o Tiago pediu
 “Começa resolvendo os bo do mais difícil ou mais fácil”, sobre a lista de pendências de segurança e lançamento que ele recebeu em 28/12. Entendi como autorização para começar pelos itens que dependem de código, na ordem que eu achasse melhor, e deixar pronto para ele aprovar. Depois de ler o resumo, ele aprovou: “pode mesclar os dois e publicar o site do aluno”.
