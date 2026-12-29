@@ -2,7 +2,7 @@
 // O app do aluno abre e funciona sem internet (site-aluno/sem-internet.cjs), e com internet continua valendo sempre o servidor.
 // Uso: node equipe/testes/navegador/site-rede-e-hora/sem-internet-chrome.cjs [pacote.agenda.json] [--telas=<pasta>] [--so=<nome>]
 const fs = require('node:fs'), path = require('node:path');
-const {bancada, rodar, ver, espera, site, pacoteAtual, TMP, RAIZ} = require('./bancada.cjs'), {servicoDesligado} = require(path.join(RAIZ, 'site-aluno/sem-internet.cjs'));
+const {bancada, rodar, ver, espera, ate, site, pacoteAtual, TMP, RAIZ} = require('./bancada.cjs'), {servicoDesligado} = require(path.join(RAIZ, 'site-aluno/sem-internet.cjs'));
 const args = process.argv.slice(2), PACOTE = args.find(a => a.endsWith('.json')) || pacoteAtual(), TELAS = args.find(a => a.startsWith('--telas='))?.slice(8), SO = args.find(a => a.startsWith('--so='))?.slice(5);
 if (TELAS) fs.mkdirSync(TELAS, {recursive: true});
 const foto = (cel, nome) => TELAS ? cel.p.screenshot({path: path.join(TELAS, nome + '.png')}) : null;
@@ -122,12 +122,12 @@ const situacoes = [
   async function desligar() {
     const {b, cel} = await pronto(); await cel.copia(); // LIGADO = false em sem-internet.cjs
     b.e.pasta = site(PACOTE, p => { trocar(p, 'index.html', semBloco); fs.writeFileSync(path.join(p, 'sw.js'), '(' + servicoDesligado + ')(self);'); });
-    await cel.abrir(); const v = await cel.p.waitForFunction(async () => !(await navigator.serviceWorker.getRegistration()) && !(await caches.keys()).length, null, {timeout: 20000, polling: 300}).then(() => true, () => false);
+    await cel.abrir(); const v = await ate(cel.p, async () => !(await navigator.serviceWorker.getRegistration()) && !(await caches.keys()).length);
     ver('desligar o recurso: some dos celulares na abertura seguinte', v); const r = await cel.abrir(); ver('desligar o recurso: o app continua abrindo com internet', naTela(r), r); await b.fim();
   },
   async function controles() {
     // As provas acima têm de reprovar o site sem a correção.
-    const {b, cel} = await pronto(site(PACOTE, p => { trocar(p, 'index.html', semBloco); fs.rmSync(path.join(p, 'sw.js')); })); await espera(2500); b.e.firebase = 'caido'; b.cortar(); const r = await cel.abrir();
+    const {b, cel} = await pronto(site(PACOTE, p => { trocar(p, 'index.html', semBloco); fs.rmSync(path.join(p, 'sw.js')); })); ver('controle: sem a correção, nenhuma página fica guardada', !await cel.copia('', 4000)); b.e.firebase = 'caido'; b.cortar(); const r = await cel.abrir();
     ver('controle: sem a correção, banco fora do ar joga o aluno no login', r.tela === 'login' && !r.ficha, r); await cel.semRede(); const s = await cel.abrir(); ver('controle: sem a correção, o app não abre em modo avião', !!s.erro, s); await b.fim();
   },
   async function controleCota() {

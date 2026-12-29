@@ -1,16 +1,18 @@
 # Agenda Personal — ESTADO
 
-## 29/12/2026 (Claude) · Site do aluno sem internet, mensalidade pela hora do servidor e senha forte no cadastro (RASCUNHO, nada no ar)
+## 29/12/2026 (Claude) · Site do aluno sem internet, mensalidade pela hora do servidor e senha forte no cadastro (no ar desde 28/12, 23:31 de Cuiabá)
 
-- **Pedido do Tiago:** “Começa resolvendo os bo do mais difícil ou mais fácil”, sobre a lista de pendências de 28/12. Entendido como preparar as correções em rascunho. Mesclar, publicar e mexer no painel continuam com ele.
+- **Pedido do Tiago:** “Começa resolvendo os bo do mais difícil ou mais fácil”, sobre a lista de pendências de 28/12. Entendido como preparar as correções em rascunho. Depois de ler o resumo: “pode mesclar os dois e publicar o site do aluno”.
+- **No ar:** cadastro, #9 do `agenda-personal-distribuicao` (merge `035e366`), às 23:29 de 28/12 (Cuiabá). Site, #401 (merge `41835e6`), “Publicar site do aluno” com `1.12.418`, execução 52441399681, às 23:31. Os arquivos no ar são iguais, byte a byte, aos testados. No site real, sem entrar em conta: a cópia fica pronta cerca de 3 s depois de abrir e o modo avião abre em 0,2 s (3 de 3).
+- **Limite achado depois:** quem entra pelo **Google** não fica conectado. O botão usa a mesma opção “Manter conectado”, que vem desmarcada e não aparece na tela inicial do site. Fechou o app, precisa entrar de novo, com ou sem internet, e o treino guardado não aparece. Mudar isso mexe no login: depende de pedido do Tiago.
 - **Nenhum pacote novo.** A referência continua 1.12.418/524 e o canônico também. As mudanças do site entram na montagem (`site-aluno/`), então basta republicar a `1.12.418`.
-- **Sem internet** (`site-aluno/sem-internet.cjs`): o app instalado abre com o treino guardado, e o treino feito assim chega ao professor quando a rede volta. Vale para sinal fraco, para o banco fora do ar e para a cota grátis esgotada, que hoje tira da conta até quem está no meio do treino.
+- **Sem internet** (`site-aluno/sem-internet.cjs`): o app instalado abre com o treino guardado, e o treino feito assim chega ao professor quando a rede volta. Vale para sinal fraco, para o banco fora do ar e para a cota grátis esgotada, que tirava da conta até quem estava no meio do treino.
 - **Mensalidade** (`site-aluno/hora-certa.cjs`): o vencimento vale pela hora do servidor, não pela data do celular.
 - **Servidor do ChatGPT:** sai do site o desvio `ap-site-aluno-api`, que não era mais alcançado. O domínio antigo ainda está entre os autorizados do login no Firebase (conferido em 29/12, só leitura); tirar é no painel.
 - **Cadastro:** senha de conta nova com 8 ou mais caracteres, maiúscula e minúscula, nas duas cópias da página. Conta antiga não é afetada. A exigência no Firebase continua desligada: ordem e cuidado em `equipe/seguranca/OPERACAO.md`, “Exigir senha forte”.
 - **Vigia de queda:** não é feito por aqui. O horário marcado do GitHub nunca disparou neste repositório; ver `site-aluno/LEIA-ME.md`, “Vigia”.
-- **Testes:** sem internet e cota 40 de 40, hora 27 de 27, motor do Safari 9 de 9, cadastro 6 de 6; todos os que o site já tinha e os obrigatórios que se aplicam, aprovados. Os dois primeiros entram no CI (`verificar-seguranca.yml`). **Nenhum aparelho testado.** Tabela, tempos, limites e uma falha que não se repetiu em `equipe/relatorios/2026-12-29-claude-site-sem-internet-hora-e-senha.md`.
-- **Pôr no ar e reverter:** no fim do relatório.
+- **Testes:** sem internet e cota 41 de 41, hora 27 de 27, motor do Safari 9 de 9, cadastro 6 de 6; todos os que o site já tinha e os obrigatórios que se aplicam, aprovados. Os dois primeiros entram no CI (`verificar-seguranca.yml`). **Nenhum aparelho testado.** Quatro conferências do #401 não conferiam nada (espera do Playwright com função assíncrona); foram refeitas e passaram, sem mudança no site. Publicação, tabela, tempos e limites em `equipe/relatorios/2026-12-29-claude-site-sem-internet-hora-e-senha.md`.
+- **Reverter:** no fim do relatório. **Falta:** exigir a política de senha no Firebase e os outros itens de painel da lista de 28/12, que só o Tiago pode fazer.
 
 ## 28/12/2026 (Claude) · Pet: Praia, Bosque de outono e Pinheiros na neve, com fim de tarde (1.12.418/524, assinada, publicada para os alunos e instalada pelo Tiago)
 
