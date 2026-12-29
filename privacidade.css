@@ -15,3 +15,14 @@
 .dados nav{border-top:1px solid #48404e;padding-top:18px}
 .dados nav a{padding:7px 0}
 @media(max-width:480px){.dados .contato{width:100%;padding:12px 8px}.dados nav{gap:6px 20px}.dados .telefone{text-align:center}}
+.dados .itens{border-top:1px solid #48404e}
+.dados details{border-bottom:1px solid #48404e}
+.dados summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 2px;font-weight:700;line-height:1.35;color:#f4f0f7;cursor:pointer;list-style:none}
+.dados summary::-webkit-details-marker{display:none}
+.dados summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid #dcb4ff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dados details[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.dados summary:focus-visible{outline:3px solid #efcaff;outline-offset:2px;border-radius:6px}
+.dados .texto{padding:0 2px 18px}
+.dados .texto>:first-child,.dados .texto dt:first-child{margin-top:0}
+.dados .texto>:last-child{margin-bottom:0}
+.dados .itens+nav{border-top:0}
