@@ -17,7 +17,8 @@
 - [x] Ler integralmente as regras publicadas e comparar os caminhos autorizados (usuarios e treino atual; demais negados).
 - [ ] Aprovar e aplicar correções após homologação; conferir versão ativa.
 - [x] Conferir política de senha, enumeração, cota de inscrição, provedores e domínios no console Auth.
-- [ ] Concluir IAM, MFA da conta proprietária e recuperação de conta; decidir a política de senhas futuras.
+- [x] MFA da conta proprietária do Firebase: duas etapas ativas (desde 9/out) e é a única pessoa com acesso humano ao projeto, como Proprietário. Conferido no painel e na conta em 29/12/2026.
+- [ ] Concluir IAM e recuperação de conta: conferir as 5 contas de serviço com acesso ao projeto e o Gmail de recuperação da conta proprietária (duas etapas e códigos de backup, ainda não conferido); decidir a política de senhas futuras.
 - [ ] Registrar/configurar App Check ou proteção antiabuso compatível nos clientes.
 - [ ] Configurar rate limit de infraestrutura / proteção antes da autenticação.
 - [ ] Exigir checks e revisão de proprietário nas regras efetivas do GitHub.

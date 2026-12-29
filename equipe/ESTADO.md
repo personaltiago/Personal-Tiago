@@ -1,5 +1,12 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · Checklist: MFA da conta proprietária do Firebase
+
+- **Pedido do Tiago:** “Pode”, para registrar no checklist de segurança que a conta do Firebase tem duas etapas.
+- **Conferido no painel e na conta (sem dados pessoais aqui):** duas etapas ativas; Usuários e permissões mostra uma pessoa, Proprietária, com duas etapas; o plano é Spark; a última implantação do site foi de `site-aluno-publicara` às 06:39 de 29/12 (Cuiabá), igual à publicação da 1.12.418.
+- **Continua aberto:** as 5 contas de serviço com acesso ao projeto (origem a confirmar), o Gmail de recuperação da conta proprietária (duas etapas ainda não conferidas) e a política de senhas.
+- **Mudança:** só `equipe/seguranca/CHECKLIST.md`. Nenhum pacote, site, regra ou configuração foi alterado.
+
 ## 29/12/2026 (Claude) · Aluno continua conectado depois de fechar o app (no ar desde 29/12, 06:39 de Cuiabá)
 
 - **Pedido do Tiago:** “Ok” à proposta de mesclar o registro de 28/12 (#402, mesclado) e preparar o login que fica conectado, para ele aprovar antes de publicar. Depois, “S” à pergunta se podia mesclar e publicar.
