@@ -201,6 +201,10 @@ const CADEIA = [
   // Gerado pelo Claude (29/12/2026, tools/gerar-420.cjs): a referência 1.12.419 com a intensidade obrigatória também ao encerrar o treino antes do fim. Muda só ap-student-finish-control (index.html).
   // PR #420, assinado (execução 52617033465).
   ['1.12.420', 'AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json', '5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8', 'main'],
+  // Gerado pelo Claude (29/12/2026, tools/gerar-421.cjs): a referência 1.12.420 sem 29 fotos antigas de academia (index.html): duas tabelas de scripts antigos e fundos de home-refined-fidelity e home-gender-avatar-fix.
+  // PR #423, assinado (execução 52654600225).
+  ['1.12.421', 'AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json', 'd408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad', 'main'],
+  ['1.12.422', 'AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json', '41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

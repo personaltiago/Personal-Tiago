@@ -1,0 +1,23 @@
+
+/* 1.12.422: letras legíveis em qualquer cor escolhida pelo aluno. Só a cor das letras e do triângulo do ícone Vídeo; fundo, tamanho e funcionamento não mudam.
+   Botões pintados com a cor do aluno: letra escura quando a cor é clara (amarelo, laranja, verde, ciano) e branca nas outras. Vale nos dois temas. */
+@supports (color:oklch(from red l c h)){
+.student-home .home-start,.student-home .home-start #homeStartText,.student-home #apStudentNotificationCount{color:oklch(from var(--home-accent) clamp(.2,(.7 - l)*1000,1) 0 0)}
+.ws-screen .ws-tabs button.selected,.ws-screen .ws-card-cta,.ws-screen .ws-empty button,.ws-screen .ws-preview-message button,.ws-screen .ws-today-pill{color:oklch(from var(--ws-accent) clamp(.2,(.7 - l)*1000,1) 0 0)}
+.week-editor .week-save{color:oklch(from var(--week-accent) clamp(.2,(.7 - l)*1000,1) 0 0)}
+#exerciseScreen .ex-tabs button.selected,#exerciseScreen.ex-light .ex-tabs button.selected,#exerciseScreen .ex-primary,#exerciseScreen .ex-list-bottom button,#exerciseScreen .flow-view-tabs button.selected,#exerciseScreen.ex-light .flow-view-tabs button.selected,#exerciseScreen .flow-num.active,#exerciseScreen .flow-cta,#exerciseScreen .flow-cta.finish,#exerciseScreen #exFinishDetailButton,#exerciseScreen .ex-check.checked,#exerciseScreen .ex-rest-button.running,#exerciseScreen.ex-light .ex-rest-button.running #exRestText,#exerciseScreen .ap-stopwatch[aria-pressed=true]{color:oklch(from var(--ex-accent) clamp(.2,(.7 - l)*1000,1) 0 0)}
+#exerciseScreen:not(.ex-light) .ex-rest-button.running #exRestText{color:oklch(from var(--ex-accent) clamp(.2,(.7 - l)*1000,.893) .0135 275)}
+#exerciseScreen .ex-tabs button.selected svg path[fill]:not([fill=none]){fill:oklch(from var(--ex-accent) clamp(.186,(l - .7)*1000,1) .029 244)}
+.ex-finish-confirm{color:oklch(from var(--finish-accent) clamp(.2,(.7 - l)*1000,1) 0 0)}
+#historyScreen .ev-tabbar button.chosen,#historyScreen .ev-tabbar button.chosen :is(span,svg){color:oklch(from var(--history-accent) clamp(.2,(.7 - l)*1000,1) 0 0)}
+#assessmentsScreen .ass-new,#assessmentsScreen .ass-pdf-empty button,#assessmentsScreen .ap342-send{color:oklch(from var(--ass-accent) clamp(.2,(.7 - l)*1000,1) 0 0)}
+#paymentsScreen .pay-main-btn{color:oklch(from var(--pay-accent) clamp(.2,(.7 - l)*1000,1) 0 0)}
+#profileScreen .profile-avatar .profile-camera{color:oklch(from var(--prof-accent) clamp(.2,(.7 - l)*1000,1) 0 0)}
+/* tema claro: textos escritos na cor do aluno ficam num tom mais fechado da mesma cor; o roxo já é escuro e sai igual */
+.student-home.light #studentName,.student-home.light .home-panel-heading button,#studentHome.light .ap-professional-photo{color:oklch(from var(--home-accent) calc(l - clamp(0,(l - .6)*1000,1)*(l - .48)) c h)}
+.ws-screen.ws-light .ws-card-text em{color:oklch(from var(--ws-accent) calc(l - clamp(0,(l - .6)*1000,1)*(l - .48)) c h)}
+#exerciseScreen.ex-light .flow-progress-top>strong,#exerciseScreen.ex-light .flow-muscle-title,#exerciseScreen.ex-light .ex-progress-strip b,#exerciseScreen.ex-light .ap-stopwatch:not([aria-pressed=true]):not(:disabled),#exerciseScreen.ex-light .flow-ex-item .flow-state.active,#exerciseScreen.ex-light .flow-biset-label,#exerciseScreen.ex-light .flow-biset-link span,#exerciseScreen.ex-light .ex-biset-linkline,#exerciseScreen.ex-light .ex-biset-linkline span,#exerciseScreen.ex-light .ex-pair-instruction b,#exerciseScreen.ex-light .ex-pair-order,#exerciseScreen.ex-light .ex-pair-sequence{color:oklch(from var(--ex-accent) calc(l - clamp(0,(l - .6)*1000,1)*(l - .48)) c h)}
+#historyScreen.ev-light #apTeacherEvolutionStatus button{color:oklch(from var(--history-accent) calc(l - clamp(0,(l - .6)*1000,1)*(l - .48)) c h)}
+#agendaScreen.ag-light #agendaWeekRows .ag-week-open{color:oklch(from var(--ag-accent) calc(l - clamp(0,(l - .6)*1000,1)*(l - .48)) c h)!important}
+#profileScreen.profile-light .profile-goal-stats>div:first-child b,#profileScreen.profile-light .ap-professional-photo{color:oklch(from var(--prof-accent) calc(l - clamp(0,(l - .6)*1000,1)*(l - .48)) c h)}
+}

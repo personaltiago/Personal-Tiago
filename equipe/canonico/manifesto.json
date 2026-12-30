@@ -1,25 +1,25 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.420",
-  "sequencia": 526,
-  "arquivo": "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
-  "sha256": "5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8",
+  "versao": "1.12.421",
+  "sequencia": 527,
+  "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+  "sha256": "d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.420/526, assinada no pré-lançamento conteudo-52617033465-1 (SHA-256 f1ea12f7…21260c2f) e confirmada pelo Tiago em 29/12/2026: “já instalei a 1.12.420, pode registrar como instalada”. Confirmação por escrito, sem print. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.419/525, confirmada por escrito no mesmo dia (o canônico tinha ficado na 1.12.418, confirmada em 28/12/2026); a 1.12.420 leva as duas inteiras."
+  "motivo": "1.12.421/527, assinada no pré-lançamento conteudo-52654600225-1 (SHA-256 a45140f9…944b5d15) e confirmada pelo Tiago por escrito: “instalei a 1.12.421, pode registrar como instalada”. Sem print. Não disse se usa o app em mais de um aparelho. O canônico anterior neste arquivo era a 1.12.418; a 1.12.421 leva inteiras a 1.12.419 e a 1.12.420."
  },
  "referencia": {
-  "id": "pacote-1-12-420-avaliar-o-treino-ao-encerrar",
+  "id": "pacote-1-12-421-tema-claro-legivel",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
-  "sha256": "5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8",
-  "versao_efetiva": "1.12.420",
-  "sequencia_efetiva": 526,
-  "proxima_versao_livre": "1.12.421",
-  "proxima_sequencia_livre": 527,
-  "impressao": "8b5fbc6411442e17db743f31e20e2da33ee8d8d5f079fac5cc486cafa00426f2"
+  "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+  "sha256": "d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad",
+  "versao_efetiva": "1.12.421",
+  "sequencia_efetiva": 527,
+  "proxima_versao_livre": "1.12.422",
+  "proxima_sequencia_livre": 528,
+  "impressao": "57db1cd9d7669841265010e471648fbf596355c73406edad38926d3ab8d1a965"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -129,6 +129,8 @@
   "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2275,7 +2277,7 @@
     "assinado": "sim: execução 52602343291, pré-lançamento conteudo-52602343291-1, AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar-Assinado.agenda.json, 25.100.282 bytes, SHA-256 a45940f868da96314139e5c9c0f68eaaf7252559a2c96566263fb4325a2b61c0; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
     "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 52604561136 (sucesso), 29/12/2026, às 16:15 (Cuiabá), a pedido do Tiago (\"Pode mesclar e pode mandar para os alunos tá tudo aprovado\"). Registro #417 mesclado antes (0a8ef35). Conferido no ar: versao.json com 1.12.419/525 e o SHA-256 do assinado; index.html, cadastro.html, avaliacoes.html, sw.js e manifest.webmanifest iguais, byte a byte, aos testados; professor.html responde 404. O mesmo pacote assinado fica em /api/manifest, de onde o APK do Tiago o oferece em Atualizações, como nas versões anteriores.",
     "instalado": "sim: Tiago, 29/12/2026, por escrito: \"Eu já instalei pode mesclar\". Instalado pelo pacote assinado (Importar pacote completo ou Verificar). Ainda sem teste no aparelho dele registrado: o Brincar com o som não foi confirmado por ele.",
-    "validado": "não: testes automáticos e simulados; Xiaomi e iPhone não testados."
+    "validado": "sim, no iPhone do Tiago, em 30/12/2026 (data pelo dia em que ele respondeu): “Sim funcionou os toques volume tudo no iPhone funcionou”, depois de bater no pet com o som ligado. Por escrito, com foto da tela de Roupas. Não testado no Android com esta versão além da instalação; sem print de versão na foto."
    }
   },
   {
@@ -2292,6 +2294,40 @@
     "assinado": "sim: execução 52617033465, pré-lançamento conteudo-52617033465-1, AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar-Assinado.agenda.json, 25.100.955 bytes, SHA-256 f1ea12f7f15603fd41df2fa48c8b83c4f2f03520f0a8b16ab744186821260c2f; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
     "publicado": "sim: site do aluno, workflow Publicar site do aluno, execução 52618532008 (sucesso), 29/12/2026, às 17:34 (Cuiabá), a pedido do Tiago (\"pode mesclar, assinar e publicar para os alunos\"). Registro #421 mesclado antes (494a526). Conferido no ar: versao.json com 1.12.420/526 e o SHA-256 do assinado; index.html, cadastro.html, avaliacoes.html, sw.js e manifest.webmanifest iguais, byte a byte, aos montados do pacote assinado; professor.html responde 404.",
     "instalado": "sim: Tiago, 29/12/2026: “já instalei a 1.12.420, pode registrar como instalada”. Por escrito, sem print. O aviso da intensidade ainda não foi testado por ele no aparelho.",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.421",
+   "sequencia": 527,
+   "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+   "sha256": "d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad",
+   "origem": "main",
+   "titulo": "Tema claro legível",
+   "status": {
+    "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); e torna legíveis as letras do tema claro (bloco novo ap-tema-claro-legivel-css, só cores); as outras três páginas saem iguais. 24.580.916 bytes, SHA-256 d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad. Gerador tools/gerar-421.cjs.",
+    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 423 e publicar o site do aluno\", depois de receber as imagens de antes e depois, os testes e os limites. PR #423, merge 3d93108, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52654600225, pré-lançamento conteudo-52654600225-1, AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar-Assinado.agenda.json, 24.581.281 bytes, SHA-256 a45140f90f388de2aa896e0203b155585219e5919390cf2e90b7698d944b5d15; sem a assinatura, idêntico ao proposto.",
+    "publicado": "sim: site dos alunos, 29/12/2026 às 21:42 (Cuiabá), execução 52656483195. Conferido no ar: versao.json com 1.12.421/527 e o SHA-256 do assinado; páginas iguais, byte a byte, às montadas do pacote assinado.",
+    "instalado": "sim: Tiago, por escrito: \"instalei a 1.12.421, pode registrar como instalada\". Sem print; não disse se usa o app em mais de um aparelho.",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.422",
+   "sequencia": 528,
+   "arquivo": "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
+   "sha256": "41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442",
+   "origem": "main",
+   "titulo": "Personalização destravada e letras legíveis",
+   "status": {
+    "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.422/528 montado da referência 1.12.421/527. Dois blocos novos em index.html: ap-cores-claras-legiveis-css (letras legíveis nos temas amarelo, laranja, verde e ciano) e ap-personalizacao-css (Personalização rola com o dedo e fica clara por inteiro no tema claro). As outras três páginas saem iguais. 24.587.934 bytes, SHA-256 41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442. Gerador tools/gerar-422.cjs.",
+    "aprovado": "não: o Tiago pediu em 30/12/2026 para mandar as duas correções juntas, mas ainda não viu o resultado da Personalização.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
@@ -2379,12 +2415,12 @@
     "vezes": 1
    },
    "home-refined-fidelity": {
-    "hash": "b3289fae49c4c2231c33339bc7a2763bd85c5278db2b24ec01630e37c5114e3a",
+    "hash": "fee98fdf53bf04a4ff4e02c16e20e71f93558bed356fd0eb62887fe3a6f320fb",
     "area": "geral",
     "vezes": 1
    },
    "home-gender-avatar-fix": {
-    "hash": "95bb85f7512f9630d1b69325769a73790a407f55c956b39b5d35d57b5ece6edd",
+    "hash": "578b82ac4d00442788c0f3e15cad986b17bba0d5427817bc64b2dbc8f2f4035b",
     "area": "geral",
     "vezes": 1
    },
@@ -3008,8 +3044,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-tema-claro-legivel-css": {
+    "hash": "f04c1d20d63b355d41d48774c4e0cc0f6d5f9eb7b68e55a0d836f890f167c951",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
+    "hash": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
     "area": "geral",
     "vezes": 1
    }
@@ -4190,12 +4231,20 @@
    {
     "hash": "b3289fae49c4c2231c33339bc7a2763bd85c5278db2b24ec01630e37c5114e3a",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "fee98fdf53bf04a4ff4e02c16e20e71f93558bed356fd0eb62887fe3a6f320fb",
+    "desde": "1.12.421"
    }
   ],
   "index.html|home-gender-avatar-fix": [
    {
     "hash": "95bb85f7512f9630d1b69325769a73790a407f55c956b39b5d35d57b5ece6edd",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "578b82ac4d00442788c0f3e15cad986b17bba0d5427817bc64b2dbc8f2f4035b",
+    "desde": "1.12.421"
    }
   ],
   "index.html|profile-photo-custom-css": [
@@ -5156,6 +5205,10 @@
    {
     "hash": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
     "desde": "1.12.412"
+   },
+   {
+    "hash": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
+    "desde": "1.12.421"
    }
   ],
   "professor.html|ap-native-store": [
@@ -7318,6 +7371,12 @@
    {
     "hash": "30a1d0ac169ba4e97591c98cc260667ddaa1202fe710759457ab1a28ae7ca321",
     "desde": "1.12.418"
+   }
+  ],
+  "index.html|ap-tema-claro-legivel-css": [
+   {
+    "hash": "f04c1d20d63b355d41d48774c4e0cc0f6d5f9eb7b68e55a0d836f890f167c951",
+    "desde": "1.12.421"
    }
   ]
  },
@@ -11456,6 +11515,82 @@
    ],
    "depende_de": [
     "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
+   ]
+  },
+  {
+   "id": "pacote-1-12-421-tema-claro-legivel",
+   "titulo": "Tema claro legível",
+   "tipo": "pacote-completo",
+   "versao": "1.12.421",
+   "sequencia": 527,
+   "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "home-refined-fidelity",
+     "area": "geral",
+     "antes": "b3289fae49c4c2231c33339bc7a2763bd85c5278db2b24ec01630e37c5114e3a",
+     "depois": "fee98fdf53bf04a4ff4e02c16e20e71f93558bed356fd0eb62887fe3a6f320fb"
+    },
+    {
+     "pagina": "index.html",
+     "id": "home-gender-avatar-fix",
+     "area": "geral",
+     "antes": "95bb85f7512f9630d1b69325769a73790a407f55c956b39b5d35d57b5ece6edd",
+     "depois": "578b82ac4d00442788c0f3e15cad986b17bba0d5427817bc64b2dbc8f2f4035b"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-tema-claro-legivel-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "f04c1d20d63b355d41d48774c4e0cc0f6d5f9eb7b68e55a0d836f890f167c951"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
+     "depois": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-412-brincar-com-o-pet"
+   ]
+  },
+  {
+   "id": "pacote-1-12-422-personalizacao-destravada-e-letras-legiveis",
+   "titulo": "Personalização destravada e letras legíveis",
+   "tipo": "pacote-completo",
+   "versao": "1.12.422",
+   "sequencia": 528,
+   "arquivo": "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-cores-claras-legiveis-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "dee8d7eb9a3aeba409bddd73eb04823ab2ae3717c9c311aa99d9ade48ed78873"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-personalizacao-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "71672801b95b388837fe655378c1c4edeb8704d87471adf7dbae1363585b2f09"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
+     "depois": "b4b9631fd5bd0e7cae578ee889b57d087719bc107fd246e5283b96fad4e2e9bc"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-421-tema-claro-legivel"
    ]
   }
  ],
