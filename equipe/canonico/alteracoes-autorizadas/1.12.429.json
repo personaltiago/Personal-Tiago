@@ -1,0 +1,31 @@
+{
+  "versao": "1.12.429",
+  "sequencia": 535,
+  "titulo": "Parte do músculo em destaque",
+  "base": {
+    "referencia": "pacote-1-12-428-musculos-no-corpo",
+    "impressao": "cc1147b7afe8ebbe8a3312a38e7cbca1cb5c2feab2ffac6d425378b6a3ebc1c4"
+  },
+  "pedido": "Tiago, 30/12/2026: \"nem todo exercício de peito pega todo o peito. (…) Não tem como deixar mais específico?\" e, depois da proposta de começar por peito, ombro e tríceps com a lista para ele conferir, \"Ok\".",
+  "aprovado_por": "O Tiago pediu para preparar em rascunho; ainda não conferiu a lista nem aprovou mesclar, assinar ou publicar esta versão.",
+  "observacao": "Pacote completo, e não correção por área, porque o site do aluno só publica pacote completo. Muda só o desenho e uma linha de texto da aba Músculos.",
+  "gerador": "tools/gerar-429.cjs sobre a referência 1.12.428/534",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-musculos-corpo-css",
+      "antes": "c95451079eb015a64fe52582d0caa08b89400a85edf9f7545283785aa56cf525",
+      "depois": "57d8425e83d252a45aff5a59a05ccf0804280f3b9b0c121fc8fbacac4f7ff1bb",
+      "motivo": "Só o estilo da linha nova (\"mais a parte de cima\")."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-musculos-corpo",
+      "antes": "a2ebb5fd9838f895b95689e6a1edcd0448993709468cb754325da0546466c4a4",
+      "depois": "fb235a6d22b563502aca5dc2837dea7a41db1fa57a1bac6f20b154af7cbc9b32",
+      "motivo": "Em peito, ombro e tríceps, a parte mais exigida acende forte e o resto do músculo, fraco, com uma linha de texto. A parte sai do nome do exercício; quando o nome não basta, o músculo acende inteiro, como na 1.12.428. Os outros músculos não mudam. Não lê nem grava dados."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

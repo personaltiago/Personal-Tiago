@@ -1,5 +1,17 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Parte mais exigida do músculo: peito, ombro e tríceps (1.12.429/535, proposta)
+
+- **Pedido:** “nem todo exercício de peito pega todo o peito. (…) Não tem como deixar mais específico?” e, para começar por peito, ombro e tríceps com a lista para ele conferir, “Ok”. **Nada foi mesclado, assinado nem publicado. A lista ainda não foi conferida pelo Tiago.**
+- **O que muda para o aluno:** na aba Músculos, a parte mais exigida acende forte, o resto do músculo acende fraco e aparece uma linha, como “mais a parte de cima”.
+- **De onde sai a parte:** do nome do exercício, na lista `REGRAS` de `tools/musculos-partes-429/bloco.js`. No catálogo: peito 13 em cima e 5 embaixo; ombro 37 na frente, 14 do lado e 9 atrás; tríceps 16 cabeça longa e 6 cabeça lateral. Nome que não basta deixa o músculo inteiro, como antes. Vale também para exercício criado pelo professor. Alongamento e mobilidade nunca ganham parte.
+- **Limite do conteúdo:** é a ênfase do exercício, não isolamento. Certeza alta em ombro e peito de cima; média em peito de baixo e tríceps. “Miolo do peito” ficou fora de propósito.
+- **Fora desta versão:** costas, glúteo, panturrilha, abdômen, bíceps, coxa e “também trabalha”.
+- **Blocos:** só `ap-musculos-corpo-css` e `ap-musculos-corpo` (index.html). Não lê nem grava dados. **Dependências:** a 1.12.428 e `ap-workout-muscle-preview`.
+- **Arquivo:** `AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar.agenda.json`, 24.639.694 bytes, SHA-256 `519ed6b121de9d6023cdc9da57c4f2ad22322e54c2ef26c2cb37a00f4274668f`, de `tools/gerar-429.cjs` e `tools/musculos-partes-429/`.
+- **Testes (dados inventados, Chromium; nenhum em aparelho nem no motor do Safari):** obrigatórios aprovados; `musculos-partes-429` 68 de 68, com a cor medida na foto dos dois lados do corpo, nos dois sexos, e a 1.12.428 como controle; `musculos-corpo-428` 93 de 93 sobre esta versão.
+- **Instalar** (depois de assinada): professor, backup → Mais → Atualizações → Importar pacote completo → conferir 1.12.429. Alunos, Actions → “Publicar site do aluno” com `1.12.429`. **Reverter:** “Restaurar versão anterior”; alunos, publicar `1.12.428`.
+
 ## 30/12/2026 (Claude) · Músculos no corpo, na aba Músculos do exercício (1.12.428/534, instalada pelo Tiago e no ar para os alunos)
 
 - **Instalada no app do professor em 30/12/2026**, por escrito: “Fechou, já instalei, deu aparentemente tudo certo”. Sem print e sem dizer o que conferiu. **Passa a ser o canônico.**
