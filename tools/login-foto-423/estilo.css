@@ -1,0 +1,11 @@
+
+/* 1.12.423: login. Ele ficava solto (absolute) dentro de .screen, que tem a altura do celular e corta a sobra: em tela pequena ou deitada o botão "Entrar" e o
+   aviso de erro ficavam fora, sem rolagem. No fluxo da página, ela cresce com ele e rola. Conta, senha e "Lembrar de mim" não são tocados. */
+body[data-view=login] .login{position:relative;inset:auto}
+/* janela "Sua foto de perfil", aberta pela Personalização ou pelo Perfil (o id repetido vence os estilos antigos com !important) */
+#profilePhotoDialog#profilePhotoDialog:not([hidden]){align-items:flex-start!important;overflow-y:auto!important}
+#profilePhotoDialog#profilePhotoDialog .profile-photo-dialog-panel{margin:auto!important}
+#profilePhotoDialog#profilePhotoDialog .photo-close{inset:8px 8px auto auto!important;width:40px!important;height:40px!important;padding:0!important;line-height:1!important;text-align:center!important}
+#profilePhotoDialog#profilePhotoDialog .photo-source-option{height:auto!important;min-height:67px!important}
+#profilePhotoDialog#profilePhotoDialog .photo-source-option small{display:block!important;margin-top:3px!important;line-height:1.35!important}
+#profilePhotoDialog#profilePhotoDialog .photo-source-option[hidden]{display:none!important}

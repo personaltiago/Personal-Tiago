@@ -1,0 +1,31 @@
+{
+  "versao": "1.12.423",
+  "sequencia": 529,
+  "titulo": "Login e foto de perfil",
+  "base": {
+    "referencia": "pacote-1-12-422-personalizacao-destravada-e-letras-legiveis",
+    "impressao": "30a2763cbed78b65d2b7089ce282683efd5931e6a02ef6f0959fe8e4a2aa1c53"
+  },
+  "pedido": "Tiago, 30/12/2026: \"pode destravar o login e arrumar a janela da foto\", depois de receber a lista do que a procura por telas travadas achou, a imagem do login e o aviso de que no login só mudaria a rolagem.",
+  "aprovado_por": "O Tiago autorizou preparar a correção, inclusive no login; ainda não viu o resultado nem aprovou mesclar, assinar ou publicar esta versão.",
+  "observacao": "O login é área protegida: muda só a posição da caixa, para a página rolar. Não mexe em autenticação, conta, sincronização, descanso, cronômetros, alarmes, notificações, Financeiro nem mascotes.",
+  "gerador": "tools/gerar-423.cjs sobre a referência 1.12.422/528",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-login-foto-css",
+      "antes": null,
+      "depois": "6c5ecd78f31273cd5d0f41c8bc3a6249600028144f5d651443ca70d7ca60796b",
+      "motivo": "Bloco novo, só estilo. Login: em celular pequeno ou deitado, o botão \"Entrar\" e o aviso de erro ficavam fora da tela, sem rolagem; agora a página cresce com ele e rola. Conta, senha e \"Lembrar de mim\" não são tocados. Janela \"Sua foto de perfil\": o X volta ao canto, título e explicação de cada opção ficam em linhas separadas, \"Ajustar recorte\" só aparece quando há foto e a janela rola se não couber."
+    },
+    {
+      "pagina": "index.html",
+      "id": "#fora-dos-blocos",
+      "antes": "b4b9631fd5bd0e7cae578ee889b57d087719bc107fd246e5283b96fad4e2e9bc",
+      "depois": "561f0b1b06523d7189875eb773ed3d8a2be6c3b3f884409753d856d4d85b3c0e",
+      "motivo": "Só a marca do bloco novo, por último no documento. Sem o bloco, a página é idêntica, byte a byte, à da 1.12.422."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
