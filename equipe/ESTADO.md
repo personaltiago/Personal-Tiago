@@ -1,5 +1,11 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Passo a passo para entregar a cópia dos dados de um aluno (só documento)
+
+- **O quê:** `equipe/seguranca/ATENDER-COPIA.md`, com o que juntar, onde está no app, prazo de 15 dias e mensagens prontas. Nada muda no app, no site nem no Firebase.
+- **Conferido:** caminhos lidos no código; o PDF de evolução foi gerado no Chromium com aluna inventada. Ele leva os treinos do professor e os que o aluno registrou, mas **não** o comentário nem a intensidade escritos pelo aluno: esses só na tela.
+- **Aberto:** nenhum pedido real seguiu o passo a passo; o enquadramento legal depende de advogado.
+
 ## 30/12/2026 (Claude) · App do professor: apagar fotos e avaliações de quem passou de um mês em Arquivados (correção por área, assinada e instalada pelo Tiago)
 
 - **Instalada em 30/12/2026**, por escrito: “instalei a 1.12.422, pode registrar como instalada”. Sem print. O app dele mostra 1.12.422/528, que é a 1.12.421 com esta correção, **não** o pacote 1.12.422 dos alunos. Uso no aparelho ainda não confirmado.
