@@ -17,7 +17,8 @@
 
 ## 30/12/2026 (Claude) · App do professor: apagar fotos e avaliações de quem passou de um mês em Arquivados (correção por área, assinada e instalada pelo Tiago)
 
-- **Instalada em 30/12/2026**, por escrito: “instalei a 1.12.422, pode registrar como instalada”. Sem print. O app dele mostra 1.12.422/528, que é a 1.12.421 com esta correção, **não** o pacote 1.12.422 dos alunos. Uso no aparelho ainda não confirmado.
+- **Instalada em 30/12/2026**, por escrito: “instalei a 1.12.422, pode registrar como instalada”. Sem print. O app dele mostra 1.12.422/528, que é a 1.12.421 com esta correção, **não** o pacote 1.12.422 dos alunos.
+- **Visto no aparelho (print de 30/12/2026, tema claro):** o quadro aparece em Arquivados com “Ninguém passou do prazo” e a data do próximo, certa (arquivado em 30/12, prazo até 30/01/2027). Apagar ainda não foi usado de verdade.
 - **Mesclada e assinada em 30/12/2026:** #432 (merge `2446ef6`), com as seis verificações do CI aprovadas; execução 52737428089, `conteudo-52737428089-1`, 50.181 bytes, SHA-256 `78c9848c18112bd313ff13f5961a0024e0647881b5dc1ef8aad0976f73b32982`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.424/530; a próxima livre é 1.12.425/531.
 - **Pedido:** “pode preparar o aviso com botão”. A regra de um mês já era do Tiago e está na política publicada; nenhum código avisava. Toca em dados de alunos, com pedido específico. Mesclar e assinar: “Ok”, depois das telas, dos testes e dos limites.
 - **O que faz:** em Alunos → Arquivados, um quadro lista quem passou do prazo e ainda tem ficha de avaliação, com **Apagar**. Ele confere e confirma aluno por aluno; nada é apagado sozinho. O Painel mostra um aviso só quando há alguém.
