@@ -21,7 +21,7 @@ Aplique a hipótese somente quando os requisitos dela estiverem presentes. Os ar
 
 ## Procedimento de atendimento
 
-Para o dia a dia, usar o passo a passo curto em [ATENDER-EXCLUSAO](ATENDER-EXCLUSAO.md).
+Para o dia a dia, usar os passos curtos: [cópia dos dados](ATENDER-COPIA.md) e [exclusão](ATENDER-EXCLUSAO.md).
 
 1. Receber no canal privado, inclusive de ex-aluno. Confirmar recebimento e escopo. Registrar em local restrito o protocolo, data, tipo e prazo. Nunca em issues, logs de CI ou comentários públicos. Verificar identidade com o mínimo necessário, sem senha.
 2. Para confirmação ou acesso, observar a resposta simplificada imediata ou declaração completa em até 15 dias, conforme art. 19. Não aplicar esse prazo automaticamente a todos os direitos. Entregar só os dados do titular por canal validado. Revisar informações sobre terceiros em aulas compartilhadas.
