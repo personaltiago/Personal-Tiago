@@ -537,7 +537,9 @@
 - **Site do aluno:** #377 mesclado (`e55a162`) e “Publicar site do aluno” com `1.12.402` (execução 51393321170, com sucesso). `index.html` no ar: SHA-256 `16b59dedb8725ce1a511a7fc30ee3ab3859dcadbdd326028875bb71026d8355c`, igual ao testado.
 - **Página do link:** `agenda-personal-distribuicao#7` mesclado (`f60eda9`). `instalar.html` no ar: SHA-256 `e5b1b9c6286b3cc772f4559f4896803c1005f6b269e3c5185f9f356c4d20de19`, igual ao testado.
 - **Conferido no ar, com navegador simulado:** no iPhone, o link abre direto em “Instale em 5 toques”; no Android, a página do link e a tela de instalar abrem com os textos de sempre. Android antes e depois: cinco telas do site e três da página do link iguais ponto a ponto. Numa das repetições, a tela `?cadastro=1` do iPhone saiu diferente uma vez; repetida seis vezes, igual em todas.
-- **Falta:** o Tiago conferir no iPhone. **Reverter:** como na entrada abaixo.
+- **Conferido pelo Tiago depois da publicação, em 23/12/2026** (anotação do #383, copiada em 30/12/2026): iPhone, “Teste no iOS efetuado perfeito funcionou”; Android, “No Android funcionou perfeitamente”.
+- **Sem confirmação em aparelho:** os outros caminhos (iOS 27, até o iOS 18, iPad, Chrome e dentro de outros aplicativos), a não ser que o aparelho dele seja um deles. O do vídeo era iOS 26. Vale só para instalar pelo passo a passo; o uso do app no iPhone continua aberto em `seguranca/CHECKLIST.md`.
+- **Reverter:** como na entrada abaixo.
 
 ## 23/12/2026 (Claude) · Passo a passo de instalar no iPhone (site do aluno e página do link, rascunho)
 
