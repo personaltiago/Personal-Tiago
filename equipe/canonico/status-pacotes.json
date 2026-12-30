@@ -1042,6 +1042,14 @@
       "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.425/531 montado da referência 1.12.424/530. Um bloco novo em index.html (ap-treinos-da-conta): os treinos que o aluno já enviou voltam da conta dele em outro aparelho. As outras três páginas saem iguais às da referência. 24.614.401 bytes, SHA-256 8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c. Gerador tools/gerar-425.cjs.",
       "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 438 e publicar o site do aluno\", depois de receber a imagem de antes e depois, os testes e os limites. PR #438, merge fd76884, com as sete verificações do CI aprovadas.",
       "assinado": "sim: execução 52764225177, pré-lançamento conteudo-52764225177-1, AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar-Assinado.agenda.json, 24.614.766 bytes, SHA-256 f7a58a03ea2642dbb596c79eb9e93a24171467be729723ee8686f64959e849c3; sem a assinatura, idêntico ao proposto.",
+      "publicado": "sim: site dos alunos, 30/12/2026, execução 52766238540; versao.json no ar com 1.12.425/531 e o SHA-256 do assinado, páginas iguais byte a byte.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    },
+    "1.12.426": {
+      "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.426/532 montado da referência 1.12.425/531. Bloco novo ap-pet-na-conta (index.html) e pet/atual na exclusão definitiva (ap-exclusao-aluno, as duas cópias iguais). 24.625.407 bytes, SHA-256 1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6. Gerador tools/gerar-426.cjs. Depende da regra nova usuarios/{uid}/pet/atual, que precisa ser publicada antes.",
+      "aprovado": "não: o Tiago autorizou preparar em 30/12/2026 e ainda não viu o resultado.",
+      "assinado": "não",
       "publicado": "não",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."

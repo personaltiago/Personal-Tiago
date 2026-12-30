@@ -1,0 +1,45 @@
+{
+  "versao": "1.12.426",
+  "sequencia": 532,
+  "titulo": "Pet guardado na conta",
+  "base": {
+    "referencia": "pacote-1-12-425-seus-treinos-no-celular-novo",
+    "impressao": "3e8094a64bb494f6768c79a7ecc4e25c342f13426ecff36cbf0d512e135c8778"
+  },
+  "pedido": "Tiago, 30/12/2026: \"pode preparar o salvamento do pet na conta\", em resposta à pergunta que citava a regra nova do Firebase e nada publicado.",
+  "aprovado_por": "O Tiago autorizou preparar, inclusive pet e regra do Firebase; ainda não viu o resultado nem aprovou mesclar, assinar, publicar as regras ou publicar esta versão.",
+  "observacao": "Mexe em área protegida (mascotes, dados de alunos, Firebase) com pedido específico. A regra nova só acrescenta usuarios/{uid}/pet/atual; nenhuma regra existente muda. Ordem: regras, depois o pacote no app do professor e no site dos alunos.",
+  "gerador": "tools/gerar-426.cjs sobre a referência 1.12.425/531",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-exclusao-aluno",
+      "antes": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
+      "depois": "ac45e290da8c2a03e4ae59421ecf3152024a032ebfa988c28117c86c3d271ed4",
+      "motivo": "A exclusão definitiva apaga também pet/atual. Só entrou esse caminho na lista de filhos; as duas cópias têm o mesmo texto."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-pet-na-conta",
+      "antes": null,
+      "depois": "4e050b752e0438e43742090c5563a1a71e2cf2e729932267860ce32e3253f58e",
+      "motivo": "Bloco novo. O pet do aluno só existia no aparelho: em celular novo, nível, moedas, roupas e compras se perdiam. O bloco guarda o pet em usuarios/{uid}/pet/atual, com a conta do próprio aluno, e junta o que mudou em cada aparelho. Não muda o modelo, as regras de pontos, os preços nem as telas do pet."
+    },
+    {
+      "pagina": "index.html",
+      "id": "#fora-dos-blocos",
+      "antes": "d899388d5e19f373b9bde9ccf7079ab17d22a42e752158dde26f3bd2e2297349",
+      "depois": "5a346f2e937552619bb0fa06b1e9422008789765a394b229a39993fc847b7405",
+      "motivo": "Só a marca do bloco novo, por último no documento."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-exclusao-aluno",
+      "antes": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
+      "depois": "ac45e290da8c2a03e4ae59421ecf3152024a032ebfa988c28117c86c3d271ed4",
+      "motivo": "A exclusão definitiva apaga também pet/atual. Só entrou esse caminho na lista de filhos; as duas cópias têm o mesmo texto."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

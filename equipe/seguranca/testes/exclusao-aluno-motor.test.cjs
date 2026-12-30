@@ -44,7 +44,7 @@ class FakeDb{
 }
 function seedStudent(db,uid){
   db.docs.set('usuarios/'+uid,{perfil:'aluno',ativo:true,professorId:T,nome:'Fictício '+uid});
-  for(const p of ['treinos/atual','foto/atual','evolucao/atual','sessoes/s1','sessoes/s2','feedback/f1'])db.docs.set('usuarios/'+uid+'/'+p,{uid});
+  for(const p of ['treinos/atual','foto/atual','evolucao/atual','pet/atual','sessoes/s1','sessoes/s2','feedback/f1'])db.docs.set('usuarios/'+uid+'/'+p,{uid});
 }
 function setRevision(db,rev,snapshot){
   const text=JSON.stringify({revision:rev,updatedAt:'x',snapshot});
@@ -132,7 +132,7 @@ test('Firebase: cascata completa; conferência antes de concluir; outro aluno in
   assert.equal(job.step,'feito');assert.deepEqual(order,['inicio','filhos','principal','verificar','copias','concluir']);
   for(const k of db.docs.keys())assert.ok(!k.startsWith('usuarios/uid-1'),'sobrou '+k);
   assert.equal(db.raw('exclusoes/uid-1').etapa,'concluida');
-  assert.equal([...db.docs.keys()].filter(k=>k.startsWith('usuarios/uid-2')).length,7);
+  assert.equal([...db.docs.keys()].filter(k=>k.startsWith('usuarios/uid-2')).length,8);
 });
 
 test('início atômico: marcador e trava nascem juntos',async()=>{
