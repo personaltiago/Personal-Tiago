@@ -301,6 +301,9 @@ const CORRECOES = [
   // avaliações de quem passou de um mês em Arquivados. Só o fim de ap-student-archive e ap-student-archive-css. Gerada por
   // tools/prazo-arquivados/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json', '0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e'],
+  // Proposta em 30/12/2026 sobre a referência 1.12.429/535 (mesmo bloco na 1.12.428): o "Importar treino por texto" lê Séries e Repetições em
+  // colunas separadas. Só ap-treino-texto. Gerada por tools/treino-texto-colunas/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json', '79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],

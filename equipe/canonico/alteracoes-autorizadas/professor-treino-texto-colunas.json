@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-429-parte-do-musculo-em-destaque",
+    "impressao": "f8eba56c019b8dbb859b5e0aa87ec5fb7464a9483eb35c68b8fefb2cae90a7a2"
+  },
+  "pedido": "Tiago, 30/12/2026, sobre a linha \"Tríceps na Polia com Barra Reta | 2 | 12–15 | 60 s\": \"ele não identifica como o primeiro (…) ele só coloca os 2 últimos e o tempo de descanso. Tem que ver isso aí também.\"",
+  "aprovado_por": "Pedido de correção do Tiago (30/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem instalar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-treino-texto",
+      "antes": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+      "depois": "53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112",
+      "motivo": "Só o leitor do texto: séries e repetições em colunas separadas. A janela e a criação da ficha ficam iguais, byte a byte."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

@@ -308,6 +308,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `correcao-professor-catalogo-pdf` | Professor-Catalogo-PDF-Para-Revisar | professor/exercicios | professor:ap-workout-export | evoluída | evoluída |
 | `correcao-professor-catalogo-pdf-secoes` | Professor-Catalogo-PDF-Secoes-Para-Revisar | professor/exercicios | professor:ap-workout-export | presente | presente |
 | `correcao-professor-prazo-arquivados` | Professor-Prazo-Arquivados-Para-Revisar | professor/alunos | professor:ap-student-archive-css, professor:ap-student-archive | presente | presente |
+| `correcao-professor-treino-texto-colunas` | Professor-Treino-Texto-Colunas-Para-Revisar | professor/exercicios | professor:ap-treino-texto | aplicável | aplicável |
 | `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída |
 | `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | evoluída | evoluída |
 | `correcao-professor-catalogo-exercicios-duplicatas` | 03-Corrigir-Duplicatas-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-corrections | evoluída | evoluída |

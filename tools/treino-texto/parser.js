@@ -201,6 +201,13 @@ function lerSeries(celula) {
   return { series: m[1], repeticoes: limpa(m[2]) };
 }
 
+// Tabela com "Séries" e "Repetições" em colunas separadas: a célula de séries traz só o número ("2", "2x", "2 séries").
+function lerNumeroSeries(celula) {
+  const m = semAcento(celula).match(/^\s*0?([1-9]\d?)\s*(?:x|×|series?)?\s*$/i);
+  return m ? m[1] : '';
+}
+const TEM_TEMPO = /\d\s*(?:min|minutos?|seg|segundos?|'|h\b)/i;
+
 function lerDia(bloco, avisos) {
   const L = bloco.linhas;
   const rotulo = 'Dia ' + bloco.letra;
@@ -212,7 +219,7 @@ function lerDia(bloco, avisos) {
   const dia = { letra: bloco.letra, titulo: bloco.titulo, nome: ('DIA ' + bloco.letra + (bloco.titulo ? ' - ' + bloco.titulo : '')), exercicios: [], cardioNaTabela: false };
   if (cab < 0) { avisos.push({ nivel: 'erro', texto: rotulo + ': não encontrei a tabela com a coluna Exercício.' }); return dia; }
   const cabecalho = celulas(L[cab]).map(chave);
-  const col = { nome: 0, serie: 1, descanso: 2, carga: -1, obs: -1 };
+  const col = { nome: 0, serie: 1, repet: -1, descanso: 2, carga: -1, obs: -1 };
   cabecalho.forEach((k, i) => {
     if (k.startsWith('exercicio')) col.nome = i;
     else if (/serie|repet/.test(k)) col.serie = i;
@@ -220,6 +227,13 @@ function lerDia(bloco, avisos) {
     else if (/carga/.test(k)) col.carga = i;
     else if (/observ|como fazer/.test(k)) col.obs = i;
   });
+  const ehRepet = k => /repet|\breps?\b/.test(k), ehSerie = k => /serie/.test(k);
+  const soSeries = cabecalho.findIndex(k => ehSerie(k) && !ehRepet(k)), soRepet = cabecalho.findIndex(k => ehRepet(k) && !ehSerie(k));
+  const separadas = soSeries >= 0 && soRepet >= 0;
+  if (separadas) {
+    col.serie = soSeries; col.repet = soRepet;
+    if (!cabecalho.some(k => /descanso|intervalo|pausa/.test(k))) col.descanso = -1; // sem a coluna, a 3ª seria a de repetições
+  }
   let fim = cab + 1;
   for (; fim < L.length; fim++) {
     const c = celulas(L[fim]);
@@ -229,15 +243,20 @@ function lerDia(bloco, avisos) {
     const codigo = (bruto.match(/\(\s*(E\d{1,4})\s*\)\s*$/i) || [])[1] || '';
     const nome = limpa(bruto.replace(/\(\s*E\d{1,4}\s*\)\s*$/i, ''));
     if (!nome) continue;
-    const celulaSerie = c[col.serie] || '', celulaDescanso = col.descanso >= 0 ? c[col.descanso] || '' : '';
+    const celulaSerie = c[separadas ? col.repet : col.serie] || '', numeroSeries = separadas ? c[col.serie] || '' : '';
+    const celulaDescanso = col.descanso >= 0 ? c[col.descanso] || '' : '';
     const ex = { nome, codigo, series: '', repeticoes: '', descansoTexto: celulaDescanso, descansoMin: 0, descansoMax: 0, carga: col.carga >= 0 ? c[col.carga] || '' : '', comoFazer: col.obs >= 0 ? c[col.obs] || '' : '', cardio: false };
     // Cardio dentro da tabela: nome de cardio e tempo em minutos/segundos no lugar das repetições.
-    if (CARDIO_NOME.test(semAcento(nome)) && /\d\s*(?:min|minutos?|seg|segundos?|'|h\b)/i.test(celulaSerie + ' ' + celulaDescanso)) {
+    if (CARDIO_NOME.test(semAcento(nome)) && TEM_TEMPO.test(separadas ? celulaSerie : celulaSerie + ' ' + celulaDescanso)) {
       const tempo = lerTempo((celulaSerie.match(/\d.*$/) || [''])[0].replace(/^\d+\s*×\s*/, ''), 'min') || lerTempo(celulaSerie.replace(/^\d+\s*×\s*/, ''), 'min');
       if (tempo) { ex.cardio = true; ex.duracaoMin = tempo.min; ex.duracaoMax = tempo.max; ex.repeticoes = limpa(celulaSerie); dia.exercicios.push(ex); continue; }
     }
-    const s = lerSeries(celulaSerie);
-    if (s) { ex.series = s.series; ex.repeticoes = s.repeticoes; }
+    const s = separadas ? null : lerSeries(celulaSerie);
+    if (separadas) {
+      ex.series = lerNumeroSeries(numeroSeries); ex.repeticoes = limpa(traco(celulaSerie));
+      if (!ex.series) avisos.push({ nivel: 'aviso', texto: rotulo + ' · ' + nome + ': número de séries não reconhecido ("' + limpa(numeroSeries) + '").' });
+      if (!/[a-z0-9]/i.test(ex.repeticoes)) avisos.push({ nivel: 'aviso', texto: rotulo + ' · ' + nome + ': sem repetições no texto.' });
+    } else if (s) { ex.series = s.series; ex.repeticoes = s.repeticoes; }
     else { ex.repeticoes = limpa(traco(celulaSerie)); avisos.push({ nivel: 'aviso', texto: rotulo + ' · ' + nome + ': séries e repetições não reconhecidas ("' + limpa(celulaSerie) + '").' }); }
     if (celulaDescanso) {
       const t = lerTempo(celulaDescanso, 's');
