@@ -1,5 +1,28 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · App do aluno: tema claro legível e sem as fotos antigas (1.12.421/527, proposta, sem assinar)
+
+- **Pedidos do Tiago.** Fotos (29/12): “Será que você pode encontrar elas e deletar para tirar o espaço para dar mais espaço para o meu APK e procurar ver se tá embutido no aluno também”. Tema claro (30/12), depois de seis capturas com letras apagadas: “pode preparar a correção das letras do tema claro”. As duas vão juntas para o aluno baixar uma atualização só; a versão só com as fotos nunca foi assinada e foi substituída.
+- **Tema claro, causa:** várias telas trocavam o fundo para claro e deixavam as letras do tema escuro. A medição na 1.12.420 acusa 45 textos abaixo de 4,5 de contraste, vários perto de 1 (invisíveis).
+- **Tema claro, correção:** um bloco de estilo novo, `ap-tema-claro-legivel-css`, só com cores e só sob as classes do tema claro. Alcança Início, Treinos, exercício, bi-set, Evolução (com o gráfico), Agenda, Perfil, Pagamentos e Avaliações. O menu de baixo, que ficava preto fora do Início, dos Treinos e de Pagamentos, fica branco em todas. No botão do descanso muda só a cor.
+- **O que não foi tocado:** as iniciais do retrato, por pedido do Tiago. Textos na cor de destaque que o aluno escolhe, ou escritos em branco sobre ela, continuam como eram nos dois temas: com amarelo ou ciano, o contraste segue baixo.
+- **Fotos que saem:** 29, só em `index.html`: 23 em duas tabelas de scripts antigos (`WORKOUT_PHOTOS…`, `EX_PHOTO…`, `EX_REFERENCE_THUMBS`), quatro em `home-refined-fidelity` e duas em `home-gender-avatar-fix`. Nas tabelas, cada foto vira o desenho de halter que o app já usa sem vídeo; nos fundos, nada. Nenhuma função ou bloco foi removido. O aluno sem foto que trocava o tema via o rosto de um modelo no retrato; agora vê as iniciais.
+- **Fotos que ficam:** a do casal, fundo da entrada do aluno, e as 17 das medidas e dobras (`avaliacoes.html`), com fonte Sanny e CREF4/SP, pendentes de autorização ou troca.
+- **Arquivo:** `AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json`, 24.580.916 bytes (519.674 a menos), SHA-256 `d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad`, gerado por `tools/gerar-421.cjs` e `tools/tema-claro-421/estilo.css` sobre a referência 1.12.420/526. Folga no limite de 24 MiB: 582.860 bytes.
+- **Dependências:** nenhuma; nenhum componente compartilhado. **Não muda:** tema escuro, treinos, vídeos, descanso, cronômetros, alarmes, conta, sincronização, Financeiro e pet.
+- **Testes (dados fictícios, simulados; nenhum em aparelho):** obrigatórios aprovados; `tema-claro-421`, 13 de 13: 41 telas em quatro cores e duas larguras, sem texto apagado; no claro, mesmos textos, botões e posições de antes; no escuro, telas iguais ponto por ponto; a 1.12.420 reprova. `sem-fotos-antigas-421`, 47 de 47, com o bloco do claro separado para medir só as fotos.
+- **Limite:** a cópia de fábrica dentro do APK 1.217 (`web/native-release.agenda.json`) também tem essas fotos e só muda num APK novo.
+- **Instalar no aparelho do Tiago** (depois de assinada): backup → Mais → Atualizações → Importar pacote completo → conferir 1.12.421. **Alunos:** Actions → “Publicar site do aluno” com `1.12.421`. **Reverter:** “Restaurar versão anterior”; alunos, publicar `1.12.420`.
+- **No mesmo PR dos registros abaixo** porque esta sessão só pode enviar para uma branch; os registros são só texto.
+
+## 29/12/2026 (Claude) · Regras ativas conferidas de novo e assinatura mantida como está
+
+- **Regras do Firestore no ar:** o Tiago mandou capturas do texto inteiro no console. Comparadas por leitura com `firebase/firestore.rules`, da linha 1 à 337, sem diferença encontrada. A última comparação byte a byte segue sendo a de 24/12.
+- **Assinatura automática:** decisão do Tiago, “Deixa como está sempre vai ser só eu”. O merge continua assinando sozinho; publicar para os alunos segue como passo separado.
+- **Exclusões já registradas no Firestore:** três marcadores. Pendente, a partir de janeiro e com 30 dias de cada conclusão: conferir se os logins ainda existem e apagar pelo procedimento de `seguranca/ATENDER-EXCLUSAO.md`.
+- **Uso do Firebase visto no console:** 996 MB de download do site em 7 dias (limite grátis de 10 GB por mês), antes do efeito da 1.12.419.
+- Nada foi alterado no Firebase, no app ou no site.
+
 ## 29/12/2026 (Claude) · Avaliar o treino passa a ser obrigatório também ao encerrar antes do fim (1.12.420/526, assinada; aprovada pelo Tiago para os alunos)
 
 - **Pedido do Tiago**, com captura da janela “Encerrar treino antes do fim?”: “eu quero que ele seja obrigado avaliar o treino a potência porque assim às vezes ele treina e não cai feedback para mim eu não sei se ele tá treinando não”.

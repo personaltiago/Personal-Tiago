@@ -129,6 +129,7 @@
   "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2292,6 +2293,23 @@
     "assinado": "sim: execução 52617033465, pré-lançamento conteudo-52617033465-1, AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar-Assinado.agenda.json, 25.100.955 bytes, SHA-256 f1ea12f7f15603fd41df2fa48c8b83c4f2f03520f0a8b16ab744186821260c2f; sem a assinatura, idêntico ao proposto; assinatura conferida com o certificado do APK 1.217.",
     "publicado": "ainda não: o site dos alunos está na 1.12.419. O Tiago já autorizou publicar para eles; é o passo seguinte a este registro.",
     "instalado": "não: ainda sem confirmação do Tiago.",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.421",
+   "sequencia": 527,
+   "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+   "sha256": "d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad",
+   "origem": "main",
+   "titulo": "Tema claro legível",
+   "status": {
+    "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); e torna legíveis as letras do tema claro (bloco novo ap-tema-claro-legivel-css, só cores); as outras três páginas saem iguais. 24.580.916 bytes, SHA-256 d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad. Gerador tools/gerar-421.cjs.",
+    "aprovado": "não: o Tiago pediu a retirada das fotos em 29/12/2026 e a correção do tema claro em 30/12/2026, e ainda não aprovou o resultado.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
@@ -11456,6 +11474,48 @@
    ],
    "depende_de": [
     "pacote-1-12-388-backup-protegido-sincronizacao-segura-e-cronometro-das-series"
+   ]
+  },
+  {
+   "id": "pacote-1-12-421-tema-claro-legivel",
+   "titulo": "Tema claro legível",
+   "tipo": "pacote-completo",
+   "versao": "1.12.421",
+   "sequencia": 527,
+   "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "home-refined-fidelity",
+     "area": "geral",
+     "antes": "b3289fae49c4c2231c33339bc7a2763bd85c5278db2b24ec01630e37c5114e3a",
+     "depois": "fee98fdf53bf04a4ff4e02c16e20e71f93558bed356fd0eb62887fe3a6f320fb"
+    },
+    {
+     "pagina": "index.html",
+     "id": "home-gender-avatar-fix",
+     "area": "geral",
+     "antes": "95bb85f7512f9630d1b69325769a73790a407f55c956b39b5d35d57b5ece6edd",
+     "depois": "578b82ac4d00442788c0f3e15cad986b17bba0d5427817bc64b2dbc8f2f4035b"
+    },
+    {
+     "pagina": "index.html",
+     "id": "ap-tema-claro-legivel-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "f04c1d20d63b355d41d48774c4e0cc0f6d5f9eb7b68e55a0d836f890f167c951"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
+     "depois": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37"
+    }
+   ],
+   "depende_de": [
+    "base-1.12.273",
+    "pacote-1-12-412-brincar-com-o-pet"
    ]
   }
  ],

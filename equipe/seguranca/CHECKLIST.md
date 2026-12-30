@@ -15,7 +15,7 @@
 ## Necessário para encerrar em produção
 
 - [x] Ler integralmente as regras publicadas e comparar os caminhos autorizados (usuarios e treino atual; demais negados).
-- [ ] Aprovar e aplicar correções após homologação; conferir versão ativa.
+- [x] Conferir a versão ativa das regras do Firestore: iguais às da `main` (SHA-256 `a7d9aff2…`), byte a byte em 24/12/2026 e, em 29/12/2026, por leitura das capturas do Tiago (linhas 1 a 337, sem diferença encontrada).
 - [x] Conferir política de senha, enumeração, cota de inscrição, provedores e domínios no console Auth.
 - [x] MFA da conta proprietária do Firebase: duas etapas ativas (desde 9/out) e é a única pessoa com acesso humano ao projeto, como Proprietário. Conferido no painel e na conta em 29/12/2026.
 - [x] Conferir IAM e recuperação de conta: feito por capturas do Tiago em 29/12/2026. Uma única pessoa, proprietária; duas contas de serviço do projeto (a do Firebase, sem chave; a que publica o site, com uma chave de 02/12). Cópia local da chave apagada. Conta principal e Gmail de recuperação com duas etapas, chaves de acesso e códigos de reserva.
@@ -28,9 +28,9 @@
 - [ ] Repetir o mesmo teste em iPhone.
 - [x] Caminho para o aluno pedir a exclusão da conta: Perfil → “Excluir conta”, no ar. Abre o WhatsApp do professor com o pedido; não apaga nada. Testado pelo Tiago no Android dele em 29/12/2026, com o app do aluno: abriu o WhatsApp no número dele, com o pedido e o nome escritos. Falta testar em iPhone. O procedimento de exclusão continua aberto, abaixo.
 - [x] Exigir checks na `main` do Personal-Tiago: `regressao`, `fumaca` e `credenciais` (esta incluída pelo Tiago), conferido pela API em 29/12/2026. Revisão do proprietário ligada, com 0 aprovações exigidas: na prática, quem decide é o Tiago ao autorizar cada merge. `seguranca` e `avisos` não rodam em todo PR e não devem ser exigidas.
-- [ ] Decidir se a assinatura automática deve ganhar etapa manual; não alterada neste trabalho.
+- [x] Etapa manual na assinatura automática: o Tiago decidiu não incluir (29/12/2026: “Deixa como está sempre vai ser só eu”). Rever se outra pessoa passar a poder mesclar.
 - [ ] Confirmar controlador/contato, bases legais, retenção, menores e fornecedores.
-- [ ] Completar procedimento de acesso/exclusão abrangendo nuvem, históricos e backups. Passo a passo da exclusão em `ATENDER-EXCLUSAO.md` (29/12/2026), conferido no código e ainda não executado; faltam os prazos legais, o que resta no servidor antigo do ChatGPT e o pedido de acesso aos dados. Regra definida por Tiago Lima: fotos e avaliações começam a contar um mês a partir de `archivedAt`, inclusive no arquivamento automático por mensalidade vencida. A reativação dentro do prazo cancela a limpeza.
+- [ ] Completar procedimento de acesso/exclusão abrangendo nuvem, históricos e backups. Passo a passo da exclusão em `ATENDER-EXCLUSAO.md` (29/12/2026), conferido no código; o passo a passo completo ainda não foi seguido; faltam os prazos legais, o que resta no servidor antigo do ChatGPT e o pedido de acesso aos dados. Regra definida por Tiago Lima: fotos e avaliações começam a contar um mês a partir de `archivedAt`, inclusive no arquivamento automático por mensalidade vencida. A reativação dentro do prazo cancela a limpeza.
 - [ ] Validar direitos de uso das imagens e condições comerciais aplicáveis.
 - [x] Remover o domínio antigo `chatgpt.site` dos domínios autorizados do login: feito pelo Tiago em 29/12/2026, conferido pela consulta pública; login com Google testado depois por ele, no Android.
 - [x] Procurar chaves e senhas no histórico público e nos APKs 1.204 e 1.217: nada encontrado em 29/12/2026 (limites em `ESTADO.md`).
