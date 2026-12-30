@@ -17,7 +17,7 @@ Aplique a hipótese somente quando os requisitos dela estiverem presentes. Os ar
 | Mensalidades, recibos e comprovantes | Art. 7º, V, para cobrança contratada. Art. 7º, II, quando houver obrigação identificada. Aplicar o inciso VI apenas quando cabível. | Restringir à documentação exigida. Definir com o contador a obrigação, o marco inicial e o vencimento por tipo de registro. Não aplicar cinco anos a tudo. |
 | Identificadores de exclusão, sinal de limpeza e registro de atendimento | Verificar arts. 7º, II, 18 e 46 conforme obrigação concreta. Identificadores indiretos ainda podem identificar pessoas. | Revisar enquanto necessários para impedir restauração ou comprovar atendimento. A proposta histórica de 12 meses não autoriza apagar marcadores. |
 
-**Fornecedores.** Inventariar Google/Firebase, GitHub Pages, WhatsApp, hospedagem anterior, destino dos backups e eventuais operadores. Validar papel, contrato, região e mecanismo aplicável a transferências internacionais (arts. 33 a 36). Sem imagens para divulgação sem autorização própria: [mensagem pronta](AUTORIZAR-FOTO.md).
+**Fornecedores.** Inventariar Google/Firebase, GitHub Pages, WhatsApp, hospedagem anterior, destino dos backups e eventuais operadores. Validar papel, contrato, região e mecanismo aplicável a transferências internacionais (arts. 33 a 36). Sem imagens para divulgação sem autorização própria.
 
 ## Procedimento de atendimento
 
