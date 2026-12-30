@@ -11,15 +11,15 @@
   "motivo": "1.12.421/527, assinada no pré-lançamento conteudo-52654600225-1 (SHA-256 a45140f9…944b5d15) e confirmada pelo Tiago por escrito: “instalei a 1.12.421, pode registrar como instalada”. Sem print. Não disse se usa o app em mais de um aparelho. O canônico anterior neste arquivo era a 1.12.418; a 1.12.421 leva inteiras a 1.12.419 e a 1.12.420."
  },
  "referencia": {
-  "id": "pacote-1-12-421-tema-claro-legivel",
+  "id": "pacote-1-12-422-personalizacao-destravada-e-letras-legiveis",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
-  "sha256": "d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad",
-  "versao_efetiva": "1.12.421",
-  "sequencia_efetiva": 527,
-  "proxima_versao_livre": "1.12.422",
-  "proxima_sequencia_livre": 528,
-  "impressao": "57db1cd9d7669841265010e471648fbf596355c73406edad38926d3ab8d1a965"
+  "arquivo": "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
+  "sha256": "41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442",
+  "versao_efetiva": "1.12.422",
+  "sequencia_efetiva": 528,
+  "proxima_versao_livre": "1.12.423",
+  "proxima_sequencia_livre": 529,
+  "impressao": "30a2763cbed78b65d2b7089ce282683efd5931e6a02ef6f0959fe8e4a2aa1c53"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2324,8 +2324,8 @@
    "titulo": "Personalização destravada e letras legíveis",
    "status": {
     "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.422/528 montado da referência 1.12.421/527. Dois blocos novos em index.html: ap-cores-claras-legiveis-css (letras legíveis nos temas amarelo, laranja, verde e ciano) e ap-personalizacao-css (Personalização rola com o dedo e fica clara por inteiro no tema claro). As outras três páginas saem iguais. 24.587.934 bytes, SHA-256 41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442. Gerador tools/gerar-422.cjs.",
-    "aprovado": "não: o Tiago pediu em 30/12/2026 para mandar as duas correções juntas, mas ainda não viu o resultado da Personalização.",
-    "assinado": "não",
+    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 427 e publicar o site do aluno\", depois de receber as imagens de antes e depois, os testes e os limites. PR #427, merge ef1a522, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52666385577, pré-lançamento conteudo-52666385577-1, AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar-Assinado.agenda.json, 24.588.299 bytes, SHA-256 7fd7c6d97e418a844cd263533db9db3da30f1107be58054c1b435ed62c24198c; sem a assinatura, idêntico ao proposto.",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
@@ -3049,8 +3049,18 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-cores-claras-legiveis-css": {
+    "hash": "dee8d7eb9a3aeba409bddd73eb04823ab2ae3717c9c311aa99d9ade48ed78873",
+    "area": "geral",
+    "vezes": 1
+   },
+   "ap-personalizacao-css": {
+    "hash": "71672801b95b388837fe655378c1c4edeb8704d87471adf7dbae1363585b2f09",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
+    "hash": "b4b9631fd5bd0e7cae578ee889b57d087719bc107fd246e5283b96fad4e2e9bc",
     "area": "geral",
     "vezes": 1
    }
@@ -5209,6 +5219,10 @@
    {
     "hash": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
     "desde": "1.12.421"
+   },
+   {
+    "hash": "b4b9631fd5bd0e7cae578ee889b57d087719bc107fd246e5283b96fad4e2e9bc",
+    "desde": "1.12.422"
    }
   ],
   "professor.html|ap-native-store": [
@@ -7377,6 +7391,18 @@
    {
     "hash": "f04c1d20d63b355d41d48774c4e0cc0f6d5f9eb7b68e55a0d836f890f167c951",
     "desde": "1.12.421"
+   }
+  ],
+  "index.html|ap-cores-claras-legiveis-css": [
+   {
+    "hash": "dee8d7eb9a3aeba409bddd73eb04823ab2ae3717c9c311aa99d9ade48ed78873",
+    "desde": "1.12.422"
+   }
+  ],
+  "index.html|ap-personalizacao-css": [
+   {
+    "hash": "71672801b95b388837fe655378c1c4edeb8704d87471adf7dbae1363585b2f09",
+    "desde": "1.12.422"
    }
   ]
  },

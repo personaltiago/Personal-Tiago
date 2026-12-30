@@ -1,7 +1,9 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · App do aluno: Personalização destravada e letras legíveis (1.12.422/528, proposta, sem assinar)
+## 30/12/2026 (Claude) · App do aluno: Personalização destravada e letras legíveis (1.12.422/528, assinada; aprovada pelo Tiago para os alunos)
 
+- **Aprovação, 30/12/2026:** “pode mesclar o 427 e publicar o site do aluno”, depois das imagens de antes e depois. Não cobre APK.
+- **Mesclada e assinada em 30/12/2026:** #427 (merge `ef1a522`), com as seis verificações do CI aprovadas; execução 52666385577, `conteudo-52666385577-1`, 24.588.299 bytes, SHA-256 `7fd7c6d97e418a844cd263533db9db3da30f1107be58054c1b435ed62c24198c`. Sem a assinatura, idêntico ao arquivo da raiz. **Passa a ser a referência:** 1.12.422/528; a próxima livre é 1.12.423/529.
 - **Origem:** limite registrado na 1.12.421. O Tiago pediu “pode seguir para outro próximo BO para ser arrumado”; sem iPhone para o outro teste, ficou este.
 - **Causa:** os botões pintados com a cor do aluno sempre usavam letra branca. Sobre amarelo, laranja, verde e ciano o contraste ia de 1,4 a 2,2, nos dois temas. No tema claro, textos escritos nessas cores também sumiam.
 - **Correção:** bloco novo `ap-cores-claras-legiveis-css`, só com cor de letras. Botão de cor clara passa a ter letra escura; no tema claro, texto colorido fica num tom mais fechado da mesma cor. Navegador sem suporte a esse cálculo de cor continua como estava.
