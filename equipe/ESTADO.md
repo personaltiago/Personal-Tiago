@@ -1,5 +1,14 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · App do aluno: login que rola e janela da foto arrumada (1.12.423/529, proposta, sem assinar)
+
+- **Origem:** procura por telas travadas, pedida pelo Tiago depois da Personalização: 55 telas e janelas em 360x640 e 320x568 e com a letra grande, mais cadastro e “Excluir conta”, com toque simulado na 1.12.422. Só o login estava preso. **Não abertas na procura:** a tela do pet e a de recortar a foto. **Autorização:** “pode destravar o login e arrumar a janela da foto”.
+- **Login, causa:** `.login` ficava solto (`absolute`) dentro de `.screen`, que tem a altura do celular e corta a sobra. Em celular pequeno o botão “Entrar” ficava fora; em 360x640, o aviso de senha errada saía cortado; deitado, nem os campos eram alcançados. **Correção:** a caixa entra no fluxo da página, que cresce e rola. Autenticação, conta, senha e “Lembrar de mim” não mudam.
+- **Janela “Sua foto de perfil”:** o X cobria a foto quando aberta pela Personalização; título e explicação saíam grudados; “Ajustar recorte” aparecia sem foto. Os três corrigidos, e a janela rola se não couber.
+- **Arquivo:** `AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json`, 24.588.931 bytes, SHA-256 `7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb`, gerado por `tools/gerar-423.cjs` e `tools/login-foto-423/estilo.css` sobre a referência 1.12.422/528. Bloco novo `ap-login-foto-css`. **Dependências:** nenhuma; nenhum componente compartilhado.
+- **Testes (dados fictícios, simulados; nenhum em aparelho):** obrigatórios aprovados; `login-foto-423`, 28 de 28, com a 1.12.422 reprovando; onde o login já cabia, a tela sai igual ponto por ponto; `personalizacao-422` 37 de 37 e `cores-claras-422` 28 de 28 com o pacote novo.
+- **Instalar** (depois de assinada): backup → Mais → Atualizações → conferir 1.12.423. **Alunos:** Actions → “Publicar site do aluno” com `1.12.423`. **Reverter:** “Restaurar versão anterior”; alunos, publicar `1.12.422`.
+
 ## 30/12/2026 (Claude) · App do aluno: Personalização destravada e letras legíveis (1.12.422/528, publicada para os alunos)
 
 - **Publicada em 29/12/2026, 23:03 (Cuiabá):** execução 52667644830, páginas no ar iguais, byte a byte, às do pacote assinado. **Aparelho:** o Tiago abriu a Personalização no app do aluno, no Xiaomi, e respondeu “Deu certo”. As letras nas cores claras ainda não foram vistas em aparelho.

@@ -207,6 +207,8 @@ const CADEIA = [
   // Gerado pelo Claude (30/12/2026, tools/gerar-422.cjs): a referência 1.12.421 com dois blocos de estilo novos em index.html: letras legíveis nas cores claras e Personalização que rola e fica clara.
   // PR #427, assinado (execução 52666385577).
   ['1.12.422', 'AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json', '41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442', 'main'],
+  // Gerado pelo Claude (30/12/2026, tools/gerar-423.cjs): a referência 1.12.422 com um bloco de estilo novo em index.html: login que rola e janela da foto arrumada.
+  ['1.12.423', 'AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json', '7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

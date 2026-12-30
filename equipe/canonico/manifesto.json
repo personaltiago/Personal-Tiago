@@ -131,6 +131,7 @@
   "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2329,6 +2330,23 @@
     "publicado": "sim: site dos alunos, 29/12/2026 às 23:03 (Cuiabá), execução 52667644830. Conferido no ar: versao.json com 1.12.422/528 e o SHA-256 do assinado; páginas iguais, byte a byte, às montadas do pacote assinado.",
     "instalado": "não: o Tiago decidiu não instalar no app de professor, porque a correção é só do aluno.",
     "validado": "em parte: a rolagem da Personalização, no app do aluno do Tiago (Xiaomi), confirmada por ele por escrito em 30/12/2026: \"Deu certo\". As letras nas cores claras, só em testes automáticos."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.423",
+   "sequencia": 529,
+   "arquivo": "AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json",
+   "sha256": "7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb",
+   "origem": "main",
+   "titulo": "Login e foto de perfil",
+   "status": {
+    "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.423/529 montado da referência 1.12.422/528. Um bloco novo, só estilo, em index.html (ap-login-foto-css): o login rola em tela pequena ou deitada e a janela da foto de perfil fica arrumada. As outras três páginas saem iguais. 24.588.931 bytes, SHA-256 7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb. Gerador tools/gerar-423.cjs.",
+    "aprovado": "não: o Tiago autorizou preparar a correção em 30/12/2026, inclusive no login, e ainda não viu o resultado.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
  ],
@@ -11617,6 +11635,33 @@
    ],
    "depende_de": [
     "pacote-1-12-421-tema-claro-legivel"
+   ]
+  },
+  {
+   "id": "pacote-1-12-423-login-e-foto-de-perfil",
+   "titulo": "Login e foto de perfil",
+   "tipo": "pacote-completo",
+   "versao": "1.12.423",
+   "sequencia": 529,
+   "arquivo": "AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-login-foto-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "6c5ecd78f31273cd5d0f41c8bc3a6249600028144f5d651443ca70d7ca60796b"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "b4b9631fd5bd0e7cae578ee889b57d087719bc107fd246e5283b96fad4e2e9bc",
+     "depois": "561f0b1b06523d7189875eb773ed3d8a2be6c3b3f884409753d856d4d85b3c0e"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-422-personalizacao-destravada-e-letras-legiveis"
    ]
   }
  ],
