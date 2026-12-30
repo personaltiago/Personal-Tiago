@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-treino-texto-colunas",
+    "impressao": "6b823c49da1abf783c10d3ed9640e877423d705f4e2ebff2573743c39c5aaadd"
+  },
+  "pedido": "Tiago, 30/12/2026: \"Sim\", à proposta de preparar num PR separado a correção do cardio, criando o card de 15 minutos no fim de cada dia.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (30/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem instalar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-treino-texto",
+      "antes": "53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112",
+      "depois": "7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333",
+      "motivo": "O leitor reconhece o cardio escrito no dia, e a revisão mostra em que dias ele entra. O cronômetro e o card de cardio do app não mudam."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

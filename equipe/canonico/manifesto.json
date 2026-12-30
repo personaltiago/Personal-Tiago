@@ -11,15 +11,15 @@
   "motivo": "1.12.428/534, assinada no pré-lançamento conteudo-52819472531-1 (SHA-256 f5b65113…42696f4a) e confirmada pelo Tiago em 30/12/2026, por escrito: “Fechou, já instalei, deu aparentemente tudo certo”, em resposta ao passo a passo da 1.12.428. Sem print. O canônico anterior era a 1.12.427, que ela leva inteira."
  },
  "referencia": {
-  "id": "pacote-1-12-429-parte-do-musculo-em-destaque",
+  "id": "complemento-professor-treino-texto-colunas",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar.agenda.json",
-  "sha256": "519ed6b121de9d6023cdc9da57c4f2ad22322e54c2ef26c2cb37a00f4274668f",
-  "versao_efetiva": "1.12.429",
-  "sequencia_efetiva": 535,
-  "proxima_versao_livre": "1.12.430",
-  "proxima_sequencia_livre": 536,
-  "impressao": "f8eba56c019b8dbb859b5e0aa87ec5fb7464a9483eb35c68b8fefb2cae90a7a2"
+  "arquivo": "AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json",
+  "sha256": "79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b",
+  "versao_efetiva": "1.12.430",
+  "sequencia_efetiva": 536,
+  "proxima_versao_livre": "1.12.431",
+  "proxima_sequencia_livre": 537,
+  "impressao": "6b823c49da1abf783c10d3ed9640e877423d705f4e2ebff2573743c39c5aaadd"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -163,6 +163,7 @@
   "AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json",
@@ -2459,6 +2460,25 @@
     "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.430",
+   "sequencia": 536,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.429 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json",
+   "sha256": "79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b",
+   "origem": "main",
+   "base": "1.12.429",
+   "titulo": "Treino por texto: séries em coluna separada",
+   "status": {
+    "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-colunas 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.429/535; o bloco é igual na 1.12.428. Muda só ap-treino-texto em professor.html (antes 665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398, depois 53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112). 52.255 bytes, SHA-256 79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b. Gerador tools/treino-texto-colunas/gerar.cjs.",
+    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar e manda aqui para mim, que eu tenho que instalar no meu APK. Isso aqui não vai ser mandado para aluno.\" PR #453, merge 438958d, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52856993437, pré-lançamento conteudo-52856993437-1, 52.620 bytes, SHA-256 0c2ff53385c2c32b44c1c679915f33cf0d62c7b8bf00195d8db176863d7a0b72; sem a assinatura, idêntico ao proposto.",
+    "publicado": "não se aplica: só o app do professor.",
+    "instalado": "não",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
+   }
   }
  ],
  "blocos": {
@@ -4016,7 +4036,7 @@
     "vezes": 1
    },
    "ap-treino-texto": {
-    "hash": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+    "hash": "53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112",
     "area": "professor",
     "vezes": 1
    },
@@ -7191,6 +7211,10 @@
    {
     "hash": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
     "desde": "Importacao-Ficha-Treino-Completa-Para-Revisar"
+   },
+   {
+    "hash": "53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112",
+    "desde": "Professor-Treino-Texto-Colunas-Para-Revisar"
    }
   ],
   "professor.html|ap-cronometro-livre-css": [
@@ -12098,6 +12122,26 @@
    "depende_de": [
     "pacote-1-12-428-musculos-no-corpo"
    ]
+  },
+  {
+   "id": "complemento-professor-treino-texto-colunas",
+   "titulo": "Treino por texto: séries em coluna separada",
+   "tipo": "complemento",
+   "versao": "1.12.430",
+   "sequencia": 536,
+   "arquivo": "AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto",
+     "area": "professor",
+     "antes": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+     "depois": "53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112"
+    }
+   ],
+   "depende_de": [
+    "complemento-treino-texto-ficha-completa"
+   ]
   }
  ],
  "correcoes": [
@@ -12124,10 +12168,10 @@
      "area": "professor",
      "antes": "4e430fcd63ce50ec3260b51db90b144a2a71d7d02f64b87f9ad7d68c209bc68b",
      "depois": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-copiar-treino",
@@ -12704,6 +12748,26 @@
      "area": "professor",
      "antes": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
      "depois": "53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112",
+     "situacao_no_canonico": "presente"
+    }
+   ],
+   "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-treino-texto-cardio",
+   "arquivo": "AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json",
+   "sha256": "8e421c3dd24f3e6026b68ece576865e3ff8ce77f0dc2a274f8e6c7f9335eba67",
+   "titulo": "Treino por texto: cardio de cada dia",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto",
+     "area": "professor",
+     "antes": "53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112",
+     "depois": "7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333",
      "situacao_no_canonico": "aplicavel"
     }
    ],

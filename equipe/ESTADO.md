@@ -1,17 +1,19 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · Treino por texto: cardio escrito em cada dia (correção por área do professor, código pronto, pacote ainda não gerado)
+## 30/12/2026 (Claude) · Treino por texto: cardio escrito em cada dia (correção por área do professor, proposta)
 
 - **Pedido:** “Sim”, à proposta de preparar em PR separado o card de 15 minutos no fim de cada dia.
 - **Causa:** o leitor só procurava cardio numa linha da tabela ou numa seção geral. “Cardio: esteira — 15 minutos” embaixo da tabela virava só anotação, e a revisão dizia “O texto não prevê cardio”.
 - **O que muda:** essa linha vira o card daquele dia, no fim do treino, com o cronômetro no tempo dela; cada dia pode ter modalidade e tempo próprios. A revisão lista os dias. Na faixa (“10–20 min”), vale o menor. “Tempo estimado” não conta como cardio. Sem tempo escrito, fica só a anotação, com aviso. Com seção geral de cardio, o dia só prevalece se o tempo for diferente.
 - **Não muda** o cronômetro, o card de cardio do app nem fichas já criadas.
-- **Depende da #453** (mesmo bloco, `ap-treino-texto`). **O pacote só é gravado depois que a #453 for assinada e registrada como referência:** aí, `node tools/treino-texto-cardio/gerar.cjs`, classificar em `CORRECOES` e `status-pacotes.json`. Antes disso o gerador recusa. Previsto: 56.063 bytes, SHA-256 `8e421c3dd24f3e6026b68ece576865e3ff8ce77f0dc2a274f8e6c7f9335eba67`.
-- **Testes (dados inventados, Chromium; nenhum em aparelho):** leitor 14 de 14 (7 do cardio, 7 das colunas); página real do professor em 360 px 8 de 8, com a #453 sozinha como controle. Numa cópia descartável com a #453 como referência: verificador, mecanismo real, Android 18 de 18, autoteste 46 de 46 e funcionalidades aprovados. Refazer no repositório quando o pacote for gerado.
+- **Arquivo:** `AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json`, 56.063 bytes, SHA-256 `8e421c3dd24f3e6026b68ece576865e3ff8ce77f0dc2a274f8e6c7f9335eba67`, de `tools/treino-texto-cardio/gerar.cjs`. Só `ap-treino-texto` (professor.html). **Dependência:** a #453 instalada.
+- **Testes (dados inventados, Chromium; nenhum em aparelho):** leitor 14 de 14 (7 do cardio, 7 das colunas); página real do professor em 360 px 8 de 8, com a #453 sozinha como controle. Obrigatórios aprovados sobre a referência 1.12.430: verificador, mecanismo real, Android 18 de 18, autoteste 46 de 46 e funcionalidades.
 - **Instalar** (depois de assinada): depois da correção das colunas; o app passa a 1.12.431. **Reverter:** desinstalar só esta em Atualizações.
 
-## 30/12/2026 (Claude) · Treino por texto: séries em coluna separada (correção por área do professor, proposta)
+## 30/12/2026 (Claude) · Treino por texto: séries em coluna separada (correção por área do professor, assinada)
 
+- **Mesclada e assinada em 30/12/2026:** #453 (merge `438958d`), com as seis verificações do CI aprovadas; execução 52856993437, `conteudo-52856993437-1`, 52.620 bytes, SHA-256 `0c2ff53385c2c32b44c1c679915f33cf0d62c7b8bf00195d8db176863d7a0b72`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.430/536; a próxima livre é 1.12.431/537. Falta o Tiago instalar.
+- **Aprovação, 30/12/2026:** “pode mesclar e manda aqui para mim, que eu tenho que instalar no meu APK. Isso aqui não vai ser mandado para aluno.”
 - **Pedido:** sobre a linha “Tríceps na Polia com Barra Reta | 2 | 12–15 | 60 s”: “ele só coloca os 2 últimos e o tempo de descanso. Tem que ver isso aí também.”
 - **Causa:** o leitor só conhecia uma coluna “Séries × repetições”. Com as duas separadas, a de repetições tomava o lugar da de séries, e a ficha era criada sem séries, com um aviso por exercício.
 - **O que muda:** com as colunas separadas, lê séries, repetições e descanso, em qualquer ordem. Sem coluna de descanso, as repetições não viram descanso. Séries que não são um número (“2–3”, “—”) ficam vazias, com aviso. A coluna única sai igual a antes.
