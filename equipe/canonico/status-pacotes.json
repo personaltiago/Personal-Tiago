@@ -1088,8 +1088,8 @@
     },
     "AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-cardio 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.430/536 (exige a #453). Muda só ap-treino-texto em professor.html (antes 53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112, depois 7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333). 56.063 bytes, SHA-256 8e421c3dd24f3e6026b68ece576865e3ff8ce77f0dc2a274f8e6c7f9335eba67. Gerador tools/treino-texto-cardio/gerar.cjs.",
-      "aprovado": "não",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 30/12/2026, por escrito, em resposta à explicação do PR #454: “Sim você pode fazer ele e mandar”. Merge 656fb6e, com as seis verificações do CI aprovadas.",
+      "assinado": "sim: execução 52860175985, pré-lançamento conteudo-52860175985-1, 56.428 bytes, SHA-256 e1fa6cdb660bff16ee0ee13ec5095dac800d2bf06ee0ef4f451c279dc5867de3; sem a assinatura, idêntico ao proposto.",
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."

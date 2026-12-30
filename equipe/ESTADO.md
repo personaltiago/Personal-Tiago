@@ -1,7 +1,9 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · Treino por texto: cardio escrito em cada dia (correção por área do professor, proposta)
+## 30/12/2026 (Claude) · Treino por texto: cardio escrito em cada dia (correção por área do professor, assinada)
 
+- **Mesclada e assinada em 30/12/2026:** #454 (merge `656fb6e`), com as seis verificações do CI aprovadas; execução 52860175985, `conteudo-52860175985-1`, 56.428 bytes, SHA-256 `e1fa6cdb660bff16ee0ee13ec5095dac800d2bf06ee0ef4f451c279dc5867de3`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.431/537; a próxima livre é 1.12.432/538. Aprovação: “Sim você pode fazer ele e mandar”. Falta instalar no app do professor; não vai para o site do aluno.
+- **Conferido antes do merge:** `texto-prescricao/parser.test.cjs` (fora do CI) reprova 2 de 15 itens, os mesmos 2 com e sem esta correção: o objetivo que leva junto nível e frequência da mesma linha, e a lista `ignorados`, que o leitor hoje deixa vazia porque essas seções vão para `contextoProfessor` (não entram em `orientacoes`).
 - **Pedido:** “Sim”, à proposta de preparar em PR separado o card de 15 minutos no fim de cada dia.
 - **Causa:** o leitor só procurava cardio numa linha da tabela ou numa seção geral. “Cardio: esteira — 15 minutos” embaixo da tabela virava só anotação, e a revisão dizia “O texto não prevê cardio”.
 - **O que muda:** essa linha vira o card daquele dia, no fim do treino, com o cronômetro no tempo dela; cada dia pode ter modalidade e tempo próprios. A revisão lista os dias. Na faixa (“10–20 min”), vale o menor. “Tempo estimado” não conta como cardio. Sem tempo escrito, fica só a anotação, com aviso. Com seção geral de cardio, o dia só prevalece se o tempo for diferente.
