@@ -132,6 +132,7 @@
   "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2367,6 +2368,23 @@
     "publicado": "não se aplica: só o app do professor.",
     "instalado": "sim: Tiago, 30/12/2026, por escrito: \"instalei a 1.12.422, pode registrar como instalada\". Sem print. Sobre a 1.12.421: o app mostra 1.12.422, que não é o pacote 1.12.422 dos alunos.",
     "validado": "parcial: print do Tiago em 30/12/2026 mostra o quadro em Arquivados com a data certa do próximo prazo. Apagar ainda não foi usado no aparelho; só testes simulados."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.425",
+   "sequencia": 531,
+   "arquivo": "AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar.agenda.json",
+   "sha256": "8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c",
+   "origem": "main",
+   "titulo": "Seus treinos no celular novo",
+   "status": {
+    "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.425/531 montado da referência 1.12.424/530. Um bloco novo em index.html (ap-treinos-da-conta): os treinos que o aluno já enviou voltam da conta dele em outro aparelho. As outras três páginas saem iguais às da referência. 24.614.401 bytes, SHA-256 8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c. Gerador tools/gerar-425.cjs.",
+    "aprovado": "não: o Tiago autorizou preparar a correção em 30/12/2026 e ainda não viu o resultado.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
  ],
@@ -11732,6 +11750,33 @@
    ],
    "depende_de": [
     "complemento-professor-troca-treino-aviso"
+   ]
+  },
+  {
+   "id": "pacote-1-12-425-seus-treinos-no-celular-novo",
+   "titulo": "Seus treinos no celular novo",
+   "tipo": "pacote-completo",
+   "versao": "1.12.425",
+   "sequencia": 531,
+   "arquivo": "AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-treinos-da-conta",
+     "area": "geral",
+     "antes": null,
+     "depois": "315c4eb934556d496514f2164af3defd992d8f8ba24ce70eae5d95ec62c03339"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "561f0b1b06523d7189875eb773ed3d8a2be6c3b3f884409753d856d4d85b3c0e",
+     "depois": "d899388d5e19f373b9bde9ccf7079ab17d22a42e752158dde26f3bd2e2297349"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-423-login-e-foto-de-perfil"
    ]
   }
  ],

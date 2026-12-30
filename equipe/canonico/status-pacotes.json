@@ -1037,6 +1037,14 @@
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "sim: Tiago, 30/12/2026, por escrito: \"instalei a 1.12.422, pode registrar como instalada\". Sem print. Sobre a 1.12.421: o app mostra 1.12.422, que não é o pacote 1.12.422 dos alunos.",
       "validado": "parcial: print do Tiago em 30/12/2026 mostra o quadro em Arquivados com a data certa do próximo prazo. Apagar ainda não foi usado no aparelho; só testes simulados."
+    },
+    "1.12.425": {
+      "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.425/531 montado da referência 1.12.424/530. Um bloco novo em index.html (ap-treinos-da-conta): os treinos que o aluno já enviou voltam da conta dele em outro aparelho. As outras três páginas saem iguais às da referência. 24.614.401 bytes, SHA-256 8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c. Gerador tools/gerar-425.cjs.",
+      "aprovado": "não: o Tiago autorizou preparar a correção em 30/12/2026 e ainda não viu o resultado.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
   "pendencias": [

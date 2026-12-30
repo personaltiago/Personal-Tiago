@@ -1,0 +1,31 @@
+{
+  "versao": "1.12.425",
+  "sequencia": 531,
+  "titulo": "Seus treinos no celular novo",
+  "base": {
+    "referencia": "complemento-professor-prazo-arquivados",
+    "impressao": "c62eadf39377a34cf8b7bb189d4708f7672544899470d05349b79184d2654b5b"
+  },
+  "pedido": "Tiago, 30/12/2026: \"a outra coisa sobre a pessoa trocar de aparelho vai levar tudo que ela fez no outro\". Depois do resultado do teste e da proposta de trazer treinos, cargas e foto: \"Você pode arrumar pode começar a trabalhar nisso\".",
+  "aprovado_por": "O Tiago autorizou preparar a correção; ainda não viu o resultado nem aprovou mesclar, assinar ou publicar esta versão.",
+  "observacao": "Dados de alunos: só leitura da conta do próprio aluno, com as regras atuais do Firebase, que não mudam. O pet não entra: precisa ser salvo na conta e mudar regra, em outro PR. A foto de perfil já volta pela ficha que o app do professor publica.",
+  "gerador": "tools/gerar-425.cjs sobre a referência 1.12.424/530",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-treinos-da-conta",
+      "antes": null,
+      "depois": "315c4eb934556d496514f2164af3defd992d8f8ba24ce70eae5d95ec62c03339",
+      "motivo": "Bloco novo. Em celular novo ou navegador limpo, o histórico do aluno abria vazio, embora os treinos estivessem na conta dele. O bloco lê usuarios/{uid}/sessoes com a conta do próprio aluno e acrescenta no aparelho só o que falta. Não grava nem apaga nada na conta, não troca registro que já existe no aparelho, não toca em treino em andamento nem no pet."
+    },
+    {
+      "pagina": "index.html",
+      "id": "#fora-dos-blocos",
+      "antes": "561f0b1b06523d7189875eb773ed3d8a2be6c3b3f884409753d856d4d85b3c0e",
+      "depois": "d899388d5e19f373b9bde9ccf7079ab17d22a42e752158dde26f3bd2e2297349",
+      "motivo": "Só a marca do bloco novo, por último no documento. Sem o bloco, a página é idêntica, byte a byte, à da referência."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

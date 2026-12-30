@@ -1,5 +1,19 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · App do aluno: os treinos voltam da conta no celular novo (1.12.425/531, proposta, sem assinatura)
+
+- **Pedido:** “a outra coisa sobre a pessoa trocar de aparelho vai levar tudo que ela fez no outro”. Autorização para preparar: “Você pode arrumar pode começar a trabalhar nisso”. Mexe com dados de alunos, com pedido específico. Falta aprovar mesclar, assinar e publicar.
+- **Defeito, provado com dois celulares simulados na mesma conta:** o treino que o aluno faz sozinho sobe para `usuarios/{uid}/sessoes`, mas nada trazia de volta. Em celular novo ou navegador limpo, Finalizados e Evolução abriam sem ele.
+- **Correção:** bloco novo `ap-treinos-da-conta` (index.html). Ao entrar, lê os treinos da conta do próprio aluno e acrescenta no aparelho os que faltam. Recupera também os de quem já trocou, se tinham sido enviados. Na primeira vez lê tudo; depois, só o que chegou desde a última leitura, com 48 horas de folga, no máximo a cada 10 minutos.
+- **Não faz:** não grava nem apaga nada na conta; não troca registro que já existe no aparelho; não toca em treino em andamento, pet, descanso, login ou regras do Firebase. O pet não pontua pelo que voltou.
+- **Volta também:** intensidade, comentário e tempo de cardio. **Não volta:** treino que nunca foi enviado e o que a conta não guarda, como a mensagem do pet.
+- **Foto de perfil: não precisava de correção.** Ela chega ao celular novo pela ficha que o app do professor publica, depois de recebê-la e sincronizar. O aviso anterior de que não voltava estava errado: o teste usou ficha sem foto.
+- **Continua perdido na troca:** o pet (nível, moedas, roupas e itens), que só existe no aparelho. Precisa ser salvo na conta, com regra nova do Firebase: outro PR.
+- **Arquivo:** `AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar.agenda.json`, 24.614.401 bytes, SHA-256 `8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c`, de `tools/gerar-425.cjs` e `tools/treinos-da-conta-425/bloco.js`. **Dependências:** `APloadWorkoutSync`, `APStudentProgressModel`, `APaccounts.getPhotoToken` e as regras atuais de `sessoes`. Nenhum componente compartilhado.
+- **Testes (alunos inventados, simulados; nenhum em aparelho nem na conta real):** obrigatórios aprovados; `treinos-da-conta-425` 31 de 31, com a 1.12.423 abrindo vazia; `firebase/security` 73 de 73, com o bloco contra o emulador oficial e as regras do repositório (outro aluno e cadastro pendente recusados); `login-foto-423` 28 de 28.
+- **Limite:** a consulta nova ainda não rodou no Firebase real; se for recusada lá, o app segue como hoje, sem os treinos antigos. Conferir com uma conta depois de publicar.
+- **Instalar** (depois de assinada): alunos, Actions → “Publicar site do aluno” com `1.12.425`. App do professor: não precisa. **Reverter:** publicar `1.12.423`; os treinos já trazidos ficam no aparelho.
+
 ## 30/12/2026 (Claude) · Servidor antigo do ChatGPT apagado pelo Tiago
 
 - **Feito pelo Tiago** no ChatGPT Sites: os dois projetos “Agenda Per…” (publicados em 2 de dez. e 3 de out.) foram excluídos. Evidência: print da lista antes (cinco projetos) e depois (três). Os endereços não apareceram nos prints: que eram `agenda-personal-distribuicao` e `agenda-personal-atualizacoes` vem da orientação dada a ele, não de conferência.
