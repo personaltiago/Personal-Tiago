@@ -1,8 +1,24 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Pet guardado na conta do aluno (1.12.426/532, proposta)
+
+- **Pedido:** “pode preparar o salvamento do pet na conta”, em resposta à pergunta que citava a regra nova do Firebase e nada publicado. Mexe em pet, dados de alunos e Firebase com pedido específico. **Nada foi mesclado, assinado nem publicado.**
+- **Defeito:** nível, moedas, roupas e compras do pet só existiam no aparelho. Provado na 1.12.425: o celular novo abre com o convite para criar um pet.
+- **O que faz:** bloco novo `ap-pet-na-conta` (index.html). Guarda o pet em `usuarios/{uid}/pet/atual`, com a conta do próprio aluno, e traz de volta em outro aparelho. Leva também a escolha de mostrar ou ocultar.
+- **Dois aparelhos:** as mudanças de cada um se somam. Treino pontua uma vez, no limite da meta da semana; a mesma peça comprada nos dois é paga uma vez; nome e roupa ficam com a escolha mais recente. Um pet vazio não substitui o verdadeiro.
+- **Regra nova do Firebase:** só o aluno aprovado lê e grava o próprio pet, até 300 mil caracteres. O professor só alcança durante a exclusão. Nenhuma regra existente mudou.
+- **Exclusão definitiva:** `pet/atual` entrou na lista do motor (`ap-exclusao-aluno`, as duas cópias iguais). Com o app do professor anterior à 1.12.426, a exclusão deixaria o pet na conta.
+- **Não volta:** pet de quem já perdeu o celular antigo; fome, alegria e som da tela Brincar. Quem ainda tem o antigo precisa abrir o app nele, com internet, depois de publicado.
+- **Sem internet, sem a regra ou sem espaço:** o pet segue só no aparelho, como hoje.
+- **Arquivo:** `AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar.agenda.json`, 24.625.407 bytes, SHA-256 `1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6`, de `tools/gerar-426.cjs` e `tools/pet-na-conta-426/bloco.js`. **Dependências:** `APMascotModel`, `APStudentPet`, `APaccounts.getPhotoToken`, a regra nova.
+- **Testes (alunos inventados, simulados; nenhum em aparelho nem na conta real):** obrigatórios aprovados; `pet-na-conta-426` 22 de 22 no Chromium, com a 1.12.425 abrindo sem pet; `equipe/testes/pet-na-conta` 7 de 7, com 300 sorteios de uso em dois aparelhos; `firebase/security` 78 de 78, com o bloco e a exclusão contra o emulador oficial.
+- **Ordem obrigatória:** 1) mesclar e publicar as regras (`firebase/publicar-regras.sh`); 2) instalar a 1.12.426 no app do professor; 3) publicar o site dos alunos. Antes da regra, a exclusão de aluno pela 1.12.426 seria recusada pelo servidor.
+- **Reverter:** publicar `1.12.425` para os alunos; o pet continua no aparelho e o da conta fica parado. Não tirar a regra enquanto o app do professor estiver na 1.12.426.
+
 ## 30/12/2026 (Claude) · App do aluno: os treinos voltam da conta no celular novo (1.12.425/531, assinada)
 
 - **Mesclada e assinada em 30/12/2026:** #438 (merge `fd76884`), com as sete verificações do CI aprovadas; execução 52764225177, `conteudo-52764225177-1`, 24.614.766 bytes, SHA-256 `f7a58a03ea2642dbb596c79eb9e93a24171467be729723ee8686f64959e849c3`. Sem a assinatura, idêntico ao arquivo da raiz. **Passa a ser a referência:** 1.12.425/531; a próxima livre é 1.12.426/532.
+- **Publicada para os alunos em 30/12/2026:** execução 52766238540; `versao.json` no ar com 1.12.425/531 e o SHA-256 do assinado, páginas iguais byte a byte. Uma consulta sem login no Firebase real foi recusada com 403, como esperado. Falta conferir com a conta de um aluno.
 - **Aprovação, 30/12/2026:** “pode mesclar o 438 e publicar o site do aluno”, depois da imagem, dos testes e dos limites. Não cobre APK.
 - **Pedido:** “a outra coisa sobre a pessoa trocar de aparelho vai levar tudo que ela fez no outro”. Autorização para preparar: “Você pode arrumar pode começar a trabalhar nisso”. Mexe com dados de alunos, com pedido específico.
 - **Defeito, provado com dois celulares simulados na mesma conta:** o treino que o aluno faz sozinho sobe para `usuarios/{uid}/sessoes`, mas nada trazia de volta. Em celular novo ou navegador limpo, Finalizados e Evolução abriam sem ele.

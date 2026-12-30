@@ -25,6 +25,7 @@ Aluno arquivado: abrir por Alunos → Arquivados.
 | Treinos feitos, cargas, peso e suas observações | Perfil → Treinos → Ver evolução e gerar PDF → preencher **De** (data bem antiga) e **Até** (hoje) → Aplicar período → Gerar PDF | PDF |
 | Comentário e intensidade que o aluno escreveu no treino | A mesma tela, em “Todos os treinos do período”. **Não saem no PDF** | print |
 | Fichas de treino, inclusive as arquivadas | Perfil → Treinos → Ativas e Arquivadas → botão de baixar, **uma por uma** | arquivo TXT |
+| Pet guardado na conta (nome, nível, moedas, compras; a partir da 1.12.426) | Só o aluno vê, no próprio app: Início → pet | print feito por ele |
 | E-mail, nascimento, gênero e foto do cadastro | Mais → Lista de alunos | print só do cartão dele |
 | WhatsApp, local e observações | Perfil → Dados do perfil | print |
 | Observação fixa da avaliação | Perfil → Avaliações físicas | print |

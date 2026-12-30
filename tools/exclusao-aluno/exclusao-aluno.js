@@ -14,7 +14,7 @@
   'use strict';
   const CONFIRM_WORD='EXCLUIR';
   const LIST_CHILDREN=['sessoes','feedback'];
-  const FIXED_CHILDREN=['treinos/atual','foto/atual','evolucao/atual'];
+  const FIXED_CHILDREN=['treinos/atual','foto/atual','evolucao/atual','pet/atual'];
   // inicio (marcador + trava no MESMO lote) → filhos → principal → verificar → copias → concluir → feito.
   const STEPS=['inicio','filhos','principal','verificar','copias','concluir','feito','obsoleto'];
   const RUNNING=['iniciada','apagando-conta'];

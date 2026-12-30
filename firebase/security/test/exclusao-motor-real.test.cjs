@@ -37,6 +37,7 @@ async function seed(uidA,uidB){
       await setDoc(doc(db,'usuarios',uid,'feedback','f1'),{uid,professorId:TEACHER,sessao:'{}',criadoEm:'x',respondido:false,resposta:''});
       await setDoc(doc(db,'usuarios',uid,'foto','atual'),{uid,professorId:TEACHER,photo:'',revision:'r'.repeat(16),updatedAt:'x'});
       await setDoc(doc(db,'usuarios',uid,'evolucao','atual'),{revision:'r',updatedAt:'x',studentId:'s-'+uid,bloqueio:'',json:'[]'});
+      await setDoc(doc(db,'usuarios',uid,'pet','atual'),{uid,revision:'r'.repeat(16),updatedAt:'x',visivel:'',json:'{}'});
     }
   });
 }
@@ -77,7 +78,7 @@ async function scenario(uidA,uidB,wrapDb){
   return {job,local,tdb,db};
 }
 async function assertClean(uidA,uidB){
-  for(const p of [[],['treinos','atual'],['sessoes','a'.repeat(64)],['sessoes','b'.repeat(64)],['feedback','f1'],['foto','atual'],['evolucao','atual']]){
+  for(const p of [[],['treinos','atual'],['sessoes','a'.repeat(64)],['sessoes','b'.repeat(64)],['feedback','f1'],['foto','atual'],['evolucao','atual'],['pet','atual']]){
     let r;await env.withSecurityRulesDisabled(async c=>{r=(await getDoc(doc(c.firestore(),'usuarios',uidA,...p))).exists();});assert.equal(r,false,'sobrou usuarios/'+uidA+'/'+p.join('/'));
   }
   let m,b;await env.withSecurityRulesDisabled(async c=>{m=(await getDoc(doc(c.firestore(),'exclusoes',uidA))).data();b=(await getDoc(doc(c.firestore(),'usuarios',uidB,'sessoes','a'.repeat(64)))).exists();});

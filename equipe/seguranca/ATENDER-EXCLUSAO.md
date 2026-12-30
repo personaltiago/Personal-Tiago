@@ -17,7 +17,7 @@ Passo a passo para o Tiago, quando um aluno pede pelo Perfil → “Excluir cont
 ## O que a exclusão do app alcança
 | Onde | O que acontece |
 |---|---|
-| Cadastro, fichas, treinos feitos, feedbacks, foto e evolução no Firebase | apagados e conferidos antes de concluir |
+| Cadastro, fichas, treinos feitos, feedbacks, foto, evolução e pet no Firebase | apagados e conferidos antes de concluir. O pet só com o app do professor na 1.12.426 ou mais nova |
 | Agenda, avaliações e fotos no aparelho do professor | apagadas; aula em dupla continua, sem ele |
 | Cópia da agenda na conta do professor | conferida e refeita sem o aluno |
 | Celular do aluno | limpo quando ele abrir o app com internet |

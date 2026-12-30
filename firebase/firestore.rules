@@ -192,6 +192,22 @@ service cloud.firestore {
         allow delete: if teacherDeleting(uid);
       }
 
+      // Pet do aluno (nível, moedas, compras, roupas, nome), para voltar em outro aparelho. Pedido do Tiago, 30/12/2026.
+      // Só o próprio aluno lê e grava; o professor só alcança durante a exclusão, para conferir e apagar.
+      match /pet/{docId} {
+        allow get: if docId == 'atual' && (approvedSelf() || teacherDeleting(uid));
+        allow create, update: if docId == 'atual' && approvedSelf()
+          && request.resource.data.keys().hasOnly(['uid', 'revision', 'updatedAt', 'visivel', 'json'])
+          && request.resource.data.keys().hasAll(['uid', 'revision', 'updatedAt', 'visivel', 'json'])
+          && request.resource.data.uid == uid
+          && request.resource.data.revision is string && request.resource.data.revision.matches('^[a-zA-Z0-9_-]{16,100}$')
+          && request.resource.data.updatedAt is string && request.resource.data.updatedAt.size() <= 40
+          && request.resource.data.visivel in ['', 'true', 'false']
+          && request.resource.data.json is string && request.resource.data.json.size() > 0
+          && request.resource.data.json.size() <= 300000;
+        allow delete: if teacherDeleting(uid);
+      }
+
       match /evolucao/{docId} {
         allow get: if docId == 'atual' && (approvedSelf() || teacherOfStudent() || teacherDeleting(uid));
         allow create, update: if docId == 'atual' && teacherOfStudent() && notDeleting(profileOf())
