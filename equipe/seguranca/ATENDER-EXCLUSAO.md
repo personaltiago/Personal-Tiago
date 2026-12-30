@@ -11,7 +11,7 @@ Passo a passo para o Tiago, quando um aluno pede pelo Perfil → “Excluir cont
 4. **Conferir os pagamentos.** Os recebidos e os comprovantes ficam no app, com o nome do aluno. Cobrança em aberto é apagada.
 5. **Excluir no app do professor**, com internet e a agenda sincronizada: “Excluir aluno definitivamente” → digitar EXCLUIR. **Arquivar não é excluir.** Esperar o app dizer que terminou.
 6. **Depois de 30 dias, apagar o login** (abaixo). Antes disso, o celular do aluno ainda pode precisar dele para limpar o que guardou.
-7. **Apagar as cópias fora do app**: fotos na galeria, arquivos e fichas exportados, conversa do WhatsApp quando não for mais preciso guardar.
+7. **Apagar as cópias fora do app**: fotos na galeria, arquivos e fichas exportados, conversa do WhatsApp quando não for mais preciso guardar. As respostas da anamnese, com dados de saúde, ficam nessa conversa.
 8. **Avisar o aluno**: o que foi apagado, o que ficou (pagamentos) e por quê.
 
 ## O que a exclusão do app alcança
@@ -26,7 +26,7 @@ Passo a passo para o Tiago, quando um aluno pede pelo Perfil → “Excluir cont
 | **Login (e-mail) no Firebase Authentication** | **fica**; passo 6 |
 | **Arquivos de backup já salvos** | **ficam, com os dados do aluno dentro**; o app só impede que ele volte ao restaurar |
 | **WhatsApp, galeria e arquivos exportados** | **ficam**; passo 7 |
-| Servidor antigo do ChatGPT | apagado pelo Tiago em 30/12/2026; ainda há lá um projeto de anamnese e um de avaliação, não conferidos |
+| Servidor antigo do ChatGPT | apagado pelo Tiago em 30/12/2026, com os projetos antigos de anamnese e avaliação |
 
 Perfil de avaliação com o mesmo nome, mas sem ligação com o aluno, também fica: o app avisa.
 

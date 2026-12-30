@@ -31,7 +31,7 @@ Aluno arquivado: abrir por Alunos → Arquivados.
 | Aulas | Perfil → Aulas e horários. Aula semanal mostra só os dias e o início; a presença de cada data está na Agenda | print |
 | Pagamentos e comprovantes | Financeiro → Pagamentos recentes, por mês; **a lista mistura alunos** | print cortado só com as linhas dele |
 | Pedidos e respostas de feedback | Tela Alunos → botão de feedbacks (abre “Feedbacks dos alunos”) → buscar pelo nome | print, conferindo se é só dele |
-| Anamnese | Onde as respostas do seu link ficam guardadas, fora do app | cópia |
+| Anamnese | Conversa do WhatsApp com o aluno: a ficha não guarda as respostas em outro lugar | ele já tem; reenviar se pedir |
 
 As observações sobre o aluno também são dados dele e entram na cópia. Conversa do WhatsApp ele já tem.
 
