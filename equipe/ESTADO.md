@@ -1,7 +1,9 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · App do aluno: login que rola e janela da foto arrumada (1.12.423/529, proposta, sem assinar)
+## 30/12/2026 (Claude) · App do aluno: login que rola e janela da foto arrumada (1.12.423/529, assinada; aprovada pelo Tiago para os alunos)
 
+- **Aprovação, 30/12/2026:** “pode mesclar o 430 e publicar o site do aluno”, depois da imagem de antes e depois. Não cobre APK.
+- **Mesclada e assinada em 30/12/2026:** #430 (merge `e585d41`), com as seis verificações do CI aprovadas; execução 52728393828, `conteudo-52728393828-1`, 24.589.296 bytes, SHA-256 `90c4b871e1df09aba2fae12a103eaafcc34f553b4bbac2b17e12593357a9fb0e`. Sem a assinatura, idêntico ao arquivo da raiz. **Passa a ser a referência:** 1.12.423/529; a próxima livre é 1.12.424/530.
 - **Origem:** procura por telas travadas, pedida pelo Tiago depois da Personalização: 55 telas e janelas em 360x640 e 320x568 e com a letra grande, mais cadastro e “Excluir conta”, com toque simulado na 1.12.422. Só o login estava preso. **Não abertas na procura:** a tela do pet e a de recortar a foto. **Autorização:** “pode destravar o login e arrumar a janela da foto”.
 - **Login, causa:** `.login` ficava solto (`absolute`) dentro de `.screen`, que tem a altura do celular e corta a sobra. Em celular pequeno o botão “Entrar” ficava fora; em 360x640, o aviso de senha errada saía cortado; deitado, nem os campos eram alcançados. **Correção:** a caixa entra no fluxo da página, que cresce e rola. Autenticação, conta, senha e “Lembrar de mim” não mudam.
 - **Janela “Sua foto de perfil”:** o X cobria a foto quando aberta pela Personalização; título e explicação saíam grudados; “Ajustar recorte” aparecia sem foto. Os três corrigidos, e a janela rola se não couber.
