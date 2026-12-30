@@ -1013,6 +1013,14 @@
       "publicado": "sim: site dos alunos, 29/12/2026 às 21:42 (Cuiabá), execução 52656483195. Conferido no ar: versao.json com 1.12.421/527 e o SHA-256 do assinado; páginas iguais, byte a byte, às montadas do pacote assinado.",
       "instalado": "sim: Tiago, por escrito: \"instalei a 1.12.421, pode registrar como instalada\". Sem print; não disse se usa o app em mais de um aparelho.",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    },
+    "1.12.422": {
+      "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.422/528 montado da referência 1.12.421/527. Letras legíveis nos temas amarelo, laranja, verde e ciano (bloco novo ap-cores-claras-legiveis-css, só cor de letras, em index.html); as outras três páginas saem iguais. 24.584.864 bytes, SHA-256 9b18b1db08aadb255025c593dfea99223e4757102b32cefd86d89c54484de7db. Gerador tools/gerar-422.cjs.",
+      "aprovado": "não: o Tiago mandou seguir para o próximo item em 30/12/2026 e ainda não viu o resultado.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
   "pendencias": [

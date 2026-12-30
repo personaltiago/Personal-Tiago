@@ -130,6 +130,7 @@
   "AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.422-Letras-Legiveis-Em-Toda-Cor-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2310,6 +2311,23 @@
     "assinado": "sim: execução 52654600225, pré-lançamento conteudo-52654600225-1, AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar-Assinado.agenda.json, 24.581.281 bytes, SHA-256 a45140f90f388de2aa896e0203b155585219e5919390cf2e90b7698d944b5d15; sem a assinatura, idêntico ao proposto.",
     "publicado": "sim: site dos alunos, 29/12/2026 às 21:42 (Cuiabá), execução 52656483195. Conferido no ar: versao.json com 1.12.421/527 e o SHA-256 do assinado; páginas iguais, byte a byte, às montadas do pacote assinado.",
     "instalado": "sim: Tiago, por escrito: \"instalei a 1.12.421, pode registrar como instalada\". Sem print; não disse se usa o app em mais de um aparelho.",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.422",
+   "sequencia": 528,
+   "arquivo": "AgendaPersonal-1.12.422-Letras-Legiveis-Em-Toda-Cor-Para-Revisar.agenda.json",
+   "sha256": "9b18b1db08aadb255025c593dfea99223e4757102b32cefd86d89c54484de7db",
+   "origem": "main",
+   "titulo": "Letras legíveis em todas as cores",
+   "status": {
+    "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.422/528 montado da referência 1.12.421/527. Letras legíveis nos temas amarelo, laranja, verde e ciano (bloco novo ap-cores-claras-legiveis-css, só cor de letras, em index.html); as outras três páginas saem iguais. 24.584.864 bytes, SHA-256 9b18b1db08aadb255025c593dfea99223e4757102b32cefd86d89c54484de7db. Gerador tools/gerar-422.cjs.",
+    "aprovado": "não: o Tiago mandou seguir para o próximo item em 30/12/2026 e ainda não viu o resultado.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
@@ -11539,6 +11557,33 @@
    "depende_de": [
     "base-1.12.273",
     "pacote-1-12-412-brincar-com-o-pet"
+   ]
+  },
+  {
+   "id": "pacote-1-12-422-letras-legiveis-em-todas-as-cores",
+   "titulo": "Letras legíveis em todas as cores",
+   "tipo": "pacote-completo",
+   "versao": "1.12.422",
+   "sequencia": 528,
+   "arquivo": "AgendaPersonal-1.12.422-Letras-Legiveis-Em-Toda-Cor-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-cores-claras-legiveis-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "dee8d7eb9a3aeba409bddd73eb04823ab2ae3717c9c311aa99d9ade48ed78873"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
+     "depois": "6c85d96066edf7f63c4e45c7278449a98610ec98060f937ae471ada7fbb5e9a4"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-421-tema-claro-legivel"
    ]
   }
  ],
