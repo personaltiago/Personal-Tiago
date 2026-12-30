@@ -8,7 +8,7 @@
 - **Cobre os 22 nomes de músculo do catálogo.** Nome que o app não conhece aparece só como texto; sem músculo, “Não informado”.
 - **Fora desta versão:** “também trabalha” (músculos secundários). Só 14 dos 681 exercícios têm o segundo músculo cadastrado, e o app do aluno recebe só o principal.
 - **Blocos novos:** `ap-musculos-corpo-css` e `ap-musculos-corpo` (index.html). Só desenha: não lê nem grava dados. **Dependências:** `ap-workout-muscle-preview` e a tela do exercício.
-- **Arquivo:** `AgendaPersonal-1.12.428-Musculos-No-Corpo-Para-Revisar.agenda.json`, 24.635.803 bytes, SHA-256 `7d71d45d62e8d67edc237486daaae3ddde2ace93443bfdea3b66c09f713573bc`, de `tools/gerar-428.cjs` e `tools/musculos-corpo-428/`.
+- **Arquivo:** `AgendaPersonal-1.12.428-Musculos-No-Corpo-Para-Revisar.agenda.json`, 24.635.807 bytes, SHA-256 `86f528b78381e516e922618b7152ed759d78030cfc952a93cb7038a5dd5a1301`, de `tools/gerar-428.cjs` e `tools/musculos-corpo-428/`.
 - **Testes (dados inventados, Chromium; nenhum em aparelho nem no motor do Safari):** obrigatórios aprovados; `musculos-corpo-428` 93 de 93, em quatro telas, nos dois sexos e nos 22 músculos, com a 1.12.427 como controle.
 - **Instalar** (depois de assinada): professor, backup → Mais → Atualizações → Importar pacote completo → conferir 1.12.428. Alunos, Actions → “Publicar site do aluno” com `1.12.428`. **Reverter:** “Restaurar versão anterior”; alunos, publicar `1.12.427`.
 
