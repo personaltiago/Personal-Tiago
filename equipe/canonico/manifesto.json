@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.421",
-  "sequencia": 527,
-  "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
-  "sha256": "d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad",
+  "versao": "1.12.426",
+  "sequencia": 532,
+  "arquivo": "AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar.agenda.json",
+  "sha256": "1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.421/527, assinada no pré-lançamento conteudo-52654600225-1 (SHA-256 a45140f9…944b5d15) e confirmada pelo Tiago por escrito: “instalei a 1.12.421, pode registrar como instalada”. Sem print. Não disse se usa o app em mais de um aparelho. O canônico anterior neste arquivo era a 1.12.418; a 1.12.421 leva inteiras a 1.12.419 e a 1.12.420. Em 30/12/2026 ele instalou por cima a correção professor-prazo-arquivados (PR #432): o app dele mostra 1.12.422/528, que é a 1.12.421 com essa correção, e não o pacote 1.12.422 dos alunos."
+  "motivo": "1.12.426/532, assinada no pré-lançamento conteudo-52778841406-1 (SHA-256 1c1b810e…fa620080) e confirmada pelo Tiago em 30/12/2026, por escrito: “instalei a 1.12.426, pode mesclar o 441 e publicar”. Sem print. O canônico anterior era a 1.12.421, sobre a qual ele tinha a correção professor-prazo-arquivados; a 1.12.426 leva as duas inteiras."
  },
  "referencia": {
   "id": "pacote-1-12-426-pet-guardado-na-conta",
@@ -2398,10 +2398,10 @@
    "titulo": "Pet guardado na conta",
    "status": {
     "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.426/532 montado da referência 1.12.425/531. Bloco novo ap-pet-na-conta (index.html) e pet/atual na exclusão definitiva (ap-exclusao-aluno, as duas cópias iguais). 24.625.407 bytes, SHA-256 1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6. Gerador tools/gerar-426.cjs. Depende da regra nova usuarios/{uid}/pet/atual, que precisa ser publicada antes.",
-    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 440 e mandar o passo a passo\", depois da imagem de antes e depois, dos testes, dos limites e da ordem. PR #440, merge a0d31aa, com as sete verificações do CI aprovadas. Não cobre publicar o site dos alunos.",
+    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 440 e mandar o passo a passo\", depois da imagem de antes e depois, dos testes, dos limites e da ordem. PR #440, merge a0d31aa, com as sete verificações do CI aprovadas. Publicar o site dos alunos: \"instalei a 1.12.426, pode mesclar o 441 e publicar\", 30/12/2026.",
     "assinado": "sim: execução 52778841406, pré-lançamento conteudo-52778841406-1, AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar-Assinado.agenda.json, 24.625.772 bytes, SHA-256 1c1b810e9f01cc86f23333ac852c53b52eddeda26292d7538eca9f05fa620080; sem a assinatura, idêntico ao proposto.",
-    "publicado": "não",
-    "instalado": "não",
+    "publicado": "sim: site dos alunos, 30/12/2026, execução 52787749544; versao.json no ar com 1.12.426/532 e o SHA-256 do assinado, páginas iguais byte a byte. A regra do Firebase foi publicada antes, pelo Tiago (print).",
+    "instalado": "sim: Tiago, 30/12/2026, por escrito: \"instalei a 1.12.426, pode mesclar o 441 e publicar\". App do professor. Sem print.",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
