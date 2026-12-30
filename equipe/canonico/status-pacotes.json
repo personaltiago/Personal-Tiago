@@ -1018,9 +1018,9 @@
       "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.422/528 montado da referência 1.12.421/527. Dois blocos novos em index.html: ap-cores-claras-legiveis-css (letras legíveis nos temas amarelo, laranja, verde e ciano) e ap-personalizacao-css (Personalização rola com o dedo e fica clara por inteiro no tema claro). As outras três páginas saem iguais. 24.587.934 bytes, SHA-256 41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442. Gerador tools/gerar-422.cjs.",
       "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 427 e publicar o site do aluno\", depois de receber as imagens de antes e depois, os testes e os limites. PR #427, merge ef1a522, com as seis verificações do CI aprovadas.",
       "assinado": "sim: execução 52666385577, pré-lançamento conteudo-52666385577-1, AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar-Assinado.agenda.json, 24.588.299 bytes, SHA-256 7fd7c6d97e418a844cd263533db9db3da30f1107be58054c1b435ed62c24198c; sem a assinatura, idêntico ao proposto.",
-      "publicado": "não",
-      "instalado": "não",
-      "validado": "não: testes automáticos e simulados; nenhum aparelho."
+      "publicado": "sim: site dos alunos, 29/12/2026 às 23:03 (Cuiabá), execução 52667644830. Conferido no ar: versao.json com 1.12.422/528 e o SHA-256 do assinado; páginas iguais, byte a byte, às montadas do pacote assinado.",
+      "instalado": "não: o Tiago decidiu não instalar no app de professor, porque a correção é só do aluno.",
+      "validado": "em parte: a rolagem da Personalização, no app do aluno do Tiago (Xiaomi), confirmada por ele por escrito em 30/12/2026: \"Deu certo\". As letras nas cores claras, só em testes automáticos."
     }
   },
   "pendencias": [
