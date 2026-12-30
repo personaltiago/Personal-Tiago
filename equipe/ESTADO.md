@@ -1,5 +1,18 @@
 # Agenda Personal — ESTADO
 
+## 29/12/2026 (Claude) · App do aluno sem as fotos antigas de academia (1.12.421/527, proposta, sem assinar)
+
+- **Pedido do Tiago**, com a folha das imagens: “Será que você pode encontrar elas e deletar para tirar o espaço para dar mais espaço para o meu APK e procurar ver se tá embutido no aluno também”. Ele já as tinha trocado pela capa dos vídeos e pelos desenhos dos músculos.
+- **O que sai:** 29 fotos, só em `index.html` (a página do aluno, que vai no pacote do professor e no site): 23 em duas tabelas de scripts antigos (`WORKOUT_PHOTOS…`, `EX_PHOTO…`, `EX_REFERENCE_THUMBS`), quatro em `home-refined-fidelity` e duas em `home-gender-avatar-fix`. Nas tabelas, cada foto vira o desenho de halter que o app já usa sem vídeo; nos fundos, nada. Nenhuma função ou bloco foi removido.
+- **O que fica:** a foto do casal, também na folha, porque é o fundo da tela de entrada do aluno. As 17 fotos das medidas e dobras (`avaliacoes.html`), com fonte Sanny e CREF4/SP, seguem pendentes de autorização ou troca.
+- **Defeito que sai junto:** o aluno sem foto que trocava o tema via o rosto de um modelo no retrato da tela inicial. Agora vê as iniciais.
+- **Arquivo:** `AgendaPersonal-1.12.421-Sem-Fotos-Antigas-Para-Revisar.agenda.json`, 24.574.609 bytes (525.981 a menos), SHA-256 `c788f09661427b8c3ce07e49916e3f14ac8560c628626e600c144c0226ecdb8f`, gerado por `tools/gerar-421.cjs` sobre a referência 1.12.420/526. A folga no limite de 24 MiB sobe de 63.186 para 589.167 bytes.
+- **Dependências:** nenhuma; nenhum componente compartilhado. **Não muda:** treinos, vídeos, músculos, descanso, cronômetros, alarmes, conta, sincronização, Financeiro, avaliações e pet.
+- **Testes (dados fictícios, simulados; nenhum em aparelho):** obrigatórios aprovados; prova nova `sem-fotos-antigas-421`, 46 de 46: 164 telas comparadas ponto por ponto com a 1.12.420 (mulher e homem; com vídeo, sem vídeo e sem ficha; claro e escuro), com controle que reprova.
+- **Limite:** a cópia de fábrica dentro do APK 1.217 (`web/native-release.agenda.json`) também tem essas fotos e só muda num APK novo.
+- **Instalar no aparelho do Tiago** (depois de assinada): backup → Mais → Atualizações → Importar pacote completo → conferir 1.12.421. **Alunos:** Actions → “Publicar site do aluno” com `1.12.421`. **Reverter:** “Restaurar versão anterior”; alunos, publicar `1.12.420`.
+- **No mesmo PR dos registros abaixo** porque esta sessão só pode enviar para uma branch; os registros são só texto.
+
 ## 29/12/2026 (Claude) · Regras ativas conferidas de novo e assinatura mantida como está
 
 - **Regras do Firestore no ar:** o Tiago mandou capturas do texto inteiro no console. Comparadas por leitura com `firebase/firestore.rules`, da linha 1 à 337, sem diferença encontrada. A última comparação byte a byte segue sendo a de 24/12.

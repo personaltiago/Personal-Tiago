@@ -1,0 +1,38 @@
+{
+  "versao": "1.12.421",
+  "sequencia": 527,
+  "titulo": "Sem as fotos antigas",
+  "base": {
+    "referencia": "pacote-1-12-420-avaliar-o-treino-ao-encerrar",
+    "impressao": "8b5fbc6411442e17db743f31e20e2da33ee8d8d5f079fac5cc486cafa00426f2"
+  },
+  "pedido": "Tiago, 29/12/2026, com a folha das fotos em que riscou o que fica (logo, desenhos dos músculos, telas): \"Nossas imagens não aparece por aluno eu troquei elas por fotos que mostram o músculo mesmo essas aí tava muito sensual Será que você pode encontrar elas e deletar para tirar o espaço para dar mais espaço para o meu APK e procurar ver se tá embutido no aluno também\".",
+  "aprovado_por": "O Tiago pediu a retirada; ainda não aprovou assinar, instalar nem publicar esta versão.",
+  "observacao": "A foto do casal (fundo da tela de entrada do aluno) também estava na folha, sem risco, mas está em uso: ficou. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, Financeiro, avaliações nem mascotes.",
+  "gerador": "tools/gerar-421.cjs sobre a referência 1.12.420/526",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "home-refined-fidelity",
+      "antes": "b3289fae49c4c2231c33339bc7a2763bd85c5278db2b24ec01630e37c5114e3a",
+      "depois": "fee98fdf53bf04a4ff4e02c16e20e71f93558bed356fd0eb62887fe3a6f320fb",
+      "motivo": "Tira quatro fotos antigas dos fundos em CSS: cartão do dia (mulher e homem), próximo treino e retrato. O app já cobria as do cartão e do próximo treino com a capa do vídeo ou nada. A do retrato ainda aparecia num caso: aluno sem foto que trocava o tema via o rosto de um desconhecido até recarregar a tela; agora vê as iniciais. Só a imagem sai; tamanhos e posições ficam."
+    },
+    {
+      "pagina": "index.html",
+      "id": "home-gender-avatar-fix",
+      "antes": "95bb85f7512f9630d1b69325769a73790a407f55c956b39b5d35d57b5ece6edd",
+      "depois": "578b82ac4d00442788c0f3e15cad986b17bba0d5427817bc64b2dbc8f2f4035b",
+      "motivo": "Tira as duas fotos equivalentes do perfil masculino: retrato (mesmo caso do tema) e próximo treino."
+    },
+    {
+      "pagina": "index.html",
+      "id": "#fora-dos-blocos",
+      "antes": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
+      "depois": "8dea8510d3f99bc32d028c2e6a273426fd361057c0686b95ba632699531aa949",
+      "motivo": "Tira 23 fotos de academia das tabelas dos scripts antigos (treinos A a E por gênero e exercícios de exemplo). Desde que a ficha vem do professor, o app usa a capa do vídeo ou o desenho de halter no lugar delas. As tabelas e as funções ficam; cada foto vira o mesmo desenho de halter."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

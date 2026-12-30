@@ -1005,6 +1005,14 @@
       "publicado": "ainda não: o site dos alunos está na 1.12.419. O Tiago já autorizou publicar para eles; é o passo seguinte a este registro.",
       "instalado": "não: ainda sem confirmação do Tiago.",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    },
+    "1.12.421": {
+      "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); as outras três páginas saem iguais. 24.574.609 bytes, SHA-256 c788f09661427b8c3ce07e49916e3f14ac8560c628626e600c144c0226ecdb8f. Gerador tools/gerar-421.cjs.",
+      "aprovado": "não: o Tiago pediu a retirada em 29/12/2026 e ainda não viu o resultado.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
   "pendencias": [
