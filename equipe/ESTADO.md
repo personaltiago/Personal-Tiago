@@ -2,7 +2,8 @@
 
 ## 30/12/2026 (Claude) · Pet guardado na conta do aluno (1.12.426/532, instalada pelo Tiago e no ar para os alunos)
 
-- **Publicada para os alunos em 30/12/2026:** execução 52787749544; `versao.json` no ar com 1.12.426/532 e o SHA-256 do assinado, páginas iguais byte a byte. O site real abriu sem erro num celular simulado, só até a tela de login. **Falta conferir com a conta de um aluno que o pet é salvo e volta.**
+- **Publicada para os alunos em 30/12/2026:** execução 52787749544; `versao.json` no ar com 1.12.426/532 e o SHA-256 do assinado, páginas iguais byte a byte. O site real abriu sem erro num celular simulado, só até a tela de login.
+- **Conferido pelo Tiago em 30/12/2026**, com conta de aluno numa guia anônima do celular dele, por escrito: “Eu abri aqui no no modo anônimo e deu certo, tá? Deu tudo certinho.” O roteiro pedia ver o pet no Início e os treinos em Finalizados. Sem print da guia; um print das 12:43 mostra o app do aluno no Xiaomi dele em 1.12.426. **Não testados em aparelho:** dois celulares ao mesmo tempo e iPhone.
 - **Instalada no app do professor em 30/12/2026**, por escrito: “instalei a 1.12.426, pode mesclar o 441 e publicar”. Sem print. **Passa a ser o canônico.**
 - **Mesclada e assinada em 30/12/2026:** #440 (merge `a0d31aa`), com as sete verificações do CI aprovadas; execução 52778841406, `conteudo-52778841406-1`, 24.625.772 bytes, SHA-256 `1c1b810e9f01cc86f23333ac852c53b52eddeda26292d7538eca9f05fa620080`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.426/532; a próxima livre é 1.12.427/533.
 - **Aprovação, 30/12/2026:** “pode mesclar o 440 e mandar o passo a passo”; depois, a frase de instalação acima, que autoriza publicar.
