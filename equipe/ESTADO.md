@@ -1,5 +1,13 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Servidor antigo do ChatGPT apagado pelo Tiago
+
+- **Feito pelo Tiago** no ChatGPT Sites: os dois projetos “Agenda Per…” (publicados em 2 de dez. e 3 de out.) foram excluídos. Evidência: print da lista antes (cinco projetos) e depois (três). Os endereços não apareceram nos prints: que eram `agenda-personal-distribuicao` e `agenda-personal-atualizacoes` vem da orientação dada a ele, não de conferência.
+- **Por quê:** pelo código (`web-app/worker/index.js`, ramo `chatgpt/app-web`), o servidor guardava agenda, avaliações, pagamentos, treinos, feedbacks e fotos de perfil, uma cópia a cada envio, e não tinha rota para apagar dados de aluno. Quem era excluído no app continuava lá. O Tiago já tinha aceitado, em 02/12, perder o histórico que só existia ali.
+- **Nada em uso depende dele:** as rotas usadas são atendidas pelo Firebase (`ap-servidor-firebase`) e o APK usa `agenda-personal-bdb58.web.app`. `sincronizar-site-aluno.yml`, que lia o servidor antigo, já estava desligado e **não deve ser religado**.
+- **Limite:** o prazo da OpenAI para eliminar de vez os arquivos não foi encontrado.
+- **Aberto:** continuam no ChatGPT Sites um projeto de anamnese e um de avaliação de 7 dobras. Falta saber se a anamnese em uso roda ali e se algum dos dois guarda dados de alunos.
+
 ## 30/12/2026 (Claude) · Passo a passo para entregar a cópia dos dados de um aluno (só documento)
 
 - **O quê:** `equipe/seguranca/ATENDER-COPIA.md`, com o que juntar, onde está no app, prazo de 15 dias e mensagens prontas. Nada muda no app, no site nem no Firebase.
