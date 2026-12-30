@@ -66,7 +66,8 @@ async function volta(br, dir, {modo, cor = '#8f35df', largura = 390, fotos}) {
   await ctx.close(); return {telas, baixos, retratos, erros};
 }
 
-(async () => {
+module.exports = {VELHO, NOVO, site, pagina, auditar, PL}; // usados por personalizacao-422
+if (require.main === module) (async () => {
   const velho = site(VELHO), novo = site(NOVO), br = await chromium.launch({args: ['--no-sandbox']}), mesa = await br.newPage();
   const iguais = async (a, b) => a.equals(b) || mesa.evaluate(async ([a, b]) => { const le = async s => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const c = new OffscreenCanvas(i.width, i.height), g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; }; const x = await le(a), y = await le(b); return x.length === y.length && x.every((v, k) => Math.abs(v - y[k]) <= 2); }, [a.toString('base64'), b.toString('base64')]);
   const CORES = {amarelo: '#ffd43d', ciano: '#06d0d2', verde: '#00d98d', laranja: '#ff942e'}, r = {}, fila = [];

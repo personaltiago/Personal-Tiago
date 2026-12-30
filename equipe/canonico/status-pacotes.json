@@ -1015,8 +1015,8 @@
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
     },
     "1.12.422": {
-      "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.422/528 montado da referência 1.12.421/527. Letras legíveis nos temas amarelo, laranja, verde e ciano (bloco novo ap-cores-claras-legiveis-css, só cor de letras, em index.html); as outras três páginas saem iguais. 24.584.864 bytes, SHA-256 9b18b1db08aadb255025c593dfea99223e4757102b32cefd86d89c54484de7db. Gerador tools/gerar-422.cjs.",
-      "aprovado": "não: o Tiago mandou seguir para o próximo item em 30/12/2026 e ainda não viu o resultado.",
+      "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.422/528 montado da referência 1.12.421/527. Dois blocos novos em index.html: ap-cores-claras-legiveis-css (letras legíveis nos temas amarelo, laranja, verde e ciano) e ap-personalizacao-css (Personalização rola com o dedo e fica clara por inteiro no tema claro). As outras três páginas saem iguais. 24.587.934 bytes, SHA-256 41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442. Gerador tools/gerar-422.cjs.",
+      "aprovado": "não: o Tiago pediu em 30/12/2026 para mandar as duas correções juntas, mas ainda não viu o resultado da Personalização.",
       "assinado": "não",
       "publicado": "não",
       "instalado": "não",

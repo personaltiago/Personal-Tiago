@@ -130,7 +130,7 @@
   "AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
-  "AgendaPersonal-1.12.422-Letras-Legiveis-Em-Toda-Cor-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2318,13 +2318,13 @@
    "tipo": "pacote-completo",
    "versao": "1.12.422",
    "sequencia": 528,
-   "arquivo": "AgendaPersonal-1.12.422-Letras-Legiveis-Em-Toda-Cor-Para-Revisar.agenda.json",
-   "sha256": "9b18b1db08aadb255025c593dfea99223e4757102b32cefd86d89c54484de7db",
+   "arquivo": "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
+   "sha256": "41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442",
    "origem": "main",
-   "titulo": "Letras legíveis em todas as cores",
+   "titulo": "Personalização destravada e letras legíveis",
    "status": {
-    "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.422/528 montado da referência 1.12.421/527. Letras legíveis nos temas amarelo, laranja, verde e ciano (bloco novo ap-cores-claras-legiveis-css, só cor de letras, em index.html); as outras três páginas saem iguais. 24.584.864 bytes, SHA-256 9b18b1db08aadb255025c593dfea99223e4757102b32cefd86d89c54484de7db. Gerador tools/gerar-422.cjs.",
-    "aprovado": "não: o Tiago mandou seguir para o próximo item em 30/12/2026 e ainda não viu o resultado.",
+    "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.422/528 montado da referência 1.12.421/527. Dois blocos novos em index.html: ap-cores-claras-legiveis-css (letras legíveis nos temas amarelo, laranja, verde e ciano) e ap-personalizacao-css (Personalização rola com o dedo e fica clara por inteiro no tema claro). As outras três páginas saem iguais. 24.587.934 bytes, SHA-256 41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442. Gerador tools/gerar-422.cjs.",
+    "aprovado": "não: o Tiago pediu em 30/12/2026 para mandar as duas correções juntas, mas ainda não viu o resultado da Personalização.",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",
@@ -11560,12 +11560,12 @@
    ]
   },
   {
-   "id": "pacote-1-12-422-letras-legiveis-em-todas-as-cores",
-   "titulo": "Letras legíveis em todas as cores",
+   "id": "pacote-1-12-422-personalizacao-destravada-e-letras-legiveis",
+   "titulo": "Personalização destravada e letras legíveis",
    "tipo": "pacote-completo",
    "versao": "1.12.422",
    "sequencia": 528,
-   "arquivo": "AgendaPersonal-1.12.422-Letras-Legiveis-Em-Toda-Cor-Para-Revisar.agenda.json",
+   "arquivo": "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
    "blocos": [
     {
      "pagina": "index.html",
@@ -11576,10 +11576,17 @@
     },
     {
      "pagina": "index.html",
+     "id": "ap-personalizacao-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "71672801b95b388837fe655378c1c4edeb8704d87471adf7dbae1363585b2f09"
+    },
+    {
+     "pagina": "index.html",
      "id": "#fora-dos-blocos",
      "area": "geral",
      "antes": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
-     "depois": "6c85d96066edf7f63c4e45c7278449a98610ec98060f937ae471ada7fbb5e9a4"
+     "depois": "b4b9631fd5bd0e7cae578ee889b57d087719bc107fd246e5283b96fad4e2e9bc"
     }
    ],
    "depende_de": [

@@ -1,13 +1,13 @@
 {
   "versao": "1.12.422",
   "sequencia": 528,
-  "titulo": "Letras legíveis em todas as cores",
+  "titulo": "Personalização destravada e letras legíveis",
   "base": {
     "referencia": "pacote-1-12-421-tema-claro-legivel",
     "impressao": "57db1cd9d7669841265010e471648fbf596355c73406edad38926d3ab8d1a965"
   },
-  "pedido": "Tiago, 30/12/2026: \"pode seguir para outro próximo BO para ser arrumado\". O item foi proposto a ele com a condição de não haver iPhone para o outro teste (\"as letras brancas que quase somem nos botões de quem usa tema amarelo ou ciano. Esse eu preparo sozinho e te mostro o antes e depois\"), e ele respondeu que não tem iPhone agora.",
-  "aprovado_por": "O Tiago ainda não viu o resultado nem aprovou assinar, instalar ou publicar esta versão.",
+  "pedido": "Tiago, 30/12/2026: \"pode seguir para outro próximo BO para ser arrumado\". O item foi proposto a ele com a condição de não haver iPhone para o outro teste (\"as letras brancas que quase somem nos botões de quem usa tema amarelo ou ciano. Esse eu preparo sozinho e te mostro o antes e depois\"), e ele respondeu que não tem iPhone agora. Tiago, 30/12/2026, sobre a Personalização: \"não tem como abaixar tá travado\", \"essa tela ela tinha que ter movimento para baixo para cima\", \"arruma esse que eu tô mandando agora e na hora de mandar atualização manda as duas juntos\".",
+  "aprovado_por": "O Tiago pediu para mandar as duas correções juntas, mas ainda não viu o resultado da Personalização nem aprovou mesclar, assinar ou publicar esta versão.",
   "observacao": "Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, Financeiro nem mascotes; no botão do descanso e no cronômetro das séries por tempo muda só a cor da letra. O botão \"Quero meu pet\" ficou de fora por ser do mascote.",
   "gerador": "tools/gerar-422.cjs sobre a referência 1.12.421/527",
   "alteracoes": [
@@ -20,10 +20,17 @@
     },
     {
       "pagina": "index.html",
+      "id": "ap-personalizacao-css",
+      "antes": null,
+      "depois": "71672801b95b388837fe655378c1c4edeb8704d87471adf7dbae1363585b2f09",
+      "motivo": "Bloco novo. A Personalização e, em celular pequeno, a entrada não rolavam com o dedo: o body era uma caixa de rolagem que prendia o gesto. No tema claro a Personalização ficava com fundo e menu escuros e o título escuro por cima. Não muda opções, textos nem o que cada toque faz."
+    },
+    {
+      "pagina": "index.html",
       "id": "#fora-dos-blocos",
       "antes": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
-      "depois": "6c85d96066edf7f63c4e45c7278449a98610ec98060f937ae471ada7fbb5e9a4",
-      "motivo": "Só a marca do bloco novo, por último no documento. Sem o bloco, a página é idêntica, byte a byte, à da 1.12.421."
+      "depois": "b4b9631fd5bd0e7cae578ee889b57d087719bc107fd246e5283b96fad4e2e9bc",
+      "motivo": "Só as marcas dos dois blocos novos, por último no documento. Sem os blocos, a página é idêntica, byte a byte, à da 1.12.421."
     }
   ],
   "remocoes": [],

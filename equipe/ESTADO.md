@@ -1,13 +1,15 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · App do aluno: letras legíveis em toda cor de tema (1.12.422/528, proposta, sem assinar)
+## 30/12/2026 (Claude) · App do aluno: Personalização destravada e letras legíveis (1.12.422/528, proposta, sem assinar)
 
 - **Origem:** limite registrado na 1.12.421. O Tiago pediu “pode seguir para outro próximo BO para ser arrumado”; sem iPhone para o outro teste, ficou este.
 - **Causa:** os botões pintados com a cor do aluno sempre usavam letra branca. Sobre amarelo, laranja, verde e ciano o contraste ia de 1,4 a 2,2, nos dois temas. No tema claro, textos escritos nessas cores também sumiam.
 - **Correção:** bloco novo `ap-cores-claras-legiveis-css`, só com cor de letras. Botão de cor clara passa a ter letra escura; no tema claro, texto colorido fica num tom mais fechado da mesma cor. Navegador sem suporte a esse cálculo de cor continua como estava.
 - **Não muda:** o roxo, fundo, tamanho e posição. No botão do descanso e no cronômetro das séries por tempo muda só a cor da letra. O botão “Quero meu pet” ficou de fora por ser do mascote. Azul, vermelho e rosa seguem com letra branca nos botões, contraste de 3,4 a 3,9.
-- **Arquivo:** `AgendaPersonal-1.12.422-Letras-Legiveis-Em-Toda-Cor-Para-Revisar.agenda.json`, 24.584.864 bytes, SHA-256 `9b18b1db08aadb255025c593dfea99223e4757102b32cefd86d89c54484de7db`, gerado por `tools/gerar-422.cjs` e `tools/cores-claras-422/estilo.css` sobre a referência 1.12.421/527. **Dependências:** nenhuma; nenhum componente compartilhado.
-- **Testes (dados fictícios, simulados; nenhum em aparelho):** obrigatórios aprovados; `cores-claras-422`, 28 de 28: 41 telas em quatro cores claras, nos dois temas, sem texto apagado; mesmos textos, botões e posições; roxo igual ponto por ponto; a 1.12.421 reprova.
+- **Personalização (pedido do Tiago, com dois prints do aparelho):** a tela não rolava com o dedo; ao tocar numa chave, descia de uma vez e não subia mais. **Causa:** `html` e `body` tinham `overflow-x:hidden` e `overscroll-behavior-y:none`; com os dois, o `body` vira uma caixa de rolagem vazia que prende o gesto no Chrome atual. A entrada em celular pequeno tinha o mesmo defeito. **Correção:** bloco `ap-personalizacao-css`, em que só o `body` deixa de ser caixa; o `html` segue segurando o “puxar para atualizar”. No tema claro, a tela ficava com fundo e menu escuros e o título escuro por cima: agora é clara por inteiro. As opções e o que cada toque faz não mudam.
+- **As duas juntas** a pedido do Tiago: “na hora de mandar atualização manda as duas juntos”.
+- **Arquivo:** `AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json`, 24.587.934 bytes, SHA-256 `41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442`, gerado por `tools/gerar-422.cjs`, `tools/cores-claras-422/estilo.css` e `tools/personalizacao-422/estilo.css` sobre a referência 1.12.421/527. **Dependências:** nenhuma; nenhum componente compartilhado.
+- **Testes (dados fictícios, simulados; nenhum em aparelho):** obrigatórios aprovados; `cores-claras-422`, 28 de 28: 41 telas em quatro cores claras, nos dois temas, sem texto apagado; mesmos textos, botões e posições; roxo igual ponto por ponto; a 1.12.421 reprova. `personalizacao-422`, 37 de 37: toques simulados em 320, 360 e 412 px, nos dois temas, antes e depois de mexer numa chave; contraste em cinco cores; a 1.12.421 reprova.
 - **Instalar** (depois de assinada): backup → Mais → Atualizações → conferir 1.12.422. **Alunos:** Actions → “Publicar site do aluno” com `1.12.422`. **Reverter:** “Restaurar versão anterior”; alunos, publicar `1.12.421`.
 
 ## 30/12/2026 (Claude) · App do aluno: tema claro legível e sem as fotos antigas (1.12.421/527, assinada, publicada para os alunos e instalada pelo Tiago)
