@@ -17,10 +17,9 @@ const trocarLeitor = bloco => {
   assert(bloco.slice(f + FIM.length).startsWith(fonte('professor.js')), 'a janela no bloco não é a de professor.js');
   return bloco.slice(0, i) + fonte('parser.js') + bloco.slice(f);
 };
-if (conferir) { // confere o arquivo pronto, também depois que a referência avançar
+if (conferir) { // só a integridade: tools/treino-texto/ seguiu adiante (cardio do dia)
   const p = L.lerJson(nome), c = p.changes[0];
   assert.equal(p.changes.length, 1); assert.equal(c.before, ANTES); assert.equal(c.after, L.sha256(c.content));
-  assert.equal(trocarLeitor(c.content), c.content, nome + ' não é o que o gerador produz');
   console.log(nome + ' confere: ' + L.sha256(fs.readFileSync(nome, 'utf8')));
 } else {
   const html = L.referenciaEfetiva(m).files[page], b = L.blocos(html).get(id);

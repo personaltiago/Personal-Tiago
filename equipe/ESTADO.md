@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Treino por texto: cardio escrito em cada dia (correção por área do professor, código pronto, pacote ainda não gerado)
+
+- **Pedido:** “Sim”, à proposta de preparar em PR separado o card de 15 minutos no fim de cada dia.
+- **Causa:** o leitor só procurava cardio numa linha da tabela ou numa seção geral. “Cardio: esteira — 15 minutos” embaixo da tabela virava só anotação, e a revisão dizia “O texto não prevê cardio”.
+- **O que muda:** essa linha vira o card daquele dia, no fim do treino, com o cronômetro no tempo dela; cada dia pode ter modalidade e tempo próprios. A revisão lista os dias. Na faixa (“10–20 min”), vale o menor. “Tempo estimado” não conta como cardio. Sem tempo escrito, fica só a anotação, com aviso. Com seção geral de cardio, o dia só prevalece se o tempo for diferente.
+- **Não muda** o cronômetro, o card de cardio do app nem fichas já criadas.
+- **Depende da #453** (mesmo bloco, `ap-treino-texto`). **O pacote só é gravado depois que a #453 for assinada e registrada como referência:** aí, `node tools/treino-texto-cardio/gerar.cjs`, classificar em `CORRECOES` e `status-pacotes.json`. Antes disso o gerador recusa. Previsto: 56.063 bytes, SHA-256 `8e421c3dd24f3e6026b68ece576865e3ff8ce77f0dc2a274f8e6c7f9335eba67`.
+- **Testes (dados inventados, Chromium; nenhum em aparelho):** leitor 14 de 14 (7 do cardio, 7 das colunas); página real do professor em 360 px 8 de 8, com a #453 sozinha como controle. Numa cópia descartável com a #453 como referência: verificador, mecanismo real, Android 18 de 18, autoteste 46 de 46 e funcionalidades aprovados. Refazer no repositório quando o pacote for gerado.
+- **Instalar** (depois de assinada): depois da correção das colunas; o app passa a 1.12.431. **Reverter:** desinstalar só esta em Atualizações.
+
 ## 30/12/2026 (Claude) · Treino por texto: séries em coluna separada (correção por área do professor, proposta)
 
 - **Pedido:** sobre a linha “Tríceps na Polia com Barra Reta | 2 | 12–15 | 60 s”: “ele só coloca os 2 últimos e o tempo de descanso. Tem que ver isso aí também.”
