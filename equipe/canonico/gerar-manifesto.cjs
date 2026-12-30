@@ -214,6 +214,7 @@ const CADEIA = [
   // PR #438, assinado (execução 52764225177).
   ['1.12.425', 'AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar.agenda.json', '8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c', 'main'],
   // Gerado pelo Claude (30/12/2026, tools/gerar-426.cjs): a referência 1.12.425 com o pet guardado na conta do aluno (bloco novo em index.html) e a exclusão definitiva apagando também pet/atual (index.html e professor.html).
+  // PR #440, assinado (execução 52778841406).
   ['1.12.426', 'AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar.agenda.json', '1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
