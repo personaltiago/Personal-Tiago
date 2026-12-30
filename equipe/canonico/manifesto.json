@@ -2366,7 +2366,7 @@
     "assinado": "sim: execução 52737428089, pré-lançamento conteudo-52737428089-1, 50.181 bytes, SHA-256 78c9848c18112bd313ff13f5961a0024e0647881b5dc1ef8aad0976f73b32982; sem a assinatura, idêntico ao proposto.",
     "publicado": "não se aplica: só o app do professor.",
     "instalado": "sim: Tiago, 30/12/2026, por escrito: \"instalei a 1.12.422, pode registrar como instalada\". Sem print. Sobre a 1.12.421: o app mostra 1.12.422, que não é o pacote 1.12.422 dos alunos.",
-    "validado": "não: ele ainda não disse se abriu o quadro em Arquivados nem se apagou algo. Testes automáticos e simulados."
+    "validado": "parcial: print do Tiago em 30/12/2026 mostra o quadro em Arquivados com a data certa do próximo prazo. Apagar ainda não foi usado no aparelho; só testes simulados."
    }
   }
  ],
