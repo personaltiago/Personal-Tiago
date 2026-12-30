@@ -6,7 +6,8 @@
 - **Por quê:** pelo código (`web-app/worker/index.js`, ramo `chatgpt/app-web`), o servidor guardava agenda, avaliações, pagamentos, treinos, feedbacks e fotos de perfil, uma cópia a cada envio, e não tinha rota para apagar dados de aluno. Quem era excluído no app continuava lá. O Tiago já tinha aceitado, em 02/12, perder o histórico que só existia ali.
 - **Nada em uso depende dele:** as rotas usadas são atendidas pelo Firebase (`ap-servidor-firebase`) e o APK usa `agenda-personal-bdb58.web.app`. `sincronizar-site-aluno.yml`, que lia o servidor antigo, já estava desligado e **não deve ser religado**.
 - **Limite:** o prazo da OpenAI para eliminar de vez os arquivos não foi encontrado.
-- **Aberto:** continuam no ChatGPT Sites um projeto de anamnese e um de avaliação de 7 dobras. Falta saber se a anamnese em uso roda ali e se algum dos dois guarda dados de alunos.
+- **Anamnese e avaliação de 7 dobras, que também estavam lá:** apagadas pelo Tiago em 30/12/2026, por escrito: “apaguei os dois, pode registrar”. Sem print. Não se sabe se guardavam dados de alunos.
+- **Anamnese em uso:** roda no GitHub Pages do Tiago, não no ChatGPT. Página no ar conferida em 30/12/2026, idêntica ao arquivo enviado por ele: não grava nem envia nada a servidor, só abre o WhatsApp do Tiago com as respostas escritas.
 
 ## 30/12/2026 (Claude) · Passo a passo para entregar a cópia dos dados de um aluno (só documento)
 
