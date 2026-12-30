@@ -10,7 +10,7 @@ const PADRAO = 'Exercício | Séries | Repetições | Descanso';
 
 test('texto inteiro: séries, repetições e descanso de cada exercício, sem aviso', () => {
   const r = P.analisar(ler('colunas-separadas.md'));
-  assert.deepEqual(r.dias.map(d => d.exercicios.map(e => [e.series, e.repeticoes, e.descansoMin, e.descansoMax])), [
+  assert.deepEqual(r.dias.map(d => d.exercicios.filter(e => !e.cardio).map(e => [e.series, e.repeticoes, e.descansoMin, e.descansoMax])), [
     [['4', '8-12', 75, 75], ['3', '10-15', 60, 60], ['1', '12-20 por lado', 45, 45]], [['2', '8-12', 75, 75], ['2', '12-15', 60, 60]]]);
   assert.deepEqual(r.avisos.filter(a => a.nivel !== 'info'), []);
 });

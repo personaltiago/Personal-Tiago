@@ -302,8 +302,11 @@ const CORRECOES = [
   // tools/prazo-arquivados/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json', '0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e'],
   // Proposta em 30/12/2026 sobre a referência 1.12.429/535 (mesmo bloco na 1.12.428): o "Importar treino por texto" lê Séries e Repetições em
-  // colunas separadas. Só ap-treino-texto. Gerada por tools/treino-texto-colunas/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  // colunas separadas. Só ap-treino-texto. Gerada por tools/treino-texto-colunas/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json', '79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b'],
+  // Proposta em 30/12/2026 sobre a referência 1.12.430/536 (com a #453, mesmo bloco): no treino por texto, o cardio escrito em cada dia vira
+  // card. Só ap-treino-texto. Gerada por tools/treino-texto-cardio/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json', '8e421c3dd24f3e6026b68ece576865e3ff8ce77f0dc2a274f8e6c7f9335eba67'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],
@@ -371,6 +374,8 @@ const COMPLEMENTOS = [
   // PR #432, assinada (execução 52737428089) e instalada, segundo o Tiago (30/12/2026), sobre a 1.12.421: o app dele mostra 1.12.422, que não é o
   // pacote 1.12.422 dos alunos. Aqui entra depois da 1.12.423, a referência em que foi montada; os dois blocos são iguais nas duas.
   ['AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json', '1.12.423'],
+  // PR #453, assinada em 30/12/2026 (execução 52856993437), sobre a 1.12.429: séries e repetições em colunas separadas no treino por texto.
+  ['AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json', '1.12.429'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [

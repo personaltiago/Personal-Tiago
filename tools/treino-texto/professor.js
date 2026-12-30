@@ -100,15 +100,16 @@ function telaRevisao(){
     +(E.analise.cardio&&E.cardioDias[d.letra]?'<li class="ap-texto-cardio-linha"><strong>Cardio · '+esc(E.analise.cardio.modalidade)+'</strong><small>'+esc(fmtTempo(E.cardioSeg||0))+' · no fim do treino</small></li>':'')
     +'</ol></details>').join('')+'</div></section>';
  // Cardio
- const c=a.cardio;
- h+='<section class="workout-import-section"><header><strong>4. Cardio</strong><span>'+(c?'previsto no texto':'não previsto')+'</span></header><div class="workout-import-section-body">';
- if(!c)h+='<div class="empty"><strong>Sem card de cardio.</strong>O texto não prevê cardio, então nenhum foi criado.</div>';
- else{
+ const c=a.cardio,noDia=a.dias.flatMap(d=>d.exercicios.filter(e=>e.cardio).map(e=>({d,e})));
+ h+='<section class="workout-import-section"><header><strong>4. Cardio</strong><span>'+(c||noDia.length?'previsto no texto':'não previsto')+'</span></header><div class="workout-import-section-body">';
+ if(noDia.length)h+='<p class="note">Entra no fim do treino, com o cronômetro no tempo do texto'+(noDia.some(x=>x.e.duracaoMax>x.e.duracaoMin)?' (na faixa, o menor)':'')+':</p><p class="note">'+noDia.map(x=>'<strong>Dia '+esc(x.d.letra)+'</strong> · '+esc(x.e.nome)+' · '+esc(faixa(x.e.duracaoMin,x.e.duracaoMax))).join('<br>')+'</p>';
+ if(!c&&!noDia.length)h+='<div class="empty"><strong>Sem card de cardio.</strong>O texto não prevê cardio, então nenhum foi criado.</div>';
+ else if(c){
   const min=Math.floor(E.cardioSeg/60),seg=E.cardioSeg%60;
   h+='<p class="note"><strong>'+esc(c.modalidade)+'</strong> · texto: '+esc(faixa(c.duracaoMin,c.duracaoMax))+'. O card entra depois de todos os exercícios, com o cronômetro neste tempo.</p>'
    +(c.duracaoMax>c.duracaoMin?'<p class="note">O texto dá uma faixa e o cronômetro precisa de um tempo só. Começa no menor; escolha:</p><div class="ap-texto-mestre"><button class="btn" type="button" data-ap-texto="cardio-min">'+esc(fmtTempo(c.duracaoMin))+'</button><button class="btn" type="button" data-ap-texto="cardio-max">'+esc(fmtTempo(c.duracaoMax))+'</button></div>':'')
    +'<div class="workout-import-grid"><label class="field"><span>Minutos</span><input type="number" min="0" max="1440" step="1" inputmode="numeric" data-ap-texto="cardio-m" value="'+min+'"></label><label class="field"><span>Segundos</span><input type="number" min="0" max="59" step="1" inputmode="numeric" data-ap-texto="cardio-s" value="'+seg+'"></label></div>'
-   +'<div class="ap-texto-cardio-dias"><span>Colocar o cardio no fim de:</span>'+a.dias.map(d=>'<label><input type="checkbox" data-ap-texto="cardio-dia" data-dia="'+esc(d.letra)+'"'+(E.cardioDias[d.letra]?' checked':'')+(d.cardioNaTabela?' disabled':'')+'><span>Dia '+esc(d.letra)+(d.cardioNaTabela?' (já tem na tabela)':'')+'</span></label>').join('')+'</div>'
+   +'<div class="ap-texto-cardio-dias"><span>Colocar o cardio no fim de:</span>'+a.dias.map(d=>'<label><input type="checkbox" data-ap-texto="cardio-dia" data-dia="'+esc(d.letra)+'"'+(E.cardioDias[d.letra]?' checked':'')+(d.cardioNaTabela?' disabled':'')+'><span>Dia '+esc(d.letra)+(d.cardioNaTabela?' (já tem no texto do dia)':'')+'</span></label>').join('')+'</div>'
    +(c.orientacao?'<p class="note">Orientação do cardio (vai no “Como fazer” do card): '+esc(c.orientacao)+'</p>':'');
  }
  h+='</div></section>';

@@ -208,6 +208,29 @@ function lerNumeroSeries(celula) {
 }
 const TEM_TEMPO = /\d\s*(?:min|minutos?|seg|segundos?|'|h\b)/i;
 
+// Linha "Cardio: esteira — 15 minutos. Tempo estimado: 45 minutos." escrita no dia, fora da tabela. O tempo estimado do treino não
+// é tempo de cardio. Devolve null quando não há cardio e { semTempo: aviso } quando o tempo não está escrito.
+const TEMPO_CARDIO = /\d+(?:[.,]\d+)?\s*(?:(?:-|a|à|até)\s*\d+(?:[.,]\d+)?\s*)?(?:min(?:utos?)?|h(?:oras?)?)(?![a-zà-ÿ])/gi;
+function lerCardioDoDia(linhas, rotulo, avisos) {
+  const nota = lerNotasDia(linhas.map(l => l.replace(/^\s*[*•·-]\s+(?=cardio\s*:)/i, ''))).find(x => x.rotulo === 'Cardio');
+  if (!nota || NEGA_CARDIO.test(semAcento('Cardio: ' + nota.texto))) return null;
+  const texto = limpa(traco(nota.texto).replace(/(?:tempo|dura[cç][aã]o)\s+(?:total|estimad[oa]|previst[oa])[^.;]*[.;]?/gi, ' ')
+    .replace(/(\d+)\s*h(?:oras?)?\s*(?:e\s*)?(\d{1,2})(?:\s*min(?:utos?)?)?(?![\d,.]*\d|[a-zà-ÿ])/gi, (_, h, m) => Number(h) * 60 + Number(m) + ' min'));
+  const tempos = texto.match(TEMPO_CARDIO) || [], tempo = tempos.length ? lerTempo(tempos[0].replace(/\s*(?:à|até)\s*/i, ' a '), 'min') : null;
+  if (!tempo) return { semTempo: rotulo + ': o cardio ("' + nota.texto + '") não tem tempo em minutos. Ficou só como anotação do dia, sem card.' };
+  if (tempos.length > 1) avisos.push({ nivel: 'aviso', texto: rotulo + ': o cardio tem mais de um tempo ("' + nota.texto + '"). O card usa o primeiro; confira.' });
+  const corte = texto.indexOf(tempos[0]), aparar = s => limpa(s).replace(/^[\s,.;:()-]+|[\s,;:(-]+$/g, '');
+  const valida = s => s && s.length <= 40 && !/\d/.test(s);
+  let modalidade = aparar(aparar(texto.slice(0, corte)).replace(/\s+(?:por|durante|de|em)$/i, '')), resto = aparar(texto.slice(corte + tempos[0].length));
+  if (!modalidade) { // "15 minutos de esteira"
+    const m = resto.match(/^(?:de|na|no|em)\s+([^,.;:()-]+)/i);
+    if (m && valida(limpa(m[1]))) { modalidade = limpa(m[1]); resto = aparar(resto.slice(m[0].length)); }
+  }
+  const maiuscula = s => s.charAt(0).toUpperCase() + s.slice(1);
+  if (!valida(modalidade)) { resto = modalidade ? texto : resto; modalidade = 'Cardio'; }
+  return { nome: maiuscula(modalidade), codigo: '', series: '', repeticoes: limpa(tempos[0]), descansoTexto: '', descansoMin: 0, descansoMax: 0, carga: '', comoFazer: maiuscula(resto), cardio: true, duracaoMin: tempo.min, duracaoMax: tempo.max };
+}
+
 function lerDia(bloco, avisos) {
   const L = bloco.linhas;
   const rotulo = 'Dia ' + bloco.letra;
@@ -276,6 +299,7 @@ function lerDia(bloco, avisos) {
     let alvo = livres.find(x => !x.usado && x.k === kRotulo)
       || livres.find(x => x.k === kRotulo)
       || livres.filter(x => kRotulo && (x.k.includes(kRotulo) || kRotulo.includes(x.k))).sort((a, b) => b.k.length - a.k.length)[0];
+    if (!alvo && kRotulo === 'cardio') continue; // é o cardio do dia, não a instrução de um exercício
     if (alvo) { alvo.usado = true; alvo.ex.comoFazer = alvo.ex.comoFazer ? alvo.ex.comoFazer + ' ' + corpo : corpo; }
     else avisos.push({ nivel: 'aviso', texto: rotulo + ': a instrução "' + limpa(item.slice(0, d)) + '" não corresponde a nenhum exercício da tabela.' });
   }
@@ -289,18 +313,19 @@ function lerDia(bloco, avisos) {
   const musculacao = dia.exercicios.filter(e => !e.cardio), cardio = dia.exercicios.filter(e => e.cardio);
   dia.exercicios = [...musculacao, ...cardio];
   dia.cardioNaTabela = cardio.length > 0;
+  if (!cardio.length) dia.cardioDoDia = lerCardioDoDia([...L.slice(fim), '', ...L.slice(0, cab)], rotulo, avisos);
   if (!musculacao.length && !cardio.length) avisos.push({ nivel: 'erro', texto: rotulo + ': a tabela não tem exercícios.' });
   return dia;
 }
 
 const NEGA_CARDIO = /(sem cardio|n[aã]o (?:haver[aá]|h[aá]|ter[aá]|ser[aá] (?:feito|prescrito|inclu[ií]do)|inclu[ií]r|fazer|prescrev)\S*\s+(?:nenhum\s+)?cardio|cardio\s*:\s*(?:n[aã]o|nenhum|sem)\b|nenhum cardio)/i;
-function lerCardio(blocos, perfil, avisos) {
+function lerCardio(blocos, perfil, avisos, temNosDias) {
   const sec = blocos.find(b => b.tipo === 'cardio');
   const fonte = sec ? paragrafos(sec.linhas).filter(Boolean) : [];
   const principal = fonte.find(p => /modalidade|esteira|bicicleta|bike|caminhada|corrida|el[ií]ptico|transport|cardio/i.test(semAcento(p)) && /\d/.test(p))
     || (perfil.cardio && /\d/.test(perfil.cardio) ? perfil.cardio : '');
   if (!principal) {
-    if (sec && fonte.length && !fonte.some(p => NEGA_CARDIO.test(semAcento(p)))) avisos.push({ nivel: 'aviso', texto: 'Há uma seção de cardio, mas não encontrei o tempo. Nenhum card de cardio foi criado.' });
+    if (!temNosDias && sec && fonte.length && !fonte.some(p => NEGA_CARDIO.test(semAcento(p)))) avisos.push({ nivel: 'aviso', texto: 'Há uma seção de cardio, mas não encontrei o tempo. Nenhum card de cardio foi criado.' });
     return null;
   }
   if (NEGA_CARDIO.test(semAcento(principal))) return null;
@@ -385,7 +410,15 @@ function analisar(texto) {
       avisos.push({ nivel: 'aviso', texto: 'A estrutura semanal tem ' + letras.length + ' dias (' + letras.join(', ') + ') e encontrei ' + dias.length + ' (' + dias.map(d => d.letra).join(', ') + ').' });
   }
 
-  const cardio = lerCardio(blocos, perfil, avisos);
+  const cardio = lerCardio(blocos, perfil, avisos, dias.some(d => d.cardioDoDia || d.cardioNaTabela));
+  for (const d of dias) {
+    // O cardio do dia vale para o dia. Só cede ao da seção geral quando ela já cobre o dia com o mesmo tempo (e traz a orientação).
+    const c = d.cardioDoDia; delete d.cardioDoDia;
+    const coberto = !!cardio && (!cardio.dias || cardio.dias.includes(d.letra));
+    if (!c || (coberto && (c.semTempo || (cardio.duracaoMin === c.duracaoMin && cardio.duracaoMax === c.duracaoMax)))) continue;
+    if (c.semTempo) { avisos.push({ nivel: 'aviso', texto: c.semTempo }); continue; }
+    d.exercicios.push(c); d.cardioNaTabela = true;
+  }
   for (const d of dias) for (const ex of d.exercicios) if (!ex.cardio && CARDIO_NOME.test(semAcento(ex.nome)) && !ex.series)
     avisos.push({ nivel: 'aviso', texto: 'Dia ' + d.letra + ' · ' + ex.nome + ': parece cardio, mas sem tempo em minutos. Foi tratado como exercício comum.' });
 

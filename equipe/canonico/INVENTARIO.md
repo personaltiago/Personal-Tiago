@@ -1,8 +1,8 @@
 # Inventário do conteúdo do Agenda Personal (gerado)
 
-Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifesto.json`. Não editar à mão. **Canônico instalado: 1.12.428** (sequência 534, `AgendaPersonal-1.12.428-Musculos-No-Corpo-Para-Revisar.agenda.json`, SHA-256 `86f528b78381e516e922618b7152ed759d78030cfc952a93cb7038a5dd5a1301`). 1.12.428/534, assinada no pré-lançamento conteudo-52819472531-1 (SHA-256 f5b65113…42696f4a) e confirmada pelo Tiago em 30/12/2026, por escrito: “Fechou, já instalei, deu aparentemente tudo certo”, em resposta ao passo a passo da 1.12.428. Sem print. O canônico anterior era a 1.12.427, que ela leva inteira.
+Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifesto.json`. Não editar à mão. **Canônico instalado: 1.12.429** (sequência 535, `AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar.agenda.json`, SHA-256 `519ed6b121de9d6023cdc9da57c4f2ad22322e54c2ef26c2cb37a00f4274668f`). 1.12.429/535, assinada no pré-lançamento conteudo-52842050678-2 (SHA-256 c9dd6182…08e7754) e confirmada pelo Tiago em 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print. Por cima dela, instalou a correção professor-treino-texto-colunas (#453): o app dele mostra 1.12.430. O canônico anterior era a 1.12.428, que ela leva inteira.
 
-**Referência (o que nenhuma atualização nova pode perder): `pacote-1-12-429-parte-do-musculo-em-destaque`** = último passo assinado (`AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar.agenda.json`, SHA-256 `519ed6b121de9d6023cdc9da57c4f2ad22322e54c2ef26c2cb37a00f4274668f`), numeração efetiva no aparelho 1.12.429/535. **Próxima versão livre para pacote completo: 1.12.430 / sequência 536.**
+**Referência (o que nenhuma atualização nova pode perder): `complemento-professor-treino-texto-colunas`** = último passo assinado (`AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json`, SHA-256 `79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b`), numeração efetiva no aparelho 1.12.430/536. **Próxima versão livre para pacote completo: 1.12.431 / sequência 537.**
 
 ## 1. Passos da cadeia: pacotes completos e complementos (seis estados independentes)
 
@@ -138,7 +138,8 @@ Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifest
 | 1.12.426 | 532 | completo | 1.12.426-Pet-Na-Conta-Para-Revisar (`1dec3bee6487`) | main | sim: Claude, 30/12/2026, pacote completo 1.12.426/532 montado da referência 1.12.425/531. Bloco novo ap-pet-na-conta (index.html) e pet/atual na exclusão definitiva (ap-exclusao-aluno, as duas cópias iguais). 24.625.407 bytes, SHA-256 1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6. Gerador tools/gerar-426.cjs. Depende da regra nova usuarios/{uid}/pet/atual, que precisa ser publicada antes. | sim: Tiago, 30/12/2026: "pode mesclar o 440 e mandar o passo a passo", depois da imagem de antes e depois, dos testes, dos limites e da ordem. PR #440, merge a0d31aa, com as sete verificações do CI aprovadas. Publicar o site dos alunos: "instalei a 1.12.426, pode mesclar o 441 e publicar", 30/12/2026. | sim: execução 52778841406, pré-lançamento conteudo-52778841406-1, AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar-Assinado.agenda.json, 24.625.772 bytes, SHA-256 1c1b810e9f01cc86f23333ac852c53b52eddeda26292d7538eca9f05fa620080; sem a assinatura, idêntico ao proposto. | sim: site dos alunos, 30/12/2026, execução 52787749544; versao.json no ar com 1.12.426/532 e o SHA-256 do assinado, páginas iguais byte a byte. A regra do Firebase foi publicada antes, pelo Tiago (print). | sim: Tiago, 30/12/2026, por escrito: "instalei a 1.12.426, pode mesclar o 441 e publicar". App do professor. Sem print. | sim, pelo Tiago, em 30/12/2026, com conta de aluno numa guia anônima do celular dele: "Eu abri aqui no no modo anônimo e deu certo, tá? Deu tudo certinho." Sem print da guia. Um print das 12:43 mostra o app do aluno no Xiaomi dele em 1.12.426. Dois celulares ao mesmo tempo e iPhone não foram testados em aparelho. |
 | 1.12.427 | 533 | completo | 1.12.427-Ajustes-Visuais-Para-Revisar (`6dbf7e811539`) | main | sim: Claude, 30/12/2026, pacote completo 1.12.427/533 montado da referência 1.12.426/532. Dois blocos novos, só de estilo: ap-pet-recorte-css (index.html) e ap-busca-alunos-css (professor.html). 24.628.249 bytes, SHA-256 6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86. Gerador tools/gerar-427.cjs. | sim: Tiago, 30/12/2026: "pode mesclar o 444 e publicar o site do aluno", depois das imagens, dos testes e dos limites. PR #444, merge 703577d, com as seis verificações do CI aprovadas. | sim: execução 52801930955, pré-lançamento conteudo-52801930955-1, AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar-Assinado.agenda.json, 24.628.614 bytes, SHA-256 d804d309587b9852448946008644d15c4edb69c127281592e777fea6a7ab5299; sem a assinatura, idêntico ao proposto. | sim: site dos alunos, 30/12/2026, execução 52803540058; versao.json no ar com 1.12.427/533 e o SHA-256 do assinado, páginas iguais byte a byte. | sim: Tiago, 30/12/2026, por escrito: "instalei a 1.12.427, pode registrar como instalada". App do professor. Sem print. | não: instalada no aparelho do Tiago, mas ele ainda não disse se conferiu a busca, a tela do pet e o recorte da foto. Testes automáticos e simulados. |
 | 1.12.428 | 534 | completo | 1.12.428-Musculos-No-Corpo-Para-Revisar (`86f528b78381`) | main | sim: Claude, 30/12/2026, pacote completo 1.12.428/534 montado da referência 1.12.427/533. Dois blocos novos em index.html: ap-musculos-corpo-css e ap-musculos-corpo. 24.635.807 bytes, SHA-256 86f528b78381e516e922618b7152ed759d78030cfc952a93cb7038a5dd5a1301. Gerador tools/gerar-428.cjs. | sim: Tiago, 30/12/2026: "Olha ficou muito bom pode mandar em frente", depois das imagens (inclusive das regiões desenhadas), em resposta ao pedido para mesclar o PR 448 e publicar o site do aluno. Merge ec67751, com as seis verificações do CI aprovadas. | sim: execução 52819472531, pré-lançamento conteudo-52819472531-1, AgendaPersonal-1.12.428-Musculos-No-Corpo-Para-Revisar-Assinado.agenda.json, 24.636.172 bytes, SHA-256 f5b6511346e0f8d37b562328fe6daa2e74ca87d62ebca8379453590942696f4a; sem a assinatura, idêntico ao proposto. | sim: site dos alunos, 30/12/2026, execução 52821014044; versao.json no ar com 1.12.428/534 e o SHA-256 do assinado, páginas iguais por SHA-256. | sim: Tiago, 30/12/2026, por escrito: "Fechou, já instalei, deu aparentemente tudo certo", em resposta ao passo a passo da 1.12.428. App do professor. Sem print. | em parte: o Tiago disse "deu aparentemente tudo certo" depois de instalar, sem dizer o que abriu nem em que tela. iPhone e motor do Safari sem teste. |
-| 1.12.429 | 535 | completo | 1.12.429-Partes-Do-Musculo-Para-Revisar (`519ed6b121de`) | main | sim: Claude, 30/12/2026, pacote completo 1.12.429/535 montado da referência 1.12.428/534. Muda ap-musculos-corpo-css e ap-musculos-corpo (index.html). 24.639.694 bytes, SHA-256 519ed6b121de9d6023cdc9da57c4f2ad22322e54c2ef26c2cb37a00f4274668f. Gerador tools/gerar-429.cjs. | sim: Tiago, 30/12/2026: "pode mesclar o 451 e publicar o site do aluno", depois das imagens, da lista de exercícios e das quatro dúvidas. PR #451, merge b977b8f, com as seis verificações do CI aprovadas. | sim: execução 52842050678, pré-lançamento conteudo-52842050678-2, AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar-Assinado.agenda.json, 24.640.059 bytes, SHA-256 c9dd6182ce66ea3088277d80273d52e05e33877cf749a824da18fbcff08e7754; sem a assinatura, idêntico ao proposto. A criação do link falhou na 1ª tentativa (erro 500 do GitHub) e foi repetida, sem assinar de novo. | não | não | não: testes automáticos e simulados; nenhum aparelho. |
+| 1.12.429 | 535 | completo | 1.12.429-Partes-Do-Musculo-Para-Revisar (`519ed6b121de`) | main | sim: Claude, 30/12/2026, pacote completo 1.12.429/535 montado da referência 1.12.428/534. Muda ap-musculos-corpo-css e ap-musculos-corpo (index.html). 24.639.694 bytes, SHA-256 519ed6b121de9d6023cdc9da57c4f2ad22322e54c2ef26c2cb37a00f4274668f. Gerador tools/gerar-429.cjs. | sim: Tiago, 30/12/2026: "pode mesclar o 451 e publicar o site do aluno", depois das imagens, da lista de exercícios e das quatro dúvidas. PR #451, merge b977b8f, com as seis verificações do CI aprovadas. | sim: execução 52842050678, pré-lançamento conteudo-52842050678-2, AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar-Assinado.agenda.json, 24.640.059 bytes, SHA-256 c9dd6182ce66ea3088277d80273d52e05e33877cf749a824da18fbcff08e7754; sem a assinatura, idêntico ao proposto. A criação do link falhou na 1ª tentativa (erro 500 do GitHub) e foi repetida, sem assinar de novo. | não | sim: Tiago, 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print. | não: testes automáticos e simulados; nenhum aparelho. |
+| 1.12.430 | 536 | complemento sobre o 1.12.429 (numeração do app) | Professor-Treino-Texto-Colunas-Para-Revisar (`79c921cfd7f4`) | main | sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-colunas 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.429/535; o bloco é igual na 1.12.428. Muda só ap-treino-texto em professor.html (antes 665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398, depois 53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112). 52.255 bytes, SHA-256 79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b. Gerador tools/treino-texto-colunas/gerar.cjs. | sim: Tiago, 30/12/2026: "pode mesclar e manda aqui para mim, que eu tenho que instalar no meu APK. Isso aqui não vai ser mandado para aluno." PR #453, merge 438958d, com as seis verificações do CI aprovadas. | sim: execução 52856993437, pré-lançamento conteudo-52856993437-1, 52.620 bytes, SHA-256 0c2ff53385c2c32b44c1c679915f33cf0d62c7b8bf00195d8db176863d7a0b72; sem a assinatura, idêntico ao proposto. | não se aplica: só o app do professor. | sim: Tiago, 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print. | não: testes automáticos e simulados; nenhum aparelho. |
 
 "publicado" = distribuído ao app web dos alunos ou ao repositório de distribuição; nenhuma evidência disso foi verificada pelo Claude.
 
@@ -146,7 +147,7 @@ Gerado por `equipe/canonico/relatorio.cjs` a partir de `equipe/canonico/manifest
 
 Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou complemento) mudou em relação à anterior da cadeia (identificador estável `pacote-<versão>-<título>`). "evoluída" = uma versão posterior continuou o mesmo bloco; "AUSENTE" = o bloco não está como nenhuma versão posterior o deixou.
 
-| Funcionalidade | Versão | Blocos | Depende de | 1.12.428 | 1.12.429 |
+| Funcionalidade | Versão | Blocos | Depende de | 1.12.429 | referência 1.12.430 |
 |---|---|---|---|---|---|
 | `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | 1.12.274 | professor:#fora-dos-blocos | `base-1.12.273` | ok (1 evoluído) | ok (1 evoluído) |
 | `pacote-1-12-276-cadastro-e-instalacao-dos-alunos` | 1.12.276 | professor:ap-registration-link-editor-css, professor:#fora-dos-blocos | `base-1.12.273`, `pacote-1-12-274-aviso-de-recuperacao-da-agenda` | ok (1 evoluído) | ok (1 evoluído) |
@@ -223,7 +224,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `pacote-1-12-366-mostrar-meta-de-carga-abaixo-do-peso` | 1.12.366 | index:exercise-execution-css, index:ap-student-ui | `base-1.12.273`, `pacote-1-12-328-meus-treinos-do-aluno-so-por-dia-da-semana` | ok (2 evoluídos) | ok (2 evoluídos) |
 | `pacote-1-12-367-meta-por-serie-sem-cartao-tecnica` | 1.12.367 | index:#fora-dos-blocos | `pacote-1-12-365-tipo-de-serie-conforme-a-prescricao` | ok (1 evoluído) | ok (1 evoluído) |
 | `pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno` | 1.12.368 | index:ap-student-ui | `pacote-1-12-366-mostrar-meta-de-carga-abaixo-do-peso` | ok (1 evoluído) | ok (1 evoluído) |
-| `complemento-treino-texto-ficha-completa` | 1.12.369 | professor:ap-treino-texto-css, professor:ap-treino-texto | `pacote-1-12-314-treino-por-texto-e-orientacoes` | incorporada | incorporada |
+| `complemento-treino-texto-ficha-completa` | 1.12.369 | professor:ap-treino-texto-css, professor:ap-treino-texto | `pacote-1-12-314-treino-por-texto-e-orientacoes` | incorporada | ok (1 evoluído) |
 | `pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar` | 1.12.370 | index:ap-servidor-firebase, index:ap-cardio-core, index:ap-student-model, index:ap-cardio-style, index:ap-cardio-student, index:ap-student-finish-control, index:ap-progress-sync-source, professor:ap-servidor-firebase, professor:ap-cardio-core, professor:ap-cardio-style, professor:ap-cardio-teacher, professor:ap-student-progress-model, professor:ap-teacher-student-progress | `base-1.12.273`, `pacote-1-12-360-alunos-exclusao-definitiva`, `pacote-1-12-365-tipo-de-serie-conforme-a-prescricao` | ok (8 evoluídos) | ok (8 evoluídos) |
 | `pacote-1-12-371-treino-abre-o-treino-em-andamento` | 1.12.371 | index:ap-servidor-firebase, index:ap-cardio-core, index:ap-student-model, index:ap-cardio-style, index:ap-cardio-student, index:ap-student-finish-control, index:ap-progress-sync-source, professor:ap-servidor-firebase, professor:ap-cardio-core, professor:ap-cardio-style, professor:ap-cardio-teacher, professor:ap-student-progress-model, professor:ap-teacher-student-progress | `pacote-1-12-370-cardio-o-tempo-vira-meta-e-o-aluno-pode-continuar` | ok (13 evoluídos) | ok (13 evoluídos) |
 | `pacote-1-12-372-inicio-continuar-o-treino-em-andamento` | 1.12.372 | index:ap-student-ui, index:ap-student-finish-control | `pacote-1-12-368-corrigir-inicializacao-da-area-do-aluno`, `pacote-1-12-371-treino-abre-o-treino-em-andamento` | ok (2 evoluídos) | ok (2 evoluídos) |
@@ -276,14 +277,15 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `pacote-1-12-425-seus-treinos-no-celular-novo` | 1.12.425 | index:ap-treinos-da-conta, index:#fora-dos-blocos | `pacote-1-12-423-login-e-foto-de-perfil` | ok (1 evoluído) | ok (1 evoluído) |
 | `pacote-1-12-426-pet-guardado-na-conta` | 1.12.426 | index:ap-exclusao-aluno, index:ap-pet-na-conta, index:#fora-dos-blocos, professor:ap-exclusao-aluno | `pacote-1-12-360-alunos-exclusao-definitiva`, `pacote-1-12-425-seus-treinos-no-celular-novo` | ok (1 evoluído) | ok (1 evoluído) |
 | `pacote-1-12-427-ajustes-visuais` | 1.12.427 | index:ap-pet-recorte-css, index:#fora-dos-blocos, professor:ap-busca-alunos-css, professor:#fora-dos-blocos | `pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes`, `pacote-1-12-426-pet-guardado-na-conta` | ok (1 evoluído) | ok (1 evoluído) |
-| `pacote-1-12-428-musculos-no-corpo` | 1.12.428 | index:ap-musculos-corpo-css, index:ap-musculos-corpo, index:#fora-dos-blocos | `pacote-1-12-427-ajustes-visuais` | incorporada | ok (2 evoluídos) |
-| `pacote-1-12-429-parte-do-musculo-em-destaque` | 1.12.429 | index:ap-musculos-corpo-css, index:ap-musculos-corpo | `pacote-1-12-428-musculos-no-corpo` | posterior | incorporada |
+| `pacote-1-12-428-musculos-no-corpo` | 1.12.428 | index:ap-musculos-corpo-css, index:ap-musculos-corpo, index:#fora-dos-blocos | `pacote-1-12-427-ajustes-visuais` | ok (2 evoluídos) | ok (2 evoluídos) |
+| `pacote-1-12-429-parte-do-musculo-em-destaque` | 1.12.429 | index:ap-musculos-corpo-css, index:ap-musculos-corpo | `pacote-1-12-428-musculos-no-corpo` | incorporada | incorporada |
+| `complemento-professor-treino-texto-colunas` | 1.12.430 | professor:ap-treino-texto | `complemento-treino-texto-ficha-completa` | posterior | incorporada |
 
 ## 3. Correções por área da raiz da main
 
-| Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.428 | 1.12.429 |
+| Correção (id) | Arquivo | Área/módulo | Blocos | 1.12.429 | referência 1.12.430 |
 |---|---|---|---|---|---|
-| `correcao-treino-texto-ficha-completa` | Importacao-Ficha-Treino-Completa-Para-Revisar | professor/exercicios | professor:ap-treino-texto-css, professor:ap-treino-texto | presente | presente |
+| `correcao-treino-texto-ficha-completa` | Importacao-Ficha-Treino-Completa-Para-Revisar | professor/exercicios | professor:ap-treino-texto-css, professor:ap-treino-texto | presente | presente+evoluída |
 | `correcao-professor-copiar-treino` | Copiar-Treino-Para-Revisar | professor/exercicios | professor:ap-workout-export-model, professor:ap-workout-export-css | **conflito** | **conflito** |
 | `correcao-treino-abre-em-andamento` | Treino-Abrir-Em-Andamento-Para-Revisar | alunos/treinos | index:ap-student-finish-control | evoluída | evoluída |
 | `correcao-professor-copiar-ficha-e-treino` | Copiar-Ficha-E-Treino-Para-Revisar | professor/exercicios | professor:ap-workout-export-model, professor:ap-workout-export-css | presente | presente |
@@ -308,7 +310,8 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 | `correcao-professor-catalogo-pdf` | Professor-Catalogo-PDF-Para-Revisar | professor/exercicios | professor:ap-workout-export | evoluída | evoluída |
 | `correcao-professor-catalogo-pdf-secoes` | Professor-Catalogo-PDF-Secoes-Para-Revisar | professor/exercicios | professor:ap-workout-export | presente | presente |
 | `correcao-professor-prazo-arquivados` | Professor-Prazo-Arquivados-Para-Revisar | professor/alunos | professor:ap-student-archive-css, professor:ap-student-archive | presente | presente |
-| `correcao-professor-treino-texto-colunas` | Professor-Treino-Texto-Colunas-Para-Revisar | professor/exercicios | professor:ap-treino-texto | aplicável | aplicável |
+| `correcao-professor-treino-texto-colunas` | Professor-Treino-Texto-Colunas-Para-Revisar | professor/exercicios | professor:ap-treino-texto | aplicável | presente |
+| `correcao-professor-treino-texto-cardio` | Professor-Treino-Texto-Cardio-Para-Revisar | professor/exercicios | professor:ap-treino-texto | **conflito** | aplicável |
 | `correcao-professor-catalogo-exercicios-unificado` | 01-Catalogo-Unificado-Para-Assinar | professor/exercicios | professor:ap-workout-instructions | evoluída | evoluída |
 | `correcao-professor-baixar-catalogo-exercicios` | 02-Baixar-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-export | evoluída | evoluída |
 | `correcao-professor-catalogo-exercicios-duplicatas` | 03-Corrigir-Duplicatas-Catalogo-Para-Assinar | professor/exercicios | professor:ap-workout-corrections | evoluída | evoluída |
@@ -326,7 +329,7 @@ Cada funcionalidade é o conjunto de blocos que o passo (pacote completo ou comp
 
 Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chegou ao aparelho pelos pacotes subidos à mão. A coluna diz se o que o PR entregou está no canônico.
 
-| PR | Branch | Pacote | No canônico 1.12.428 |
+| PR | Branch | Pacote | No canônico 1.12.429 |
 |---|---|---|---|
 | #4 | `chatgpt/modo-telefone` | 1.12.273 | Modo telefone e "Guardar a agenda no telefone" (ChatGPT): incorporado (base da cadeia) |
 | #5 | `chatgpt/mural-feedback-turma` | — | Mural da turma (engavetado; nunca virou pacote): não virou pacote |
@@ -350,7 +353,7 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 
 ## 5. Paridade por área: canônico instalado x passos posteriores
 
-### 1.12.428 → 1.12.429
+### 1.12.429 → referência 1.12.430
 
 | Área | Iguais | Alterados | Removidos | Novos |
 |---|---|---|---|---|
@@ -359,16 +362,16 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 | avaliacoes | 8 | 0 | 0 | 0 |
 | cadastro | 5 | 0 | 0 | 0 |
 | evolucao | 15 | 0 | 0 | 0 |
-| geral | 235 | index.html:ap-musculos-corpo-css, index.html:ap-musculos-corpo | 0 | 0 |
+| geral | 237 | 0 | 0 | 0 |
 | pagamentos | 14 | 0 | 0 | 0 |
 | pets | 25 | 0 | 0 | 0 |
-| professor | 22 | 0 | 0 | 0 |
+| professor | 21 | professor.html:ap-treino-texto | 0 | 0 |
 | relogio | 7 | 0 | 0 | 0 |
 | sons | 12 | 0 | 0 | 0 |
 
 ## 6. Componentes compartilhados (aluno x professor)
 
-| Componente | 1.12.428 | 1.12.429 |
+| Componente | 1.12.429 | referência 1.12.430 |
 |---|---|---|
 | `ap-workout-audio` | igual | igual |
 | `ap-workout-audio-options-css` | igual | igual |
@@ -385,7 +388,7 @@ Nenhum PR foi juntado à `main` (conferido pela API em 20/11): o conteúdo chego
 - `index.html ap-mascot-homes`: a correção espera `55f9d7a3ec07` (era o conteúdo desde 1.12.273) e deixa `0a3745d9b4e2`; no canônico é `a3a5d83c0042` → **conflito**. Hashes que o bloco teve na cadeia: `55f9d7a3` desde 1.12.273, `a3a5d83c` desde 1.12.418.
 - `cadastro.html ap-mascot-home-assets`: a correção espera `54af9dee5ef0` (era o conteúdo desde 1.12.273) e deixa `88304a6e054e`; no canônico é `af2086c3f0ce` → **conflito**. Hashes que o bloco teve na cadeia: `54af9dee` desde 1.12.273, `af2086c3` desde 1.12.418.
 
-Origem do conflito: o "antes" que a Raposinha espera em `ap-student-mascot-model` é exatamente o do pacote **1.12.255** (main, `AgendaPersonal-1.12.255-Verificar-Para-Assinar.agenda.json`), cujo modelo dos mascotes ainda cita o Galo (5 ocorrências de "rooster"/"galo"). O conteúdo-base do APK (1.12.269) e toda a cadeia 1.12.273 → 1.12.428 têm o modelo depois da retirada do Urso e do Galo (aprovada na 1.195). Por isso o app recusa.
+Origem do conflito: o "antes" que a Raposinha espera em `ap-student-mascot-model` é exatamente o do pacote **1.12.255** (main, `AgendaPersonal-1.12.255-Verificar-Para-Assinar.agenda.json`), cujo modelo dos mascotes ainda cita o Galo (5 ocorrências de "rooster"/"galo"). O conteúdo-base do APK (1.12.269) e toda a cadeia 1.12.273 → 1.12.429 têm o modelo depois da retirada do Urso e do Galo (aprovada na 1.195). Por isso o app recusa.
 
 Conclusão: a Raposinha foi feita sobre um conteúdo de pets anterior à cadeia. Aplicar à força as mudanças dela trocaria o modelo dos mascotes atual pelo dela, montado sobre o modelo antigo: risco [H] de trazer de volta o que foi retirado na 1.195. O app recusa a correção inteira ("Conflito em ap-student-mascot-model") e não aplica as outras três mudanças. Ela **nunca esteve** em nenhum pacote completo da cadeia. Integrar exige refazer as quatro mudanças sobre o conteúdo atual dos mascotes, revisar os mascotes aprovados (Gato, Lobo, Capivara; Urso e Galo removidos na 1.195) e testar no aparelho: **decisão do Tiago em 22/11: apagar da raiz; nada foi alterado nos mascotes**.
 

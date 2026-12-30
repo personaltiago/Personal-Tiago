@@ -26,11 +26,15 @@ function montar(saida, correcoes) {
   };
   let pacote = L.referenciaEfetiva(m, ler);
   const versao = pacote.version, aplicadas = [], presentes = [];
+  // Passo da própria cadeia até a referência (mesmo SHA-256 no manifesto): já está dentro dela, mesmo que um passo seguinte tenha
+  // evoluído um dos blocos (a #453 evoluiu ap-treino-texto, da ficha completa). Fora da cadeia, conflito continua reprovando.
+  const cadeia = m.pacotes.slice(0, m.pacotes.findIndex(p => p.arquivo === m.referencia.arquivo) + 1).filter(p => p.tipo === 'complemento');
   for (const f of correcoes) {
     const patch = JSON.parse(fs.readFileSync(f, 'utf8'));
     assert.equal(patch.format, 'agenda-patch/2', f + ': não é uma correção por área');
     // já presente por inteiro (todo bloco como ela deixa): o app recusa como "já presente"; qualquer outra situação aplica e lança em conflito
     if (patch.changes.length && patch.changes.every(c => L.situacaoMudanca(pacote, c) === 'presente')) { presentes.push(patch.id); continue; }
+    if (cadeia.some(p => p.arquivo === path.basename(f) && p.sha256 === L.sha256Bytes(fs.readFileSync(f)))) { presentes.push(patch.id); continue; }
     pacote = L.aplicarCorrecao(pacote, patch);
     aplicadas.push(patch.id);
   }

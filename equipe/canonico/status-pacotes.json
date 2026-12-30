@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.428",
-  "motivo_canonico": "1.12.428/534, assinada no pré-lançamento conteudo-52819472531-1 (SHA-256 f5b65113…42696f4a) e confirmada pelo Tiago em 30/12/2026, por escrito: “Fechou, já instalei, deu aparentemente tudo certo”, em resposta ao passo a passo da 1.12.428. Sem print. O canônico anterior era a 1.12.427, que ela leva inteira.",
+  "canonico": "1.12.429",
+  "motivo_canonico": "1.12.429/535, assinada no pré-lançamento conteudo-52842050678-2 (SHA-256 c9dd6182…08e7754) e confirmada pelo Tiago em 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print. Por cima dela, instalou a correção professor-treino-texto-colunas (#453): o app dele mostra 1.12.430. O canônico anterior era a 1.12.428, que ela leva inteira.",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -1075,11 +1075,19 @@
       "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 451 e publicar o site do aluno\", depois das imagens, da lista de exercícios e das quatro dúvidas. PR #451, merge b977b8f, com as seis verificações do CI aprovadas.",
       "assinado": "sim: execução 52842050678, pré-lançamento conteudo-52842050678-2, AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar-Assinado.agenda.json, 24.640.059 bytes, SHA-256 c9dd6182ce66ea3088277d80273d52e05e33877cf749a824da18fbcff08e7754; sem a assinatura, idêntico ao proposto. A criação do link falhou na 1ª tentativa (erro 500 do GitHub) e foi repetida, sem assinar de novo.",
       "publicado": "não",
-      "instalado": "não",
+      "instalado": "sim: Tiago, 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print.",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
     },
     "AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-colunas 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.429/535; o bloco é igual na 1.12.428. Muda só ap-treino-texto em professor.html (antes 665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398, depois 53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112). 52.255 bytes, SHA-256 79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b. Gerador tools/treino-texto-colunas/gerar.cjs.",
+      "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar e manda aqui para mim, que eu tenho que instalar no meu APK. Isso aqui não vai ser mandado para aluno.\" PR #453, merge 438958d, com as seis verificações do CI aprovadas.",
+      "assinado": "sim: execução 52856993437, pré-lançamento conteudo-52856993437-1, 52.620 bytes, SHA-256 0c2ff53385c2c32b44c1c679915f33cf0d62c7b8bf00195d8db176863d7a0b72; sem a assinatura, idêntico ao proposto.",
+      "publicado": "não se aplica: só o app do professor.",
+      "instalado": "sim: Tiago, 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print.",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    },
+    "AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-cardio 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.430/536 (exige a #453). Muda só ap-treino-texto em professor.html (antes 53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112, depois 7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333). 56.063 bytes, SHA-256 8e421c3dd24f3e6026b68ece576865e3ff8ce77f0dc2a274f8e6c7f9335eba67. Gerador tools/treino-texto-cardio/gerar.cjs.",
       "aprovado": "não",
       "assinado": "não",
       "publicado": "não se aplica: só o app do professor.",
