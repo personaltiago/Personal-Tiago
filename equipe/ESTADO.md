@@ -1,5 +1,16 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Ajustes visuais: tela do pet, enquadrar foto e busca do professor (1.12.427/533, proposta)
+
+- **Pedido:** “pode mesclar o 443 e terminar os ajustes visuais”, depois de ver as imagens de antes e depois da tela do pet, do recorte da foto e da busca. **Nada foi mesclado, assinado nem publicado.** Vão juntos porque foram pedidos juntos: uma instalação e uma publicação só.
+- **Enquadrar foto:** com o celular deitado, a foto tomava a janela, não deixava rolar e os botões ficavam fora. Agora a foto fica de um lado e os controles do outro. Em cor clara (amarelo, ciano), o texto “Usar este recorte” era branco e não se lia.
+- **Tela do pet:** a cor, a casa e a pose em uso apareciam apagadas, como indisponíveis. No tema claro, a cor do aluno não se via nas marcações sobre o branco; agora é escurecida quando é clara demais.
+- **Professor:** a busca mostrava uma caixa com sombra dentro do campo arredondado, em Alunos e no Financeiro; “1 novo” em Feedbacks era rosa claro no tema claro.
+- **Só estilo:** dois blocos novos, `ap-pet-recorte-css` (index.html) e `ap-busca-alunos-css` (professor.html). Pontos, moedas, compras, conta e a foto salva não mudam.
+- **Arquivo:** `AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar.agenda.json`, 24.628.249 bytes, SHA-256 `6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86`, de `tools/gerar-427.cjs` e `tools/ajustes-visuais-427/`. **Dependências:** os estilos atuais do pet, da janela de recorte e dos temas do professor.
+- **Testes (dados inventados, Chromium; nenhum em aparelho):** obrigatórios aprovados; `ajustes-visuais-427` 52 de 52, em cinco telas do aluno e quatro temas do professor, com arrastar, zoom e salvar, e a 1.12.426 reprovando.
+- **Instalar** (depois de assinada): professor, backup → Mais → Atualizações → Importar pacote completo → conferir 1.12.427. Alunos, Actions → “Publicar site do aluno” com `1.12.427`. **Reverter:** “Restaurar versão anterior”; alunos, publicar `1.12.426`.
+
 ## 30/12/2026 (Claude) · Pet guardado na conta do aluno (1.12.426/532, instalada pelo Tiago e no ar para os alunos)
 
 - **Publicada para os alunos em 30/12/2026:** execução 52787749544; `versao.json` no ar com 1.12.426/532 e o SHA-256 do assinado, páginas iguais byte a byte. O site real abriu sem erro num celular simulado, só até a tela de login.

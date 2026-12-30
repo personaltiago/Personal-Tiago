@@ -1,0 +1,5 @@
+
+/* 1.12.427: só estilo. Busca: a sombra e o fundo que o tema dá aos campos apareciam como uma caixa quadrada dentro da busca arredondada. */
+.module-search input{box-shadow:none!important;background:0 0!important}
+/* Alunos → Feedbacks: "1 novo" era rosa claro, feito para o tema escuro; no claro usa o vermelho legível do próprio tema */
+html[data-agenda-color-mode=light] .student-category-tabs.ap-feedback-tabs #apFeedbackTeacherEntry.has-unread small{color:var(--ac-danger)}

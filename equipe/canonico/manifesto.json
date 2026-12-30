@@ -134,6 +134,7 @@
   "AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2403,6 +2404,23 @@
     "publicado": "sim: site dos alunos, 30/12/2026, execução 52787749544; versao.json no ar com 1.12.426/532 e o SHA-256 do assinado, páginas iguais byte a byte. A regra do Firebase foi publicada antes, pelo Tiago (print).",
     "instalado": "sim: Tiago, 30/12/2026, por escrito: \"instalei a 1.12.426, pode mesclar o 441 e publicar\". App do professor. Sem print.",
     "validado": "sim, pelo Tiago, em 30/12/2026, com conta de aluno numa guia anônima do celular dele: \"Eu abri aqui no no modo anônimo e deu certo, tá? Deu tudo certinho.\" Sem print da guia. Um print das 12:43 mostra o app do aluno no Xiaomi dele em 1.12.426. Dois celulares ao mesmo tempo e iPhone não foram testados em aparelho."
+   }
+  },
+  {
+   "tipo": "pacote-completo",
+   "versao": "1.12.427",
+   "sequencia": 533,
+   "arquivo": "AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar.agenda.json",
+   "sha256": "6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86",
+   "origem": "main",
+   "titulo": "Ajustes visuais",
+   "status": {
+    "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.427/533 montado da referência 1.12.426/532. Dois blocos novos, só de estilo: ap-pet-recorte-css (index.html) e ap-busca-alunos-css (professor.html). 24.628.249 bytes, SHA-256 6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86. Gerador tools/gerar-427.cjs.",
+    "aprovado": "não: o Tiago viu as três imagens de antes e depois e, em 30/12/2026, escreveu \"pode mesclar o 443 e terminar os ajustes visuais\". Não aprovou mesclar, assinar nem publicar esta versão.",
+    "assinado": "não",
+    "publicado": "não",
+    "instalado": "não",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
  ],
@@ -11875,6 +11893,48 @@
    "depende_de": [
     "pacote-1-12-360-alunos-exclusao-definitiva",
     "pacote-1-12-425-seus-treinos-no-celular-novo"
+   ]
+  },
+  {
+   "id": "pacote-1-12-427-ajustes-visuais",
+   "titulo": "Ajustes visuais",
+   "tipo": "pacote-completo",
+   "versao": "1.12.427",
+   "sequencia": 533,
+   "arquivo": "AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "index.html",
+     "id": "ap-pet-recorte-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "1a93688d9e4b6ba61349cbb5ae2c5dbbf70219e4ee709ddd3e82b66bfe9d124d"
+    },
+    {
+     "pagina": "index.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "5a346f2e937552619bb0fa06b1e9422008789765a394b229a39993fc847b7405",
+     "depois": "45e0f96c4c5a22e965af25930d3d7ac06b5858a2c776f93cc007bb14c0fab76b"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-busca-alunos-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "15eb8090cf052a8db9c77cd3082c11c0d00f182a9707c2e80c5e0aa6fdc3cc4a"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "#fora-dos-blocos",
+     "area": "geral",
+     "antes": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b",
+     "depois": "04b4784d53d7afc635eb1a38487828e34f145002e0eadb1b1a52c572514b4a20"
+    }
+   ],
+   "depende_de": [
+    "pacote-1-12-389-retomada-do-painel-e-historico-de-atualizacoes",
+    "pacote-1-12-426-pet-guardado-na-conta"
    ]
   }
  ],
