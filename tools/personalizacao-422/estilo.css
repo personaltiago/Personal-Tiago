@@ -1,0 +1,19 @@
+
+/* 1.12.422: rolagem. html e body tinham overflow-x:hidden e overscroll-behavior-y:none (ap-scroll-boundaries-css, contra o "puxar para atualizar"). Com os
+   dois, o body vira uma caixa de rolagem sem nada para rolar e, no Chrome atual, o dedo para nela em vez de rolar a página: a Personalização e a entrada
+   em celular pequeno ficavam presas. Só o body deixa de ser caixa; o html segue cortando a sobra lateral e segurando o "puxar para atualizar". */
+html body{overflow:visible}
+/* Personalização no tema claro: o fundo e o menu seguiam escuros, com o título escuro por cima */
+body[data-view=aluno] #genderNext.customize.mode-claro{background:#e9f0f5!important}
+body[data-view=aluno] #genderNext.customize.mode-claro .display-options button,body[data-view=aluno] #genderNext.customize.mode-claro .icon-options button{background:#f3f6f9!important}
+body[data-view=aluno] #genderNext.customize.mode-claro .display-options button small,body[data-view=aluno] #genderNext.customize.mode-claro .icon-options button small,body[data-view=aluno] #genderNext.customize.mode-claro .icon-options button>span{color:#2f3d4a!important}
+body[data-view=aluno] #genderNext.customize.mode-claro .icon-options button.selected>span{color:var(--accent)!important}
+body[data-view=aluno] #genderNext.customize.mode-claro .font-choices button:not(.selected){background:#e3eaf0!important;color:#22313e!important}
+body[data-view=aluno] #genderNext.customize.mode-claro .bottom-nav{background:#fff!important;border-top-color:#c6d0da!important}
+body[data-view=aluno] #genderNext.customize.mode-claro .bottom-nav button{color:#566374!important}
+/* letras sobre a cor do aluno, ou escritas nela, como nas outras telas (ap-cores-claras-legiveis-css) */
+@supports (color:oklch(from red l c h)){
+body[data-view=aluno] #genderNext.customize .continue-btn,body[data-view=aluno] #genderNext.customize .font-choices button.selected,body[data-view=aluno] #genderNext.customize .photo-edit-dot,body[data-view=aluno] #genderNext.customize .theme-card.selected i{color:oklch(from var(--accent) clamp(.2,(.7 - l)*1000,1) 0 0)!important}
+body[data-view=aluno] #genderNext.customize.mode-claro .photo-action-label,body[data-view=aluno] #genderNext.customize.mode-claro .setting-icon,body[data-view=aluno] #genderNext.customize.mode-claro .display-options button>span,body[data-view=aluno] #genderNext.customize.mode-claro .icon-options button.selected>span,body[data-view=aluno] #genderNext.customize.mode-claro .bottom-nav button.active{color:oklch(from var(--accent) calc(l - clamp(0,(l - .6)*1000,1)*(l - .48)) c h)!important}
+body[data-view=aluno] #genderNext.customize .swatches>button.selected{color:oklch(from var(--sw) clamp(.2,(.7 - l)*1000,1) 0 0)!important}
+}
