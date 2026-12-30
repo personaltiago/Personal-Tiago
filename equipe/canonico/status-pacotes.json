@@ -1056,8 +1056,8 @@
     },
     "1.12.427": {
       "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.427/533 montado da referência 1.12.426/532. Dois blocos novos, só de estilo: ap-pet-recorte-css (index.html) e ap-busca-alunos-css (professor.html). 24.628.249 bytes, SHA-256 6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86. Gerador tools/gerar-427.cjs.",
-      "aprovado": "não: o Tiago viu as três imagens de antes e depois e, em 30/12/2026, escreveu \"pode mesclar o 443 e terminar os ajustes visuais\". Não aprovou mesclar, assinar nem publicar esta versão.",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 444 e publicar o site do aluno\", depois das imagens, dos testes e dos limites. PR #444, merge 703577d, com as seis verificações do CI aprovadas.",
+      "assinado": "sim: execução 52801930955, pré-lançamento conteudo-52801930955-1, AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar-Assinado.agenda.json, 24.628.614 bytes, SHA-256 d804d309587b9852448946008644d15c4edb69c127281592e777fea6a7ab5299; sem a assinatura, idêntico ao proposto.",
       "publicado": "não",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
