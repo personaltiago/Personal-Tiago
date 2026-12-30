@@ -1,12 +1,12 @@
 'use strict';
-// Teste no Chromium da correção professor-prazo-arquivados sobre a referência. Página real do professor, sincronização e backup reais, conta
+// Teste no Chromium da correção professor-prazo-arquivados sobre a 1.12.423. Página real do professor, sincronização e backup reais, conta
 // fictícia no próprio teste (a do backup-base-383) mais a leitura direta do Firestore que a limpeza usa. Alunos inventados, nenhuma rede.
 // Uso: node equipe/testes/navegador/prazo-arquivados/prazo-arquivados-chrome.cjs [pasta das telas]
 const fs = require('node:fs'), path = require('node:path'), {chromium} = require('playwright');
 const root = path.resolve(__dirname, '../../../..'), L = require(path.join(root, 'equipe/canonico/lib.cjs'));
 const H = require('../backup-base-sincronizacao-383/backup-base-chrome.cjs'), {conta, contexto, abrirApp, comAppFechado, fim, exportarBackup, escolherBackup, DB_KEY, AVAL} = H;
 const TELAS = process.argv[2] || '', T = 'R2EmnDVcvMWt7TjPxOP6DjW1VOn1', FS = 'https://firestore.googleapis.com/v1/projects/agenda-personal-bdb58/databases/(default)/documents';
-const base = L.referenciaEfetiva(L.lerJson(path.join(root, 'equipe/canonico/manifesto.json'))).files['professor.html'];
+const base = L.lerJson(path.join(root, 'AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json')).files['professor.html']; // antes da correção
 const patch = JSON.parse(fs.readFileSync(path.join(root, 'AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json'), 'utf8'));
 let novo = base; for (const c of patch.changes) { const b = L.blocos(novo).get(c.id); if (b.hash !== c.after) novo = novo.slice(0, b.inicio) + c.content + novo.slice(b.fim); }
 let falhas = 0, certos = 0; const conferir = (nome, ok, d = '') => { console.log((ok ? 'OK ' : 'FALHOU ') + nome + (ok || !d ? '' : ' :: ' + String(d).slice(0, 500))); ok ? certos++ : falhas++; };

@@ -284,7 +284,7 @@ const CORRECOES = [
   ['AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json', '65c4edf00c6e2c35ee3ad68ff2e92b471f57416c2f45657c41409b23d6601ec8'],
   // Proposta em 30/12/2026 sobre a referência 1.12.423/529 (mesmos blocos na 1.12.421, instalada no professor): aviso e botão para apagar fotos e
   // avaliações de quem passou de um mês em Arquivados. Só o fim de ap-student-archive e ap-student-archive-css. Gerada por
-  // tools/prazo-arquivados/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  // tools/prazo-arquivados/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json', '0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
@@ -350,6 +350,9 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Catalogo-PDF-Para-Revisar.agenda.json', '1.12.415'],
   // PR #394, assinada (execução 52330866697) e instalada (1.12.417 no aparelho do professor, confirmada pelo Tiago e por print). Muda só ap-workout-export, sobre a #393.
   ['AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json', '1.12.415'],
+  // PR #432, assinada (execução 52737428089) e instalada, segundo o Tiago (30/12/2026), sobre a 1.12.421: o app dele mostra 1.12.422, que não é o
+  // pacote 1.12.422 dos alunos. Aqui entra depois da 1.12.423, a referência em que foi montada; os dois blocos são iguais nas duas.
+  ['AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json', '1.12.423'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
