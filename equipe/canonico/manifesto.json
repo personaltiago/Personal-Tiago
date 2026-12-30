@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.427",
-  "sequencia": 533,
-  "arquivo": "AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar.agenda.json",
-  "sha256": "6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86",
+  "versao": "1.12.428",
+  "sequencia": 534,
+  "arquivo": "AgendaPersonal-1.12.428-Musculos-No-Corpo-Para-Revisar.agenda.json",
+  "sha256": "86f528b78381e516e922618b7152ed759d78030cfc952a93cb7038a5dd5a1301",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.427/533, assinada no pré-lançamento conteudo-52801930955-1 (SHA-256 d804d309…a7ab5299) e confirmada pelo Tiago em 30/12/2026, por escrito: “instalei a 1.12.427, pode registrar como instalada”. Sem print. O canônico anterior era a 1.12.426, que ela leva inteira."
+  "motivo": "1.12.428/534, assinada no pré-lançamento conteudo-52819472531-1 (SHA-256 f5b65113…42696f4a) e confirmada pelo Tiago em 30/12/2026, por escrito: “Fechou, já instalei, deu aparentemente tudo certo”, em resposta ao passo a passo da 1.12.428. Sem print. O canônico anterior era a 1.12.427, que ela leva inteira."
  },
  "referencia": {
   "id": "pacote-1-12-428-musculos-no-corpo",
@@ -2436,9 +2436,9 @@
     "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.428/534 montado da referência 1.12.427/533. Dois blocos novos em index.html: ap-musculos-corpo-css e ap-musculos-corpo. 24.635.807 bytes, SHA-256 86f528b78381e516e922618b7152ed759d78030cfc952a93cb7038a5dd5a1301. Gerador tools/gerar-428.cjs.",
     "aprovado": "sim: Tiago, 30/12/2026: \"Olha ficou muito bom pode mandar em frente\", depois das imagens (inclusive das regiões desenhadas), em resposta ao pedido para mesclar o PR 448 e publicar o site do aluno. Merge ec67751, com as seis verificações do CI aprovadas.",
     "assinado": "sim: execução 52819472531, pré-lançamento conteudo-52819472531-1, AgendaPersonal-1.12.428-Musculos-No-Corpo-Para-Revisar-Assinado.agenda.json, 24.636.172 bytes, SHA-256 f5b6511346e0f8d37b562328fe6daa2e74ca87d62ebca8379453590942696f4a; sem a assinatura, idêntico ao proposto.",
-    "publicado": "não",
-    "instalado": "não",
-    "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    "publicado": "sim: site dos alunos, 30/12/2026, execução 52821014044; versao.json no ar com 1.12.428/534 e o SHA-256 do assinado, páginas iguais por SHA-256.",
+    "instalado": "sim: Tiago, 30/12/2026, por escrito: \"Fechou, já instalei, deu aparentemente tudo certo\", em resposta ao passo a passo da 1.12.428. App do professor. Sem print.",
+    "validado": "em parte: o Tiago disse \"deu aparentemente tudo certo\" depois de instalar, sem dizer o que abriu nem em que tela. iPhone e motor do Safari sem teste."
    }
   }
  ],

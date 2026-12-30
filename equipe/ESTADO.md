@@ -1,9 +1,11 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · Músculos no corpo, na aba Músculos do exercício (1.12.428/534, assinada)
+## 30/12/2026 (Claude) · Músculos no corpo, na aba Músculos do exercício (1.12.428/534, instalada pelo Tiago e no ar para os alunos)
 
+- **Instalada no app do professor em 30/12/2026**, por escrito: “Fechou, já instalei, deu aparentemente tudo certo”. Sem print e sem dizer o que conferiu. **Passa a ser o canônico.**
+- **Publicada para os alunos em 30/12/2026:** execução 52821014044; `versao.json` no ar com 1.12.428/534 e o SHA-256 do assinado, páginas iguais por SHA-256.
 - **Mesclada e assinada em 30/12/2026:** #448 (merge `ec67751`), com as seis verificações do CI aprovadas; execução 52819472531, `conteudo-52819472531-1`, 24.636.172 bytes, SHA-256 `f5b6511346e0f8d37b562328fe6daa2e74ca87d62ebca8379453590942696f4a`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.428/534; a próxima livre é 1.12.429/535.
-- **Aprovação, 30/12/2026:** “Olha ficou muito bom pode mandar em frente”, depois das imagens. Falta o Tiago instalar no app do professor.
+- **Aprovação, 30/12/2026:** “Olha ficou muito bom pode mandar em frente”, depois das imagens.
 - **Pedido:** print da aba Músculos com “Oq vms colocar Aki ou vc acha melhor tirar eliminar” e, depois da proposta, “pode preparar o desenho do corpo na aba Músculos”.
 - **O que muda para o aluno:** no lugar de “Siga os músculos e as orientações cadastrados pelo professor.”, o corpo de frente e de costas com o músculo do exercício na cor dele. No bi-set, os músculos dos dois exercícios.
 - **O desenho é o que o app já usa** nos cartões de treino (`APWorkoutMuscleArt`, homem e mulher). Faltavam nele adutores, quadril, pescoço e tornozelo: essas regiões foram traçadas sobre a mesma figura, e o Tiago aprovou vendo a imagem.
