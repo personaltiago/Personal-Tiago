@@ -11,15 +11,15 @@
   "motivo": "1.12.418/524, assinada no pré-lançamento conteudo-52398836475-1 (SHA-256 232d4039…a36366370) e confirmada pelo Tiago em 28/12/2026: “já instalei a 1.12.418, pode registrar como instalada”. Confirmação por escrito, sem print. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.414/520, confirmada no mesmo dia pelo print das 08:41; entre as duas ele confirmou a 1.12.417 (1.12.415 mais as duas correções do catálogo em PDF), que a 1.12.418 leva inteira."
  },
  "referencia": {
-  "id": "pacote-1-12-420-avaliar-o-treino-ao-encerrar",
+  "id": "pacote-1-12-421-tema-claro-legivel",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
-  "sha256": "5fcfbaa52a6d063e9126696c8f61889f513fbc04b56c1cf22e58e73f05a53ba8",
-  "versao_efetiva": "1.12.420",
-  "sequencia_efetiva": 526,
-  "proxima_versao_livre": "1.12.421",
-  "proxima_sequencia_livre": 527,
-  "impressao": "8b5fbc6411442e17db743f31e20e2da33ee8d8d5f079fac5cc486cafa00426f2"
+  "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+  "sha256": "d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad",
+  "versao_efetiva": "1.12.421",
+  "sequencia_efetiva": 527,
+  "proxima_versao_livre": "1.12.422",
+  "proxima_sequencia_livre": 528,
+  "impressao": "57db1cd9d7669841265010e471648fbf596355c73406edad38926d3ab8d1a965"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2306,10 +2306,10 @@
    "titulo": "Tema claro legível",
    "status": {
     "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); e torna legíveis as letras do tema claro (bloco novo ap-tema-claro-legivel-css, só cores); as outras três páginas saem iguais. 24.580.916 bytes, SHA-256 d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad. Gerador tools/gerar-421.cjs.",
-    "aprovado": "não: o Tiago pediu a retirada das fotos em 29/12/2026 e a correção do tema claro em 30/12/2026, e ainda não aprovou o resultado.",
-    "assinado": "não",
-    "publicado": "não",
-    "instalado": "não",
+    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 423 e publicar o site do aluno\", depois de receber as imagens de antes e depois, os testes e os limites. PR #423, merge 3d93108, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52654600225, pré-lançamento conteudo-52654600225-1, AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar-Assinado.agenda.json, 24.581.281 bytes, SHA-256 a45140f90f388de2aa896e0203b155585219e5919390cf2e90b7698d944b5d15; sem a assinatura, idêntico ao proposto.",
+    "publicado": "ainda não: o Tiago já autorizou publicar para os alunos; é o passo seguinte a este registro.",
+    "instalado": "não: ainda sem confirmação do Tiago.",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
@@ -2397,12 +2397,12 @@
     "vezes": 1
    },
    "home-refined-fidelity": {
-    "hash": "b3289fae49c4c2231c33339bc7a2763bd85c5278db2b24ec01630e37c5114e3a",
+    "hash": "fee98fdf53bf04a4ff4e02c16e20e71f93558bed356fd0eb62887fe3a6f320fb",
     "area": "geral",
     "vezes": 1
    },
    "home-gender-avatar-fix": {
-    "hash": "95bb85f7512f9630d1b69325769a73790a407f55c956b39b5d35d57b5ece6edd",
+    "hash": "578b82ac4d00442788c0f3e15cad986b17bba0d5427817bc64b2dbc8f2f4035b",
     "area": "geral",
     "vezes": 1
    },
@@ -3026,8 +3026,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-tema-claro-legivel-css": {
+    "hash": "f04c1d20d63b355d41d48774c4e0cc0f6d5f9eb7b68e55a0d836f890f167c951",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
+    "hash": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
     "area": "geral",
     "vezes": 1
    }
@@ -4208,12 +4213,20 @@
    {
     "hash": "b3289fae49c4c2231c33339bc7a2763bd85c5278db2b24ec01630e37c5114e3a",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "fee98fdf53bf04a4ff4e02c16e20e71f93558bed356fd0eb62887fe3a6f320fb",
+    "desde": "1.12.421"
    }
   ],
   "index.html|home-gender-avatar-fix": [
    {
     "hash": "95bb85f7512f9630d1b69325769a73790a407f55c956b39b5d35d57b5ece6edd",
     "desde": "1.12.273"
+   },
+   {
+    "hash": "578b82ac4d00442788c0f3e15cad986b17bba0d5427817bc64b2dbc8f2f4035b",
+    "desde": "1.12.421"
    }
   ],
   "index.html|profile-photo-custom-css": [
@@ -5174,6 +5187,10 @@
    {
     "hash": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
     "desde": "1.12.412"
+   },
+   {
+    "hash": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
+    "desde": "1.12.421"
    }
   ],
   "professor.html|ap-native-store": [
@@ -7336,6 +7353,12 @@
    {
     "hash": "30a1d0ac169ba4e97591c98cc260667ddaa1202fe710759457ab1a28ae7ca321",
     "desde": "1.12.418"
+   }
+  ],
+  "index.html|ap-tema-claro-legivel-css": [
+   {
+    "hash": "f04c1d20d63b355d41d48774c4e0cc0f6d5f9eb7b68e55a0d836f890f167c951",
+    "desde": "1.12.421"
    }
   ]
  },

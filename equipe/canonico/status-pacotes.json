@@ -1008,10 +1008,10 @@
     },
     "1.12.421": {
       "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); e torna legíveis as letras do tema claro (bloco novo ap-tema-claro-legivel-css, só cores); as outras três páginas saem iguais. 24.580.916 bytes, SHA-256 d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad. Gerador tools/gerar-421.cjs.",
-      "aprovado": "não: o Tiago pediu a retirada das fotos em 29/12/2026 e a correção do tema claro em 30/12/2026, e ainda não aprovou o resultado.",
-      "assinado": "não",
-      "publicado": "não",
-      "instalado": "não",
+      "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 423 e publicar o site do aluno\", depois de receber as imagens de antes e depois, os testes e os limites. PR #423, merge 3d93108, com as seis verificações do CI aprovadas.",
+      "assinado": "sim: execução 52654600225, pré-lançamento conteudo-52654600225-1, AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar-Assinado.agenda.json, 24.581.281 bytes, SHA-256 a45140f90f388de2aa896e0203b155585219e5919390cf2e90b7698d944b5d15; sem a assinatura, idêntico ao proposto.",
+      "publicado": "ainda não: o Tiago já autorizou publicar para os alunos; é o passo seguinte a este registro.",
+      "instalado": "não: ainda sem confirmação do Tiago.",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
