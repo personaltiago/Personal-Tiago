@@ -11,15 +11,15 @@
   "motivo": "1.12.421/527, assinada no pré-lançamento conteudo-52654600225-1 (SHA-256 a45140f9…944b5d15) e confirmada pelo Tiago por escrito: “instalei a 1.12.421, pode registrar como instalada”. Sem print. Não disse se usa o app em mais de um aparelho. O canônico anterior neste arquivo era a 1.12.418; a 1.12.421 leva inteiras a 1.12.419 e a 1.12.420. Em 30/12/2026 ele instalou por cima a correção professor-prazo-arquivados (PR #432): o app dele mostra 1.12.422/528, que é a 1.12.421 com essa correção, e não o pacote 1.12.422 dos alunos."
  },
  "referencia": {
-  "id": "pacote-1-12-425-seus-treinos-no-celular-novo",
+  "id": "pacote-1-12-426-pet-guardado-na-conta",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar.agenda.json",
-  "sha256": "8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c",
-  "versao_efetiva": "1.12.425",
-  "sequencia_efetiva": 531,
-  "proxima_versao_livre": "1.12.426",
-  "proxima_sequencia_livre": 532,
-  "impressao": "3e8094a64bb494f6768c79a7ecc4e25c342f13426ecff36cbf0d512e135c8778"
+  "arquivo": "AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar.agenda.json",
+  "sha256": "1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6",
+  "versao_efetiva": "1.12.426",
+  "sequencia_efetiva": 532,
+  "proxima_versao_livre": "1.12.427",
+  "proxima_sequencia_livre": 533,
+  "impressao": "fbaeb17edd17c264c6048a37809afdf793b9fddea0296b54a1c45ae7f9f2787e"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2398,8 +2398,8 @@
    "titulo": "Pet guardado na conta",
    "status": {
     "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.426/532 montado da referência 1.12.425/531. Bloco novo ap-pet-na-conta (index.html) e pet/atual na exclusão definitiva (ap-exclusao-aluno, as duas cópias iguais). 24.625.407 bytes, SHA-256 1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6. Gerador tools/gerar-426.cjs. Depende da regra nova usuarios/{uid}/pet/atual, que precisa ser publicada antes.",
-    "aprovado": "não: o Tiago autorizou preparar em 30/12/2026 e ainda não viu o resultado.",
-    "assinado": "não",
+    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 440 e mandar o passo a passo\", depois da imagem de antes e depois, dos testes, dos limites e da ordem. PR #440, merge a0d31aa, com as sete verificações do CI aprovadas. Não cobre publicar o site dos alunos.",
+    "assinado": "sim: execução 52778841406, pré-lançamento conteudo-52778841406-1, AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar-Assinado.agenda.json, 24.625.772 bytes, SHA-256 1c1b810e9f01cc86f23333ac852c53b52eddeda26292d7538eca9f05fa620080; sem a assinatura, idêntico ao proposto.",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
@@ -2409,7 +2409,7 @@
  "blocos": {
   "index.html": {
    "ap-exclusao-aluno": {
-    "hash": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
+    "hash": "ac45e290da8c2a03e4ae59421ecf3152024a032ebfa988c28117c86c3d271ed4",
     "area": "geral",
     "vezes": 1
    },
@@ -3143,15 +3143,20 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-pet-na-conta": {
+    "hash": "4e050b752e0438e43742090c5563a1a71e2cf2e729932267860ce32e3253f58e",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "d899388d5e19f373b9bde9ccf7079ab17d22a42e752158dde26f3bd2e2297349",
+    "hash": "5a346f2e937552619bb0fa06b1e9422008789765a394b229a39993fc847b7405",
     "area": "geral",
     "vezes": 1
    }
   },
   "professor.html": {
    "ap-exclusao-aluno": {
-    "hash": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
+    "hash": "ac45e290da8c2a03e4ae59421ecf3152024a032ebfa988c28117c86c3d271ed4",
     "area": "geral",
     "vezes": 1
    },
@@ -5315,6 +5320,10 @@
    {
     "hash": "d899388d5e19f373b9bde9ccf7079ab17d22a42e752158dde26f3bd2e2297349",
     "desde": "1.12.425"
+   },
+   {
+    "hash": "5a346f2e937552619bb0fa06b1e9422008789765a394b229a39993fc847b7405",
+    "desde": "1.12.426"
    }
   ],
   "professor.html|ap-native-store": [
@@ -7373,6 +7382,10 @@
    {
     "hash": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
     "desde": "1.12.360"
+   },
+   {
+    "hash": "ac45e290da8c2a03e4ae59421ecf3152024a032ebfa988c28117c86c3d271ed4",
+    "desde": "1.12.426"
    }
   ],
   "index.html|ap-exclusao-aluno-aluno": [
@@ -7385,6 +7398,10 @@
    {
     "hash": "ba29154c4dcd6199ccdcb7a2f73c6eb6379f11d0ee02b65dde7abaa02e6c038f",
     "desde": "1.12.360"
+   },
+   {
+    "hash": "ac45e290da8c2a03e4ae59421ecf3152024a032ebfa988c28117c86c3d271ed4",
+    "desde": "1.12.426"
    }
   ],
   "professor.html|ap-exclusao-aluno-ui": [
@@ -7515,6 +7532,12 @@
    {
     "hash": "315c4eb934556d496514f2164af3defd992d8f8ba24ce70eae5d95ec62c03339",
     "desde": "1.12.425"
+   }
+  ],
+  "index.html|ap-pet-na-conta": [
+   {
+    "hash": "4e050b752e0438e43742090c5563a1a71e2cf2e729932267860ce32e3253f58e",
+    "desde": "1.12.426"
    }
   ]
  },

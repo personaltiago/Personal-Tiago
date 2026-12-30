@@ -1,8 +1,11 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · Pet guardado na conta do aluno (1.12.426/532, proposta)
+## 30/12/2026 (Claude) · Pet guardado na conta do aluno (1.12.426/532, assinada; regra no ar; site ainda não publicado)
 
-- **Pedido:** “pode preparar o salvamento do pet na conta”, em resposta à pergunta que citava a regra nova do Firebase e nada publicado. Mexe em pet, dados de alunos e Firebase com pedido específico. **Nada foi mesclado, assinado nem publicado.**
+- **Mesclada e assinada em 30/12/2026:** #440 (merge `a0d31aa`), com as sete verificações do CI aprovadas; execução 52778841406, `conteudo-52778841406-1`, 24.625.772 bytes, SHA-256 `1c1b810e9f01cc86f23333ac852c53b52eddeda26292d7538eca9f05fa620080`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.426/532; a próxima livre é 1.12.427/533.
+- **Aprovação, 30/12/2026:** “pode mesclar o 440 e mandar o passo a passo”. Não cobre publicar o site dos alunos.
+- **Regra publicada pelo Tiago em 30/12/2026, 12:00** (print do Cloud Shell: `released rules firestore.rules to cloud.firestore`, `Deploy complete!`), com o `firestore.rules` do merge `a0d31aa`. A primeira tentativa, com `git clone --sparse`, falhou sem publicar nada: esse modo baixa também os pacotes da raiz (2,2 GB) e não coube no Cloud Shell. Funcionou baixar só `publicar-regras.sh`, `firebase.json` e `firestore.rules` com `curl` em `/tmp`, com `npm_config_cache=/tmp/npm`. Falta conferir a gravação do pet com uma conta real.
+- **Pedido:** “pode preparar o salvamento do pet na conta”, em resposta à pergunta que citava a regra nova do Firebase e nada publicado. Mexe em pet, dados de alunos e Firebase com pedido específico.
 - **Defeito:** nível, moedas, roupas e compras do pet só existiam no aparelho. Provado na 1.12.425: o celular novo abre com o convite para criar um pet.
 - **O que faz:** bloco novo `ap-pet-na-conta` (index.html). Guarda o pet em `usuarios/{uid}/pet/atual`, com a conta do próprio aluno, e traz de volta em outro aparelho. Leva também a escolha de mostrar ou ocultar.
 - **Dois aparelhos:** as mudanças de cada um se somam. Treino pontua uma vez, no limite da meta da semana; a mesma peça comprada nos dois é paga uma vez; nome e roupa ficam com a escolha mais recente. Um pet vazio não substitui o verdadeiro.
