@@ -26,7 +26,7 @@ Passo a passo para o Tiago, quando um aluno pede pelo Perfil → “Excluir cont
 | **Login (e-mail) no Firebase Authentication** | **fica**; passo 6 |
 | **Arquivos de backup já salvos** | **ficam, com os dados do aluno dentro**; o app só impede que ele volte ao restaurar |
 | **WhatsApp, galeria e arquivos exportados** | **ficam**; passo 7 |
-| Servidor antigo do ChatGPT | não é tocado; o que ainda existe lá não foi conferido |
+| Servidor antigo do ChatGPT | apagado pelo Tiago em 30/12/2026; ainda há lá um projeto de anamnese e um de avaliação, não conferidos |
 
 Perfil de avaliação com o mesmo nome, mas sem ligação com o aluno, também fica: o app avisa.
 
