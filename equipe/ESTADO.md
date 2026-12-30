@@ -1,7 +1,22 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · App do aluno: login que rola e janela da foto arrumada (1.12.423/529, assinada; aprovada pelo Tiago para os alunos)
+## 30/12/2026 (Claude) · App do professor: apagar fotos e avaliações de quem passou de um mês em Arquivados (correção por área, rascunho)
 
+- **Pedido:** “pode preparar o aviso com botão”. A regra de um mês já era do Tiago e está na política publicada; nenhum código avisava. Toca em dados de alunos, com pedido específico. **Não cobre** mesclar, assinar nem instalar.
+- **O que faz:** em Alunos → Arquivados, um quadro lista quem passou do prazo e ainda tem ficha de avaliação, com **Apagar**. Ele confere e confirma aluno por aluno; nada é apagado sozinho. O Painel mostra um aviso só quando há alguém.
+- **Prazo:** um mês no calendário desde `archivedAt`, dia local, limitado ao fim do mês (31/01 → 28/02); o último dia ainda está no prazo. É calculado na hora: reativar cancela, arquivar de novo recomeça. Sem data de arquivamento, o botão só libera depois de ele marcar que já passou de um mês.
+- **Apaga:** a ficha inteira em Avaliações (medidas, fotos e observação), neste aparelho, na cópia atual e na anterior da conta. **Fica:** cadastro, foto de perfil, treinos, cargas, agenda, pagamentos e comprovantes. O resumo que o aluno via já sai da área dele ao arquivar.
+- **Não volta:** usa as marcas de excluído do app (`APExclusoes`), que valem para outro aparelho e para backup antigo. Um backup antigo pode trazer a ficha vazia, com nome, telefone e observação; o quadro mostra esse aluno de novo.
+- **Travas:** antes de apagar, sincroniza e confere que a conta e o aparelho estão iguais. Sem internet, sem resposta da conta, com conflito, backup em andamento ou aluno reativado em outro aparelho, recusa e nada é apagado. Se a internet cair depois, a sincronização seguinte leva a exclusão.
+- **Só pelo nome:** ficha com o mesmo nome e sem ligação com o aluno não é apagada; aparece com **Conferir**, que abre Avaliações.
+- **Não alcança:** backups já baixados, galeria, WhatsApp e aparelho que nunca mais sincronizar.
+- **Arquivo:** `AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json`, 49.816 bytes, SHA-256 `0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e`, de `tools/prazo-arquivados/`. Só o fim de `ap-student-archive` e `ap-student-archive-css`; o que já existia fica igual, byte a byte. **Dependências:** `APExclusoes`, `APTeacherSync`, `APStudentDeletion` e `APTrocaTreino`, que não mudam. Sem regra do Firebase, sem APK novo.
+- **Testes (alunos inventados, simulados; nenhum em aparelho nem na conta real):** `prazo-arquivados`, 38 de 38, com sincronização e backup reais do app e segundo aparelho; `mecanismo/rodar.py` com o instalador real sobre a 1.12.421 e a 1.12.423. Obrigatórios: ver o PR. Mudou uma linha da bancada `backup-base-sincronizacao-383`, só de teste.
+- **Instalar** (depois de assinada): backup → Mais → Atualizações → escolher o arquivo assinado. Sobre a 1.12.421 o app passa a mostrar 1.12.422, que não é o pacote 1.12.422 dos alunos. **Reverter:** desinstalar a correção em Atualizações; isso não traz de volta o que já foi apagado.
+
+## 30/12/2026 (Claude) · App do aluno: login que rola e janela da foto arrumada (1.12.423/529, publicada para os alunos)
+
+- **Publicada em 30/12/2026, 06:20 (Cuiabá):** execução 52729580699, páginas no ar iguais, byte a byte, às do pacote assinado. App de professor: não precisa instalar; o canônico segue a 1.12.421.
 - **Aprovação, 30/12/2026:** “pode mesclar o 430 e publicar o site do aluno”, depois da imagem de antes e depois. Não cobre APK.
 - **Mesclada e assinada em 30/12/2026:** #430 (merge `e585d41`), com as seis verificações do CI aprovadas; execução 52728393828, `conteudo-52728393828-1`, 24.589.296 bytes, SHA-256 `90c4b871e1df09aba2fae12a103eaafcc34f553b4bbac2b17e12593357a9fb0e`. Sem a assinatura, idêntico ao arquivo da raiz. **Passa a ser a referência:** 1.12.423/529; a próxima livre é 1.12.424/530.
 - **Origem:** procura por telas travadas, pedida pelo Tiago depois da Personalização: 55 telas e janelas em 360x640 e 320x568 e com a letra grande, mais cadastro e “Excluir conta”, com toque simulado na 1.12.422. Só o login estava preso. **Não abertas na procura:** a tela do pet e a de recortar a foto. **Autorização:** “pode destravar o login e arrumar a janela da foto”.

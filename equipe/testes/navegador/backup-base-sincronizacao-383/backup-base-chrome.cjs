@@ -43,7 +43,7 @@ function preparo({T, BANCO}) {
   // A ponte (ap-servidor-firebase) troca window.fetch e atende /api/teacher-agenda falando com o Firestore. Aqui a conta é o
   // servidor fictício do teste: só esse endereço passa direto para a rede do Chromium (interceptada); o resto continua na ponte.
   // O caminho ponte -> Firestore é testado no emulador (firebase/security/test/backup-restauracao.test.cjs).
-  const rede = window.fetch; let ponte = rede;
+  const rede = window.fetch; let ponte = rede; window.__fetchOriginal = rede; // para testes que atendem o Firestore no próprio teste
   Object.defineProperty(window, 'fetch', {configurable: true, get: () => (input, init) => {
     const u = typeof input === 'string' ? input : input?.url || String(input);
     return (u.includes('/api/teacher-agenda') ? rede : ponte).call(window, input, init); }, set: f => { ponte = f; }});
