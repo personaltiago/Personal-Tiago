@@ -8,18 +8,18 @@
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.421/527, assinada no pré-lançamento conteudo-52654600225-1 (SHA-256 a45140f9…944b5d15) e confirmada pelo Tiago por escrito: “instalei a 1.12.421, pode registrar como instalada”. Sem print. Não disse se usa o app em mais de um aparelho. O canônico anterior neste arquivo era a 1.12.418; a 1.12.421 leva inteiras a 1.12.419 e a 1.12.420."
+  "motivo": "1.12.421/527, assinada no pré-lançamento conteudo-52654600225-1 (SHA-256 a45140f9…944b5d15) e confirmada pelo Tiago por escrito: “instalei a 1.12.421, pode registrar como instalada”. Sem print. Não disse se usa o app em mais de um aparelho. O canônico anterior neste arquivo era a 1.12.418; a 1.12.421 leva inteiras a 1.12.419 e a 1.12.420. Em 30/12/2026 ele instalou por cima a correção professor-prazo-arquivados (PR #432): o app dele mostra 1.12.422/528, que é a 1.12.421 com essa correção, e não o pacote 1.12.422 dos alunos."
  },
  "referencia": {
-  "id": "pacote-1-12-423-login-e-foto-de-perfil",
+  "id": "complemento-professor-prazo-arquivados",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json",
-  "sha256": "7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb",
-  "versao_efetiva": "1.12.423",
-  "sequencia_efetiva": 529,
-  "proxima_versao_livre": "1.12.424",
-  "proxima_sequencia_livre": 530,
-  "impressao": "abb02a8500bee6e1d1d2d8789837457a9198eb5a71fe341662b2d2c96099ff5b"
+  "arquivo": "AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json",
+  "sha256": "0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e",
+  "versao_efetiva": "1.12.424",
+  "sequencia_efetiva": 530,
+  "proxima_versao_livre": "1.12.425",
+  "proxima_sequencia_livre": 531,
+  "impressao": "c62eadf39377a34cf8b7bb189d4708f7672544899470d05349b79184d2654b5b"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2349,6 +2349,25 @@
     "instalado": "não: a correção é só do aluno; não precisa instalar no app de professor.",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.424",
+   "sequencia": 530,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.423 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json",
+   "sha256": "0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e",
+   "origem": "main",
+   "base": "1.12.423",
+   "titulo": "Arquivados: apagar fotos e avaliações depois de um mês",
+   "status": {
+    "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-prazo-arquivados 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.423/529; instala também sobre a 1.12.421, porque os dois blocos são iguais nela. Muda só professor.html (ap-student-archive-css: antes c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b, depois cf40eadf91f69107f43d27e1c6af060c000bbf486fe4936cf545aed6b0120b3d; ap-student-archive: antes a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030, depois c69ff5eb8341c94c9c96c7ea1c1b4105dd90feb24095efdebc53219bd308d5ad). 49.816 bytes, SHA-256 0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e. Gerador tools/prazo-arquivados/gerar.cjs.",
+    "aprovado": "sim: Tiago, 30/12/2026 (\"Ok\"), em resposta ao pedido para mesclar o PR 432, com as telas, os testes e os limites. PR #432, merge 2446ef6, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52737428089, pré-lançamento conteudo-52737428089-1, 50.181 bytes, SHA-256 78c9848c18112bd313ff13f5961a0024e0647881b5dc1ef8aad0976f73b32982; sem a assinatura, idêntico ao proposto.",
+    "publicado": "não se aplica: só o app do professor.",
+    "instalado": "sim: Tiago, 30/12/2026, por escrito: \"instalei a 1.12.422, pode registrar como instalada\". Sem print. Sobre a 1.12.421: o app mostra 1.12.422, que não é o pacote 1.12.422 dos alunos.",
+    "validado": "não: ele ainda não disse se abriu o quadro em Arquivados nem se apagou algo. Testes automáticos e simulados."
+   }
   }
  ],
  "blocos": {
@@ -3306,7 +3325,7 @@
     "vezes": 1
    },
    "ap-student-archive-css": {
-    "hash": "c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b",
+    "hash": "cf40eadf91f69107f43d27e1c6af060c000bbf486fe4936cf545aed6b0120b3d",
     "area": "professor",
     "vezes": 1
    },
@@ -3581,7 +3600,7 @@
     "vezes": 1
    },
    "ap-student-archive": {
-    "hash": "a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030",
+    "hash": "c69ff5eb8341c94c9c96c7ea1c1b4105dd90feb24095efdebc53219bd308d5ad",
     "area": "professor",
     "vezes": 1
    },
@@ -5525,6 +5544,10 @@
    {
     "hash": "c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b",
     "desde": "Professor-Troca-Treino-Aviso-Para-Revisar"
+   },
+   {
+    "hash": "cf40eadf91f69107f43d27e1c6af060c000bbf486fe4936cf545aed6b0120b3d",
+    "desde": "Professor-Prazo-Arquivados-Para-Revisar"
    }
   ],
   "professor.html|ap-teacher-appearance-css": [
@@ -5925,6 +5948,10 @@
    {
     "hash": "a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030",
     "desde": "Professor-Troca-Treino-Aviso-Para-Revisar"
+   },
+   {
+    "hash": "c69ff5eb8341c94c9c96c7ea1c1b4105dd90feb24095efdebc53219bd308d5ad",
+    "desde": "Professor-Prazo-Arquivados-Para-Revisar"
    }
   ],
   "professor.html|ap-teacher-appearance": [
@@ -11679,6 +11706,33 @@
    "depende_de": [
     "pacote-1-12-422-personalizacao-destravada-e-letras-legiveis"
    ]
+  },
+  {
+   "id": "complemento-professor-prazo-arquivados",
+   "titulo": "Arquivados: apagar fotos e avaliações depois de um mês",
+   "tipo": "complemento",
+   "versao": "1.12.424",
+   "sequencia": 530,
+   "arquivo": "AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-archive-css",
+     "area": "professor",
+     "antes": "c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b",
+     "depois": "cf40eadf91f69107f43d27e1c6af060c000bbf486fe4936cf545aed6b0120b3d"
+    },
+    {
+     "pagina": "professor.html",
+     "id": "ap-student-archive",
+     "area": "professor",
+     "antes": "a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030",
+     "depois": "c69ff5eb8341c94c9c96c7ea1c1b4105dd90feb24095efdebc53219bd308d5ad"
+    }
+   ],
+   "depende_de": [
+    "complemento-professor-troca-treino-aviso"
+   ]
   }
  ],
  "correcoes": [
@@ -12161,7 +12215,7 @@
      "area": "professor",
      "antes": "7c3f85d93ad38b0549d8c7d2b03295d45023218ba23c3ce929865680c555ebf2",
      "depois": "c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     },
     {
      "pagina": "professor.html",
@@ -12169,10 +12223,10 @@
      "area": "professor",
      "antes": "4d342d3c334a10860956b4e06a1854c5dd26e730564a29a2fd16757620694ba7",
      "depois": "a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-agenda-horario-ocupado-pagamento",
@@ -12257,7 +12311,7 @@
      "area": "professor",
      "antes": "c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b",
      "depois": "cf40eadf91f69107f43d27e1c6af060c000bbf486fe4936cf545aed6b0120b3d",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     },
     {
      "pagina": "professor.html",
@@ -12265,10 +12319,10 @@
      "area": "professor",
      "antes": "a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030",
      "depois": "c69ff5eb8341c94c9c96c7ea1c1b4105dd90feb24095efdebc53219bd308d5ad",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

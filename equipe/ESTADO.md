@@ -1,8 +1,10 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · App do professor: apagar fotos e avaliações de quem passou de um mês em Arquivados (correção por área, rascunho)
+## 30/12/2026 (Claude) · App do professor: apagar fotos e avaliações de quem passou de um mês em Arquivados (correção por área, assinada e instalada pelo Tiago)
 
-- **Pedido:** “pode preparar o aviso com botão”. A regra de um mês já era do Tiago e está na política publicada; nenhum código avisava. Toca em dados de alunos, com pedido específico. **Não cobre** mesclar, assinar nem instalar.
+- **Instalada em 30/12/2026**, por escrito: “instalei a 1.12.422, pode registrar como instalada”. Sem print. O app dele mostra 1.12.422/528, que é a 1.12.421 com esta correção, **não** o pacote 1.12.422 dos alunos. Uso no aparelho ainda não confirmado.
+- **Mesclada e assinada em 30/12/2026:** #432 (merge `2446ef6`), com as seis verificações do CI aprovadas; execução 52737428089, `conteudo-52737428089-1`, 50.181 bytes, SHA-256 `78c9848c18112bd313ff13f5961a0024e0647881b5dc1ef8aad0976f73b32982`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.424/530; a próxima livre é 1.12.425/531.
+- **Pedido:** “pode preparar o aviso com botão”. A regra de um mês já era do Tiago e está na política publicada; nenhum código avisava. Toca em dados de alunos, com pedido específico. Mesclar e assinar: “Ok”, depois das telas, dos testes e dos limites.
 - **O que faz:** em Alunos → Arquivados, um quadro lista quem passou do prazo e ainda tem ficha de avaliação, com **Apagar**. Ele confere e confirma aluno por aluno; nada é apagado sozinho. O Painel mostra um aviso só quando há alguém.
 - **Prazo:** um mês no calendário desde `archivedAt`, dia local, limitado ao fim do mês (31/01 → 28/02); o último dia ainda está no prazo. É calculado na hora: reativar cancela, arquivar de novo recomeça. Sem data de arquivamento, o botão só libera depois de ele marcar que já passou de um mês.
 - **Apaga:** a ficha inteira em Avaliações (medidas, fotos e observação), neste aparelho, na cópia atual e na anterior da conta. **Fica:** cadastro, foto de perfil, treinos, cargas, agenda, pagamentos e comprovantes. O resumo que o aluno via já sai da área dele ao arquivar.
@@ -12,7 +14,7 @@
 - **Não alcança:** backups já baixados, galeria, WhatsApp e aparelho que nunca mais sincronizar.
 - **Arquivo:** `AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json`, 49.816 bytes, SHA-256 `0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e`, de `tools/prazo-arquivados/`. Só o fim de `ap-student-archive` e `ap-student-archive-css`; o que já existia fica igual, byte a byte. **Dependências:** `APExclusoes`, `APTeacherSync`, `APStudentDeletion` e `APTrocaTreino`, que não mudam. Sem regra do Firebase, sem APK novo.
 - **Testes (alunos inventados, simulados; nenhum em aparelho nem na conta real):** `prazo-arquivados`, 38 de 38, com sincronização e backup reais do app e segundo aparelho; `mecanismo/rodar.py` com o instalador real sobre a 1.12.421 e a 1.12.423. Obrigatórios: ver o PR. `exclusoes-386` aprovada, com o pacote dela trazido do histórico.
-- **Instalar** (depois de assinada): backup → Mais → Atualizações → escolher o arquivo assinado. Sobre a 1.12.421 o app passa a mostrar 1.12.422, que não é o pacote 1.12.422 dos alunos. **Reverter:** desinstalar a correção em Atualizações; isso não traz de volta o que já foi apagado.
+- **Instalar** (depois de assinada): backup → Mais → Atualizações → “Importar pacote completo” (“Atualizações por área” recusa este formato). Sobre a 1.12.421 o app passa a mostrar 1.12.422, que não é o pacote 1.12.422 dos alunos. **Reverter:** desinstalar a correção em Atualizações; isso não traz de volta o que já foi apagado.
 
 ## 30/12/2026 (Claude) · App do aluno: login que rola e janela da foto arrumada (1.12.423/529, publicada para os alunos)
 
