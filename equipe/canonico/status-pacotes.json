@@ -1007,8 +1007,8 @@
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
     },
     "1.12.421": {
-      "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); as outras três páginas saem iguais. 24.574.609 bytes, SHA-256 c788f09661427b8c3ce07e49916e3f14ac8560c628626e600c144c0226ecdb8f. Gerador tools/gerar-421.cjs.",
-      "aprovado": "não: o Tiago pediu a retirada em 29/12/2026 e ainda não viu o resultado.",
+      "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); e torna legíveis as letras do tema claro (bloco novo ap-tema-claro-legivel-css, só cores); as outras três páginas saem iguais. 24.580.916 bytes, SHA-256 d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad. Gerador tools/gerar-421.cjs.",
+      "aprovado": "não: o Tiago pediu a retirada das fotos em 29/12/2026 e a correção do tema claro em 30/12/2026, e ainda não aprovou o resultado.",
       "assinado": "não",
       "publicado": "não",
       "instalado": "não",

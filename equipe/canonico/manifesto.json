@@ -129,7 +129,7 @@
   "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.419-Pet-Com-Som-Para-Revisar.agenda.json",
   "AgendaPersonal-1.12.420-Avaliar-Treino-Obrigatorio-Para-Revisar.agenda.json",
-  "AgendaPersonal-1.12.421-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+  "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
   "AgendaPersonal-Agenda-Horario-Ocupado-Pagamento-Para-Revisar.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo-Assinado.agenda.json",
   "AgendaPersonal-Apagar-Exercicio-do-Catalogo.agenda.json",
@@ -2300,13 +2300,13 @@
    "tipo": "pacote-completo",
    "versao": "1.12.421",
    "sequencia": 527,
-   "arquivo": "AgendaPersonal-1.12.421-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
-   "sha256": "c788f09661427b8c3ce07e49916e3f14ac8560c628626e600c144c0226ecdb8f",
+   "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+   "sha256": "d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad",
    "origem": "main",
-   "titulo": "Sem as fotos antigas",
+   "titulo": "Tema claro legível",
    "status": {
-    "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); as outras três páginas saem iguais. 24.574.609 bytes, SHA-256 c788f09661427b8c3ce07e49916e3f14ac8560c628626e600c144c0226ecdb8f. Gerador tools/gerar-421.cjs.",
-    "aprovado": "não: o Tiago pediu a retirada em 29/12/2026 e ainda não viu o resultado.",
+    "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); e torna legíveis as letras do tema claro (bloco novo ap-tema-claro-legivel-css, só cores); as outras três páginas saem iguais. 24.580.916 bytes, SHA-256 d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad. Gerador tools/gerar-421.cjs.",
+    "aprovado": "não: o Tiago pediu a retirada das fotos em 29/12/2026 e a correção do tema claro em 30/12/2026, e ainda não aprovou o resultado.",
     "assinado": "não",
     "publicado": "não",
     "instalado": "não",
@@ -11477,12 +11477,12 @@
    ]
   },
   {
-   "id": "pacote-1-12-421-sem-as-fotos-antigas",
-   "titulo": "Sem as fotos antigas",
+   "id": "pacote-1-12-421-tema-claro-legivel",
+   "titulo": "Tema claro legível",
    "tipo": "pacote-completo",
    "versao": "1.12.421",
    "sequencia": 527,
-   "arquivo": "AgendaPersonal-1.12.421-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+   "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
    "blocos": [
     {
      "pagina": "index.html",
@@ -11500,10 +11500,17 @@
     },
     {
      "pagina": "index.html",
+     "id": "ap-tema-claro-legivel-css",
+     "area": "geral",
+     "antes": null,
+     "depois": "f04c1d20d63b355d41d48774c4e0cc0f6d5f9eb7b68e55a0d836f890f167c951"
+    },
+    {
+     "pagina": "index.html",
      "id": "#fora-dos-blocos",
      "area": "geral",
      "antes": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
-     "depois": "8dea8510d3f99bc32d028c2e6a273426fd361057c0686b95ba632699531aa949"
+     "depois": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37"
     }
    ],
    "depende_de": [

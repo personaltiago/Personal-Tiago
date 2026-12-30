@@ -46,14 +46,16 @@ async function percorre(br, dir, genero, plans, claro) {
 }
 
 (async () => {
-  const velho = site(VELHO), novo = site(NOVO), br = await chromium.launch({args: ['--no-sandbox']}), tam = d => fs.statSync(path.join(d, 'index.html')).size, indice = d => L.lerJson(path.join(d, 'versao.json')).indice;
+  const velho = site(VELHO), novo = site(NOVO), novoClaro = site(NOVO), br = await chromium.launch({args: ['--no-sandbox']}), tam = d => fs.statSync(path.join(d, 'index.html')).size, indice = d => L.lerJson(path.join(d, 'versao.json')).indice;
+  // As cores do tema claro também mudam na 1.12.421 (tema-claro-421). Nos casos do claro, só o bloco delas sai da cópia, para medir a retirada das fotos sozinha.
+  { const f = path.join(novoClaro, 'index.html'), h = fs.readFileSync(f, 'utf8'), sem = h.replace(/<style id="ap-tema-claro-legivel-css">[\s\S]*?<\/style>/, ''); ver('o bloco do tema claro foi separado para este teste', sem.length < h.length); fs.writeFileSync(f, sem); }
   ver('a página do aluno fica pelo menos 500 KB menor', tam(velho) - tam(novo) > 500000, tam(velho) - tam(novo)); ver('o site avisa os alunos da versão nova', indice(velho) !== indice(novo));
   // Caixa da diferença entre duas telas, ou null. Os pontos são lidos num canvas do próprio navegador.
   const mesa = await br.newPage(), compara = (a, b) => mesa.evaluate(async ([a, b]) => { const le = async s => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const c = new OffscreenCanvas(i.width, i.height), g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height); };
     const x = await le(a), y = await le(b); let c = null; for (let k = 0; k < x.data.length; k++) if (Math.abs(x.data[k] - y.data[k]) > 2) { const p = k >> 2, u = p % x.width, v = p / x.width | 0; c = c ? [Math.min(c[0], u), Math.min(c[1], v), Math.max(c[2], u), Math.max(c[3], v)] : [u, v, u, v]; } return c; }, [a.toString('base64'), b.toString('base64')]);
   const casos = []; for (const g of ['Feminino', 'Masculino']) for (const f of Object.keys(FICHAS)) for (const claro of [false, true]) casos.push([g, f, claro]);
   await Promise.all([0, 1, 2].map(async k => { for (let i = k; i < casos.length; i += 3) {
-    const [g, f, claro] = casos[i], nome = g + ', ' + f + ', ' + (claro ? 'claro' : 'escuro'), a = await percorre(br, velho, g, FICHAS[f], claro), b = await percorre(br, novo, g, FICHAS[f], claro);
+    const [g, f, claro] = casos[i], nome = g + ', ' + f + ', ' + (claro ? 'claro' : 'escuro'), a = await percorre(br, velho, g, FICHAS[f], claro), b = await percorre(br, claro ? novoClaro : novo, g, FICHAS[f], claro);
     const nomes = Object.keys(a.telas), diferentes = []; let retrato = false;
     for (const n of nomes) { if (a.telas[n].equals(b.telas[n])) continue; const c = await compara(a.telas[n], b.telas[n]); if (!c) continue; if (claro && n === 'inicio' && c[0] >= 316 && c[1] >= 24 && c[2] <= 368 && c[3] <= 76) retrato = true; else diferentes.push(n + ' ' + c); }
     if (claro) ver(nome + ': trocar o tema não põe mais um rosto de banco no retrato', retrato);
@@ -64,6 +66,6 @@ async function percorre(br, dir, genero, plans, claro) {
   // Controle: a comparação enxerga uma foto que falta. Sem o fundo da entrada, que está em uso, a tela tem de sair diferente.
   { const f = path.join(novo, 'index.html'), h = fs.readFileSync(f, 'utf8'), furado = h.replace(/(\.hero\{[^}]*)url\("data:image\/jpeg;base64,[^"]*"\)/, '$1none'); ver('controle: o fundo da entrada foi tirado de propósito', furado.length < h.length - 100000);
     const x = await pagina(br, velho); await x.page.waitForTimeout(800); const antes = await x.page.screenshot(); await x.ctx.close(); fs.writeFileSync(f, furado); const y = await pagina(br, novo); await y.page.waitForTimeout(800); const depois = await y.page.screenshot(); await y.ctx.close(); ver('controle: a comparação acusa a falta', !!(await compara(antes, depois))); }
-  await br.close(); for (const d of [velho, novo]) fs.rmSync(d, {recursive: true});
+  await br.close(); for (const d of [velho, novo, novoClaro]) fs.rmSync(d, {recursive: true});
   console.log((falhas ? 'REPROVADO: ' + falhas + ' de ' : 'APROVADO: ' + total + '/') + total); process.exit(falhas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

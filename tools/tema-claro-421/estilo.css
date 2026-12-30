@@ -1,0 +1,60 @@
+
+/* 1.12.421: tema claro do aluno. Só cores, e só dentro das classes do tema claro: o tema escuro não é alcançado por nenhuma regra daqui.
+   Textos feitos para fundo escuro que ficaram sobre fundo claro (ou o contrário) e o menu de baixo, que só era claro no Início e nos Treinos. */
+/* menu de baixo, nas cores que o Início e os Treinos já usam */
+.ex-light .ex-nav,#historyScreen.ev-light .ev-bottom-nav,#agendaScreen.ag-light .ag-nav,#assessmentsScreen.ass-light .ass-nav,#profileScreen.profile-light .profile-nav,#paymentsScreen.pay-light .pay-nav{background:#fff;border-top-color:#c6d0da}
+.ex-light .ex-nav button:not(.selected),#historyScreen.ev-light .ev-bottom-nav button:not(.selected),#agendaScreen.ag-light .ag-nav button:not(.selected),#assessmentsScreen.ass-light .ass-nav button:not(.selected),#profileScreen.profile-light .profile-nav button:not(.selected),#paymentsScreen.pay-light .pay-nav button:not(.selected){color:#566374}
+/* aba escolhida: a cor do aluno, escurecida quando é clara demais para o menu branco (amarelo, ciano, verde) */
+.student-home.light .home-nav button.selected{color:oklch(from var(--home-accent) min(l,.53) c h)}
+#workoutsScreen.ws-light .ws-nav button.selected{color:oklch(from var(--ws-accent) min(l,.53) c h)}
+#exerciseScreen.ex-light .ex-nav button.selected{color:oklch(from var(--ex-accent) min(l,.53) c h)}
+#historyScreen.ev-light .ev-bottom-nav button.selected{color:oklch(from var(--history-accent) min(l,.53) c h)}
+#agendaScreen.ag-light .ag-nav button.selected{color:oklch(from var(--ag-accent) min(l,.53) c h)}
+#assessmentsScreen.ass-light .ass-nav button.selected{color:oklch(from var(--ass-accent) min(l,.53) c h)}
+#profileScreen.profile-light .profile-nav button.selected{color:oklch(from var(--prof-accent) min(l,.53) c h)}
+#paymentsScreen.pay-light .pay-nav button.selected{color:oklch(from var(--pay-accent) min(l,.53) c h)}
+/* Início: o cartão do dia continua escuro, com a capa do vídeo; o próximo treino é claro */
+.student-home.light .home-today-facts>span,.student-home.light .home-today-facts b{color:#fff}
+.student-home.light .home-next-text>span>span,.student-home.light .home-next-workout .home-chevron{color:#526071}
+/* Treinos */
+#workoutsScreen.ws-light .ap-workout-plan{color:#2f3d4c}
+#workoutsScreen.ws-light .ws-card-facts{color:#4b5867}
+/* Ficha e exercício */
+#exerciseScreen.ex-light .ex-header-duration,#exerciseScreen.ex-light .ex-page-step,#exerciseScreen.ex-light .ex-page-step button,#exerciseScreen.ex-light .ex-page-step span,#exerciseScreen.ex-light .ex-facts #exPrescription,#exerciseScreen.ex-light .ex-progress-strip,#exerciseScreen.ex-light .ex-list-instruction{color:#38495c}
+#exerciseScreen.ex-light .flow-rest,#exerciseScreen.ex-light .flow-list-hint,#exerciseScreen.ex-light .flow-muscle-title small,#exerciseScreen.ex-light .flow-item-arrow{color:#526071}
+#exerciseScreen.ex-light .ex-biset-head strong{color:#fff}
+#exerciseScreen.ex-light .ex-biset-step{color:#fff;border-color:var(--ex-accent);background:color-mix(in srgb,var(--ex-accent) 38%,#0b1720)}
+#exerciseScreen.ex-light .flow-state.active{background:#fff}
+#exerciseScreen.ex-light .ex-tech-card small,#exerciseScreen.ex-light .ex-tech-card .ex-tech-icon,#exerciseScreen.ex-light .ex-tech-card .ex-tech-body{color:#465666}
+/* bi-set */
+#exerciseScreen.ex-light .flow-biset-link{color:#526071}
+#exerciseScreen.ex-light .ex-biset-note b{color:#fff}
+#exerciseScreen.ex-light .ex-pair-count,#exerciseScreen.ex-light .ex-pair-finish-hint{color:#465666}
+#exerciseScreen.ex-light .ex-pair-count.completed{color:#08614a;border-color:#4ba98b;background:#e3f6ef}
+#exerciseScreen.ex-light .ex-pair-weight{border-color:#b9c6d2}
+#exerciseScreen.ex-light .ex-pair-weight .ex-load-head{background:#eef3f8}
+.ex-light .ex-num{background:#dce5ee;border-color:#b9c6d2}
+.ex-light .ex-reps{background:#fff;border-color:#b9c6d2;color:#172839}
+.ex-light .ex-reps small{opacity:.8}
+.ex-light .ex-check:not(.checked){border-color:#76869a}
+/* botão do descanso: só a cor; o texto, a hora de ligar e o que ele faz são do código do treino */
+.ex-light .ex-rest-button:not(.running){background:#fff}
+.ex-light .ex-rest-button:not(.running) #exRestText{color:#172839}
+.ex-light .ex-rest-button.running #exRestText{color:#fff}
+.ex-light .ex-rest-button:disabled{opacity:1!important;background:#e8edf3;border-color:#a9b6c4;color:#526071}
+.ex-light .ex-rest-button:disabled #exRestText{color:#465666}
+/* Evolução */
+#historyScreen.ev-light .ev-chart-badge .ev-badge-note,#historyScreen.ev-light .ev-metric .ev-metric-desc,#historyScreen.ev-light .ev-disclaimer,#historyScreen.ev-light .ev-empty-chart,#historyScreen.ev-light .ev-ex-row-arrow,#historyScreen.ev-light .ev-detail-header small,#historyScreen.ev-light .ev-detail-stats span{color:#526071}
+#historyScreen.ev-light .ev-ex-stat small{color:#526071!important}
+#historyScreen.ev-light .ev-empty-chart b,#historyScreen.ev-light .ev-detail-stats b,#historyScreen.ev-light .ev-detail-header button{color:#172839}
+#historyScreen.ev-light #historyContent svg text:not([fill*="var("]){fill:#38495c}
+#historyScreen.ev-light #historyContent svg line[stroke="#203341"]{stroke:#c9d4df}
+/* Agenda e avisos: a faixa do alto continua escura */
+#agendaScreen.ag-light .ag-banner strong{color:#fff}
+#agendaScreen.ag-light .ag-setting-extra label,#agendaScreen.ag-light .ag-note{color:#526474}
+/* Perfil, pagamentos e avaliações */
+#profileScreen.profile-light .profile-progress>span{color:#38495c}
+#paymentsScreen.pay-light .ap-billing-due>span,#paymentsScreen.pay-light .ap-billing-due>small,#paymentsScreen.pay-light .ap-billing-note,#paymentsScreen.pay-light .ap-billing-history span:not(.pay-chip),#paymentsScreen.pay-light .pay-empty-history{color:#4f6171}
+#paymentsScreen.pay-light .ap-billing-key{background:#f1f5f9;border-color:#b9c6d2}
+#assessmentsScreen.ass-light .ass-placeholder{color:#465a68;border-color:#8a9ba9}
+#assessmentsScreen.ass-light .ass-placeholder h2{color:#152633}

@@ -1,14 +1,14 @@
 {
   "versao": "1.12.421",
   "sequencia": 527,
-  "titulo": "Sem as fotos antigas",
+  "titulo": "Tema claro legível",
   "base": {
     "referencia": "pacote-1-12-420-avaliar-o-treino-ao-encerrar",
     "impressao": "8b5fbc6411442e17db743f31e20e2da33ee8d8d5f079fac5cc486cafa00426f2"
   },
-  "pedido": "Tiago, 29/12/2026, com a folha das fotos em que riscou o que fica (logo, desenhos dos músculos, telas): \"Nossas imagens não aparece por aluno eu troquei elas por fotos que mostram o músculo mesmo essas aí tava muito sensual Será que você pode encontrar elas e deletar para tirar o espaço para dar mais espaço para o meu APK e procurar ver se tá embutido no aluno também\".",
-  "aprovado_por": "O Tiago pediu a retirada; ainda não aprovou assinar, instalar nem publicar esta versão.",
-  "observacao": "A foto do casal (fundo da tela de entrada do aluno) também estava na folha, sem risco, mas está em uso: ficou. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, Financeiro, avaliações nem mascotes.",
+  "pedido": "Tiago, 29/12/2026, com a folha das fotos em que riscou o que fica (logo, desenhos dos músculos, telas): \"Nossas imagens não aparece por aluno eu troquei elas por fotos que mostram o músculo mesmo essas aí tava muito sensual Será que você pode encontrar elas e deletar para tirar o espaço para dar mais espaço para o meu APK e procurar ver se tá embutido no aluno também\". Em 30/12/2026, à proposta de juntar as letras apagadas do tema claro (séries, repetições, descanso, \"Inicie o treino\", número da série, \"Exercício 1 de 6\") numa atualização só: \"pode preparar a correção das letras do tema claro\".",
+  "aprovado_por": "O Tiago pediu as duas mudanças; ainda não aprovou assinar, instalar nem publicar esta versão.",
+  "observacao": "A foto do casal (fundo da tela de entrada do aluno) também estava na folha, sem risco, mas está em uso: ficou. Não mexe em descanso, cronômetros, alarmes, notificações, conta, sincronização, Financeiro nem mascotes; no botão do descanso muda só a cor, no tema claro, dentro do pedido do Tiago de 30/12/2026.",
   "gerador": "tools/gerar-421.cjs sobre a referência 1.12.420/526",
   "alteracoes": [
     {
@@ -29,8 +29,15 @@
       "pagina": "index.html",
       "id": "#fora-dos-blocos",
       "antes": "ffa7e64492e565984665c2e4ef56b1208ad8dfee0d30ff715a66d2161213e203",
-      "depois": "8dea8510d3f99bc32d028c2e6a273426fd361057c0686b95ba632699531aa949",
+      "depois": "a21c76ba95de185812efba24f0e08b3b975bf2e974fa80b2818c44df07b8fb37",
       "motivo": "Tira 23 fotos de academia das tabelas dos scripts antigos (treinos A a E por gênero e exercícios de exemplo). Desde que a ficha vem do professor, o app usa a capa do vídeo ou o desenho de halter no lugar delas. As tabelas e as funções ficam; cada foto vira o mesmo desenho de halter."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-tema-claro-legivel-css",
+      "antes": null,
+      "depois": "f04c1d20d63b355d41d48774c4e0cc0f6d5f9eb7b68e55a0d836f890f167c951",
+      "motivo": "Bloco novo, só de cores e só para o tema claro do aluno. Letras feitas para fundo escuro que estavam sobre fundo claro (ou o contrário) no Início, Treinos, exercício, Evolução, Agenda, Perfil, Pagamentos e Avaliações, e o menu de baixo, que ficava preto fora do Início, dos Treinos e de Pagamentos. No botão do descanso muda só a cor: texto, relógio, som e aviso não são tocados."
     }
   ],
   "remocoes": [],
