@@ -41,7 +41,9 @@ function firestore(c) {
   f.olhar = olhar; return f;
 }
 async function aparelho(browser, html, c, f, semente = true, extra = {}) {
-  const ctx = await contexto(browser, html, c), erros = [];
+  // O fetch do navegador é guardado antes da bancada trocá-lo: a leitura do Firestore passa direto para a conta fictícia.
+  const nav = {newContext: async o => { const x = await browser.newContext(o); await x.addInitScript(() => { window.__fetchOriginal = window.fetch; }); return x; }};
+  const ctx = await contexto(nav, html, c), erros = [];
   await ctx.addInitScript(({T, sair}) => { const app = Object.getOwnPropertyDescriptor(window, 'fetch'); Object.defineProperty(window, 'fetch', {configurable: true, set: app.set, get: () => (u, i) => String(u?.url || u).startsWith('https://firestore.googleapis.com/') ? window.__fetchOriginal.call(window, u, i) : app.get.call(window)(u, i)}); window.APaccounts = {...window.APaccounts, teacherUid: () => sair ? '' : T, isTeacher: () => !sair, registrationSdk: async () => ({...Object.fromEntries(['collection', 'query', 'where', 'doc', 'limit', 'orderBy'].map(k => [k, () => ({})])), onSnapshot: () => () => {}, auth: {currentUser: sair ? null : {uid: T, getIdToken: async () => 'token-ficticio'}}})}; }, {T, sair: !!extra.sair});
   await ctx.route(u => u.hostname === 'firestore.googleapis.com' && !/:(listen|runQuery|batchGet|commit)/.test(u.pathname), f.rota);
   if (semente) await comAppFechado(ctx, ({DB_KEY, AVAL, S, AV0}) => new Promise((ok, no) => { localStorage.setItem(DB_KEY, JSON.stringify(S)); const q = indexedDB.open(AVAL, 1); q.onupgradeneeded = () => q.result.createObjectStore('records');

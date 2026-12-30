@@ -11,7 +11,7 @@
 - **Só pelo nome:** ficha com o mesmo nome e sem ligação com o aluno não é apagada; aparece com **Conferir**, que abre Avaliações.
 - **Não alcança:** backups já baixados, galeria, WhatsApp e aparelho que nunca mais sincronizar.
 - **Arquivo:** `AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json`, 49.816 bytes, SHA-256 `0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e`, de `tools/prazo-arquivados/`. Só o fim de `ap-student-archive` e `ap-student-archive-css`; o que já existia fica igual, byte a byte. **Dependências:** `APExclusoes`, `APTeacherSync`, `APStudentDeletion` e `APTrocaTreino`, que não mudam. Sem regra do Firebase, sem APK novo.
-- **Testes (alunos inventados, simulados; nenhum em aparelho nem na conta real):** `prazo-arquivados`, 38 de 38, com sincronização e backup reais do app e segundo aparelho; `mecanismo/rodar.py` com o instalador real sobre a 1.12.421 e a 1.12.423. Obrigatórios: ver o PR. Mudou uma linha da bancada `backup-base-sincronizacao-383`, só de teste.
+- **Testes (alunos inventados, simulados; nenhum em aparelho nem na conta real):** `prazo-arquivados`, 38 de 38, com sincronização e backup reais do app e segundo aparelho; `mecanismo/rodar.py` com o instalador real sobre a 1.12.421 e a 1.12.423. Obrigatórios: ver o PR. `exclusoes-386` aprovada, com o pacote dela trazido do histórico.
 - **Instalar** (depois de assinada): backup → Mais → Atualizações → escolher o arquivo assinado. Sobre a 1.12.421 o app passa a mostrar 1.12.422, que não é o pacote 1.12.422 dos alunos. **Reverter:** desinstalar a correção em Atualizações; isso não traz de volta o que já foi apagado.
 
 ## 30/12/2026 (Claude) · App do aluno: login que rola e janela da foto arrumada (1.12.423/529, publicada para os alunos)
