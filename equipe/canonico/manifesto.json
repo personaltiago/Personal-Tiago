@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.418",
-  "sequencia": 524,
-  "arquivo": "AgendaPersonal-1.12.418-Pet-Praia-Outono-E-Neve-Para-Revisar.agenda.json",
-  "sha256": "19db9d5f2d237c82a7217a3aae610269db7a70c419f3d7cc58ef5e997ec9743b",
+  "versao": "1.12.421",
+  "sequencia": 527,
+  "arquivo": "AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar.agenda.json",
+  "sha256": "d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.418/524, assinada no pré-lançamento conteudo-52398836475-1 (SHA-256 232d4039…a36366370) e confirmada pelo Tiago em 28/12/2026: “já instalei a 1.12.418, pode registrar como instalada”. Confirmação por escrito, sem print. Não disse se usa o app em mais de um aparelho. Anterior: 1.12.414/520, confirmada no mesmo dia pelo print das 08:41; entre as duas ele confirmou a 1.12.417 (1.12.415 mais as duas correções do catálogo em PDF), que a 1.12.418 leva inteira."
+  "motivo": "1.12.421/527, assinada no pré-lançamento conteudo-52654600225-1 (SHA-256 a45140f9…944b5d15) e confirmada pelo Tiago por escrito: “instalei a 1.12.421, pode registrar como instalada”. Sem print. Não disse se usa o app em mais de um aparelho. O canônico anterior neste arquivo era a 1.12.418; a 1.12.421 leva inteiras a 1.12.419 e a 1.12.420."
  },
  "referencia": {
   "id": "pacote-1-12-421-tema-claro-legivel",
@@ -2308,8 +2308,8 @@
     "proposto": "sim: Claude, 29/12/2026, pacote completo 1.12.421/527 montado da referência 1.12.420/526. Tira 29 fotos antigas de academia de index.html (tabelas dos scripts antigos, home-refined-fidelity e home-gender-avatar-fix); e torna legíveis as letras do tema claro (bloco novo ap-tema-claro-legivel-css, só cores); as outras três páginas saem iguais. 24.580.916 bytes, SHA-256 d408ed9262590dea408b7ee971a4d170536b85df2e16a71ed8ac844c9cb829ad. Gerador tools/gerar-421.cjs.",
     "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 423 e publicar o site do aluno\", depois de receber as imagens de antes e depois, os testes e os limites. PR #423, merge 3d93108, com as seis verificações do CI aprovadas.",
     "assinado": "sim: execução 52654600225, pré-lançamento conteudo-52654600225-1, AgendaPersonal-1.12.421-Tema-Claro-Legivel-E-Sem-Fotos-Antigas-Para-Revisar-Assinado.agenda.json, 24.581.281 bytes, SHA-256 a45140f90f388de2aa896e0203b155585219e5919390cf2e90b7698d944b5d15; sem a assinatura, idêntico ao proposto.",
-    "publicado": "ainda não: o Tiago já autorizou publicar para os alunos; é o passo seguinte a este registro.",
-    "instalado": "não: ainda sem confirmação do Tiago.",
+    "publicado": "sim: site dos alunos, 29/12/2026 às 21:42 (Cuiabá), execução 52656483195. Conferido no ar: versao.json com 1.12.421/527 e o SHA-256 do assinado; páginas iguais, byte a byte, às montadas do pacote assinado.",
+    "instalado": "sim: Tiago, por escrito: \"instalei a 1.12.421, pode registrar como instalada\". Sem print; não disse se usa o app em mais de um aparelho.",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
