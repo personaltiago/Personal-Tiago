@@ -1,9 +1,11 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · App do aluno: tema claro legível e sem as fotos antigas (1.12.421/527, assinada; aprovada pelo Tiago para os alunos)
+## 30/12/2026 (Claude) · App do aluno: tema claro legível e sem as fotos antigas (1.12.421/527, assinada, publicada para os alunos e instalada pelo Tiago)
 
 - **Aprovação, 30/12/2026:** “pode mesclar o 423 e publicar o site do aluno”, depois das imagens de antes e depois. Não cobre APK.
 - **Mesclada e assinada em 30/12/2026:** #423 (merge `3d93108`), com as seis verificações do CI aprovadas; execução 52654600225, `conteudo-52654600225-1`, 24.581.281 bytes, SHA-256 `a45140f90f388de2aa896e0203b155585219e5919390cf2e90b7698d944b5d15`. Sem a assinatura, idêntico ao arquivo da raiz. **Passa a ser a referência:** 1.12.421/527; a próxima livre é 1.12.422/528.
+- **Publicada para os alunos em 29/12/2026, às 21:42 (Cuiabá):** registro #424 mesclado antes (`c8df758`); “Publicar site do aluno” com `1.12.421`, execução 52656483195, com sucesso. Conferido no ar: `versao.json`, `index.html`, `cadastro.html`, `avaliacoes.html`, `sw.js` e `manifest.webmanifest` iguais aos montados do pacote assinado; `professor.html` responde 404. Nenhuma conta de aluno foi aberta.
+- **Instalada no aparelho do Tiago**, por escrito: “instalei a 1.12.421, pode registrar como instalada”. O canônico passa a ser a 1.12.421. Ele ainda não disse se conferiu o tema claro no aparelho. APK novo: decidiu não fazer agora.
 - **Pedidos do Tiago.** Fotos (29/12): “Será que você pode encontrar elas e deletar para tirar o espaço para dar mais espaço para o meu APK e procurar ver se tá embutido no aluno também”. Tema claro (30/12), depois de seis capturas com letras apagadas: “pode preparar a correção das letras do tema claro”. As duas vão juntas para o aluno baixar uma atualização só; a versão só com as fotos nunca foi assinada e foi substituída.
 - **Tema claro, causa:** várias telas trocavam o fundo para claro e deixavam as letras do tema escuro. A medição na 1.12.420 acusa 45 textos abaixo de 4,5 de contraste, vários perto de 1 (invisíveis).
 - **Tema claro, correção:** um bloco de estilo novo, `ap-tema-claro-legivel-css`, só com cores e só sob as classes do tema claro. Alcança Início, Treinos, exercício, bi-set, Evolução (com o gráfico), Agenda, Perfil, Pagamentos e Avaliações. O menu de baixo, que ficava preto fora do Início, dos Treinos e de Pagamentos, fica branco em todas. No botão do descanso muda só a cor.
