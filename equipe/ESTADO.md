@@ -1,5 +1,16 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Treino por texto: séries em coluna separada (correção por área do professor, proposta)
+
+- **Pedido:** sobre a linha “Tríceps na Polia com Barra Reta | 2 | 12–15 | 60 s”: “ele só coloca os 2 últimos e o tempo de descanso. Tem que ver isso aí também.”
+- **Causa:** o leitor só conhecia uma coluna “Séries × repetições”. Com as duas separadas, a de repetições tomava o lugar da de séries, e a ficha era criada sem séries, com um aviso por exercício.
+- **O que muda:** com as colunas separadas, lê séries, repetições e descanso, em qualquer ordem. Sem coluna de descanso, as repetições não viram descanso. Séries que não são um número (“2–3”, “—”) ficam vazias, com aviso. A coluna única sai igual a antes.
+- **Não corrige** fichas já criadas: importar o texto de novo ou editar as séries.
+- **Visto e fora desta correção (mesmo leitor):** 1) “Cardio: esteira — 15 minutos” embaixo da tabela de cada dia vira só anotação do dia, sem card com tempo; 2) “Objetivo… Nível… Frequência…” na mesma linha cai inteiro no Objetivo, desde a #252, e por isso `texto-prescricao/parser.test.cjs` já reprova na `main` (não roda no CI); 3) nome com número no título (“… — FASE 2”) não é reconhecido, e a conferência de que o texto é daquele aluno não aparece.
+- **Arquivo:** `AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json`, 52.255 bytes, SHA-256 `79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b`, de `tools/treino-texto-colunas/gerar.cjs`. Só o leitor dentro de `ap-treino-texto` (professor.html); a janela fica igual, byte a byte. **Dependência:** `treino-texto-ficha-completa`, já na referência. Sem APK, sem Firebase, sem site do aluno.
+- **Testes (dados inventados, Chromium; nenhum em aparelho):** leitor 7 de 7; página real do professor em 360 px 7 de 7, com a 1.12.429 como controle perdendo as séries; obrigatórios aprovados (verificador, autoteste 46 de 46, mecanismo real, Android 18 de 18, funcionalidades).
+- **Instalar** (depois de assinada): backup → instalar antes a 1.12.429 → Mais → Atualizações → “Importar pacote completo” → conferir 1.12.430. Direto sobre a 1.12.428 também entra, mas o app passa a mostrar 1.12.429 sem ser o pacote 1.12.429. **Reverter:** desinstalar só esta correção em Atualizações.
+
 ## 30/12/2026 (Claude) · Parte mais exigida do músculo: peito, ombro e tríceps (1.12.429/535, assinada)
 
 - **Mesclada e assinada em 30/12/2026:** #451 (merge `b977b8f`), com as seis verificações do CI aprovadas; execução 52842050678, `conteudo-52842050678-2`, 24.640.059 bytes, SHA-256 `c9dd6182ce66ea3088277d80273d52e05e33877cf749a824da18fbcff08e7754`. Sem a assinatura, idêntica ao arquivo da raiz. O link saiu na 2ª tentativa (erro 500 do GitHub na 1ª), sem assinar de novo. **Passa a ser a referência:** 1.12.429/535; a próxima livre é 1.12.430/536.

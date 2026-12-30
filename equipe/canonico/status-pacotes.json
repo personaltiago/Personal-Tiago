@@ -1077,6 +1077,14 @@
       "publicado": "não",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    },
+    "AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-colunas 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.429/535; o bloco é igual na 1.12.428. Muda só ap-treino-texto em professor.html (antes 665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398, depois 53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112). 52.255 bytes, SHA-256 79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b. Gerador tools/treino-texto-colunas/gerar.cjs.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não se aplica: só o app do professor.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
   "pendencias": [

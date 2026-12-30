@@ -163,6 +163,7 @@
   "AgendaPersonal-Professor-Icones-Sem-Travar-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Troca-Treino-Padrao-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Troca-Treino-WhatsApp-Para-Revisar.agenda.json",
@@ -12687,6 +12688,26 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-treino-texto-colunas",
+   "arquivo": "AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json",
+   "sha256": "79c921cfd7f49b60d4aec31e2227eebef746f14e89bb4733191ce78616b33d0b",
+   "titulo": "Treino por texto: séries em coluna separada",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto",
+     "area": "professor",
+     "antes": "665c76204af3099377aee87d4e9fed9c0047d4d3dc5422e74d468415e4627398",
+     "depois": "53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",
