@@ -1024,8 +1024,8 @@
     },
     "1.12.423": {
       "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.423/529 montado da referência 1.12.422/528. Um bloco novo, só estilo, em index.html (ap-login-foto-css): o login rola em tela pequena ou deitada e a janela da foto de perfil fica arrumada. As outras três páginas saem iguais. 24.588.931 bytes, SHA-256 7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb. Gerador tools/gerar-423.cjs.",
-      "aprovado": "não: o Tiago autorizou preparar a correção em 30/12/2026, inclusive no login, e ainda não viu o resultado.",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 430 e publicar o site do aluno\", depois de receber a imagem de antes e depois, os testes e os limites. PR #430, merge e585d41, com as seis verificações do CI aprovadas.",
+      "assinado": "sim: execução 52728393828, pré-lançamento conteudo-52728393828-1, AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar-Assinado.agenda.json, 24.589.296 bytes, SHA-256 90c4b871e1df09aba2fae12a103eaafcc34f553b4bbac2b17e12593357a9fb0e; sem a assinatura, idêntico ao proposto.",
       "publicado": "não",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."

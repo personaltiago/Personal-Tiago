@@ -11,15 +11,15 @@
   "motivo": "1.12.421/527, assinada no pré-lançamento conteudo-52654600225-1 (SHA-256 a45140f9…944b5d15) e confirmada pelo Tiago por escrito: “instalei a 1.12.421, pode registrar como instalada”. Sem print. Não disse se usa o app em mais de um aparelho. O canônico anterior neste arquivo era a 1.12.418; a 1.12.421 leva inteiras a 1.12.419 e a 1.12.420."
  },
  "referencia": {
-  "id": "pacote-1-12-422-personalizacao-destravada-e-letras-legiveis",
+  "id": "pacote-1-12-423-login-e-foto-de-perfil",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.422-Letras-E-Personalizacao-Para-Revisar.agenda.json",
-  "sha256": "41edb95969f7ac5159e6b94bc0132fc10f4069acd7422b179f81690399680442",
-  "versao_efetiva": "1.12.422",
-  "sequencia_efetiva": 528,
-  "proxima_versao_livre": "1.12.423",
-  "proxima_sequencia_livre": 529,
-  "impressao": "30a2763cbed78b65d2b7089ce282683efd5931e6a02ef6f0959fe8e4a2aa1c53"
+  "arquivo": "AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json",
+  "sha256": "7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb",
+  "versao_efetiva": "1.12.423",
+  "sequencia_efetiva": 529,
+  "proxima_versao_livre": "1.12.424",
+  "proxima_sequencia_livre": 530,
+  "impressao": "abb02a8500bee6e1d1d2d8789837457a9198eb5a71fe341662b2d2c96099ff5b"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2342,8 +2342,8 @@
    "titulo": "Login e foto de perfil",
    "status": {
     "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.423/529 montado da referência 1.12.422/528. Um bloco novo, só estilo, em index.html (ap-login-foto-css): o login rola em tela pequena ou deitada e a janela da foto de perfil fica arrumada. As outras três páginas saem iguais. 24.588.931 bytes, SHA-256 7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb. Gerador tools/gerar-423.cjs.",
-    "aprovado": "não: o Tiago autorizou preparar a correção em 30/12/2026, inclusive no login, e ainda não viu o resultado.",
-    "assinado": "não",
+    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 430 e publicar o site do aluno\", depois de receber a imagem de antes e depois, os testes e os limites. PR #430, merge e585d41, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52728393828, pré-lançamento conteudo-52728393828-1, AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar-Assinado.agenda.json, 24.589.296 bytes, SHA-256 90c4b871e1df09aba2fae12a103eaafcc34f553b4bbac2b17e12593357a9fb0e; sem a assinatura, idêntico ao proposto.",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
@@ -3077,8 +3077,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-login-foto-css": {
+    "hash": "6c5ecd78f31273cd5d0f41c8bc3a6249600028144f5d651443ca70d7ca60796b",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "b4b9631fd5bd0e7cae578ee889b57d087719bc107fd246e5283b96fad4e2e9bc",
+    "hash": "561f0b1b06523d7189875eb773ed3d8a2be6c3b3f884409753d856d4d85b3c0e",
     "area": "geral",
     "vezes": 1
    }
@@ -5241,6 +5246,10 @@
    {
     "hash": "b4b9631fd5bd0e7cae578ee889b57d087719bc107fd246e5283b96fad4e2e9bc",
     "desde": "1.12.422"
+   },
+   {
+    "hash": "561f0b1b06523d7189875eb773ed3d8a2be6c3b3f884409753d856d4d85b3c0e",
+    "desde": "1.12.423"
    }
   ],
   "professor.html|ap-native-store": [
@@ -7421,6 +7430,12 @@
    {
     "hash": "71672801b95b388837fe655378c1c4edeb8704d87471adf7dbae1363585b2f09",
     "desde": "1.12.422"
+   }
+  ],
+  "index.html|ap-login-foto-css": [
+   {
+    "hash": "6c5ecd78f31273cd5d0f41c8bc3a6249600028144f5d651443ca70d7ca60796b",
+    "desde": "1.12.423"
    }
   ]
  },
