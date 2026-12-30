@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.428",
-  "sequencia": 534,
-  "arquivo": "AgendaPersonal-1.12.428-Musculos-No-Corpo-Para-Revisar.agenda.json",
-  "sha256": "86f528b78381e516e922618b7152ed759d78030cfc952a93cb7038a5dd5a1301",
+  "versao": "1.12.429",
+  "sequencia": 535,
+  "arquivo": "AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar.agenda.json",
+  "sha256": "519ed6b121de9d6023cdc9da57c4f2ad22322e54c2ef26c2cb37a00f4274668f",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.428/534, assinada no pré-lançamento conteudo-52819472531-1 (SHA-256 f5b65113…42696f4a) e confirmada pelo Tiago em 30/12/2026, por escrito: “Fechou, já instalei, deu aparentemente tudo certo”, em resposta ao passo a passo da 1.12.428. Sem print. O canônico anterior era a 1.12.427, que ela leva inteira."
+  "motivo": "1.12.429/535, assinada no pré-lançamento conteudo-52842050678-2 (SHA-256 c9dd6182…08e7754) e confirmada pelo Tiago em 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print. Por cima dela, instalou a correção professor-treino-texto-colunas (#453): o app dele mostra 1.12.430. O canônico anterior era a 1.12.428, que ela leva inteira."
  },
  "referencia": {
   "id": "complemento-professor-treino-texto-colunas",
@@ -2457,7 +2457,7 @@
     "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 451 e publicar o site do aluno\", depois das imagens, da lista de exercícios e das quatro dúvidas. PR #451, merge b977b8f, com as seis verificações do CI aprovadas.",
     "assinado": "sim: execução 52842050678, pré-lançamento conteudo-52842050678-2, AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar-Assinado.agenda.json, 24.640.059 bytes, SHA-256 c9dd6182ce66ea3088277d80273d52e05e33877cf749a824da18fbcff08e7754; sem a assinatura, idêntico ao proposto. A criação do link falhou na 1ª tentativa (erro 500 do GitHub) e foi repetida, sem assinar de novo.",
     "publicado": "não",
-    "instalado": "não",
+    "instalado": "sim: Tiago, 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print.",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   },
@@ -2476,7 +2476,7 @@
     "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar e manda aqui para mim, que eu tenho que instalar no meu APK. Isso aqui não vai ser mandado para aluno.\" PR #453, merge 438958d, com as seis verificações do CI aprovadas.",
     "assinado": "sim: execução 52856993437, pré-lançamento conteudo-52856993437-1, 52.620 bytes, SHA-256 0c2ff53385c2c32b44c1c679915f33cf0d62c7b8bf00195d8db176863d7a0b72; sem a assinatura, idêntico ao proposto.",
     "publicado": "não se aplica: só o app do professor.",
-    "instalado": "não",
+    "instalado": "sim: Tiago, 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print.",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
   }
