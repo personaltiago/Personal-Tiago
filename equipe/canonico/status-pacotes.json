@@ -1026,7 +1026,15 @@
       "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.423/529 montado da referência 1.12.422/528. Um bloco novo, só estilo, em index.html (ap-login-foto-css): o login rola em tela pequena ou deitada e a janela da foto de perfil fica arrumada. As outras três páginas saem iguais. 24.588.931 bytes, SHA-256 7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb. Gerador tools/gerar-423.cjs.",
       "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 430 e publicar o site do aluno\", depois de receber a imagem de antes e depois, os testes e os limites. PR #430, merge e585d41, com as seis verificações do CI aprovadas.",
       "assinado": "sim: execução 52728393828, pré-lançamento conteudo-52728393828-1, AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar-Assinado.agenda.json, 24.589.296 bytes, SHA-256 90c4b871e1df09aba2fae12a103eaafcc34f553b4bbac2b17e12593357a9fb0e; sem a assinatura, idêntico ao proposto.",
-      "publicado": "não",
+      "publicado": "sim: site dos alunos, 30/12/2026 às 06:20 (Cuiabá), execução 52729580699. Conferido no ar: versao.json com 1.12.423/529 e o SHA-256 do assinado; páginas iguais, byte a byte, às montadas do pacote assinado; professor.html responde 404.",
+      "instalado": "não: a correção é só do aluno; não precisa instalar no app de professor.",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    },
+    "AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-prazo-arquivados 1.0.0 (área professor, módulo alunos) sobre a referência 1.12.423/529; instala também sobre a 1.12.421, porque os dois blocos são iguais nela. Muda só professor.html (ap-student-archive-css: antes c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b, depois cf40eadf91f69107f43d27e1c6af060c000bbf486fe4936cf545aed6b0120b3d; ap-student-archive: antes a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030, depois c69ff5eb8341c94c9c96c7ea1c1b4105dd90feb24095efdebc53219bd308d5ad). 49.816 bytes, SHA-256 0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e. Gerador tools/prazo-arquivados/gerar.cjs.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não se aplica: só o app do professor.",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }

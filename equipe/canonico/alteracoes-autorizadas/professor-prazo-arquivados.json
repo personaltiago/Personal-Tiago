@@ -1,0 +1,27 @@
+{
+  "base": {
+    "referencia": "pacote-1-12-423-login-e-foto-de-perfil",
+    "impressao": "abb02a8500bee6e1d1d2d8789837457a9198eb5a71fe341662b2d2c96099ff5b"
+  },
+  "pedido": "Tiago, 30/12/2026: \"pode preparar o aviso com botão\", depois de receber a proposta: o app mostra quem passou de um mês em Arquivados, ele confere e confirma aluno por aluno, e só fotos e avaliações são apagadas.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (30/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem instalar.",
+  "observacao": "Toca em dados de alunos, com pedido específico. Só apaga depois da confirmação dele, aluno por aluno. Não muda regras do Firebase, cadastro, treinos, Financeiro, login, descanso, cronômetros, alarmes, notificações nem mascotes.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive-css",
+      "antes": "c482ce05da40893692d9711a88ef30076e9efed8006c06f29e6852bc5d20b66b",
+      "depois": "cf40eadf91f69107f43d27e1c6af060c000bbf486fe4936cf545aed6b0120b3d",
+      "motivo": "Só acrescenta no fim do bloco a parte do prazo dos arquivados. O que já existia fica igual, byte a byte."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-student-archive",
+      "antes": "a889f0fee1880b60effc5a213340f9143f78599367fb8117380ca0059bc97030",
+      "depois": "c69ff5eb8341c94c9c96c7ea1c1b4105dd90feb24095efdebc53219bd308d5ad",
+      "motivo": "Só acrescenta no fim do bloco a parte do prazo dos arquivados. O que já existia fica igual, byte a byte."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
