@@ -11,15 +11,15 @@
   "motivo": "1.12.426/532, assinada no pré-lançamento conteudo-52778841406-1 (SHA-256 1c1b810e…fa620080) e confirmada pelo Tiago em 30/12/2026, por escrito: “instalei a 1.12.426, pode mesclar o 441 e publicar”. Sem print. O canônico anterior era a 1.12.421, sobre a qual ele tinha a correção professor-prazo-arquivados; a 1.12.426 leva as duas inteiras."
  },
  "referencia": {
-  "id": "pacote-1-12-426-pet-guardado-na-conta",
+  "id": "pacote-1-12-427-ajustes-visuais",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar.agenda.json",
-  "sha256": "1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6",
-  "versao_efetiva": "1.12.426",
-  "sequencia_efetiva": 532,
-  "proxima_versao_livre": "1.12.427",
-  "proxima_sequencia_livre": 533,
-  "impressao": "fbaeb17edd17c264c6048a37809afdf793b9fddea0296b54a1c45ae7f9f2787e"
+  "arquivo": "AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar.agenda.json",
+  "sha256": "6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86",
+  "versao_efetiva": "1.12.427",
+  "sequencia_efetiva": 533,
+  "proxima_versao_livre": "1.12.428",
+  "proxima_sequencia_livre": 534,
+  "impressao": "97c1f85f0472bf8ed06b4094fb6f7563b2f036cc544320c3bde2b551d3a3da12"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2416,8 +2416,8 @@
    "titulo": "Ajustes visuais",
    "status": {
     "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.427/533 montado da referência 1.12.426/532. Dois blocos novos, só de estilo: ap-pet-recorte-css (index.html) e ap-busca-alunos-css (professor.html). 24.628.249 bytes, SHA-256 6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86. Gerador tools/gerar-427.cjs.",
-    "aprovado": "não: o Tiago viu as três imagens de antes e depois e, em 30/12/2026, escreveu \"pode mesclar o 443 e terminar os ajustes visuais\". Não aprovou mesclar, assinar nem publicar esta versão.",
-    "assinado": "não",
+    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 444 e publicar o site do aluno\", depois das imagens, dos testes e dos limites. PR #444, merge 703577d, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52801930955, pré-lançamento conteudo-52801930955-1, AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar-Assinado.agenda.json, 24.628.614 bytes, SHA-256 d804d309587b9852448946008644d15c4edb69c127281592e777fea6a7ab5299; sem a assinatura, idêntico ao proposto.",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
@@ -3166,8 +3166,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-pet-recorte-css": {
+    "hash": "1a93688d9e4b6ba61349cbb5ae2c5dbbf70219e4ee709ddd3e82b66bfe9d124d",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "5a346f2e937552619bb0fa06b1e9422008789765a394b229a39993fc847b7405",
+    "hash": "45e0f96c4c5a22e965af25930d3d7ac06b5858a2c776f93cc007bb14c0fab76b",
     "area": "geral",
     "vezes": 1
    }
@@ -4018,8 +4023,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-busca-alunos-css": {
+    "hash": "15eb8090cf052a8db9c77cd3082c11c0d00f182a9707c2e80c5e0aa6fdc3cc4a",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b",
+    "hash": "04b4784d53d7afc635eb1a38487828e34f145002e0eadb1b1a52c572514b4a20",
     "area": "geral",
     "vezes": 1
    }
@@ -5342,6 +5352,10 @@
    {
     "hash": "5a346f2e937552619bb0fa06b1e9422008789765a394b229a39993fc847b7405",
     "desde": "1.12.426"
+   },
+   {
+    "hash": "45e0f96c4c5a22e965af25930d3d7ac06b5858a2c776f93cc007bb14c0fab76b",
+    "desde": "1.12.427"
    }
   ],
   "professor.html|ap-native-store": [
@@ -6614,6 +6628,10 @@
    {
     "hash": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b",
     "desde": "1.12.389"
+   },
+   {
+    "hash": "04b4784d53d7afc635eb1a38487828e34f145002e0eadb1b1a52c572514b4a20",
+    "desde": "1.12.427"
    }
   ],
   "avaliacoes.html|ap-native-store": [
@@ -7556,6 +7574,18 @@
    {
     "hash": "4e050b752e0438e43742090c5563a1a71e2cf2e729932267860ce32e3253f58e",
     "desde": "1.12.426"
+   }
+  ],
+  "index.html|ap-pet-recorte-css": [
+   {
+    "hash": "1a93688d9e4b6ba61349cbb5ae2c5dbbf70219e4ee709ddd3e82b66bfe9d124d",
+    "desde": "1.12.427"
+   }
+  ],
+  "professor.html|ap-busca-alunos-css": [
+   {
+    "hash": "15eb8090cf052a8db9c77cd3082c11c0d00f182a9707c2e80c5e0aa6fdc3cc4a",
+    "desde": "1.12.427"
    }
   ]
  },

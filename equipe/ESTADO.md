@@ -1,8 +1,10 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · Ajustes visuais: tela do pet, enquadrar foto e busca do professor (1.12.427/533, proposta)
+## 30/12/2026 (Claude) · Ajustes visuais: tela do pet, enquadrar foto e busca do professor (1.12.427/533, assinada)
 
-- **Pedido:** “pode mesclar o 443 e terminar os ajustes visuais”, depois de ver as imagens de antes e depois da tela do pet, do recorte da foto e da busca. **Nada foi mesclado, assinado nem publicado.** Vão juntos porque foram pedidos juntos: uma instalação e uma publicação só.
+- **Mesclada e assinada em 30/12/2026:** #444 (merge `703577d`), com as seis verificações do CI aprovadas; execução 52801930955, `conteudo-52801930955-1`, 24.628.614 bytes, SHA-256 `d804d309587b9852448946008644d15c4edb69c127281592e777fea6a7ab5299`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.427/533; a próxima livre é 1.12.428/534.
+- **Aprovação, 30/12/2026:** “pode mesclar o 444 e publicar o site do aluno”. Falta o Tiago instalar no app do professor.
+- **Pedido:** “pode mesclar o 443 e terminar os ajustes visuais”, depois de ver as imagens de antes e depois da tela do pet, do recorte da foto e da busca. Vão juntos porque foram pedidos juntos: uma instalação e uma publicação só.
 - **Enquadrar foto:** com o celular deitado, a foto tomava a janela, não deixava rolar e os botões ficavam fora. Agora a foto fica de um lado e os controles do outro. Em cor clara (amarelo, ciano), o texto “Usar este recorte” era branco e não se lia.
 - **Tela do pet:** a cor, a casa e a pose em uso apareciam apagadas, como indisponíveis. No tema claro, a cor do aluno não se via nas marcações sobre o branco; agora é escurecida quando é clara demais.
 - **Professor:** a busca mostrava uma caixa com sombra dentro do campo arredondado, em Alunos e no Financeiro; “1 novo” em Feedbacks era rosa claro no tema claro.
