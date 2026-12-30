@@ -211,6 +211,7 @@ const CADEIA = [
   // PR #430, assinado (execução 52728393828).
   ['1.12.423', 'AgendaPersonal-1.12.423-Login-E-Janela-Da-Foto-Para-Revisar.agenda.json', '7c901619dc419b51f32d4f6c750795c378c2ef52e6877036f8a91930781a03cb', 'main'],
   // Gerado pelo Claude (30/12/2026, tools/gerar-425.cjs): a referência 1.12.424 (1.12.423 + professor-prazo-arquivados) com um bloco novo em index.html: os treinos do aluno voltam da conta em outro aparelho.
+  // PR #438, assinado (execução 52764225177).
   ['1.12.425', 'AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar.agenda.json', '8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).

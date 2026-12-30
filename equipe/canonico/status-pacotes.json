@@ -1040,8 +1040,8 @@
     },
     "1.12.425": {
       "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.425/531 montado da referência 1.12.424/530. Um bloco novo em index.html (ap-treinos-da-conta): os treinos que o aluno já enviou voltam da conta dele em outro aparelho. As outras três páginas saem iguais às da referência. 24.614.401 bytes, SHA-256 8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c. Gerador tools/gerar-425.cjs.",
-      "aprovado": "não: o Tiago autorizou preparar a correção em 30/12/2026 e ainda não viu o resultado.",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 438 e publicar o site do aluno\", depois de receber a imagem de antes e depois, os testes e os limites. PR #438, merge fd76884, com as sete verificações do CI aprovadas.",
+      "assinado": "sim: execução 52764225177, pré-lançamento conteudo-52764225177-1, AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar-Assinado.agenda.json, 24.614.766 bytes, SHA-256 f7a58a03ea2642dbb596c79eb9e93a24171467be729723ee8686f64959e849c3; sem a assinatura, idêntico ao proposto.",
       "publicado": "não",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."

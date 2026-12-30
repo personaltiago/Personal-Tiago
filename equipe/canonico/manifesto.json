@@ -11,15 +11,15 @@
   "motivo": "1.12.421/527, assinada no pré-lançamento conteudo-52654600225-1 (SHA-256 a45140f9…944b5d15) e confirmada pelo Tiago por escrito: “instalei a 1.12.421, pode registrar como instalada”. Sem print. Não disse se usa o app em mais de um aparelho. O canônico anterior neste arquivo era a 1.12.418; a 1.12.421 leva inteiras a 1.12.419 e a 1.12.420. Em 30/12/2026 ele instalou por cima a correção professor-prazo-arquivados (PR #432): o app dele mostra 1.12.422/528, que é a 1.12.421 com essa correção, e não o pacote 1.12.422 dos alunos."
  },
  "referencia": {
-  "id": "complemento-professor-prazo-arquivados",
+  "id": "pacote-1-12-425-seus-treinos-no-celular-novo",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json",
-  "sha256": "0865246a8cc9e5e4d592ba9cd853c68edaa80ed01cef05c62da4f5da63cf2c6e",
-  "versao_efetiva": "1.12.424",
-  "sequencia_efetiva": 530,
-  "proxima_versao_livre": "1.12.425",
-  "proxima_sequencia_livre": 531,
-  "impressao": "c62eadf39377a34cf8b7bb189d4708f7672544899470d05349b79184d2654b5b"
+  "arquivo": "AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar.agenda.json",
+  "sha256": "8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c",
+  "versao_efetiva": "1.12.425",
+  "sequencia_efetiva": 531,
+  "proxima_versao_livre": "1.12.426",
+  "proxima_sequencia_livre": 532,
+  "impressao": "3e8094a64bb494f6768c79a7ecc4e25c342f13426ecff36cbf0d512e135c8778"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2380,8 +2380,8 @@
    "titulo": "Seus treinos no celular novo",
    "status": {
     "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.425/531 montado da referência 1.12.424/530. Um bloco novo em index.html (ap-treinos-da-conta): os treinos que o aluno já enviou voltam da conta dele em outro aparelho. As outras três páginas saem iguais às da referência. 24.614.401 bytes, SHA-256 8f9c0d813cf057f6a30973d072847430b856ea249a67207773bcde87e1b16d0c. Gerador tools/gerar-425.cjs.",
-    "aprovado": "não: o Tiago autorizou preparar a correção em 30/12/2026 e ainda não viu o resultado.",
-    "assinado": "não",
+    "aprovado": "sim: Tiago, 30/12/2026: \"pode mesclar o 438 e publicar o site do aluno\", depois de receber a imagem de antes e depois, os testes e os limites. PR #438, merge fd76884, com as sete verificações do CI aprovadas.",
+    "assinado": "sim: execução 52764225177, pré-lançamento conteudo-52764225177-1, AgendaPersonal-1.12.425-Treinos-Voltam-Da-Conta-Para-Revisar-Assinado.agenda.json, 24.614.766 bytes, SHA-256 f7a58a03ea2642dbb596c79eb9e93a24171467be729723ee8686f64959e849c3; sem a assinatura, idêntico ao proposto.",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
@@ -3120,8 +3120,13 @@
     "area": "geral",
     "vezes": 1
    },
+   "ap-treinos-da-conta": {
+    "hash": "315c4eb934556d496514f2164af3defd992d8f8ba24ce70eae5d95ec62c03339",
+    "area": "geral",
+    "vezes": 1
+   },
    "#fora-dos-blocos": {
-    "hash": "561f0b1b06523d7189875eb773ed3d8a2be6c3b3f884409753d856d4d85b3c0e",
+    "hash": "d899388d5e19f373b9bde9ccf7079ab17d22a42e752158dde26f3bd2e2297349",
     "area": "geral",
     "vezes": 1
    }
@@ -5288,6 +5293,10 @@
    {
     "hash": "561f0b1b06523d7189875eb773ed3d8a2be6c3b3f884409753d856d4d85b3c0e",
     "desde": "1.12.423"
+   },
+   {
+    "hash": "d899388d5e19f373b9bde9ccf7079ab17d22a42e752158dde26f3bd2e2297349",
+    "desde": "1.12.425"
    }
   ],
   "professor.html|ap-native-store": [
@@ -7482,6 +7491,12 @@
    {
     "hash": "6c5ecd78f31273cd5d0f41c8bc3a6249600028144f5d651443ca70d7ca60796b",
     "desde": "1.12.423"
+   }
+  ],
+  "index.html|ap-treinos-da-conta": [
+   {
+    "hash": "315c4eb934556d496514f2164af3defd992d8f8ba24ce70eae5d95ec62c03339",
+    "desde": "1.12.425"
    }
   ]
  },

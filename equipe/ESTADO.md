@@ -1,8 +1,10 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · App do aluno: os treinos voltam da conta no celular novo (1.12.425/531, proposta, sem assinatura)
+## 30/12/2026 (Claude) · App do aluno: os treinos voltam da conta no celular novo (1.12.425/531, assinada)
 
-- **Pedido:** “a outra coisa sobre a pessoa trocar de aparelho vai levar tudo que ela fez no outro”. Autorização para preparar: “Você pode arrumar pode começar a trabalhar nisso”. Mexe com dados de alunos, com pedido específico. Falta aprovar mesclar, assinar e publicar.
+- **Mesclada e assinada em 30/12/2026:** #438 (merge `fd76884`), com as sete verificações do CI aprovadas; execução 52764225177, `conteudo-52764225177-1`, 24.614.766 bytes, SHA-256 `f7a58a03ea2642dbb596c79eb9e93a24171467be729723ee8686f64959e849c3`. Sem a assinatura, idêntico ao arquivo da raiz. **Passa a ser a referência:** 1.12.425/531; a próxima livre é 1.12.426/532.
+- **Aprovação, 30/12/2026:** “pode mesclar o 438 e publicar o site do aluno”, depois da imagem, dos testes e dos limites. Não cobre APK.
+- **Pedido:** “a outra coisa sobre a pessoa trocar de aparelho vai levar tudo que ela fez no outro”. Autorização para preparar: “Você pode arrumar pode começar a trabalhar nisso”. Mexe com dados de alunos, com pedido específico.
 - **Defeito, provado com dois celulares simulados na mesma conta:** o treino que o aluno faz sozinho sobe para `usuarios/{uid}/sessoes`, mas nada trazia de volta. Em celular novo ou navegador limpo, Finalizados e Evolução abriam sem ele.
 - **Correção:** bloco novo `ap-treinos-da-conta` (index.html). Ao entrar, lê os treinos da conta do próprio aluno e acrescenta no aparelho os que faltam. Recupera também os de quem já trocou, se tinham sido enviados. Na primeira vez lê tudo; depois, só o que chegou desde a última leitura, com 48 horas de folga, no máximo a cada 10 minutos.
 - **Não faz:** não grava nem apaga nada na conta; não troca registro que já existe no aparelho; não toca em treino em andamento, pet, descanso, login ou regras do Firebase. O pet não pontua pelo que voltou.
