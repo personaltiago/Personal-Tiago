@@ -1,8 +1,10 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · Parte mais exigida do músculo: peito, ombro e tríceps (1.12.429/535, proposta)
+## 30/12/2026 (Claude) · Parte mais exigida do músculo: peito, ombro e tríceps (1.12.429/535, assinada)
 
-- **Pedido:** “nem todo exercício de peito pega todo o peito. (…) Não tem como deixar mais específico?” e, para começar por peito, ombro e tríceps com a lista para ele conferir, “Ok”. **Nada foi mesclado, assinado nem publicado. A lista ainda não foi conferida pelo Tiago.**
+- **Mesclada e assinada em 30/12/2026:** #451 (merge `b977b8f`), com as seis verificações do CI aprovadas; execução 52842050678, `conteudo-52842050678-2`, 24.640.059 bytes, SHA-256 `c9dd6182ce66ea3088277d80273d52e05e33877cf749a824da18fbcff08e7754`. Sem a assinatura, idêntica ao arquivo da raiz. O link saiu na 2ª tentativa (erro 500 do GitHub na 1ª), sem assinar de novo. **Passa a ser a referência:** 1.12.429/535; a próxima livre é 1.12.430/536.
+- **Aprovação, 30/12/2026:** “pode mesclar o 451 e publicar o site do aluno”, depois das imagens e da lista. Ele não comentou uma a uma as quatro dúvidas (tríceps testa reto inteiro; desenvolvimento na frente; atrás da nuca inteiro; remada alta do lado): ficaram como propostas. Falta instalar no app do professor.
+- **Pedido:** “nem todo exercício de peito pega todo o peito. (…) Não tem como deixar mais específico?” e, para começar por peito, ombro e tríceps com a lista para ele conferir, “Ok”.
 - **O que muda para o aluno:** na aba Músculos, a parte mais exigida acende forte, o resto do músculo acende fraco e aparece uma linha, como “mais a parte de cima”.
 - **De onde sai a parte:** do nome do exercício, na lista `REGRAS` de `tools/musculos-partes-429/bloco.js`. No catálogo: peito 13 em cima e 5 embaixo; ombro 37 na frente, 14 do lado e 9 atrás; tríceps 16 cabeça longa e 6 cabeça lateral. Nome que não basta deixa o músculo inteiro, como antes. Vale também para exercício criado pelo professor. Alongamento e mobilidade nunca ganham parte.
 - **Limite do conteúdo:** é a ênfase do exercício, não isolamento. Certeza alta em ombro e peito de cima; média em peito de baixo e tríceps. “Miolo do peito” ficou fora de propósito.
