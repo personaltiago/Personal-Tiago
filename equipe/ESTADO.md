@@ -1,7 +1,9 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · App do aluno: Personalização destravada e letras legíveis (1.12.422/528, assinada; aprovada pelo Tiago para os alunos)
+## 30/12/2026 (Claude) · App do aluno: Personalização destravada e letras legíveis (1.12.422/528, publicada para os alunos)
 
+- **Publicada em 29/12/2026, 23:03 (Cuiabá):** execução 52667644830, páginas no ar iguais, byte a byte, às do pacote assinado. **Aparelho:** o Tiago abriu a Personalização no app do aluno, no Xiaomi, e respondeu “Deu certo”. As letras nas cores claras ainda não foram vistas em aparelho.
+- **App de professor:** não instalada, por decisão do Tiago (“o meu APK não tem esses problemas”). O canônico segue a 1.12.421; o próximo pacote parte da 1.12.422 e leva esta correção.
 - **Aprovação, 30/12/2026:** “pode mesclar o 427 e publicar o site do aluno”, depois das imagens de antes e depois. Não cobre APK.
 - **Mesclada e assinada em 30/12/2026:** #427 (merge `ef1a522`), com as seis verificações do CI aprovadas; execução 52666385577, `conteudo-52666385577-1`, 24.588.299 bytes, SHA-256 `7fd7c6d97e418a844cd263533db9db3da30f1107be58054c1b435ed62c24198c`. Sem a assinatura, idêntico ao arquivo da raiz. **Passa a ser a referência:** 1.12.422/528; a próxima livre é 1.12.423/529.
 - **Origem:** limite registrado na 1.12.421. O Tiago pediu “pode seguir para outro próximo BO para ser arrumado”; sem iPhone para o outro teste, ficou este.
