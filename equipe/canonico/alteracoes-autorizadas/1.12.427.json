@@ -1,0 +1,45 @@
+{
+  "versao": "1.12.427",
+  "sequencia": 533,
+  "titulo": "Ajustes visuais",
+  "base": {
+    "referencia": "pacote-1-12-426-pet-guardado-na-conta",
+    "impressao": "fbaeb17edd17c264c6048a37809afdf793b9fddea0296b54a1c45ae7f9f2787e"
+  },
+  "pedido": "Tiago, 30/12/2026: \"pode mesclar o 443 e terminar os ajustes visuais\", depois de ver as imagens de antes e depois: tela do pet, recorte da foto e busca do professor.",
+  "aprovado_por": "O Tiago viu as imagens e autorizou terminar os ajustes em rascunho, inclusive na tela do pet; ainda não aprovou mesclar, assinar ou publicar esta versão.",
+  "observacao": "Só estilo. Os ajustes vão juntos porque foram pedidos juntos e assim o Tiago instala e publica uma vez só. A tela do pet é área protegida: muda só a aparência do que está em uso e das marcações no tema claro.",
+  "gerador": "tools/gerar-427.cjs sobre a referência 1.12.426/532",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-pet-recorte-css",
+      "antes": null,
+      "depois": "1a93688d9e4b6ba61349cbb5ae2c5dbbf70219e4ee709ddd3e82b66bfe9d124d",
+      "motivo": "Bloco novo, só estilo. Tela do pet: a cor, a casa e a pose em uso ficavam apagadas. Enquadrar foto: com o celular deitado os botões ficavam fora da tela, sem rolagem, e o botão de salvar era ilegível nas cores claras. Pontos, moedas, compras e o recorte da foto não mudam."
+    },
+    {
+      "pagina": "index.html",
+      "id": "#fora-dos-blocos",
+      "antes": "5a346f2e937552619bb0fa06b1e9422008789765a394b229a39993fc847b7405",
+      "depois": "45e0f96c4c5a22e965af25930d3d7ac06b5858a2c776f93cc007bb14c0fab76b",
+      "motivo": "Só a marca do bloco novo, por último no documento."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-busca-alunos-css",
+      "antes": null,
+      "depois": "15eb8090cf052a8db9c77cd3082c11c0d00f182a9707c2e80c5e0aa6fdc3cc4a",
+      "motivo": "Bloco novo, só estilo. A busca mostrava uma caixa com sombra dentro do campo arredondado, e \"1 novo\" em Feedbacks não se lia no tema claro."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "#fora-dos-blocos",
+      "antes": "7191464f4314d553f63e0983eaf0529d8f7ed08363953ba80a3d1aeb77acc56b",
+      "depois": "04b4784d53d7afc635eb1a38487828e34f145002e0eadb1b1a52c572514b4a20",
+      "motivo": "Só a marca do bloco novo, por último no documento."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

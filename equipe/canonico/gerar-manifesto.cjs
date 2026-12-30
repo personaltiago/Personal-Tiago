@@ -216,6 +216,8 @@ const CADEIA = [
   // Gerado pelo Claude (30/12/2026, tools/gerar-426.cjs): a referência 1.12.425 com o pet guardado na conta do aluno (bloco novo em index.html) e a exclusão definitiva apagando também pet/atual (index.html e professor.html).
   // PR #440, assinado (execução 52778841406).
   ['1.12.426', 'AgendaPersonal-1.12.426-Pet-Na-Conta-Para-Revisar.agenda.json', '1dec3bee64876f7d67e3d42d3fc771ed640874cd51173865b50521cde552edd6', 'main'],
+  // Gerado pelo Claude (30/12/2026, tools/gerar-427.cjs): a referência 1.12.426 com dois blocos novos só de estilo: tela do pet e enquadrar foto (index.html), busca e "1 novo" (professor.html).
+  ['1.12.427', 'AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar.agenda.json', '6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [
