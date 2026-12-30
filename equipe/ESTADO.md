@@ -1,5 +1,17 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Músculos no corpo, na aba Músculos do exercício (1.12.428/534, proposta)
+
+- **Pedido:** print da aba Músculos com “Oq vms colocar Aki ou vc acha melhor tirar eliminar” e, depois da proposta, “pode preparar o desenho do corpo na aba Músculos”. **Nada foi mesclado, assinado nem publicado.**
+- **O que muda para o aluno:** no lugar de “Siga os músculos e as orientações cadastrados pelo professor.”, o corpo de frente e de costas com o músculo do exercício na cor dele. No bi-set, os músculos dos dois exercícios.
+- **O desenho é o que o app já usa** nos cartões de treino (`APWorkoutMuscleArt`, homem e mulher). Faltavam nele adutores, quadril, pescoço e tornozelo: essas regiões foram traçadas sobre a mesma figura e **o Tiago ainda não conferiu**.
+- **Cobre os 22 nomes de músculo do catálogo.** Nome que o app não conhece aparece só como texto; sem músculo, “Não informado”.
+- **Fora desta versão:** “também trabalha” (músculos secundários). Só 14 dos 681 exercícios têm o segundo músculo cadastrado, e o app do aluno recebe só o principal.
+- **Blocos novos:** `ap-musculos-corpo-css` e `ap-musculos-corpo` (index.html). Só desenha: não lê nem grava dados. **Dependências:** `ap-workout-muscle-preview` e a tela do exercício.
+- **Arquivo:** `AgendaPersonal-1.12.428-Musculos-No-Corpo-Para-Revisar.agenda.json`, 24.635.807 bytes, SHA-256 `86f528b78381e516e922618b7152ed759d78030cfc952a93cb7038a5dd5a1301`, de `tools/gerar-428.cjs` e `tools/musculos-corpo-428/`.
+- **Testes (dados inventados, Chromium; nenhum em aparelho nem no motor do Safari):** obrigatórios aprovados; `musculos-corpo-428` 93 de 93, em quatro telas, nos dois sexos e nos 22 músculos, com a 1.12.427 como controle.
+- **Instalar** (depois de assinada): professor, backup → Mais → Atualizações → Importar pacote completo → conferir 1.12.428. Alunos, Actions → “Publicar site do aluno” com `1.12.428`. **Reverter:** “Restaurar versão anterior”; alunos, publicar `1.12.427`.
+
 ## 30/12/2026 (Claude) · Ajustes visuais: tela do pet, enquadrar foto e busca do professor (1.12.427/533, instalada pelo Tiago e no ar para os alunos)
 
 - **Instalada no app do professor em 30/12/2026**, por escrito: “instalei a 1.12.427, pode registrar como instalada”. Sem print. **Passa a ser o canônico.** Falta ele dizer se a busca, a tela do pet e o recorte da foto ficaram certos no aparelho.

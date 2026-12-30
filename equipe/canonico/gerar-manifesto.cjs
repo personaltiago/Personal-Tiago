@@ -219,6 +219,8 @@ const CADEIA = [
   // Gerado pelo Claude (30/12/2026, tools/gerar-427.cjs): a referência 1.12.426 com dois blocos novos só de estilo: tela do pet e enquadrar foto (index.html), busca e "1 novo" (professor.html).
   // PR #444, assinado (execução 52801930955).
   ['1.12.427', 'AgendaPersonal-1.12.427-Ajustes-Visuais-Para-Revisar.agenda.json', '6dbf7e8115396899dd6896704b9582df51cb55f437cda42dd47feb0532d7ba86', 'main'],
+  // Gerado pelo Claude (30/12/2026, tools/gerar-428.cjs): a referência 1.12.427 com o corpo na aba Músculos do exercício (dois blocos novos em index.html).
+  ['1.12.428', 'AgendaPersonal-1.12.428-Musculos-No-Corpo-Para-Revisar.agenda.json', '86f528b78381e516e922618b7152ed759d78030cfc952a93cb7038a5dd5a1301', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

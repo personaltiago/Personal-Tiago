@@ -1061,6 +1061,14 @@
       "publicado": "sim: site dos alunos, 30/12/2026, execução 52803540058; versao.json no ar com 1.12.427/533 e o SHA-256 do assinado, páginas iguais byte a byte.",
       "instalado": "sim: Tiago, 30/12/2026, por escrito: \"instalei a 1.12.427, pode registrar como instalada\". App do professor. Sem print.",
       "validado": "não: instalada no aparelho do Tiago, mas ele ainda não disse se conferiu a busca, a tela do pet e o recorte da foto. Testes automáticos e simulados."
+    },
+    "1.12.428": {
+      "proposto": "sim: Claude, 30/12/2026, pacote completo 1.12.428/534 montado da referência 1.12.427/533. Dois blocos novos em index.html: ap-musculos-corpo-css e ap-musculos-corpo. 24.635.807 bytes, SHA-256 86f528b78381e516e922618b7152ed759d78030cfc952a93cb7038a5dd5a1301. Gerador tools/gerar-428.cjs.",
+      "aprovado": "não: o Tiago pediu, em 30/12/2026, \"pode preparar o desenho do corpo na aba Músculos\". Não aprovou mesclar, assinar nem publicar esta versão.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
   "pendencias": [
