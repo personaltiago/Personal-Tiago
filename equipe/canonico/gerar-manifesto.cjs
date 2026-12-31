@@ -376,6 +376,8 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json', '1.12.423'],
   // PR #453, assinada em 30/12/2026 (execução 52856993437), sobre a 1.12.429: séries e repetições em colunas separadas no treino por texto.
   ['AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json', '1.12.429'],
+  // PR #454, assinada em 30/12/2026 (execução 52860175985), sobre a 1.12.429 + #453: cardio escrito em cada dia no treino por texto.
+  ['AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json', '1.12.429'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
