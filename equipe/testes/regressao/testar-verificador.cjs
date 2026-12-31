@@ -83,6 +83,10 @@ else {
  if (sit(C02) === 'evoluida') {
   caso('a correção 02 reimportada sobre a referência que já a continuou (o app recusa; nada a assinar)', corr(C02), {modo: 'assinatura', espera: 'reprova', motivo: /CONFLITO/});
   intacta = 'AgendaPersonal-Professor-Catalogo-PDF-Secoes-Para-Revisar.agenda.json';  // a #393 também foi continuada pela #394
+  if (sit(intacta) === 'evoluida') {
+   caso('a correção #394 reimportada sobre a referência que já a continuou (o app recusa; nada a assinar)', corr(intacta), {modo: 'assinatura', espera: 'reprova', motivo: /CONFLITO/});
+   intacta = 'AgendaPersonal-Professor-Importar-PDF-Perfil-Para-Revisar.agenda.json';  // a #394 foi continuada pela #459
+  }
  }
  if (sit(intacta) !== 'presente') throw new Error(`a correção ${intacta} não está presente na referência; revise os casos`);
  caso('controle: ' + intacta + ' (presente)', corr(intacta), {modo: 'assinatura', espera: 'passa'});
