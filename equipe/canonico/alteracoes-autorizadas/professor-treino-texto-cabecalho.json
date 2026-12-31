@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-treino-texto-cardio",
+    "impressao": "aab14f60c32d31911d4be8e852952e0c760d468ebd2a278e071735e29cdf2c08"
+  },
+  "pedido": "Tiago, 30/12/2026: \"Ache o erro e conserta os erros\", à proposta de preparar, em rascunho, a correção do campo Objetivo.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (30/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem instalar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-treino-texto",
+      "antes": "7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333",
+      "depois": "53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa",
+      "motivo": "Só o leitor: separa os dados do cabeçalho escritos na mesma linha, reconhece o nome com a fase no título e não cria card a partir de \"Cardio informado\". A janela fica igual."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
