@@ -314,7 +314,7 @@ const CORRECOES = [
   // do "Como fazer" e com "Cardio" como título. Só ap-treino-texto. Gerada por tools/treino-texto-cardio-livre/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Professor-Treino-Texto-Cardio-Livre-Para-Revisar.agenda.json', 'eeff979527d4ab3af787988d0a35c0fa5b3f7622cc377ecb0dd9ff73444dafd0'],
   // Proposta em 30/12/2026 sobre a referência 1.12.433/539: no "Importar treino por PDF", dados do aluno preenchidos nas formas comuns de escrever.
-  // Só o fim de ap-workout-export. Gerada por tools/importar-pdf-perfil/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  // Só o fim de ap-workout-export. Gerada por tools/importar-pdf-perfil/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Professor-Importar-PDF-Perfil-Para-Revisar.agenda.json', '09b9adfd2beacf94fcc63c4693078799812052e5fe2e3b55a5b74946a549f7db'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
@@ -391,6 +391,8 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json', '1.12.429'],
   // PR #458, assinada em 30/12/2026 (execução 52896179769), sobre a 1.12.429 + #453 + #454 + #456: cardio sem os dois-pontos no treino por texto.
   ['AgendaPersonal-Professor-Treino-Texto-Cardio-Livre-Para-Revisar.agenda.json', '1.12.429'],
+  // PR #459, assinada em 30/12/2026 (execução 52897471029), sobre a 1.12.429 + #453 + #454 + #456 + #458: dados do aluno no importar por PDF.
+  ['AgendaPersonal-Professor-Importar-PDF-Perfil-Para-Revisar.agenda.json', '1.12.429'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
