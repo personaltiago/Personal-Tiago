@@ -1096,8 +1096,8 @@
     },
     "AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-cabecalho 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.431/537 (exige a #454). Muda só ap-treino-texto em professor.html (antes 7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333, depois 53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa). 59.178 bytes, SHA-256 056dfba3ca68b005406d7011a65657cc376b4dc5d9c61218ec473cdf707e4d02. Gerador tools/treino-texto-cabecalho/gerar.cjs.",
-      "aprovado": "não",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 30/12/2026: “S”, à pergunta se podia mesclar o PR #456 quando as verificações passassem, o que assina a correção. Merge a2f2cae, com as seis verificações do CI aprovadas.",
+      "assinado": "sim: execução 52881532524, pré-lançamento conteudo-52881532524-1, 59.543 bytes, SHA-256 3328a3d79b001febaab8f2f99ad53996d979391a966dbb903b40fb184f927d79; sem a assinatura, idêntico ao proposto.",
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."

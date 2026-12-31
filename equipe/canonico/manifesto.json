@@ -11,15 +11,15 @@
   "motivo": "1.12.429/535, assinada no pré-lançamento conteudo-52842050678-2 (SHA-256 c9dd6182…08e7754) e confirmada pelo Tiago em 30/12/2026, por escrito: “Eu instalei na ordem os dois primeiro final 29 depois do 30”. Sem print. Por cima dela, instalou a correção professor-treino-texto-colunas (#453): o app dele mostra 1.12.430. O canônico anterior era a 1.12.428, que ela leva inteira."
  },
  "referencia": {
-  "id": "complemento-professor-treino-texto-cardio",
+  "id": "complemento-professor-treino-texto-cabecalho",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json",
-  "sha256": "8e421c3dd24f3e6026b68ece576865e3ff8ce77f0dc2a274f8e6c7f9335eba67",
-  "versao_efetiva": "1.12.431",
-  "sequencia_efetiva": 537,
-  "proxima_versao_livre": "1.12.432",
-  "proxima_sequencia_livre": 538,
-  "impressao": "aab14f60c32d31911d4be8e852952e0c760d468ebd2a278e071735e29cdf2c08"
+  "arquivo": "AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json",
+  "sha256": "056dfba3ca68b005406d7011a65657cc376b4dc5d9c61218ec473cdf707e4d02",
+  "versao_efetiva": "1.12.432",
+  "sequencia_efetiva": 538,
+  "proxima_versao_livre": "1.12.433",
+  "proxima_sequencia_livre": 539,
+  "impressao": "486098fd32b222879a17254f1012983315e7f5e5b248caafe2e4ee9e4240a48d"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2499,6 +2499,25 @@
     "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
    }
+  },
+  {
+   "tipo": "complemento",
+   "versao": "1.12.432",
+   "sequencia": 538,
+   "numeracao": "a do app ao instalar a correção sobre o 1.12.429 (instalada + 1)",
+   "arquivo": "AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json",
+   "sha256": "056dfba3ca68b005406d7011a65657cc376b4dc5d9c61218ec473cdf707e4d02",
+   "origem": "main",
+   "base": "1.12.429",
+   "titulo": "Treino por texto: dados do cabeçalho",
+   "status": {
+    "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-cabecalho 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.431/537 (exige a #454). Muda só ap-treino-texto em professor.html (antes 7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333, depois 53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa). 59.178 bytes, SHA-256 056dfba3ca68b005406d7011a65657cc376b4dc5d9c61218ec473cdf707e4d02. Gerador tools/treino-texto-cabecalho/gerar.cjs.",
+    "aprovado": "sim: Tiago, 30/12/2026: “S”, à pergunta se podia mesclar o PR #456 quando as verificações passassem, o que assina a correção. Merge a2f2cae, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 52881532524, pré-lançamento conteudo-52881532524-1, 59.543 bytes, SHA-256 3328a3d79b001febaab8f2f99ad53996d979391a966dbb903b40fb184f927d79; sem a assinatura, idêntico ao proposto.",
+    "publicado": "não se aplica: só o app do professor.",
+    "instalado": "não",
+    "validado": "não: testes automáticos e simulados; nenhum aparelho."
+   }
   }
  ],
  "blocos": {
@@ -4056,7 +4075,7 @@
     "vezes": 1
    },
    "ap-treino-texto": {
-    "hash": "7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333",
+    "hash": "53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa",
     "area": "professor",
     "vezes": 1
    },
@@ -7239,6 +7258,10 @@
    {
     "hash": "7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333",
     "desde": "Professor-Treino-Texto-Cardio-Para-Revisar"
+   },
+   {
+    "hash": "53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa",
+    "desde": "Professor-Treino-Texto-Cabecalho-Para-Revisar"
    }
   ],
   "professor.html|ap-cronometro-livre-css": [
@@ -12186,6 +12209,26 @@
    "depende_de": [
     "complemento-professor-treino-texto-colunas"
    ]
+  },
+  {
+   "id": "complemento-professor-treino-texto-cabecalho",
+   "titulo": "Treino por texto: dados do cabeçalho",
+   "tipo": "complemento",
+   "versao": "1.12.432",
+   "sequencia": 538,
+   "arquivo": "AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json",
+   "blocos": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto",
+     "area": "professor",
+     "antes": "7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333",
+     "depois": "53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa"
+    }
+   ],
+   "depende_de": [
+    "complemento-professor-treino-texto-cardio"
+   ]
   }
  ],
  "correcoes": [
@@ -12812,10 +12855,10 @@
      "area": "professor",
      "antes": "53793b4aa54ce1c409759117ae9567db50e6a6e632367783ba822a967605e112",
      "depois": "7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333",
-     "situacao_no_canonico": "presente"
+     "situacao_no_canonico": "evoluida"
     }
    ],
-   "situacao_no_canonico": "presente"
+   "situacao_no_canonico": "evoluida"
   },
   {
    "id": "correcao-professor-treino-texto-cabecalho",
@@ -12832,10 +12875,10 @@
      "area": "professor",
      "antes": "7709a64981dbaf6752d1dd6dbc68bb91192ddd7bdaa90a5ff85db743f8c39333",
      "depois": "53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa",
-     "situacao_no_canonico": "aplicavel"
+     "situacao_no_canonico": "presente"
     }
    ],
-   "situacao_no_canonico": "aplicavel"
+   "situacao_no_canonico": "presente"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

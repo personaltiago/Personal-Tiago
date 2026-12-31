@@ -1,7 +1,8 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · Treino por texto: dados do cabeçalho (correção por área do professor, proposta)
+## 30/12/2026 (Claude) · Treino por texto: dados do cabeçalho (correção por área do professor, assinada)
 
+- **Mesclada e assinada em 30/12/2026:** #456 (merge `a2f2cae`), com as seis verificações do CI aprovadas; execução 52881532524, `conteudo-52881532524-1`, 59.543 bytes, SHA-256 `3328a3d79b001febaab8f2f99ad53996d979391a966dbb903b40fb184f927d79`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.432/538; a próxima livre é 1.12.433/539. Aprovação: “S”. Falta instalar no app do professor, depois da #454; não vai para o site do aluno.
 - **Pedido:** “Ache o erro e conserta os erros”, à proposta de corrigir o campo Objetivo.
 - **Causas (só no leitor, `tools/treino-texto/parser.js`):** 1) cada linha era lida como um campo só, e “Objetivo… Nível… Frequência…” na mesma linha caía inteiro no Objetivo; “Aluna: X. Idade: 30” virava um nome só; 2) título com número (“… — FASE 2”) não era aceito como nome. **Sem nome, o app não avisava quando o texto era de outro aluno, e a ficha podia ser criada na pessoa errada;** 3) “Cardio informado: 10–15 minutos”, sozinho na linha, criava um card com o nome “10–15 minutos”.
 - **O que muda:** a linha é cortada em cada rótulo conhecido (inicial maiúscula, depois de pontuação, travessão ou espaço duplo); depois de “Observações:” o texto é livre. O nome é lido sem a fase, e volta o aviso de texto de outra pessoa, com o botão travado até confirmar. “Cardio informado” não vira card (com aviso se nenhum dia tiver cardio); “Cardio: esteira 20 minutos” no cabeçalho continua valendo, só quando nenhum dia tem o seu.
