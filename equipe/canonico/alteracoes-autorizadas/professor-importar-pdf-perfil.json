@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-treino-texto-cardio-livre",
+    "impressao": "13c241f0d3bc2c3b610926d2ded9215cbb69be466a92929ce06671ae1121fce7"
+  },
+  "pedido": "Tiago, 30/12/2026: \"Eu quero tudo sim\", sobre a tabela dos dados que o PDF preenchia ou não; \"eu quero que fica tudo preenchidinho lá\".",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (30/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem instalar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-workout-export",
+      "antes": "f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923",
+      "depois": "12f5c25dcba03854fda9a254a65fddac3f25cb8f35faa7bf2dffc6d2c40846df",
+      "motivo": "Acrescenta, no fim do bloco, a leitura dos dados do aluno no começo do PDF. O catálogo em PDF e o resto do bloco ficam iguais."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
