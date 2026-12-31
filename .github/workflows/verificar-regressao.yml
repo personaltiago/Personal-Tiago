@@ -106,6 +106,9 @@ jobs:
       - name: Inicialização real da área do aluno e metas por série
         if: success() || failure()
         run: node equipe/testes/navegador/inicializacao-aluno-368.cjs
+      - name: Leitor do treino por texto
+        if: success() || failure()
+        run: for f in equipe/testes/texto-prescricao/*.test.cjs; do echo "== $f"; node "$f" || exit 1; done
       - name: Copiar treino no painel do professor
         run: |
           grep -Fxq "AgendaPersonal-Copiar-Treino-Para-Revisar.agenda.json" pacotes.txt || exit 0

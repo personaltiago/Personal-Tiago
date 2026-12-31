@@ -138,11 +138,32 @@ const PERFIL_ALIASES = {
   prioridadeMuscular: ['prioridade muscular', 'prioridade'], periodoInicial: ['periodo inicial', 'duracao', 'duracao inicial'],
   mobilidade: ['mobilidade'], alongamento: ['alongamento'], cardio: ['cardio', 'cardio informado'], metodo: ['metodo'], intensidade: ['intensidade']
 };
+// Rótulos que não são campo da ficha, mas também encerram o campo anterior quando vêm na mesma linha.
+const ROTULOS_VIZINHOS = ['duracao disponivel', 'duracao da sessao', 'duracao por sessao', 'tempo disponivel', 'tempo por sessao', 'limitacoes', 'limitacao', 'restricoes', 'restricao', 'lesoes', 'lesao', 'dores', 'patologias', 'medicamentos', 'observacoes', 'observacao'];
+// "Objetivo: x. Nível: y. Frequência: z." na mesma linha -> um trecho por rótulo. Só corta em rótulo conhecido, com inicial maiúscula e
+// depois de pontuação, travessão ou espaço duplo. Depois de "Observações:" o texto é livre e não é cortado.
+function separarRotulos(linha, conhecido) {
+  const pos = linha.indexOf(':');
+  const primeiro = pos > 0 ? chave(linha.slice(0, pos)) : '';
+  if (!conhecido(primeiro) || /^observac/.test(primeiro)) return [linha];
+  const re = /(\s*[.;,|•·]\s*|\s+[–—-]\s+|\s{2,})([A-ZÀ-Þ][A-Za-zÀ-ÿ]*(?:\([a-z]\))?(?: [A-Za-zÀ-ÿ]+){0,3})\s*:/g;
+  const trechos = [];
+  let inicio = 0, m;
+  while ((m = re.exec(linha))) {
+    if (m.index <= pos || !conhecido(chave(m[2]))) continue;
+    trechos.push(linha.slice(inicio, m.index));
+    inicio = m.index + m[1].length;
+    if (/^observac/.test(chave(m[2]))) break;
+  }
+  if (!trechos.length) return [linha];
+  return [...trechos, linha.slice(inicio).replace(/[\s.;,|•·]+$/, '')];
+}
 function lerPerfil(texto) {
   const perfil = { nome: '', idade: '', sexo: '', peso: '', altura: '', imc: '', profissao: '', nivel: '', objetivo: '', frequencia: '', horario: '', local: '', prioridadeMuscular: '', periodoInicial: '', mobilidade: '', alongamento: '', cardio: '', metodo: '', intensidade: '', campos: {} };
   const porRotulo = new Map();
   for (const [campo, aliases] of Object.entries(PERFIL_ALIASES)) for (const alias of aliases) porRotulo.set(chave(alias), campo);
-  for (const linha of String(texto || '').split('\n')) {
+  const conhecido = k => porRotulo.has(k) || ROTULOS_VIZINHOS.includes(k);
+  for (const linha of String(texto || '').split('\n').flatMap(l => separarRotulos(l, conhecido))) {
     const pos = linha.indexOf(':');
     if (pos < 1) continue;
     const rotulo = limpa(linha.slice(0, pos).replace(/^\s*[-•*]+\s*/, ''));
@@ -189,6 +210,16 @@ function pareceNome(texto) {
   const t = limpa(texto);
   return t.length >= 5 && t.length <= 80 && t.split(' ').length >= 2 && !/\d/.test(t)
     && /^[A-Za-zÀ-ÿ'’. -]+$/.test(t) && !/(treino|ficha|prescri|orienta|estrutura|objetivo|plano)/i.test(semAcento(t));
+}
+
+// "Maria Exemplo — FASE 2", "Maria Exemplo (Fase 2)", "Ciclo 3 - Maria Exemplo": tira a fase e deixa o nome.
+const FASE = '(?:fase|ciclo|mesociclo|bloco|etapa|m[eê]s|semana|periodo|per[ií]odo|vers[aã]o)\\s*(?:n[ºo°]?\\s*)?(?:\\d{1,2}|[ivx]{1,4})';
+const FASE_FIM = new RegExp('[\\s—–|,:·(-]+' + FASE + '\\s*\\)?\\s*$', 'i'), FASE_INICIO = new RegExp('^\\s*\\(?' + FASE + '\\s*\\)?[\\s—–|,:·-]+', 'i');
+const semFase = texto => limpa(limpa(texto).replace(FASE_FIM, '').replace(FASE_INICIO, ''));
+function nomeDoTitulo(titulo) {
+  const nome = semFase(titulo);
+  if (nome === limpa(titulo)) return pareceNome(nome) ? nome : '';
+  return pareceNome(nome) && !/(hipertrofia|emagrec|forca|condicion|avalia|musculac|programa)/i.test(semAcento(nome)) ? nome : '';
 }
 
 const CARDIO_NOME = /(esteira|bicicleta|bike|el[ií]ptico|transport|corrida|caminhada|cardio|ergom[eé]tric|escada)/i;
@@ -319,13 +350,17 @@ function lerDia(bloco, avisos) {
 }
 
 const NEGA_CARDIO = /(sem cardio|n[aã]o (?:haver[aá]|h[aá]|ter[aá]|ser[aá] (?:feito|prescrito|inclu[ií]do)|inclu[ií]r|fazer|prescrev)\S*\s+(?:nenhum\s+)?cardio|cardio\s*:\s*(?:n[aã]o|nenhum|sem)\b|nenhum cardio)/i;
-function lerCardio(blocos, perfil, avisos, temNosDias) {
+function lerCardio(blocos, perfil, avisos, temNosDias, comTempoNosDias) {
   const sec = blocos.find(b => b.tipo === 'cardio');
   const fonte = sec ? paragrafos(sec.linhas).filter(Boolean) : [];
+  // "Cardio informado" é o que o aluno contou, não a prescrição: não vira card.
+  const prescrito = Object.entries(perfil.campos).filter(([k, x]) => x.campo === 'cardio' && k !== 'cardio informado').map(([, x]) => x.valor).pop() || '';
   const principal = fonte.find(p => /modalidade|esteira|bicicleta|bike|caminhada|corrida|el[ií]ptico|transport|cardio/i.test(semAcento(p)) && /\d/.test(p))
-    || (perfil.cardio && /\d/.test(perfil.cardio) ? perfil.cardio : '');
+    || (!comTempoNosDias && /\d/.test(prescrito) ? prescrito : '');
   if (!principal) {
     if (!temNosDias && sec && fonte.length && !fonte.some(p => NEGA_CARDIO.test(semAcento(p)))) avisos.push({ nivel: 'aviso', texto: 'Há uma seção de cardio, mas não encontrei o tempo. Nenhum card de cardio foi criado.' });
+    if (!temNosDias && !sec && perfil.cardio && /\d/.test(perfil.cardio) && !NEGA_CARDIO.test(semAcento('Cardio: ' + perfil.cardio)))
+      avisos.push({ nivel: 'aviso', texto: 'O cabeçalho informa cardio ("' + perfil.cardio + '"), mas nenhum treino traz cardio. Nenhum card de cardio foi criado.' });
     return null;
   }
   if (NEGA_CARDIO.test(semAcento(principal))) return null;
@@ -338,7 +373,7 @@ function lerCardio(blocos, perfil, avisos, temNosDias) {
   }
   const tempo = lerTempo(tempoTxt[1].replace(/\bà\b|\baté\b/gi, 'a'), 'min');
   if (!tempo) { avisos.push({ nivel: 'aviso', texto: 'Não consegui ler o tempo do cardio ("' + tempoTxt[1] + '"). Nenhum card de cardio foi criado.' }); return null; }
-  const modalidade = limpa(mod ? mod[1] : '') || 'Cardio';
+  const lida = limpa(mod ? mod[1] : ''), modalidade = lida && !/^\d/.test(lida) ? lida : 'Cardio'; // "10–15 minutos" é o tempo, não o nome
   const frases = principal.split(/(?:\.|!|\?)\s+/).map(limpa).filter(Boolean);
   // Orientação = o que vem depois da frase da modalidade e do tempo (ex.: "Manter ritmo confortável e interromper se …").
   const indice = frases.findIndex(f => /modalidade|por\s+\d/i.test(semAcento(f)));
@@ -378,11 +413,11 @@ function analisar(texto) {
   }
   const primeiraSecao = blocos.findIndex(b => b.tipo !== 'pre' && b.tipo !== 'outro');
   const cabecalho = blocos.slice(0, primeiraSecao < 0 ? blocos.length : primeiraSecao);
-  const nomeBloco = cabecalho.find(b => b.tipo === 'outro' && pareceNome(b.titulo));
+  const nomeBloco = cabecalho.find(b => b.tipo === 'outro' && nomeDoTitulo(b.titulo));
   const textoCabecalho = cabecalho.map(b => (b.tipo === 'outro' ? b.titulo + '\n' : '') + b.linhas.join('\n')).join('\n').replace(/\n+/g, '\n');
   const nomeLinha = textoCabecalho.match(/(?:Aluno\(a\)|Aluna|Aluno|Nome)\s*:\s*([^.:]{3,80}?)(?=\s{2,}|\s+(?:Objetivo|N[ií]vel|Frequ|Dura)|$)/i);
   const perfil = lerPerfil(textoCabecalho);
-  const nome = perfil.nome || (nomeBloco ? limpa(nomeBloco.titulo) : nomeLinha ? limpa(nomeLinha[1]) : '');
+  const nome = semFase(perfil.nome) || (nomeBloco ? nomeDoTitulo(nomeBloco.titulo) : nomeLinha ? limpa(nomeLinha[1]) : '');
 
   const diasBlocos = blocos.filter(b => b.tipo === 'dia');
   const dias = [];
@@ -410,7 +445,7 @@ function analisar(texto) {
       avisos.push({ nivel: 'aviso', texto: 'A estrutura semanal tem ' + letras.length + ' dias (' + letras.join(', ') + ') e encontrei ' + dias.length + ' (' + dias.map(d => d.letra).join(', ') + ').' });
   }
 
-  const cardio = lerCardio(blocos, perfil, avisos, dias.some(d => d.cardioDoDia || d.cardioNaTabela));
+  const cardio = lerCardio(blocos, perfil, avisos, dias.some(d => d.cardioDoDia || d.cardioNaTabela), dias.some(d => d.cardioNaTabela || (d.cardioDoDia && !d.cardioDoDia.semTempo)));
   for (const d of dias) {
     // O cardio do dia vale para o dia. Só cede ao da seção geral quando ela já cobre o dia com o mesmo tempo (e traz a orientação).
     const c = d.cardioDoDia; delete d.cardioDoDia;

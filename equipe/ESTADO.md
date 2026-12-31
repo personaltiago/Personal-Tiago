@@ -1,5 +1,16 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Treino por texto: dados do cabeçalho (correção por área do professor, proposta)
+
+- **Pedido:** “Ache o erro e conserta os erros”, à proposta de corrigir o campo Objetivo.
+- **Causas (só no leitor, `tools/treino-texto/parser.js`):** 1) cada linha era lida como um campo só, e “Objetivo… Nível… Frequência…” na mesma linha caía inteiro no Objetivo; “Aluna: X. Idade: 30” virava um nome só; 2) título com número (“… — FASE 2”) não era aceito como nome. **Sem nome, o app não avisava quando o texto era de outro aluno, e a ficha podia ser criada na pessoa errada;** 3) “Cardio informado: 10–15 minutos”, sozinho na linha, criava um card com o nome “10–15 minutos”.
+- **O que muda:** a linha é cortada em cada rótulo conhecido (inicial maiúscula, depois de pontuação, travessão ou espaço duplo); depois de “Observações:” o texto é livre. O nome é lido sem a fase, e volta o aviso de texto de outra pessoa, com o botão travado até confirmar. “Cardio informado” não vira card (com aviso se nenhum dia tiver cardio); “Cardio: esteira 20 minutos” no cabeçalho continua valendo, só quando nenhum dia tem o seu.
+- **Efeito a saber:** frequência e cardio informado, agora em campos próprios, entram nas notas de cada dia (“Dados complementares da ficha”), como já acontecia com um dado por linha.
+- **Não muda** a janela, o cronômetro nem fichas já criadas.
+- **Arquivo:** `AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json`, 59.178 bytes, SHA-256 `056dfba3ca68b005406d7011a65657cc376b4dc5d9c61218ec473cdf707e4d02`, de `tools/treino-texto-cabecalho/gerar.cjs`. Só `ap-treino-texto` (professor.html). **Dependência:** a #454 instalada.
+- **Testes (dados inventados, Chromium; nenhum em aparelho):** leitor 33 de 33 (4 novos); página real do professor em 360 px 10 de 10, com a 1.12.431 como controle; a do cardio, 8 de 8. Obrigatórios sobre a 1.12.431: verificador, mecanismo real (38 mantidas, 0 perdidas), Android 18 de 18, autoteste 46 de 46 e funcionalidades. O item desatualizado de `parser.test.cjs` (`ignorados`) agora confere `contextoProfessor`, e os testes do leitor passam a rodar no CI (`verificar-regressao.yml`).
+- **Instalar** (depois de assinada): depois da correção do cardio; o app passa a 1.12.432. **Reverter:** desinstalar só esta em Atualizações.
+
 ## 30/12/2026 (Claude) · Treino por texto: cardio escrito em cada dia (correção por área do professor, assinada)
 
 - **Mesclada e assinada em 30/12/2026:** #454 (merge `656fb6e`), com as seis verificações do CI aprovadas; execução 52860175985, `conteudo-52860175985-1`, 56.428 bytes, SHA-256 `e1fa6cdb660bff16ee0ee13ec5095dac800d2bf06ee0ef4f451c279dc5867de3`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.431/537; a próxima livre é 1.12.432/538. Aprovação: “Sim você pode fazer ele e mandar”. Falta instalar no app do professor; não vai para o site do aluno.

@@ -76,7 +76,8 @@ t('cardio na tabela vai para o fim do dia', () => {
   assert.equal(x.dias[0].cardioNaTabela, true);
 });
 t('seções só do professor não vão para o aluno', () => {
-  assert.deepEqual(r.ignorados, ['Estrutura semanal (só conferida)', 'Classificação das orientações', 'Resumo técnico do volume', 'Progressão e revisão', 'Auditoria final']);
+  // Desde a ficha completa (#252), essas seções vão para contextoProfessor em vez de serem ignoradas.
+  for (const k of ['estrutura', 'classificacao', 'resumo', 'progressao', 'auditoria']) assert.equal(r.contextoProfessor[k]?.length, 1, k);
   assert.ok(!JSON.stringify(r.orientacoes).includes('Quadríceps'));
 });
 t('estrutura semanal diferente dos dias gera aviso', () => {
