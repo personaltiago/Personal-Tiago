@@ -310,6 +310,9 @@ const CORRECOES = [
   // Proposta em 30/12/2026 sobre a referência 1.12.431/537 (com a #454, mesmo bloco): no treino por texto, dados do cabeçalho na mesma linha, nome
   // com a fase no título e "Cardio informado". Só ap-treino-texto. Gerada por tools/treino-texto-cabecalho/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json', '056dfba3ca68b005406d7011a65657cc376b4dc5d9c61218ec473cdf707e4d02'],
+  // Proposta em 30/12/2026 sobre a referência 1.12.432/538 (com a #456, mesmo bloco): no treino por texto, cardio do dia sem os dois-pontos, depois
+  // do "Como fazer" e com "Cardio" como título. Só ap-treino-texto. Gerada por tools/treino-texto-cardio-livre/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  ['AgendaPersonal-Professor-Treino-Texto-Cardio-Livre-Para-Revisar.agenda.json', 'eeff979527d4ab3af787988d0a35c0fa5b3f7622cc377ecb0dd9ff73444dafd0'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
   ['AgendaPersonal-03-Corrigir-Duplicatas-Catalogo-Para-Assinar.agenda.json', 'be415ec62e96d0c6a337da6b2d3153ba9a7d7b56c967b5a436fe518ee178a9cd'],

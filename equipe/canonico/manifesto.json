@@ -164,6 +164,7 @@
   "AgendaPersonal-Professor-Lembrete-Troca-Treino-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Prazo-Arquivados-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json",
+  "AgendaPersonal-Professor-Treino-Texto-Cardio-Livre-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json",
   "AgendaPersonal-Professor-Troca-Treino-Aviso-Para-Revisar.agenda.json",
@@ -12879,6 +12880,26 @@
     }
    ],
    "situacao_no_canonico": "presente"
+  },
+  {
+   "id": "correcao-professor-treino-texto-cardio-livre",
+   "arquivo": "AgendaPersonal-Professor-Treino-Texto-Cardio-Livre-Para-Revisar.agenda.json",
+   "sha256": "eeff979527d4ab3af787988d0a35c0fa5b3f7622cc377ecb0dd9ff73444dafd0",
+   "titulo": "Treino por texto: cardio sem dois-pontos",
+   "area": "professor",
+   "modulo": "exercicios",
+   "assinada_no_arquivo": false,
+   "mudancas": [
+    {
+     "pagina": "professor.html",
+     "id": "ap-treino-texto",
+     "area": "professor",
+     "antes": "53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa",
+     "depois": "807f14098e4c5cfdda16c365104312090cbc41714201e9cabae085316f2fb3b6",
+     "situacao_no_canonico": "aplicavel"
+    }
+   ],
+   "situacao_no_canonico": "aplicavel"
   },
   {
    "id": "correcao-professor-catalogo-exercicios-unificado",

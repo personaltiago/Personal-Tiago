@@ -242,8 +242,71 @@ const TEM_TEMPO = /\d\s*(?:min|minutos?|seg|segundos?|'|h\b)/i;
 // Linha "Cardio: esteira — 15 minutos. Tempo estimado: 45 minutos." escrita no dia, fora da tabela. O tempo estimado do treino não
 // é tempo de cardio. Devolve null quando não há cardio e { semTempo: aviso } quando o tempo não está escrito.
 const TEMPO_CARDIO = /\d+(?:[.,]\d+)?\s*(?:(?:-|a|à|até)\s*\d+(?:[.,]\d+)?\s*)?(?:min(?:utos?)?|h(?:oras?)?)(?![a-zà-ÿ])/gi;
+const TEM_TEMPO_CARDIO = new RegExp(TEMPO_CARDIO.source, 'i');
+const MODALIDADE_CARDIO = /^(?:esteira|bicicleta|bike|el[ií]ptico|transport|corrida|caminhada(?!\s+d[oe]\s+fazendeiro)|escada|ergom[eé]tric|spinning|simulador)/i;
+const TITULO_CARDIO = /^cardio(?: (?:final|do dia|pos treino))?$/;
+const COMO_FAZER = /como fazer|observacoes por exercicio/i;
+const semMarca = l => limpa(String(l).replace(/^\s*(?:#{1,6}\s+)?(?:[*•·▪●◦-]\s+)?/, ''));
+
+// Cardio escrito sem os dois-pontos: "Cardio 20 minutos", "Cardio — esteira 20 min", "20 minutos de cardio", "Esteira 20 minutos".
+// Devolve { texto: "Cardio: …", certo } ou null. certo = a palavra cardio está escrita. "Cardio semanal" e "Cardio informado" não prescrevem.
+function cardioSemDoisPontos(linha) {
+  const t = semMarca(linha);
+  if (!t || t.length > 160 || /^cardio\s*:/i.test(t)) return null;
+  let m = t.match(/^cardio(?![a-zà-ÿ])(?:\s+(?:final|do dia|p[oó]s[- ]treino|no final(?: do treino)?|ao final(?: do treino)?)(?![a-zà-ÿ]))?\s*[:—–(-]?\s*(\S.*)$/i);
+  if (m) {
+    if (/^(?:semanal|total|informado|m[ií]nimo|por semana)(?![a-zà-ÿ])/i.test(m[1]) || /por semana|semanais/i.test(m[1])) return null;
+    const resto = limpa((/^cardio[^(]*\(/i.test(t) ? m[1].replace(')', '') : m[1]).replace(/^(?:na|no|de|em)\s+/i, ''));
+    return TEM_TEMPO_CARDIO.test(resto) || MODALIDADE_CARDIO.test(resto) ? { texto: 'Cardio: ' + resto, certo: true } : null;
+  }
+  if (t.length > 80 || !TEM_TEMPO_CARDIO.test(t)) return null;
+  m = t.match(/^(\d[^,;:]*?\bmin(?:utos?)?)\s+(?:de|na|no|em)\s+(.+)$/i);
+  if (m && /^cardio(?![a-zà-ÿ])/i.test(m[2])) return { texto: 'Cardio: ' + limpa(m[1] + m[2].replace(/^cardio\s*(?:(?:na|no|de|em)\s+)?/i, x => x.length > 7 ? ' de ' : ' ')), certo: true };
+  if (m ? MODALIDADE_CARDIO.test(m[2]) : MODALIDADE_CARDIO.test(t)) return { texto: 'Cardio: ' + t.replace(/^([^\d:]+?)\s*:\s*/, '$1 '), certo: false };
+  return null;
+}
+
+// Deixa o cardio do dia sempre como "Cardio: …", numa linha própria. Sem a palavra cardio, só vale depois da tabela e fora do aquecimento
+// e do "Como fazer"; na dúvida, avisa em vez de criar o card.
+function prepararCardioDoDia(linhas, rotulo) {
+  const saida = [], duvidas = [];
+  let tabela = false, comoFazer = false, aquecimento = 0; // aquecimento: 1 = título lido, 2 = já há conteúdo
+  const LEVE = /aquec|desaquec|mobilidade|alongamento|volta a calma/i;
+  for (let i = 0; i < linhas.length; i++) {
+    const l = linhas[i];
+    if (celulas(l)) { tabela = true; comoFazer = false; aquecimento = 0; saida.push(l); continue; }
+    if (!l.trim()) { if (aquecimento === 2) aquecimento = 0; saida.push(l); continue; }
+    if (COMO_FAZER.test(semAcento(l))) comoFazer = true;
+    const t = semMarca(l), leve = LEVE.test(semAcento(t));
+    if (TITULO_CARDIO.test(chave(t))) { // "Cardio" sozinho: o texto está nas linhas de baixo
+      let j = i + 1;
+      while (j < linhas.length && !linhas[j].trim()) j++;
+      const partes = [];
+      for (; j < linhas.length && linhas[j].trim() && !celulas(linhas[j]); j++) {
+        const x = semMarca(linhas[j]);
+        if (COMO_FAZER.test(semAcento(x)) || /^(?:aquecimento|dica|observa|intensidade\s*:|tempo estimado)/i.test(x)) break;
+        partes.push(x.replace(/^(?:cardio|modalidade(?: escolhida)?|tipo|tempo|dura[cç][aã]o)\s*:\s*/i, '').replace(/[,;]$/, ''));
+      }
+      if (partes.length) { saida.push('', 'Cardio: ' + partes.reduce((a, b) => a + (/[.!?]$/.test(a) ? ' ' : ', ') + b), ''); i = j - 1; continue; }
+    }
+    const c = cardioSemDoisPontos(l);
+    if (c && c.certo) saida.push('', c.texto);
+    else if (c && !leve && !aquecimento) {
+      if (tabela && !comoFazer) saida.push('', c.texto);
+      else { saida.push(l); duvidas.push({ nivel: 'aviso', texto: rotulo + ': "' + t + '" parece cardio, mas não virou card. Se for, escreva "Cardio: ' + t.replace(/:\s*/, ' ') + '".' }); }
+    } else {
+      if (/^cardio\s*:/i.test(l.trim())) saida.push(''); // não deixa a linha colar no item de cima
+      saida.push(l);
+    }
+    if (leve) aquecimento = /\d/.test(t) ? 0 : 1; else if (aquecimento) aquecimento = 2;
+  }
+  return { linhas: saida, duvidas };
+}
+
 function lerCardioDoDia(linhas, rotulo, avisos) {
-  const nota = lerNotasDia(linhas.map(l => l.replace(/^\s*[*•·-]\s+(?=cardio\s*:)/i, ''))).find(x => x.rotulo === 'Cardio');
+  const notas = lerNotasDia(linhas.map(l => COMO_FAZER.test(semAcento(l)) ? '' : l.replace(/^\s*[*•·-]\s+(?=cardio\s*:)/i, ''))).filter(x => x.rotulo === 'Cardio');
+  const nota = notas[0];
+  if (notas.filter(x => TEM_TEMPO_CARDIO.test(x.texto)).length > 1) avisos.push({ nivel: 'aviso', texto: rotulo + ': há mais de um cardio no dia. O card usa o primeiro ("' + nota.texto + '"); confira.' });
   if (!nota || NEGA_CARDIO.test(semAcento('Cardio: ' + nota.texto))) return null;
   const texto = limpa(traco(nota.texto).replace(/(?:tempo|dura[cç][aã]o)\s+(?:total|estimad[oa]|previst[oa])[^.;]*[.;]?/gi, ' ')
     .replace(/(\d+)\s*h(?:oras?)?\s*(?:e\s*)?(\d{1,2})(?:\s*min(?:utos?)?)?(?![\d,.]*\d|[a-zà-ÿ])/gi, (_, h, m) => Number(h) * 60 + Number(m) + ' min'));
@@ -263,8 +326,8 @@ function lerCardioDoDia(linhas, rotulo, avisos) {
 }
 
 function lerDia(bloco, avisos) {
-  const L = bloco.linhas;
   const rotulo = 'Dia ' + bloco.letra;
+  const { linhas: L, duvidas } = prepararCardioDoDia(bloco.linhas, rotulo);
   let cab = -1;
   for (let i = 0; i < L.length; i++) {
     const c = celulas(L[i]);
@@ -345,6 +408,7 @@ function lerDia(bloco, avisos) {
   dia.exercicios = [...musculacao, ...cardio];
   dia.cardioNaTabela = cardio.length > 0;
   if (!cardio.length) dia.cardioDoDia = lerCardioDoDia([...L.slice(fim), '', ...L.slice(0, cab)], rotulo, avisos);
+  if (!cardio.length && !dia.cardioDoDia) avisos.push(...duvidas);
   if (!musculacao.length && !cardio.length) avisos.push({ nivel: 'erro', texto: rotulo + ': a tabela não tem exercícios.' });
   return dia;
 }
@@ -373,7 +437,7 @@ function lerCardio(blocos, perfil, avisos, temNosDias, comTempoNosDias) {
   }
   const tempo = lerTempo(tempoTxt[1].replace(/\bà\b|\baté\b/gi, 'a'), 'min');
   if (!tempo) { avisos.push({ nivel: 'aviso', texto: 'Não consegui ler o tempo do cardio ("' + tempoTxt[1] + '"). Nenhum card de cardio foi criado.' }); return null; }
-  const lida = limpa(mod ? mod[1] : ''), modalidade = lida && !/^\d/.test(lida) ? lida : 'Cardio'; // "10–15 minutos" é o tempo, não o nome
+  const lida = limpa(mod ? mod[1] : '').replace(/\s+(?:por|durante|de)$/i, ''), modalidade = lida && !/^\d/.test(lida) ? lida : 'Cardio'; // "10–15 minutos" é o tempo, não o nome
   const frases = principal.split(/(?:\.|!|\?)\s+/).map(limpa).filter(Boolean);
   // Orientação = o que vem depois da frase da modalidade e do tempo (ex.: "Manter ritmo confortável e interromper se …").
   const indice = frases.findIndex(f => /modalidade|por\s+\d/i.test(semAcento(f)));
@@ -395,15 +459,28 @@ function analisar(texto) {
   const blocos = [];
   let atual = { tipo: 'pre', titulo: '', linhas: [] };
   blocos.push(atual);
-  for (const l of linhas) {
+  const ultimoDia = linhas.reduce((n, l, i) => cabecalhoDia(l) ? i : n, -1);
+  let tituloNosDias = false; // "Cardio" como título dentro de cada dia, e não a seção geral do fim do texto
+  for (const [i, l] of linhas.entries()) {
     const dia = cabecalhoDia(l);
     if (atual.tipo === 'observacoesProfessor' && !dia) {
       atual.linhas.push(l);
       continue;
     }
     if (dia) { atual = { tipo: 'dia', ...dia, linhas: [] }; blocos.push(atual); continue; }
-    const sec = cabecalhoSecao(l);
+    const informado = atual.tipo !== 'dia' && semMarca(l).match(/^cardio informado\s*[—–-]?\s+(\S.*)$/i);
+    if (informado) { atual.linhas.push('Cardio informado: ' + informado[1]); continue; }
+    const sec = cabecalhoSecao(l), titulado = /^\s*(?:#|\d{1,2}\s*[.)]\s)/.test(l), solto = titulado ? null : cardioSemDoisPontos(l);
+    if (solto && solto.certo) { // linha comum: é do dia; antes dos dias, é do cabeçalho
+      if (atual.tipo === 'dia') { atual.linhas.push(l); continue; }
+      if (!blocos.some(b => b.tipo !== 'pre' && b.tipo !== 'outro')) { atual.linhas.push(solto.texto); continue; }
+    }
+    if (sec && sec.tipo === 'cardio' && atual.tipo === 'dia' && (i < ultimoDia || tituloNosDias)) {
+      const comTempo = cardioSemDoisPontos(sec.titulo);
+      if (comTempo || TITULO_CARDIO.test(chave(sec.titulo)) || /^cardio\s*:/i.test(sec.titulo)) { tituloNosDias = true; atual.linhas.push('', comTempo ? comTempo.texto : sec.titulo); continue; }
+    }
     if (sec) {
+      if (sec.tipo === 'cardio') { const c = cardioSemDoisPontos(sec.titulo); if (c) sec.inicio = c.texto; else if (/^cardio\s*:.*\d/i.test(sec.titulo)) sec.inicio = sec.titulo; }
       if (sec.tipo === 'outro' && atual.tipo === 'dia' && /como fazer|observa/i.test(semAcento(sec.titulo))) { atual.linhas.push('', sec.titulo); continue; }
       atual = { ...sec, linhas: sec.inicio ? [sec.inicio] : [] };
       blocos.push(atual);
