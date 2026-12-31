@@ -308,7 +308,7 @@ const CORRECOES = [
   // card. Só ap-treino-texto. Gerada por tools/treino-texto-cardio/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json', '8e421c3dd24f3e6026b68ece576865e3ff8ce77f0dc2a274f8e6c7f9335eba67'],
   // Proposta em 30/12/2026 sobre a referência 1.12.431/537 (com a #454, mesmo bloco): no treino por texto, dados do cabeçalho na mesma linha, nome
-  // com a fase no título e "Cardio informado". Só ap-treino-texto. Gerada por tools/treino-texto-cabecalho/gerar.cjs. Só entra em COMPLEMENTOS depois de assinada.
+  // com a fase no título e "Cardio informado". Só ap-treino-texto. Gerada por tools/treino-texto-cabecalho/gerar.cjs. Assinada: está em COMPLEMENTOS.
   ['AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json', '056dfba3ca68b005406d7011a65657cc376b4dc5d9c61218ec473cdf707e4d02'],
   ['AgendaPersonal-01-Catalogo-Unificado-Para-Assinar.agenda.json', '2f35cc63a72403df04b9058ca28a42e7ad7bc685fbf1dce2277c09c4d96ea397'],
   ['AgendaPersonal-02-Baixar-Catalogo-Para-Assinar.agenda.json', 'bdfef91b00e0a6699d8e460bc1804ade1b1b7a7dd76fda540f7690a166b94950'],
@@ -381,6 +381,8 @@ const COMPLEMENTOS = [
   ['AgendaPersonal-Professor-Treino-Texto-Colunas-Para-Revisar.agenda.json', '1.12.429'],
   // PR #454, assinada em 30/12/2026 (execução 52860175985), sobre a 1.12.429 + #453: cardio escrito em cada dia no treino por texto.
   ['AgendaPersonal-Professor-Treino-Texto-Cardio-Para-Revisar.agenda.json', '1.12.429'],
+  // PR #456, assinada em 30/12/2026 (execução 52881532524), sobre a 1.12.429 + #453 + #454: dados do cabeçalho no treino por texto.
+  ['AgendaPersonal-Professor-Treino-Texto-Cabecalho-Para-Revisar.agenda.json', '1.12.429'],
 ];
 // Arquivos da raiz da main que são anteriores à cadeia (não entram na referência, mas estão classificados).
 const ANTERIORES = [
