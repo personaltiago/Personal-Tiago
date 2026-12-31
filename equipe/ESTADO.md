@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 30/12/2026 (Claude) · Treino por texto: cardio sem os dois-pontos (correção por área do professor, proposta)
+
+- **Pedido:** “Tá aí se eu colocar o cardio 20 minutos também vai virar um card” e “S”, à proposta de preparar em rascunho a leitura sem os dois-pontos.
+- **Causas (só no leitor):** 1) sem “Cardio:”, a linha era tomada como título de seção e sumia sem aviso, levando junto o que vinha depois dela no dia; 2) **mesmo com os dois-pontos, o cardio escrito depois do “Como fazer” sumia sem aviso;** 3) “Cardio” como título em cada dia era lido como seção geral: o do Dia A valia para todos; 4) na seção geral, “Esteira por 15 minutos” dava ao card o nome “Esteira por”.
+- **O que muda:** “Cardio 20 minutos”, “Cardio — esteira 20 min”, “20 minutos de esteira”, “Esteira 20 minutos” viram o card do dia; também depois do “Como fazer” e com “Cardio” como título, cada dia com o seu. Aquecimento, “Cardio semanal”, “Cardio informado” e negação não viram card. Sem a palavra cardio e em lugar duvidoso (antes da tabela ou dentro do “Como fazer”), só avisa. Dois cardios no mesmo dia: usa o primeiro e avisa.
+- **Não muda** a janela, o cronômetro, a seção geral no fim do texto nem fichas já criadas. Os dois textos de exemplo saem iguais aos do leitor assinado.
+- **Arquivo:** `AgendaPersonal-Professor-Treino-Texto-Cardio-Livre-Para-Revisar.agenda.json`, 65.226 bytes, SHA-256 `eeff979527d4ab3af787988d0a35c0fa5b3f7622cc377ecb0dd9ff73444dafd0`, de `tools/treino-texto-cardio-livre/gerar.cjs`. Só `ap-treino-texto` (professor.html). **Dependência:** a #456 instalada.
+- **Testes (dados inventados, Chromium; nenhum em aparelho):** leitor 39 de 39 (6 novos); página real do professor em 360 px 9 de 9, com a 1.12.432 como controle. Obrigatórios sobre a 1.12.432: verificador, mecanismo real, Android 18 de 18, autoteste 46 de 46 e funcionalidades.
+- **Instalar** (depois de assinada): depois da correção dos dados do cabeçalho; o app passa a 1.12.433. **Reverter:** desinstalar só esta em Atualizações.
+
 ## 30/12/2026 (Claude) · Treino por texto: dados do cabeçalho (correção por área do professor, assinada)
 
 - **Mesclada e assinada em 30/12/2026:** #456 (merge `a2f2cae`), com as seis verificações do CI aprovadas; execução 52881532524, `conteudo-52881532524-1`, 59.543 bytes, SHA-256 `3328a3d79b001febaab8f2f99ad53996d979391a966dbb903b40fb184f927d79`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.432/538; a próxima livre é 1.12.433/539. Aprovação: “S”. Falta instalar no app do professor, depois da #454; não vai para o site do aluno.

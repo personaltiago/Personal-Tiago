@@ -1101,6 +1101,14 @@
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    },
+    "AgendaPersonal-Professor-Treino-Texto-Cardio-Livre-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-cardio-livre 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.432/538 (exige a #456). Muda só ap-treino-texto em professor.html (antes 53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa, depois 807f14098e4c5cfdda16c365104312090cbc41714201e9cabae085316f2fb3b6). 65.226 bytes, SHA-256 eeff979527d4ab3af787988d0a35c0fa5b3f7622cc377ecb0dd9ff73444dafd0. Gerador tools/treino-texto-cardio-livre/gerar.cjs.",
+      "aprovado": "não",
+      "assinado": "não",
+      "publicado": "não se aplica: só o app do professor.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
   "pendencias": [

@@ -1,0 +1,19 @@
+{
+  "base": {
+    "referencia": "complemento-professor-treino-texto-cabecalho",
+    "impressao": "486098fd32b222879a17254f1012983315e7f5e5b248caafe2e4ee9e4240a48d"
+  },
+  "pedido": "Tiago, 30/12/2026: \"S\", à proposta de preparar, em rascunho, a leitura do cardio sem os dois-pontos.",
+  "aprovado_por": "Pedido de desenvolvimento do Tiago (30/12/2026): rascunho para ele aprovar, sem mesclar, assinar nem instalar.",
+  "alteracoes": [
+    {
+      "pagina": "professor.html",
+      "id": "ap-treino-texto",
+      "antes": "53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa",
+      "depois": "807f14098e4c5cfdda16c365104312090cbc41714201e9cabae085316f2fb3b6",
+      "motivo": "Só o leitor: reconhece o cardio do dia sem os dois-pontos, depois do \"Como fazer\" e com \"Cardio\" como título. A janela, o cronômetro e o card de cardio não mudam."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
