@@ -1104,6 +1104,14 @@
     },
     "AgendaPersonal-Professor-Treino-Texto-Cardio-Livre-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-treino-texto-cardio-livre 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.432/538 (exige a #456). Muda só ap-treino-texto em professor.html (antes 53828d2260fba2ab70ea0e4a7d3c15e60954c3df447c4af762d4e43b7a8aa4fa, depois 807f14098e4c5cfdda16c365104312090cbc41714201e9cabae085316f2fb3b6). 65.226 bytes, SHA-256 eeff979527d4ab3af787988d0a35c0fa5b3f7622cc377ecb0dd9ff73444dafd0. Gerador tools/treino-texto-cardio-livre/gerar.cjs.",
+      "aprovado": "sim: Tiago, 30/12/2026: “Pode todas as atualizações me manda mescla”, à pergunta sobre mesclar os PRs do cardio e do PDF. PR #458, merge a3f2bf8, com as seis verificações do CI aprovadas.",
+      "assinado": "sim: execução 52896179769, pré-lançamento conteudo-52896179769-1, 65.591 bytes, SHA-256 c582e4bce46807770a93077872f38bde5fb83d543ead6c6f96a6c7a8bb8bc868; sem a assinatura, idêntico ao proposto.",
+      "publicado": "não se aplica: só o app do professor.",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    },
+    "AgendaPersonal-Professor-Importar-PDF-Perfil-Para-Revisar.agenda.json": {
+      "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-importar-pdf-perfil 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.433/539. Muda só ap-workout-export em professor.html (antes f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923, depois 12f5c25dcba03854fda9a254a65fddac3f25cb8f35faa7bf2dffc6d2c40846df): acréscimo no fim do bloco. 94.649 bytes, SHA-256 09b9adfd2beacf94fcc63c4693078799812052e5fe2e3b55a5b74946a549f7db. Gerador tools/importar-pdf-perfil/gerar.cjs.",
       "aprovado": "não",
       "assinado": "não",
       "publicado": "não se aplica: só o app do professor.",

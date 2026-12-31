@@ -1,7 +1,18 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · Treino por texto: cardio sem os dois-pontos (correção por área do professor, proposta)
+## 30/12/2026 (Claude) · Importar PDF: dados do aluno preenchidos (correção por área do professor, proposta)
 
+- **Pedido:** “Ensino PDF e tiver essas informações aqui ele já vai preencher” e “Eu quero tudo sim […] eu quero que fica tudo preenchidinho lá”, com dois prints da importação com Idade, Sexo, Peso e Estatura vazios. **Aprovação para mesclar:** “Pode todas as atualizações me manda mescla”.
+- **Causas:** o leitor não aceitava “Sexo:” nem “Altura:” (expressão sem parênteses no “ou”), guardava 1,65 m como 1.65 no campo de centímetros e só lia um dado por linha. E procurava “Hipertrofia” no PDF inteiro: a palavra numa instrução tomava o lugar do “Objetivo:” escrito.
+- **O que muda:** idade, sexo, peso, estatura, objetivo e nível são lidos antes do primeiro treino: um por linha, na mesma linha, em tabela, sem dois-pontos ou na linha “Feminino · 30 anos · 70,5 kg · 165 cm”. Metros viram centímetros. “Objetivo:”, “Nível:” e “Nome:” escritos valem mais do que a palavra solta. Meta, peso desejado, altura de banco e carga não entram; estatura impossível fica vazia. Dado ausente continua vazio.
+- **Como:** o leitor de PDF fica no script principal, fora dos blocos `ap-*`; a correção acrescenta um trecho no fim de `ap-workout-export` que completa o perfil depois da leitura. O resto do bloco (catálogo em PDF) fica igual, byte a byte. Treinos e exercícios lidos: iguais.
+- **Arquivo:** `AgendaPersonal-Professor-Importar-PDF-Perfil-Para-Revisar.agenda.json`, 94.649 bytes, SHA-256 `09b9adfd2beacf94fcc63c4693078799812052e5fe2e3b55a5b74946a549f7db`, de `tools/importar-pdf-perfil/gerar.cjs`.
+- **Testes (PDFs inventados, Chromium; nenhum em aparelho, nem com o PDF do Tiago):** 31 de 31 na página real do professor em 360 px, com a 1.12.433 como controle. Obrigatórios sobre a 1.12.433: verificador, mecanismo real, Android 18 de 18, autoteste 46 de 46 e funcionalidades.
+- **Instalar** (depois de assinada): depois da correção do cardio sem os dois-pontos; o app passa a 1.12.434. **Reverter:** desinstalar só esta em Atualizações.
+
+## 30/12/2026 (Claude) · Treino por texto: cardio sem os dois-pontos (correção por área do professor, assinada)
+
+- **Mesclada e assinada em 30/12/2026:** #458 (merge `a3f2bf8`), com as seis verificações do CI aprovadas; execução 52896179769, `conteudo-52896179769-1`, 65.591 bytes, SHA-256 `c582e4bce46807770a93077872f38bde5fb83d543ead6c6f96a6c7a8bb8bc868`. Sem a assinatura, idêntica ao arquivo da raiz. Referência 1.12.433/539. Aprovação: “Pode todas as atualizações me manda mescla”. **O Tiago disse que ainda não instalou as anteriores (#454 e #456):** instalar na ordem #454, #456, #458.
 - **Pedido:** “Tá aí se eu colocar o cardio 20 minutos também vai virar um card” e “S”, à proposta de preparar em rascunho a leitura sem os dois-pontos.
 - **Causas (só no leitor):** 1) sem “Cardio:”, a linha era tomada como título de seção e sumia sem aviso, levando junto o que vinha depois dela no dia; 2) **mesmo com os dois-pontos, o cardio escrito depois do “Como fazer” sumia sem aviso;** 3) “Cardio” como título em cada dia era lido como seção geral: o do Dia A valia para todos; 4) na seção geral, “Esteira por 15 minutos” dava ao card o nome “Esteira por”.
 - **O que muda:** “Cardio 20 minutos”, “Cardio — esteira 20 min”, “20 minutos de esteira”, “Esteira 20 minutos” viram o card do dia; também depois do “Como fazer” e com “Cardio” como título, cada dia com o seu. Aquecimento, “Cardio semanal”, “Cardio informado” e negação não viram card. Sem a palavra cardio e em lugar duvidoso (antes da tabela ou dentro do “Como fazer”), só avisa. Dois cardios no mesmo dia: usa o primeiro e avisa.
