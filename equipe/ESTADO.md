@@ -1,7 +1,8 @@
 # Agenda Personal — ESTADO
 
-## 30/12/2026 (Claude) · Importar PDF: dados do aluno preenchidos (correção por área do professor, proposta)
+## 30/12/2026 (Claude) · Importar PDF: dados do aluno preenchidos (correção por área do professor, assinada)
 
+- **Mesclada e assinada em 30/12/2026:** #459 (merge `9297b38`), com as seis verificações do CI aprovadas; execução 52897471029, `conteudo-52897471029-1`, 95.014 bytes, SHA-256 `0b85e310781e7b4258ce002446d6dc043baf9e63e6150f30dd182ae4cd824e89`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.434/540; a próxima livre é 1.12.435/541. Falta instalar no app do professor, na ordem #454, #456, #458, #459 (sequência conferida sobre a 1.12.430 com os arquivos assinados).
 - **Pedido:** “Ensino PDF e tiver essas informações aqui ele já vai preencher” e “Eu quero tudo sim […] eu quero que fica tudo preenchidinho lá”, com dois prints da importação com Idade, Sexo, Peso e Estatura vazios. **Aprovação para mesclar:** “Pode todas as atualizações me manda mescla”.
 - **Causas:** o leitor não aceitava “Sexo:” nem “Altura:” (expressão sem parênteses no “ou”), guardava 1,65 m como 1.65 no campo de centímetros e só lia um dado por linha. E procurava “Hipertrofia” no PDF inteiro: a palavra numa instrução tomava o lugar do “Objetivo:” escrito.
 - **O que muda:** idade, sexo, peso, estatura, objetivo e nível são lidos antes do primeiro treino: um por linha, na mesma linha, em tabela, sem dois-pontos ou na linha “Feminino · 30 anos · 70,5 kg · 165 cm”. Metros viram centímetros. “Objetivo:”, “Nível:” e “Nome:” escritos valem mais do que a palavra solta. Meta, peso desejado, altura de banco e carga não entram; estatura impossível fica vazia. Dado ausente continua vazio.

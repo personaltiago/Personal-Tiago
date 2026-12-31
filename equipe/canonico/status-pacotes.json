@@ -1112,8 +1112,8 @@
     },
     "AgendaPersonal-Professor-Importar-PDF-Perfil-Para-Revisar.agenda.json": {
       "proposto": "sim: Claude, 30/12/2026, correção por área agenda-patch/2 professor-importar-pdf-perfil 1.0.0 (área professor, módulo exercicios) sobre a referência 1.12.433/539. Muda só ap-workout-export em professor.html (antes f3e17773afd422254524f778c7ba9d3f92eb2ce76886a0e7567593d4948c2923, depois 12f5c25dcba03854fda9a254a65fddac3f25cb8f35faa7bf2dffc6d2c40846df): acréscimo no fim do bloco. 94.649 bytes, SHA-256 09b9adfd2beacf94fcc63c4693078799812052e5fe2e3b55a5b74946a549f7db. Gerador tools/importar-pdf-perfil/gerar.cjs.",
-      "aprovado": "não",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 30/12/2026: “Pode todas as atualizações me manda mescla”, à pergunta sobre abrir e mesclar o PR do PDF quando as verificações passassem. PR #459, merge 9297b38, com as seis verificações do CI aprovadas.",
+      "assinado": "sim: execução 52897471029, pré-lançamento conteudo-52897471029-1, 95.014 bytes, SHA-256 0b85e310781e7b4258ce002446d6dc043baf9e63e6150f30dd182ae4cd824e89; sem a assinatura, idêntico ao proposto.",
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
