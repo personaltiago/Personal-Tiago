@@ -1,5 +1,14 @@
 # Agenda Personal — ESTADO
 
+## 01/01/2027 (Claude) · Marcar os músculos no cadastro do exercício (1.12.435/541, em preparação; nada publicado)
+
+- **Pedido:** “quando eu adicionar o exercício (…) tá lá o esqueletinho né o boneco aí eu dou o clique nas partes que vai pegar e aí quando eu salvar ficar salvo”. **Falta a resposta dele às imagens.** Sem pacote na raiz, autorização nem PR: `node tools/gerar-435.cjs` cria os dois primeiros.
+- **Como fica:** em Criar, Editar e Adicionar exercício, abaixo do “Grupo muscular”, o professor toca no corpo. O primeiro toque é o principal (forte) e preenche o grupo; os outros ajudam (mais claros). Em peito, ombros e tríceps dá para escolher a parte. O aluno vê na aba Músculos, com a linha “Também trabalha”.
+- **Onde fica guardado:** no exercício do catálogo, campo `muscleMap` (texto: `chest|triceps,shoulders:ombroFrente`), com cópia na ficha. Vale por nome, em todas as fichas; a cópia da ficha só conta se o exercício não está no catálogo. Sem marca, nada é gravado e o desenho continua automático.
+- **Envio ao aluno:** `area.muscleMaps = {nome: marca}`, fora dos treinos, para não gerar “Treino atualizado pelo professor”. Sem marca, o envio é idêntico ao de hoje, byte a byte. A versão que está no ar aceita o campo e o ignora. Nenhuma regra do Firebase muda.
+- **Blocos:** `index.html`: novo `ap-musculos-desenho`, muda `ap-musculos-corpo`. `professor.html`: novos `ap-musculos-arte`, `ap-musculos-desenho` (mesmo texto do outro), `ap-musculos-cadastro-css` e `ap-musculos-cadastro`; muda uma linha de `ap-backup-protegido` (ao abrir um backup, some o “Repita a senha”, falha registrada abaixo).
+- **Testes (Chromium, dados inventados; nenhum em aparelho):** `equipe/testes/navegador/musculos-cadastro-435`, professor 98 de 98 e aluno 21 de 21, com a 1.12.434 como controle; `musculos-corpo-428` 93 de 93 e `musculos-partes-429` 68 de 68 sobre o pacote novo. Faltam os obrigatórios do `CLAUDE.md` §3, que dependem do pacote na raiz.
+
 ## 01/01/2027 (Claude) · Backup com senha confirmado pelo Tiago e guia refeito (só registro)
 
 - **Confirmação do Tiago, por escrito, no aparelho dele:** “já testei um monte de vez aí esse bagulho com senha já dá certo esse backup com senha aparece realmente dá certo”. Não disse se chegou a restaurar nem em outro aparelho.
