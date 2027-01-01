@@ -1,5 +1,15 @@
 # Agenda Personal — ESTADO
 
+## 01/01/2027 (Claude) · Backup com senha confirmado pelo Tiago e guia refeito (só registro)
+
+- **Confirmação do Tiago, por escrito, no aparelho dele:** “já testei um monte de vez aí esse bagulho com senha já dá certo esse backup com senha aparece realmente dá certo”. Não disse se chegou a restaurar nem em outro aparelho.
+- **Correção do que eu disse a ele em 30/12/2026:** que nada no projeto provava que o backup volta. Prova, sim: `equipe/testes/backup-dados` roda em todo PR que muda o manifesto (16 casos, aprovado na 1.12.434).
+- **Rodados em 01/01/2027 na 1.12.434**, dados inventados, Chromium, sem rede: `backup-protegido-384`, 22 verificações (criar com senha, abrir e restaurar igual, pela tela), e `backup-base-sincronizacao-383`, 82 (restaurar e sincronizar sem perder o que é mais novo na conta). Abrir um backup até o resumo e fechar no X não muda nada no aparelho.
+- **Guia:** `seguranca/BACKUP.md` refeito. O antigo mandava proteger o arquivo em `backup-seguro.html`, e desde a 1.12.384 o próprio app pede a senha.
+- **Falha pequena, sem correção ainda:** ao abrir um backup, a janela mostra “Repita a senha”, que só serve para criar. `ap-backup-protegido` põe `hidden` no rótulo, mas `.ap-full-backup label{display:block}` vence. Deixar o campo vazio funciona. Corrigir na próxima atualização do app do professor.
+- **Logins dos três alunos excluídos:** as três exclusões já existiam em 29/12/2026, então todas terão passado dos 30 dias em 29/01/2027. `firebase/admin/apagar-conta-aluno.cjs` confere o prazo de cada uma e recusa antes.
+- Nada mudou no app, no site dos alunos nem no Firebase.
+
 ## 30/12/2026 (Claude) · Importar PDF: dados do aluno preenchidos (correção por área do professor, assinada e instalada pelo Tiago)
 
 - **Instalada no app do professor em 31/12/2026**, por escrito: “eu instalei na ordem que você mandou” e, à pergunta se o app mostrava 1.12.434, “Sim tá no 34”. Sem print da 1.12.434. A ordem foi #454, #456, #458, #459. **O app dele fica igual à referência, 1.12.434/540:** o canônico continua a 1.12.429, o último pacote completo instalado, mais as cinco correções (#453 a #459). O site dos alunos continua na 1.12.429, porque as cinco são só do app do professor. Falta ele dizer se os dados vieram preenchidos ao importar um PDF.
