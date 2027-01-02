@@ -1,7 +1,7 @@
 {
   "descricao": "Situação de cada pacote completo da cadeia, escrita à mão com a evidência. Os estados são independentes: proposto, aprovado, assinado, publicado, instalado, validado. Não presumir nenhum estado pelo nome do arquivo ou pelo número da versão. Mudar o canônico só por PR aprovado pelo Tiago, depois de o pacote estar assinado e instalado.",
-  "canonico": "1.12.435",
-  "motivo_canonico": "1.12.435/541, assinada no pré-lançamento conteudo-53223094239-1 (SHA-256 9c4c0a07…8f07ea4f) e confirmada pelo Tiago em 01/01/2027, por escrito: “Tá eu instalei entrei em algum exercício lá para eu editar o desenho do músculo”. Sem print nem número da versão. Leva inteira a situação anterior: a 1.12.429 com as correções #453, #454, #456, #458 e #459.",
+  "canonico": "1.12.436",
+  "motivo_canonico": "1.12.436/542, assinada no pré-lançamento conteudo-53233546693-1 (SHA-256 afccafae…dd3e5b50) e confirmada pelo Tiago em 01/01/2027, por escrito: “Deu certo”, em resposta ao passo a passo para instalar e testar. Sem print nem número da versão. O canônico anterior era a 1.12.435, que ela leva inteira.",
   "pacotes": {
     "1.12.273": {
       "proposto": "sim",
@@ -1130,9 +1130,9 @@
       "proposto": "sim: Claude, 01/01/2027, pacote completo 1.12.436/542 montado da referência 1.12.435/541. index.html: muda ap-musculos-desenho e ap-musculos-corpo. professor.html: muda ap-musculos-desenho, ap-musculos-cadastro-css e ap-musculos-cadastro. 24.824.862 bytes, SHA-256 b8c98a2474ab617e935f1d95f63923959fade3ba937890a1ecfd430bca963328. Gerador tools/gerar-436.cjs.",
       "aprovado": "sim: Tiago, 01/01/2027, depois das telas: “Pode”, à pergunta sobre mesclar e assinar a 1.12.436 e mandar o link para instalar. Publicar no site dos alunos ficou para depois do teste dele, com nova autorização. PR #463, merge c40204c, com as seis verificações do CI aprovadas.",
       "assinado": "sim: execução 53233546693, pré-lançamento conteudo-53233546693-1, AgendaPersonal-1.12.436-Partes-Dos-Musculos-Para-Revisar-Assinado.agenda.json, 24.825.227 bytes, SHA-256 afccafae7f925ffbb7dce84f568948a255069960e0423cb670115f88dd3e5b50; sem a assinatura, idêntico ao proposto.",
-      "publicado": "não",
-      "instalado": "não",
-      "validado": "não: testes automáticos e simulados; nenhum aparelho."
+      "publicado": "sim: site dos alunos, 01/01/2027, execução 53238364139, com a autorização do Tiago: “tem que publicar para os alunos”. Conferido no ar: versao.json com 1.12.436/542 e o SHA-256 do assinado; os 16 arquivos do site são iguais aos montados do pacote assinado, menos a hora da publicação em api/manifest.",
+      "instalado": "sim: Tiago, 01/01/2027, por escrito: “Deu certo”, em resposta ao passo a passo para instalar e testar. Sem print nem número da versão.",
+      "validado": "no aparelho do Tiago (Android), só por escrito: “Deu certo”, depois do roteiro boneco aberto, fibras do peito, canela, oblíquo, salvar e reabrir. Sem detalhe de cada item. Nenhum iPhone e nenhum aparelho de aluno."
     }
   },
   "pendencias": [
