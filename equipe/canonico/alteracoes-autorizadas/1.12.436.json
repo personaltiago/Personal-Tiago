@@ -1,0 +1,52 @@
+{
+  "versao": "1.12.436",
+  "sequencia": 542,
+  "titulo": "Partes dos músculos",
+  "base": {
+    "referencia": "pacote-1-12-435-marcar-os-musculos-do-exercicio",
+    "impressao": "df5c179407ad265b841b91f9348e1cadf21f8772409088d7261ee5ca7be60d95"
+  },
+  "pedido": "Tiago, 01/01/2027: \"eu marco oblíquo e aí pega até o Serrat então tem que ter como dar uns cliques mais específicos\", \"o peito ele é dividido em três fibras então cria poderia escolher as fibras\" e \"Parte da frente da panturrilha não tem músculo ali não tem como marcar\".",
+  "aprovado_por": "Tiago, 01/01/2027: \"Agora sim pode montar\" e, depois das telas, \"Pode\", à pergunta \"Posso mesclar e assinar a 1.12.436, junto com o registro da 1.12.435, e te mandar o link para instalar no seu celular?\". Publicar no site dos alunos ficou para depois do teste dele, com nova autorização.",
+  "observacao": "Pacote completo, e não correção por área, porque a aba Músculos é do site do aluno, que só publica pacote completo.",
+  "gerador": "tools/gerar-436.cjs sobre a referência 1.12.435/541",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-musculos-desenho",
+      "antes": "4474ea3f76d6e58bf8a244ec2c9469149d29f9a0f199f2b1a95d9b616e6d185a",
+      "depois": "09b919e7899d2f19edee926d108a111e0ed3dc1734a1411afc4342ff53d71429",
+      "motivo": "Cada músculo ganha suas partes (três fibras do peito, serrátil fora do oblíquo, três cabeças do quadríceps sem os adutores, sóleo, tibial anterior etc.) nas duas figuras. Marca da 1.12.435 continua valendo. O desenho automático muda só onde estava errado: oblíquo e abdômen sem o serrátil (e com o oblíquo visto também de costas), quadríceps sem os adutores, lombar sem o oblíquo, panturrilha com o sóleo."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-musculos-corpo",
+      "antes": "9263b7ea62004ff2bda13b7a34e7816e193cf544e3a77c046918878a07199d7d",
+      "depois": "5e595bf60e71623bc881390c8c8294cfbf4e940af8f0f414bdd4efd2530cdc8a",
+      "motivo": "A aba Músculos mostra só as partes marcadas pelo professor e diz quais são. Sem marca, o texto é o mesmo da 1.12.435."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-musculos-desenho",
+      "antes": "4474ea3f76d6e58bf8a244ec2c9469149d29f9a0f199f2b1a95d9b616e6d185a",
+      "depois": "09b919e7899d2f19edee926d108a111e0ed3dc1734a1411afc4342ff53d71429",
+      "motivo": "O mesmo texto do index.html. Cada músculo ganha suas partes (três fibras do peito, serrátil fora do oblíquo, três cabeças do quadríceps sem os adutores, sóleo, tibial anterior etc.) nas duas figuras. Marca da 1.12.435 continua valendo. O desenho automático muda só onde estava errado: oblíquo e abdômen sem o serrátil (e com o oblíquo visto também de costas), quadríceps sem os adutores, lombar sem o oblíquo, panturrilha com o sóleo."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-musculos-cadastro-css",
+      "antes": "8306f52a67d01079dc93f50f974879847551f4c866c3d448d6b63e751c38a8df",
+      "depois": "b20aae6b5b1ea498cac55f96962dfe5bff41e5ebe9951b988735e51698d8f4c3",
+      "motivo": "Um lado do corpo por vez, maior, para o dedo acertar as partes pequenas; botões das partes."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-musculos-cadastro",
+      "antes": "241d38dceb35a014ff1d385f9fae04324370b3caa9ecdd1fb2d8ba4d4bf42c8a",
+      "depois": "3e5300c14873a253080293a9eb3056c699f3a117bc9c0d7b52d6bd269ebe8a7d",
+      "motivo": "O toque marca uma parte de cada vez; \"Inteiro\" marca o músculo todo. O boneco abre sozinho também nos exercícios que já existem. Sem toque, nada é gravado."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}

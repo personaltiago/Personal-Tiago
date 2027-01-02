@@ -43,7 +43,7 @@ if (require.main === module) {
     fs.writeFileSync(path.join(L.RAIZ, `equipe/canonico/alteracoes-autorizadas/${VERSAO}.json`), JSON.stringify({versao: VERSAO, sequencia: SEQUENCIA, titulo: pacote.update.title,
       base: {referencia: m.referencia.id, impressao: m.referencia.impressao},
       pedido: 'Tiago, 01/01/2027: "eu marco oblíquo e aí pega até o Serrat então tem que ter como dar uns cliques mais específicos", "o peito ele é dividido em três fibras então cria poderia escolher as fibras" e "Parte da frente da panturrilha não tem músculo ali não tem como marcar".',
-      aprovado_por: 'Tiago, 01/01/2027: "Agora sim pode montar", para montar e mandar as telas antes de mesclar. Ainda sem aprovação para mesclar, assinar ou publicar.',
+      aprovado_por: 'Tiago, 01/01/2027: "Agora sim pode montar" e, depois das telas, "Pode", à pergunta "Posso mesclar e assinar a 1.12.436, junto com o registro da 1.12.435, e te mandar o link para instalar no seu celular?". Publicar no site dos alunos ficou para depois do teste dele, com nova autorização.',
       observacao: 'Pacote completo, e não correção por área, porque a aba Músculos é do site do aluno, que só publica pacote completo.',
       gerador: 'tools/gerar-436.cjs sobre a referência 1.12.435/541',
       alteracoes, remocoes: [], reversoes: []}, null, 2) + '\n');
