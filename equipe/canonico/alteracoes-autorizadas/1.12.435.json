@@ -1,0 +1,80 @@
+{
+  "versao": "1.12.435",
+  "sequencia": 541,
+  "titulo": "Marcar os músculos do exercício",
+  "base": {
+    "referencia": "complemento-professor-importar-pdf-perfil",
+    "impressao": "059c21fe05cbf0ad796a021825f5773ed2b25aefd9a3322c393f77d013b318d8"
+  },
+  "pedido": "Tiago, 01/01/2027: \"quando eu adicionar o exercício (…) tá lá o esqueletinho né o boneco aí eu dou o clique nas partes que vai pegar e aí quando eu salvar ficar salvo\".",
+  "aprovado_por": "Tiago, 01/01/2027, depois das imagens: \"Sim\", à pergunta \"Posso montar, mesclar e assinar a atualização 1.12.435 para você instalar e testar no seu celular?\". E completou: \"os que já estão marcados fica marcado né só os novo que eu vou adicionar\". Publicar no site dos alunos ficou para depois do teste dele, com nova autorização.",
+  "observacao": "Pacote completo, e não correção por área, porque a aba Músculos é do site do aluno, que só publica pacote completo.",
+  "gerador": "tools/gerar-435.cjs sobre a referência 1.12.434/540",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-musculos-desenho",
+      "antes": null,
+      "depois": "4474ea3f76d6e58bf8a244ec2c9469149d29f9a0f199f2b1a95d9b616e6d185a",
+      "motivo": "Bloco novo: o desenho do corpo, com o mesmo texto do professor.html. Traz o que já estava em ap-musculos-corpo (músculos, partes e desenho) e acrescenta a leitura da marca do professor e o músculo que ajuda, mais claro. Só desenha: não lê nem grava dados."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-musculos-corpo",
+      "antes": "fb235a6d22b563502aca5dc2837dea7a41db1fa57a1bac6f20b154af7cbc9b32",
+      "depois": "9263b7ea62004ff2bda13b7a34e7816e193cf544e3a77c046918878a07199d7d",
+      "motivo": "A aba Músculos usa o desenho compartilhado. Se o exercício tem marca do professor (area.muscleMaps), mostra o principal forte, os que ajudam mais claros e a linha \"Também trabalha\". Sem marca, a tela é a mesma da 1.12.429."
+    },
+    {
+      "pagina": "index.html",
+      "id": "#fora-dos-blocos",
+      "antes": "85f2ec965536a6fd862eda6506a9378ea96dc5b2cfe3450084dcfa06b0c93a75",
+      "depois": "0f98b2b3b1c23b998bbbe769f64e5508542b98cea240c5e26f94ee69c06f06a5",
+      "motivo": "Só as marcas do bloco novo, logo antes de ap-musculos-corpo."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-musculos-arte",
+      "antes": null,
+      "depois": "395ae00b160023cea5ce4e42ae013698097ac72c62a6fbccb6b4e1d460db9bca",
+      "motivo": "Bloco novo: o corpo de homem que o app do aluno já usa, reduzido, para o professor tocar."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-musculos-desenho",
+      "antes": null,
+      "depois": "4474ea3f76d6e58bf8a244ec2c9469149d29f9a0f199f2b1a95d9b616e6d185a",
+      "motivo": "Bloco novo: o mesmo texto do index.html."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-musculos-cadastro-css",
+      "antes": null,
+      "depois": "8306f52a67d01079dc93f50f974879847551f4c866c3d448d6b63e751c38a8df",
+      "motivo": "Bloco novo: o estilo do boneco no cadastro do exercício, com as cores e o tamanho de texto do app."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-musculos-cadastro",
+      "antes": null,
+      "depois": "241d38dceb35a014ff1d385f9fae04324370b3caa9ecdd1fb2d8ba4d4bf42c8a",
+      "motivo": "Bloco novo: em Criar, Editar e Adicionar exercício, o professor toca no corpo e marca os músculos. A marca fica no exercício do catálogo (muscleMap) e vale em todas as fichas que usam ele. A área do aluno leva as marcas fora dos treinos (muscleMaps), então trocar o desenho não avisa \"Treino atualizado\". Sem marca, nada é gravado e o envio ao aluno é idêntico ao de hoje. Se a ficha já está no limite de envio (650.000 bytes), vai o treino sem o desenho."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-backup-protegido",
+      "antes": "c479fcfa406e28c3139a2238950775d976df5953e2c027e82714068031554cdc",
+      "depois": "bb2c551864c9c6bcd7a31a4a42acdb48b6e900cb03117c8853bfffac7347d894",
+      "motivo": "Ao abrir um backup, a janela não mostra mais \"Repita a senha\", que só serve para criar. Uma linha; vai junto porque a falha já estava registrada no ESTADO para a próxima atualização do professor e cada pacote completo pede uma instalação do Tiago."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "#fora-dos-blocos",
+      "antes": "04b4784d53d7afc635eb1a38487828e34f145002e0eadb1b1a52c572514b4a20",
+      "depois": "ce523fad9f418936db1b7c47984fda9fecea4633803f0f8097f44f75c820c9b8",
+      "motivo": "Só as marcas dos quatro blocos novos, por último no documento."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
