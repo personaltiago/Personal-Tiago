@@ -232,6 +232,7 @@ const CADEIA = [
   // PR #463, assinado (execução 53233546693).
   ['1.12.436', 'AgendaPersonal-1.12.436-Partes-Dos-Musculos-Para-Revisar.agenda.json', 'b8c98a2474ab617e935f1d95f63923959fade3ba937890a1ecfd430bca963328', 'main'],
   // Gerado pelo Claude (02/01/2027, tools/gerar-437.cjs): a referência 1.12.436 com o manequim do aluno seguindo o sexo do cadastro ou da ficha.
+  // PR #466, assinado (execução 53301203974).
   ['1.12.437', 'AgendaPersonal-1.12.437-Manequim-Por-Sexo-Para-Revisar.agenda.json', '81ee0e6705dbacfc8ccef89e86388888bc8c359e8f1a22361e377618c1114411', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).

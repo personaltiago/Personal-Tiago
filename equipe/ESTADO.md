@@ -1,7 +1,8 @@
 # Agenda Personal — ESTADO
 
-## 02/01/2027 (Claude) · Manequim masculino e feminino conforme o cadastro (1.12.437/543, aprovada para mesclar, assinar e publicar)
+## 02/01/2027 (Claude) · Manequim masculino e feminino conforme o cadastro (1.12.437/543, assinada; falta publicar e instalar)
 
+- **Mesclada e assinada em 02/01/2027:** #466 (merge `25e04b3`), com as seis verificações do CI aprovadas; execução 53301203974, `conteudo-53301203974-1`, 24.825.631 bytes, SHA-256 `f9f4fa7b0a3b06fe834b0657e3ff07e8d6b80b32e4f4a471d44b887834850440`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.437/543; a próxima livre é 1.12.438/544.
 - **Aprovação, 02/01/2027, depois das telas:** “Sim”, para mesclar, assinar, publicar no site dos alunos e instalar.
 - **Arquivo:** `AgendaPersonal-1.12.437-Manequim-Por-Sexo-Para-Revisar.agenda.json`. **Reverter:** professor, “Restaurar versão anterior”; alunos, publicar `1.12.436`.
 - **Pedido do Tiago:** manequim masculino para homem e feminino para mulher, sem mudar os músculos marcados. Ele viu o masculino na conta de uma aluna.
