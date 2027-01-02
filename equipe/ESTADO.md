@@ -1,7 +1,8 @@
 # Agenda Personal — ESTADO
 
-## 01/01/2027 (Claude) · Marcar os músculos no cadastro do exercício (pacote completo 1.12.435/541)
+## 01/01/2027 (Claude) · Marcar os músculos no cadastro do exercício (1.12.435/541, assinada; falta instalar e publicar)
 
+- **Mesclada e assinada em 01/01/2027:** #462 (merge `0c9188c`), com as seis verificações do CI aprovadas; execução 53223094239, `conteudo-53223094239-1`, 24.803.159 bytes, SHA-256 `9c4c0a0779bc56511c98d6f5a866fbf05021a35df8793c73e547d1488f07ea4f`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.435/541; a próxima livre é 1.12.436/542.
 - **Pedido:** “quando eu adicionar o exercício (…) tá lá o esqueletinho né o boneco aí eu dou o clique nas partes que vai pegar e aí quando eu salvar ficar salvo”. **Aprovação, depois das imagens:** “Sim”, para montar, mesclar e assinar, e ele instalar e testar no celular. **Publicar no site dos alunos depende do teste dele e de nova autorização.**
 - **Os exercícios que já existem ficam como estão** (“os que já estão marcados fica marcado né só os novo que eu vou adicionar”): sem toque no corpo nada é gravado, mesmo ao editar outra coisa. Há teste só para isso.
 - **Como fica:** em Criar, Editar e Adicionar exercício, abaixo do “Grupo muscular”, o professor toca no corpo. O primeiro toque é o principal (forte) e preenche o grupo; os outros ficam mais claros. Em peito, ombros e tríceps dá para escolher a parte. O aluno vê na aba Músculos, com a linha “Também trabalha”.
@@ -11,7 +12,7 @@
 - **Arquivo:** `AgendaPersonal-1.12.435-Marcar-Musculos-Para-Revisar.agenda.json`, 24.802.794 bytes, SHA-256 `5338f66607386b1e185d2da6add8a6d6a817bab7f635d8ce440d2b5dc0f60ddb`, de `tools/gerar-435.cjs`, sobre a referência 1.12.434/540. Sobram cerca de 360 KB até o limite do pacote.
 - **Testes em Chromium (dados inventados; nenhum em aparelho nem no motor do Safari):** `equipe/testes/navegador/musculos-cadastro-435`, professor 114 de 114 e aluno 21 de 21, com a 1.12.434 como controle. Cobrem exercício que já existe, nomes repetidos, exercício apagado do catálogo, ficha no limite de envio, backup com senha e volta, dois aparelhos, bi-set e toque com tremor em 393, 360 e 320 px. Sobre o mesmo pacote: `musculos-corpo-428` 93 de 93, `musculos-partes-429` 68 de 68, `backup-protegido-384` e `backup-base-sincronizacao-383` aprovados.
 - **Obrigatórios:** verificador nos dois modos, autoteste 48 de 48, mecanismo real com 309 verificações, Android 18 de 18, sincronização 33 de 33, inicialização do aluno, funcionalidades e raiz.
-- **Instalar** (depois de assinado): sobre a 1.12.434, em Mais → Atualizações → Importar atualização; o app passa a 1.12.435. Dá para conferir antes de publicar: perfil do aluno → Área do aluno → Ver como o aluno. **Reverter:** Restaurar versão anterior. As marcas já feitas continuam guardadas, a 1.12.434 não as apaga e deixa de enviá-las.
+- **Instalar:** sobre a 1.12.434, em Mais → Atualizações → Importar atualização; o app passa a 1.12.435. Dá para conferir antes de publicar: perfil do aluno → Área do aluno → Ver como o aluno. **Reverter:** Restaurar versão anterior. As marcas já feitas continuam guardadas, a 1.12.434 não as apaga e deixa de enviá-las.
 - **Achado à parte, que já existe na 1.12.434, sem correção ainda:** se chega uma ficha (o professor mudou algo ou a rede voltou) enquanto o aluno digita a carga, o campo volta a mostrar a carga planejada até a tela ser reaberta. O número digitado fica salvo.
 
 ## 01/01/2027 (Claude) · Backup com senha confirmado pelo Tiago e guia refeito (só registro)
