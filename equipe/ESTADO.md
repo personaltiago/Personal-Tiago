@@ -1,5 +1,13 @@
 # Agenda Personal — ESTADO
 
+## 02/01/2027 (Claude) · Manequim masculino e feminino conforme o cadastro (1.12.437/543, em preparação; sem aprovação para mesclar, assinar ou publicar)
+
+- **Pedido do Tiago:** manequim masculino para homem e feminino para mulher, sem mudar os músculos marcados. Ele viu o masculino na conta de uma aluna.
+- **Causa no código:** o corpo seguia a aparência escolhida na tela Masculino/Feminino do app, gravada no aparelho, e não o cadastro. Não foi conferido o cadastro da aluna do print.
+- **O que muda:** cartões de treino e aba Músculos seguem o sexo enviado pelo professor, depois o do cadastro do site; sem nenhum, a escolha do app, como antes. O app do professor envia o sexo do PDF importado ou das fichas (se todas disserem o mesmo) quando o cadastro está vazio. Cores, foto e aparência escolhida não mudam.
+- **Gerador:** `tools/gerar-437.cjs` sobre a 1.12.436/542; blocos `ap-workout-muscle-preview`, `ap-musculos-corpo` e `ap-musculos-cadastro`. 24.825.266 bytes, SHA-256 `81ee0e6705dbacfc8ccef89e86388888bc8c359e8f1a22361e377618c1114411`.
+- **Testes (dados inventados; nada em aparelho nem Safari):** manequim-437 16/16 com a 1.12.436 de controle, cadastro 134/134, aluno 33/33, corpo-428 93/93, partes-429 68/68, backup 383 e 384, verificador nos dois modos, autoteste, mecanismo real, Android, sincronização, inicialização e funcionalidades aprovados.
+
 ## 01/01/2027 (Claude) · Partes dos músculos no boneco (1.12.436/542, instalada pelo Tiago e no ar para os alunos)
 
 - **No ar em 01/01/2027:** execução 53238364139, autorizada pelo Tiago (“tem que publicar para os alunos”). O site passou da 1.12.429 para a 1.12.436; os 16 arquivos conferem com o pacote assinado, menos a hora em `api/manifest`. **Voltar o site:** Actions → “Publicar site do aluno” com `1.12.429`. **Instalada:** “Deu certo”, sem print.
