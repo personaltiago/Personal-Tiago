@@ -1,0 +1,32 @@
+/* 1.12.436: boneco para marcar os músculos no cadastro do exercício, um lado do corpo por vez, maior. Usa as cores e os tamanhos de texto do app. */
+.ap-musc{min-width:0;-webkit-tap-highlight-color:transparent}
+.ap-musc .ap-musc-caixa{border:1px solid var(--ac-line,#3a3041);border-radius:12px;background:var(--ac-field,#101115);overflow:hidden}
+.ap-musc .ap-musc-topo{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0;padding:10px 1px 10px 16px;border:0;border-radius:11px;background:none;box-shadow:none;color:var(--ac-text,#f3f2f6);font:inherit;text-align:left;cursor:pointer}
+.ap-musc .ap-musc-topo>span{flex:1;min-width:0;margin:0;font-size:calc(1rem * var(--ap-ts,1));font-weight:400;line-height:1.35;color:var(--ac-text,#f3f2f6);overflow-wrap:anywhere}
+.ap-musc .ap-musc-topo em{font-style:normal;color:var(--ac-muted,#aeaeb2)}
+.ap-musc .ap-musc-topo>svg{flex:none;width:16px;height:16px;transition:transform .18s}
+.ap-musc .ap-musc-topo[aria-expanded=true]>svg{transform:rotate(180deg)}
+.ap-musc button:focus-visible{outline:2px solid var(--ac-accent,#a283bf);outline-offset:-2px}
+.ap-musc .ap-musc-aberto{padding:2px 12px 12px}
+.ap-musc .ap-musc-figuras{display:flex;justify-content:center;gap:8px;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ap-musc figure{margin:0;flex:0 1 300px;min-width:0}
+.ap-musc figure[hidden]{display:none}
+.ap-musc .ap-musc-vistas{display:flex;max-width:300px;margin:0 auto 8px;padding:3px;border-radius:11px;background:var(--ac-surface,#191b1f);border:1px solid var(--ac-line,#35373b)}
+.ap-musc .ap-musc-vistas button{flex:1;min-height:40px;margin:0;padding:0 8px;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--ac-muted,#aeaeb2);font:inherit;font-size:calc(.875rem * var(--ap-ts,1));cursor:pointer}
+.ap-musc .ap-musc-vistas button[aria-pressed=true]{background:rgba(var(--ac-accent-rgb,162,131,191),.24);color:var(--ac-text,#f3f2f6);font-weight:600}
+.ap-musc .ap-musc-vistas button.tem::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:var(--ac-accent,#a283bf);vertical-align:middle}
+.ap-musc figure>svg{display:block;width:100%;height:auto;isolation:isolate}
+.ap-musc figure>svg>image{opacity:.62}
+.ap-musc .ap-corpo-cor{fill:var(--ac-accent,#a283bf);fill:oklch(from var(--ac-accent,#a283bf) max(l,.66) max(c,.17) h)}
+.ap-musc .ap-musc-alvo path{fill:transparent;pointer-events:all}
+.ap-musc .ap-musc-pequenos path{stroke:transparent;stroke-width:5px}
+.ap-musc figcaption{display:none}
+.ap-musc .ap-musc-dica{margin:10px 4px 0;font-size:calc(.8125rem * var(--ap-ts,1));line-height:1.45;color:var(--ac-muted,#aeaeb2)}
+.ap-musc .ap-musc-partes{display:grid;gap:8px;margin-top:12px}
+.ap-musc .ap-musc-partes[hidden]{display:none}
+.ap-musc .ap-musc-partes>div{display:grid;gap:6px;padding-left:4px;font-size:calc(.875rem * var(--ap-ts,1))}
+.ap-musc .ap-musc-partes span{margin:0;font-size:inherit;font-weight:500;line-height:1.3;color:var(--ac-text,#f3f2f6)}
+.ap-musc .ap-musc-partes>div>div{display:flex;flex-wrap:wrap;gap:6px}
+.ap-musc .ap-musc-partes button{flex:0 1 auto;min-width:0;min-height:40px;margin:0;padding:0 13px;border:1px solid var(--ac-line,#35373b);border-radius:10px;background:var(--ac-surface,#191b1f);box-shadow:none;color:var(--ac-muted,#aeaeb2);font:inherit;font-size:calc(.8125rem * var(--ap-ts,1));cursor:pointer}
+.ap-musc .ap-musc-partes button[aria-pressed=true]{background:rgba(var(--ac-accent-rgb,162,131,191),.24);border-color:var(--ac-accent,#a283bf);color:var(--ac-text,#f3f2f6);font-weight:600}
+@media (prefers-reduced-motion:reduce){.ap-musc .ap-musc-topo>svg{transition:none}}

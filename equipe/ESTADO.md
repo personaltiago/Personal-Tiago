@@ -1,5 +1,14 @@
 # Agenda Personal — ESTADO
 
+## 01/01/2027 (Claude) · Partes dos músculos no boneco (1.12.436/542, em preparação; sem aprovação para mesclar, assinar ou publicar)
+
+- **Pedido do Tiago:** na 1.12.435 o boneco abria recolhido nos exercícios que já existem, o oblíquo acendia o serrátil junto e não dava para marcar fibras do peito nem a canela. "Agora sim pode montar" cobre montar e mandar as telas.
+- **O que muda:** boneco sempre aberto, um lado do corpo por vez e maior; cada toque marca uma parte (40 alvos); botões das partes e "Inteiro". Novos: serrátil separado, tibial anterior, sóleo, partes do peito, abdômen, trapézio, costas, quadríceps, posterior, glúteos e panturrilha. Marca com várias partes: `chest:peitoCima+peitoMeio`. As marcas da 1.12.435 são lidas como antes.
+- **Exercício sem marca:** nada é gravado e o envio ao aluno é idêntico. O desenho automático muda em cinco grupos: abdômen e oblíquo (sem serrátil, com o oblíquo de costas), quadríceps (sem adutores), lombar (sem oblíquo) e panturrilha (com sóleo).
+- **Aproximado:** as linhas que dividem peito, ombro, tríceps e trapézio, porque o desenho não tem risco ali.
+- **Gerador:** `tools/gerar-436.cjs` sobre a 1.12.435/541, quatro blocos já existentes. Pacote conferido fora do repositório: 24.824.862 bytes, SHA-256 `b8c98a2474ab617e935f1d95f63923959fade3ba937890a1ecfd430bca963328`.
+- **Testes (dados inventados; nada em aparelho nem Safari):** cadastro 134/134, aluno 33/33, corpo-428 93/93 (o teste passou a esperar o oblíquo de costas a partir da 1.12.436), partes-429 68/68, backup 383 e 384, verificador nos dois modos, autoteste 47/47, mecanismo real 309, Android 18/18, sincronização 33/33, inicialização e funcionalidades aprovados.
+
 ## 01/01/2027 (Claude) · Marcar os músculos no cadastro do exercício (1.12.435/541, assinada; falta instalar e publicar)
 
 - **Mesclada e assinada em 01/01/2027:** #462 (merge `0c9188c`), com as seis verificações do CI aprovadas; execução 53223094239, `conteudo-53223094239-1`, 24.803.159 bytes, SHA-256 `9c4c0a0779bc56511c98d6f5a866fbf05021a35df8793c73e547d1488f07ea4f`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.435/541; a próxima livre é 1.12.436/542.
