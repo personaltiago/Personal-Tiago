@@ -1,14 +1,14 @@
 {
  "descricao": "Fonte canônica versionada do conteúdo do Agenda Personal e manifesto das funcionalidades. Gerado por equipe/canonico/gerar-manifesto.cjs; não editar à mão (o CI confere).",
  "canonico": {
-  "versao": "1.12.435",
-  "sequencia": 541,
-  "arquivo": "AgendaPersonal-1.12.435-Marcar-Musculos-Para-Revisar.agenda.json",
-  "sha256": "5338f66607386b1e185d2da6add8a6d6a817bab7f635d8ce440d2b5dc0f60ddb",
+  "versao": "1.12.436",
+  "sequencia": 542,
+  "arquivo": "AgendaPersonal-1.12.436-Partes-Dos-Musculos-Para-Revisar.agenda.json",
+  "sha256": "b8c98a2474ab617e935f1d95f63923959fade3ba937890a1ecfd430bca963328",
   "appId": "com.tiagolima.agendapersonal",
   "bridgeVersion": 3,
   "dataSchema": 4,
-  "motivo": "1.12.435/541, assinada no pré-lançamento conteudo-53223094239-1 (SHA-256 9c4c0a07…8f07ea4f) e confirmada pelo Tiago em 01/01/2027, por escrito: “Tá eu instalei entrei em algum exercício lá para eu editar o desenho do músculo”. Sem print nem número da versão. Leva inteira a situação anterior: a 1.12.429 com as correções #453, #454, #456, #458 e #459."
+  "motivo": "1.12.436/542, assinada no pré-lançamento conteudo-53233546693-1 (SHA-256 afccafae…dd3e5b50) e confirmada pelo Tiago em 01/01/2027, por escrito: “Deu certo”, em resposta ao passo a passo para instalar e testar. Sem print nem número da versão. O canônico anterior era a 1.12.435, que ela leva inteira."
  },
  "referencia": {
   "id": "pacote-1-12-436-partes-dos-musculos",
@@ -2590,9 +2590,9 @@
     "proposto": "sim: Claude, 01/01/2027, pacote completo 1.12.436/542 montado da referência 1.12.435/541. index.html: muda ap-musculos-desenho e ap-musculos-corpo. professor.html: muda ap-musculos-desenho, ap-musculos-cadastro-css e ap-musculos-cadastro. 24.824.862 bytes, SHA-256 b8c98a2474ab617e935f1d95f63923959fade3ba937890a1ecfd430bca963328. Gerador tools/gerar-436.cjs.",
     "aprovado": "sim: Tiago, 01/01/2027, depois das telas: “Pode”, à pergunta sobre mesclar e assinar a 1.12.436 e mandar o link para instalar. Publicar no site dos alunos ficou para depois do teste dele, com nova autorização. PR #463, merge c40204c, com as seis verificações do CI aprovadas.",
     "assinado": "sim: execução 53233546693, pré-lançamento conteudo-53233546693-1, AgendaPersonal-1.12.436-Partes-Dos-Musculos-Para-Revisar-Assinado.agenda.json, 24.825.227 bytes, SHA-256 afccafae7f925ffbb7dce84f568948a255069960e0423cb670115f88dd3e5b50; sem a assinatura, idêntico ao proposto.",
-    "publicado": "não",
-    "instalado": "não",
-    "validado": "não: testes automáticos e simulados; nenhum aparelho."
+    "publicado": "sim: site dos alunos, 01/01/2027, execução 53238364139, com a autorização do Tiago: “tem que publicar para os alunos”. Conferido no ar: versao.json com 1.12.436/542 e o SHA-256 do assinado; os 16 arquivos do site são iguais aos montados do pacote assinado, menos a hora da publicação em api/manifest.",
+    "instalado": "sim: Tiago, 01/01/2027, por escrito: “Deu certo”, em resposta ao passo a passo para instalar e testar. Sem print nem número da versão.",
+    "validado": "no aparelho do Tiago (Android), só por escrito: “Deu certo”, depois do roteiro boneco aberto, fibras do peito, canela, oblíquo, salvar e reabrir. Sem detalhe de cada item. Nenhum iPhone e nenhum aparelho de aluno."
    }
   }
  ],
