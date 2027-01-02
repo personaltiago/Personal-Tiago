@@ -1,0 +1,38 @@
+{
+  "versao": "1.12.437",
+  "sequencia": 543,
+  "titulo": "Manequim masculino e feminino",
+  "base": {
+    "referencia": "pacote-1-12-436-partes-dos-musculos",
+    "impressao": "caac39d0358bf05c74faaf81a50144f4ed15dbf56fc8daa464b27d23db4c1abd"
+  },
+  "pedido": "Tiago, 02/01/2027: \"eu quero que você usa o manequim masculino para homem e um manequim feminino para mulher não vai mudar em nada só vai mudar o formato do manequim\".",
+  "aprovado_por": "Tiago, 02/01/2027, depois das telas: \"Sim\", à pergunta \"Posso mesclar e assinar a 1.12.437, publicar no site dos alunos e te mandar o link para instalar no seu app?\".",
+  "observacao": "Pacote completo, e não correção por área, porque muda o site do aluno, que só publica pacote completo.",
+  "gerador": "tools/gerar-437.cjs sobre a referência 1.12.436/542",
+  "alteracoes": [
+    {
+      "pagina": "index.html",
+      "id": "ap-workout-muscle-preview",
+      "antes": "f9dc59822c5bfd3004fac16583c111d1dba308b9ce626d95feb696be692d31b7",
+      "depois": "eb9f49ba064bbc51b86fd5a4b5788ec6189f90817708097f92919e85bc216649",
+      "motivo": "O corpo dos cartões de treino segue o sexo enviado pelo professor, depois o do cadastro; sem nenhum, a aparência escolhida no app, como antes. Os músculos marcados são os mesmos."
+    },
+    {
+      "pagina": "index.html",
+      "id": "ap-musculos-corpo",
+      "antes": "5e595bf60e71623bc881390c8c8294cfbf4e940af8f0f414bdd4efd2530cdc8a",
+      "depois": "d0e1914fcd04b1b81e27941f2c1eef1f9e4b7047f409ba9950d7fdf2b6741bf6",
+      "motivo": "A aba Músculos usa a mesma regra dos cartões para escolher o corpo."
+    },
+    {
+      "pagina": "professor.html",
+      "id": "ap-musculos-cadastro",
+      "antes": "3e5300c14873a253080293a9eb3056c699f3a117bc9c0d7b52d6bd269ebe8a7d",
+      "depois": "86879d7c02480a34e30b5e3b97b1d434132c2cd7ae05b6e62f1a881ef4d9d6a0",
+      "motivo": "Aluno sem sexo no cadastro leva na área dele o sexo do PDF importado ou das fichas (só se todas disserem o mesmo). Cadastro preenchido, inclusive \"Prefiro não informar\", não muda."
+    }
+  ],
+  "remocoes": [],
+  "reversoes": []
+}
