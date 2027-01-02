@@ -11,15 +11,15 @@
   "motivo": "1.12.435/541, assinada no pré-lançamento conteudo-53223094239-1 (SHA-256 9c4c0a07…8f07ea4f) e confirmada pelo Tiago em 01/01/2027, por escrito: “Tá eu instalei entrei em algum exercício lá para eu editar o desenho do músculo”. Sem print nem número da versão. Leva inteira a situação anterior: a 1.12.429 com as correções #453, #454, #456, #458 e #459."
  },
  "referencia": {
-  "id": "pacote-1-12-435-marcar-os-musculos-do-exercicio",
+  "id": "pacote-1-12-436-partes-dos-musculos",
   "descricao": "Estado consolidado que nenhuma atualização nova pode perder: o último passo ASSINADO da cadeia (pacote completo ou complemento). Não quer dizer instalado: ver status de cada passo.",
-  "arquivo": "AgendaPersonal-1.12.435-Marcar-Musculos-Para-Revisar.agenda.json",
-  "sha256": "5338f66607386b1e185d2da6add8a6d6a817bab7f635d8ce440d2b5dc0f60ddb",
-  "versao_efetiva": "1.12.435",
-  "sequencia_efetiva": 541,
-  "proxima_versao_livre": "1.12.436",
-  "proxima_sequencia_livre": 542,
-  "impressao": "df5c179407ad265b841b91f9348e1cadf21f8772409088d7261ee5ca7be60d95"
+  "arquivo": "AgendaPersonal-1.12.436-Partes-Dos-Musculos-Para-Revisar.agenda.json",
+  "sha256": "b8c98a2474ab617e935f1d95f63923959fade3ba937890a1ecfd430bca963328",
+  "versao_efetiva": "1.12.436",
+  "sequencia_efetiva": 542,
+  "proxima_versao_livre": "1.12.437",
+  "proxima_sequencia_livre": 543,
+  "impressao": "caac39d0358bf05c74faaf81a50144f4ed15dbf56fc8daa464b27d23db4c1abd"
  },
  "compartilhados": [
   "ap-workout-audio",
@@ -2588,8 +2588,8 @@
    "titulo": "Partes dos músculos",
    "status": {
     "proposto": "sim: Claude, 01/01/2027, pacote completo 1.12.436/542 montado da referência 1.12.435/541. index.html: muda ap-musculos-desenho e ap-musculos-corpo. professor.html: muda ap-musculos-desenho, ap-musculos-cadastro-css e ap-musculos-cadastro. 24.824.862 bytes, SHA-256 b8c98a2474ab617e935f1d95f63923959fade3ba937890a1ecfd430bca963328. Gerador tools/gerar-436.cjs.",
-    "aprovado": "sim: Tiago, 01/01/2027, depois das telas: “Pode”, à pergunta sobre mesclar e assinar a 1.12.436 e mandar o link para instalar. Publicar no site dos alunos ficou para depois do teste dele, com nova autorização.",
-    "assinado": "não",
+    "aprovado": "sim: Tiago, 01/01/2027, depois das telas: “Pode”, à pergunta sobre mesclar e assinar a 1.12.436 e mandar o link para instalar. Publicar no site dos alunos ficou para depois do teste dele, com nova autorização. PR #463, merge c40204c, com as seis verificações do CI aprovadas.",
+    "assinado": "sim: execução 53233546693, pré-lançamento conteudo-53233546693-1, AgendaPersonal-1.12.436-Partes-Dos-Musculos-Para-Revisar-Assinado.agenda.json, 24.825.227 bytes, SHA-256 afccafae7f925ffbb7dce84f568948a255069960e0423cb670115f88dd3e5b50; sem a assinatura, idêntico ao proposto.",
     "publicado": "não",
     "instalado": "não",
     "validado": "não: testes automáticos e simulados; nenhum aparelho."
@@ -3349,12 +3349,12 @@
     "vezes": 1
    },
    "ap-musculos-desenho": {
-    "hash": "4474ea3f76d6e58bf8a244ec2c9469149d29f9a0f199f2b1a95d9b616e6d185a",
+    "hash": "09b919e7899d2f19edee926d108a111e0ed3dc1734a1411afc4342ff53d71429",
     "area": "geral",
     "vezes": 1
    },
    "ap-musculos-corpo": {
-    "hash": "9263b7ea62004ff2bda13b7a34e7816e193cf544e3a77c046918878a07199d7d",
+    "hash": "5e595bf60e71623bc881390c8c8294cfbf4e940af8f0f414bdd4efd2530cdc8a",
     "area": "geral",
     "vezes": 1
    },
@@ -4221,17 +4221,17 @@
     "vezes": 1
    },
    "ap-musculos-desenho": {
-    "hash": "4474ea3f76d6e58bf8a244ec2c9469149d29f9a0f199f2b1a95d9b616e6d185a",
+    "hash": "09b919e7899d2f19edee926d108a111e0ed3dc1734a1411afc4342ff53d71429",
     "area": "geral",
     "vezes": 1
    },
    "ap-musculos-cadastro-css": {
-    "hash": "8306f52a67d01079dc93f50f974879847551f4c866c3d448d6b63e751c38a8df",
+    "hash": "b20aae6b5b1ea498cac55f96962dfe5bff41e5ebe9951b988735e51698d8f4c3",
     "area": "geral",
     "vezes": 1
    },
    "ap-musculos-cadastro": {
-    "hash": "241d38dceb35a014ff1d385f9fae04324370b3caa9ecdd1fb2d8ba4d4bf42c8a",
+    "hash": "3e5300c14873a253080293a9eb3056c699f3a117bc9c0d7b52d6bd269ebe8a7d",
     "area": "geral",
     "vezes": 1
    },
@@ -7853,12 +7853,20 @@
    {
     "hash": "9263b7ea62004ff2bda13b7a34e7816e193cf544e3a77c046918878a07199d7d",
     "desde": "1.12.435"
+   },
+   {
+    "hash": "5e595bf60e71623bc881390c8c8294cfbf4e940af8f0f414bdd4efd2530cdc8a",
+    "desde": "1.12.436"
    }
   ],
   "index.html|ap-musculos-desenho": [
    {
     "hash": "4474ea3f76d6e58bf8a244ec2c9469149d29f9a0f199f2b1a95d9b616e6d185a",
     "desde": "1.12.435"
+   },
+   {
+    "hash": "09b919e7899d2f19edee926d108a111e0ed3dc1734a1411afc4342ff53d71429",
+    "desde": "1.12.436"
    }
   ],
   "professor.html|ap-musculos-arte": [
@@ -7871,18 +7879,30 @@
    {
     "hash": "4474ea3f76d6e58bf8a244ec2c9469149d29f9a0f199f2b1a95d9b616e6d185a",
     "desde": "1.12.435"
+   },
+   {
+    "hash": "09b919e7899d2f19edee926d108a111e0ed3dc1734a1411afc4342ff53d71429",
+    "desde": "1.12.436"
    }
   ],
   "professor.html|ap-musculos-cadastro-css": [
    {
     "hash": "8306f52a67d01079dc93f50f974879847551f4c866c3d448d6b63e751c38a8df",
     "desde": "1.12.435"
+   },
+   {
+    "hash": "b20aae6b5b1ea498cac55f96962dfe5bff41e5ebe9951b988735e51698d8f4c3",
+    "desde": "1.12.436"
    }
   ],
   "professor.html|ap-musculos-cadastro": [
    {
     "hash": "241d38dceb35a014ff1d385f9fae04324370b3caa9ecdd1fb2d8ba4d4bf42c8a",
     "desde": "1.12.435"
+   },
+   {
+    "hash": "3e5300c14873a253080293a9eb3056c699f3a117bc9c0d7b52d6bd269ebe8a7d",
+    "desde": "1.12.436"
    }
   ]
  },
