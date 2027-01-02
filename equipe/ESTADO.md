@@ -1,7 +1,8 @@
 # Agenda Personal — ESTADO
 
-## 01/01/2027 (Claude) · Partes dos músculos no boneco (1.12.436/542, aprovada para mesclar e assinar; falta instalar e publicar)
+## 01/01/2027 (Claude) · Partes dos músculos no boneco (1.12.436/542, assinada; falta instalar e publicar)
 
+- **Mesclada e assinada em 01/01/2027:** #463 (merge `c40204c`), com as seis verificações do CI aprovadas; execução 53233546693, `conteudo-53233546693-1`, 24.825.227 bytes, SHA-256 `afccafae7f925ffbb7dce84f568948a255069960e0423cb670115f88dd3e5b50`. Sem a assinatura, idêntica ao arquivo da raiz. **Passa a ser a referência:** 1.12.436/542; a próxima livre é 1.12.437/543.
 - **Pedido do Tiago:** na 1.12.435 o boneco abria recolhido nos exercícios que já existem, o oblíquo acendia o serrátil junto e não dava para marcar fibras do peito nem a canela. Depois das telas, autorizou mesclar e assinar ("Pode"). O site dos alunos fica para depois do teste dele, com nova autorização.
 - **O que muda:** boneco sempre aberto, um lado do corpo por vez e maior; cada toque marca uma parte (40 alvos); botões das partes e "Inteiro". Novos: serrátil separado, tibial anterior, sóleo, partes do peito, abdômen, trapézio, costas, quadríceps, posterior, glúteos e panturrilha. Marca com várias partes: `chest:peitoCima+peitoMeio`. As marcas da 1.12.435 são lidas como antes.
 - **Exercício sem marca:** nada é gravado e o envio ao aluno é idêntico. O desenho automático muda em cinco grupos: abdômen e oblíquo (sem serrátil, com o oblíquo de costas), quadríceps (sem adutores), lombar (sem oblíquo) e panturrilha (com sóleo).

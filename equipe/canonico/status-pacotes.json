@@ -1128,8 +1128,8 @@
     },
     "1.12.436": {
       "proposto": "sim: Claude, 01/01/2027, pacote completo 1.12.436/542 montado da referência 1.12.435/541. index.html: muda ap-musculos-desenho e ap-musculos-corpo. professor.html: muda ap-musculos-desenho, ap-musculos-cadastro-css e ap-musculos-cadastro. 24.824.862 bytes, SHA-256 b8c98a2474ab617e935f1d95f63923959fade3ba937890a1ecfd430bca963328. Gerador tools/gerar-436.cjs.",
-      "aprovado": "sim: Tiago, 01/01/2027, depois das telas: “Pode”, à pergunta sobre mesclar e assinar a 1.12.436 e mandar o link para instalar. Publicar no site dos alunos ficou para depois do teste dele, com nova autorização.",
-      "assinado": "não",
+      "aprovado": "sim: Tiago, 01/01/2027, depois das telas: “Pode”, à pergunta sobre mesclar e assinar a 1.12.436 e mandar o link para instalar. Publicar no site dos alunos ficou para depois do teste dele, com nova autorização. PR #463, merge c40204c, com as seis verificações do CI aprovadas.",
+      "assinado": "sim: execução 53233546693, pré-lançamento conteudo-53233546693-1, AgendaPersonal-1.12.436-Partes-Dos-Musculos-Para-Revisar-Assinado.agenda.json, 24.825.227 bytes, SHA-256 afccafae7f925ffbb7dce84f568948a255069960e0423cb670115f88dd3e5b50; sem a assinatura, idêntico ao proposto.",
       "publicado": "não",
       "instalado": "não",
       "validado": "não: testes automáticos e simulados; nenhum aparelho."
