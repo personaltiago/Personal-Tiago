@@ -1133,6 +1133,14 @@
       "publicado": "sim: site dos alunos, 01/01/2027, execução 53238364139, com a autorização do Tiago: “tem que publicar para os alunos”. Conferido no ar: versao.json com 1.12.436/542 e o SHA-256 do assinado; os 16 arquivos do site são iguais aos montados do pacote assinado, menos a hora da publicação em api/manifest.",
       "instalado": "sim: Tiago, 01/01/2027, por escrito: “Deu certo”, em resposta ao passo a passo para instalar e testar. Sem print nem número da versão.",
       "validado": "no aparelho do Tiago (Android), só por escrito: “Deu certo”, depois do roteiro boneco aberto, fibras do peito, canela, oblíquo, salvar e reabrir. Sem detalhe de cada item. Nenhum iPhone e nenhum aparelho de aluno."
+    },
+    "1.12.437": {
+      "proposto": "sim: Claude, 02/01/2027, pacote completo 1.12.437/543 montado da referência 1.12.436/542. index.html: muda ap-workout-muscle-preview e ap-musculos-corpo. professor.html: muda ap-musculos-cadastro. 24.825.266 bytes, SHA-256 81ee0e6705dbacfc8ccef89e86388888bc8c359e8f1a22361e377618c1114411. Gerador tools/gerar-437.cjs.",
+      "aprovado": "sim: Tiago, 02/01/2027, depois das telas: “Sim”, à pergunta sobre mesclar, assinar, publicar no site dos alunos e mandar o link para instalar.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
   "pendencias": [

@@ -49,7 +49,7 @@ if (require.main === module) {
     fs.writeFileSync(path.join(L.RAIZ, `equipe/canonico/alteracoes-autorizadas/${VERSAO}.json`), JSON.stringify({versao: VERSAO, sequencia: SEQUENCIA, titulo: pacote.update.title,
       base: {referencia: m.referencia.id, impressao: m.referencia.impressao},
       pedido: 'Tiago, 02/01/2027: "eu quero que você usa o manequim masculino para homem e um manequim feminino para mulher não vai mudar em nada só vai mudar o formato do manequim".',
-      aprovado_por: 'Tiago, 02/01/2027, pediu a mudança. Ainda sem aprovação para mesclar, assinar ou publicar.',
+      aprovado_por: 'Tiago, 02/01/2027, depois das telas: "Sim", à pergunta "Posso mesclar e assinar a 1.12.437, publicar no site dos alunos e te mandar o link para instalar no seu app?".',
       observacao: 'Pacote completo, e não correção por área, porque muda o site do aluno, que só publica pacote completo.',
       gerador: 'tools/gerar-437.cjs sobre a referência 1.12.436/542',
       alteracoes, remocoes: [], reversoes: []}, null, 2) + '\n');

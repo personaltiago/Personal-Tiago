@@ -1,7 +1,9 @@
 # Agenda Personal — ESTADO
 
-## 02/01/2027 (Claude) · Manequim masculino e feminino conforme o cadastro (1.12.437/543, em preparação; sem aprovação para mesclar, assinar ou publicar)
+## 02/01/2027 (Claude) · Manequim masculino e feminino conforme o cadastro (1.12.437/543, aprovada para mesclar, assinar e publicar)
 
+- **Aprovação, 02/01/2027, depois das telas:** “Sim”, para mesclar, assinar, publicar no site dos alunos e instalar.
+- **Arquivo:** `AgendaPersonal-1.12.437-Manequim-Por-Sexo-Para-Revisar.agenda.json`. **Reverter:** professor, “Restaurar versão anterior”; alunos, publicar `1.12.436`.
 - **Pedido do Tiago:** manequim masculino para homem e feminino para mulher, sem mudar os músculos marcados. Ele viu o masculino na conta de uma aluna.
 - **Causa no código:** o corpo seguia a aparência escolhida na tela Masculino/Feminino do app, gravada no aparelho, e não o cadastro. Não foi conferido o cadastro da aluna do print.
 - **O que muda:** cartões de treino e aba Músculos seguem o sexo enviado pelo professor, depois o do cadastro do site; sem nenhum, a escolha do app, como antes. O app do professor envia o sexo do PDF importado ou das fichas (se todas disserem o mesmo) quando o cadastro está vazio. Cores, foto e aparência escolhida não mudam.
