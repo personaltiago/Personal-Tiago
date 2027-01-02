@@ -5,10 +5,12 @@ const fs = require('node:fs'), os = require('node:os'), path = require('node:pat
 const {montar} = require(path.join(root, 'site-aluno/montar.cjs')), pacote = n => path.join(root, fs.readdirSync(root).find(f => f.startsWith('AgendaPersonal-1.12.' + n + '-') && f.endsWith('.agenda.json')));
 const novo = path.resolve(process.argv.find(a => a.endsWith('.agenda.json')) || pacote(428)), TELAS = process.env.TELAS; if (TELAS) fs.mkdirSync(TELAS, {recursive: true});
 const site = p => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'site-')); montar(p, d); return d; };
+const ABDOMEN_DE_COSTAS = +(Number(JSON.parse(fs.readFileSync(novo, 'utf8')).version.split('.')[2]) >= 436);
 let total = 0, falhas = 0; const ver = (nome, v, d = '') => { total++; if (!v) falhas++; console.log((v ? 'OK     ' : 'FALHOU ') + nome + (v ? '' : ' :: ' + JSON.stringify(d)?.slice(0, 600))); };
 const ex = (id, name, muscles, mais = {}) => ({id, name, muscles, rows: [{reps: '12', load: 20, rest: 45}, {reps: '12', load: 20, rest: 45}], ...mais});
 // os músculos do catálogo do professor (22 nomes) e o que cada um precisa acender: [frente, costas]
-const CATALOGO = {'Quadríceps': [1, 0], 'Ombros': [1, 1], 'Dorsal': [0, 1], 'Abdômen': [1, 0], 'Bíceps': [1, 0], 'Tríceps': [0, 1], 'Peito': [1, 0], 'Posterior de coxa': [0, 1], 'Glúteos': [0, 1], 'Panturrilhas': [1, 1], 'Coluna torácica': [0, 1],
+const CATALOGO = { // a partir da 1.12.436 o oblíquo também é desenhado de costas (ver ABDOMEN_DE_COSTAS)
+  'Quadríceps': [1, 0], 'Ombros': [1, 1], 'Dorsal': [0, 1], 'Abdômen': [1, 0], 'Bíceps': [1, 0], 'Tríceps': [0, 1], 'Peito': [1, 0], 'Posterior de coxa': [0, 1], 'Glúteos': [0, 1], 'Panturrilhas': [1, 1], 'Coluna torácica': [0, 1],
   'Antebraço': [1, 1], 'Quadril': [1, 1], 'Adutores': [1, 0], 'Trapézio': [1, 1], 'Lombar': [0, 1], 'Cervical': [0, 1], 'Flexores do quadril': [1, 0], 'Corpo inteiro': [1, 1], 'Coluna': [0, 1], 'Tornozelo': [1, 1], 'Inferiores': [1, 1]};
 const FICHA = [{id: 'f1', name: 'Ficha fictícia', organization: 'sequence', days: [{id: 'd1', name: 'Treino A', weekday: 1, exercises: [
   ex('e0', 'Supino Inclinado Articulado', 'Peito'), ex('e1', 'Exercício sem músculo', ''), ex('e2', 'Exercício com nome livre', 'Músculo <b>inventado</b>'),
@@ -53,6 +55,6 @@ async function rodar(br, dir, nome, c) {
     ver(n + ': salvar carga não refaz o desenho e grava', r.marca.mesmo && Number(r.marca.carga) === 42, r.marca);
     ver(n + ': Vídeo e Descrição iguais, e voltar redesenha', r.video && r.desc && r.volta === 2, [r.video, r.desc, r.volta]);
   });
-  for (const s of ['Masculino', 'Feminino']) for (const [n, quer] of Object.entries(CATALOGO)) { const v = todos[0].catalogo[s][n]; ver('catálogo, ' + s + ': ' + n, v.join() === quer.join(), v); }
+  for (const s of ['Masculino', 'Feminino']) for (const [n, quer] of Object.entries(CATALOGO)) { const v = todos[0].catalogo[s][n], certo = n === 'Abdômen' ? [1, ABDOMEN_DE_COSTAS] : quer; ver('catálogo, ' + s + ': ' + n, v.join() === certo.join(), v); }
   await br.close(); console.log(`${total - falhas}/${total} (${motor})`); process.exit(falhas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
