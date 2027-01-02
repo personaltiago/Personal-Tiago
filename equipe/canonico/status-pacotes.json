@@ -1117,6 +1117,14 @@
       "publicado": "não se aplica: só o app do professor.",
       "instalado": "sim: Tiago, 31/12/2026, por escrito: “eu instalei na ordem que você mandou” (#454, #456, #458 e #459) e, à pergunta se o app mostrava 1.12.434, “Sim tá no 34”. App do professor. Sem print.",
       "validado": "não: instalada no aparelho do Tiago, mas ele ainda não disse se conferiu os dados do aluno preenchidos ao importar um PDF. Testes automáticos e simulados."
+    },
+    "1.12.435": {
+      "proposto": "sim: Claude, 01/01/2027, pacote completo 1.12.435/541 montado da referência 1.12.434/540. index.html: novo ap-musculos-desenho, muda ap-musculos-corpo. professor.html: novos ap-musculos-arte, ap-musculos-desenho, ap-musculos-cadastro-css e ap-musculos-cadastro, e uma linha de ap-backup-protegido. 24.802.794 bytes, SHA-256 5338f66607386b1e185d2da6add8a6d6a817bab7f635d8ce440d2b5dc0f60ddb. Gerador tools/gerar-435.cjs.",
+      "aprovado": "sim: Tiago, 01/01/2027, depois das imagens: “Sim”, à pergunta sobre montar, mesclar e assinar a 1.12.435 para ele instalar e testar no celular. Publicar no site dos alunos ficou para depois do teste dele, com nova autorização.",
+      "assinado": "não",
+      "publicado": "não",
+      "instalado": "não",
+      "validado": "não: testes automáticos e simulados; nenhum aparelho."
     }
   },
   "pendencias": [

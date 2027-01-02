@@ -225,6 +225,8 @@ const CADEIA = [
   // Gerado pelo Claude (30/12/2026, tools/gerar-429.cjs): a referência 1.12.428 com a parte mais exigida de peito, ombro e tríceps na aba Músculos (os mesmos dois blocos de index.html).
   // PR #451, assinado (execução 52842050678).
   ['1.12.429', 'AgendaPersonal-1.12.429-Partes-Do-Musculo-Para-Revisar.agenda.json', '519ed6b121de9d6023cdc9da57c4f2ad22322e54c2ef26c2cb37a00f4274668f', 'main'],
+  // Gerado pelo Claude (01/01/2027, tools/gerar-435.cjs): a referência 1.12.434 (a 1.12.429 com as correções #453, #454, #456, #458 e #459) com o boneco para marcar os músculos no cadastro do exercício.
+  ['1.12.435', 'AgendaPersonal-1.12.435-Marcar-Musculos-Para-Revisar.agenda.json', '5338f66607386b1e185d2da6add8a6d6a817bab7f635d8ce440d2b5dc0f60ddb', 'main'],
 ];
 // Correções por área da raiz da main. "esperado": a situação no canônico que o Tiago já conhece (presente, evoluída ou conflito).
 const CORRECOES = [

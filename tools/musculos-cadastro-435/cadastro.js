@@ -103,13 +103,13 @@
     if (doApp.length) r.changes.exerciseCatalogOverrides = {...o, ...Object.fromEntries(doApp.map(x => [x.id, com(o[x.id] || {})]))};
     return r;
   };
-  const modelo = window.APStudentModel;
+  const modelo = window.APStudentModel, LIMITE = 650000; // o mesmo de assertArea e das regras do Firebase
   if (modelo && typeof modelo.makeArea === 'function') {
     const publicar = modelo.makeArea, makeArea = function (estado) {
       const area = publicar.apply(this, arguments);
       try {
         const mapas = {}; for (const p of area?.plans || []) { const fonte = estado?.workoutPlans?.find(x => x.id === p.id); for (const d of p.days || []) { const dia = fonte?.days?.find(x => x.id === d.id); for (const e of d.exercises || []) { const m = marcaDe({name: e.name, muscleMap: dia?.exercises?.find(x => x.id === e.id)?.muscleMap}, estado); if (m) mapas[e.name] = m; } } }
-        if (area) { if (Object.keys(mapas).length) area.muscleMaps = mapas; else delete area.muscleMaps; }
+        if (area) { delete area.muscleMaps; if (Object.keys(mapas).length) { area.muscleMaps = mapas; if (new TextEncoder().encode(JSON.stringify(area)).byteLength > LIMITE) delete area.muscleMaps; } } // numa ficha no limite de envio, vai o treino sem o desenho
       } catch (e) { console.error('ap-musculos-cadastro', e); }
       return area;
     };

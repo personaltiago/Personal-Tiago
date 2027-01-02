@@ -35,7 +35,7 @@ const MOTIVOS = {
     'ap-musculos-arte': 'Bloco novo: o corpo de homem que o app do aluno já usa, reduzido, para o professor tocar.',
     'ap-musculos-desenho': 'Bloco novo: o mesmo texto do index.html.',
     'ap-musculos-cadastro-css': 'Bloco novo: o estilo do boneco no cadastro do exercício, com as cores e o tamanho de texto do app.',
-    'ap-musculos-cadastro': 'Bloco novo: em Criar, Editar e Adicionar exercício, o professor toca no corpo e marca os músculos. A marca fica no exercício do catálogo (muscleMap) e vale em todas as fichas que usam ele. A área do aluno leva as marcas fora dos treinos (muscleMaps), então trocar o desenho não avisa "Treino atualizado". Sem marca, nada é gravado e o envio ao aluno é idêntico ao de hoje.',
+    'ap-musculos-cadastro': 'Bloco novo: em Criar, Editar e Adicionar exercício, o professor toca no corpo e marca os músculos. A marca fica no exercício do catálogo (muscleMap) e vale em todas as fichas que usam ele. A área do aluno leva as marcas fora dos treinos (muscleMaps), então trocar o desenho não avisa "Treino atualizado". Sem marca, nada é gravado e o envio ao aluno é idêntico ao de hoje. Se a ficha já está no limite de envio (650.000 bytes), vai o treino sem o desenho.',
     'ap-backup-protegido': 'Ao abrir um backup, a janela não mostra mais "Repita a senha", que só serve para criar. Uma linha; vai junto porque a falha já estava registrada no ESTADO para a próxima atualização do professor e cada pacote completo pede uma instalação do Tiago.',
     [L.FORA]: 'Só as marcas dos quatro blocos novos, por último no documento.'}};
 const alteracoes = [];
@@ -61,7 +61,7 @@ if (require.main === module) {
     fs.writeFileSync(path.join(L.RAIZ, `equipe/canonico/alteracoes-autorizadas/${VERSAO}.json`), JSON.stringify({versao: VERSAO, sequencia: SEQUENCIA, titulo: pacote.update.title,
       base: {referencia: m.referencia.id, impressao: m.referencia.impressao},
       pedido: 'Tiago, 01/01/2027: "quando eu adicionar o exercício (…) tá lá o esqueletinho né o boneco aí eu dou o clique nas partes que vai pegar e aí quando eu salvar ficar salvo".',
-      aprovado_por: 'Ainda sem aprovação: o Tiago viu as imagens da prévia e não respondeu se pode preparar, mesclar, assinar ou publicar esta versão.',
+      aprovado_por: 'Tiago, 01/01/2027, depois das imagens: "Sim", à pergunta "Posso montar, mesclar e assinar a atualização 1.12.435 para você instalar e testar no seu celular?". E completou: "os que já estão marcados fica marcado né só os novo que eu vou adicionar". Publicar no site dos alunos ficou para depois do teste dele, com nova autorização.',
       observacao: 'Pacote completo, e não correção por área, porque a aba Músculos é do site do aluno, que só publica pacote completo.',
       gerador: 'tools/gerar-435.cjs sobre a referência 1.12.434/540',
       alteracoes, remocoes: [], reversoes: []}, null, 2) + '\n');
